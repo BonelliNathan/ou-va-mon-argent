@@ -55,6 +55,14 @@
     {
       "id": "transverse",
       "label": "Vue d'ensemble"
+    },
+    {
+      "id": "dette-ext",
+      "label": "Dette des pays partenaires (annulations, prêts d'État)"
+    },
+    {
+      "id": "intl",
+      "label": "Autres flux internationaux (humanitaire, climat, zone franc)"
     }
   ],
   "sources": [
@@ -74,11 +82,18 @@
       "history": "Testé de 2015 à 2025",
       "update": "Données préliminaires en avril, détaillées en fin d'année (détail 2025 attendu en décembre 2026)",
       "ease": 4,
-      "test": "200. CSV reçu : France vers Chine 2015-2020, totaux France 2019, 2020, 2023, 2024.",
-      "feeds": "Carte mondiale de l'APD, fiche Chine, parts par pays receveur.",
-      "figure": "APD France 2025 (préliminaire) : 14,533 Md$ US, 0,42 % du RNB, −10,9 % en volume. APD nette 2024 : 15 074 M$.",
+      "test": "200. Extraction France vers tous les receveurs, 2020-2024, 7 mesures (net, brut, dons, prêts, remboursements, multilatéral imputé, humanitaire) dans data/raw/. Pas d'unité euro (404) : dollars seulement.",
+      "feeds": "data/aide-par-pays.json et tableau par pays de index.html.",
+      "figure": "APD nette 2024 : 15 074 M$ (brute 18 082 M$, dons 13 277 M$, prêts bruts 4 714 M$). Afrique 3 339 M$ nets. Premier pays : Côte d'Ivoire 444 M$.",
       "verified": true,
-      "unverified_reason": ""
+      "unverified_reason": "",
+      "montant": "15 074 M$",
+      "annee": "2024",
+      "nature": "dons et prêts",
+      "mesure": "versements nets et bruts",
+      "par_pays": "oui",
+      "verifie_le": "2026-12-02",
+      "fiabilite": "vérifié"
     },
     {
       "id": "ocde-crs",
@@ -100,7 +115,9 @@
       "verified": false,
       "unverified_reason": "API de données en échec (HTTP 500) ; le détail par projet n'a pas pu être lu.",
       "feeds": "Détail de la nature de l'aide (écolage, prêts, dons) une fois l'accès rétabli.",
-      "figure": ""
+      "figure": "",
+      "verifie_le": "2026-12-02",
+      "fiabilite": "non vérifié"
     },
     {
       "id": "afd-opendata",
@@ -122,7 +139,9 @@
       "feeds": "Fiche Chine (prêts de marché, hors APD), liste des projets par pays.",
       "figure": "18 lignes Chine dans les-projets-de-l-afd au 2 décembre 2026.",
       "verified": true,
-      "unverified_reason": ""
+      "unverified_reason": "",
+      "verifie_le": "2026-12-02",
+      "fiabilite": "vérifié"
     },
     {
       "id": "iati",
@@ -144,7 +163,9 @@
       "verified": false,
       "unverified_reason": "Tableau de bord IATI bloqué aux robots (403) ; la requête Datastore n'a rien renvoyé.",
       "feeds": "Complément projet par projet de l'APD, hors agrégats OCDE.",
-      "figure": ""
+      "figure": "",
+      "verifie_le": "2026-12-02",
+      "fiabilite": "non vérifié"
     },
     {
       "id": "lfi-csv",
@@ -171,7 +192,9 @@
       "feeds": "Totaux par mission pour l'État : APD (P110, P209), Défense, dette, France 2030, contributions.",
       "figure": "LFI 2026 : mission APD 3,57 Md€ CP ; Défense 66,48 Md€ CP ; programme 117 (dette) 58,62 Md€ CP.",
       "verified": true,
-      "unverified_reason": ""
+      "unverified_reason": "",
+      "verifie_le": "2026-12-02",
+      "fiabilite": "vérifié"
     },
     {
       "id": "senat-apd-plf2026",
@@ -194,7 +217,9 @@
       "feeds": "Contributions à la Banque mondiale, commentaire de la mission APD.",
       "figure": "144,3 M€ à verser à l'AID en 2026 ; engagement AID-21 de 1,2 Md€ sur 2025-2027 (chiffres lus dans le rapport, à relire avant publication).",
       "verified": true,
-      "unverified_reason": ""
+      "unverified_reason": "",
+      "verifie_le": "2026-12-02",
+      "fiabilite": "vérifié"
     },
     {
       "id": "an-avis-apd",
@@ -216,7 +241,9 @@
       "feeds": "Contexte et débat parlementaire sur l'APD.",
       "figure": "",
       "verified": true,
-      "unverified_reason": ""
+      "unverified_reason": "",
+      "verifie_le": "2026-12-02",
+      "fiabilite": "vérifié"
     },
     {
       "id": "senat-qe-chine",
@@ -238,7 +265,9 @@
       "feeds": "Fiche Chine (Proparco, sortie du champ de l'APD depuis 2021).",
       "figure": "Proparco : 140 M€ au secteur privé chinois de 2018 à 2023 ; la Chine n'est plus comptée en APD depuis 2021 (réponse 2024).",
       "verified": true,
-      "unverified_reason": ""
+      "unverified_reason": "",
+      "verifie_le": "2026-12-02",
+      "fiabilite": "vérifié"
     },
     {
       "id": "legifrance-psr-ue",
@@ -262,7 +291,9 @@
       "verified": false,
       "unverified_reason": "Légifrance refuse les outils automatiques (403). Chiffres relevés par la recherche web, non rouverts.",
       "feeds": "Montants votés du PSR-UE, enveloppes de la LPM, quote-part FMI.",
-      "figure": "PSR-UE 2026 voté : 28 439 880 549 €. Quote-part FMI portée de 20 155,1 à 30 232,7 millions de DTS (à vérifier). LPM : relèvement annoncé par la loi n° 2026-791, à vérifier."
+      "figure": "PSR-UE 2026 voté : 28 439 880 549 €. Quote-part FMI portée de 20 155,1 à 30 232,7 millions de DTS (à vérifier). LPM : relèvement annoncé par la loi n° 2026-791, à vérifier.",
+      "verifie_le": "2026-12-02",
+      "fiabilite": "non vérifié"
     },
     {
       "id": "eu-fts",
@@ -284,7 +315,9 @@
       "verified": false,
       "unverified_reason": "Aucun fichier d'export n'a été téléchargé ; l'URL de téléchargement devinée renvoie 404.",
       "feeds": "Retours de l'UE par bénéficiaire, pour le solde net France.",
-      "figure": ""
+      "figure": "",
+      "verifie_le": "2026-12-02",
+      "fiabilite": "non vérifié"
     },
     {
       "id": "eu-spending-revenue",
@@ -306,7 +339,9 @@
       "verified": false,
       "unverified_reason": "La page a renvoyé 429, elle n'a pas été lue.",
       "feeds": "Solde net de la France vis-à-vis du budget de l'UE.",
-      "figure": ""
+      "figure": "",
+      "verifie_le": "2026-12-02",
+      "fiabilite": "non vérifié"
     },
     {
       "id": "senat-aee-plf2026",
@@ -329,7 +364,9 @@
       "feeds": "Fiche organisations internationales, contributions obligatoires.",
       "figure": "Action 4 du programme 105 en 2026 : 602,9 M€, dont 205,4 M€ d'opérations de paix et 397,5 M€ de contributions (277 M€ ONU et agences). À relire dans le PDF avant publication.",
       "verified": true,
-      "unverified_reason": ""
+      "unverified_reason": "",
+      "verifie_le": "2026-12-02",
+      "fiabilite": "vérifié"
     },
     {
       "id": "chiffrespublics",
@@ -352,7 +389,9 @@
       "feeds": "Repères et fourchettes, toujours recoupés avec une source primaire.",
       "figure": "Retours UE environ 16,5 Md€ dont PAC environ 9,5 Md€, solde net 2026 environ −7,9 Md€ (à recouper). Ukraine : fourchette 6,2 à 27,2 Md€ selon le périmètre.",
       "verified": true,
-      "unverified_reason": ""
+      "unverified_reason": "",
+      "verifie_le": "2026-12-02",
+      "fiabilite": "vérifié"
     },
     {
       "id": "sipri",
@@ -374,7 +413,9 @@
       "feeds": "Comparaison internationale des dépenses de défense.",
       "figure": "France 2025 : 68,0 Md$ US, 2,0 % du PIB (SIPRI, avril 2026).",
       "verified": true,
-      "unverified_reason": ""
+      "unverified_reason": "",
+      "verifie_le": "2026-12-02",
+      "fiabilite": "vérifié"
     },
     {
       "id": "otan-depenses",
@@ -397,7 +438,9 @@
       "verified": false,
       "unverified_reason": "Le PDF a répondu 200 mais sa taille n'a pas été lue ; le chiffre 2025 vient de la recherche web.",
       "feeds": "Comparaison OTAN, objectif de 2 % du PIB.",
-      "figure": "France 2025e : 61 780 M€, 2,05 % du PIB (à relire dans le PDF)."
+      "figure": "France 2025e : 61 780 M€, 2,05 % du PIB (à relire dans le PDF).",
+      "verifie_le": "2026-12-02",
+      "fiabilite": "non vérifié"
     },
     {
       "id": "ccomptes-defense",
@@ -419,7 +462,9 @@
       "verified": false,
       "unverified_reason": "Connexion sécurisée impossible depuis la boîte. Chiffres relevés par la recherche web, PDF non ouvert.",
       "feeds": "Exécution réelle de la défense, OPEX, Ukraine au sens budgétaire.",
-      "figure": "50,5 Md€ de CP hors pensions en 2025 ; OPEX-MISSINT 954,1 M€ (1 212,3 M€ en 2024) ; Ukraine 593 M€ ; flanc OTAN 342 M€ (à relire)."
+      "figure": "50,5 Md€ de CP hors pensions en 2025 ; OPEX-MISSINT 954,1 M€ (1 212,3 M€ en 2024) ; Ukraine 593 M€ ; flanc OTAN 342 M€ (à relire).",
+      "verifie_le": "2026-12-02",
+      "fiabilite": "non vérifié"
     },
     {
       "id": "eurostat-cofog",
@@ -443,7 +488,9 @@
       "feeds": "Vue d'ensemble APU, comparaison européenne, total défense au sens des comptes nationaux.",
       "figure": "Défense (COFOG GF02) France 2024 : 54 199,0 M€.",
       "verified": true,
-      "unverified_reason": ""
+      "unverified_reason": "",
+      "verifie_le": "2026-12-02",
+      "fiabilite": "vérifié"
     },
     {
       "id": "kiel-ukraine",
@@ -463,9 +510,11 @@
       "ease": 3,
       "test": "200 sur la page.",
       "feeds": "Fiche Ukraine, comparaison internationale.",
-      "figure": "France jusqu'à août 2026 : 6,23 Md€ militaire, 7,91 Md€ bilatéral (chiffres de la page, à relire).",
+      "figure": "France, fin août 2026 (31e édition) : 6,23 Md€ militaire, 7,91 Md€ bilatéral ; 27,16 Md€ en ajoutant 19,3 Md€ de part de l'aide UE attribuée à la France par l'institut. Chiffres relus dans le CSV de Chiffres publics.",
       "verified": true,
-      "unverified_reason": ""
+      "unverified_reason": "",
+      "fiabilite": "vérifié",
+      "verifie_le": "2026-12-02"
     },
     {
       "id": "drees-pdf",
@@ -487,7 +536,9 @@
       "feeds": "Total de la dépense de santé, part des financeurs.",
       "figure": "Dépense courante de santé au sens international 2025 : 353,2 Md€ (11,8 % du PIB), dont 256,5 Md€ de consommation de soins et biens médicaux.",
       "verified": true,
-      "unverified_reason": ""
+      "unverified_reason": "",
+      "verifie_le": "2026-12-02",
+      "fiabilite": "vérifié"
     },
     {
       "id": "data-drees",
@@ -509,7 +560,9 @@
       "feeds": "Séries détaillées de la santé, complément du PDF DREES.",
       "figure": "",
       "verified": true,
-      "unverified_reason": ""
+      "unverified_reason": "",
+      "verifie_le": "2026-12-02",
+      "fiabilite": "vérifié"
     },
     {
       "id": "data-ameli",
@@ -531,7 +584,9 @@
       "feeds": "Détail des dépenses d'assurance maladie par pathologie.",
       "figure": "",
       "verified": true,
-      "unverified_reason": ""
+      "unverified_reason": "",
+      "verifie_le": "2026-12-02",
+      "fiabilite": "vérifié"
     },
     {
       "id": "secu-site",
@@ -553,7 +608,9 @@
       "verified": false,
       "unverified_reason": "Les annexes chiffrées n'ont pas été téléchargées ; seule la page d'accueil a été ouverte.",
       "feeds": "ONDAM voté et exécuté, comptes des régimes.",
-      "figure": "ONDAM 2026 : 274,4 Md€ (loi n° 2025-1403) ; PLFSS 2027 le rectifie à 273,3 Md€ (chiffres de recherche web, à relire dans la loi)."
+      "figure": "ONDAM 2026 : 274,4 Md€ (loi n° 2025-1403) ; PLFSS 2027 le rectifie à 273,3 Md€ (chiffres de recherche web, à relire dans la loi).",
+      "verifie_le": "2026-12-02",
+      "fiabilite": "non vérifié"
     },
     {
       "id": "ccomptes-ralfss",
@@ -575,7 +632,9 @@
       "verified": false,
       "unverified_reason": "PDF non ouvert (TLS). Chiffres du Ségur relevés par la recherche web.",
       "feeds": "Investissements hospitaliers, exécution de l'ONDAM.",
-      "figure": "Ségur : 6,5 Md€ d'aide, 3,3 Md€ décaissés de 2021 à 2024 (à relire)."
+      "figure": "Ségur : 6,5 Md€ d'aide, 3,3 Md€ décaissés de 2021 à 2024 (à relire).",
+      "verifie_le": "2026-12-02",
+      "fiabilite": "non vérifié"
     },
     {
       "id": "atih-scansante",
@@ -597,7 +656,9 @@
       "verified": false,
       "unverified_reason": "ScanSanté bloqué aux robots ; pas de jeu open data trouvé à l'URL essayée.",
       "feeds": "Détail hospitalier par établissement, une fois les fichiers récupérés à la main.",
-      "figure": ""
+      "figure": "",
+      "verifie_le": "2026-12-02",
+      "fiabilite": "non vérifié"
     },
     {
       "id": "anap-hospidiag",
@@ -619,7 +680,9 @@
       "verified": false,
       "unverified_reason": "Hospidiag bloqué aux robots ; aucun fichier n'a été téléchargé.",
       "feeds": "Indicateurs de gestion hospitalière, en complément de l'ATIH.",
-      "figure": ""
+      "figure": "",
+      "verifie_le": "2026-12-02",
+      "fiabilite": "non vérifié"
     },
     {
       "id": "decp",
@@ -641,7 +704,9 @@
       "feeds": "Qui vend quoi à l'État et aux collectivités, par fournisseur.",
       "figure": "Fichier consolidé de 1,06 Go au moment du test.",
       "verified": true,
-      "unverified_reason": ""
+      "unverified_reason": "",
+      "verifie_le": "2026-12-02",
+      "fiabilite": "vérifié"
     },
     {
       "id": "decp-info",
@@ -663,7 +728,9 @@
       "feeds": "Exploration manuelle des marchés, complément du fichier brut.",
       "figure": "",
       "verified": true,
-      "unverified_reason": ""
+      "unverified_reason": "",
+      "verifie_le": "2026-12-02",
+      "fiabilite": "vérifié"
     },
     {
       "id": "boamp",
@@ -685,7 +752,9 @@
       "feeds": "Avis de marchés, à croiser avec les DECP (attributions).",
       "figure": "1 732 425 avis depuis 2015.",
       "verified": true,
-      "unverified_reason": ""
+      "unverified_reason": "",
+      "verifie_le": "2026-12-02",
+      "fiabilite": "vérifié"
     },
     {
       "id": "ted",
@@ -707,7 +776,9 @@
       "feeds": "Marchés européens des acheteurs français, complément du BOAMP.",
       "figure": "952 156 avis d'acheteurs français.",
       "verified": true,
-      "unverified_reason": ""
+      "unverified_reason": "",
+      "verifie_le": "2026-12-02",
+      "fiabilite": "vérifié"
     },
     {
       "id": "oecp",
@@ -729,7 +800,9 @@
       "verified": false,
       "unverified_reason": "Page bloquée aux robots (403) ; aucun rapport n'a été téléchargé.",
       "feeds": "Chiffres agrégés du poids de la commande publique.",
-      "figure": ""
+      "figure": "",
+      "verifie_le": "2026-12-02",
+      "fiabilite": "non vérifié"
     },
     {
       "id": "jaune-asso-pdf",
@@ -751,7 +824,9 @@
       "feeds": "Total des subventions aux associations, détail par programme.",
       "figure": "8,947 Md€ de subventions en 2025 (94 808 versements) ; 10,504 Md€ tous flux confondus.",
       "verified": true,
-      "unverified_reason": ""
+      "unverified_reason": "",
+      "verifie_le": "2026-12-02",
+      "fiabilite": "vérifié"
     },
     {
       "id": "jaune-asso-data",
@@ -773,7 +848,9 @@
       "feeds": "Tableau réutilisable des subventions, en attendant l'édition 2027.",
       "figure": "",
       "verified": true,
-      "unverified_reason": ""
+      "unverified_reason": "",
+      "verifie_le": "2026-12-02",
+      "fiabilite": "vérifié"
     },
     {
       "id": "cp-asso",
@@ -795,7 +872,9 @@
       "feeds": "Repère de lecture, à recouper avec le PDF du jaune.",
       "figure": "",
       "verified": true,
-      "unverified_reason": ""
+      "unverified_reason": "",
+      "verifie_le": "2026-12-02",
+      "fiabilite": "vérifié"
     },
     {
       "id": "data-subvention",
@@ -817,7 +896,9 @@
       "verified": false,
       "unverified_reason": "API réservée aux administrations ; aucun enregistrement n'a pu être lu.",
       "feeds": "Détail par association, inaccessible au site grand public sans ouverture des données.",
-      "figure": ""
+      "figure": "",
+      "verifie_le": "2026-12-02",
+      "fiabilite": "non vérifié"
     },
     {
       "id": "rna",
@@ -839,7 +920,9 @@
       "feeds": "Référentiel des associations, jointure avec les subventions.",
       "figure": "",
       "verified": true,
-      "unverified_reason": ""
+      "unverified_reason": "",
+      "verifie_le": "2026-12-02",
+      "fiabilite": "vérifié"
     },
     {
       "id": "senat-aides-entreprises",
@@ -861,7 +944,9 @@
       "feeds": "Fourchette des aides aux entreprises, définition des périmètres.",
       "figure": "211 Md€ au sens large en 2023, dont 108 Md€ au sens strict.",
       "verified": true,
-      "unverified_reason": ""
+      "unverified_reason": "",
+      "verifie_le": "2026-12-02",
+      "fiabilite": "vérifié"
     },
     {
       "id": "vie-publique-aides",
@@ -883,7 +968,9 @@
       "feeds": "Repère de lecture, à recouper avec le rapport du Sénat et Bercy.",
       "figure": "",
       "verified": true,
-      "unverified_reason": ""
+      "unverified_reason": "",
+      "verifie_le": "2026-12-02",
+      "fiabilite": "vérifié"
     },
     {
       "id": "tresor-aides-pdf",
@@ -905,7 +992,9 @@
       "verified": false,
       "unverified_reason": "Le PDF a été téléchargé (200) mais son contenu n'a pas été relu ici.",
       "feeds": "Chiffres « socle » et « sens large » de Bercy, une fois le document relu.",
-      "figure": "Bercy 2024, d'après la recherche web : 59,8 Md€ (socle) et 166,1 Md€ (sens large), à relire dans le PDF."
+      "figure": "Bercy 2024, d'après la recherche web : 59,8 Md€ (socle) et 166,1 Md€ (sens large), à relire dans le PDF.",
+      "verifie_le": "2026-12-02",
+      "fiabilite": "non vérifié"
     },
     {
       "id": "aides-minimis",
@@ -927,7 +1016,9 @@
       "feeds": "Détail d'une partie seulement des aides aux entreprises, loin du total.",
       "figure": "26 328 enregistrements au 2 décembre 2026.",
       "verified": true,
-      "unverified_reason": ""
+      "unverified_reason": "",
+      "verifie_le": "2026-12-02",
+      "fiabilite": "vérifié"
     },
     {
       "id": "voies-moyens-t2",
@@ -949,7 +1040,9 @@
       "feeds": "Liste et coût des niches fiscales.",
       "figure": "",
       "verified": true,
-      "unverified_reason": ""
+      "unverified_reason": "",
+      "verifie_le": "2026-12-02",
+      "fiabilite": "vérifié"
     },
     {
       "id": "fipeco-niches",
@@ -971,7 +1064,9 @@
       "feeds": "Lecture des totaux et du changement de méthode TVA.",
       "figure": "PLF 2027 : 459 niches, dont 403 chiffrées. Coût 105,6 Md€ en 2025 (ancienne méthode) et 91,7 Md€ avec la nouvelle méthode de calcul de la TVA.",
       "verified": true,
-      "unverified_reason": ""
+      "unverified_reason": "",
+      "verifie_le": "2026-12-02",
+      "fiabilite": "vérifié"
     },
     {
       "id": "niches-plf2023-data",
@@ -993,7 +1088,9 @@
       "feeds": "Structure de la liste, pas les montants 2025-2027.",
       "figure": "",
       "verified": true,
-      "unverified_reason": ""
+      "unverified_reason": "",
+      "verifie_le": "2026-12-02",
+      "fiabilite": "vérifié"
     },
     {
       "id": "aft",
@@ -1015,7 +1112,9 @@
       "verified": false,
       "unverified_reason": "AFT refuse les outils automatiques (403).",
       "feeds": "Encours et détenteurs de la dette de l'État.",
-      "figure": "Encours au 30 septembre 2026 : 2 921,147 Md€ (recherche web, à relire sur le site de l'AFT)."
+      "figure": "Encours au 30 septembre 2026 : 2 921,147 Md€ (recherche web, à relire sur le site de l'AFT).",
+      "verifie_le": "2026-12-02",
+      "fiabilite": "non vérifié"
     },
     {
       "id": "ccomptes-dette",
@@ -1037,7 +1136,9 @@
       "feeds": "Exécution de la charge de la dette, écart au voté.",
       "figure": "",
       "verified": true,
-      "unverified_reason": ""
+      "unverified_reason": "",
+      "verifie_le": "2026-12-02",
+      "fiabilite": "vérifié"
     },
     {
       "id": "ofgl",
@@ -1059,7 +1160,9 @@
       "feeds": "Dépenses des collectivités, par collectivité et par habitant.",
       "figure": "88 417 lignes dans la seule base des départements.",
       "verified": true,
-      "unverified_reason": ""
+      "unverified_reason": "",
+      "verifie_le": "2026-12-02",
+      "fiabilite": "vérifié"
     },
     {
       "id": "dgcl",
@@ -1081,7 +1184,9 @@
       "verified": false,
       "unverified_reason": "La page d'accueil répond 200, aucun fichier n'a été téléchargé ni relu.",
       "feeds": "Dotations et fiscalité locale, complément de l'OFGL.",
-      "figure": ""
+      "figure": "",
+      "verifie_le": "2026-12-02",
+      "fiabilite": "non vérifié"
     },
     {
       "id": "operateurs-plf2027",
@@ -1103,7 +1208,9 @@
       "feeds": "Budgets des universités, agences et autres opérateurs.",
       "figure": "",
       "verified": true,
-      "unverified_reason": ""
+      "unverified_reason": "",
+      "verifie_le": "2026-12-02",
+      "fiabilite": "vérifié"
     },
     {
       "id": "insee-apu",
@@ -1126,7 +1233,9 @@
       "feeds": "Vue « tout l'argent public », totaux par administration et par fonction.",
       "figure": "APU 2024 : 1 672 Md€, soit 57,0 % du PIB (Insee Première n° 2093). Collectivités 322 Md€, opérateurs 122 Md€ (2024).",
       "verified": true,
-      "unverified_reason": ""
+      "unverified_reason": "",
+      "verifie_le": "2026-12-02",
+      "fiabilite": "vérifié"
     },
     {
       "id": "france2030-bilan",
@@ -1148,7 +1257,9 @@
       "verified": false,
       "unverified_reason": "Page bloquée aux robots (403).",
       "feeds": "Suivi d'exécution de France 2030.",
-      "figure": "T1 2026, d'après la recherche web : enveloppe 54 Md€, 42 Md€ engagés, 18,1 Md€ décaissés, 9 410 projets, 11 580 bénéficiaires."
+      "figure": "T1 2026, d'après la recherche web : enveloppe 54 Md€, 42 Md€ engagés, 18,1 Md€ décaissés, 9 410 projets, 11 580 bénéficiaires.",
+      "verifie_le": "2026-12-02",
+      "fiabilite": "non vérifié"
     },
     {
       "id": "france2030-laureats",
@@ -1170,7 +1281,9 @@
       "verified": false,
       "unverified_reason": "Page bloquée aux robots (403).",
       "feeds": "Liste des bénéficiaires de France 2030, une fois récupérée à la main.",
-      "figure": ""
+      "figure": "",
+      "verifie_le": "2026-12-02",
+      "fiabilite": "non vérifié"
     },
     {
       "id": "budget-gouv",
@@ -1192,7 +1305,9 @@
       "feeds": "Point d'entrée vers les jaunes et les documents de politique transversale.",
       "figure": "",
       "verified": true,
-      "unverified_reason": ""
+      "unverified_reason": "",
+      "verifie_le": "2026-12-02",
+      "fiabilite": "vérifié"
     },
     {
       "id": "data-economie",
@@ -1214,7 +1329,9 @@
       "feeds": "Source officielle privilégiée pour le budget de l'État, quand le jeu de l'année est publié.",
       "figure": "",
       "verified": true,
-      "unverified_reason": ""
+      "unverified_reason": "",
+      "verifie_le": "2026-12-02",
+      "fiabilite": "vérifié"
     },
     {
       "id": "data-gouv-api",
@@ -1237,7 +1354,9 @@
       "feeds": "Découverte de nouveaux jeux, téléchargement des DECP et du RNA.",
       "figure": "",
       "verified": true,
-      "unverified_reason": ""
+      "unverified_reason": "",
+      "verifie_le": "2026-12-02",
+      "fiabilite": "vérifié"
     },
     {
       "id": "cor",
@@ -1260,7 +1379,9 @@
       "verified": false,
       "unverified_reason": "Page d'accueil seulement ; aucun rapport n'a été téléchargé.",
       "feeds": "Explications et projections du poste retraites.",
-      "figure": ""
+      "figure": "",
+      "verifie_le": "2026-12-02",
+      "fiabilite": "non vérifié"
     },
     {
       "id": "chaqueeuro",
@@ -1282,7 +1403,9 @@
       "feeds": "Inspiration d'interface, pas une source de chiffres à reprendre tels quels.",
       "figure": "",
       "verified": true,
-      "unverified_reason": ""
+      "unverified_reason": "",
+      "verifie_le": "2026-12-02",
+      "fiabilite": "vérifié"
     },
     {
       "id": "data-an",
@@ -1304,7 +1427,9 @@
       "feeds": "Piste pour combler les trous : questions écrites, rapports.",
       "figure": "",
       "verified": true,
-      "unverified_reason": ""
+      "unverified_reason": "",
+      "verifie_le": "2026-12-02",
+      "fiabilite": "vérifié"
     },
     {
       "id": "data-senat",
@@ -1326,7 +1451,9 @@
       "feeds": "Piste pour combler les trous : questions écrites, rapports.",
       "figure": "",
       "verified": true,
-      "unverified_reason": ""
+      "unverified_reason": "",
+      "verifie_le": "2026-12-02",
+      "fiabilite": "vérifié"
     },
     {
       "id": "cada",
@@ -1348,7 +1475,889 @@
       "feeds": "Piste pour ouvrir les trous : Chorus par fournisseur, tableur des niches, détail des subventions.",
       "figure": "Les délais et conditions sont à relire sur cada.fr avant d'écrire.",
       "verified": true,
-      "unverified_reason": ""
+      "unverified_reason": "",
+      "verifie_le": "2026-12-02",
+      "fiabilite": "vérifié"
+    },
+    {
+      "id": "ocde-dac1",
+      "name": "OCDE, APD de la France par canal et par type (DAC1)",
+      "categories": [
+        "apd",
+        "oi"
+      ],
+      "url": "https://sdmx.oecd.org/public/rest/data/OECD.DCD.FSD,DSD_DAC1@DF_DAC1,1.8/FRA......?startPeriod=2024&endPeriod=2024&format=csvfilewithlabels",
+      "scope": "Totaux France : bilatéral, multilatéral par famille (UE, IDA, ONU, banques régionales), réfugiés en France, étudiants (écolage), dette, aide budgétaire, frais administratifs, instruments du secteur privé. Seul jeu OCDE disponible en euros.",
+      "api": true,
+      "api_detail": "SDMX REST sans clé. Clé à 7 dimensions, FRA en premier. Unité « National currency » = euros.",
+      "api_example": "curl -sS \"https://sdmx.oecd.org/public/rest/data/OECD.DCD.FSD,DSD_DAC1@DF_DAC1,1.8/FRA......?startPeriod=2020&endPeriod=2024&format=csvfilewithlabels\"",
+      "format": "CSV, JSON, XML",
+      "licence": "Conditions d'utilisation de l'OCDE, à lire avant réutilisation",
+      "history": "Testé de 2020 à 2024",
+      "update": "Préliminaire en avril, définitif en fin d'année",
+      "ease": 5,
+      "test": "200, CSV de 316 Ko pour 2024. Extraction 2020-2024 dans data/raw/dac1_5y.csv.",
+      "verified": true,
+      "unverified_reason": "",
+      "feeds": "Graphique « aide par canal » et data/aide-par-pays.json (rubrique canaux).",
+      "figure": "APD nette 2024 : 13 937 M€ (15 074 M$), dont bilatéral 7 755 M€ et multilatéral 6 183 M€ ; institutions UE 3 533 M€ ; réfugiés en France 1 135 M€ ; étudiants 1 020 M€ dont écolage 827 M€ ; dette 94 M€.",
+      "montant": "13 937 M€",
+      "annee": "2024",
+      "nature": "dons, prêts, annulations, coûts imputés",
+      "mesure": "versements nets",
+      "par_pays": "non",
+      "fiabilite": "vérifié",
+      "verifie_le": "2026-12-02"
+    },
+    {
+      "id": "ocde-dac3a",
+      "name": "OCDE, engagements d'APD par pays (DAC3A)",
+      "categories": [
+        "apd"
+      ],
+      "url": "https://sdmx.oecd.org/public/rest/data/OECD.DCD.FSD,DSD_DAC2@DF_DAC3A,1.7/FRA.ALLR..USD.V?startPeriod=2024&endPeriod=2024&format=csvfilewithlabels",
+      "scope": "Engagements (promesses de l'année) par pays receveur : APD engagée, dons, prêts, coopération technique, souscriptions au capital.",
+      "api": true,
+      "api_detail": "SDMX REST sans clé. Mesures 305 (APD), 301 (dons), 304 (prêts), 306 (coopération technique), 310 (capital). Dollars seulement.",
+      "api_example": "curl -sS \"https://sdmx.oecd.org/public/rest/data/OECD.DCD.FSD,DSD_DAC2@DF_DAC3A,1.7/FRA..305.USD.V?startPeriod=2020&endPeriod=2024&format=csvfilewithlabels\"",
+      "format": "CSV, JSON, XML",
+      "licence": "Conditions d'utilisation de l'OCDE, à lire avant réutilisation",
+      "history": "Testé de 2020 à 2024",
+      "update": "Fin d'année",
+      "ease": 5,
+      "test": "200. Extractions mesures 305 et 304 dans data/raw/.",
+      "verified": true,
+      "unverified_reason": "",
+      "feeds": "Colonnes « engagements » de data/aide-par-pays.json.",
+      "figure": "Engagements d'APD 2024, tous receveurs : 18 506 M$, dont dons 13 384 M$ et prêts 5 031 M$.",
+      "montant": "18 506 M$",
+      "annee": "2024",
+      "nature": "dons et prêts",
+      "mesure": "engagements",
+      "par_pays": "oui",
+      "fiabilite": "vérifié",
+      "verifie_le": "2026-12-02"
+    },
+    {
+      "id": "afd-concours",
+      "name": "AFD, concours signés par pays et par produit (open data)",
+      "categories": [
+        "apd",
+        "dette-ext"
+      ],
+      "url": "https://opendata.afd.fr/api/explore/v2.1/catalog/datasets/les-concours-de-l-afd/records?limit=1",
+      "scope": "Chaque financement signé par l'AFD : pays, prêt ou subvention, montant, année de signature, fonds délégués (UE ou autres bailleurs).",
+      "api": true,
+      "api_detail": "Opendatasoft v2.1 sans clé. Agrégation possible : select=sum(...), group_by, where=year(annee_signature)=2024.",
+      "api_example": "curl -sSG \"https://opendata.afd.fr/api/explore/v2.1/catalog/datasets/les-concours-de-l-afd/records\" --data-urlencode \"select=groupe_de_produit,sum(sum_transaction_value_text) as total\" --data-urlencode \"where=year(annee_signature)=2024\" --data-urlencode \"group_by=groupe_de_produit\"",
+      "format": "JSON, CSV",
+      "licence": "Licence Ouverte",
+      "history": "Signatures 2016 à 2026 (années complètes à partir de 2019)",
+      "update": "Régulière",
+      "ease": 5,
+      "test": "200. Agrégats 2024 enregistrés dans data/afd-concours-2024.json.",
+      "verified": true,
+      "unverified_reason": "Inclut des prêts non concessionnels (Brésil, Mexique, Afrique du Sud), hors APD, et de l'argent délégué par l'UE. Ne pas additionner à l'APD.",
+      "feeds": "data/afd-concours-2024.json ; prêts contre subventions de l'AFD par pays.",
+      "figure": "Signatures 2024 : 7 485 M (prêts 6 113, subventions 1 372, dont 345 de fonds délégués). Devise non précisée par le jeu, vraisemblablement euros.",
+      "montant": "7 485 M (devise non précisée)",
+      "annee": "2024",
+      "nature": "prêts et subventions",
+      "mesure": "engagements signés",
+      "par_pays": "oui",
+      "fiabilite": "partiel",
+      "verifie_le": "2026-12-02"
+    },
+    {
+      "id": "dpt-developpement-2026",
+      "name": "Document de politique transversale 2026 « Politique française en faveur du développement »",
+      "categories": [
+        "apd"
+      ],
+      "url": "https://www.assemblee-nationale.fr/dyn/contenu/visualisation/1090070/file/1-DPT2026_Developpement.pdf",
+      "scope": "Le « jaune » de l'APD : tous les programmes qui y contribuent (P110, P209, P365, P384, P851, P853, écolage, réfugiés), prévisions d'APD, ventilation géographique.",
+      "api": false,
+      "api_detail": "",
+      "api_example": "",
+      "format": "PDF",
+      "licence": "Documents parlementaires publics (réutilisation libre avec mention de la source)",
+      "history": "Un document par loi de finances",
+      "update": "Annuelle, en octobre",
+      "ease": 2,
+      "test": "200, PDF de 2,4 Mo.",
+      "verified": true,
+      "unverified_reason": "",
+      "feeds": "Docs aides-internationales.md ; contrôle des chiffres budgétaires.",
+      "figure": "Non relu en détail : à extraire (tableaux par programme).",
+      "montant": "",
+      "annee": "",
+      "nature": "tous",
+      "mesure": "crédits votés et prévisions d'APD",
+      "par_pays": "partiel",
+      "fiabilite": "partiel",
+      "verifie_le": "2026-12-02"
+    },
+    {
+      "id": "pap-2026-prets-etats",
+      "name": "PAP 2026, compte de concours financiers « Prêts à des États étrangers » (P851, P853)",
+      "categories": [
+        "dette-ext",
+        "apd"
+      ],
+      "url": "https://www.assemblee-nationale.fr/dyn/contenu/visualisation/1088092/file/PAP2026_CS_CCF_Prets_Etats_etrangers_ZE.pdf",
+      "scope": "Prêts du Trésor à des États étrangers (P851, liés aux exportations françaises), prêts à l'AFD (P853), prêts exceptionnels (Ukraine, Moldavie en 2022).",
+      "api": false,
+      "api_detail": "",
+      "api_example": "",
+      "format": "PDF",
+      "licence": "Documents parlementaires publics (réutilisation libre avec mention de la source)",
+      "history": "Un PAP par an",
+      "update": "Annuelle",
+      "ease": 2,
+      "test": "200, PDF de 512 Ko. Montants P851 relus dans le texte.",
+      "verified": true,
+      "unverified_reason": "",
+      "feeds": "Graphique budget de l'État (hors budget général) ; docs aides-internationales.md.",
+      "figure": "P851, LFI 2026 : 600 M€ d'autorisations d'engagement, 828,6 M€ de crédits de paiement. P853 : 100 M€ de crédits de paiement (source Sénat, non relu dans ce PDF).",
+      "montant": "828,6 M€ (P851, CP)",
+      "annee": "2026",
+      "nature": "prêts",
+      "mesure": "crédits votés",
+      "par_pays": "non",
+      "fiabilite": "vérifié",
+      "verifie_le": "2026-12-02"
+    },
+    {
+      "id": "pap-2026-p384-fsd",
+      "name": "PAP 2026, programme 384 (Fonds de solidarité pour le développement)",
+      "categories": [
+        "apd",
+        "intl"
+      ],
+      "url": "https://www.budget.gouv.fr/documentation/file-download/28175",
+      "scope": "Le FSD, alimenté historiquement par la taxe sur les billets d'avion et la taxe sur les transactions financières, budgétisé dans le programme 384 depuis 2025 : Fonds vert, Fonds mondial, Gavi, Unitaid, IFFIm.",
+      "api": false,
+      "api_detail": "",
+      "api_example": "",
+      "format": "PDF",
+      "licence": "Licence Ouverte",
+      "history": "Depuis 2025",
+      "update": "Annuelle",
+      "ease": 1,
+      "test": "200 mais page anti-robot de 212 octets (Incapsula) : PDF non récupéré par curl.",
+      "verified": false,
+      "unverified_reason": "Lien bloqué par l'anti-robot ; chiffres repris d'une recherche web et du rapport du Sénat.",
+      "feeds": "Docs aides-internationales.md.",
+      "figure": "738 M€ en 2026 (MEAE 487 M€, Trésor 251 M€ dont Fonds vert 141,8 M€).",
+      "montant": "738 M€",
+      "annee": "2026",
+      "nature": "contributions (dons)",
+      "mesure": "crédits votés",
+      "par_pays": "non",
+      "fiabilite": "non vérifié",
+      "verifie_le": "2026-12-02"
+    },
+    {
+      "id": "ccomptes-neb-apd-2026",
+      "name": "Cour des comptes, note d'exécution budgétaire 2026 « Aide publique au développement »",
+      "categories": [
+        "apd"
+      ],
+      "url": "https://www.ccomptes.fr/sites/default/files/2026-04/NEB-2026-Aide-publique-au-developpement.pdf",
+      "scope": "Exécution réelle des programmes 110, 209 et 365 (et FSD) : écarts entre crédits votés et dépensés.",
+      "api": false,
+      "api_detail": "",
+      "api_example": "",
+      "format": "PDF",
+      "licence": "Licence Ouverte",
+      "history": "Une note par exercice",
+      "update": "Avril",
+      "ease": 1,
+      "test": "Échec curl : connexion coupée (même blocage TLS que les autres pages ccomptes.fr).",
+      "verified": false,
+      "unverified_reason": "Site injoignable par curl depuis la machine ; à ouvrir au navigateur.",
+      "feeds": "Docs aides-internationales.md (exécution).",
+      "figure": "",
+      "montant": "",
+      "annee": "",
+      "nature": "tous",
+      "mesure": "exécution (CP consommés)",
+      "par_pays": "non",
+      "fiabilite": "non vérifié",
+      "verifie_le": "2026-12-02"
+    },
+    {
+      "id": "an-rapport-apd-plf2026",
+      "name": "Assemblée nationale, rapport spécial APD du PLF 2026 (commission des finances)",
+      "categories": [
+        "apd",
+        "intl"
+      ],
+      "url": "https://www.assemblee-nationale.fr/dyn/17/rapports/cion_fin/l17b1996-tiii-a4_rapport-fond.pdf",
+      "scope": "Crédits des programmes 110, 209 et 365 ; Fonds d'urgence humanitaire et de stabilisation (FUHS) ; aide alimentaire programmée ; prêts AFD.",
+      "api": false,
+      "api_detail": "",
+      "api_example": "",
+      "format": "PDF",
+      "licence": "Documents parlementaires publics (réutilisation libre avec mention de la source)",
+      "history": "Un rapport par PLF",
+      "update": "Octobre-novembre",
+      "ease": 2,
+      "test": "200, PDF de 1 Mo. Tableau FUHS et aide alimentaire relus.",
+      "verified": true,
+      "unverified_reason": "",
+      "feeds": "Bloc « humanitaire » de la vue internationale.",
+      "figure": "FUHS : 194 M€ prévus en 2026 (tableau d'évolution) ; aide alimentaire programmée : 50 M€.",
+      "montant": "194 M€ (FUHS)",
+      "annee": "2026",
+      "nature": "dons",
+      "mesure": "crédits votés",
+      "par_pays": "non",
+      "fiabilite": "vérifié",
+      "verifie_le": "2026-12-02"
+    },
+    {
+      "id": "suivipublic-apd-2026",
+      "name": "SuiviPublic, mission « Aide publique au développement » 2026",
+      "categories": [
+        "apd"
+      ],
+      "url": "https://suivipublic.fr/budget/2026/missions/AD",
+      "scope": "Lecture des crédits de la mission par programme, source secondaire.",
+      "api": false,
+      "api_detail": "",
+      "api_example": "",
+      "format": "HTML",
+      "licence": "Non précisée",
+      "history": "2026",
+      "update": "Non précisée",
+      "ease": 3,
+      "test": "200, page HTML de 109 Ko.",
+      "verified": true,
+      "unverified_reason": "Source secondaire non officielle : vérifier dans le PAP.",
+      "feeds": "Contrôle croisé seulement.",
+      "figure": "",
+      "montant": "",
+      "annee": "",
+      "nature": "tous",
+      "mesure": "crédits votés",
+      "par_pays": "non",
+      "fiabilite": "partiel",
+      "verifie_le": "2026-12-02"
+    },
+    {
+      "id": "an-qe-4277-dette",
+      "name": "Assemblée nationale, question écrite 4277 : annulations de dette (Club de Paris, PPTE, C2D)",
+      "categories": [
+        "dette-ext"
+      ],
+      "url": "https://questions.assemblee-nationale.fr/q17/17-4277QE.htm",
+      "scope": "Bilan officiel des annulations de dette accordées par la France depuis 1989 et des contrats de désendettement et de développement (C2D).",
+      "api": false,
+      "api_detail": "",
+      "api_example": "",
+      "format": "HTML",
+      "licence": "Documents parlementaires publics (réutilisation libre avec mention de la source)",
+      "history": "Réponse publiée le 17 juin 2025",
+      "update": "Ponctuelle",
+      "ease": 3,
+      "test": "200, page HTML de 96 Ko.",
+      "verified": true,
+      "unverified_reason": "",
+      "feeds": "Bloc « dette » ; docs aides-internationales.md.",
+      "figure": "Annulations multilatérales (Club de Paris, PPTE) depuis 1989 : 17,6 Md€, dont 589 M€ de 2017 à 2024. C2D et annulations bilatérales additionnelles : 5,7 Md€ (Côte d'Ivoire 2,8 Md€, Cameroun 945 M€, Congo 818 M€). Pas de nouveau C2D en 2025.",
+      "montant": "17,6 Md€ + 5,7 Md€",
+      "annee": "cumul 1989-2024",
+      "nature": "annulations",
+      "mesure": "cumul annulé",
+      "par_pays": "partiel",
+      "fiabilite": "vérifié",
+      "verifie_le": "2026-12-02"
+    },
+    {
+      "id": "club-de-paris",
+      "name": "Club de Paris, rapports annuels",
+      "categories": [
+        "dette-ext"
+      ],
+      "url": "https://clubdeparis.org/sites/clubdeparis/accueil/donnees-publications/rapports-annuels.html",
+      "scope": "Traitements de dette souveraine décidés par les créanciers publics, encours par pays débiteur (tous créanciers confondus).",
+      "api": false,
+      "api_detail": "",
+      "api_example": "",
+      "format": "PDF",
+      "licence": "Non précisée",
+      "history": "Rapports annuels depuis les années 2000",
+      "update": "Annuelle",
+      "ease": 2,
+      "test": "200 (page des rapports). Rapport 2025 hébergé par le Trésor : 200, PDF de 6,4 Mo.",
+      "verified": true,
+      "unverified_reason": "Part française des créances non relue dans le rapport.",
+      "feeds": "Docs aides-internationales.md.",
+      "figure": "",
+      "montant": "",
+      "annee": "",
+      "nature": "annulations, rééchelonnements",
+      "mesure": "traitements accordés",
+      "par_pays": "oui",
+      "fiabilite": "partiel",
+      "verifie_le": "2026-12-02"
+    },
+    {
+      "id": "an-qe-4014-algerie",
+      "name": "Assemblée nationale, question écrite 4014 : APD de la France à l'Algérie",
+      "categories": [
+        "apd"
+      ],
+      "url": "https://questions.assemblee-nationale.fr/q17/17-4014QE.htm",
+      "scope": "Montant et composition de l'APD comptée pour l'Algérie : bourses et coûts imputés des étudiants algériens en France, projets.",
+      "api": false,
+      "api_detail": "",
+      "api_example": "",
+      "format": "HTML",
+      "licence": "Documents parlementaires publics (réutilisation libre avec mention de la source)",
+      "history": "Réponse 2025",
+      "update": "Ponctuelle",
+      "ease": 3,
+      "test": "200, page HTML de 78 Ko.",
+      "verified": true,
+      "unverified_reason": "Chiffres 2024 repris de la synthèse de recherche, à relire dans la page.",
+      "feeds": "Fiche Algérie de la vue internationale.",
+      "figure": "2023 : 136 M€ d'APD, dont 128 M€ pour les étudiants algériens en France (16,1 M€ de bourses, 111,8 M€ de coûts imputés). 2024 : 140 M€, dont 132,5 M€ d'écolage ; projets en Algérie 5,3 M€.",
+      "montant": "140 M€",
+      "annee": "2024",
+      "nature": "coûts imputés (dépensés en France) et dons",
+      "mesure": "versements",
+      "par_pays": "oui",
+      "fiabilite": "partiel",
+      "verifie_le": "2026-12-02"
+    },
+    {
+      "id": "focus2030-algerie-chine",
+      "name": "Focus 2030, fiche 3 : l'APD ne finance ni l'Algérie ni la Chine",
+      "categories": [
+        "apd"
+      ],
+      "url": "https://focus2030.org/fiche-3-decryptage-dune-fake-news-non-laide-publique-au-developpement-de-la-france-ne-finance-pas-lalgerie-ni-la-chine/",
+      "scope": "Décryptage associatif des chiffres Algérie et Chine, renvoie aux données OCDE.",
+      "api": false,
+      "api_detail": "",
+      "api_example": "",
+      "format": "HTML",
+      "licence": "Non précisée",
+      "history": "Fiche récente",
+      "update": "Ponctuelle",
+      "ease": 3,
+      "test": "200.",
+      "verified": true,
+      "unverified_reason": "Source associative secondaire.",
+      "feeds": "Fiches Algérie et Chine.",
+      "figure": "",
+      "montant": "",
+      "annee": "",
+      "nature": "analyse",
+      "mesure": "versements",
+      "par_pays": "non",
+      "fiabilite": "partiel",
+      "verifie_le": "2026-12-02"
+    },
+    {
+      "id": "ambassade-algerie-apd",
+      "name": "Ambassade de France en Algérie, page APD",
+      "categories": [
+        "apd"
+      ],
+      "url": "https://dz.diplomatie.gouv.fr/fr/laide-publique-au-developpement-francaise-en-algerie",
+      "scope": "Présentation officielle de l'APD française en Algérie.",
+      "api": false,
+      "api_detail": "",
+      "api_example": "",
+      "format": "HTML",
+      "licence": "Licence Ouverte",
+      "history": "",
+      "update": "",
+      "ease": 3,
+      "test": "200, page de 31 Ko.",
+      "verified": true,
+      "unverified_reason": "Montants non relus dans la page.",
+      "feeds": "Fiche Algérie.",
+      "figure": "",
+      "montant": "",
+      "annee": "",
+      "nature": "présentation",
+      "mesure": "",
+      "par_pays": "non",
+      "fiabilite": "partiel",
+      "verifie_le": "2026-12-02"
+    },
+    {
+      "id": "chiffrespublics-ukraine",
+      "name": "Chiffres publics, estimations de l'aide à l'Ukraine (CSV)",
+      "categories": [
+        "defense"
+      ],
+      "url": "https://chiffrespublics.fr/donnees/debat-aide-a-l-ukraine.csv",
+      "scope": "Tableau des estimations publiques de l'aide française à l'Ukraine, avec ce qui est compté ou non et le lien vers la source primaire (ministère des Armées, Institut de Kiel).",
+      "api": true,
+      "api_detail": "Fichier CSV direct, séparateur point-virgule.",
+      "api_example": "curl -sS \"https://chiffrespublics.fr/donnees/debat-aide-a-l-ukraine.csv\"",
+      "format": "CSV",
+      "licence": "Non précisée",
+      "history": "Depuis 2022",
+      "update": "Ponctuelle",
+      "ease": 5,
+      "test": "200, CSV de 3,4 Ko relu.",
+      "verified": true,
+      "unverified_reason": "",
+      "feeds": "Bloc Ukraine de la vue internationale.",
+      "figure": "Militaire, ministère des Armées : 6,5 Md€ cumulés à fin 2025, dont jusqu'à 2,1 Md€ via la FEP. Kiel, fin août 2026 : 7,91 Md€ bilatéraux (militaire 6,2, humanitaire 0,9, financier 0,8) ; 27,16 Md€ en ajoutant 19,3 Md€ de part de l'aide UE attribuée à la France par l'institut.",
+      "montant": "6,5 Md€ (militaire) ; 7,91 Md€ (bilatéral Kiel)",
+      "annee": "cumul 2022-2025 / 2022-août 2026",
+      "nature": "cessions, dons, prêts, garanties",
+      "mesure": "engagements et livraisons (méthodes différentes)",
+      "par_pays": "oui",
+      "fiabilite": "vérifié",
+      "verifie_le": "2026-12-02"
+    },
+    {
+      "id": "an-avis-action-exterieure",
+      "name": "Assemblée nationale, avis Action extérieure de l'État, PLF 2026 (programme 105)",
+      "categories": [
+        "oi"
+      ],
+      "url": "https://www.assemblee-nationale.fr/dyn/17/rapports/cion_afetr/l17b1990-ti_rapport-avis.pdf",
+      "scope": "Contributions internationales obligatoires et volontaires : opérations de maintien de la paix de l'ONU, ONU et agences, OTAN (budget civil), OCDE, Facilité européenne pour la paix.",
+      "api": false,
+      "api_detail": "",
+      "api_example": "",
+      "format": "PDF",
+      "licence": "Documents parlementaires publics (réutilisation libre avec mention de la source)",
+      "history": "Un avis par PLF",
+      "update": "Octobre",
+      "ease": 2,
+      "test": "200, PDF de 1,6 Mo. Montants relus dans le texte.",
+      "verified": true,
+      "unverified_reason": "",
+      "feeds": "Bloc « organisations internationales ».",
+      "figure": "2026, action 4 du programme 105 : 205,4 M€ pour les opérations de maintien de la paix (quote-part 4,6 %, 6e contributeur) et 398 M€ de contributions (ONU et agences 277 M€, OTAN 51 M€, OCDE 24 M€). Facilité européenne pour la paix : 104 M€.",
+      "montant": "603 M€ (+104 M€ FEP)",
+      "annee": "2026",
+      "nature": "contributions obligatoires",
+      "mesure": "crédits votés",
+      "par_pays": "non",
+      "fiabilite": "vérifié",
+      "verifie_le": "2026-12-02"
+    },
+    {
+      "id": "pap-2026-action-exterieure",
+      "name": "PAP 2026, mission « Action extérieure de l'État »",
+      "categories": [
+        "oi"
+      ],
+      "url": "https://www.assemblee-nationale.fr/dyn/dyn/contenu/visualisation/1087939/file/PAP2026_BG_Action_exterieure_Etat_AA.pdf",
+      "scope": "Détail des contributions internationales par organisation (justification au premier euro du programme 105).",
+      "api": false,
+      "api_detail": "",
+      "api_example": "",
+      "format": "PDF",
+      "licence": "Documents parlementaires publics (réutilisation libre avec mention de la source)",
+      "history": "",
+      "update": "",
+      "ease": 2,
+      "test": "200, PDF de 2,1 Mo.",
+      "verified": true,
+      "unverified_reason": "",
+      "feeds": "À extraire : tableau des contributions par organisation.",
+      "figure": "Non relu en détail.",
+      "montant": "",
+      "annee": "",
+      "nature": "contributions",
+      "mesure": "crédits votés",
+      "par_pays": "non",
+      "fiabilite": "partiel",
+      "verifie_le": "2026-12-02"
+    },
+    {
+      "id": "gavi-france",
+      "name": "Gavi, profil donateur France",
+      "categories": [
+        "oi",
+        "intl"
+      ],
+      "url": "https://www.gavi.org/investing-gavi/funding/donor-profiles/france",
+      "scope": "Engagements de la France envers l'Alliance du vaccin.",
+      "api": false,
+      "api_detail": "",
+      "api_example": "",
+      "format": "HTML",
+      "licence": "Non précisée",
+      "history": "",
+      "update": "",
+      "ease": 3,
+      "test": "200, page de 194 Ko.",
+      "verified": true,
+      "unverified_reason": "Montant non relu dans la page.",
+      "feeds": "Bloc santé mondiale.",
+      "figure": "Engagement de 500 M€ pour 2026-2030 (repris de la recherche).",
+      "montant": "500 M€",
+      "annee": "2026-2030",
+      "nature": "contribution (don)",
+      "mesure": "engagement pluriannuel",
+      "par_pays": "non",
+      "fiabilite": "partiel",
+      "verifie_le": "2026-12-02"
+    },
+    {
+      "id": "an-qe-15647-fonds-mondial",
+      "name": "Assemblée nationale, question écrite 15647 : Fonds mondial",
+      "categories": [
+        "oi",
+        "intl"
+      ],
+      "url": "https://questions.assemblee-nationale.fr/q17/17-15647QE.htm",
+      "scope": "Contribution française au Fonds mondial de lutte contre le sida, la tuberculose et le paludisme.",
+      "api": false,
+      "api_detail": "",
+      "api_example": "",
+      "format": "HTML",
+      "licence": "Documents parlementaires publics (réutilisation libre avec mention de la source)",
+      "history": "",
+      "update": "",
+      "ease": 3,
+      "test": "200.",
+      "verified": true,
+      "unverified_reason": "Montant non relu dans la page.",
+      "feeds": "Bloc santé mondiale.",
+      "figure": "660 M€ pour 2026-2028 (repris de la recherche).",
+      "montant": "660 M€",
+      "annee": "2026-2028",
+      "nature": "contribution (don)",
+      "mesure": "engagement pluriannuel",
+      "par_pays": "non",
+      "fiabilite": "partiel",
+      "verifie_le": "2026-12-02"
+    },
+    {
+      "id": "gpe-pledges",
+      "name": "Partenariat mondial pour l'éducation, promesses de dons",
+      "categories": [
+        "oi"
+      ],
+      "url": "https://www.globalpartnership.org/fr/funding/replenishment/financing-gpe-2030/pledges",
+      "scope": "Promesses des donateurs au GPE pour 2026-2030.",
+      "api": false,
+      "api_detail": "",
+      "api_example": "",
+      "format": "HTML",
+      "licence": "Non précisée",
+      "history": "",
+      "update": "",
+      "ease": 1,
+      "test": "403 (blocage du site).",
+      "verified": false,
+      "unverified_reason": "Page refusée à curl ; montant repris d'une recherche web.",
+      "feeds": "Bloc organisations internationales.",
+      "figure": "France : 126,6 M€ pour 2026-2030.",
+      "montant": "126,6 M€",
+      "annee": "2026-2030",
+      "nature": "contribution (don)",
+      "mesure": "engagement pluriannuel",
+      "par_pays": "non",
+      "fiabilite": "non vérifié",
+      "verifie_le": "2026-12-02"
+    },
+    {
+      "id": "an-avis-apd-tome3",
+      "name": "Assemblée nationale, avis APD du PLF 2026 (tome III, open data HTML)",
+      "categories": [
+        "apd",
+        "intl"
+      ],
+      "url": "https://www.assemblee-nationale.fr/dyn/opendata/AVISANR5L17B1990-tIII.html",
+      "scope": "Avis de la commission des affaires étrangères : FSD, Fonds vert pour le climat, contributions multilatérales.",
+      "api": false,
+      "api_detail": "",
+      "api_example": "",
+      "format": "HTML",
+      "licence": "Documents parlementaires publics (réutilisation libre avec mention de la source)",
+      "history": "",
+      "update": "",
+      "ease": 3,
+      "test": "200, 983 Ko.",
+      "verified": true,
+      "unverified_reason": "Montant non relu dans la page.",
+      "feeds": "Bloc climat.",
+      "figure": "Fonds vert pour le climat : 135,1 M€ en 2026 (repris de la recherche).",
+      "montant": "135,1 M€",
+      "annee": "2026",
+      "nature": "contribution (don)",
+      "mesure": "crédits votés",
+      "par_pays": "non",
+      "fiabilite": "partiel",
+      "verifie_le": "2026-12-02"
+    },
+    {
+      "id": "ecologie-finance-climat-2024",
+      "name": "Ministère de la Transition écologique, finance climat internationale 2024",
+      "categories": [
+        "intl"
+      ],
+      "url": "https://www.ecologie.gouv.fr/presse/france-poursuit-son-engagement-financier-faveur-laction-climatique-mondiale-2024",
+      "scope": "Financements climat de la France vers les pays en développement (prêts et dons, AFD, Proparco, multilatéral).",
+      "api": false,
+      "api_detail": "",
+      "api_example": "",
+      "format": "HTML",
+      "licence": "Licence Ouverte",
+      "history": "",
+      "update": "",
+      "ease": 1,
+      "test": "Échec curl (connexion sans réponse).",
+      "verified": false,
+      "unverified_reason": "Site injoignable par curl ; chiffre repris d'une recherche web.",
+      "feeds": "Bloc climat.",
+      "figure": "7,2 Md€ en 2024, dont 3 Md€ pour l'adaptation ; objectif 6 Md€ par an (2021-2025).",
+      "montant": "7,2 Md€",
+      "annee": "2024",
+      "nature": "prêts et dons (majoritairement prêts AFD)",
+      "mesure": "engagements (méthode française)",
+      "par_pays": "non",
+      "fiabilite": "non vérifié",
+      "verifie_le": "2026-12-02"
+    },
+    {
+      "id": "tresor-zone-franc",
+      "name": "Direction générale du Trésor, coopération monétaire de la zone franc",
+      "categories": [
+        "intl"
+      ],
+      "url": "https://www.tresor.economie.gouv.fr/tresor-international/la-zone-franc/les-principes-et-modalites-de-fonctionnement-de-la-cooperation-monetaire",
+      "scope": "Garantie de convertibilité de l'État aux banques centrales BCEAO (Afrique de l'Ouest), BEAC (Afrique centrale) et BCC (Comores) ; comptes d'opérations.",
+      "api": false,
+      "api_detail": "",
+      "api_example": "",
+      "format": "HTML",
+      "licence": "Licence Ouverte",
+      "history": "",
+      "update": "",
+      "ease": 3,
+      "test": "200, 32 Ko.",
+      "verified": true,
+      "unverified_reason": "",
+      "feeds": "Bloc zone franc.",
+      "figure": "Garantie illimitée de convertibilité ; plus de compte d'opérations pour la BCEAO depuis janvier 2020. Aucun appel en garantie chiffré trouvé.",
+      "montant": "",
+      "annee": "",
+      "nature": "garantie (pas un flux tant qu'elle n'est pas appelée)",
+      "mesure": "engagement hors bilan",
+      "par_pays": "non",
+      "fiabilite": "vérifié",
+      "verifie_le": "2026-12-02"
+    },
+    {
+      "id": "ccomptes-zone-franc",
+      "name": "Cour des comptes, document 69581 (garanties zone franc)",
+      "categories": [
+        "intl"
+      ],
+      "url": "https://www.ccomptes.fr/fr/documents/69581",
+      "scope": "Coût budgétaire de la garantie de change accordée à la BEAC.",
+      "api": false,
+      "api_detail": "",
+      "api_example": "",
+      "format": "PDF",
+      "licence": "Licence Ouverte",
+      "history": "",
+      "update": "",
+      "ease": 1,
+      "test": "Échec curl (même blocage que ccomptes.fr).",
+      "verified": false,
+      "unverified_reason": "Site injoignable par curl ; chiffre repris d'une recherche web.",
+      "feeds": "Bloc zone franc.",
+      "figure": "Garantie de change BEAC : 72,3 M€ en 2022.",
+      "montant": "72,3 M€",
+      "annee": "2022",
+      "nature": "garantie appelée (indemnisation de change)",
+      "mesure": "dépense constatée",
+      "par_pays": "non",
+      "fiabilite": "non vérifié",
+      "verifie_le": "2026-12-02"
+    },
+    {
+      "id": "bdf-zone-franc",
+      "name": "Banque de France, rapport annuel de la zone franc",
+      "categories": [
+        "intl"
+      ],
+      "url": "https://www.banque-france.fr/fr/publications-et-statistiques/publications/la-zone-franc",
+      "scope": "Situation monétaire des zones UEMOA, CEMAC et Comores, réserves et comptes.",
+      "api": false,
+      "api_detail": "",
+      "api_example": "",
+      "format": "PDF",
+      "licence": "Licence Ouverte",
+      "history": "",
+      "update": "",
+      "ease": 3,
+      "test": "200, 366 Ko.",
+      "verified": true,
+      "unverified_reason": "Pas de montant de transfert extrait.",
+      "feeds": "Bloc zone franc.",
+      "figure": "",
+      "montant": "",
+      "annee": "",
+      "nature": "information",
+      "mesure": "",
+      "par_pays": "non",
+      "fiabilite": "partiel",
+      "verifie_le": "2026-12-02"
+    },
+    {
+      "id": "an-qe-comores",
+      "name": "Assemblée nationale, question écrite 16-1120 : aide aux Comores",
+      "categories": [
+        "apd"
+      ],
+      "url": "https://questions.assemblee-nationale.fr/q16/16-1120QE.htm",
+      "scope": "Plan de développement France-Comores, lien avec Mayotte et la migration.",
+      "api": false,
+      "api_detail": "",
+      "api_example": "",
+      "format": "HTML",
+      "licence": "Documents parlementaires publics (réutilisation libre avec mention de la source)",
+      "history": "",
+      "update": "",
+      "ease": 3,
+      "test": "200.",
+      "verified": true,
+      "unverified_reason": "Montant non relu dans la page.",
+      "feeds": "Fiche Comores.",
+      "figure": "Plan de développement France-Comores : 150 M€ sur 2019-2022 (repris de la recherche).",
+      "montant": "150 M€",
+      "annee": "2019-2022",
+      "nature": "dons",
+      "mesure": "engagement pluriannuel",
+      "par_pays": "oui",
+      "fiabilite": "partiel",
+      "verifie_le": "2026-12-02"
+    },
+    {
+      "id": "eprs-ue-tunisie",
+      "name": "Parlement européen (EPRS), protocole d'accord UE-Tunisie",
+      "categories": [
+        "ue",
+        "intl"
+      ],
+      "url": "https://www.europarl.europa.eu/thinktank/fr/document/EPRS_ATA(2023)751467",
+      "scope": "Accord migratoire UE-Tunisie de 2023 : argent européen, pas français (la France y contribue via le budget de l'UE).",
+      "api": false,
+      "api_detail": "",
+      "api_example": "",
+      "format": "PDF",
+      "licence": "Réutilisation autorisée avec mention",
+      "history": "",
+      "update": "",
+      "ease": 1,
+      "test": "403 (blocage du site).",
+      "verified": false,
+      "unverified_reason": "Page refusée à curl ; chiffre repris d'une recherche web.",
+      "feeds": "Bloc UE.",
+      "figure": "105 M€ pour la migration (argent de l'UE).",
+      "montant": "105 M€",
+      "annee": "2023",
+      "nature": "dons UE",
+      "mesure": "engagement",
+      "par_pays": "oui",
+      "fiabilite": "non vérifié",
+      "verifie_le": "2026-12-02"
+    },
+    {
+      "id": "consilium-fep",
+      "name": "Conseil de l'UE, Facilité européenne pour la paix",
+      "categories": [
+        "defense",
+        "ue"
+      ],
+      "url": "https://www.consilium.europa.eu/fr/policies/european-peace-facility/",
+      "scope": "Fonds hors budget de l'UE, financé par les États selon leur RNB, qui rembourse notamment des armes livrées à l'Ukraine.",
+      "api": false,
+      "api_detail": "",
+      "api_example": "",
+      "format": "HTML",
+      "licence": "Réutilisation autorisée avec mention",
+      "history": "",
+      "update": "",
+      "ease": 1,
+      "test": "403 (blocage du site).",
+      "verified": false,
+      "unverified_reason": "Page refusée à curl.",
+      "feeds": "Blocs Ukraine et UE.",
+      "figure": "",
+      "montant": "",
+      "annee": "",
+      "nature": "contribution",
+      "mesure": "engagement",
+      "par_pays": "non",
+      "fiabilite": "non vérifié",
+      "verifie_le": "2026-12-02"
+    },
+    {
+      "id": "oif-budget-2026",
+      "name": "Organisation internationale de la Francophonie, ouverture de crédits 2026",
+      "categories": [
+        "oi"
+      ],
+      "url": "https://www.francophonie.org/sites/default/files/2025-12/CMF46_resolution_ouverture_credits_2026.pdf",
+      "scope": "Contributions statutaires des États membres à l'OIF.",
+      "api": false,
+      "api_detail": "",
+      "api_example": "",
+      "format": "PDF",
+      "licence": "Non précisée",
+      "history": "",
+      "update": "",
+      "ease": 2,
+      "test": "200, PDF de 188 Ko, ligne France relue.",
+      "verified": true,
+      "unverified_reason": "",
+      "feeds": "Bloc organisations internationales.",
+      "figure": "Contribution statutaire de la France : 15 594 287 € (montant 2026).",
+      "montant": "15,6 M€",
+      "annee": "2026",
+      "nature": "contribution obligatoire",
+      "mesure": "contribution appelée",
+      "par_pays": "non",
+      "fiabilite": "vérifié",
+      "verifie_le": "2026-12-02"
+    },
+    {
+      "id": "cnes-rapport-2025",
+      "name": "CNES, rapport annuel 2025 (contribution à l'ESA)",
+      "categories": [
+        "oi"
+      ],
+      "url": "https://cnes.fr/sites/default/files/2026-10/rapport-annuel-cnes-2025.pdf",
+      "scope": "Souscriptions françaises à l'Agence spatiale européenne (organisation internationale, retours industriels en France).",
+      "api": false,
+      "api_detail": "",
+      "api_example": "",
+      "format": "PDF",
+      "licence": "Non précisée",
+      "history": "",
+      "update": "",
+      "ease": 2,
+      "test": "200, PDF de 16 Mo.",
+      "verified": true,
+      "unverified_reason": "Montant non relu dans le PDF. L'ESA n'est pas de l'aide : la plupart de l'argent revient en contrats en France.",
+      "feeds": "Bloc organisations internationales.",
+      "figure": "Souscription de 3,7 Md€ à l'ESA pour 2026-2028 (repris de la recherche).",
+      "montant": "3,7 Md€",
+      "annee": "2026-2028",
+      "nature": "contribution (avec retour industriel)",
+      "mesure": "engagement pluriannuel",
+      "par_pays": "non",
+      "fiabilite": "partiel",
+      "verifie_le": "2026-12-02"
     }
   ],
   "china": {
@@ -1430,8 +2439,8 @@
       "poste": "Aide publique au développement",
       "couverture": "Bonne",
       "niveau": "bonne",
-      "manque": "Détail par projet hors AFD ; écolage et coûts imputés mal séparables dans l'API par pays.",
-      "pistes": "CRS de l'OCDE (quand l'API répondra), IATI, document de politique transversale (jaune APD), questions écrites."
+      "manque": "Détail par projet (CRS en panne) ; prêts AFD hors APD mêlés aux prêts APD ; Proparco par pays",
+      "pistes": "Fichier en masse du CRS, document de politique transversale, open data AFD filtré"
     },
     {
       "poste": "Budget de l'UE",
@@ -1442,10 +2451,10 @@
     },
     {
       "poste": "Organisations internationales",
-      "couverture": "Faible",
-      "niveau": "faible",
-      "manque": "Aucun total interministériel trouvé ; contributions volontaires dispersées entre programmes.",
-      "pistes": "Question écrite au gouvernement ; demande à la Direction du budget via la CADA."
+      "couverture": "Partielle",
+      "niveau": "partielle",
+      "manque": "Jaune des contributions internationales non retrouvé ; capital des banques multilatérales ; OTAN militaire",
+      "pistes": "budget.gouv.fr, PAP 105, 110 et 212, rapports annuels des banques"
     },
     {
       "poste": "Défense",
@@ -1509,6 +2518,27 @@
       "niveau": "partielle",
       "manque": "Listes de lauréats et bilans bloqués aux robots.",
       "pistes": "Téléchargement manuel ; rapports du SGPI et de la Cour des comptes."
+    },
+    {
+      "poste": "Dette des pays partenaires",
+      "couverture": "Partielle",
+      "niveau": "partielle",
+      "manque": "Annulations par année et par pays après 2017 ; encours des prêts du Trésor par pays",
+      "pistes": "Rapport annuel du Club de Paris (part France), PAP du compte de prêts, OCDE DAC1 ligne dette"
+    },
+    {
+      "poste": "Ukraine",
+      "couverture": "Partielle",
+      "niveau": "partielle",
+      "manque": "Méthode de valorisation des cessions d'armes ; aide civile officielle ; part UE",
+      "pistes": "Rapport au Parlement du ministère des Armées, Kiel, PLF (prélèvement UE)"
+    },
+    {
+      "poste": "Zone franc et garanties",
+      "couverture": "Faible",
+      "niveau": "faible",
+      "manque": "Coût réel des garanties ; aucun flux tant qu'elles ne sont pas appelées",
+      "pistes": "Cour des comptes, compte de concours financiers, Banque de France"
     }
   ]
 }

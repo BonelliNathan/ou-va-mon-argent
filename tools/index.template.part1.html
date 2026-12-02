@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Où va l'argent public ? Vue simplifiée</title>
+<style>
+:root{--bg:#f7f7f4;--card:#fff;--ink:#1d2330;--muted:#5e6678;--line:#e3e3dc;--a:#2f5d8a;--b:#c8693c;--c:#4f8a5b;--d:#8a6bb0;--ok:#2e7d4f;--part:#b7791f;--nv:#b23a3a}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{padding:28px 32px 12px;max-width:1180px;margin:0 auto}
+h1{margin:0 0 6px;font-size:26px}
+.sub{color:var(--muted);margin:0}
+nav{max-width:1180px;margin:10px auto 0;padding:0 32px;display:flex;gap:8px;flex-wrap:wrap}
+nav button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 16px;font:inherit;cursor:pointer;color:var(--ink)}
+nav button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+main{max-width:1180px;margin:0 auto;padding:16px 32px 48px}
+section.tab{display:none}section.tab.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:0 0 18px}
+.card h2{margin:0 0 4px;font-size:19px}
+.card h3{margin:18px 0 6px;font-size:16px}
+.lead{color:var(--muted);margin:0 0 12px}
+.badges{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 12px}
+.badge{font-size:12px;border-radius:6px;padding:2px 8px;background:#eef0f4;color:#384052;max-width:100%;overflow-wrap:anywhere}
+.badge.vérifié{background:#e3f3e9;color:var(--ok)}.badge.partiel{background:#fbf0dc;color:var(--part)}.badge.non{background:#f8e3e3;color:var(--nv)}
+.bars{display:grid;grid-template-columns:minmax(160px,300px) 1fr 90px;gap:6px 12px;align-items:center}
+.bars .lab{font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bars .track{background:#f0f0ea;border-radius:5px;height:18px;position:relative}
+.bars .fill{height:18px;border-radius:5px;background:var(--a)}
+.bars .fill.neg{background:var(--nv)}
+.bars .val{font-variant-numeric:tabular-nums;text-align:right;font-size:14px}
+.bars > *[data-tip]{cursor:help}
+.stack{display:flex;height:46px;border-radius:8px;overflow:hidden;margin:8px 0 6px}
+.stack div{height:100%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px;overflow:hidden;white-space:nowrap;cursor:help;border-right:2px solid #fff}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--muted)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.kpi{border:1px solid var(--line);border-radius:12px;padding:14px;background:#fcfcfa;cursor:help}
+.kpi .n{font-size:22px;font-weight:650}
+.kpi .t{font-size:13px;color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums}
+th:first-child,td:first-child,th:nth-child(2),td:nth-child(2){text-align:left}
+th{cursor:pointer;user-select:none;color:var(--muted);font-weight:600;position:sticky;top:0;background:#fff}
+td .mini{display:inline-block;height:8px;background:var(--a);border-radius:3px;vertical-align:middle;margin-left:6px}
+td .mini.neg{background:var(--nv)}
+.filters{display:flex;gap:8px;margin:6px 0 10px;flex-wrap:wrap}
+.filters button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:5px 10px;cursor:pointer;font:inherit;font-size:13px}
+.filters button.on{background:#eef3f8;border-color:var(--a)}
+.note{font-size:13px;color:var(--muted);margin-top:10px}
+#tip{position:fixed;pointer-events:none;max-width:340px;background:#1d2330;color:#fff;padding:9px 11px;border-radius:8px;font-size:13px;line-height:1.4;opacity:0;transition:opacity .08s;z-index:10}
+#tip b{display:block;margin-bottom:3px}
+footer{max-width:1180px;margin:0 auto;padding:0 32px 40px;color:var(--muted);font-size:13px}
+.more{margin-top:8px;border:0;background:none;color:var(--a);cursor:pointer;font:inherit;padding:0}
+</style>
+</head>
+<body>
+<header>
+  <h1>Où va l'argent public ?</h1>
+  <p class="sub">Vue simplifiée, construite avec les premiers chiffres trouvés. Survolez une barre pour une explication. La liste des sources et ce qui reste à vérifier sont dans SOURCES.md, pas ici.</p>
+</header>
+<nav id="nav">
+  <button data-tab="budget" class="on">Budget de l'État</button>
+  <button data-tab="apu">Toutes les administrations</button>
+  <button data-tab="intl">Vers l'étranger</button>
+</nav>
+<main>
+<section class="tab on" id="tab-budget"></section>
+<section class="tab" id="tab-apu"></section>
+<section class="tab" id="tab-intl"></section>
+</main>
+<footer id="foot"></footer>
+<div id="tip"></div>
+<script id="data" type="application/json">__VUE_JSON__</script>

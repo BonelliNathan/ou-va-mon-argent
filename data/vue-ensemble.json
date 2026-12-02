@@ -1,0 +1,1457 @@
+{
+  "genere_le": "2026-12-02",
+  "fuseau": "Europe/Paris",
+  "budget": {
+    "titre": "Budget général de l'État par mission",
+    "annee": "2026 (loi de finances initiale)",
+    "unite": "Md€, crédits de paiement",
+    "source": "Chiffres publics, fichier lfi-2026.csv (repris des documents budgétaires)",
+    "url": "https://comptespublics.fr/donnees/budget/lfi-2026.csv",
+    "fiabilite": "vérifié",
+    "total": 593.88,
+    "missions": [
+      {
+        "nom": "Remboursements et dégrèvements",
+        "cp": 145.6,
+        "ae": 145.6,
+        "info": "Impôts rendus ou annulés (crédits d'impôt, trop-perçus). C'est de l'argent qui n'est pas dépensé au sens habituel : il revient aux contribuables."
+      },
+      {
+        "nom": "Enseignement scolaire",
+        "cp": 89.62,
+        "ae": 89.6,
+        "info": "Surtout les salaires des enseignants du primaire et du secondaire."
+      },
+      {
+        "nom": "Défense",
+        "cp": 66.48,
+        "ae": 92.83,
+        "info": "Armées : personnel, équipements, opérations. Hors pensions."
+      },
+      {
+        "nom": "Engagements financiers de l'Etat",
+        "cp": 60.34,
+        "ae": 60.16,
+        "info": "Surtout les intérêts de la dette de l'État (programme 117)."
+      },
+      {
+        "nom": "Recherche et enseignement supérieur",
+        "cp": 31.63,
+        "ae": 32.07,
+        "info": "Universités, organismes de recherche (CNRS, CEA), spatial (CNES)."
+      },
+      {
+        "nom": "Solidarité, insertion et égalité des chances",
+        "cp": 31.28,
+        "ae": 31.28,
+        "info": "Prime d'activité, allocation aux adultes handicapés."
+      },
+      {
+        "nom": "Sécurités",
+        "cp": 25.84,
+        "ae": 26.48,
+        "info": "Police, gendarmerie, sécurité civile."
+      },
+      {
+        "nom": "Écologie, développement et mobilité durables",
+        "cp": 22.76,
+        "ae": 25.42,
+        "info": "Transports, énergie, environnement."
+      },
+      {
+        "nom": "Cohésion des territoires",
+        "cp": 22.57,
+        "ae": 22.45,
+        "info": "Aides au logement (APL), hébergement d'urgence, politique de la ville."
+      },
+      {
+        "nom": "Travail, emploi et administration des ministères sociaux",
+        "cp": 20.82,
+        "ae": 20.03,
+        "info": "Apprentissage, politiques de l'emploi."
+      },
+      {
+        "nom": "Justice",
+        "cp": 12.97,
+        "ae": 12.59,
+        "info": ""
+      },
+      {
+        "nom": "Gestion des finances publiques",
+        "cp": 11.02,
+        "ae": 11.15,
+        "info": ""
+      },
+      {
+        "nom": "Régimes sociaux et de retraite",
+        "cp": 6.07,
+        "ae": 6.07,
+        "info": ""
+      },
+      {
+        "nom": "Administration générale et territoriale de l'Etat",
+        "cp": 5.08,
+        "ae": 5.0,
+        "info": ""
+      },
+      {
+        "nom": "Investir pour la France de 2030",
+        "cp": 4.4,
+        "ae": 0.45,
+        "info": "Plan d'investissement France 2030."
+      },
+      {
+        "nom": "Agriculture, alimentation, forêt et affaires rurales",
+        "cp": 4.13,
+        "ae": 4.09,
+        "info": ""
+      },
+      {
+        "nom": "Relations avec les collectivités territoriales",
+        "cp": 3.96,
+        "ae": 3.79,
+        "info": ""
+      },
+      {
+        "nom": "Culture",
+        "cp": 3.74,
+        "ae": 3.75,
+        "info": ""
+      },
+      {
+        "nom": "Aide publique au développement",
+        "cp": 3.57,
+        "ae": 4.33,
+        "info": "Programmes 110 (Trésor), 209 (Affaires étrangères), 365 (AFD). Ce n'est qu'une partie de l'aide comptée par l'OCDE."
+      },
+      {
+        "nom": "Économie",
+        "cp": 3.51,
+        "ae": 3.66,
+        "info": ""
+      },
+      {
+        "nom": "Action extérieure de l'Etat",
+        "cp": 3.45,
+        "ae": 3.45,
+        "info": "Diplomatie, contributions à l'ONU et aux opérations de maintien de la paix, OTAN civil."
+      },
+      {
+        "nom": "Outre-mer",
+        "cp": 3.28,
+        "ae": 3.55,
+        "info": ""
+      },
+      {
+        "nom": "Immigration, asile et intégration",
+        "cp": 2.13,
+        "ae": 2.21,
+        "info": "Accueil des demandeurs d'asile, intégration."
+      },
+      {
+        "nom": "Santé",
+        "cp": 1.89,
+        "ae": 1.88,
+        "info": ""
+      },
+      {
+        "nom": "Monde combattant, mémoire et liens avec la Nation",
+        "cp": 1.73,
+        "ae": 1.72,
+        "info": ""
+      },
+      {
+        "nom": "Sport, jeunesse et vie associative",
+        "cp": 1.26,
+        "ae": 1.61,
+        "info": ""
+      },
+      {
+        "nom": "Pouvoirs publics",
+        "cp": 1.14,
+        "ae": 1.14,
+        "info": ""
+      },
+      {
+        "nom": "Direction de l'action du Gouvernement",
+        "cp": 1.05,
+        "ae": 1.02,
+        "info": ""
+      },
+      {
+        "nom": "Conseil et contrôle de l'Etat",
+        "cp": 0.87,
+        "ae": 0.83,
+        "info": ""
+      },
+      {
+        "nom": "Médias, livre et industries culturelles",
+        "cp": 0.7,
+        "ae": 0.72,
+        "info": ""
+      },
+      {
+        "nom": "Transformation et fonction publiques",
+        "cp": 0.52,
+        "ae": 0.54,
+        "info": ""
+      },
+      {
+        "nom": "Crédits non répartis",
+        "cp": 0.47,
+        "ae": 0.78,
+        "info": ""
+      }
+    ],
+    "hors_budget": [
+      {
+        "nom": "Prélèvement sur recettes au profit de l'UE",
+        "montant": 28.44,
+        "annee": "2026",
+        "info": "Contribution de la France au budget de l'Union européenne, déduite des recettes avant le budget général : elle n'apparaît dans aucune mission.",
+        "source": "Loi de finances 2026, article d'évaluation du prélèvement (montant repris de la recherche web)",
+        "fiabilite": "non vérifié"
+      },
+      {
+        "nom": "Prêts du Trésor à des États étrangers (P851)",
+        "montant": 0.83,
+        "annee": "2026",
+        "info": "Prêts remboursables, liés à des achats de biens français. Compte spécial, hors budget général.",
+        "source": "PAP 2026, compte « Prêts à des États étrangers »",
+        "fiabilite": "vérifié"
+      }
+    ],
+    "note": "Le total brut compte les remboursements et dégrèvements d'impôts (145,6 Md€), qui ne sont pas des dépenses au sens courant."
+  },
+  "apu": {
+    "titre": "Toutes les administrations publiques par fonction",
+    "annee": "2024",
+    "unite": "Md€",
+    "source": "Eurostat, dépenses des administrations publiques par fonction (gov_10a_exp, COFOG)",
+    "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_10a_exp?geo=FR&time=2024&sector=S13&na_item=TE&unit=MIO_EUR&lang=fr",
+    "fiabilite": "vérifié",
+    "total": 1671.8,
+    "fonctions": [
+      {
+        "code": "GF10",
+        "nom": "Protection sociale",
+        "md": 693.0,
+        "info": "Retraites, famille, chômage, handicap, logement social, minima sociaux. La vieillesse pèse à elle seule 392 Md€.",
+        "detail": [
+          {
+            "nom": "Vieillesse",
+            "md": 392.0
+          },
+          {
+            "nom": "Maladie et invalidité",
+            "md": 83.9
+          },
+          {
+            "nom": "Famille et enfants",
+            "md": 66.7
+          },
+          {
+            "nom": "Chômage",
+            "md": 48.5
+          }
+        ]
+      },
+      {
+        "code": "GF07",
+        "nom": "Santé",
+        "md": 261.2,
+        "info": "Hôpitaux, soins de ville, médicaments, remboursés surtout par l'Assurance maladie.",
+        "detail": [
+          {
+            "nom": "Services hospitaliers",
+            "md": 109.3
+          },
+          {
+            "nom": "Services ambulatoires",
+            "md": 91.8
+          },
+          {
+            "nom": "Produits, appareils et matériels médicaux",
+            "md": 43.7
+          },
+          {
+            "nom": "Services de santé publique",
+            "md": 8.0
+          }
+        ]
+      },
+      {
+        "code": "GF01",
+        "nom": "Services généraux des administrations publiques",
+        "md": 181.1,
+        "info": "Fonctionnement des administrations, intérêts de la dette (58,9 Md€), aide économique à l'étranger (4,9 Md€), recherche fondamentale.",
+        "detail": [
+          {
+            "nom": "Opérations concernant la dette publique",
+            "md": 58.9
+          },
+          {
+            "nom": "Services généraux",
+            "md": 53.8
+          },
+          {
+            "nom": "Fonctionnement des organes exécutifs et législatifs, affaires financières et fiscales, affaires étrangères",
+            "md": 42.8
+          },
+          {
+            "nom": "Recherche fondamentale",
+            "md": 19.9
+          }
+        ]
+      },
+      {
+        "code": "GF04",
+        "nom": "Affaires économiques",
+        "md": 166.1,
+        "info": "Transports, énergie, aides aux entreprises, emploi.",
+        "detail": [
+          {
+            "nom": "Transports",
+            "md": 60.7
+          },
+          {
+            "nom": "Tutelle de l'économie générale, des échanges et de l'emploi",
+            "md": 45.3
+          },
+          {
+            "nom": "R & D concernant les affaires économiques",
+            "md": 21.4
+          },
+          {
+            "nom": "Combustibles et énergie",
+            "md": 15.5
+          }
+        ]
+      },
+      {
+        "code": "GF09",
+        "nom": "Enseignement",
+        "md": 148.6,
+        "info": "Écoles, collèges, lycées, universités.",
+        "detail": [
+          {
+            "nom": "Enseignement secondaire",
+            "md": 63.8
+          },
+          {
+            "nom": "Enseignement préélémentaire et primaire",
+            "md": 42.2
+          },
+          {
+            "nom": "Services annexes à l'enseignement",
+            "md": 20.0
+          },
+          {
+            "nom": "Enseignement supérieur",
+            "md": 12.3
+          }
+        ]
+      },
+      {
+        "code": "GF02",
+        "nom": "Défense",
+        "md": 54.2,
+        "info": "Armées, dont 2,0 Md€ d'aide militaire à des pays étrangers en 2024.",
+        "detail": [
+          {
+            "nom": "Défense militaire",
+            "md": 47.7
+          },
+          {
+            "nom": "Défense n.c.a.",
+            "md": 2.6
+          },
+          {
+            "nom": "Aide militaire à des pays étrangers",
+            "md": 2.0
+          },
+          {
+            "nom": "R & D concernant la défense",
+            "md": 1.7
+          }
+        ]
+      },
+      {
+        "code": "GF03",
+        "nom": "Ordre et sécurité publics",
+        "md": 52.1,
+        "info": "Police, justice, prisons, pompiers.",
+        "detail": [
+          {
+            "nom": "Services de police",
+            "md": 28.9
+          },
+          {
+            "nom": "Tribunaux",
+            "md": 8.3
+          },
+          {
+            "nom": "Services de protection civile",
+            "md": 7.9
+          },
+          {
+            "nom": "Administration pénitentiaire",
+            "md": 5.1
+          }
+        ]
+      },
+      {
+        "code": "GF08",
+        "nom": "Loisirs, culture et culte",
+        "md": 43.1,
+        "info": "Sport, culture, audiovisuel public.",
+        "detail": [
+          {
+            "nom": "Services culturels",
+            "md": 19.0
+          },
+          {
+            "nom": "Services récréatifs et sportifs",
+            "md": 15.6
+          },
+          {
+            "nom": "Services de radiodiffusion, de télévision et d'édition",
+            "md": 7.6
+          },
+          {
+            "nom": "Culte et autres services communautaires",
+            "md": 0.7
+          }
+        ]
+      },
+      {
+        "code": "GF06",
+        "nom": "Logements et équipements collectifs",
+        "md": 42.1,
+        "info": "Logement, eau, aménagement.",
+        "detail": [
+          {
+            "nom": "Équipements collectifs",
+            "md": 27.2
+          },
+          {
+            "nom": "Logements",
+            "md": 8.4
+          },
+          {
+            "nom": "Alimentation en eau",
+            "md": 2.8
+          },
+          {
+            "nom": "Éclairage public",
+            "md": 1.8
+          }
+        ]
+      },
+      {
+        "code": "GF05",
+        "nom": "Protection de l'environnement",
+        "md": 30.3,
+        "info": "Déchets, eaux usées, pollution, biodiversité.",
+        "detail": [
+          {
+            "nom": "Gestion des déchets",
+            "md": 15.9
+          },
+          {
+            "nom": "Gestion des eaux usées",
+            "md": 5.2
+          },
+          {
+            "nom": "Lutte contre la pollution",
+            "md": 4.3
+          },
+          {
+            "nom": "R & D dans le domaine de la protection de l'environnement",
+            "md": 1.8
+          }
+        ]
+      }
+    ],
+    "note": "État, Sécurité sociale et collectivités ensemble, transferts entre eux neutralisés. Total 2024 : 1 671,8 Md€.",
+    "repere_international": {
+      "aide_eco_exterieure": 4.88,
+      "aide_militaire": 2.01
+    }
+  },
+  "international": {
+    "titre": "Aides et transferts vers l'étranger",
+    "canaux": {
+      "annee": "2024",
+      "unite": "M€, versements nets",
+      "source": "OCDE, DAC1 (API, en euros)",
+      "fiabilite": "vérifié",
+      "total": 13937.3,
+      "lignes": [
+        {
+          "nom": "Aide bilatérale (de la France vers un pays)",
+          "md": 7754.6,
+          "info": "Projets, prêts et dons de l'AFD, experts, mais aussi des coûts dépensés en France : réfugiés et étudiants étrangers."
+        },
+        {
+          "nom": "Institutions de l'UE",
+          "md": 3533.4,
+          "info": "Part de la contribution française au budget de l'UE et au Fonds européen de développement comptée comme aide."
+        },
+        {
+          "nom": "Agences de l'ONU",
+          "md": 642.4,
+          "info": "HCR, PAM, UNICEF, OMS, UNRWA et autres."
+        },
+        {
+          "nom": "Banque mondiale, IDA",
+          "md": 543.5,
+          "info": "Guichet de dons et prêts très bon marché aux pays les plus pauvres."
+        },
+        {
+          "nom": "Banques régionales de développement",
+          "md": 253.9,
+          "info": "Banque africaine de développement et son fonds, banques asiatique et interaméricaine."
+        },
+        {
+          "nom": "Fonds pour l'environnement mondial",
+          "md": 84.4,
+          "info": "Fonds multilatéral pour l'environnement."
+        },
+        {
+          "nom": "Autres Banque mondiale",
+          "md": 48.6,
+          "info": "BIRD, SFI, MIGA."
+        },
+        {
+          "nom": "Autres organisations",
+          "md": 1076.5,
+          "info": "Fonds mondial, Gavi, Fonds vert pour le climat, etc."
+        }
+      ],
+      "composantes": [
+        {
+          "nom": "Projets",
+          "md": 3715.3,
+          "info": "Projets financés par prêt ou don."
+        },
+        {
+          "nom": "Réfugiés en France",
+          "md": 1134.7,
+          "info": "Coût d'accueil des demandeurs d'asile la première année, compté comme aide. L'argent est dépensé en France."
+        },
+        {
+          "nom": "Étudiants étrangers en France",
+          "md": 1020.2,
+          "info": "Bourses et coût de leur scolarité dans les universités françaises (écolage). Dépensé en France."
+        },
+        {
+          "nom": "Instruments du secteur privé",
+          "md": 810.6,
+          "info": "Prêts et prises de participation à des entreprises, surtout via Proparco."
+        },
+        {
+          "nom": "Frais administratifs",
+          "md": 782.0,
+          "info": "Fonctionnement des administrations qui gèrent l'aide."
+        },
+        {
+          "nom": "Experts et assistance technique",
+          "md": 764.0,
+          "info": "Experts envoyés, formations."
+        },
+        {
+          "nom": "ONG et fonds dédiés",
+          "md": 352.7,
+          "info": "Contributions aux ONG et fonds gérés par d'autres."
+        },
+        {
+          "nom": "Annulations de dette",
+          "md": 93.6,
+          "info": "Dettes que la France renonce à se faire rembourser."
+        },
+        {
+          "nom": "Aide budgétaire",
+          "md": -102.2,
+          "info": "Argent versé au budget d'un État. Négatif en 2024 : les remboursements dépassent les versements."
+        }
+      ]
+    },
+    "pays": {
+      "annee": "2024",
+      "unite": "M$ courants, versements",
+      "source": "OCDE, DAC2A et DAC3A (API)",
+      "fiabilite": "vérifié",
+      "lignes": [
+        {
+          "code": "CIV",
+          "nom": "Côte d'Ivoire",
+          "rang": 1,
+          "top30": true,
+          "suivi": true,
+          "region": "Afrique de l'Ouest",
+          "net": 443.96,
+          "brut": 463.58,
+          "dons": 273.63,
+          "prets": 189.95,
+          "multi": 59.24,
+          "engag": 542.14,
+          "net2023": 542.83,
+          "net2022": 588.27
+        },
+        {
+          "code": "MAR",
+          "nom": "Maroc",
+          "rang": 2,
+          "top30": true,
+          "suivi": true,
+          "region": "Maghreb",
+          "net": 280.18,
+          "brut": 528.7,
+          "dons": 199.58,
+          "prets": 329.13,
+          "multi": 44.48,
+          "engag": 544.97,
+          "net2023": 278.09,
+          "net2022": 379.46
+        },
+        {
+          "code": "BGD",
+          "nom": "Bangladesh",
+          "rang": 3,
+          "top30": true,
+          "suivi": false,
+          "region": "",
+          "net": 247.65,
+          "brut": 264.08,
+          "dons": 11.12,
+          "prets": 252.97,
+          "multi": 87.22,
+          "engag": 126.04,
+          "net2023": 155.95,
+          "net2022": 214.52
+        },
+        {
+          "code": "EGY",
+          "nom": "Égypte",
+          "rang": 4,
+          "top30": true,
+          "suivi": true,
+          "region": "Afrique du Nord",
+          "net": 230.27,
+          "brut": 399.75,
+          "dons": 28.69,
+          "prets": 371.07,
+          "multi": 137.85,
+          "engag": 21.66,
+          "net2023": 377.57,
+          "net2022": 248.18
+        },
+        {
+          "code": "BEN",
+          "nom": "Bénin",
+          "rang": 5,
+          "top30": true,
+          "suivi": false,
+          "region": "",
+          "net": 203.76,
+          "brut": 207.31,
+          "dons": 58.78,
+          "prets": 148.54,
+          "multi": 34.84,
+          "engag": 169.88,
+          "net2023": 149.42,
+          "net2022": 100.48
+        },
+        {
+          "code": "UZB",
+          "nom": "Ouzbékistan",
+          "rang": 6,
+          "top30": true,
+          "suivi": false,
+          "region": "",
+          "net": 178.58,
+          "brut": 180.65,
+          "dons": 4.3,
+          "prets": 176.35,
+          "multi": 21.76,
+          "engag": 229.3,
+          "net2023": 98.65,
+          "net2022": 213.62
+        },
+        {
+          "code": "NGA",
+          "nom": "Nigeria",
+          "rang": 7,
+          "top30": true,
+          "suivi": false,
+          "region": "",
+          "net": 176.37,
+          "brut": 229.7,
+          "dons": 29.4,
+          "prets": 200.3,
+          "multi": 120.43,
+          "engag": 83.09,
+          "net2023": 110.03,
+          "net2022": 146.33
+        },
+        {
+          "code": "KHM",
+          "nom": "Cambodge",
+          "rang": 8,
+          "top30": true,
+          "suivi": false,
+          "region": "",
+          "net": 171.86,
+          "brut": 197.5,
+          "dons": 25.07,
+          "prets": 172.44,
+          "multi": 27.72,
+          "engag": 238.15,
+          "net2023": 25.27,
+          "net2022": 39.3
+        },
+        {
+          "code": "WLF",
+          "nom": "Wallis-et-Futuna",
+          "rang": 9,
+          "top30": true,
+          "suivi": false,
+          "region": "",
+          "net": 153.2,
+          "brut": 154.8,
+          "dons": 154.8,
+          "prets": null,
+          "multi": 0.01,
+          "engag": 160.22,
+          "net2023": 159.37,
+          "net2022": 101.54
+        },
+        {
+          "code": "LBN",
+          "nom": "Liban",
+          "rang": 10,
+          "top30": true,
+          "suivi": true,
+          "region": "Moyen-Orient",
+          "net": 148.72,
+          "brut": 165.5,
+          "dons": 165.5,
+          "prets": null,
+          "multi": 32.17,
+          "engag": 132.93,
+          "net2023": 178.95,
+          "net2022": 137.0
+        },
+        {
+          "code": "SEN",
+          "nom": "Sénégal",
+          "rang": 11,
+          "top30": true,
+          "suivi": true,
+          "region": "Afrique de l'Ouest",
+          "net": 143.92,
+          "brut": 204.25,
+          "dons": 133.91,
+          "prets": 70.34,
+          "multi": 23.64,
+          "engag": 250.67,
+          "net2023": 302.7,
+          "net2022": 209.44
+        },
+        {
+          "code": "DOM",
+          "nom": "République dominicaine",
+          "rang": 12,
+          "top30": true,
+          "suivi": false,
+          "region": "",
+          "net": 138.18,
+          "brut": 184.79,
+          "dons": 5.9,
+          "prets": 178.89,
+          "multi": 2.28,
+          "engag": 110.1,
+          "net2023": 218.83,
+          "net2022": -31.08
+        },
+        {
+          "code": "DZA",
+          "nom": "Algérie",
+          "rang": 13,
+          "top30": true,
+          "suivi": true,
+          "region": "Maghreb",
+          "net": 132.61,
+          "brut": 151.91,
+          "dons": 151.91,
+          "prets": null,
+          "multi": 4.45,
+          "engag": 151.89,
+          "net2023": 113.66,
+          "net2022": 129.69
+        },
+        {
+          "code": "GIN",
+          "nom": "Guinée",
+          "rang": 14,
+          "top30": true,
+          "suivi": false,
+          "region": "",
+          "net": 117.0,
+          "brut": 120.21,
+          "dons": 58.51,
+          "prets": 61.69,
+          "multi": 24.81,
+          "engag": 119.61,
+          "net2023": 112.05,
+          "net2022": 67.68
+        },
+        {
+          "code": "CMR",
+          "nom": "Cameroun",
+          "rang": 15,
+          "top30": true,
+          "suivi": false,
+          "region": "",
+          "net": 115.3,
+          "brut": 196.83,
+          "dons": 139.49,
+          "prets": 57.34,
+          "multi": 30.61,
+          "engag": 117.71,
+          "net2023": 146.16,
+          "net2022": 230.13
+        },
+        {
+          "code": "SOM",
+          "nom": "Somalie",
+          "rang": 16,
+          "top30": true,
+          "suivi": false,
+          "region": "",
+          "net": 105.5,
+          "brut": 105.5,
+          "dons": 105.5,
+          "prets": null,
+          "multi": 65.3,
+          "engag": 10.45,
+          "net2023": 11.66,
+          "net2022": 8.25
+        },
+        {
+          "code": "TZA",
+          "nom": "Tanzanie",
+          "rang": 17,
+          "top30": true,
+          "suivi": false,
+          "region": "",
+          "net": 101.37,
+          "brut": 115.53,
+          "dons": 7.74,
+          "prets": 107.79,
+          "multi": 87.79,
+          "engag": 137.66,
+          "net2023": 121.44,
+          "net2022": 132.44
+        },
+        {
+          "code": "UKR",
+          "nom": "Ukraine",
+          "rang": 18,
+          "top30": true,
+          "suivi": true,
+          "region": "Europe",
+          "net": 101.37,
+          "brut": 101.37,
+          "dons": 101.37,
+          "prets": null,
+          "multi": 1902.75,
+          "engag": 370.79,
+          "net2023": 108.17,
+          "net2022": 498.26
+        },
+        {
+          "code": "IND",
+          "nom": "Inde",
+          "rang": 19,
+          "top30": true,
+          "suivi": true,
+          "region": "Asie",
+          "net": 100.28,
+          "brut": 273.81,
+          "dons": 35.54,
+          "prets": 238.27,
+          "multi": 116.41,
+          "engag": 293.85,
+          "net2023": 106.71,
+          "net2022": 16.2
+        },
+        {
+          "code": "TCD",
+          "nom": "Tchad",
+          "rang": 20,
+          "top30": true,
+          "suivi": true,
+          "region": "Sahel",
+          "net": 98.6,
+          "brut": 104.86,
+          "dons": 102.11,
+          "prets": 2.76,
+          "multi": 33.39,
+          "engag": 145.04,
+          "net2023": 98.14,
+          "net2022": 98.49
+        },
+        {
+          "code": "VNM",
+          "nom": "Viêt Nam",
+          "rang": 21,
+          "top30": true,
+          "suivi": false,
+          "region": "",
+          "net": 97.34,
+          "brut": 222.63,
+          "dons": 39.6,
+          "prets": 183.03,
+          "multi": 25.44,
+          "engag": 144.51,
+          "net2023": 32.96,
+          "net2022": 59.3
+        },
+        {
+          "code": "COD",
+          "nom": "RD Congo",
+          "rang": 22,
+          "top30": true,
+          "suivi": false,
+          "region": "",
+          "net": 95.86,
+          "brut": 95.92,
+          "dons": 95.92,
+          "prets": null,
+          "multi": 106.88,
+          "engag": 95.77,
+          "net2023": 87.23,
+          "net2022": 93.05
+        },
+        {
+          "code": "TGO",
+          "nom": "Togo",
+          "rang": 23,
+          "top30": true,
+          "suivi": false,
+          "region": "",
+          "net": 94.84,
+          "brut": 96.11,
+          "dons": 61.6,
+          "prets": 34.51,
+          "multi": 20.99,
+          "engag": 86.52,
+          "net2023": 64.0,
+          "net2022": 57.66
+        },
+        {
+          "code": "ARM",
+          "nom": "Arménie",
+          "rang": 24,
+          "top30": true,
+          "suivi": true,
+          "region": "Europe",
+          "net": 94.63,
+          "brut": 107.05,
+          "dons": 21.6,
+          "prets": 85.44,
+          "multi": 12.89,
+          "engag": 103.54,
+          "net2023": 14.06,
+          "net2022": 154.35
+        },
+        {
+          "code": "MDG",
+          "nom": "Madagascar",
+          "rang": 25,
+          "top30": true,
+          "suivi": true,
+          "region": "Océan Indien",
+          "net": 93.94,
+          "brut": 98.57,
+          "dons": 93.54,
+          "prets": 5.03,
+          "multi": 46.27,
+          "engag": 169.01,
+          "net2023": 81.02,
+          "net2022": 79.42
+        },
+        {
+          "code": "PAK",
+          "nom": "Pakistan",
+          "rang": 26,
+          "top30": true,
+          "suivi": false,
+          "region": "",
+          "net": 93.19,
+          "brut": 153.89,
+          "dons": 9.95,
+          "prets": 143.94,
+          "multi": 62.53,
+          "engag": 65.07,
+          "net2023": 20.1,
+          "net2022": 14.65
+        },
+        {
+          "code": "TUN",
+          "nom": "Tunisie",
+          "rang": 27,
+          "top30": true,
+          "suivi": true,
+          "region": "Maghreb",
+          "net": 85.69,
+          "brut": 194.96,
+          "dons": 83.48,
+          "prets": 111.47,
+          "multi": 56.04,
+          "engag": 280.37,
+          "net2023": 46.92,
+          "net2022": 48.7
+        },
+        {
+          "code": "COG",
+          "nom": "Congo",
+          "rang": 28,
+          "top30": true,
+          "suivi": false,
+          "region": "",
+          "net": 83.19,
+          "brut": 89.16,
+          "dons": 62.75,
+          "prets": 26.4,
+          "multi": 7.16,
+          "engag": 49.65,
+          "net2023": 96.34,
+          "net2022": 100.12
+        },
+        {
+          "code": "RWA",
+          "nom": "Rwanda",
+          "rang": 29,
+          "top30": true,
+          "suivi": false,
+          "region": "",
+          "net": 81.19,
+          "brut": 81.2,
+          "dons": 30.17,
+          "prets": 51.03,
+          "multi": 46.19,
+          "engag": 85.77,
+          "net2023": 83.45,
+          "net2022": 41.97
+        },
+        {
+          "code": "PSE",
+          "nom": "Territoires palestiniens",
+          "rang": 30,
+          "top30": true,
+          "suivi": true,
+          "region": "Moyen-Orient",
+          "net": 75.16,
+          "brut": 75.16,
+          "dons": 75.16,
+          "prets": null,
+          "multi": 90.97,
+          "engag": 104.62,
+          "net2023": 70.55,
+          "net2022": 72.94
+        },
+        {
+          "code": "SYR",
+          "nom": "Syrie",
+          "rang": 36,
+          "top30": false,
+          "suivi": true,
+          "region": "Moyen-Orient",
+          "net": 56.31,
+          "brut": 56.31,
+          "dons": 56.31,
+          "prets": null,
+          "multi": 32.89,
+          "engag": 56.31,
+          "net2023": 72.15,
+          "net2022": 61.14
+        },
+        {
+          "code": "HTI",
+          "nom": "Haïti",
+          "rang": 38,
+          "top30": false,
+          "suivi": true,
+          "region": "Caraïbes",
+          "net": 54.74,
+          "brut": 54.8,
+          "dons": 54.8,
+          "prets": null,
+          "multi": 16.01,
+          "engag": 47.27,
+          "net2023": 58.92,
+          "net2022": 42.84
+        },
+        {
+          "code": "COM",
+          "nom": "Comores",
+          "rang": 40,
+          "top30": false,
+          "suivi": true,
+          "region": "Océan Indien",
+          "net": 53.01,
+          "brut": 53.04,
+          "dons": 53.04,
+          "prets": null,
+          "multi": 6.27,
+          "engag": 67.07,
+          "net2023": 40.43,
+          "net2022": 55.43
+        },
+        {
+          "code": "BFA",
+          "nom": "Burkina Faso",
+          "rang": 46,
+          "top30": false,
+          "suivi": true,
+          "region": "Sahel",
+          "net": 30.65,
+          "brut": 51.84,
+          "dons": 43.45,
+          "prets": 8.39,
+          "multi": 42.21,
+          "engag": 39.19,
+          "net2023": 54.52,
+          "net2022": 134.21
+        },
+        {
+          "code": "MRT",
+          "nom": "Mauritanie",
+          "rang": 47,
+          "top30": false,
+          "suivi": true,
+          "region": "Sahel",
+          "net": 30.05,
+          "brut": 38.62,
+          "dons": 33.22,
+          "prets": 5.41,
+          "multi": 21.11,
+          "engag": 80.69,
+          "net2023": 30.28,
+          "net2022": 22.57
+        },
+        {
+          "code": "MLI",
+          "nom": "Mali",
+          "rang": 52,
+          "top30": false,
+          "suivi": true,
+          "region": "Sahel",
+          "net": 23.0,
+          "brut": 44.4,
+          "dons": 24.98,
+          "prets": 19.42,
+          "multi": 28.38,
+          "engag": 22.21,
+          "net2023": 20.06,
+          "net2022": 70.62
+        },
+        {
+          "code": "AFG",
+          "nom": "Afghanistan",
+          "rang": 55,
+          "top30": false,
+          "suivi": true,
+          "region": "Asie",
+          "net": 18.7,
+          "brut": 18.7,
+          "dons": 18.7,
+          "prets": null,
+          "multi": 61.68,
+          "engag": 18.7,
+          "net2023": 23.94,
+          "net2022": 19.7
+        },
+        {
+          "code": "NER",
+          "nom": "Niger",
+          "rang": 59,
+          "top30": false,
+          "suivi": true,
+          "region": "Sahel",
+          "net": 16.38,
+          "brut": 30.8,
+          "dons": 26.53,
+          "prets": 4.27,
+          "multi": 40.76,
+          "engag": 16.27,
+          "net2023": 62.8,
+          "net2022": 122.16
+        },
+        {
+          "code": "LBY",
+          "nom": "Libye",
+          "rang": 86,
+          "top30": false,
+          "suivi": true,
+          "region": "Maghreb",
+          "net": 1.95,
+          "brut": 1.95,
+          "dons": 1.95,
+          "prets": null,
+          "multi": 9.92,
+          "engag": 1.95,
+          "net2023": 7.25,
+          "net2022": 5.86
+        },
+        {
+          "code": "TUR",
+          "nom": "Turquie",
+          "rang": 126,
+          "top30": false,
+          "suivi": true,
+          "region": "Europe",
+          "net": -63.28,
+          "brut": 85.67,
+          "dons": 27.58,
+          "prets": 58.08,
+          "multi": 133.68,
+          "engag": 28.0,
+          "net2023": 30.99,
+          "net2022": 128.75
+        },
+        {
+          "code": "CHN",
+          "nom": "Chine",
+          "rang": 133,
+          "top30": false,
+          "suivi": true,
+          "region": "Asie",
+          "net": null,
+          "brut": null,
+          "dons": null,
+          "prets": null,
+          "multi": 16.93,
+          "engag": null,
+          "net2023": null,
+          "net2022": null
+        }
+      ],
+      "agregats": {
+        "ALLR": {
+          "nom": "Tous receveurs (bilatéral + multilatéral)",
+          "net": 15073.83,
+          "brut": 18081.57,
+          "dons": 13276.72,
+          "prets": 4713.61,
+          "multi": 6261.22
+        },
+        "DPGC": {
+          "nom": "Pays en développement (bilatéral)",
+          "net": 8386.92,
+          "brut": 11330.53,
+          "dons": 6616.92,
+          "prets": 4713.61,
+          "multi": 6261.22
+        },
+        "ALLMR": {
+          "nom": "Organisations multilatérales (contributions)",
+          "net": 6686.91,
+          "brut": 6751.05,
+          "dons": 6659.81,
+          "prets": null,
+          "multi": null
+        },
+        "F": {
+          "nom": "Afrique",
+          "net": 3338.56,
+          "brut": 4652.42,
+          "dons": 2471.53,
+          "prets": 2180.89,
+          "multi": 2221.16
+        },
+        "F6": {
+          "nom": "Afrique subsaharienne",
+          "net": 2556.21,
+          "brut": 3253.06,
+          "dons": 1883.83,
+          "prets": 1369.23,
+          "multi": 1818.43
+        },
+        "F4": {
+          "nom": "Afrique du Nord",
+          "net": 737.87,
+          "brut": 1284.44,
+          "dons": 472.78,
+          "prets": 811.66,
+          "multi": 257.2
+        },
+        "S": {
+          "nom": "Asie",
+          "net": 1421.52,
+          "brut": 2285.66,
+          "dons": 630.17,
+          "prets": 1655.49,
+          "multi": 963.94
+        },
+        "E": {
+          "nom": "Europe",
+          "net": 266.78,
+          "brut": 418.88,
+          "dons": 163.0,
+          "prets": 255.87,
+          "multi": 2286.06
+        },
+        "A": {
+          "nom": "Amérique",
+          "net": 294.18,
+          "brut": 902.29,
+          "dons": 280.94,
+          "prets": 621.35,
+          "multi": 225.87
+        },
+        "O": {
+          "nom": "Océanie",
+          "net": 157.77,
+          "brut": 159.38,
+          "dons": 159.38,
+          "prets": null,
+          "multi": 35.88
+        }
+      }
+    },
+    "hors_apd": [
+      {
+        "nom": "Ukraine, aide militaire (cumul)",
+        "montant": "6,5 Md€",
+        "annee": "fév. 2022 à fin 2025",
+        "nature": "cessions et achats d'armes, dont jusqu'à 2,1 Md€ via la FEP",
+        "source": "Ministère des Armées, rapport au Parlement 2026 (via Chiffres publics)",
+        "fiabilite": "vérifié"
+      },
+      {
+        "nom": "Ukraine, aide bilatérale totale selon Kiel",
+        "montant": "7,9 Md€",
+        "annee": "cumul à août 2026",
+        "nature": "militaire 6,2, humanitaire 0,9, financier 0,8",
+        "source": "Institut de Kiel, 31e édition",
+        "fiabilite": "vérifié"
+      },
+      {
+        "nom": "Ukraine, facilité européenne : part française",
+        "montant": "274 M€",
+        "annee": "2025 (513 M€ prévus en 2026)",
+        "nature": "via le budget de l'UE (16,2 %)",
+        "source": "Document budgétaire français (repris de la recherche)",
+        "fiabilite": "non vérifié"
+      },
+      {
+        "nom": "Budget de l'UE (prélèvement sur recettes)",
+        "montant": "28,4 Md€",
+        "annee": "2026",
+        "nature": "contribution brute ; une partie revient en France",
+        "source": "Loi de finances 2026",
+        "fiabilite": "non vérifié"
+      },
+      {
+        "nom": "Facilité européenne pour la paix",
+        "montant": "104 M€",
+        "annee": "2026",
+        "nature": "contribution hors budget de l'UE",
+        "source": "AN, avis Action extérieure PLF 2026",
+        "fiabilite": "vérifié"
+      },
+      {
+        "nom": "ONU : opérations de maintien de la paix",
+        "montant": "205,4 M€",
+        "annee": "2026",
+        "nature": "contribution obligatoire (4,6 %)",
+        "source": "AN, avis Action extérieure PLF 2026",
+        "fiabilite": "vérifié"
+      },
+      {
+        "nom": "ONU et agences (contributions)",
+        "montant": "277 M€",
+        "annee": "2026",
+        "nature": "contributions obligatoires et volontaires",
+        "source": "AN, avis Action extérieure PLF 2026",
+        "fiabilite": "vérifié"
+      },
+      {
+        "nom": "OTAN (budget civil, MEAE)",
+        "montant": "51 M€",
+        "annee": "2026",
+        "nature": "contribution",
+        "source": "AN, avis Action extérieure PLF 2026",
+        "fiabilite": "vérifié"
+      },
+      {
+        "nom": "Aide militaire à des pays étrangers",
+        "montant": "2,0 Md€",
+        "annee": "2024",
+        "nature": "fonction COFOG 02.3",
+        "source": "Eurostat, gov_10a_exp",
+        "fiabilite": "vérifié"
+      },
+      {
+        "nom": "Annulations de dette (Club de Paris, PPTE)",
+        "montant": "17,6 Md€",
+        "annee": "cumul 1989-2024",
+        "nature": "annulations, plus 5,7 Md€ de C2D",
+        "source": "AN, question écrite 4277",
+        "fiabilite": "vérifié"
+      },
+      {
+        "nom": "Prêts du Trésor à des États (P851)",
+        "montant": "828,6 M€",
+        "annee": "2026",
+        "nature": "prêts remboursables",
+        "source": "PAP 2026",
+        "fiabilite": "vérifié"
+      },
+      {
+        "nom": "AFD, financements signés",
+        "montant": "7,5 Md",
+        "annee": "2024",
+        "nature": "prêts 6,1 et subventions 1,4, y compris hors APD et fonds UE",
+        "source": "AFD open data",
+        "fiabilite": "partiel"
+      },
+      {
+        "nom": "Finance climat internationale",
+        "montant": "7,2 Md€",
+        "annee": "2024",
+        "nature": "surtout des prêts ; objectif 6 Md€ par an",
+        "source": "Ministère de la Transition écologique",
+        "fiabilite": "non vérifié"
+      },
+      {
+        "nom": "Fonds de solidarité pour le développement (P384)",
+        "montant": "738 M€",
+        "annee": "2026",
+        "nature": "contributions : Fonds vert, Fonds mondial, Gavi",
+        "source": "PAP 2026",
+        "fiabilite": "non vérifié"
+      },
+      {
+        "nom": "Humanitaire d'urgence (FUHS)",
+        "montant": "194 M€",
+        "annee": "2026",
+        "nature": "dons",
+        "source": "AN, rapport spécial APD PLF 2026",
+        "fiabilite": "vérifié"
+      },
+      {
+        "nom": "Francophonie (OIF)",
+        "montant": "15,6 M€",
+        "annee": "2026",
+        "nature": "contribution statutaire",
+        "source": "OIF, résolution budgétaire 2026",
+        "fiabilite": "vérifié"
+      }
+    ]
+  }
+}

@@ -1,0 +1,115 @@
+<script>
+(function(){
+const D = JSON.parse(document.getElementById('data').textContent);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fr = (n, d) => n == null ? '–' : Number(n).toLocaleString('fr-FR', {minimumFractionDigits: d||0, maximumFractionDigits: d||0});
+const COLORS = ['#2f5d8a','#c8693c','#4f8a5b','#8a6bb0','#3d8c95','#b0566f','#7d7a3a','#5b6d9e','#9a7c5a','#6a6a6a'];
+function relClass(f){ return f === 'vérifié' ? 'vérifié' : (f === 'partiel' ? 'partiel' : 'non'); }
+function badges(o){
+  return '<div class="badges"><span class="badge">' + esc(o.annee) + '</span><span class="badge">' + esc(o.source) +
+    '</span><span class="badge ' + relClass(o.fiabilite) + '">' + esc(o.fiabilite) + '</span>' +
+    (o.unite ? '<span class="badge">' + esc(o.unite) + '</span>' : '') + '</div>';
+}
+function tipAttr(title, body){ return ' data-tip="' + esc(body||'') + '" data-tt="' + esc(title||'') + '"'; }
+function bars(items, opt){
+  const max = Math.max.apply(null, items.map(i => Math.abs(i.v)));
+  let h = '<div class="bars">';
+  items.forEach(i => {
+    const w = max ? Math.max(0.5, Math.abs(i.v) / max * 100) : 0;
+    const t = tipAttr(i.label, i.tip);
+    h += '<div class="lab"' + t + '>' + esc(i.label) + '</div><div class="track"' + t + '><div class="fill' + (i.v < 0 ? ' neg' : '') +
+      '" style="width:' + w.toFixed(2) + '%;' + (i.color ? 'background:' + i.color : '') + '"></div></div><div class="val">' + fr(i.v, opt.dec) + '</div>';
+  });
+  return h + '</div>';
+}
+function stack(items, total){
+  let h = '<div class="stack">', lg = '<div class="legend">';
+  items.forEach((i, k) => {
+    const c = COLORS[k % COLORS.length], p = i.v / total * 100;
+    h += '<div style="width:' + p.toFixed(2) + '%;background:' + c + '"' + tipAttr(i.label + ' : ' + fr(i.v, 0) + ' (' + fr(p, 1) + ' %)', i.tip) + '>' + (p > 7 ? fr(p, 0) + ' %' : '') + '</div>';
+    lg += '<span><i style="background:' + c + '"></i>' + esc(i.label) + '</span>';
+  });
+  return h + '</div>' + lg + '</div>';
+}
+
+// Budget de l'État
+(function(){
+  const B = D.budget, el = document.getElementById('tab-budget');
+  const items = B.missions.map(m => ({label: m.nom, v: m.cp, tip: (m.info ? m.info + ' ' : '') + 'Crédits de paiement ' + fr(m.cp, 2) + ' Md€, autorisations d\'engagement ' + fr(m.ae, 2) + ' Md€.'}));
+  let h = '<div class="card"><h2>' + esc(B.titre) + '</h2><p class="lead">Total des missions : ' + fr(B.total, 1) + ' Md€. ' + esc(B.note) + '</p>' + badges(B);
+  h += '<div id="bud-bars">' + bars(items.slice(0, 15), {dec: 1}) + '</div><button class="more" id="bud-more">Voir les ' + items.length + ' missions</button></div>';
+  h += '<div class="card"><h2>Hors budget général</h2><p class="lead">Ces sommes ne figurent dans aucune mission.</p><div class="grid3">';
+  B.hors_budget.forEach(x => { h += '<div class="kpi"' + tipAttr(x.nom, x.info) + '><div class="n">' + fr(x.montant, 2) + ' Md€</div><div class="t">' + esc(x.nom) + '</div>' + badges(x) + '</div>'; });
+  el.innerHTML = h + '</div></div>';
+  let all = false;
+  document.getElementById('bud-more').onclick = function(){ all = !all; document.getElementById('bud-bars').innerHTML = bars(all ? items : items.slice(0, 15), {dec: 1}); this.textContent = all ? 'Réduire' : 'Voir les ' + items.length + ' missions'; };
+})();
+
+// Toutes les administrations
+(function(){
+  const A = D.apu, el = document.getElementById('tab-apu');
+  const items = A.fonctions.map(f => ({label: f.nom, v: f.md, tip: (f.info ? f.info + ' ' : '') + 'Principaux postes : ' + f.detail.map(d => d.nom + ' ' + fr(d.md, 1) + ' Md€').join(' ; ') + '.'}));
+  let h = '<div class="card"><h2>' + esc(A.titre) + '</h2><p class="lead">' + esc(A.note) + '</p>' + badges(A);
+  h += stack(items, A.total) + '<h3>En milliards d\'euros</h3>' + bars(items, {dec: 1});
+  h += '<p class="note">Dans ce total, l\'aide économique extérieure pèse ' + fr(A.repere_international.aide_eco_exterieure, 1) + ' Md€ et l\'aide militaire à des pays étrangers ' + fr(A.repere_international.aide_militaire, 1) + ' Md€ (2024).</p></div>';
+  el.innerHTML = h;
+})();
+
+// Vers l'étranger
+(function(){
+  const I = D.international, el = document.getElementById('tab-intl');
+  const C = I.canaux, P = I.pays, G = P.agregats;
+  const ch = C.lignes.map(l => ({label: l.nom, v: l.md, tip: l.info}));
+  let h = '<div class="card"><h2>Aide publique au développement : par quel canal ?</h2><p class="lead">Total ' + fr(C.total, 0) + ' M€ nets en 2024, soit environ 0,47 % du revenu national. Un peu plus de la moitié passe en direct (bilatéral), le reste par des organisations.</p>' + badges(C);
+  h += stack(ch, C.total) + '<h3>Ce que recouvre l\'aide bilatérale (M€)</h3><p class="note">Ces composantes se recoupent en partie et ne s\'additionnent pas exactement.</p>' +
+    bars(C.composantes.map(c => ({label: c.nom, v: c.md, tip: c.info, color: '#c8693c'})), {dec: 0}) + '</div>';
+  const k = (code, title, extra) => { const a = P.lignes.find(x => x.code === code) || G[code]; if (!a) return '';
+    return '<div class="kpi"' + tipAttr(title, extra) + '><div class="n">' + fr(a.net, 0) + ' M$</div><div class="t">' + esc(title) + ' : versements nets 2024. Bruts ' + fr(a.brut, 0) + ', dont dons ' + fr(a.dons, 0) + ' et prêts ' + fr(a.prets, 0) + '. Part des contributions multilatérales imputée : ' + fr(a.multi, 0) + '.</div></div>'; };
+  h += '<div class="card"><h2>Trois cas souvent cités</h2>' + badges(P) + '<div class="grid3">' +
+    k('F', 'Afrique', 'Dont Afrique subsaharienne ' + fr(G.F6 && G.F6.net, 0) + ' M$ et Afrique du Nord ' + fr(G.F4 && G.F4.net, 0) + ' M$ nets. Environ la moitié des versements bruts sont des prêts.') +
+    k('DZA', 'Algérie', 'Aucun prêt. Selon une réponse ministérielle, l\'essentiel (environ 132 M€ en 2024) correspond au coût des étudiants algériens dans les universités françaises : de l\'argent dépensé en France.') +
+    k('UKR', 'Ukraine (aide au développement seulement)', 'L\'aide au développement bilatérale reste faible. L\'aide militaire (6,5 Md€ cumulés selon le ministère des Armées) et la part de l\'aide européenne ne sont pas de l\'APD : voir plus bas.') +
+    '</div><p class="note">La Chine ne reçoit plus d\'aide bilatérale française depuis 2021 dans les données de l\'OCDE ; seule une part imputée des contributions multilatérales (17 M$ en 2024) lui est attribuée.</p></div>';
+  h += '<div class="card"><h2>Par pays</h2><p class="lead">Versements 2024 en millions de dollars. Le net retire les remboursements de prêts ; il peut être négatif.</p>' + badges(P) +
+    '<div class="filters"><button data-f="top30" class="on">30 premiers pays</button><button data-f="suivi">Pays souvent cités</button><button data-f="all">Tous</button></div>' +
+    '<div style="max-height:620px;overflow:auto"><table id="ptab"><thead><tr><th data-k="rang">Rang</th><th data-k="nom">Pays</th><th data-k="net">Net</th><th data-k="brut">Brut</th><th data-k="dons">Dons</th><th data-k="prets">Prêts</th><th data-k="multi">Multilatéral imputé</th><th data-k="engag">Engagements</th><th data-k="net2023">Net 2023</th></tr></thead><tbody></tbody></table></div>' +
+    '<p class="note">Les dons comprennent des coûts dépensés en France (étudiants, réfugiés). Wallis-et-Futuna, collectivité française, figure parmi les receveurs selon l\'OCDE. Le multilatéral imputé est une répartition statistique, pas un versement de la France.</p></div>';
+  h += '<div class="card"><h2>Hors aide au développement, ou en partie seulement</h2><p class="lead">Contributions, prêts, garanties et aide militaire. Montants d\'années et de natures différentes : ne pas les additionner.</p><div class="grid3">';
+  I.hors_apd.forEach(x => { h += '<div class="kpi"' + tipAttr(x.nom, x.nature) + '><div class="n">' + esc(x.montant) + '</div><div class="t">' + esc(x.nom) + '</div>' + badges(x) + '</div>'; });
+  el.innerHTML = h + '</div></div>';
+  let filt = 'top30', key = 'rang', dir = 1;
+  const max = Math.max.apply(null, P.lignes.map(x => Math.abs(x.net || 0)));
+  function draw(){
+    const rows = P.lignes.filter(x => filt === 'all' || x[filt]).slice().sort((a, b) => {
+      const va = a[key], vb = b[key];
+      if (typeof va === 'string') return dir * va.localeCompare(vb, 'fr');
+      return dir * ((va == null ? -1e12 : va) - (vb == null ? -1e12 : vb));
+    });
+    document.querySelector('#ptab tbody').innerHTML = rows.map(x => '<tr' + tipAttr(x.nom, 'Net 2022 : ' + fr(x.net2022, 1) + ' M$ ; 2023 : ' + fr(x.net2023, 1) + ' M$ ; 2024 : ' + fr(x.net, 1) + ' M$.' + (x.region ? ' Groupe : ' + x.region + '.' : '')) + '><td>' + (x.rang || '–') + '</td><td>' + esc(x.nom) + '</td><td>' + fr(x.net, 1) +
+      '<span class="mini' + ((x.net || 0) < 0 ? ' neg' : '') + '" style="width:' + (Math.abs(x.net || 0) / max * 60).toFixed(1) + 'px"></span></td><td>' + fr(x.brut, 1) + '</td><td>' + fr(x.dons, 1) + '</td><td>' + fr(x.prets, 1) + '</td><td>' + fr(x.multi, 1) + '</td><td>' + fr(x.engag, 1) + '</td><td>' + fr(x.net2023, 1) + '</td></tr>').join('');
+  }
+  el.querySelectorAll('.filters button').forEach(b => b.onclick = () => { filt = b.dataset.f; el.querySelectorAll('.filters button').forEach(x => x.classList.toggle('on', x === b)); draw(); });
+  el.querySelectorAll('th').forEach(th => th.onclick = () => { const k2 = th.dataset.k; dir = (key === k2) ? -dir : (k2 === 'rang' || k2 === 'nom' ? 1 : -1); key = k2; draw(); });
+  draw();
+})();
+
+// Onglets, infobulle, pied de page
+document.querySelectorAll('#nav button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('#nav button').forEach(x => x.classList.toggle('on', x === b));
+  document.querySelectorAll('section.tab').forEach(s => s.classList.toggle('on', s.id === 'tab-' + b.dataset.tab));
+  if (location.hash !== '#' + b.dataset.tab) history.replaceState(null, '', '#' + b.dataset.tab);
+});
+const start = location.hash.slice(1); const sb = document.querySelector('#nav button[data-tab="' + start + '"]'); if (sb) sb.click(); window.scrollTo(0, 0); window.addEventListener('load', () => window.scrollTo(0, 0));
+const tip = document.getElementById('tip');
+document.addEventListener('mousemove', e => {
+  const t = e.target.closest('[data-tip]');
+  if (!t || (!t.dataset.tip && !t.dataset.tt)) { tip.style.opacity = 0; return; }
+  tip.innerHTML = '<b>' + esc(t.dataset.tt) + '</b>' + esc(t.dataset.tip);
+  const x = Math.min(e.clientX + 14, window.innerWidth - tip.offsetWidth - 8), y = Math.min(e.clientY + 14, window.innerHeight - tip.offsetHeight - 8);
+  tip.style.left = x + 'px'; tip.style.top = y + 'px'; tip.style.opacity = 1;
+});
+document.getElementById('foot').textContent = 'Données assemblées le 2 décembre 2026 (heure de Paris). Badge vert : chiffre relu dans la source ; orange : partiel ; rouge : non vérifié. Détail et feuille de route : SOURCES.md. Données : data/ et sources.json.';
+})();
+</script>
+</body>
+</html>

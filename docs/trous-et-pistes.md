@@ -1,14 +1,17 @@
 # Couverture et trous
 
-Inventaire du 2 décembre 2026 (Europe/Paris). Les postes bien documentés ont une API ouverte. Les autres tiennent dans des PDF, ou dans des chiffres qui changent avec le périmètre.
+Inventaire du 2 décembre 2026 (Europe/Paris), complété le même jour pour les aides à l'étranger (détail : [aides-internationales.md](aides-internationales.md) ; liste à jour des points à creuser : [SOURCES.md](../SOURCES.md)). Les postes bien documentés ont une API ouverte. Les autres tiennent dans des PDF, ou dans des chiffres qui changent avec le périmètre.
 
 ## Tableau
 
 | Poste | Couverture | Ce qui manque | Pour combler |
 |---|---|---|---|
-| Aide publique au développement | Bonne | Détail par projet hors AFD ; écolage et coûts imputés mal séparables dans l'API par pays | CRS de l'OCDE (quand l'API répondra), IATI, document de politique transversale (jaune APD), questions écrites |
+| Aide publique au développement | Bonne | Détail par projet (API CRS en erreur 500) ; prêts AFD hors APD mêlés aux prêts APD dans l'open data ; Proparco par pays ; écolage par pays seulement via questions écrites | Fichier en masse du CRS, document de politique transversale « Développement » 2026, open data AFD filtré, questions écrites |
 | Budget de l'UE | Partielle | Retours par programme et par bénéficiaire ; solde net seulement en source secondaire | Financial Transparency System, rapport financier de la Commission, Voies et moyens tome I |
-| Organisations internationales | Faible | Aucun total interministériel trouvé ; contributions volontaires dispersées entre programmes | Question écrite au gouvernement ; demande à la Direction du budget via la CADA |
+| Organisations internationales | Partielle | Jaune des contributions internationales non retrouvé ; capital des banques multilatérales (BEI, BERD, BAD, BAII) ; OTAN militaire ; DCSD | PAP 105, 110 et 212 ; rapports annuels des banques ; question écrite ; CADA |
+| Dette des pays partenaires | Partielle | Annulations par année et par pays après 2017 ; encours des prêts du Trésor par pays | Rapport du Club de Paris, PAP du compte « Prêts à des États étrangers », OCDE DAC1 |
+| Ukraine | Partielle | Méthode de valorisation des cessions d'armes ; aide civile officielle ; part française de l'aide UE | Rapport au Parlement du ministère des Armées, Institut de Kiel, documents budgétaires sur la Facilité pour l'Ukraine |
+| Zone franc et garanties | Faible | Coût réel des garanties (aucun flux tant qu'elles ne sont pas appelées) | Cour des comptes, Banque de France |
 | Défense | Bonne sur le total, faible sur le détail | Programmes d'armement et opérations sous secret ; Ukraine : plusieurs chiffres selon le périmètre | Rapports de la Cour des comptes, rapports parlementaires, projets annuels de performances |
 | Santé et hôpitaux | Bonne sur le total | Investissements hospitaliers par établissement ; ATIH et ScanSanté bloquent les robots | Téléchargement manuel, Cour des comptes, DGOS, ARS |
 | Achats publics | Bonne | Complétude des DECP à vérifier ; paiements Chorus par fournisseur : pas de jeu ouvert confirmé | BOAMP et TED pour croiser ; demande CADA sur les paiements |

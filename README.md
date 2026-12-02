@@ -1,33 +1,44 @@
-# Dépenses de l'État — catalogue des sources
+# Dépenses de l'État — où va l'argent public
 
-Petit site statique pour prévisualiser les sources publiques qui permettraient de montrer où va l'argent public français, année après année, et d'alimenter un futur simulateur.
+Prototype statique pour montrer où va l'argent public français et préparer un futur simulateur. État au 2 décembre 2026 (Europe/Paris). Les chiffres affichés sont les premiers trouvés : ils seront affinés.
 
-Ce dépôt n'est pas le site final. C'est un inventaire vérifié le 2 décembre 2026 (Europe/Paris) : liens testés, API, formats, licences, trous, et le cas particulier de l'aide à la Chine.
+## Trois fichiers, trois rôles
+
+| Fichier | Pour qui | Contenu |
+|---|---|---|
+| `index.html` | le lecteur | Vue graphique simplifiée : budget de l'État par mission, toutes les administrations par fonction, aides et transferts vers l'étranger (par canal, par pays, hors aide au développement). Chaque chiffre porte son année, le nom court de sa source et un badge de fiabilité. Pas de catalogue. |
+| `SOURCES.md` | le prochain agent ou contributeur | Feuille de route unique : sources examinées (lien, API ou téléchargement, résultat du test, date, fiabilité), ce qui reste à creuser, prochaines étapes, journal des modifications, puis une fiche détaillée par source. À lire en premier. |
+| `sources.json` | un programme | La donnée machine derrière `SOURCES.md` (88 sources, 15 postes). |
+
+Autres fichiers :
+
+- `data/aide-par-pays.json` et `.csv` : aide de la France par pays, 2020-2024 (OCDE), net, brut, dons, prêts, remboursements, multilatéral imputé, humanitaire, engagements.
+- `data/afd-concours-2024.json` : financements signés par l'AFD en 2024, par pays, prêts et subventions.
+- `data/vue-ensemble.json` : les chiffres affichés par `index.html`.
+- `data/raw/` : extractions brutes (OCDE, Eurostat, loi de finances) pour refaire les calculs.
+- `docs/aides-internationales.md` : inventaire de toutes les aides et transferts vers d'autres États et organisations.
+- `docs/trous-et-pistes.md` : couverture par poste et façons de combler.
+- `docs/sources.md` : renvoie vers `SOURCES.md` (fusionné).
 
 ## Ouvrir la page
 
-Aucun outil de construction n'est nécessaire, aucun réseau non plus.
+Aucun outil ni réseau nécessaire : double-cliquer sur `index.html` (les données sont recopiées dans la page, elle s'ouvre en `file://`). Survoler une barre affiche une explication.
 
-- Double-cliquer sur `index.html`, ou
-- Dans un terminal : `xdg-open index.html` (Linux) / `open index.html` (macOS)
+## Mettre à jour
 
-Les données sont dans `sources.json` et aussi recopiées dans la page, pour qu'elle s'ouvre en `file://` sans serveur. Si vous modifiez uniquement `sources.json`, relancez `python3 tools/embed.py` pour remettre à jour la copie dans `index.html` et la fiche `docs/sources.md`.
+```bash
+python3 tools/build_aides.py   # data/aide-par-pays.* depuis data/raw/
+python3 tools/build_vue.py     # data/vue-ensemble.json
+python3 tools/embed.py         # sources.json, index.html, SOURCES.md
+```
 
-## Contenu
-
-- `index.html` — catalogue filtrable par poste de dépense, avec recherche, badge de facilité (1 à 5), présence d'une API, format, licence, historique, lien, résultat du test, et un badge « non vérifié » quand c'est le cas.
-- `sources.json` — les mêmes données, lisibles par un programme.
-- `docs/sources.md` — une fiche par source, avec l'exemple d'appel `curl` réellement lancé.
-- `docs/trous-et-pistes.md` — ce qui est bien couvert, ce qui reste opaque, et comment combler (jaunes, Cour des comptes, questions parlementaires, CADA).
-
-58 sources, 13 postes de dépense.
+Les sources se modifient dans `tools/data_*.py`, la feuille de route dans `tools/roadmap.py`. Ajouter une ligne au journal de `SOURCES.md` (via `roadmap.py`) à chaque passage.
 
 ## Deux précautions
 
-1. **Le budget de l'État n'est pas « toutes les dépenses publiques ».** En 2024, les administrations publiques ont dépensé 1 672 Md€ (57 % du PIB). Les retraites et la santé, les deux plus gros postes, sont surtout portés par la Sécurité sociale, pas par le budget voté au Parlement pour l'État.
-
-2. **Un chiffre sans source n'a pas été écrit.** Un badge « non vérifié » signifie que le lien a été bloqué aux robots (403), que la connexion sécurisée a échoué, que l'API n'a pas répondu, ou que le montant vient d'une recherche web et doit être relu dans le document avant publication.
+1. **Le budget de l'État n'est pas « toutes les dépenses publiques ».** En 2024, les administrations publiques ont dépensé 1 671,8 Md€ (Eurostat). Retraites et santé sont surtout portées par la Sécurité sociale.
+2. **Un chiffre sans source n'est pas écrit.** Le badge « non vérifié » signale un lien bloqué ou un montant repris d'une recherche web, à relire avant publication. Brut et net, engagements et versements, prêts, dons et annulations sont toujours distingués.
 
 ## Licence des données
 
-La plupart des jeux français sont en Licence Ouverte Etalab 2.0 : réutilisation libre, y compris commerciale, à condition de citer la source et la date de mise à jour, et de ne pas donner l'impression d'un site officiel. Les conditions de l'OCDE, d'Eurostat, du SIPRI et des sources secondaires sont à lire sur chaque fiche.
+La plupart des jeux français sont en Licence Ouverte Etalab 2.0 (citer la source et la date). Conditions de l'OCDE, d'Eurostat et des sources secondaires : voir chaque fiche dans `SOURCES.md`.

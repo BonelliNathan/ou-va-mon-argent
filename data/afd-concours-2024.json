@@ -1,0 +1,1331 @@
+{
+  "meta": {
+    "titre": "Concours signés par l'AFD en 2024, par pays et par produit",
+    "extrait_le": "2026-12-02",
+    "fuseau": "Europe/Paris",
+    "source": "AFD, open data, jeu « les-concours-de-l-afd » (API Opendatasoft v2.1, sans clé)",
+    "api": "https://opendata.afd.fr/api/explore/v2.1/catalog/datasets/les-concours-de-l-afd/records?select=recipient_country_narrative,groupe_de_produit,sum(sum_transaction_value_text)%20as%20total&where=year(annee_signature)=2024&group_by=recipient_country_narrative,groupe_de_produit",
+    "unite": "millions, devise non précisée par le jeu (vraisemblablement euros : non vérifié)",
+    "nature": "Engagements signés (montant du concours à la signature), pas des versements. Inclut des prêts non concessionnels (hors APD) et des fonds délégués par l'UE ou d'autres bailleurs (argent non français).",
+    "fiabilite": "partielle"
+  },
+  "totaux_2024": {
+    "prets": 6112.92,
+    "subventions": 1371.91,
+    "dont_fonds_delegues": 344.99
+  },
+  "pays": [
+    {
+      "pays_afd": "AFRIQUE DU SUD",
+      "prets": 534.25,
+      "subventions": 0.45,
+      "dont_fonds_delegues": 0.0,
+      "nb_concours": 3,
+      "total": 534.7
+    },
+    {
+      "pays_afd": "BRESIL",
+      "prets": 526.0,
+      "subventions": 0.0,
+      "dont_fonds_delegues": 0.0,
+      "nb_concours": 6,
+      "total": 526.0
+    },
+    {
+      "pays_afd": "MAROC",
+      "prets": 442.5,
+      "subventions": 16.82,
+      "dont_fonds_delegues": 0.0,
+      "nb_concours": 17,
+      "total": 459.32
+    },
+    {
+      "pays_afd": "MULTI-PAYS",
+      "prets": 322.33,
+      "subventions": 56.11,
+      "dont_fonds_delegues": 10.57,
+      "nb_concours": 28,
+      "total": 378.44
+    },
+    {
+      "pays_afd": "MEXIQUE",
+      "prets": 326.8,
+      "subventions": 0.0,
+      "dont_fonds_delegues": 0.0,
+      "nb_concours": 3,
+      "total": 326.8
+    },
+    {
+      "pays_afd": "INDE",
+      "prets": 289.23,
+      "subventions": 14.19,
+      "dont_fonds_delegues": 14.19,
+      "nb_concours": 5,
+      "total": 303.42
+    },
+    {
+      "pays_afd": "EQUATEUR",
+      "prets": 291.06,
+      "subventions": 4.27,
+      "dont_fonds_delegues": 4.27,
+      "nb_concours": 4,
+      "total": 295.33
+    },
+    {
+      "pays_afd": "ROYAUME DU CAMBODGE",
+      "prets": 257.0,
+      "subventions": 12.73,
+      "dont_fonds_delegues": 12.0,
+      "nb_concours": 6,
+      "total": 269.73
+    },
+    {
+      "pays_afd": "COTE D'IVOIRE",
+      "prets": 145.7,
+      "subventions": 115.76,
+      "dont_fonds_delegues": 6.61,
+      "nb_concours": 16,
+      "total": 261.46
+    },
+    {
+      "pays_afd": "INDONESIE",
+      "prets": 200.0,
+      "subventions": 17.6,
+      "dont_fonds_delegues": 17.6,
+      "nb_concours": 4,
+      "total": 217.6
+    },
+    {
+      "pays_afd": "OUZBEKISTAN",
+      "prets": 192.2,
+      "subventions": 4.73,
+      "dont_fonds_delegues": 4.73,
+      "nb_concours": 3,
+      "total": 196.93
+    },
+    {
+      "pays_afd": "TUNISIE",
+      "prets": 158.0,
+      "subventions": 9.92,
+      "dont_fonds_delegues": 1.92,
+      "nb_concours": 7,
+      "total": 167.92
+    },
+    {
+      "pays_afd": "VIET-NAM",
+      "prets": 146.45,
+      "subventions": 20.8,
+      "dont_fonds_delegues": 20.46,
+      "nb_concours": 8,
+      "total": 167.25
+    },
+    {
+      "pays_afd": "TANZANIE, REPUBLIQUE UNIE",
+      "prets": 119.97,
+      "subventions": 37.87,
+      "dont_fonds_delegues": 34.87,
+      "nb_concours": 5,
+      "total": 157.84
+    },
+    {
+      "pays_afd": "JORDANIE",
+      "prets": 150.0,
+      "subventions": 0.48,
+      "dont_fonds_delegues": 0.0,
+      "nb_concours": 2,
+      "total": 150.48
+    },
+    {
+      "pays_afd": "SERBIE",
+      "prets": 148.3,
+      "subventions": 0.0,
+      "dont_fonds_delegues": 0.0,
+      "nb_concours": 3,
+      "total": 148.3
+    },
+    {
+      "pays_afd": "MADAGASCAR",
+      "prets": 68.28,
+      "subventions": 67.71,
+      "dont_fonds_delegues": 28.2,
+      "nb_concours": 27,
+      "total": 135.99
+    },
+    {
+      "pays_afd": "MOLDAVIE",
+      "prets": 130.0,
+      "subventions": 0.0,
+      "dont_fonds_delegues": 0.0,
+      "nb_concours": 2,
+      "total": 130.0
+    },
+    {
+      "pays_afd": "BANGLADESH",
+      "prets": 121.0,
+      "subventions": 2.5,
+      "dont_fonds_delegues": 0.0,
+      "nb_concours": 3,
+      "total": 123.5
+    },
+    {
+      "pays_afd": "ARMENIE",
+      "prets": 120.86,
+      "subventions": 1.26,
+      "dont_fonds_delegues": 0.0,
+      "nb_concours": 4,
+      "total": 122.12
+    },
+    {
+      "pays_afd": "ALBANIE",
+      "prets": 120.0,
+      "subventions": 1.45,
+      "dont_fonds_delegues": 1.45,
+      "nb_concours": 2,
+      "total": 121.45
+    },
+    {
+      "pays_afd": "COLOMBIE",
+      "prets": 114.66,
+      "subventions": 3.35,
+      "dont_fonds_delegues": 0.0,
+      "nb_concours": 7,
+      "total": 118.01
+    },
+    {
+      "pays_afd": "PAKISTAN",
+      "prets": 117.37,
+      "subventions": 0.0,
+      "dont_fonds_delegues": 0.0,
+      "nb_concours": 2,
+      "total": 117.37
+    },
+    {
+      "pays_afd": "GUINEE",
+      "prets": 63.0,
+      "subventions": 43.09,
+      "dont_fonds_delegues": 38.66,
+      "nb_concours": 9,
+      "total": 106.09
+    },
+    {
+      "pays_afd": "NAMIBIE",
+      "prets": 100.0,
+      "subventions": 3.81,
+      "dont_fonds_delegues": 3.81,
+      "nb_concours": 3,
+      "total": 103.81
+    },
+    {
+      "pays_afd": "TURQUIE",
+      "prets": 100.0,
+      "subventions": 1.3,
+      "dont_fonds_delegues": 0.0,
+      "nb_concours": 2,
+      "total": 101.3
+    },
+    {
+      "pays_afd": "COSTA RICA",
+      "prets": 100.0,
+      "subventions": 0.0,
+      "dont_fonds_delegues": 0.0,
+      "nb_concours": 1,
+      "total": 100.0
+    },
+    {
+      "pays_afd": "MONTENEGRO",
+      "prets": 100.0,
+      "subventions": 0.0,
+      "dont_fonds_delegues": 0.0,
+      "nb_concours": 1,
+      "total": 100.0
+    },
+    {
+      "pays_afd": "NIGERIA",
+      "prets": 100.0,
+      "subventions": 0.0,
+      "dont_fonds_delegues": 0.0,
+      "nb_concours": 1,
+      "total": 100.0
+    },
+    {
+      "pays_afd": "RWANDA",
+      "prets": 80.0,
+      "subventions": 10.35,
+      "dont_fonds_delegues": 9.2,
+      "nb_concours": 4,
+      "total": 90.35
+    },
+    {
+      "pays_afd": "DOMINICAINE,REPUBLIQUE",
+      "prets": 88.2,
+      "subventions": 0.4,
+      "dont_fonds_delegues": 0.0,
+      "nb_concours": 2,
+      "total": 88.6
+    },
+    {
+      "pays_afd": "BENIN",
+      "prets": 60.0,
+      "subventions": 25.19,
+      "dont_fonds_delegues": 7.22,
+      "nb_concours": 8,
+      "total": 85.19
+    },
+    {
+      "pays_afd": "ARGENTINE",
+      "prets": 82.76,
+      "subventions": 0.0,
+      "dont_fonds_delegues": 0.0,
+      "nb_concours": 1,
+      "total": 82.76
+    },
+    {
+      "pays_afd": "TCHAD",
+      "prets": 0.0,
+      "subventions": 72.74,
+      "dont_fonds_delegues": 22.57,
+      "nb_concours": 12,
+      "total": 72.74
+    },
+    {
+      "pays_afd": "KENYA",
+      "prets": 63.0,
+      "subventions": 0.0,
+      "dont_fonds_delegues": 0.0,
+      "nb_concours": 1,
+      "total": 63.0
+    },
+    {
+      "pays_afd": "MAURITANIE",
+      "prets": 40.0,
+      "subventions": 22.9,
+      "dont_fonds_delegues": 0.0,
+      "nb_concours": 7,
+      "total": 62.9
+    },
+    {
+      "pays_afd": "TOGO",
+      "prets": 40.8,
+      "subventions": 12.05,
+      "dont_fonds_delegues": 2.15,
+      "nb_concours": 6,
+      "total": 52.85
+    },
+    {
+      "pays_afd": "GEORGIE",
+      "prets": 33.2,
+      "subventions": 19.5,
+      "dont_fonds_delegues": 19.5,
+      "nb_concours": 3,
+      "total": 52.7
+    },
+    {
+      "pays_afd": "ETHIOPIE",
+      "prets": 0.0,
+      "subventions": 51.91,
+      "dont_fonds_delegues": 0.5,
+      "nb_concours": 9,
+      "total": 51.91
+    },
+    {
+      "pays_afd": "DJIBOUTI",
+      "prets": 0.0,
+      "subventions": 49.0,
+      "dont_fonds_delegues": 0.0,
+      "nb_concours": 5,
+      "total": 49.0
+    },
+    {
+      "pays_afd": "REPUBLIQUE DEMOCRATIQUE DU CONGO.",
+      "prets": 0.0,
+      "subventions": 49.0,
+      "dont_fonds_delegues": 0.0,
+      "nb_concours": 6,
+      "total": 49.0
+    },
+    {
+      "pays_afd": "CAMEROUN",
+      "prets": 0.0,
+      "subventions": 39.99,
+      "dont_fonds_delegues": 1.87,
+      "nb_concours": 9,
+      "total": 39.99
+    },
+    {
+      "pays_afd": "SENEGAL",
+      "prets": 0.0,
+      "subventions": 38.92,
+      "dont_fonds_delegues": 19.47,
+      "nb_concours": 18,
+      "total": 38.92
+    },
+    {
+      "pays_afd": "NIGER\nCAMEROUN\nMULTI-PAYS\nTCHAD\nNIGERIA",
+      "prets": 0.0,
+      "subventions": 38.48,
+      "dont_fonds_delegues": 30.48,
+      "nb_concours": 2,
+      "total": 38.48
+    },
+    {
+      "pays_afd": "TERRITOIRES AUTONOMES PALESTINIENS",
+      "prets": 0.0,
+      "subventions": 36.92,
+      "dont_fonds_delegues": 0.0,
+      "nb_concours": 8,
+      "total": 36.92
+    },
+    {
+      "pays_afd": "FRANCE",
+      "prets": 0.0,
+      "subventions": 31.0,
+      "dont_fonds_delegues": 0.0,
+      "nb_concours": 33,
+      "total": 31.0
+    },
+    {
+      "pays_afd": "COMORES",
+      "prets": 0.0,
+      "subventions": 21.0,
+      "dont_fonds_delegues": 0.0,
+      "nb_concours": 5,
+      "total": 21.0
+    },
+    {
+      "pays_afd": "PEROU",
+      "prets": 20.0,
+      "subventions": 0.65,
+      "dont_fonds_delegues": 0.0,
+      "nb_concours": 2,
+      "total": 20.65
+    },
+    {
+      "pays_afd": "CENTRAFRICAINE, REPUBLIQUE",
+      "prets": 0.0,
+      "subventions": 20.2,
+      "dont_fonds_delegues": 2.2,
+      "nb_concours": 3,
+      "total": 20.2
+    },
+    {
+      "pays_afd": "LAOS, REPUBLIQUE DEMOCRATIQUE POPULAIRE",
+      "prets": 0.0,
+      "subventions": 19.55,
+      "dont_fonds_delegues": 8.41,
+      "nb_concours": 6,
+      "total": 19.55
+    },
+    {
+      "pays_afd": "GUINEE\nCOTE D'IVOIRE\nGAMBIE\nSENEGAL\nSIERRA LEONE\nTOGO\nGHANA\nGUINEE-BISSAU\nMULTI-PAYS\nNIGERIA\nBENIN\nLIBERIA\nMALI",
+      "prets": 0.0,
+      "subventions": 19.35,
+      "dont_fonds_delegues": 9.35,
+      "nb_concours": 2,
+      "total": 19.35
+    },
+    {
+      "pays_afd": "LIBAN",
+      "prets": 0.0,
+      "subventions": 18.96,
+      "dont_fonds_delegues": 0.0,
+      "nb_concours": 8,
+      "total": 18.96
+    },
+    {
+      "pays_afd": "INDONESIE\nMAURICE\nROYAUME DU CAMBODGE\nFIDJI\nKIRIBATI\nLAOS, REPUBLIQUE DEMOCRATIQUE POPULAIRE\nPAPOUASIE-NOUVELLE-GUINEE\nSALOMON,ILES\nSEYCHELLES\nVIET-NAM\nMULTI-PAYS\nCOMORES\nMADAGASCAR",
+      "prets": 0.0,
+      "subventions": 15.0,
+      "dont_fonds_delegues": 0.0,
+      "nb_concours": 3,
+      "total": 15.0
+    },
+    {
+      "pays_afd": "BURKINA FASO",
+      "prets": 0.0,
+      "subventions": 12.35,
+      "dont_fonds_delegues": 0.0,
+      "nb_concours": 2,
+      "total": 12.35
+    },
+    {
+      "pays_afd": "MARSHALL, ILES\nSALOMON,ILES\nTANZANIE, REPUBLIQUE UNIE\nCOMORES\nMADAGASCAR\nSAINT-VINCENT-ET-GRENADINES\nVANUATU\nFIDJI\nKIRIBATI\nANTIGUA-ET-BARBUDA\nMICRONESIE\nSEYCHELLES\nSAMOA\nMULTI-PAYS\nMAURICE\nMOZAMBIQUE\nTUVALU\nSAINTE-LUCIE\nTONGA",
+      "prets": 0.0,
+      "subventions": 12.0,
+      "dont_fonds_delegues": 0.0,
+      "nb_concours": 1,
+      "total": 12.0
+    },
+    {
+      "pays_afd": "HAITI",
+      "prets": 0.0,
+      "subventions": 11.98,
+      "dont_fonds_delegues": 0.0,
+      "nb_concours": 6,
+      "total": 11.98
+    },
+    {
+      "pays_afd": "CONGO",
+      "prets": 0.0,
+      "subventions": 10.3,
+      "dont_fonds_delegues": 2.8,
+      "nb_concours": 2,
+      "total": 10.3
+    },
+    {
+      "pays_afd": "BURUNDI",
+      "prets": 0.0,
+      "subventions": 10.16,
+      "dont_fonds_delegues": 0.16,
+      "nb_concours": 2,
+      "total": 10.16
+    },
+    {
+      "pays_afd": "BENIN\nCAMEROUN\nNIGERIA\nHAITI\nETHIOPIE\nPHILIPPINES\nPAKISTAN\nGUINEE\nMULTI-PAYS\nDOMINICAINE,REPUBLIQUE\nCOTE D'IVOIRE",
+      "prets": 0.0,
+      "subventions": 10.0,
+      "dont_fonds_delegues": 0.0,
+      "nb_concours": 1,
+      "total": 10.0
+    },
+    {
+      "pays_afd": "CAMEROUN\nMULTI-PAYS\nNIGERIA\nTCHAD",
+      "prets": 0.0,
+      "subventions": 10.0,
+      "dont_fonds_delegues": 0.0,
+      "nb_concours": 1,
+      "total": 10.0
+    },
+    {
+      "pays_afd": "SENEGAL\nGUINEE\nROYAUME DU CAMBODGE\nMADAGASCAR\nCAMEROUN\nMULTI-PAYS",
+      "prets": 0.0,
+      "subventions": 10.0,
+      "dont_fonds_delegues": 0.0,
+      "nb_concours": 1,
+      "total": 10.0
+    },
+    {
+      "pays_afd": "TCHAD\nSENEGAL\nGUINEE\nTOGO\nCAMEROUN\nMULTI-PAYS\nCOTE D'IVOIRE\nBENIN\nMAURITANIE\nNIGERIA",
+      "prets": 0.0,
+      "subventions": 10.0,
+      "dont_fonds_delegues": 0.0,
+      "nb_concours": 2,
+      "total": 10.0
+    },
+    {
+      "pays_afd": "GUINEE-BISSAU",
+      "prets": 0.0,
+      "subventions": 9.0,
+      "dont_fonds_delegues": 0.0,
+      "nb_concours": 2,
+      "total": 9.0
+    },
+    {
+      "pays_afd": "GUADELOUPE\nSAINT-KITTS-ET-NEVIS (ST CHRISTOPHE)\nSURINAME\nSAINT-MARTIN (PARTIE FRANCAISE)\nANTIGUA-ET-BARBUDA\nDOMINICAINE,REPUBLIQUE\nMULTI-PAYS\nGUYANE FRANCAISE\nSAINTE-LUCIE\nMARTINIQUE\nHAITI\nSAINT-BARTHELEMY",
+      "prets": 0.0,
+      "subventions": 8.0,
+      "dont_fonds_delegues": 0.0,
+      "nb_concours": 1,
+      "total": 8.0
+    },
+    {
+      "pays_afd": "LIBERIA",
+      "prets": 0.0,
+      "subventions": 8.0,
+      "dont_fonds_delegues": 0.0,
+      "nb_concours": 2,
+      "total": 8.0
+    },
+    {
+      "pays_afd": "COLOMBIE\nUKRAINE\nETHIOPIE\nMULTI-PAYS\nBANGLADESH",
+      "prets": 0.0,
+      "subventions": 7.0,
+      "dont_fonds_delegues": 0.0,
+      "nb_concours": 1,
+      "total": 7.0
+    },
+    {
+      "pays_afd": "LIBAN\nMADAGASCAR\nCOTE D'IVOIRE\nHAITI\nMULTI-PAYS\nMAROC",
+      "prets": 0.0,
+      "subventions": 7.0,
+      "dont_fonds_delegues": 0.0,
+      "nb_concours": 1,
+      "total": 7.0
+    },
+    {
+      "pays_afd": "BRESIL\nBOLIVIE\nEQUATEUR\nMULTI-PAYS\nPEROU\nCOLOMBIE",
+      "prets": 0.0,
+      "subventions": 6.96,
+      "dont_fonds_delegues": 0.0,
+      "nb_concours": 1,
+      "total": 6.96
+    },
+    {
+      "pays_afd": "IRAQ",
+      "prets": 0.0,
+      "subventions": 6.57,
+      "dont_fonds_delegues": 0.0,
+      "nb_concours": 1,
+      "total": 6.57
+    },
+    {
+      "pays_afd": "PAPOUASIE-NOUVELLE-GUINEE\nMULTI-PAYS\nFIDJI",
+      "prets": 0.0,
+      "subventions": 6.0,
+      "dont_fonds_delegues": 0.0,
+      "nb_concours": 1,
+      "total": 6.0
+    },
+    {
+      "pays_afd": "MADAGASCAR\nMULTI-PAYS\nCOTE D'IVOIRE\nKENYA\nMALAWI",
+      "prets": 0.0,
+      "subventions": 5.8,
+      "dont_fonds_delegues": 0.0,
+      "nb_concours": 1,
+      "total": 5.8
+    },
+    {
+      "pays_afd": "BENIN\nMULTI-PAYS\nGHANA\nCOTE D'IVOIRE\nTOGO",
+      "prets": 0.0,
+      "subventions": 5.0,
+      "dont_fonds_delegues": 0.0,
+      "nb_concours": 1,
+      "total": 5.0
+    },
+    {
+      "pays_afd": "UKRAINE",
+      "prets": 0.0,
+      "subventions": 5.0,
+      "dont_fonds_delegues": 0.0,
+      "nb_concours": 1,
+      "total": 5.0
+    },
+    {
+      "pays_afd": "ANGOLA",
+      "prets": 0.0,
+      "subventions": 4.74,
+      "dont_fonds_delegues": 4.74,
+      "nb_concours": 1,
+      "total": 4.74
+    },
+    {
+      "pays_afd": "SAMOA\nTUVALU\nVANUATU\nSALOMON,ILES\nMULTI-PAYS\nWALLIS ET FUTUNA\nFIDJI\nPOLYNESIE FRANCAISE\nKIRIBATI",
+      "prets": 0.0,
+      "subventions": 4.3,
+      "dont_fonds_delegues": 0.0,
+      "nb_concours": 2,
+      "total": 4.3
+    },
+    {
+      "pays_afd": "NEPAL\nCOTE D'IVOIRE\nPHILIPPINES\nBURKINA FASO\nETHIOPIE\nMULTI-PAYS\nBIRMANIE (MYANMAR)\nREPUBLIQUE DEMOCRATIQUE DU CONGO.\nALGERIE\nMADAGASCAR",
+      "prets": 0.0,
+      "subventions": 4.23,
+      "dont_fonds_delegues": 0.0,
+      "nb_concours": 1,
+      "total": 4.23
+    },
+    {
+      "pays_afd": "BANGLADESH\nROYAUME DU CAMBODGE\nGUINEE\nKIRGHIZISTAN\nPHILIPPINES\nSOUDAN\nTERRITOIRES AUTONOMES PALESTINIENS\nTHAILANDE\nMULTI-PAYS\nREPUBLIQUE DEMOCRATIQUE DU CONGO.\nBIRMANIE (MYANMAR)\nSYRIENNE, REPUBLIQUE ARABE\nTCHAD\nTURQUIE\nOUGANDA\nZIMBABWE\nNICARAGUA\nVENEZUELA\nCOLOMBIE\nEGYPTE\nMEXIQUE",
+      "prets": 0.0,
+      "subventions": 4.23,
+      "dont_fonds_delegues": 0.0,
+      "nb_concours": 1,
+      "total": 4.23
+    },
+    {
+      "pays_afd": "COTE D'IVOIRE\nROYAUME DU CAMBODGE\nLAOS, REPUBLIQUE DEMOCRATIQUE POPULAIRE\nMAROC\nMULTI-PAYS\nHAITI\nMADAGASCAR\nVIET-NAM\nSENEGAL",
+      "prets": 0.0,
+      "subventions": 4.0,
+      "dont_fonds_delegues": 0.0,
+      "nb_concours": 1,
+      "total": 4.0
+    },
+    {
+      "pays_afd": "REPUBLIQUE DEMOCRATIQUE DU CONGO.\nEGYPTE\nSENEGAL\nCOTE D'IVOIRE\nEQUATEUR\nMOLDAVIE\nGABON\nGHANA\nROYAUME DU CAMBODGE\nMAROC\nMADAGASCAR\nOUGANDA\nCAMEROUN\nINDE\nMULTI-PAYS\nBOLIVIE\nCONGO\nMOZAMBIQUE\nOUZBEKISTAN\nALGERIE\nMAURITANIE",
+      "prets": 0.0,
+      "subventions": 4.0,
+      "dont_fonds_delegues": 0.0,
+      "nb_concours": 1,
+      "total": 4.0
+    },
+    {
+      "pays_afd": "HAITI\nBIRMANIE (MYANMAR)\nSENEGAL\nGUINEE\nTOGO\nMULTI-PAYS\nLIBERIA\nSIERRA LEONE\nVIET-NAM",
+      "prets": 0.0,
+      "subventions": 3.96,
+      "dont_fonds_delegues": 0.0,
+      "nb_concours": 1,
+      "total": 3.96
+    },
+    {
+      "pays_afd": "SENEGAL\nTOGO\nMADAGASCAR\nSIERRA LEONE\nBENIN\nBURKINA FASO\nMULTI-PAYS\nLIBAN",
+      "prets": 0.0,
+      "subventions": 3.96,
+      "dont_fonds_delegues": 0.0,
+      "nb_concours": 1,
+      "total": 3.96
+    },
+    {
+      "pays_afd": "BURUNDI\nNIGER\nBURKINA FASO\nGUINEE\nMAROC\nCAMEROUN\nTOGO\nBENIN\nMULTI-PAYS\nCOTE D'IVOIRE\nDJIBOUTI\nTCHAD\nREPUBLIQUE DEMOCRATIQUE DU CONGO.\nCONGO\nMAURICE",
+      "prets": 0.0,
+      "subventions": 3.42,
+      "dont_fonds_delegues": 0.0,
+      "nb_concours": 1,
+      "total": 3.42
+    },
+    {
+      "pays_afd": "CAMEROUN\nTCHAD\nBURKINA FASO\nCENTRAFRICAINE, REPUBLIQUE\nJORDANIE\nMULTI-PAYS\nREPUBLIQUE DEMOCRATIQUE DU CONGO.\nIRAQ\nNIGER\nLIBAN\nTERRITOIRES AUTONOMES PALESTINIENS",
+      "prets": 0.0,
+      "subventions": 3.25,
+      "dont_fonds_delegues": 0.0,
+      "nb_concours": 1,
+      "total": 3.25
+    },
+    {
+      "pays_afd": "BOLIVIE\nTERRITOIRES AUTONOMES PALESTINIENS\nSENEGAL\nPEROU\nVIET-NAM\nINDE\nBENIN\nBIRMANIE (MYANMAR)\nTOGO\nMULTI-PAYS\nARMENIE\nBRESIL\nBANGLADESH\nCOLOMBIE\nMAURITANIE",
+      "prets": 0.0,
+      "subventions": 3.24,
+      "dont_fonds_delegues": 0.0,
+      "nb_concours": 1,
+      "total": 3.24
+    },
+    {
+      "pays_afd": "TCHAD\nBENIN\nGUINEE\nFRANCE\nRWANDA\nTOGO\nREPUBLIQUE DEMOCRATIQUE DU CONGO.\nCAMEROUN\nROYAUME DU CAMBODGE\nMULTI-PAYS\nCOTE D'IVOIRE\nMADAGASCAR",
+      "prets": 0.0,
+      "subventions": 3.15,
+      "dont_fonds_delegues": 0.0,
+      "nb_concours": 1,
+      "total": 3.15
+    },
+    {
+      "pays_afd": "GABON",
+      "prets": 0.0,
+      "subventions": 3.0,
+      "dont_fonds_delegues": 3.0,
+      "nb_concours": 1,
+      "total": 3.0
+    },
+    {
+      "pays_afd": "GUINEE\nCOTE D'IVOIRE\nMULTI-PAYS\nSENEGAL",
+      "prets": 0.0,
+      "subventions": 3.0,
+      "dont_fonds_delegues": 0.0,
+      "nb_concours": 1,
+      "total": 3.0
+    },
+    {
+      "pays_afd": "KENYA\nMAURICE\nTHAILANDE\nMADAGASCAR\nTANZANIE, REPUBLIQUE UNIE\nINDE\nMULTI-PAYS\nBANGLADESH\nMOZAMBIQUE\nAFRIQUE DU SUD\nCOMORES\nSRI LANKA",
+      "prets": 0.0,
+      "subventions": 3.0,
+      "dont_fonds_delegues": 0.0,
+      "nb_concours": 1,
+      "total": 3.0
+    },
+    {
+      "pays_afd": "KOSOVO\nALBANIE\nMACEDOINE DU NORD\nSERBIE\nMULTI-PAYS\nBOSNIE-HERZEGOVINE\nMONTENEGRO",
+      "prets": 0.0,
+      "subventions": 3.0,
+      "dont_fonds_delegues": 0.0,
+      "nb_concours": 1,
+      "total": 3.0
+    },
+    {
+      "pays_afd": "PEROU\nEQUATEUR\nMULTI-PAYS\nCOLOMBIE",
+      "prets": 0.0,
+      "subventions": 3.0,
+      "dont_fonds_delegues": 0.0,
+      "nb_concours": 2,
+      "total": 3.0
+    },
+    {
+      "pays_afd": "TCHAD\nTOGO\nCOTE D'IVOIRE\nCAMEROUN\nMULTI-PAYS\nGUINEE\nBENIN\nGUINEE-BISSAU\nMAURITANIE\nSENEGAL",
+      "prets": 0.0,
+      "subventions": 3.0,
+      "dont_fonds_delegues": 0.0,
+      "nb_concours": 1,
+      "total": 3.0
+    },
+    {
+      "pays_afd": "COLOMBIE\nCOSTA RICA\nEGYPTE\nKENYA\nSENEGAL\nCOTE D'IVOIRE\nEQUATEUR\nPHILIPPINES\nTURQUIE\nAFRIQUE DU SUD\nINDE\nSERBIE\nVIET-NAM\nMULTI-PAYS\nBANGLADESH\nJORDANIE\nMAURICE\nMOZAMBIQUE\nOUZBEKISTAN\nSRI LANKA\nINDONESIE",
+      "prets": 0.0,
+      "subventions": 2.98,
+      "dont_fonds_delegues": 0.0,
+      "nb_concours": 2,
+      "total": 2.98
+    },
+    {
+      "pays_afd": "BURUNDI\nDJIBOUTI\nDOMINICAINE,REPUBLIQUE\nETAT DE L'ERYTHREE\nGUINEE-BISSAU\nHAITI\nINDE\nROYAUME DU CAMBODGE\nSRI LANKA\nTHAILANDE\nVENEZUELA\nAZERBAIDJAN\nBENIN\nCONGO\nCAP-VERT\nALGERIE\nGAMBIE\nGUINEE\nMAURITANIE\nOUGANDA\nBOLIVIE\nBIRMANIE (MYANMAR)\nMEXIQUE\nSIERRA LEONE\nVIET-NAM\nYEMEN\nETHIOPIE\nHONDURAS\nJORDANIE\nMAROC\nRWANDA\nTOGO\nTURQUIE\nAFGHANISTAN\nARGENTINE\nBURKINA FASO\nBRESIL\nCENTRAFRICAINE, REPUBLIQUE\nCOTE D'IVOIRE\nEQUATEUR\nMONGOLIE\nNIGER\nPHILIPPINES\nTERRITOIRES AUTONOMES PALESTINIENS\nTUNISIE\nMULTI-PAYS\nREPUBLIQUE DEMOCRATIQUE DU CONGO.\nCAMEROUN\nGEORGIE\nKIRGHIZISTAN\nLIBERIA\nNIGERIA\nSOUDAN\nSOMALIE\nUKRAINE\nEGYPTE\nGHANA\nGUATEMALA\nKAZAKHSTAN\nLIBAN\nLIBYE\nNICARAGUA\nPARAGUAY\nSENEGAL\nEL SALVADOR\nSYRIENNE, REPUBLIQUE ARABE\nTCHAD\nTADJIKISTAN\nOUZBEKISTAN\nBANGLADESH\nCOLOMBIE\nCOSTA RICA\nPEROU\nPAKISTAN\nSURINAME",
+      "prets": 0.0,
+      "subventions": 2.52,
+      "dont_fonds_delegues": 0.0,
+      "nb_concours": 1,
+      "total": 2.52
+    },
+    {
+      "pays_afd": "TUNISIE\nMADAGASCAR\nSENEGAL\nCOTE D'IVOIRE\nEGYPTE\nMAURITANIE\nBENIN\nGUINEE\nMULTI-PAYS",
+      "prets": 0.0,
+      "subventions": 2.52,
+      "dont_fonds_delegues": 0.0,
+      "nb_concours": 7,
+      "total": 2.52
+    },
+    {
+      "pays_afd": "BENIN\nTUNISIE\nMULTI-PAYS\nSENEGAL\nCOTE D'IVOIRE",
+      "prets": 0.0,
+      "subventions": 2.5,
+      "dont_fonds_delegues": 0.0,
+      "nb_concours": 1,
+      "total": 2.5
+    },
+    {
+      "pays_afd": "SENEGAL\nTCHAD\nMULTI-PAYS\nMAURITANIE",
+      "prets": 0.0,
+      "subventions": 2.5,
+      "dont_fonds_delegues": 0.0,
+      "nb_concours": 1,
+      "total": 2.5
+    },
+    {
+      "pays_afd": "VIET-NAM\nMULTI-PAYS\nLAOS, REPUBLIQUE DEMOCRATIQUE POPULAIRE\nPEROU\nEQUATEUR",
+      "prets": 0.0,
+      "subventions": 2.5,
+      "dont_fonds_delegues": 0.0,
+      "nb_concours": 1,
+      "total": 2.5
+    },
+    {
+      "pays_afd": "BURKINA FASO\nVIET-NAM\nMULTI-PAYS\nNEPAL\nROYAUME DU CAMBODGE\nTOGO",
+      "prets": 0.0,
+      "subventions": 2.42,
+      "dont_fonds_delegues": 0.0,
+      "nb_concours": 1,
+      "total": 2.42
+    },
+    {
+      "pays_afd": "CONGO\nGUINEE\nMADAGASCAR\nVIET-NAM\nHAITI\nSENEGAL\nMULTI-PAYS\nROYAUME DU CAMBODGE\nBIRMANIE (MYANMAR)",
+      "prets": 0.0,
+      "subventions": 2.4,
+      "dont_fonds_delegues": 0.0,
+      "nb_concours": 1,
+      "total": 2.4
+    },
+    {
+      "pays_afd": "BURKINA FASO\nCAMEROUN\nMULTI-PAYS\nCOTE D'IVOIRE\nTOGO",
+      "prets": 0.0,
+      "subventions": 2.29,
+      "dont_fonds_delegues": 0.0,
+      "nb_concours": 1,
+      "total": 2.29
+    },
+    {
+      "pays_afd": "MONGOLIE\nMAROC\nBENIN\nTADJIKISTAN\nMULTI-PAYS",
+      "prets": 0.0,
+      "subventions": 2.04,
+      "dont_fonds_delegues": 0.0,
+      "nb_concours": 1,
+      "total": 2.04
+    },
+    {
+      "pays_afd": "LAOS, REPUBLIQUE DEMOCRATIQUE POPULAIRE\nMADAGASCAR\nOUGANDA\nBIRMANIE (MYANMAR)\nGUINEE\nMOZAMBIQUE\nMULTI-PAYS",
+      "prets": 0.0,
+      "subventions": 2.0,
+      "dont_fonds_delegues": 0.0,
+      "nb_concours": 1,
+      "total": 2.0
+    },
+    {
+      "pays_afd": "LIBYE\nJORDANIE\nTURQUIE\nALBANIE\nALGERIE\nLIBAN\nSERBIE\nMULTI-PAYS\nMACEDOINE DU NORD\nMAROC\nMONTENEGRO\nTUNISIE",
+      "prets": 0.0,
+      "subventions": 2.0,
+      "dont_fonds_delegues": 0.0,
+      "nb_concours": 1,
+      "total": 2.0
+    },
+    {
+      "pays_afd": "REPUBLIQUE DEMOCRATIQUE DU CONGO.\nROYAUME DU CAMBODGE\nMOZAMBIQUE\nSENEGAL\nMAROC\nAFRIQUE DU SUD\nBENIN\nLAOS, REPUBLIQUE DEMOCRATIQUE POPULAIRE\nNIGERIA\nTUNISIE\nMULTI-PAYS\nTHAILANDE\nOUGANDA\nEGYPTE\nRWANDA\nVIET-NAM\nKENYA\nLIBERIA\nLESOTHO",
+      "prets": 0.0,
+      "subventions": 2.0,
+      "dont_fonds_delegues": 0.0,
+      "nb_concours": 2,
+      "total": 2.0
+    },
+    {
+      "pays_afd": "ROYAUME DU CAMBODGE\nSAMOA\nMAURITANIE\nZAMBIE\nGUINEE\nVANUATU\nBANGLADESH\nPAPOUASIE-NOUVELLE-GUINEE\nSALOMON,ILES\nMULTI-PAYS\nOUGANDA\nFIDJI\nRWANDA\nTONGA",
+      "prets": 0.0,
+      "subventions": 2.0,
+      "dont_fonds_delegues": 0.0,
+      "nb_concours": 1,
+      "total": 2.0
+    },
+    {
+      "pays_afd": "SOMALIE",
+      "prets": 0.0,
+      "subventions": 2.0,
+      "dont_fonds_delegues": 0.0,
+      "nb_concours": 1,
+      "total": 2.0
+    },
+    {
+      "pays_afd": "VIET-NAM\nLAOS, REPUBLIQUE DEMOCRATIQUE POPULAIRE\nPHILIPPINES\nMULTI-PAYS\nROYAUME DU CAMBODGE\nTHAILANDE",
+      "prets": 0.0,
+      "subventions": 2.0,
+      "dont_fonds_delegues": 0.0,
+      "nb_concours": 1,
+      "total": 2.0
+    },
+    {
+      "pays_afd": "MOZAMBIQUE\nBRESIL\nMULTI-PAYS\nGUINEE-BISSAU\nCONGO",
+      "prets": 0.0,
+      "subventions": 1.8,
+      "dont_fonds_delegues": 0.0,
+      "nb_concours": 1,
+      "total": 1.8
+    },
+    {
+      "pays_afd": "MULTI-PAYS\nSENEGAL\nTCHAD",
+      "prets": 0.0,
+      "subventions": 1.8,
+      "dont_fonds_delegues": 0.0,
+      "nb_concours": 1,
+      "total": 1.8
+    },
+    {
+      "pays_afd": "EGYPTE\nBURKINA FASO\nPHILIPPINES\nINDE\nMULTI-PAYS\nLIBAN\nMADAGASCAR",
+      "prets": 0.0,
+      "subventions": 1.7,
+      "dont_fonds_delegues": 0.0,
+      "nb_concours": 1,
+      "total": 1.7
+    },
+    {
+      "pays_afd": "SENEGAL\nGUINEE\nMULTI-PAYS",
+      "prets": 0.0,
+      "subventions": 1.7,
+      "dont_fonds_delegues": 0.0,
+      "nb_concours": 1,
+      "total": 1.7
+    },
+    {
+      "pays_afd": "CENTRAFRICAINE, REPUBLIQUE\nREPUBLIQUE DEMOCRATIQUE DU CONGO.\nMULTI-PAYS",
+      "prets": 0.0,
+      "subventions": 1.54,
+      "dont_fonds_delegues": 0.0,
+      "nb_concours": 1,
+      "total": 1.54
+    },
+    {
+      "pays_afd": "BURUNDI\nRWANDA\nMULTI-PAYS",
+      "prets": 0.0,
+      "subventions": 1.53,
+      "dont_fonds_delegues": 0.0,
+      "nb_concours": 1,
+      "total": 1.53
+    },
+    {
+      "pays_afd": "LIBAN\nJORDANIE\nIRAQ\nTERRITOIRES AUTONOMES PALESTINIENS\nMULTI-PAYS",
+      "prets": 0.0,
+      "subventions": 1.53,
+      "dont_fonds_delegues": 0.0,
+      "nb_concours": 1,
+      "total": 1.53
+    },
+    {
+      "pays_afd": "BENIN\nMULTI-PAYS\nTCHAD\nCOTE D'IVOIRE\nTOGO",
+      "prets": 0.0,
+      "subventions": 1.5,
+      "dont_fonds_delegues": 0.0,
+      "nb_concours": 1,
+      "total": 1.5
+    },
+    {
+      "pays_afd": "JORDANIE\nTUNISIE\nCOTE D'IVOIRE\nMADAGASCAR\nSENEGAL\nLIBAN\nMULTI-PAYS\nCOMORES",
+      "prets": 0.0,
+      "subventions": 1.5,
+      "dont_fonds_delegues": 0.0,
+      "nb_concours": 1,
+      "total": 1.5
+    },
+    {
+      "pays_afd": "REPUBLIQUE DEMOCRATIQUE DU CONGO.\nSENEGAL\nGUINEE\nCOTE D'IVOIRE\nCAMEROUN\nMULTI-PAYS\nNIGER",
+      "prets": 0.0,
+      "subventions": 1.5,
+      "dont_fonds_delegues": 0.0,
+      "nb_concours": 1,
+      "total": 1.5
+    },
+    {
+      "pays_afd": "MOZAMBIQUE",
+      "prets": 0.0,
+      "subventions": 1.47,
+      "dont_fonds_delegues": 0.0,
+      "nb_concours": 2,
+      "total": 1.47
+    },
+    {
+      "pays_afd": "CAMEROUN\nMULTI-PAYS\nINDONESIE\nLIBAN\nMAROC\nTUNISIE\nKENYA\nMAURITANIE\nREPUBLIQUE DEMOCRATIQUE DU CONGO.\nMALAISIE",
+      "prets": 0.0,
+      "subventions": 1.45,
+      "dont_fonds_delegues": 0.0,
+      "nb_concours": 1,
+      "total": 1.45
+    },
+    {
+      "pays_afd": "PHILIPPINES\nMULTI-PAYS\nROYAUME DU CAMBODGE",
+      "prets": 0.0,
+      "subventions": 1.36,
+      "dont_fonds_delegues": 0.0,
+      "nb_concours": 1,
+      "total": 1.36
+    },
+    {
+      "pays_afd": "RWANDA\nKENYA\nCOMORES\nAFRIQUE DU SUD\nOUGANDA\nMULTI-PAYS\nMADAGASCAR\nNIGERIA\nSENEGAL",
+      "prets": 0.0,
+      "subventions": 1.21,
+      "dont_fonds_delegues": 1.21,
+      "nb_concours": 1,
+      "total": 1.21
+    },
+    {
+      "pays_afd": "BOSNIE-HERZEGOVINE",
+      "prets": 0.0,
+      "subventions": 1.2,
+      "dont_fonds_delegues": 0.0,
+      "nb_concours": 1,
+      "total": 1.2
+    },
+    {
+      "pays_afd": "PHILIPPINES\nROYAUME DU CAMBODGE\nCONGO\nMULTI-PAYS\nREPUBLIQUE DEMOCRATIQUE DU CONGO.",
+      "prets": 0.0,
+      "subventions": 1.2,
+      "dont_fonds_delegues": 0.0,
+      "nb_concours": 1,
+      "total": 1.2
+    },
+    {
+      "pays_afd": "SENEGAL\nBURKINA FASO\nCAMEROUN\nMAURITANIE\nNIGER\nMULTI-PAYS\nCOTE D'IVOIRE\nTOGO\nREPUBLIQUE DEMOCRATIQUE DU CONGO.\nCONGO",
+      "prets": 0.0,
+      "subventions": 1.2,
+      "dont_fonds_delegues": 0.0,
+      "nb_concours": 1,
+      "total": 1.2
+    },
+    {
+      "pays_afd": "MULTI-PAYS\nCOMORES\nMADAGASCAR",
+      "prets": 0.0,
+      "subventions": 1.19,
+      "dont_fonds_delegues": 0.0,
+      "nb_concours": 1,
+      "total": 1.19
+    },
+    {
+      "pays_afd": "INDONESIE\nMAURICE\nMOZAMBIQUE\nMADAGASCAR\nTOGO\nMEXIQUE\nPHILIPPINES\nMULTI-PAYS\nTANZANIE, REPUBLIQUE UNIE\nSENEGAL",
+      "prets": 0.0,
+      "subventions": 1.1,
+      "dont_fonds_delegues": 0.0,
+      "nb_concours": 1,
+      "total": 1.1
+    },
+    {
+      "pays_afd": "MOZAMBIQUE\nBRESIL\nMULTI-PAYS\nGUINEE-BISSAU\nTCHAD",
+      "prets": 0.0,
+      "subventions": 1.06,
+      "dont_fonds_delegues": 0.0,
+      "nb_concours": 1,
+      "total": 1.06
+    },
+    {
+      "pays_afd": "BENIN\nMULTI-PAYS\nTOGO",
+      "prets": 0.0,
+      "subventions": 1.02,
+      "dont_fonds_delegues": 0.0,
+      "nb_concours": 1,
+      "total": 1.02
+    },
+    {
+      "pays_afd": "BURKINA FASO\nTUNISIE\nVIET-NAM\nMULTI-PAYS\nTCHAD\nMADAGASCAR",
+      "prets": 0.0,
+      "subventions": 1.0,
+      "dont_fonds_delegues": 0.0,
+      "nb_concours": 1,
+      "total": 1.0
+    },
+    {
+      "pays_afd": "BOLIVIE",
+      "prets": 0.0,
+      "subventions": 0.9,
+      "dont_fonds_delegues": 0.0,
+      "nb_concours": 2,
+      "total": 0.9
+    },
+    {
+      "pays_afd": "COTE D'IVOIRE\nMADAGASCAR\nMULTI-PAYS",
+      "prets": 0.0,
+      "subventions": 0.9,
+      "dont_fonds_delegues": 0.0,
+      "nb_concours": 1,
+      "total": 0.9
+    },
+    {
+      "pays_afd": "MULTI-PAYS\nMOZAMBIQUE\nROYAUME DU CAMBODGE",
+      "prets": 0.0,
+      "subventions": 0.9,
+      "dont_fonds_delegues": 0.0,
+      "nb_concours": 1,
+      "total": 0.9
+    },
+    {
+      "pays_afd": "COMORES\nMADAGASCAR\nMULTI-PAYS",
+      "prets": 0.0,
+      "subventions": 0.85,
+      "dont_fonds_delegues": 0.0,
+      "nb_concours": 1,
+      "total": 0.85
+    },
+    {
+      "pays_afd": "BENIN\nMULTI-PAYS\nCOTE D'IVOIRE",
+      "prets": 0.0,
+      "subventions": 0.8,
+      "dont_fonds_delegues": 0.0,
+      "nb_concours": 1,
+      "total": 0.8
+    },
+    {
+      "pays_afd": "HONDURAS\nMEXIQUE\nEL SALVADOR\nMULTI-PAYS",
+      "prets": 0.0,
+      "subventions": 0.77,
+      "dont_fonds_delegues": 0.0,
+      "nb_concours": 1,
+      "total": 0.77
+    },
+    {
+      "pays_afd": "BENIN\nGUINEE\nMULTI-PAYS",
+      "prets": 0.0,
+      "subventions": 0.75,
+      "dont_fonds_delegues": 0.0,
+      "nb_concours": 1,
+      "total": 0.75
+    },
+    {
+      "pays_afd": "TUNISIE\nALGERIE\nMULTI-PAYS",
+      "prets": 0.0,
+      "subventions": 0.7,
+      "dont_fonds_delegues": 0.0,
+      "nb_concours": 1,
+      "total": 0.7
+    },
+    {
+      "pays_afd": "CAMEROUN\nMULTI-PAYS",
+      "prets": 0.0,
+      "subventions": 0.68,
+      "dont_fonds_delegues": 0.0,
+      "nb_concours": 1,
+      "total": 0.68
+    },
+    {
+      "pays_afd": "COMORES\nMADAGASCAR\nTANZANIE, REPUBLIQUE UNIE\nMULTI-PAYS\nREUNION",
+      "prets": 0.0,
+      "subventions": 0.68,
+      "dont_fonds_delegues": 0.0,
+      "nb_concours": 1,
+      "total": 0.68
+    },
+    {
+      "pays_afd": "DOMINICAINE,REPUBLIQUE\nPEROU\nMULTI-PAYS",
+      "prets": 0.0,
+      "subventions": 0.68,
+      "dont_fonds_delegues": 0.0,
+      "nb_concours": 1,
+      "total": 0.68
+    },
+    {
+      "pays_afd": "ARGENTINE\nBOLIVIE\nCOLOMBIE\nEQUATEUR\nMULTI-PAYS\nCUBA\nMEXIQUE\nBRESIL\nPEROU",
+      "prets": 0.0,
+      "subventions": 0.65,
+      "dont_fonds_delegues": 0.65,
+      "nb_concours": 2,
+      "total": 0.65
+    },
+    {
+      "pays_afd": "GUATEMALA\nDOMINICAINE,REPUBLIQUE\nMULTI-PAYS\nARGENTINE\nMAROC\nNICARAGUA",
+      "prets": 0.0,
+      "subventions": 0.64,
+      "dont_fonds_delegues": 0.0,
+      "nb_concours": 1,
+      "total": 0.64
+    },
+    {
+      "pays_afd": "COSTA RICA\nSENEGAL\nROYAUME DU CAMBODGE\nMADAGASCAR\nTUNISIE\nVANUATU\nEQUATEUR\nINDE\nPAPOUASIE-NOUVELLE-GUINEE\nPHILIPPINES\nVIET-NAM\nMULTI-PAYS\nBANGLADESH\nMOZAMBIQUE",
+      "prets": 0.0,
+      "subventions": 0.64,
+      "dont_fonds_delegues": 0.0,
+      "nb_concours": 3,
+      "total": 0.64
+    },
+    {
+      "pays_afd": "ROYAUME DU CAMBODGE\nPARAGUAY\nREPUBLIQUE DEMOCRATIQUE DU CONGO.\nMULTI-PAYS\nGUATEMALA",
+      "prets": 0.0,
+      "subventions": 0.64,
+      "dont_fonds_delegues": 0.0,
+      "nb_concours": 1,
+      "total": 0.64
+    },
+    {
+      "pays_afd": "BURKINA FASO\nMULTI-PAYS\nGUINEE-BISSAU\nSENEGAL",
+      "prets": 0.0,
+      "subventions": 0.6,
+      "dont_fonds_delegues": 0.0,
+      "nb_concours": 1,
+      "total": 0.6
+    },
+    {
+      "pays_afd": "BURKINA FASO\nMULTI-PAYS\nTOGO",
+      "prets": 0.0,
+      "subventions": 0.6,
+      "dont_fonds_delegues": 0.0,
+      "nb_concours": 1,
+      "total": 0.6
+    },
+    {
+      "pays_afd": "NIGER",
+      "prets": 0.0,
+      "subventions": 0.6,
+      "dont_fonds_delegues": 0.0,
+      "nb_concours": 1,
+      "total": 0.6
+    },
+    {
+      "pays_afd": "PHILIPPINES",
+      "prets": 0.0,
+      "subventions": 0.6,
+      "dont_fonds_delegues": 0.0,
+      "nb_concours": 1,
+      "total": 0.6
+    },
+    {
+      "pays_afd": "COTE D'IVOIRE\nMULTI-PAYS\nSENEGAL",
+      "prets": 0.0,
+      "subventions": 0.58,
+      "dont_fonds_delegues": 0.0,
+      "nb_concours": 2,
+      "total": 0.58
+    },
+    {
+      "pays_afd": "CAMEROUN\nETHIOPIE\nMULTI-PAYS\nRWANDA\nTOGO\nOUGANDA",
+      "prets": 0.0,
+      "subventions": 0.55,
+      "dont_fonds_delegues": 0.0,
+      "nb_concours": 1,
+      "total": 0.55
+    },
+    {
+      "pays_afd": "MADAGASCAR\nCONGO\nMULTI-PAYS",
+      "prets": 0.0,
+      "subventions": 0.55,
+      "dont_fonds_delegues": 0.0,
+      "nb_concours": 1,
+      "total": 0.55
+    },
+    {
+      "pays_afd": "NIGERIA\nOUGANDA\nMULTI-PAYS\nINDONESIE\nMALAISIE\nTANZANIE, REPUBLIQUE UNIE\nJORDANIE\nKENYA",
+      "prets": 0.0,
+      "subventions": 0.51,
+      "dont_fonds_delegues": 0.0,
+      "nb_concours": 1,
+      "total": 0.51
+    },
+    {
+      "pays_afd": "REUNION\nMAYOTTE\nMULTI-PAYS\nCOMORES",
+      "prets": 0.0,
+      "subventions": 0.51,
+      "dont_fonds_delegues": 0.0,
+      "nb_concours": 1,
+      "total": 0.51
+    },
+    {
+      "pays_afd": "EGYPTE",
+      "prets": 0.0,
+      "subventions": 0.5,
+      "dont_fonds_delegues": 0.0,
+      "nb_concours": 1,
+      "total": 0.5
+    },
+    {
+      "pays_afd": "SENEGAL\nCOMORES\nTCHAD\nCONGO\nMULTI-PAYS",
+      "prets": 0.0,
+      "subventions": 0.5,
+      "dont_fonds_delegues": 0.0,
+      "nb_concours": 1,
+      "total": 0.5
+    },
+    {
+      "pays_afd": "ROYAUME DU CAMBODGE\nTHAILANDE\nVIET-NAM\nMULTI-PAYS\nLAOS, REPUBLIQUE DEMOCRATIQUE POPULAIRE",
+      "prets": 0.0,
+      "subventions": 0.4,
+      "dont_fonds_delegues": 0.0,
+      "nb_concours": 1,
+      "total": 0.4
+    },
+    {
+      "pays_afd": "SENEGAL\nFRANCE\nMULTI-PAYS",
+      "prets": 0.0,
+      "subventions": 0.4,
+      "dont_fonds_delegues": 0.0,
+      "nb_concours": 1,
+      "total": 0.4
+    },
+    {
+      "pays_afd": "TOGO\nMULTI-PAYS",
+      "prets": 0.0,
+      "subventions": 0.4,
+      "dont_fonds_delegues": 0.0,
+      "nb_concours": 1,
+      "total": 0.4
+    },
+    {
+      "pays_afd": "MADAGASCAR\nMULTI-PAYS",
+      "prets": 0.0,
+      "subventions": 0.34,
+      "dont_fonds_delegues": 0.0,
+      "nb_concours": 1,
+      "total": 0.34
+    },
+    {
+      "pays_afd": "EGYPTE\nLIBYE\nALGERIE\nTUNISIE\nMULTI-PAYS\nMAROC",
+      "prets": 0.0,
+      "subventions": 0.3,
+      "dont_fonds_delegues": 0.0,
+      "nb_concours": 1,
+      "total": 0.3
+    },
+    {
+      "pays_afd": "SENEGAL\nMULTI-PAYS\nMAURITANIE",
+      "prets": 0.0,
+      "subventions": 0.25,
+      "dont_fonds_delegues": 0.0,
+      "nb_concours": 1,
+      "total": 0.25
+    },
+    {
+      "pays_afd": "COSTA RICA\nVENEZUELA\nARGENTINE\nCHILI\nPANAMA\nURUGUAY\nBOLIVIE\nEQUATEUR\nHONDURAS\nMEXIQUE\nMULTI-PAYS\nBRESIL\nCUBA\nPARAGUAY\nGUATEMALA\nNICARAGUA\nEL SALVADOR\nCOLOMBIE\nPEROU",
+      "prets": 0.0,
+      "subventions": 0.17,
+      "dont_fonds_delegues": 0.17,
+      "nb_concours": 1,
+      "total": 0.17
+    },
+    {
+      "pays_afd": "ARGENTINE\nKENYA\nCOLOMBIE\nMULTI-PAYS\nBOLIVIE\nCOTE D'IVOIRE\nGUINEE\nTANZANIE, REPUBLIQUE UNIE\nBRESIL",
+      "prets": 0.0,
+      "subventions": 0.16,
+      "dont_fonds_delegues": 0.0,
+      "nb_concours": 1,
+      "total": 0.16
+    },
+    {
+      "pays_afd": "MEXIQUE\nKENYA\nMADAGASCAR\nOUGANDA\nMULTI-PAYS\nBENIN\nARGENTINE\nREPUBLIQUE DEMOCRATIQUE DU CONGO.\nSENEGAL",
+      "prets": 0.0,
+      "subventions": 0.12,
+      "dont_fonds_delegues": 0.0,
+      "nb_concours": 1,
+      "total": 0.12
+    }
+  ]
+}
