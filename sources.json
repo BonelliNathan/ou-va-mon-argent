@@ -1,0 +1,1514 @@
+{
+  "titre": "Catalogue des sources — dépenses publiques françaises",
+  "generated": "2026-12-02",
+  "timezone": "Europe/Paris",
+  "generated_label": "2 décembre 2026",
+  "categories": [
+    {
+      "id": "apd",
+      "label": "Aide publique au développement"
+    },
+    {
+      "id": "ue",
+      "label": "Budget de l'Union européenne"
+    },
+    {
+      "id": "oi",
+      "label": "Organisations internationales"
+    },
+    {
+      "id": "defense",
+      "label": "Défense et Ukraine"
+    },
+    {
+      "id": "sante",
+      "label": "Santé, Sécu, hôpitaux"
+    },
+    {
+      "id": "achats",
+      "label": "Achats publics"
+    },
+    {
+      "id": "subv",
+      "label": "Subventions aux associations"
+    },
+    {
+      "id": "aides",
+      "label": "Aides aux entreprises"
+    },
+    {
+      "id": "niches",
+      "label": "Niches fiscales"
+    },
+    {
+      "id": "dette",
+      "label": "Charge de la dette"
+    },
+    {
+      "id": "collec",
+      "label": "Collectivités et opérateurs"
+    },
+    {
+      "id": "invest",
+      "label": "Investissements et France 2030"
+    },
+    {
+      "id": "transverse",
+      "label": "Vue d'ensemble"
+    }
+  ],
+  "sources": [
+    {
+      "id": "ocde-dac2a",
+      "name": "OCDE, flux d'aide par pays receveur (DAC2A)",
+      "categories": [
+        "apd"
+      ],
+      "url": "https://sdmx.oecd.org/public/rest/dataflow/OECD.DCD.FSD",
+      "scope": "Tous les donateurs et receveurs : APD nette, brute, dons, prêts, remboursements, coopération technique, humanitaire, part multilatérale imputée.",
+      "api": true,
+      "api_detail": "SDMX REST, sans clé. Jeu DSD_DAC2@DF_DAC2A, version 1.7. Dimensions : DONOR, RECIPIENT, MEASURE, UNIT_MEASURE, PRICE_BASE.",
+      "api_example": "curl -sS \"https://sdmx.oecd.org/public/rest/data/OECD.DCD.FSD,DSD_DAC2@DF_DAC2A,1.7/FRA.CHN..USD.V?startPeriod=2015&endPeriod=2025&format=csvfilewithlabels\"",
+      "format": "CSV, JSON, XML",
+      "licence": "Conditions d'utilisation de l'OCDE, à lire avant réutilisation",
+      "history": "Testé de 2015 à 2025",
+      "update": "Données préliminaires en avril, détaillées en fin d'année (détail 2025 attendu en décembre 2026)",
+      "ease": 4,
+      "test": "200. CSV reçu : France vers Chine 2015-2020, totaux France 2019, 2020, 2023, 2024.",
+      "feeds": "Carte mondiale de l'APD, fiche Chine, parts par pays receveur.",
+      "figure": "APD France 2025 (préliminaire) : 14,533 Md$ US, 0,42 % du RNB, −10,9 % en volume. APD nette 2024 : 15 074 M$.",
+      "verified": true,
+      "unverified_reason": ""
+    },
+    {
+      "id": "ocde-crs",
+      "name": "OCDE, projet par projet (CRS)",
+      "categories": [
+        "apd"
+      ],
+      "url": "https://sdmx.oecd.org/public/rest/dataflow/OECD.DCD.FSD/DSD_CRS@DF_CRS/1.7",
+      "scope": "Chaque activité d'aide : secteur, type d'aide (dont bourses et coûts d'étudiants), canal, receveur.",
+      "api": true,
+      "api_detail": "Dataflow listé (DSD_CRS@DF_CRS 1.7). L'appel de données a échoué (HTTP 500). Explorateur : https://data-explorer.oecd.org/ (200).",
+      "api_example": "curl -sS \"https://sdmx.oecd.org/public/rest/data/OECD.DCD.FSD,DSD_CRS@DF_CRS,1.7/FRA.CHN.1000.100._T._T.D.V?startPeriod=2018&endPeriod=2024&format=csvfilewithlabels\"",
+      "format": "CSV (explorateur, fichiers en masse)",
+      "licence": "Conditions d'utilisation de l'OCDE, à lire",
+      "history": "Non testé (données inaccessibles par l'API le 2 décembre 2026)",
+      "update": "Comme le CAD, annuel",
+      "ease": 2,
+      "test": "Structure 200 ; six clés de données essayées : HTTP 500. Le flux est annoté « non production ».",
+      "verified": false,
+      "unverified_reason": "API de données en échec (HTTP 500) ; le détail par projet n'a pas pu être lu.",
+      "feeds": "Détail de la nature de l'aide (écolage, prêts, dons) une fois l'accès rétabli.",
+      "figure": ""
+    },
+    {
+      "id": "afd-opendata",
+      "name": "AFD, données ouvertes",
+      "categories": [
+        "apd"
+      ],
+      "url": "https://opendata.afd.fr/api/explore/v2.1/catalog/datasets",
+      "scope": "Projets et financements de l'Agence française de développement, par pays, y compris les lignes de prêts aux conditions du marché.",
+      "api": true,
+      "api_detail": "Opendatasoft Explore v2.1, sans clé. 23 jeux, dont les-projets-de-l-afd (2 374 enregistrements).",
+      "api_example": "curl -sS \"https://opendata.afd.fr/api/explore/v2.1/catalog/datasets?limit=0\"",
+      "format": "CSV, JSON, XLSX",
+      "licence": "À lire sur chaque jeu",
+      "history": "Le jeu les-projets-de-l-afd a été modifié le 2 décembre 2026",
+      "update": "Les projets : mise à jour observée le jour du test",
+      "ease": 5,
+      "test": "200. 23 jeux. Filtre Chine : 18 lignes (16 prêts d'environ 1 018 M et 2 fonds délégués de l'UE d'environ 13 M ; unité non précisée par l'API, probablement l'euro).",
+      "feeds": "Fiche Chine (prêts de marché, hors APD), liste des projets par pays.",
+      "figure": "18 lignes Chine dans les-projets-de-l-afd au 2 décembre 2026.",
+      "verified": true,
+      "unverified_reason": ""
+    },
+    {
+      "id": "iati",
+      "name": "IATI (transparence de l'aide)",
+      "categories": [
+        "apd"
+      ],
+      "url": "https://datastore.iatistandard.org/",
+      "scope": "Activités déclarées par l'AFD et d'autres acteurs français (tableau de bord IATI, via recherche web : 4 631 activités, 154 pays). Jeu data.gouv.fr : 97 fichiers XML.",
+      "api": true,
+      "api_detail": "Datastore IATI, sans clé. La requête de test n'a rien renvoyé : syntaxe à revoir. d-portal.org : 200.",
+      "api_example": "curl -sS \"https://datastore.iatistandard.org/search/activity?q=reporting_org_ref:FR-3&rows=0\"",
+      "format": "XML IATI",
+      "licence": "Libre selon le déclarant, à vérifier",
+      "history": "Fichiers data.gouv.fr mis à jour le 24 novembre 2026",
+      "update": "Mensuelle d'après la fiche data.gouv.fr",
+      "ease": 3,
+      "test": "Datastore 200, d-portal 200 ; tableau de bord IATI : 403 robots ; les URL iatiregistry.org/publisher/afd : 404.",
+      "verified": false,
+      "unverified_reason": "Tableau de bord IATI bloqué aux robots (403) ; la requête Datastore n'a rien renvoyé.",
+      "feeds": "Complément projet par projet de l'APD, hors agrégats OCDE.",
+      "figure": ""
+    },
+    {
+      "id": "lfi-csv",
+      "name": "LFI 2026 et PLF 2027, détail par mission et programme (Comptes Publics)",
+      "categories": [
+        "apd",
+        "defense",
+        "dette",
+        "invest",
+        "oi",
+        "transverse"
+      ],
+      "url": "https://comptespublics.fr/donnees/budget/lfi-2026.csv",
+      "scope": "Crédits de paiement (CP) et autorisations d'engagement (AE) votés (LFI 2026) ou proposés (PLF 2027) par mission et programme. Source dérivée de la loi, pas le fichier officiel de la Direction du budget.",
+      "api": false,
+      "api_detail": "Fichier CSV statique. PLF 2027 : https://comptespublics.fr/donnees/budget/plf-2027.csv. Page : https://comptespublics.fr/lois-de-finances/2026",
+      "api_example": "curl -sS -O \"https://comptespublics.fr/donnees/budget/lfi-2026.csv\"",
+      "format": "CSV",
+      "licence": "Non indiquée sur le fichier, à demander à l'éditeur",
+      "history": "Seulement 2026 et 2027 : les URL lfi-2024.csv et lfi-2025.csv renvoient 404",
+      "update": "À chaque loi ou projet de loi de finances",
+      "ease": 4,
+      "test": "200, 17 Ko. Mission APD 3,57 Md€ CP (2026) / 3,17 Md€ (PLF 2027, proposé). Défense 66,48 / 73,15. Charge de la dette (P117) 58,62 / 72,37. France 2030 4,40 / 4,0. Remboursements et dégrèvements 145,6 / 144,51.",
+      "feeds": "Totaux par mission pour l'État : APD (P110, P209), Défense, dette, France 2030, contributions.",
+      "figure": "LFI 2026 : mission APD 3,57 Md€ CP ; Défense 66,48 Md€ CP ; programme 117 (dette) 58,62 Md€ CP.",
+      "verified": true,
+      "unverified_reason": ""
+    },
+    {
+      "id": "senat-apd-plf2026",
+      "name": "Sénat, rapport spécial Aide publique au développement, PLF 2026",
+      "categories": [
+        "apd",
+        "oi"
+      ],
+      "url": "https://www.senat.fr/fileadmin/Commissions/Finances/2025-2026/PLF_2026/NP/APD_-_PLF_2026_-_NP.pdf",
+      "scope": "Analyse de la mission APD et des contributions multilatérales, dont la Banque mondiale (AID).",
+      "api": false,
+      "api_detail": "Aucun. Document parlementaire en PDF.",
+      "api_example": "",
+      "format": "PDF",
+      "licence": "Réutilisation des documents du Sénat, à vérifier",
+      "history": "Un rapport par projet de loi de finances",
+      "update": "Annuelle, à l'automne",
+      "ease": 1,
+      "test": "200, PDF.",
+      "feeds": "Contributions à la Banque mondiale, commentaire de la mission APD.",
+      "figure": "144,3 M€ à verser à l'AID en 2026 ; engagement AID-21 de 1,2 Md€ sur 2025-2027 (chiffres lus dans le rapport, à relire avant publication).",
+      "verified": true,
+      "unverified_reason": ""
+    },
+    {
+      "id": "an-avis-apd",
+      "name": "Assemblée nationale, avis affaires étrangères sur l'APD, PLF 2026",
+      "categories": [
+        "apd"
+      ],
+      "url": "https://www.assemblee-nationale.fr/dyn/17/rapports/cion_afetr/l17b1990-tiii_rapport-avis.pdf",
+      "scope": "Avis de la commission des affaires étrangères sur l'aide publique au développement.",
+      "api": false,
+      "api_detail": "Aucun. PDF.",
+      "api_example": "",
+      "format": "PDF",
+      "licence": "Réutilisation des documents de l'Assemblée, à vérifier",
+      "history": "Un avis par projet de loi de finances",
+      "update": "Annuelle",
+      "ease": 1,
+      "test": "200, PDF.",
+      "feeds": "Contexte et débat parlementaire sur l'APD.",
+      "figure": "",
+      "verified": true,
+      "unverified_reason": ""
+    },
+    {
+      "id": "senat-qe-chine",
+      "name": "Sénat, question écrite sur l'AFD et la Chine",
+      "categories": [
+        "apd"
+      ],
+      "url": "https://www.senat.fr/questions/base/2024/qSEQ241000408.html",
+      "scope": "Réponse officielle du gouvernement sur le partenariat de l'AFD avec la Chine : Proparco, prêts, comptage en APD.",
+      "api": false,
+      "api_detail": "Pas d'API testée sur cette page. Les données ouvertes du Sénat sont sur https://data.senat.fr/ (200).",
+      "api_example": "",
+      "format": "HTML",
+      "licence": "Réutilisation des documents du Sénat, à vérifier",
+      "history": "Les questions écrites existent depuis les années 1980 (durée non vérifiée ici)",
+      "update": "Au fil des questions et réponses",
+      "ease": 2,
+      "test": "200.",
+      "feeds": "Fiche Chine (Proparco, sortie du champ de l'APD depuis 2021).",
+      "figure": "Proparco : 140 M€ au secteur privé chinois de 2018 à 2023 ; la Chine n'est plus comptée en APD depuis 2021 (réponse 2024).",
+      "verified": true,
+      "unverified_reason": ""
+    },
+    {
+      "id": "legifrance-psr-ue",
+      "name": "Légifrance, loi de finances (prélèvement sur recettes UE, LPM, quote-part FMI)",
+      "categories": [
+        "ue",
+        "defense",
+        "oi"
+      ],
+      "url": "https://www.legifrance.gouv.fr/",
+      "scope": "Textes votés : article 143 de la loi n° 2026-103 (PSR-UE), loi de programmation militaire, article 159 de la loi n° 2025-127 (quote-part FMI).",
+      "api": true,
+      "api_detail": "API Légifrance via PISTE (https://piste.gouv.fr/, 200), OAuth, compte requis.",
+      "api_example": "curl -sS -o /dev/null -w \"%{http_code}\" \"https://www.legifrance.gouv.fr/\"",
+      "format": "HTML, PDF",
+      "licence": "Licence Ouverte (non vérifiée sur la page, 403 robots)",
+      "history": "Lois depuis 1945 (non vérifié)",
+      "update": "À chaque publication au Journal officiel",
+      "ease": 2,
+      "test": "403 robots sur les liens profonds et sur l'accueil. PISTE : 200. Les montants ci-dessous viennent de la recherche web, à relire sur Légifrance.",
+      "verified": false,
+      "unverified_reason": "Légifrance refuse les outils automatiques (403). Chiffres relevés par la recherche web, non rouverts.",
+      "feeds": "Montants votés du PSR-UE, enveloppes de la LPM, quote-part FMI.",
+      "figure": "PSR-UE 2026 voté : 28 439 880 549 €. Quote-part FMI portée de 20 155,1 à 30 232,7 millions de DTS (à vérifier). LPM : relèvement annoncé par la loi n° 2026-791, à vérifier."
+    },
+    {
+      "id": "eu-fts",
+      "name": "Commission européenne, Financial Transparency System",
+      "categories": [
+        "ue"
+      ],
+      "url": "https://ec.europa.eu/budget/financial-transparency-system/",
+      "scope": "Bénéficiaires directs des fonds gérés par la Commission, par pays et par programme.",
+      "api": false,
+      "api_detail": "Exports sur le site, non testés. Une URL de téléchargement devinée a renvoyé 404.",
+      "api_example": "",
+      "format": "Exports sur le site, non testés",
+      "licence": "Licence européenne, à lire",
+      "history": "Non vérifié",
+      "update": "Non vérifiée",
+      "ease": 2,
+      "test": "200 sur la page d'accueil.",
+      "verified": false,
+      "unverified_reason": "Aucun fichier d'export n'a été téléchargé ; l'URL de téléchargement devinée renvoie 404.",
+      "feeds": "Retours de l'UE par bénéficiaire, pour le solde net France.",
+      "figure": ""
+    },
+    {
+      "id": "eu-spending-revenue",
+      "name": "Commission européenne, dépenses et recettes 2021-2027",
+      "categories": [
+        "ue"
+      ],
+      "url": "https://commission.europa.eu/strategy-and-policy/eu-budget/long-term-eu-budget/2021-2027/spending-and-revenue_en",
+      "scope": "Contributions et retours par État membre, cadre financier 2021-2027.",
+      "api": false,
+      "api_detail": "Aucun test d'API.",
+      "api_example": "",
+      "format": "Non vérifié",
+      "licence": "À lire sur le site de la Commission",
+      "history": "Cadre 2021-2027",
+      "update": "Annuelle",
+      "ease": 2,
+      "test": "429 : limitation de débit, page non lue.",
+      "verified": false,
+      "unverified_reason": "La page a renvoyé 429, elle n'a pas été lue.",
+      "feeds": "Solde net de la France vis-à-vis du budget de l'UE.",
+      "figure": ""
+    },
+    {
+      "id": "senat-aee-plf2026",
+      "name": "Sénat, note Action extérieure de l'État, PLF 2026",
+      "categories": [
+        "ue",
+        "oi"
+      ],
+      "url": "https://www.senat.fr/fileadmin/cru-1762483659/Commissions/Finances/2025-2026/PLF_2026/NP/AEE_NP_PLF_2026.pdf",
+      "scope": "Programme 105 : contributions de la France aux organisations internationales, dont l'ONU et les opérations de maintien de la paix.",
+      "api": false,
+      "api_detail": "Aucun. PDF.",
+      "api_example": "",
+      "format": "PDF",
+      "licence": "Réutilisation des documents du Sénat, à vérifier",
+      "history": "Un rapport par projet de loi de finances",
+      "update": "Annuelle",
+      "ease": 1,
+      "test": "200, PDF.",
+      "feeds": "Fiche organisations internationales, contributions obligatoires.",
+      "figure": "Action 4 du programme 105 en 2026 : 602,9 M€, dont 205,4 M€ d'opérations de paix et 397,5 M€ de contributions (277 M€ ONU et agences). À relire dans le PDF avant publication.",
+      "verified": true,
+      "unverified_reason": ""
+    },
+    {
+      "id": "chiffrespublics",
+      "name": "Chiffres publics (source secondaire)",
+      "categories": [
+        "ue",
+        "defense"
+      ],
+      "url": "https://chiffrespublics.fr/debats/aide-a-l-ukraine/",
+      "scope": "Synthèses journalistiques citant des sources officielles : aide à l'Ukraine, retours de l'UE. Ne jamais utiliser seule.",
+      "api": false,
+      "api_detail": "Aucun.",
+      "api_example": "",
+      "format": "HTML",
+      "licence": "Source secondaire, à citer comme telle",
+      "history": "Non vérifié",
+      "update": "Au fil des dossiers",
+      "ease": 2,
+      "test": "200.",
+      "feeds": "Repères et fourchettes, toujours recoupés avec une source primaire.",
+      "figure": "Retours UE environ 16,5 Md€ dont PAC environ 9,5 Md€, solde net 2026 environ −7,9 Md€ (à recouper). Ukraine : fourchette 6,2 à 27,2 Md€ selon le périmètre.",
+      "verified": true,
+      "unverified_reason": ""
+    },
+    {
+      "id": "sipri",
+      "name": "SIPRI, dépenses militaires",
+      "categories": [
+        "defense"
+      ],
+      "url": "https://www.sipri.org/databases/milex",
+      "scope": "Dépenses militaires par pays, comparables entre eux.",
+      "api": false,
+      "api_detail": "Fichier XLSX annoncé ; le téléchargement direct a échoué en TLS depuis la boîte. Fiche PDF d'avril 2026 : https://www.sipri.org/sites/default/files/2026-04/2604_milex_2025.pdf",
+      "api_example": "curl -sS -O \"https://www.sipri.org/sites/default/files/2026-04/2604_milex_2025.pdf\"",
+      "format": "XLSX, PDF",
+      "licence": "Citer le SIPRI ; conditions à lire",
+      "history": "Séries longues (durée non vérifiée)",
+      "update": "Annuelle, fiche en avril",
+      "ease": 3,
+      "test": "Page 200. PDF 200 (731 Ko) : France 68,0 Md$ US en 2025, 2,0 % du PIB, +1,5 %.",
+      "feeds": "Comparaison internationale des dépenses de défense.",
+      "figure": "France 2025 : 68,0 Md$ US, 2,0 % du PIB (SIPRI, avril 2026).",
+      "verified": true,
+      "unverified_reason": ""
+    },
+    {
+      "id": "otan-depenses",
+      "name": "OTAN, dépenses de défense",
+      "categories": [
+        "defense",
+        "oi"
+      ],
+      "url": "https://www.nato.int/content/dam/nato/webready/documents/finance/def-exp-2025-en.pdf",
+      "scope": "Dépenses selon la définition OTAN, par Allié. Page d'accompagnement : https://www.nato.int/cps/en/natohq/topics_67655.htm (200).",
+      "api": false,
+      "api_detail": "Aucun.",
+      "api_example": "",
+      "format": "PDF",
+      "licence": "À lire sur le site de l'OTAN",
+      "history": "Un rapport par an",
+      "update": "Annuelle",
+      "ease": 2,
+      "test": "200 (la taille du PDF n'a pas été lue par curl).",
+      "verified": false,
+      "unverified_reason": "Le PDF a répondu 200 mais sa taille n'a pas été lue ; le chiffre 2025 vient de la recherche web.",
+      "feeds": "Comparaison OTAN, objectif de 2 % du PIB.",
+      "figure": "France 2025e : 61 780 M€, 2,05 % du PIB (à relire dans le PDF)."
+    },
+    {
+      "id": "ccomptes-defense",
+      "name": "Cour des comptes, Budget de l'État en 2025, mission Défense",
+      "categories": [
+        "defense"
+      ],
+      "url": "https://program-evaluation.ccomptes.fr/sites/default/files/2026-04/NEB-2026-Defense.pdf",
+      "scope": "Exécution 2025 de la mission Défense : crédits hors pensions, surcoûts des opérations extérieures et missions intérieures, soutien à l'Ukraine, flanc OTAN.",
+      "api": false,
+      "api_detail": "Aucun. PDF.",
+      "api_example": "",
+      "format": "PDF",
+      "licence": "Réutilisation des publications de la Cour, à vérifier",
+      "history": "Un rapport par exercice, en avril",
+      "update": "Annuelle",
+      "ease": 1,
+      "test": "Échec TLS depuis la boîte. L'accueil https://www.ccomptes.fr/ répond 200.",
+      "verified": false,
+      "unverified_reason": "Connexion sécurisée impossible depuis la boîte. Chiffres relevés par la recherche web, PDF non ouvert.",
+      "feeds": "Exécution réelle de la défense, OPEX, Ukraine au sens budgétaire.",
+      "figure": "50,5 Md€ de CP hors pensions en 2025 ; OPEX-MISSINT 954,1 M€ (1 212,3 M€ en 2024) ; Ukraine 593 M€ ; flanc OTAN 342 M€ (à relire)."
+    },
+    {
+      "id": "eurostat-cofog",
+      "name": "Eurostat, dépenses des administrations publiques par fonction (COFOG)",
+      "categories": [
+        "defense",
+        "sante",
+        "transverse"
+      ],
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/gov_10a_exp/default/table?lang=fr",
+      "scope": "Dépenses des APU par fonction (COFOG), comparables en Europe. Défense = GF02, santé = GF07.",
+      "api": true,
+      "api_detail": "JSON-stat, sans clé. Jeu gov_10a_exp.",
+      "api_example": "curl -sS \"https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_10a_exp?format=JSON&lang=EN&geo=FR&unit=MIO_EUR&sector=S13&na_item=TE&cofog99=GF02&time=2023&time=2024\"",
+      "format": "JSON, CSV",
+      "licence": "Réutilisation libre avec mention de la source",
+      "history": "Séries longues, à préciser par téléchargement",
+      "update": "Jeu mis à jour le 21 octobre 2026",
+      "ease": 4,
+      "test": "200. France, fonction défense : 51 179,8 M€ en 2023 et 54 199,0 M€ en 2024. La fonction santé (GF07) n'a pas été relue dans le même appel.",
+      "feeds": "Vue d'ensemble APU, comparaison européenne, total défense au sens des comptes nationaux.",
+      "figure": "Défense (COFOG GF02) France 2024 : 54 199,0 M€.",
+      "verified": true,
+      "unverified_reason": ""
+    },
+    {
+      "id": "kiel-ukraine",
+      "name": "Kiel Institute, Ukraine Support Tracker",
+      "categories": [
+        "defense"
+      ],
+      "url": "https://www.ifw-kiel.de/topics/war-against-ukraine/ukraine-support-tracker/",
+      "scope": "Aides à l'Ukraine par donateur : militaire, financière, humanitaire, selon une méthode unique.",
+      "api": false,
+      "api_detail": "Fichier XLSX à télécharger. Une URL de fichier devinée a renvoyé 404.",
+      "api_example": "",
+      "format": "XLSX (lien de téléchargement à prendre sur la page)",
+      "licence": "À lire sur le site de l'IfW Kiel",
+      "history": "Depuis février 2022",
+      "update": "Plusieurs fois par an",
+      "ease": 3,
+      "test": "200 sur la page.",
+      "feeds": "Fiche Ukraine, comparaison internationale.",
+      "figure": "France jusqu'à août 2026 : 6,23 Md€ militaire, 7,91 Md€ bilatéral (chiffres de la page, à relire).",
+      "verified": true,
+      "unverified_reason": ""
+    },
+    {
+      "id": "drees-pdf",
+      "name": "DREES, Les dépenses de santé en 2025",
+      "categories": [
+        "sante"
+      ],
+      "url": "https://drees.solidarites-sante.gouv.fr/sites/default/files/2026-09/Les%20d%C3%A9penses%20de%20sant%C3%A9%20en%202025_0.pdf",
+      "scope": "Comptes de la santé : qui paie quoi (Sécurité sociale, complémentaires, ménages).",
+      "api": false,
+      "api_detail": "PDF. Les séries sont aussi sur data.drees.",
+      "api_example": "",
+      "format": "PDF",
+      "licence": "À lire sur le site de la DREES",
+      "history": "Séries annuelles depuis 1950 (non vérifié)",
+      "update": "Publication annuelle, ici en septembre",
+      "ease": 2,
+      "test": "200, PDF.",
+      "feeds": "Total de la dépense de santé, part des financeurs.",
+      "figure": "Dépense courante de santé au sens international 2025 : 353,2 Md€ (11,8 % du PIB), dont 256,5 Md€ de consommation de soins et biens médicaux.",
+      "verified": true,
+      "unverified_reason": ""
+    },
+    {
+      "id": "data-drees",
+      "name": "data.drees, catalogue statistique de la santé",
+      "categories": [
+        "sante"
+      ],
+      "url": "https://data.drees.solidarites-sante.gouv.fr/pages/accueil/",
+      "scope": "265 jeux : établissements, personnels, dépenses de santé.",
+      "api": true,
+      "api_detail": "Opendatasoft Explore v2.1, sans clé.",
+      "api_example": "curl -sS \"https://data.drees.solidarites-sante.gouv.fr/api/explore/v2.1/catalog/datasets?limit=0\"",
+      "format": "CSV, JSON, XLSX",
+      "licence": "Licence par jeu, souvent Licence Ouverte",
+      "history": "Variable selon le jeu",
+      "update": "Variable selon le jeu",
+      "ease": 5,
+      "test": "200. Catalogue accessible.",
+      "feeds": "Séries détaillées de la santé, complément du PDF DREES.",
+      "figure": "",
+      "verified": true,
+      "unverified_reason": ""
+    },
+    {
+      "id": "data-ameli",
+      "name": "data.ameli, dépenses d'assurance maladie",
+      "categories": [
+        "sante"
+      ],
+      "url": "https://data.ameli.fr/api/explore/v2.1/catalog/datasets/depenses/records?limit=1",
+      "scope": "Dépenses remboursées par pathologie et par poste. 51 jeux au catalogue. La page d'accueil a renvoyé 404 ; l'API fonctionne.",
+      "api": true,
+      "api_detail": "Opendatasoft Explore v2.1, sans clé.",
+      "api_example": "curl -sS \"https://data.ameli.fr/api/explore/v2.1/catalog/datasets/depenses/records?limit=1\"",
+      "format": "CSV, JSON",
+      "licence": "ODbL",
+      "history": "À partir de 2021 dans l'exemple lu",
+      "update": "Non vérifiée précisément",
+      "ease": 5,
+      "test": "200 : 24 800 enregistrements. Exemple : 3,66 Md€ remboursés en 2021 pour une catégorie d'affections de longue durée.",
+      "feeds": "Détail des dépenses d'assurance maladie par pathologie.",
+      "figure": "",
+      "verified": true,
+      "unverified_reason": ""
+    },
+    {
+      "id": "secu-site",
+      "name": "Sécurité sociale, annexes des lois de financement",
+      "categories": [
+        "sante"
+      ],
+      "url": "https://www.securite-sociale.fr/",
+      "scope": "ONDAM, comptes des régimes, rapports à la commission des comptes.",
+      "api": false,
+      "api_detail": "Non testé.",
+      "api_example": "",
+      "format": "PDF, tableaux (non vérifiés en détail)",
+      "licence": "À lire",
+      "history": "Annuel",
+      "update": "Annuelle, et au fil des LFSS",
+      "ease": 2,
+      "test": "200 sur l'accueil. Une URL profonde devinée a renvoyé 404.",
+      "verified": false,
+      "unverified_reason": "Les annexes chiffrées n'ont pas été téléchargées ; seule la page d'accueil a été ouverte.",
+      "feeds": "ONDAM voté et exécuté, comptes des régimes.",
+      "figure": "ONDAM 2026 : 274,4 Md€ (loi n° 2025-1403) ; PLFSS 2027 le rectifie à 273,3 Md€ (chiffres de recherche web, à relire dans la loi)."
+    },
+    {
+      "id": "ccomptes-ralfss",
+      "name": "Cour des comptes, application des lois de financement de la Sécu 2025",
+      "categories": [
+        "sante"
+      ],
+      "url": "https://program-evaluation.ccomptes.fr/sites/default/files/2025-05/20250526-RALFSS-2025-Execution-Ondam.pdf",
+      "scope": "Exécution de l'ONDAM et investissement hospitalier du Ségur.",
+      "api": false,
+      "api_detail": "Aucun. PDF.",
+      "api_example": "",
+      "format": "PDF",
+      "licence": "Réutilisation des publications de la Cour, à vérifier",
+      "history": "Annuel, en mai",
+      "update": "Annuelle",
+      "ease": 1,
+      "test": "Échec TLS depuis la boîte.",
+      "verified": false,
+      "unverified_reason": "PDF non ouvert (TLS). Chiffres du Ségur relevés par la recherche web.",
+      "feeds": "Investissements hospitaliers, exécution de l'ONDAM.",
+      "figure": "Ségur : 6,5 Md€ d'aide, 3,3 Md€ décaissés de 2021 à 2024 (à relire)."
+    },
+    {
+      "id": "atih-scansante",
+      "name": "ATIH et ScanSanté",
+      "categories": [
+        "sante"
+      ],
+      "url": "https://www.atih.sante.fr/",
+      "scope": "Activité et financement des hôpitaux, par établissement.",
+      "api": false,
+      "api_detail": "Non testé.",
+      "api_example": "",
+      "format": "Tableaux en ligne ; formats non vérifiés",
+      "licence": "Non vérifiée",
+      "history": "Non vérifié",
+      "update": "Non vérifiée",
+      "ease": 2,
+      "test": "ATIH : 200. ScanSanté : 403 robots. La page open-data de l'ATIH a renvoyé 404.",
+      "verified": false,
+      "unverified_reason": "ScanSanté bloqué aux robots ; pas de jeu open data trouvé à l'URL essayée.",
+      "feeds": "Détail hospitalier par établissement, une fois les fichiers récupérés à la main.",
+      "figure": ""
+    },
+    {
+      "id": "anap-hospidiag",
+      "name": "ANAP et Hospidiag",
+      "categories": [
+        "sante"
+      ],
+      "url": "https://www.anap.fr/",
+      "scope": "Indicateurs de gestion des établissements de santé.",
+      "api": false,
+      "api_detail": "Non testé.",
+      "api_example": "",
+      "format": "Non vérifié",
+      "licence": "Non vérifiée",
+      "history": "Non vérifié",
+      "update": "Non vérifiée",
+      "ease": 2,
+      "test": "ANAP : 200. Hospidiag : 403 robots.",
+      "verified": false,
+      "unverified_reason": "Hospidiag bloqué aux robots ; aucun fichier n'a été téléchargé.",
+      "feeds": "Indicateurs de gestion hospitalière, en complément de l'ATIH.",
+      "figure": ""
+    },
+    {
+      "id": "decp",
+      "name": "Données essentielles de la commande publique (DECP)",
+      "categories": [
+        "achats"
+      ],
+      "url": "https://www.data.gouv.fr/datasets/donnees-essentielles-de-la-commande-publique-fichiers-consolides",
+      "scope": "Marchés publics et concessions : acheteur, titulaire (SIRET), objet, code CPV, montant, durée, lieu.",
+      "api": true,
+      "api_detail": "API data.gouv.fr, sans clé. Fichier consolidé decp-global.json, 1,06 Go. Mise à jour quotidienne.",
+      "api_example": "curl -sS \"https://www.data.gouv.fr/api/1/datasets/donnees-essentielles-de-la-commande-publique-fichiers-consolides/\"",
+      "format": "JSON, CSV, Parquet",
+      "licence": "À lire sur la fiche (souvent Licence Ouverte)",
+      "history": "Depuis 2019 environ (non vérifié)",
+      "update": "Quotidienne",
+      "ease": 3,
+      "test": "200. Lecture des premiers octets d'un fichier mensuel : marché de 31 000 €, avec SIRET de l'acheteur et du titulaire.",
+      "feeds": "Qui vend quoi à l'État et aux collectivités, par fournisseur.",
+      "figure": "Fichier consolidé de 1,06 Go au moment du test.",
+      "verified": true,
+      "unverified_reason": ""
+    },
+    {
+      "id": "decp-info",
+      "name": "decp.info, moteur de recherche sur les DECP",
+      "categories": [
+        "achats"
+      ],
+      "url": "https://decp.info/",
+      "scope": "Interface de recherche sur les données essentielles de la commande publique.",
+      "api": false,
+      "api_detail": "Non vérifié.",
+      "api_example": "",
+      "format": "HTML",
+      "licence": "Réutilisation des DECP, à confirmer",
+      "history": "Suit les DECP",
+      "update": "Suit les DECP",
+      "ease": 3,
+      "test": "200.",
+      "feeds": "Exploration manuelle des marchés, complément du fichier brut.",
+      "figure": "",
+      "verified": true,
+      "unverified_reason": ""
+    },
+    {
+      "id": "boamp",
+      "name": "BOAMP, avis de marchés publics",
+      "categories": [
+        "achats"
+      ],
+      "url": "https://boamp-datadila.opendatasoft.com/api/explore/v2.1/catalog/datasets/boamp/records?limit=0",
+      "scope": "Avis d'appels d'offres et d'attribution publiés en France, depuis 2015. La page données-ouvertes du BOAMP a renvoyé 404 ; l'API Opendatasoft fonctionne.",
+      "api": true,
+      "api_detail": "Opendatasoft Explore v2.1, sans clé.",
+      "api_example": "curl -sS \"https://boamp-datadila.opendatasoft.com/api/explore/v2.1/catalog/datasets/boamp/records?limit=0\"",
+      "format": "CSV, JSON",
+      "licence": "À lire sur le jeu",
+      "history": "Depuis 2015",
+      "update": "Quotidienne",
+      "ease": 5,
+      "test": "200 : 1 732 425 avis.",
+      "feeds": "Avis de marchés, à croiser avec les DECP (attributions).",
+      "figure": "1 732 425 avis depuis 2015.",
+      "verified": true,
+      "unverified_reason": ""
+    },
+    {
+      "id": "ted",
+      "name": "TED, avis européens de marchés",
+      "categories": [
+        "achats"
+      ],
+      "url": "https://docs.ted.europa.eu/api/latest/index.html",
+      "scope": "Avis européens, tous pays, filtrable sur l'acheteur français. Portail : https://ted.europa.eu/en/ (200).",
+      "api": true,
+      "api_detail": "POST https://api.ted.europa.eu/v3/notices/search, sans clé pour la recherche.",
+      "api_example": "curl -sS -X POST https://api.ted.europa.eu/v3/notices/search -H 'Content-Type: application/json' -d '{\"query\":\"buyer-country=FRA\",\"fields\":[\"notice-title\"],\"limit\":1}'",
+      "format": "JSON",
+      "licence": "Réutilisation libre (non vérifiée en détail)",
+      "history": "Depuis 2015 environ (non vérifié)",
+      "update": "Continue",
+      "ease": 4,
+      "test": "Documentation 200. POST avec buyer-country=FRA : 200, 952 156 avis.",
+      "feeds": "Marchés européens des acheteurs français, complément du BOAMP.",
+      "figure": "952 156 avis d'acheteurs français.",
+      "verified": true,
+      "unverified_reason": ""
+    },
+    {
+      "id": "oecp",
+      "name": "Observatoire économique de la commande publique",
+      "categories": [
+        "achats"
+      ],
+      "url": "https://www.economie.gouv.fr/daj/observatoire-economique-commande-publique",
+      "scope": "Statistiques et rapport annuel sur le poids des marchés publics.",
+      "api": false,
+      "api_detail": "Aucun.",
+      "api_example": "",
+      "format": "PDF, XLSX (non vérifiés)",
+      "licence": "Non vérifiée",
+      "history": "Annuel",
+      "update": "Annuelle",
+      "ease": 2,
+      "test": "403 robots.",
+      "verified": false,
+      "unverified_reason": "Page bloquée aux robots (403) ; aucun rapport n'a été téléchargé.",
+      "feeds": "Chiffres agrégés du poids de la commande publique.",
+      "figure": ""
+    },
+    {
+      "id": "jaune-asso-pdf",
+      "name": "Jaune « Effort financier de l'État en faveur des associations », PLF 2027",
+      "categories": [
+        "subv"
+      ],
+      "url": "https://www.assemblee-nationale.fr/dyn/contenu/visualisation/1129753/file/14-Jaune%202027%20-%20Effort%20financier%20de%20l%27Etat%20en%20faveur%20des%20associations.pdf",
+      "scope": "Flux de l'État vers les associations, par programme. Un « jaune » est une annexe du projet de loi de finances.",
+      "api": false,
+      "api_detail": "Aucun. PDF.",
+      "api_example": "",
+      "format": "PDF",
+      "licence": "Réutilisation des documents de l'Assemblée, à vérifier",
+      "history": "Annuel, avec le projet de loi de finances",
+      "update": "Annuelle, à l'automne",
+      "ease": 1,
+      "test": "200, PDF (1,3 Mo).",
+      "feeds": "Total des subventions aux associations, détail par programme.",
+      "figure": "8,947 Md€ de subventions en 2025 (94 808 versements) ; 10,504 Md€ tous flux confondus.",
+      "verified": true,
+      "unverified_reason": ""
+    },
+    {
+      "id": "jaune-asso-data",
+      "name": "Jaune associations, données ouvertes (PLF 2025)",
+      "categories": [
+        "subv"
+      ],
+      "url": "https://data.economie.gouv.fr/explore/assets/plf25-donnees-de-l-annexe-jaune-effort-financier-de-l-etat-en-faveur-des-associations/",
+      "scope": "Lignes du jaune PLF 2025 en tableau. L'édition 2027 n'a pas été retrouvée en open data.",
+      "api": true,
+      "api_detail": "Opendatasoft, sans clé, sur data.economie.gouv.fr.",
+      "api_example": "curl -sS \"https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets?limit=5&where=search(title,%22associations%22)\"",
+      "format": "CSV, JSON",
+      "licence": "Licence Ouverte",
+      "history": "Édition PLF 2025",
+      "update": "Annuelle, quand le jeu est publié",
+      "ease": 4,
+      "test": "200.",
+      "feeds": "Tableau réutilisable des subventions, en attendant l'édition 2027.",
+      "figure": "",
+      "verified": true,
+      "unverified_reason": ""
+    },
+    {
+      "id": "cp-asso",
+      "name": "Comptes Publics, article sur les 10,5 Md€ versés aux associations",
+      "categories": [
+        "subv"
+      ],
+      "url": "https://comptespublics.fr/articles/associations-10-5-milliards-verses-par-l-etat",
+      "scope": "Lecture journalistique du jaune associations. Source secondaire.",
+      "api": false,
+      "api_detail": "Aucun.",
+      "api_example": "",
+      "format": "HTML",
+      "licence": "Source secondaire",
+      "history": "PLF 2027",
+      "update": "Ponctuel",
+      "ease": 2,
+      "test": "200.",
+      "feeds": "Repère de lecture, à recouper avec le PDF du jaune.",
+      "figure": "",
+      "verified": true,
+      "unverified_reason": ""
+    },
+    {
+      "id": "data-subvention",
+      "name": "Data.Subvention, subventions versées par association",
+      "categories": [
+        "subv"
+      ],
+      "url": "https://datasubvention.beta.gouv.fr/",
+      "scope": "Demandes depuis 2018 et paiements Chorus, par SIRET, SIREN ou RNA. Documentation API Entreprise disponible (200).",
+      "api": true,
+      "api_detail": "API Entreprise, accès réservé aux administrations, jeton obligatoire.",
+      "api_example": "",
+      "format": "JSON",
+      "licence": "Accès restreint",
+      "history": "Depuis 2018",
+      "update": "Suit Chorus",
+      "ease": 1,
+      "test": "Site 200, documentation 200. Appel de données impossible sans jeton.",
+      "verified": false,
+      "unverified_reason": "API réservée aux administrations ; aucun enregistrement n'a pu être lu.",
+      "feeds": "Détail par association, inaccessible au site grand public sans ouverture des données.",
+      "figure": ""
+    },
+    {
+      "id": "rna",
+      "name": "Répertoire national des associations",
+      "categories": [
+        "subv"
+      ],
+      "url": "https://www.data.gouv.fr/datasets/repertoire-national-des-associations",
+      "scope": "Identité des associations, pour croiser avec les subventions.",
+      "api": true,
+      "api_detail": "API data.gouv.fr, sans clé en lecture.",
+      "api_example": "",
+      "format": "CSV",
+      "licence": "À lire sur la fiche",
+      "history": "Répertoire vivant",
+      "update": "Régulière",
+      "ease": 3,
+      "test": "200.",
+      "feeds": "Référentiel des associations, jointure avec les subventions.",
+      "figure": "",
+      "verified": true,
+      "unverified_reason": ""
+    },
+    {
+      "id": "senat-aides-entreprises",
+      "name": "Sénat, commission d'enquête sur les aides publiques aux entreprises",
+      "categories": [
+        "aides"
+      ],
+      "url": "https://www.senat.fr/rap/r24-808-1/r24-808-1.html",
+      "scope": "Recensement et évaluation des aides. Le rapport constate un « défaut de données officielles ».",
+      "api": false,
+      "api_detail": "Aucun. HTML et PDF.",
+      "api_example": "",
+      "format": "HTML, PDF",
+      "licence": "Réutilisation des documents du Sénat, à vérifier",
+      "history": "Rapport de 2025",
+      "update": "Ponctuel",
+      "ease": 2,
+      "test": "200.",
+      "feeds": "Fourchette des aides aux entreprises, définition des périmètres.",
+      "figure": "211 Md€ au sens large en 2023, dont 108 Md€ au sens strict.",
+      "verified": true,
+      "unverified_reason": ""
+    },
+    {
+      "id": "vie-publique-aides",
+      "name": "Vie publique, synthèse des aides publiques aux entreprises",
+      "categories": [
+        "aides"
+      ],
+      "url": "https://www.vie-publique.fr/en-bref/299624-aides-publiques-aux-entreprises-combien-selevent-elles",
+      "scope": "Synthèse des chiffres officiels et parlementaires.",
+      "api": false,
+      "api_detail": "Aucun.",
+      "api_example": "",
+      "format": "HTML",
+      "licence": "À lire sur vie-publique.fr",
+      "history": "Actualisé par la rédaction",
+      "update": "Ponctuelle",
+      "ease": 2,
+      "test": "200.",
+      "feeds": "Repère de lecture, à recouper avec le rapport du Sénat et Bercy.",
+      "figure": "",
+      "verified": true,
+      "unverified_reason": ""
+    },
+    {
+      "id": "tresor-aides-pdf",
+      "name": "Direction générale du Trésor, document sur les aides aux entreprises",
+      "categories": [
+        "aides"
+      ],
+      "url": "https://www.tresor.economie.gouv.fr/Articles/54f1c35b-e6b0-4b6a-9929-1707e5c981ac/files/e0a8b1fa-faed-4809-9dc7-b06f0d1e2e0f",
+      "scope": "Recensement de l'État, source pressentie des chiffres de Bercy pour 2024 (à confirmer en ouvrant le PDF).",
+      "api": false,
+      "api_detail": "Aucun. PDF.",
+      "api_example": "",
+      "format": "PDF",
+      "licence": "À lire",
+      "history": "Non vérifié",
+      "update": "Non vérifiée",
+      "ease": 1,
+      "test": "200, PDF de 2,4 Mo. Le titre exact et les tableaux n'ont pas été extraits.",
+      "verified": false,
+      "unverified_reason": "Le PDF a été téléchargé (200) mais son contenu n'a pas été relu ici.",
+      "feeds": "Chiffres « socle » et « sens large » de Bercy, une fois le document relu.",
+      "figure": "Bercy 2024, d'après la recherche web : 59,8 Md€ (socle) et 166,1 Md€ (sens large), à relire dans le PDF."
+    },
+    {
+      "id": "aides-minimis",
+      "name": "Aides de minimis",
+      "categories": [
+        "aides"
+      ],
+      "url": "https://data.economie.gouv.fr/explore/assets/aides_minimis/",
+      "scope": "Petites aides individuelles aux entreprises, sous le seuil « de minimis » du droit européen.",
+      "api": true,
+      "api_detail": "Opendatasoft, sans clé.",
+      "api_example": "curl -sS \"https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets/aides_minimis/records?limit=0\"",
+      "format": "CSV, JSON",
+      "licence": "Licence Ouverte",
+      "history": "Non vérifié en détail",
+      "update": "Non vérifiée précisément",
+      "ease": 5,
+      "test": "200 : 26 328 enregistrements.",
+      "feeds": "Détail d'une partie seulement des aides aux entreprises, loin du total.",
+      "figure": "26 328 enregistrements au 2 décembre 2026.",
+      "verified": true,
+      "unverified_reason": ""
+    },
+    {
+      "id": "voies-moyens-t2",
+      "name": "Voies et moyens, tome II (dépenses fiscales)",
+      "categories": [
+        "niches"
+      ],
+      "url": "https://www.assemblee-nationale.fr/dyn/contenu/visualisation/1087933/file/Voies_et_moyens_Tome_2_2026.pdf",
+      "scope": "Chaque niche fiscale : objectif, coût, bénéficiaires. Une niche, ou dépense fiscale, est un impôt que l'État choisit de ne pas percevoir.",
+      "api": false,
+      "api_detail": "Aucun. PDF. Édition PLF 2026 ici.",
+      "api_example": "",
+      "format": "PDF",
+      "licence": "Réutilisation des documents de l'Assemblée, à vérifier",
+      "history": "Annuel",
+      "update": "Annuelle, à l'automne",
+      "ease": 1,
+      "test": "200, PDF (1,6 Mo).",
+      "feeds": "Liste et coût des niches fiscales.",
+      "figure": "",
+      "verified": true,
+      "unverified_reason": ""
+    },
+    {
+      "id": "fipeco-niches",
+      "name": "FIPECO, fiche sur les dépenses fiscales",
+      "categories": [
+        "niches"
+      ],
+      "url": "https://www.fipeco.fr/fiche/Les-d%C3%A9penses-fiscales",
+      "scope": "Décompte, méthodes et évolutions des niches, à partir du tome II des voies et moyens. Source secondaire spécialisée.",
+      "api": false,
+      "api_detail": "Aucun.",
+      "api_example": "",
+      "format": "HTML",
+      "licence": "Source secondaire, citer FIPECO et le PLF",
+      "history": "Mise à jour avec chaque PLF",
+      "update": "Annuelle",
+      "ease": 2,
+      "test": "200.",
+      "feeds": "Lecture des totaux et du changement de méthode TVA.",
+      "figure": "PLF 2027 : 459 niches, dont 403 chiffrées. Coût 105,6 Md€ en 2025 (ancienne méthode) et 91,7 Md€ avec la nouvelle méthode de calcul de la TVA.",
+      "verified": true,
+      "unverified_reason": ""
+    },
+    {
+      "id": "niches-plf2023-data",
+      "name": "Liste des dépenses fiscales, open data PLF 2023",
+      "categories": [
+        "niches"
+      ],
+      "url": "https://data.economie.gouv.fr/explore/assets/plf2023_voies_et_moyens_t2_liste_des_depenses_fiscales/",
+      "scope": "Liste des niches en tableau. Les éditions suivantes n'ont pas été retrouvées en open data, seulement en PDF.",
+      "api": true,
+      "api_detail": "Opendatasoft, sans clé.",
+      "api_example": "",
+      "format": "CSV, JSON",
+      "licence": "Licence Ouverte",
+      "history": "Dernière modification le 10 mars 2023, donc périmé pour le chiffrage actuel",
+      "update": "Plus mis à jour depuis 2023",
+      "ease": 4,
+      "test": "200.",
+      "feeds": "Structure de la liste, pas les montants 2025-2027.",
+      "figure": "",
+      "verified": true,
+      "unverified_reason": ""
+    },
+    {
+      "id": "aft",
+      "name": "Agence France Trésor, chiffres de la dette",
+      "categories": [
+        "dette"
+      ],
+      "url": "https://www.aft.gouv.fr/fr/principaux-chiffres-dette",
+      "scope": "Encours de la dette négociable, maturité, répartition des détenteurs, courbe des taux.",
+      "api": false,
+      "api_detail": "Données ouvertes annoncées, non testées (page en 403).",
+      "api_example": "",
+      "format": "Non vérifié",
+      "licence": "Non vérifiée",
+      "history": "Non vérifié",
+      "update": "Non vérifiée (souvent hebdomadaire ou mensuelle d'après la recherche web)",
+      "ease": 2,
+      "test": "403 robots.",
+      "verified": false,
+      "unverified_reason": "AFT refuse les outils automatiques (403).",
+      "feeds": "Encours et détenteurs de la dette de l'État.",
+      "figure": "Encours au 30 septembre 2026 : 2 921,147 Md€ (recherche web, à relire sur le site de l'AFT)."
+    },
+    {
+      "id": "ccomptes-dette",
+      "name": "Cour des comptes, engagements financiers de l'État 2025",
+      "categories": [
+        "dette"
+      ],
+      "url": "https://www.ccomptes.fr/sites/default/files/2026-04/NEB-2026-Engagements-financiers-Etat.pdf",
+      "scope": "Exécution de la charge de la dette et analyse des engagements financiers.",
+      "api": false,
+      "api_detail": "Aucun. PDF.",
+      "api_example": "",
+      "format": "PDF",
+      "licence": "Réutilisation des publications de la Cour, à vérifier",
+      "history": "Annuel, en avril",
+      "update": "Annuelle",
+      "ease": 1,
+      "test": "200, PDF. (Contrairement à d'autres liens de la Cour, celui-ci a été servi.)",
+      "feeds": "Exécution de la charge de la dette, écart au voté.",
+      "figure": "",
+      "verified": true,
+      "unverified_reason": ""
+    },
+    {
+      "id": "ofgl",
+      "name": "OFGL, comptes des collectivités locales",
+      "categories": [
+        "collec"
+      ],
+      "url": "https://data.ofgl.fr/pages/accueil/",
+      "scope": "Départements, régions, communes, intercommunalités, syndicats : recettes et dépenses par agrégat et par habitant. Pages testées : bases départements, régions, communes et groupements à fiscalité propre.",
+      "api": true,
+      "api_detail": "Opendatasoft Explore v2.1, sans clé.",
+      "api_example": "curl -sS \"https://data.ofgl.fr/api/explore/v2.1/catalog/datasets/ofgl-base-departements-consolidee/records?limit=1\"",
+      "format": "CSV, JSON, XLSX",
+      "licence": "Licence Ouverte v2.0",
+      "history": "Depuis 2012 pour les départements",
+      "update": "Annuelle",
+      "ease": 5,
+      "test": "200. Base départements : 88 417 lignes (exemple : FCTVA de l'Isère en 2012). Pages régions, communes et groupements : 200. Le site www.ofgl.fr a échoué (TLS ou timeout).",
+      "feeds": "Dépenses des collectivités, par collectivité et par habitant.",
+      "figure": "88 417 lignes dans la seule base des départements.",
+      "verified": true,
+      "unverified_reason": ""
+    },
+    {
+      "id": "dgcl",
+      "name": "DGCL, finances locales",
+      "categories": [
+        "collec"
+      ],
+      "url": "https://www.collectivites-locales.gouv.fr/finances-locales",
+      "scope": "Dotations de l'État aux collectivités, fiscalité locale.",
+      "api": false,
+      "api_detail": "Non testé.",
+      "api_example": "",
+      "format": "Non vérifié en détail",
+      "licence": "Non vérifiée",
+      "history": "Annuel",
+      "update": "Annuelle",
+      "ease": 3,
+      "test": "200.",
+      "verified": false,
+      "unverified_reason": "La page d'accueil répond 200, aucun fichier n'a été téléchargé ni relu.",
+      "feeds": "Dotations et fiscalité locale, complément de l'OFGL.",
+      "figure": ""
+    },
+    {
+      "id": "operateurs-plf2027",
+      "name": "PLF 2027, opérateurs de l'État",
+      "categories": [
+        "collec"
+      ],
+      "url": "https://data.economie.gouv.fr/explore/assets/plf-2027-liste-d-operateurs-par-programme-et-ministere/",
+      "scope": "Liste des opérateurs par programme ; d'autres jeux PLF 2027 donnent les comptes de résultat, bilans, emplois et rémunérations.",
+      "api": true,
+      "api_detail": "Opendatasoft, sans clé, sur data.economie.gouv.fr.",
+      "api_example": "",
+      "format": "CSV, JSON",
+      "licence": "Licence Ouverte",
+      "history": "Jeux modifiés les 9 et 24 novembre 2026",
+      "update": "Annuelle, avec le PLF",
+      "ease": 5,
+      "test": "200. 31 jeux du catalogue contiennent « opérateurs ».",
+      "feeds": "Budgets des universités, agences et autres opérateurs.",
+      "figure": "",
+      "verified": true,
+      "unverified_reason": ""
+    },
+    {
+      "id": "insee-apu",
+      "name": "Insee, comptes des administrations publiques et dépenses par fonction",
+      "categories": [
+        "collec",
+        "transverse"
+      ],
+      "url": "https://www.insee.fr/fr/statistiques/8735252",
+      "scope": "État, collectivités, opérateurs, Sécurité sociale, et ventilation par fonction (COFOG). Tableaux et catalogue Insee également testés (200).",
+      "api": true,
+      "api_detail": "Portail API Insee https://portail-api.insee.fr/ (200), clé gratuite. Non testé avec une clé.",
+      "api_example": "",
+      "format": "XLSX, CSV",
+      "licence": "Licence Ouverte (à confirmer sur chaque tableau)",
+      "history": "Comptes nationaux, séries longues",
+      "update": "Annuelle",
+      "ease": 3,
+      "test": "200 sur les pages citées.",
+      "feeds": "Vue « tout l'argent public », totaux par administration et par fonction.",
+      "figure": "APU 2024 : 1 672 Md€, soit 57,0 % du PIB (Insee Première n° 2093). Collectivités 322 Md€, opérateurs 122 Md€ (2024).",
+      "verified": true,
+      "unverified_reason": ""
+    },
+    {
+      "id": "france2030-bilan",
+      "name": "info.gouv.fr, bilans financiers de France 2030 et du PIA",
+      "categories": [
+        "invest"
+      ],
+      "url": "https://www.info.gouv.fr/organisation/secretariat-general-pour-l-investissement-sgpi/bilans-financiers-du-pia",
+      "scope": "Montants engagés et décaissés du plan France 2030, par action.",
+      "api": false,
+      "api_detail": "Non testé.",
+      "api_example": "",
+      "format": "Non vérifié",
+      "licence": "Non vérifiée",
+      "history": "Trimestriel d'après la recherche web",
+      "update": "Trimestrielle (non vérifiée)",
+      "ease": 2,
+      "test": "403 robots.",
+      "verified": false,
+      "unverified_reason": "Page bloquée aux robots (403).",
+      "feeds": "Suivi d'exécution de France 2030.",
+      "figure": "T1 2026, d'après la recherche web : enveloppe 54 Md€, 42 Md€ engagés, 18,1 Md€ décaissés, 9 410 projets, 11 580 bénéficiaires."
+    },
+    {
+      "id": "france2030-laureats",
+      "name": "info.gouv.fr, lauréats de France 2030",
+      "categories": [
+        "invest"
+      ],
+      "url": "https://www.info.gouv.fr/grand-dossier/france-2030/laureats",
+      "scope": "Liste des projets et bénéficiaires.",
+      "api": false,
+      "api_detail": "Non testé.",
+      "api_example": "",
+      "format": "Non vérifié",
+      "licence": "Non vérifiée",
+      "history": "Non vérifié",
+      "update": "Non vérifiée",
+      "ease": 2,
+      "test": "403 robots.",
+      "verified": false,
+      "unverified_reason": "Page bloquée aux robots (403).",
+      "feeds": "Liste des bénéficiaires de France 2030, une fois récupérée à la main.",
+      "figure": ""
+    },
+    {
+      "id": "budget-gouv",
+      "name": "budget.gouv.fr, documents budgétaires",
+      "categories": [
+        "transverse"
+      ],
+      "url": "https://www.budget.gouv.fr/documents-budgetaires",
+      "scope": "PLF, LFI, loi de règlement, projets et rapports annuels de performances, jaunes, documents de politique transversale.",
+      "api": false,
+      "api_detail": "Aucun.",
+      "api_example": "",
+      "format": "PDF, parfois CSV",
+      "licence": "Licence Ouverte (non vérifiée)",
+      "history": "Annuel",
+      "update": "Annuelle, et au fil des textes",
+      "ease": 2,
+      "test": "200, page courte. Les liens profonds vers les exercices 2026 et 2027 n'ont pas été relus en détail.",
+      "feeds": "Point d'entrée vers les jaunes et les documents de politique transversale.",
+      "figure": "",
+      "verified": true,
+      "unverified_reason": ""
+    },
+    {
+      "id": "data-economie",
+      "name": "data.economie.gouv.fr, portail de la Direction du budget",
+      "categories": [
+        "transverse"
+      ],
+      "url": "https://data.economie.gouv.fr/api/explore/v2.1/console",
+      "scope": "Catalogue des jeux budgétaires : PLF par destination, situations mensuelles, PLRG, jaunes, opérateurs. Dernier jeu par destination trouvé : PLF 2025 (11 octobre 2024). Pas de LFI 2026 officielle trouvée sur ce portail.",
+      "api": true,
+      "api_detail": "Opendatasoft Explore v2.1, sans clé.",
+      "api_example": "curl -sS \"https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets?limit=10&where=search(title,%22destination%22)\"",
+      "format": "CSV, JSON",
+      "licence": "Licence Ouverte",
+      "history": "Jeux récents à partir du PLF 2025 ; beaucoup de jeux anciens (2012-2014) encore en ligne",
+      "update": "À chaque PLF, et mensuelle pour l'exécution",
+      "ease": 5,
+      "test": "200. Jeux PLF 2025 par destination et opérateurs PLF 2027 présents.",
+      "feeds": "Source officielle privilégiée pour le budget de l'État, quand le jeu de l'année est publié.",
+      "figure": "",
+      "verified": true,
+      "unverified_reason": ""
+    },
+    {
+      "id": "data-gouv-api",
+      "name": "data.gouv.fr, catalogue national",
+      "categories": [
+        "transverse",
+        "achats"
+      ],
+      "url": "https://www.data.gouv.fr/api/1/swagger.json",
+      "scope": "Tous les jeux publiés par l'administration française, dont les DECP et le RNA.",
+      "api": true,
+      "api_detail": "API REST, sans clé en lecture.",
+      "api_example": "curl -sS \"https://www.data.gouv.fr/api/1/datasets/?q=budget&page_size=5\"",
+      "format": "JSON (métadonnées) ; fichiers selon le jeu",
+      "licence": "Selon le jeu, souvent Licence Ouverte",
+      "history": "Catalogue vivant",
+      "update": "Continue",
+      "ease": 5,
+      "test": "200.",
+      "feeds": "Découverte de nouveaux jeux, téléchargement des DECP et du RNA.",
+      "figure": "",
+      "verified": true,
+      "unverified_reason": ""
+    },
+    {
+      "id": "cor",
+      "name": "Conseil d'orientation des retraites",
+      "categories": [
+        "transverse",
+        "sante"
+      ],
+      "url": "https://www.cor-retraites.fr/",
+      "scope": "Dépenses de retraites et projections. Les retraites sont le premier poste des APU, surtout hors budget de l'État.",
+      "api": false,
+      "api_detail": "Non testé.",
+      "api_example": "",
+      "format": "PDF, tableaux (non vérifiés)",
+      "licence": "Non vérifiée",
+      "history": "Rapports annuels",
+      "update": "Annuelle",
+      "ease": 2,
+      "test": "200.",
+      "verified": false,
+      "unverified_reason": "Page d'accueil seulement ; aucun rapport n'a été téléchargé.",
+      "feeds": "Explications et projections du poste retraites.",
+      "figure": ""
+    },
+    {
+      "id": "chaqueeuro",
+      "name": "Chaque Euro, visualisation existante",
+      "categories": [
+        "transverse"
+      ],
+      "url": "https://chaqueeuro.fr/argent-public",
+      "scope": "Site existant qui montre déjà une partie de l'argent public. Utile comme repère, pas comme source primaire.",
+      "api": false,
+      "api_detail": "Aucun.",
+      "api_example": "",
+      "format": "HTML",
+      "licence": "À lire sur le site",
+      "history": "Non vérifié",
+      "update": "Non vérifiée",
+      "ease": 2,
+      "test": "200.",
+      "feeds": "Inspiration d'interface, pas une source de chiffres à reprendre tels quels.",
+      "figure": "",
+      "verified": true,
+      "unverified_reason": ""
+    },
+    {
+      "id": "data-an",
+      "name": "Données ouvertes de l'Assemblée nationale",
+      "categories": [
+        "transverse"
+      ],
+      "url": "https://data.assemblee-nationale.fr/",
+      "scope": "Travaux parlementaires, dont les questions écrites, utiles pour combler les trous de données.",
+      "api": false,
+      "api_detail": "Portail de données, API non testée.",
+      "api_example": "",
+      "format": "Selon les jeux",
+      "licence": "À lire sur le portail",
+      "history": "Travaux de l'Assemblée",
+      "update": "Continue",
+      "ease": 3,
+      "test": "200.",
+      "feeds": "Piste pour combler les trous : questions écrites, rapports.",
+      "figure": "",
+      "verified": true,
+      "unverified_reason": ""
+    },
+    {
+      "id": "data-senat",
+      "name": "Données ouvertes du Sénat",
+      "categories": [
+        "transverse"
+      ],
+      "url": "https://data.senat.fr/",
+      "scope": "Travaux du Sénat, dont les questions écrites.",
+      "api": false,
+      "api_detail": "Portail de données. Certaines pages profondes ont renvoyé 403.",
+      "api_example": "",
+      "format": "Selon les jeux",
+      "licence": "À lire sur le portail",
+      "history": "Travaux du Sénat",
+      "update": "Continue",
+      "ease": 3,
+      "test": "200 sur l'accueil.",
+      "feeds": "Piste pour combler les trous : questions écrites, rapports.",
+      "figure": "",
+      "verified": true,
+      "unverified_reason": ""
+    },
+    {
+      "id": "cada",
+      "name": "CADA et Madada, accès aux documents administratifs",
+      "categories": [
+        "transverse"
+      ],
+      "url": "https://www.cada.fr/",
+      "scope": "Procédure pour demander un document administratif non publié (délai d'un mois, puis saisine de la CADA). Madada (https://madada.fr/, 200) aide à déposer et suivre une demande.",
+      "api": false,
+      "api_detail": "Aucun.",
+      "api_example": "",
+      "format": "HTML",
+      "licence": "Sans objet",
+      "history": "Institution permanente",
+      "update": "Sans objet",
+      "ease": 2,
+      "test": "200 sur cada.fr et madada.fr.",
+      "feeds": "Piste pour ouvrir les trous : Chorus par fournisseur, tableur des niches, détail des subventions.",
+      "figure": "Les délais et conditions sont à relire sur cada.fr avant d'écrire.",
+      "verified": true,
+      "unverified_reason": ""
+    }
+  ],
+  "china": {
+    "titre": "L'aide française à la Chine",
+    "resume": "Depuis 2021, la France ne déclare plus d'aide publique au développement (APD) bilatérale vers la Chine à l'OCDE. Le dernier flux net positif est de 67,5 M$ US en 2019, soit 0,56 % de l'APD totale de la France cette année-là (11 984 M$). En 2024, seule une part multilatérale imputée de 16,9 M$ apparaît. L'AFD continue de prêter à la Chine aux conditions du marché : ce n'est pas de l'APD.",
+    "series": [
+      {
+        "annee": "2015",
+        "net": "68,6",
+        "multi": "—",
+        "note": "1,33 % de l'agrégat « pays en développement »"
+      },
+      {
+        "annee": "2016",
+        "net": "58,8",
+        "multi": "—",
+        "note": ""
+      },
+      {
+        "annee": "2017",
+        "net": "64,5",
+        "multi": "—",
+        "note": ""
+      },
+      {
+        "annee": "2018",
+        "net": "−32,6",
+        "multi": "—",
+        "note": "Négatif : les remboursements dépassent les versements"
+      },
+      {
+        "annee": "2019",
+        "net": "67,5",
+        "multi": "—",
+        "note": "0,56 % de l'APD totale (11 984 M$)"
+      },
+      {
+        "annee": "2020",
+        "net": "−48,6",
+        "multi": "—",
+        "note": "Brut 195,7 ; dons 103,3 (dont coop. technique 93,8) ; prêts bruts 92,4 ; remboursements 244,3"
+      },
+      {
+        "annee": "2021",
+        "net": "aucune ligne",
+        "multi": "25,2",
+        "note": "Plus d'APD bilatérale déclarée"
+      },
+      {
+        "annee": "2022",
+        "net": "aucune ligne",
+        "multi": "26,6",
+        "note": ""
+      },
+      {
+        "annee": "2023",
+        "net": "aucune ligne",
+        "multi": "20,4",
+        "note": ""
+      },
+      {
+        "annee": "2024",
+        "net": "aucune ligne",
+        "multi": "16,9",
+        "note": ""
+      }
+    ],
+    "reserves": [
+      "Source : API OCDE DAC2A, flux France vers Chine, mesures 206 (net), 240 (brut), 201 (dons), 204 (prêts bruts), 205 (remboursements), 106 (multilatéral imputé).",
+      "Un net négatif ne veut pas dire que la Chine donne à la France : les remboursements de prêts de l'année dépassent les nouveaux versements.",
+      "Autre mesure, autre chiffre : le ministère a indiqué au Sénat 139,77 M€ pour 2020, dont 73 M€ d'écolage (coût comptable de 16 684 étudiants chinois en France) et 50 M€ de prêts aux conditions du marché. Ce n'est pas le même périmètre que le flux net OCDE ; les deux ne se réconcilient pas ici.",
+      "Dans les données ouvertes de l'AFD, 16 lignes de prêts vers la Chine totalisent environ 1 018 M et 2 lignes de fonds délégués de l'UE environ 13 M. L'unité n'est pas précisée par l'API, probablement l'euro. Ces prêts de marché ne sont pas de l'APD.",
+      "Proparco a financé le secteur privé chinois à hauteur de 140 M€ de 2018 à 2023 (réponse du Sénat, 2024).",
+      "L'écolage est une estimation comptable, pas un chèque envoyé en Chine."
+    ]
+  },
+  "trous": [
+    {
+      "poste": "Aide publique au développement",
+      "couverture": "Bonne",
+      "niveau": "bonne",
+      "manque": "Détail par projet hors AFD ; écolage et coûts imputés mal séparables dans l'API par pays.",
+      "pistes": "CRS de l'OCDE (quand l'API répondra), IATI, document de politique transversale (jaune APD), questions écrites."
+    },
+    {
+      "poste": "Budget de l'UE",
+      "couverture": "Partielle",
+      "niveau": "partielle",
+      "manque": "Retours par programme et par bénéficiaire ; solde net seulement en source secondaire.",
+      "pistes": "Financial Transparency System, rapport financier de la Commission, Voies et moyens tome I."
+    },
+    {
+      "poste": "Organisations internationales",
+      "couverture": "Faible",
+      "niveau": "faible",
+      "manque": "Aucun total interministériel trouvé ; contributions volontaires dispersées entre programmes.",
+      "pistes": "Question écrite au gouvernement ; demande à la Direction du budget via la CADA."
+    },
+    {
+      "poste": "Défense",
+      "couverture": "Bonne sur le total, faible sur le détail",
+      "niveau": "partielle",
+      "manque": "Programmes d'armement et opérations sous secret ; Ukraine : plusieurs chiffres selon le périmètre.",
+      "pistes": "Rapports de la Cour des comptes, rapports parlementaires, projets annuels de performances."
+    },
+    {
+      "poste": "Santé et hôpitaux",
+      "couverture": "Bonne sur le total",
+      "niveau": "bonne",
+      "manque": "Investissements hospitaliers par établissement ; ATIH et ScanSanté bloquent les robots.",
+      "pistes": "Téléchargement manuel, Cour des comptes, DGOS, ARS."
+    },
+    {
+      "poste": "Achats publics",
+      "couverture": "Bonne",
+      "niveau": "bonne",
+      "manque": "Complétude des DECP à vérifier ; paiements Chorus par fournisseur : pas de jeu ouvert confirmé.",
+      "pistes": "BOAMP et TED pour croiser ; demande CADA sur les paiements."
+    },
+    {
+      "poste": "Subventions aux associations",
+      "couverture": "Partielle",
+      "niveau": "partielle",
+      "manque": "Détail par association : API réservée aux administrations.",
+      "pistes": "Jaune, données ouvertes du jaune, demande CADA du détail."
+    },
+    {
+      "poste": "Aides aux entreprises",
+      "couverture": "Faible",
+      "niveau": "faible",
+      "manque": "Quatre périmètres, de 59,8 à 211 Md€ ; le Sénat parle d'un défaut de données officielles.",
+      "pistes": "Montrer les quatre chiffres avec leur définition ; rapport du Sénat."
+    },
+    {
+      "poste": "Niches fiscales",
+      "couverture": "Partielle",
+      "niveau": "partielle",
+      "manque": "Open data arrêté à l'édition PLF 2023 ; les suivantes sont en PDF.",
+      "pistes": "Voies et moyens tome II en PDF ; extraction ou demande CADA du tableur."
+    },
+    {
+      "poste": "Charge de la dette",
+      "couverture": "Bonne",
+      "niveau": "bonne",
+      "manque": "Chiffre du PLF 2027 à confirmer ; AFT bloque les robots.",
+      "pistes": "Téléchargement manuel sur le site de l'AFT ; Cour des comptes."
+    },
+    {
+      "poste": "Collectivités et opérateurs",
+      "couverture": "Bonne",
+      "niveau": "bonne",
+      "manque": "Détail des projets financés ; satellites des collectivités.",
+      "pistes": "OFGL, DGCL, jaune sur les opérateurs."
+    },
+    {
+      "poste": "France 2030",
+      "couverture": "Partielle",
+      "niveau": "partielle",
+      "manque": "Listes de lauréats et bilans bloqués aux robots.",
+      "pistes": "Téléchargement manuel ; rapports du SGPI et de la Cour des comptes."
+    }
+  ]
+}
