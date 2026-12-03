@@ -105,7 +105,10 @@ p.write_text(json.dumps(cat, ensure_ascii=False, indent=2) + "\n", encoding="utf
 # --- SOURCES.md
 md = ROOT / "SOURCES.md"
 t = md.read_text(encoding="utf-8")
-if "## Boucle 3 (3 déc. 2026" not in t:
+MARK = "\n## Boucle 3 (3 déc. 2026"
+if MARK in t:
+    t = t[: t.index(MARK)].rstrip("\n") + "\n"
+if True:
     L = ["", "## Boucle 3 (3 déc. 2026, 09:23–11:15 Bogotá) — sources ajoutées", "",
          "Connecteurs : `python3 -m connectors check` (tests en direct), `--since AAAA|AAAA-MM-JJ|auto` partout, cache + retries dans `connectors/base.py`.", "",
          "| Source | Connecteur | Fiabilité | Chiffre clé |", "|---|---|---|---|"]
