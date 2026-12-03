@@ -1,0 +1,190 @@
+{
+  "meta": {
+    "source": "PLACE — marches-publics-conclus-recenses-sur-la-plateforme-des-achats-de-letat- (data.economie.gouv.fr)",
+    "url": "https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets/marches-publics-conclus-recenses-sur-la-plateforme-des-achats-de-letat-/records",
+    "fetched_at": "2026-12-03T09:34:54-05:00",
+    "fiabilite": "vérifié",
+    "unite": "nombre / €",
+    "annee": null,
+    "n": 34,
+    "colonnes": [
+      "entite_publique",
+      "n_marches",
+      "montant_eur"
+    ],
+    "note": "",
+    "schema": "depenses-etat/normalized@1"
+  },
+  "rows": [
+    {
+      "entite_publique": "Ministère de la Défense",
+      "n_marches": 15875,
+      "montant_eur": 13312337950.31
+    },
+    {
+      "entite_publique": "Union des Groupements d'Achats Publics",
+      "n_marches": 1590,
+      "montant_eur": 9762385060.36
+    },
+    {
+      "entite_publique": "Ministère de la Transition écologique et solidaire - Ministère de la Cohésion des Territoires",
+      "n_marches": 2473,
+      "montant_eur": 8210670388.79
+    },
+    {
+      "entite_publique": "Ministère des armées",
+      "n_marches": 5946,
+      "montant_eur": 8045079215.12
+    },
+    {
+      "entite_publique": "Ministère de l'Intérieur",
+      "n_marches": 7095,
+      "montant_eur": 3141898239.0499997
+    },
+    {
+      "entite_publique": "Ministère de l'Egalité des Territoires et du Logement - Ministère de l'Ecologie, du Développement  Durable et de l'Energie",
+      "n_marches": 1672,
+      "montant_eur": 983232812.94
+    },
+    {
+      "entite_publique": "Ministère des Finances et des Comptes publics - Ministère de l'Économie, de l'Industrie et du Numérique",
+      "n_marches": 452,
+      "montant_eur": 946512003.03
+    },
+    {
+      "entite_publique": "Etablissements et organismes de l'enseignement supérieur, de la recherche et de l'innovation",
+      "n_marches": 705,
+      "montant_eur": 942390913.72
+    },
+    {
+      "entite_publique": "Services du Premier ministre",
+      "n_marches": 1526,
+      "montant_eur": 906669141.95
+    },
+    {
+      "entite_publique": "Ministère de l'Environnement, de l'Énergie et de la Mer - Ministère du Logement et de l'Habitat Durable",
+      "n_marches": 1390,
+      "montant_eur": 826445686.76
+    },
+    {
+      "entite_publique": "Ministère de l'Économie, des Finances et de l'Industrie",
+      "n_marches": 652,
+      "montant_eur": 553601570.24
+    },
+    {
+      "entite_publique": "Ministère de la Justice",
+      "n_marches": 2366,
+      "montant_eur": 527781270.95
+    },
+    {
+      "entite_publique": "Ministère de l'Écologie, du Développement Durable et de l'Énergie - Ministère du Logement, de l'Égalité des Territoires et de la Ruralité",
+      "n_marches": 1318,
+      "montant_eur": 493791940.54
+    },
+    {
+      "entite_publique": "Ministères de l'Economie et des Finances, du Commerce Extérieur, du Redressement Productif, de l'Artisanat, du Commerce et du Tourisme",
+      "n_marches": 719,
+      "montant_eur": 468111577.68
+    },
+    {
+      "entite_publique": "Ministères sociaux (santé, travail, jeunesse et sports)",
+      "n_marches": 1346,
+      "montant_eur": 365945007.01
+    },
+    {
+      "entite_publique": "Chambres de Commerce et d'Industrie (CCI)",
+      "n_marches": 3062,
+      "montant_eur": 348241183.44
+    },
+    {
+      "entite_publique": "Ministères chargés de l'Education Nationale, de l'Enseignement Supérieur et de la Recherche",
+      "n_marches": 613,
+      "montant_eur": 335943455.14
+    },
+    {
+      "entite_publique": "Etablissements de Santé et Médico-sociaux",
+      "n_marches": 636,
+      "montant_eur": 278594160.69
+    },
+    {
+      "entite_publique": "Ministères de l'Économie et des Finances, de l'Action et des Comptes publics",
+      "n_marches": 223,
+      "montant_eur": 251743392.89
+    },
+    {
+      "entite_publique": "Ministère de l'Économie et des Finances",
+      "n_marches": 197,
+      "montant_eur": 203511330.95
+    },
+    {
+      "entite_publique": "Ministère de l'éducation nationale et Ministère de l'enseignement supérieur, de la recherche et de l'innovation",
+      "n_marches": 231,
+      "montant_eur": 173577478.52
+    },
+    {
+      "entite_publique": "Ministère de l'Éducation Nationale, de l'Enseignement Supérieur et de la Recherche",
+      "n_marches": 388,
+      "montant_eur": 162801222.27
+    },
+    {
+      "entite_publique": "Ministère de l'Europe et des Affaires étrangères",
+      "n_marches": 207,
+      "montant_eur": 141531698.93
+    },
+    {
+      "entite_publique": "Ministère du Travail, de l'Emploi, de la Formation Professionnelle et du Dialogue Social",
+      "n_marches": 552,
+      "montant_eur": 127532621.58
+    },
+    {
+      "entite_publique": "Ministères de l'Economie et des Finances, de l'Action et des Comptes publics",
+      "n_marches": 95,
+      "montant_eur": 125255192.4
+    },
+    {
+      "entite_publique": "Ministère de l'Agriculture, de l'Agroalimentaire et de la Forêt",
+      "n_marches": 504,
+      "montant_eur": 98803632.78
+    },
+    {
+      "entite_publique": "Ministère des Affaires étrangeres et du Développement international",
+      "n_marches": 105,
+      "montant_eur": 85877414.86
+    },
+    {
+      "entite_publique": "Ministère de la Culture et de la Communication",
+      "n_marches": 389,
+      "montant_eur": 83361090.06
+    },
+    {
+      "entite_publique": "Etablissements et Organismes d'Enseignement Supérieur et de Recherche",
+      "n_marches": 739,
+      "montant_eur": 77531977.84
+    },
+    {
+      "entite_publique": "Ministère de l'agriculture et de l'alimentation",
+      "n_marches": 181,
+      "montant_eur": 74629867.32
+    },
+    {
+      "entite_publique": "Ministère des Affaires étrangères et du Développement international",
+      "n_marches": 102,
+      "montant_eur": 50969693.5
+    },
+    {
+      "entite_publique": "Ministère des Affaires Etrangères",
+      "n_marches": 168,
+      "montant_eur": 41666350.71
+    },
+    {
+      "entite_publique": "Présidence de la République",
+      "n_marches": 83,
+      "montant_eur": 12095385.35
+    },
+    {
+      "entite_publique": "Opérateurs de l'Etat",
+      "n_marches": 3,
+      "montant_eur": 560865.0
+    }
+  ]
+}

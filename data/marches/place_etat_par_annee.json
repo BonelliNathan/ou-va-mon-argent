@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "source": "PLACE — marches-publics-conclus-recenses-sur-la-plateforme-des-achats-de-letat- (data.economie.gouv.fr)",
+    "url": "https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets/marches-publics-conclus-recenses-sur-la-plateforme-des-achats-de-letat-/records",
+    "fetched_at": "2026-12-03T09:34:54-05:00",
+    "fiabilite": "vérifié",
+    "unite": "nombre / €",
+    "annee": null,
+    "n": 5,
+    "colonnes": [
+      "annee",
+      "n_marches",
+      "montant_eur",
+      "n_pme",
+      "part_pme_pct"
+    ],
+    "note": "Marchés de l'État recensés sur PLACE. Montant = montant notifié/estimé.",
+    "schema": "depenses-etat/normalized@1"
+  },
+  "rows": [
+    {
+      "annee": "2013",
+      "n_marches": 13919,
+      "montant_eur": 6578191333.48,
+      "n_pme": 3731,
+      "part_pme_pct": 26.8
+    },
+    {
+      "annee": "2014",
+      "n_marches": 13437,
+      "montant_eur": 9482663805.59,
+      "n_pme": 3621,
+      "part_pme_pct": 26.9
+    },
+    {
+      "annee": "2015",
+      "n_marches": 9932,
+      "montant_eur": 9553357308.92,
+      "n_pme": null,
+      "part_pme_pct": null
+    },
+    {
+      "annee": "2016",
+      "n_marches": 9608,
+      "montant_eur": 10202070033.15,
+      "n_pme": null,
+      "part_pme_pct": null
+    },
+    {
+      "annee": "2017",
+      "n_marches": 6707,
+      "montant_eur": 16344798311.539999,
+      "n_pme": null,
+      "part_pme_pct": null
+    }
+  ]
+}

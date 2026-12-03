@@ -1,0 +1,321 @@
+{
+  "meta": {
+    "source": "PLACE — marches-publics-conclus-recenses-sur-la-plateforme-des-achats-de-letat- (data.economie.gouv.fr)",
+    "url": "https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets/marches-publics-conclus-recenses-sur-la-plateforme-des-achats-de-letat-/records",
+    "fetched_at": "2026-12-03T09:34:54-05:00",
+    "fiabilite": "vérifié",
+    "unite": "nombre / €",
+    "annee": null,
+    "n": 50,
+    "colonnes": [
+      "nom_attributaire",
+      "siret_attributaire",
+      "n_marches",
+      "montant_eur"
+    ],
+    "note": "",
+    "schema": "depenses-etat/normalized@1"
+  },
+  "rows": [
+    {
+      "nom_attributaire": "LOGNAV-CM",
+      "siret_attributaire": "51821275800016",
+      "n_marches": 351,
+      "montant_eur": 6716182.12
+    },
+    {
+      "nom_attributaire": "LE LITTORAL",
+      "siret_attributaire": "37913068500017",
+      "n_marches": 137,
+      "montant_eur": 2921092.47
+    },
+    {
+      "nom_attributaire": "LE FLOCH DEPOLLUTION",
+      "siret_attributaire": "33095586500044",
+      "n_marches": 120,
+      "montant_eur": 104267898.96000001
+    },
+    {
+      "nom_attributaire": "LOGNAV-CM",
+      "siret_attributaire": null,
+      "n_marches": 108,
+      "montant_eur": 6763684.96
+    },
+    {
+      "nom_attributaire": "EUROTECH INTERNATIONAL",
+      "siret_attributaire": "38117584300048",
+      "n_marches": 86,
+      "montant_eur": 39999189.04
+    },
+    {
+      "nom_attributaire": "DB SCHENKER",
+      "siret_attributaire": "55050294201198",
+      "n_marches": 85,
+      "montant_eur": 150015.28
+    },
+    {
+      "nom_attributaire": "BULL SAS",
+      "siret_attributaire": "64205873900839",
+      "n_marches": 82,
+      "montant_eur": 182576361.24
+    },
+    {
+      "nom_attributaire": "DALKIA",
+      "siret_attributaire": "45650053700018",
+      "n_marches": 78,
+      "montant_eur": 19487176.18
+    },
+    {
+      "nom_attributaire": "ONET SERVICES",
+      "siret_attributaire": "6780042503681",
+      "n_marches": 64,
+      "montant_eur": 137730626.71
+    },
+    {
+      "nom_attributaire": "AART ELECTRONICS",
+      "siret_attributaire": "47848067600012",
+      "n_marches": 59,
+      "montant_eur": 4724337.38
+    },
+    {
+      "nom_attributaire": "DERICHEBOURG PROPRETE",
+      "siret_attributaire": "70202111400112",
+      "n_marches": 57,
+      "montant_eur": 61751618.7
+    },
+    {
+      "nom_attributaire": "ERNST & YOUNG ET ASSOCIES",
+      "siret_attributaire": "44914234800241",
+      "n_marches": 52,
+      "montant_eur": 34751591.5
+    },
+    {
+      "nom_attributaire": "ELECTRICITE TRAVAUX TECHNIQUES",
+      "siret_attributaire": "62203381900039",
+      "n_marches": 48,
+      "montant_eur": 3286282.06
+    },
+    {
+      "nom_attributaire": "LA POSTE",
+      "siret_attributaire": "35600000000048",
+      "n_marches": 47,
+      "montant_eur": 198807473.04999998
+    },
+    {
+      "nom_attributaire": "APAVE",
+      "siret_attributaire": "52757314100027",
+      "n_marches": 45,
+      "montant_eur": 2585388.9
+    },
+    {
+      "nom_attributaire": "MAINCO",
+      "siret_attributaire": null,
+      "n_marches": 44,
+      "montant_eur": 1634505.1
+    },
+    {
+      "nom_attributaire": "MAINCO",
+      "siret_attributaire": "35013016700124",
+      "n_marches": 44,
+      "montant_eur": 3326943.34
+    },
+    {
+      "nom_attributaire": "ONET SERVICES",
+      "siret_attributaire": "06780042503681",
+      "n_marches": 44,
+      "montant_eur": 62186731.71
+    },
+    {
+      "nom_attributaire": "MAINCO",
+      "siret_attributaire": "35013016700090",
+      "n_marches": 43,
+      "montant_eur": 1556771.87
+    },
+    {
+      "nom_attributaire": "BOLLORE LOGISTICS",
+      "siret_attributaire": "55208853601105",
+      "n_marches": 42,
+      "montant_eur": 205600000.0
+    },
+    {
+      "nom_attributaire": "AART Electronics",
+      "siret_attributaire": null,
+      "n_marches": 41,
+      "montant_eur": 1197134.06
+    },
+    {
+      "nom_attributaire": "IDEX ENERGIES",
+      "siret_attributaire": "31587164000662",
+      "n_marches": 41,
+      "montant_eur": 92833849.62
+    },
+    {
+      "nom_attributaire": "LE LITTORAL",
+      "siret_attributaire": null,
+      "n_marches": 41,
+      "montant_eur": 981382.39
+    },
+    {
+      "nom_attributaire": "A G 2 S",
+      "siret_attributaire": "40429858000014",
+      "n_marches": 40,
+      "montant_eur": 186357.47
+    },
+    {
+      "nom_attributaire": "BP FRANCE",
+      "siret_attributaire": "54203432713027",
+      "n_marches": 40,
+      "montant_eur": 253781675.9
+    },
+    {
+      "nom_attributaire": "DEKRA INDUSTRIAL",
+      "siret_attributaire": "43325083400010",
+      "n_marches": 40,
+      "montant_eur": 2417161.79
+    },
+    {
+      "nom_attributaire": "ORANGE",
+      "siret_attributaire": "38012986646850",
+      "n_marches": 39,
+      "montant_eur": 113889935.27
+    },
+    {
+      "nom_attributaire": "JEULIN SA",
+      "siret_attributaire": "38790104400017",
+      "n_marches": 38,
+      "montant_eur": 1215970.74
+    },
+    {
+      "nom_attributaire": "MEGA",
+      "siret_attributaire": "33948854600054",
+      "n_marches": 37,
+      "montant_eur": 1381968.9
+    },
+    {
+      "nom_attributaire": "F.P.M.",
+      "siret_attributaire": "43354751000027",
+      "n_marches": 36,
+      "montant_eur": 1675926.04
+    },
+    {
+      "nom_attributaire": "PICHARD BALME",
+      "siret_attributaire": "42300462100011",
+      "n_marches": 36,
+      "montant_eur": 127483.01999999999
+    },
+    {
+      "nom_attributaire": "CAPGEMINI TECHNOLOGY SERVICES",
+      "siret_attributaire": "47976684200286",
+      "n_marches": 35,
+      "montant_eur": 301931517.85
+    },
+    {
+      "nom_attributaire": "ISS PROPRETE",
+      "siret_attributaire": "54201695102854",
+      "n_marches": 34,
+      "montant_eur": 58137264.51
+    },
+    {
+      "nom_attributaire": "FICHOU SAS",
+      "siret_attributaire": "63692067000057",
+      "n_marches": 33,
+      "montant_eur": 1410288.79
+    },
+    {
+      "nom_attributaire": "GEPSA",
+      "siret_attributaire": "34212254600118",
+      "n_marches": 32,
+      "montant_eur": 27453261.4
+    },
+    {
+      "nom_attributaire": "ETUDES COORDINATION TRANSPORTS & LOGISTICS",
+      "siret_attributaire": "49144621749144",
+      "n_marches": 31,
+      "montant_eur": 26800.0
+    },
+    {
+      "nom_attributaire": "HEXA NET",
+      "siret_attributaire": "41247934700020",
+      "n_marches": 31,
+      "montant_eur": 19470169.08
+    },
+    {
+      "nom_attributaire": "FPM FOURNITURES DE PRODUITS MA",
+      "siret_attributaire": null,
+      "n_marches": 30,
+      "montant_eur": 1912581.28
+    },
+    {
+      "nom_attributaire": "COMPUTACENTER FRANCE",
+      "siret_attributaire": "38873456800222",
+      "n_marches": 29,
+      "montant_eur": 149070166.01
+    },
+    {
+      "nom_attributaire": "EBSCO INFORMATION SERVICES SAS",
+      "siret_attributaire": "44853123600025",
+      "n_marches": 29,
+      "montant_eur": 7275346.47
+    },
+    {
+      "nom_attributaire": "ENTREPRISE ASSAINISSEMENT VOIERIE",
+      "siret_attributaire": "61980367900031",
+      "n_marches": 29,
+      "montant_eur": 56809.82
+    },
+    {
+      "nom_attributaire": "AART Electronics",
+      "siret_attributaire": "47848067600012",
+      "n_marches": 28,
+      "montant_eur": 889050.98
+    },
+    {
+      "nom_attributaire": "FLERS ERGONOMIE METALLERIE",
+      "siret_attributaire": "34417184800049",
+      "n_marches": 27,
+      "montant_eur": 8266497.61
+    },
+    {
+      "nom_attributaire": "KANTAR",
+      "siret_attributaire": "61203449600028",
+      "n_marches": 27,
+      "montant_eur": 9803267.32
+    },
+    {
+      "nom_attributaire": "MI 4E",
+      "siret_attributaire": "35386255000038",
+      "n_marches": 27,
+      "montant_eur": 235687.0
+    },
+    {
+      "nom_attributaire": "GUINTOLI",
+      "siret_attributaire": "44775408600018",
+      "n_marches": 26,
+      "montant_eur": 53460704.75
+    },
+    {
+      "nom_attributaire": "KONE",
+      "siret_attributaire": "59205230201860",
+      "n_marches": 26,
+      "montant_eur": 1844284.65
+    },
+    {
+      "nom_attributaire": "MERCURA",
+      "siret_attributaire": "31099989100040",
+      "n_marches": 26,
+      "montant_eur": 5943607.5
+    },
+    {
+      "nom_attributaire": "BUREAU VERITAS",
+      "siret_attributaire": "77569062104320",
+      "n_marches": 25,
+      "montant_eur": 5389163.0
+    },
+    {
+      "nom_attributaire": "ENTREPRISE BIHANNIC",
+      "siret_attributaire": "30714556500023",
+      "n_marches": 25,
+      "montant_eur": 11300165.4
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "meta": {
+    "source": "projets-dachats-publics (data.economie.gouv.fr)",
+    "url": "https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets/projets-dachats-publics/records",
+    "fetched_at": "2026-12-03T09:34:54-05:00",
+    "fiabilite": "vérifié",
+    "unite": "nombre",
+    "annee": null,
+    "n": 9,
+    "colonnes": [
+      "montant_estime_du_marche",
+      "statut",
+      "n"
+    ],
+    "note": "Tranches de montant estimé (texte).",
+    "schema": "depenses-etat/normalized@1"
+  },
+  "rows": [
+    {
+      "montant_estime_du_marche": "+ 100M€",
+      "statut": "Ouvert",
+      "n": 38
+    },
+    {
+      "montant_estime_du_marche": "0 - 40k€",
+      "statut": "Ouvert",
+      "n": 373
+    },
+    {
+      "montant_estime_du_marche": "100k - 500k€",
+      "statut": "Ouvert",
+      "n": 3702
+    },
+    {
+      "montant_estime_du_marche": "10M - 50M€",
+      "statut": "Ouvert",
+      "n": 414
+    },
+    {
+      "montant_estime_du_marche": "1M - 5M€",
+      "statut": "Ouvert",
+      "n": 2280
+    },
+    {
+      "montant_estime_du_marche": "40k - 100k€",
+      "statut": "Ouvert",
+      "n": 1379
+    },
+    {
+      "montant_estime_du_marche": "500k - 1M€",
+      "statut": "Ouvert",
+      "n": 1411
+    },
+    {
+      "montant_estime_du_marche": "50M - 100M€",
+      "statut": "Ouvert",
+      "n": 59
+    },
+    {
+      "montant_estime_du_marche": "5M - 10M€",
+      "statut": "Ouvert",
+      "n": 475
+    }
+  ]
+}
