@@ -37,5 +37,17 @@
     "url": "https://www.data.gouv.fr/datasets/open-damir-base-complete-sur-les-depenses-dassurance-maladie-interregimes",
     "note": "CSV mensuels lourds (années 2009-2025) — connector pointe la meta, pas de dump intégral dans le dépôt.",
     "fiabilite": "vérifié"
+  },
+  "atih_mco": {
+    "meta": {
+      "source": "ATIH — MCO Hospitalisations (data.gouv)",
+      "url": "https://www.data.gouv.fr/datasets/mco-hospitalisations-en-france-pour-les-5-dernieres-annees",
+      "fiabilite": "vérifié",
+      "note": "Activité (séjours/journées), PAS des dépenses en euros. PMSI dépenses détaillées = habilitation."
+    },
+    "annee": null,
+    "nb_sejours_regions_sum": 0,
+    "nb_jours_regions_sum": 0,
+    "n_lignes": 51430
   }
 }

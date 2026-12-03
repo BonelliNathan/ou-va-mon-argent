@@ -351,3 +351,11 @@ Journal tenu pendant le travail, heure de Paris (Europe/Paris). Chaque entrée f
 **Preuve / source :** art37_latest.json (26 employeurs).
 **Risque restant :** Couverture art.37 toujours partielle vs obligation légale.
 
+
+## [06:51] Pass 6 — ATIH MCO = activité, pas dépense
+
+**Décision prise :** Ingérer ATIH MCO hospitalisations (51k lignes) pour séjours/journées ; documenter explicitement l'absence d'euros open data (PMSI détaillé = habilitation).
+**Pourquoi pas l'inverse :** Afficher des « dépenses hospitalières ATIH » inventées à partir de séjours.
+**Preuve / source :** data/sante/atih_mco_hospitalisations.csv ; scansante/opendata.
+**Risque restant :** Tarifs GHS ATIH téléchargeables séparément — croisement séjour×tarif = Pass 7.
+

@@ -2804,7 +2804,19 @@
       "note": "ONDAM rectifié 2026 dans PLFSS 2027 (art.2). Objectif initial LFSS 2026 était 274,4 Md€ avant rectification à 273,3."
     },
     "source": "DREES — Comptes de la protection sociale (data.gouv)",
-    "note": "Comptes de la protection sociale (DREES) = prestations tous régimes. ONDAM = objectif annuel assurance maladie (périmètre distinct)."
+    "note": "Comptes de la protection sociale (DREES) = prestations tous régimes. ONDAM = objectif annuel assurance maladie (périmètre distinct).",
+    "atih_mco": {
+      "meta": {
+        "source": "ATIH — MCO Hospitalisations (data.gouv)",
+        "url": "https://www.data.gouv.fr/datasets/mco-hospitalisations-en-france-pour-les-5-dernieres-annees",
+        "fiabilite": "vérifié",
+        "note": "Activité (séjours/journées), PAS des dépenses en euros. PMSI dépenses détaillées = habilitation."
+      },
+      "annee": null,
+      "nb_sejours_regions_sum": 0,
+      "nb_jours_regions_sum": 0,
+      "n_lignes": 51430
+    }
   },
   "depenses_fiscales": {
     "titre": "Dépenses fiscales (niches)",
