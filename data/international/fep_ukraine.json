@@ -1,0 +1,42 @@
+{
+  "meta": {
+    "titre": "Facilité européenne pour la paix (FEP) — contribution française, part Affaires étrangères",
+    "extrait_le": "2026-12-03T09:42:22-05:00",
+    "fiabilite": "vérifié (partiel : ministère des Armées non chiffré)",
+    "unite": "M€"
+  },
+  "contribution_meae_programme_105": {
+    "2024_lfi_meur": 144.0,
+    "2025_meur": 104.1,
+    "2026_plf_meur": 104.1,
+    "note_2024": "Déduit : 'baisse de 40 M€ par rapport à la LFI 2024' (AN) à partir de 104 M€ en 2025 → ≈ 144 M€ en 2024. Valeur dérivée, pas lue telle quelle.",
+    "perimetre": "Volet NON létal du pilier II (mesures d'assistance à des pays tiers, surtout l'Ukraine). Le volet létal est porté par le ministère des Armées (montant non publié dans ces documents).",
+    "amendement_2027": "Exposé de l'amendement II-CF2442 (AN, 20 oct. 2026) : 104,1 M€ prévus en 2027, jugés probablement sous-évalués (4 appels de fonds/an, dernier mi-décembre) ; proposition 110 M€ — amendement rejeté."
+  },
+  "plafond_fep_md_eur": {
+    "initial": 5.7,
+    "actuel": 17.0,
+    "source": "Sénat, note de présentation PLF 2026 mission AEE, p. 20"
+  },
+  "nature": "Instrument hors budget de l'UE (hors CFP 2021-2027), abondé directement par les États membres — n'est PAS dans le prélèvement sur recettes UE.",
+  "ukraine": {
+    "part_armees_cumul_md_eur": "incluse dans 'jusqu'à 2,1 Md€ d'engagements FEP' compté dans les 6,5 Md€ de soutien militaire (rapport Parlement 2026) — Kiel, lui, compte la FEP à part",
+    "source": "data/ukraine-estimations.csv (chiffrespublics.fr)"
+  },
+  "sources": [
+    {
+      "nom": "Sénat — note de présentation PLF 2026, mission Action extérieure de l'État (PDF lu via pdftotext)",
+      "url": "https://www.senat.fr/fileadmin/cru-1762483659/Commissions/Finances/2025-2026/PLF_2026/NP/AEE_NP_PLF_2026.pdf",
+      "citation": "« le versement à la FEP, inscrit sur le programme 105, demeure stable, à 104,1 millions d'euros, soit le même montant qu'en 2025 »"
+    },
+    {
+      "nom": "Assemblée nationale — avis commission des affaires étrangères, PLF 2026 (PDF lu)",
+      "url": "https://www.assemblee-nationale.fr/dyn/17/rapports/cion_afetr/l17b1990-ti_rapport-avis.pdf",
+      "citation": "« ramenée à 104 millions d'euros en 2025, en baisse de 40 millions par rapport à la LFI pour 2024 »"
+    }
+  ],
+  "manques": [
+    "Contribution du ministère des Armées à la FEP (lethal) : non trouvée en chiffre unique.",
+    "Montant total versé par la France à la FEP depuis 2021 : non trouvé."
+  ]
+}
