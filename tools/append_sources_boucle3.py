@@ -62,6 +62,33 @@ NEW = [
       figure="France 2024 : PSR-UE 22,3 Md€ ; solde net comptable −7,9 Md€.", feeds="data/international/ue_flux_france.json", licence="n/a (presse)"),
 ]
 
+NEW += [
+    S(id="jaune-ue-plf2027", name="Jaune budgétaire « Relations financières avec l'Union européenne » — PLF 2027", categories=["ue"],
+      url="https://www.assemblee-nationale.fr/dyn/contenu/visualisation/1129751/file/13-Jaune%202027%20-%20Relations%20financi%C3%A8res%20avec%20l%27Union%20europ%C3%A9enne.pdf",
+      scope="PSR-UE exécuté 2021–2025, LFI 2026, PLF 2027 ; solde net 2025 ; retours ; soutien UE à l'Ukraine (FEP, Facilité, ERA).", api=False, format="PDF",
+      licence="Document parlementaire", test="200 (4 Mo, téléchargement en 2 essais) ; pdftotext lu.",
+      figure="PSR-UE : 22,28 Md€ (2024), 22,96 (2025), 28,44 (LFI 2026), 30,91 (PLF 2027) ; solde net 2025 −9,5 Md€ (comptable), −6,4 (Commission).", feeds="data/international/ue_flux_france.json"),
+    S(id="senat-736-comptes2025", name="Sénat — rapport n° 736 (2025-2026) sur l'approbation des comptes 2025", categories=["ue", "defense"],
+      url="https://www.senat.fr/rap/l25-736-233/l25-736-2331.pdf", scope="Coût France de la Facilité Ukraine, intérêts AMF+, garanties.", api=False, format="PDF", licence="Document parlementaire",
+      test="200 ; pdftotext lu.", figure="Facilité Ukraine : 2,9 Md€ pour la France sur 2024-2027 (1,1 Md€ déjà constatés fin 2025) ; AMF+ intérêts 93,1 M€ (2025).", feeds="data/international/ukraine_via_ue.json"),
+    S(id="senat-12-engagements-ue", name="Sénat — rapport d'information n° 12 (2025-2026), engagements extrabudgétaires de l'UE", categories=["ue"],
+      url="https://www.senat.fr/rap/r25-012/r25-0121.pdf", scope="Garanties et prêts UE à l'Ukraine, ERA, exposition maximale française.", api=False, format="PDF", licence="Document parlementaire",
+      test="200 ; pdftotext lu.", figure="Exposition maximale France aux prêts UE 8,7 Md€ (clé 17 %) ; garantie AMF exceptionnelle 638,7 M€ effectifs (plafond légal 1 006 M€).", feeds="data/international/ukraine_via_ue.json"),
+    S(id="cdc-psr-ue-2025", name="Cour des comptes — NEB 2025 : prélèvement sur recettes au profit de l'UE", categories=["ue"],
+      url="https://www.ccomptes.fr/sites/default/files/2026-04/NEB-2026-Prelevement-sur-recettes-en-faveur-Union-europeenne.pdf", scope="PSR-UE 2025 : 22,96 Md€ ; soutien UE à l'Ukraine.",
+      api=False, verified=False, fiabilite="partiel", unverified_reason="TLS EOF depuis la box (PDF non téléchargé) ; chiffres lus via extrait de recherche et recoupés avec le Jaune PLF 2027 et le Sénat n° 736.", format="PDF", licence="Cour des comptes",
+      figure="PSR-UE 2025 : 22,96 Md€ (recoupé : 22 962 M€ dans le Jaune)."),
+    S(id="eca-sr-2023-28", name="Cour des comptes européenne — rapport spécial 28/2023, marchés publics dans l'UE", categories=["achats"],
+      url="https://www.eca.europa.eu/ECAPublications/SR-2023-28/SR-2023-28_FR.pdf", scope="Part des procédures à soumissionnaire unique : 23,5 % (2011) → 41,8 % (2021) ; facteurs explicatifs.",
+      api=False, verified=True, fiabilite="partiel", unverified_reason="Lu via extrait de recherche (PDF non téléchargé).", format="PDF", licence="UE", figure="UE : 41,8 % de procédures à soumissionnaire unique en 2021.", feeds="docs/offre-unique-pourquoi.md"),
+    S(id="decp-pourquoi-unique", name="DECP 2025 — offre unique par procédure, CPV et plateforme (calcul local)", categories=["achats"],
+      url=ODS + "decp-2022-marches-valides/", scope="Connecteur `decp_pourquoi_unique` : taux par procédure, 40 acheteurs ≥ 50 %, qualité par plateforme.",
+      format="JSON", test="OK ; 24,6 % national, 20,5 % hors SPMC ; SPMC 89,5 %.", figure="Seuls 5 des 40 acheteurs à fort taux sont expliqués par la procédure sans concurrence.", feeds="data/marches/decp_pourquoi_unique_2025.json"),
+    S(id="apd-series-maghreb-afrique", name="APD France 2015–2024 — séries Maghreb et Afrique (calcul local sur DAC2A)", categories=["apd"],
+      url="https://sdmx.oecd.org/public/rest/data/OECD.DCD.FSD,DSD_DAC2@DF_DAC2A,1.7/FRA..206.USD.V", scope="Net, dons, prêts, remboursements par pays et agrégats (F, F4, F6).",
+      format="JSON/CSV", test="Dérivé de data/international/apd_receveurs_2015_2024.json.", figure="Maghreb (5 pays) cumul net 2015–2024 : 4,6 Md USD ; Afrique (agrégat OCDE) : 31,6 Md USD, pic 2020 (4,27 Md).", feeds="data/international/apd_series_maghreb_afrique.json"),
+]
+
 # --- sources.json
 p = ROOT / "sources.json"
 cat = json.loads(p.read_text(encoding="utf-8"))

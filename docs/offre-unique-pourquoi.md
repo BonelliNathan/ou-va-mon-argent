@@ -34,12 +34,12 @@
 | COMMUNE DE SAINT QUENTIN | 196 | 52.0 % | 10.7 % | 46.3 % | Procédure adaptée | 71, 37, 79 |
 | COMMUNE DE VERSAILLES | 102 | 100.0 % | 20.6 % | 100.0 % | Appel d'offres ouvert | 45, 44, 72 |
 
-Lecture : pour 35 des 40 acheteurs, **le taux reste élevé même hors SPMC** (médiane 54.4 %). La procédure n'explique donc pas la plupart des cas ; il faut regarder le secteur (CPV) et le comportement de l'acheteur.
+Lecture : pour 32 des 40 acheteurs, **le taux reste ≥ 40 % même hors SPMC** (médiane 54,4 %, contre 20,5 % au national). La procédure n'explique donc pas la plupart des cas ; il faut regarder le secteur (CPV) et le comportement de l'acheteur.
 
 ## 3. Ce que montrent les CPV
 - Divisions CPV au taux d'offre unique le plus haut (≥ 2 000 marchés) : **72** services informatiques 46,7 %, **92** loisirs/culture/sport 46,3 %, **60** transport 40,8 %, **66** services financiers/assurance 39,5 %, **34** matériel de transport 33,8 %, **50** réparation/maintenance 33,6 %.
 - Parmi les 40 acheteurs, **16** ont la division **45 (travaux)** comme première division d'offres uniques : petits lots de travaux en procédure adaptée, où peu d'entreprises locales répondent.
-- Réseau des acheteurs hospitaliers (72,4 %) : CPV 33 (matériel médical) et 48 (logiciels) — niches industrielles ; le Réseau n'a été comparé qu'à ces secteurs, pas à un marché de référence.
+- Réseau des acheteurs hospitaliers (72,4 %) : CPV 33 (matériel médical) et 48 (logiciels) — niches industrielles ; les CPV 33 et 48 ne figurent pas parmi les divisions les plus à risque au national (hors des 10 premières ≥ 2 000 marchés), donc le secteur seul n'explique pas ce taux.
 
 ## 4. Biais et qualité des données (ce qui peut gonfler le taux)
 - **Offres manquantes** : 32,6 % des marchés transmis par la chaîne comptable DGFiP (« PES MARCHÉ ») n'ont pas de nombre d'offres, contre 0 % pour les plateformes. Le taux est donc calculé sur un sous-ensemble qui peut être biaisé. Taux d'offre unique DGFiP 28,2 % contre 18–27 % sur les plateformes.
@@ -49,7 +49,7 @@ Lecture : pour 35 des 40 acheteurs, **le taux reste élevé même hors SPMC** (m
 
 ## 5. Causes documentées dans la littérature (sources, non propres à DECP)
 - **Cour des comptes européenne, rapport spécial 28/2023** : la part des procédures à soumissionnaire unique dans l'UE est passée de 23,5 % (2011) à 41,8 % (2021) ; facteurs : critères de sélection/spécifications trop restrictifs, marchés de niche, concentration du marché. https://www.eca.europa.eu/ECAPublications/SR-2023-28/SR-2023-28_FR.pdf
-- **La Cour & Lykke (CBS)**, analyse TED 2009-2022 : secteurs les plus touchés = consommables médicaux et médicaments ; un SPMC attire presque toujours une seule offre ; autres causes : exigences (langue, géographie, délais) ou collusion. https://research-api.cbs.dk/ws/portalfiles/portal/115539822/la_cour_lykke_public_procurement_procedures_acceptedversion.pdf
+- **la Cour & Lykke (CBS, Copenhague)**, analyse TED 2009-2022 : secteurs les plus touchés = consommables médicaux et médicaments ; un SPMC attire presque toujours une seule offre ; autres causes : exigences (langue, géographie, délais) ou collusion. https://research-api.cbs.dk/ws/portalfiles/portal/115539822/la_cour_lykke_public_procurement_procedures_acceptedversion.pdf
 - **Commission européenne** (tableau de bord, via un tiers) : France 22 % en 2024 (> seuil de 20 % « rouge »), UE 28 % — périmètre différent (marchés au-dessus des seuils UE, hors accords-cadres et hors procédure adaptée) donc **non comparable** à nos 24,6 %.
 
 ## 6. Conclusion prudente
