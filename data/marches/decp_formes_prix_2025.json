@@ -1,0 +1,39 @@
+{
+  "meta": {
+    "source": "DECP decp-2022-marches-valides",
+    "url": "https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets/decp-2022-marches-valides/records",
+    "fetched_at": "2026-12-03T09:40:32-05:00",
+    "fiabilite": "vérifié",
+    "unite": "nombre / % / €",
+    "annee": 2025,
+    "n": 3,
+    "colonnes": [
+      "formeprix",
+      "n_marches",
+      "montant_declare_eur",
+      "part_pct"
+    ],
+    "note": "Forme 'Unitaire' = marché à prix unitaires (bordereau) : les prix unitaires ne sont PAS publiés dans les DECP.",
+    "schema": "depenses-etat/normalized@1"
+  },
+  "rows": [
+    {
+      "formeprix": "Forfaitaire",
+      "n_marches": 112793,
+      "montant_declare_eur": 50136713555.33552,
+      "part_pct": 43.8
+    },
+    {
+      "formeprix": "Mixte",
+      "n_marches": 25202,
+      "montant_declare_eur": 38830487712.520004,
+      "part_pct": 9.8
+    },
+    {
+      "formeprix": "Unitaire",
+      "n_marches": 119688,
+      "montant_declare_eur": 323900757862.76,
+      "part_pct": 46.4
+    }
+  ]
+}
