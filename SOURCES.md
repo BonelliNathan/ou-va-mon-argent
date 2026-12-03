@@ -138,13 +138,15 @@ Règles : un chiffre sans source n'est pas écrit ; séparer brut et net, engage
 
 ## Prochaines étapes
 
-1. Relire dans les documents les chiffres marqués « partiel » ou « non vérifié », en commençant par ceux affichés dans index.html.
-2. Extraire les tableaux du document de politique transversale « Développement » 2026 (APD par programme, prévisions, géographie).
-3. Retenter l'API CRS de l'OCDE ou télécharger le fichier en masse pour avoir prêts et dons par pays et par secteur.
-4. Ajouter une série 2020-2024 en euros par pays (conversion avec le taux de change publié par l'OCDE, à documenter).
-5. Compléter le bloc organisations internationales avec le jaune des contributions internationales.
-6. Remplacer les chiffres « premiers trouvés » de index.html par des séries annuelles et une vue par année.
-7. Préparer le dépôt GitHub privé : voir LISEZMOI-push.md (le jeton actuel ne permet pas de créer le dépôt).
+État au 3 déc. 2026 : voir `docs/feuille-de-route-restante.md` (état du projet en 10 lignes, priorités, actions pour Nathan).
+
+1. **CADA ciblées** (modèle prêt dans `docs/cada-chorus-et-prix-unitaires.md`, rien envoyé) : un marché à offre unique de Marseille, un marché subséquent Resah/UniHA, le motif du choix à Saint-Carreuc. Seule voie pour des prix unitaires hors délibérations.
+2. **Clé INSEE gratuite** (inscription sur portail-api.insee.fr, action de Nathan) : facultative, le Parquet SIRENE suffit.
+3. **Resah : rapprocher les subséquents de leurs accords-cadres** (7 sur 128 retrouvés dans DECP) ; compléter la liste des centrales d'achat.
+4. **Prix unitaires** : élargir par veille de délibérations d'avenants (2 acheteurs sur ~13 examinés donnent des prix unitaires) ; ne rien scraper sur les agrégateurs aux CGU fermées.
+5. **OECP 2023** : PDF non archivé ; retenter Wayback plus tard ou passer par CADA.
+6. **Relire les chiffres « partiel »** de index.html et retenter l'API CRS de l'OCDE (APD par secteur).
+7. **Pas de push** tant que Nathan n'a pas validé (LISEZMOI-push.md).
 
 ## Journal des modifications
 
@@ -154,6 +156,7 @@ Ajouter une ligne datée (heure de Paris) à chaque passage.
 - **2026-12-02 matin** — Page de cadrage et inventaire des postes de dépense rédigés (hors dépôt, sur la page Canvas).
 - **2026-12-02 10:31** — Premier site statique : catalogue de 58 sources, cas de l'aide à la Chine, couverture et trous. Création du dépôt GitHub refusée par le jeton (LISEZMOI-push.md).
 - **2026-12-02 11:00** — Recensement de toutes les aides et transferts vers l'étranger : 30 sources ajoutées (OCDE DAC1, DAC3A, AFD, dette, Ukraine, organisations internationales, climat, zone franc). Tableau par pays dans data/aide-par-pays.json. index.html devient une vue graphique ; docs/sources.md fusionné dans SOURCES.md.
+- **2026-12-03 (boucle 3-5)** — API : limiteur par hôte, exports ODS, SIRENE Parquet, TED, BOAMP ; offre unique robuste (Marseille 70→19,9 %, Resah 72→32,7 % hors subséquents) ; pilote de prix unitaires (Vélizy, Saint-Carreuc) et bloc app « Prix unitaires ».
 
 ## Fiches détaillées
 
@@ -2029,6 +2032,8 @@ Connecteurs : `python3 -m connectors check` (tests en direct), `--since AAAA|AAA
 
 | Source | Connecteur | Fiabilité | Chiffre clé |
 |---|---|---|---|
+| [Commune de Saint-Carreuc — délibération DCM2026/063 (devis école, chaises maternelles)](https://data.megalis.bretagne.bzh/OpenData/212202816/Deliberation/2026/1195740/0a4867cf7dfb7f72e10ee4ce2f0c5caaf44cecf72f18854c21453374cf00fa7c.pdf) | data/prix_unitaires/comparatif_mobilier.json | vérifié (recopié du PDF) | Chaise maternelle 57,45–60,83 € HT (2026). |
+| [Commune de Luitré-Dompierre — délibération 2026/071 (12 tables + 30 chaises, 4 devis)](https://data.megalis.bretagne.bzh/OpenData/200084002/Deliberation/2026/1162879/03e9eb5a31017a58e89352af6c4b68de3314c18717f759fb78a853a4faadc8a8.pdf) | data/prix_unitaires/comparatif_mobilier.json | vérifié (recopié du PDF) | Panier 12 tables + 30 chaises : 5 251,80 € HT (retenu) à 8 274,30 € HT. |
 | [Ville de Vélizy-Villacoublay — délibérations avec BPU révisé (mobilier, marché 2020-38)](https://www.velizy-villacoublay.fr/uploads/media/default/0001/17/f271b6b2ef105306c70b7f4f61c34fafd61ecff4.pdf) | data/prix_unitaires/bpu_mobilier_velizy.json | vérifié (lu dans le PDF) | Chaise 24,50 → 30,16 → 31,52 € HT (+28,7 %) ; chaise de restauration 41,53 → 47,73 €. |
 | [BOAMP — avis de résultat MAPA et FNS (API ODS, /exports)](https://boamp-datadila.opendatasoft.com/explore/dataset/boamp/) | data/marches/boamp_offres_2025.json | vérifié | Avis de résultat sous les seuils européens (2025 : 9 391). Nombre d'offres : MAPA (champ structuré) et FNS (texte libre, 33 % des avis). Connecteur `boamp_offres`. |
 | [TED — API de recherche v3 (avis d'attribution eForms)](https://api.ted.europa.eu/v3/notices/search) | data/marches/ted_offres_fra_2025.json | vérifié | GIP Resah : 32,6 % d'offre unique (46 avis TED) contre 72,4 % dans DECP. |

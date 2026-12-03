@@ -3416,6 +3416,52 @@
       "unverified_reason": "",
       "history": "",
       "update": ""
+    },
+    {
+      "id": "megalis-delib-saint-carreuc",
+      "name": "Commune de Saint-Carreuc — délibération DCM2026/063 (devis école, chaises maternelles)",
+      "categories": [
+        "achats"
+      ],
+      "url": "https://data.megalis.bretagne.bzh/OpenData/212202816/Deliberation/2026/1195740/0a4867cf7dfb7f72e10ee4ce2f0c5caaf44cecf72f18854c21453374cf00fa7c.pdf",
+      "scope": "Devis comparés : chaise maternelle 60,83 € HT (Papeterie d'Arvor, retenue) vs 57,45 € HT (Majuscule). Lecture manuelle (la box n'atteint pas l'hôte : TLS EOF).",
+      "api": false,
+      "format": "PDF public (portail Mégalis)",
+      "test": "Lu via l'outil de lecture web ; recopié dans data/prix_unitaires/releves_devis_communes.json.",
+      "figure": "Chaise maternelle 57,45–60,83 € HT (2026).",
+      "feeds": "data/prix_unitaires/comparatif_mobilier.json",
+      "fiabilite": "vérifié (recopié du PDF)",
+      "verified": true,
+      "verifie_le": "2026-12-03",
+      "licence": "Licence Ouverte 2.0",
+      "api_detail": "",
+      "api_example": "",
+      "unverified_reason": "",
+      "history": "",
+      "update": ""
+    },
+    {
+      "id": "megalis-delib-luitre",
+      "name": "Commune de Luitré-Dompierre — délibération 2026/071 (12 tables + 30 chaises, 4 devis)",
+      "categories": [
+        "achats"
+      ],
+      "url": "https://data.megalis.bretagne.bzh/OpenData/200084002/Deliberation/2026/1162879/03e9eb5a31017a58e89352af6c4b68de3314c18717f759fb78a853a4faadc8a8.pdf",
+      "scope": "Totaux HT par fournisseur pour un même panier : 5 251,80 à 8 274,30 € (écart de 58 %). Pas de prix unitaire publié.",
+      "api": false,
+      "format": "PDF public (portail Mégalis)",
+      "test": "Lu via l'outil de lecture web.",
+      "figure": "Panier 12 tables + 30 chaises : 5 251,80 € HT (retenu) à 8 274,30 € HT.",
+      "feeds": "data/prix_unitaires/comparatif_mobilier.json",
+      "fiabilite": "vérifié (recopié du PDF)",
+      "verified": true,
+      "verifie_le": "2026-12-03",
+      "licence": "Licence Ouverte 2.0",
+      "api_detail": "",
+      "api_example": "",
+      "unverified_reason": "",
+      "history": "",
+      "update": ""
     }
   ],
   "china": {

@@ -19,6 +19,16 @@ def S(**kw):
 
 
 NEW = [
+    S(id="megalis-delib-saint-carreuc", name="Commune de Saint-Carreuc — délibération DCM2026/063 (devis école, chaises maternelles)", categories=["achats"],
+      url="https://data.megalis.bretagne.bzh/OpenData/212202816/Deliberation/2026/1195740/0a4867cf7dfb7f72e10ee4ce2f0c5caaf44cecf72f18854c21453374cf00fa7c.pdf",
+      scope="Devis comparés : chaise maternelle 60,83 € HT (Papeterie d'Arvor, retenue) vs 57,45 € HT (Majuscule). Lecture manuelle (la box n'atteint pas l'hôte : TLS EOF).",
+      api=False, format="PDF public (portail Mégalis)", test="Lu via l'outil de lecture web ; recopié dans data/prix_unitaires/releves_devis_communes.json.",
+      figure="Chaise maternelle 57,45–60,83 € HT (2026).", feeds="data/prix_unitaires/comparatif_mobilier.json", fiabilite="vérifié (recopié du PDF)"),
+    S(id="megalis-delib-luitre", name="Commune de Luitré-Dompierre — délibération 2026/071 (12 tables + 30 chaises, 4 devis)", categories=["achats"],
+      url="https://data.megalis.bretagne.bzh/OpenData/200084002/Deliberation/2026/1162879/03e9eb5a31017a58e89352af6c4b68de3314c18717f759fb78a853a4faadc8a8.pdf",
+      scope="Totaux HT par fournisseur pour un même panier : 5 251,80 à 8 274,30 € (écart de 58 %). Pas de prix unitaire publié.",
+      api=False, format="PDF public (portail Mégalis)", test="Lu via l'outil de lecture web.", figure="Panier 12 tables + 30 chaises : 5 251,80 € HT (retenu) à 8 274,30 € HT.",
+      feeds="data/prix_unitaires/comparatif_mobilier.json", fiabilite="vérifié (recopié du PDF)"),
     S(id="velizy-bpu-delib", name="Ville de Vélizy-Villacoublay — délibérations avec BPU révisé (mobilier, marché 2020-38)", categories=["achats"],
       url="https://www.velizy-villacoublay.fr/uploads/media/default/0001/17/f271b6b2ef105306c70b7f4f61c34fafd61ecff4.pdf",
       scope="3 délibérations (2023-02-15/39 et /40, 2024-02-07/10) annexant les prix unitaires HT révisés : chaise 24,50 € (2021) → 31,52 € (2024), +28,66 %. Pilote de scraping `bpu_pilote`.",
@@ -140,5 +150,26 @@ if True:
     for s in NEW:
         L.append(f"| [{s['name']}]({s['url']}) | {s['feeds'] or '—'} | {s['fiabilite']} | {s.get('figure') or s['scope']} |")
     L += ["", "Replis sans contournement : `ugap` (site TLS EOF) → DECP UGAP-acheteur ; `oecp` (403) → PLACE État. Voir `docs/challenge-voix-haute.md`.", ""]
-    md.write_text(t + "\n".join(L), encoding="utf-8")
+    t = t + "\n".join(L)
+    # Prochaines étapes (remplace la liste de la passe APD, désormais traitée ailleurs) et journal, de façon idempotente
+    a = t.index("## Prochaines étapes"); b = t.index("## Journal des modifications")
+    NEXT = """## Prochaines étapes
+
+État au 3 déc. 2026 : voir `docs/feuille-de-route-restante.md` (état du projet en 10 lignes, priorités, actions pour Nathan).
+
+1. **CADA ciblées** (modèle prêt dans `docs/cada-chorus-et-prix-unitaires.md`, rien envoyé) : un marché à offre unique de Marseille, un marché subséquent Resah/UniHA, le motif du choix à Saint-Carreuc. Seule voie pour des prix unitaires hors délibérations.
+2. **Clé INSEE gratuite** (inscription sur portail-api.insee.fr, action de Nathan) : facultative, le Parquet SIRENE suffit.
+3. **Resah : rapprocher les subséquents de leurs accords-cadres** (7 sur 128 retrouvés dans DECP) ; compléter la liste des centrales d'achat.
+4. **Prix unitaires** : élargir par veille de délibérations d'avenants (2 acheteurs sur ~13 examinés donnent des prix unitaires) ; ne rien scraper sur les agrégateurs aux CGU fermées.
+5. **OECP 2023** : PDF non archivé ; retenter Wayback plus tard ou passer par CADA.
+6. **Relire les chiffres « partiel »** de index.html et retenter l'API CRS de l'OCDE (APD par secteur).
+7. **Pas de push** tant que Nathan n'a pas validé (LISEZMOI-push.md).
+
+"""
+    t = t[:a] + NEXT + t[b:]
+    LINE = "- **2026-12-03 (boucle 3-5)** — API : limiteur par hôte, exports ODS, SIRENE Parquet, TED, BOAMP ; offre unique robuste (Marseille 70→19,9 %, Resah 72→32,7 % hors subséquents) ; pilote de prix unitaires (Vélizy, Saint-Carreuc) et bloc app « Prix unitaires »."
+    if LINE not in t:
+        c = t.index("\n## Fiches détaillées")
+        t = t[:c].rstrip("\n") + "\n" + LINE + "\n" + t[c:]
+    md.write_text(t, encoding="utf-8")
 print(len(added), "sources ajoutées ;", len(cat["sources"]), "au total")
