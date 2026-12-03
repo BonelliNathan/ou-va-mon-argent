@@ -1,0 +1,165 @@
+{
+  "checked_at": "2026-12-03T09:25:39-05:00",
+  "results": [
+    {
+      "source": "ameli",
+      "ok": true,
+      "attendu_ok": true,
+      "ms": 977,
+      "erreur": null,
+      "url": "https://www.data.gouv.fr/api/1/datasets/open-damir-base-complete-sur-les-depenses-dassurance-maladie-interregimes/"
+    },
+    {
+      "source": "ccomptes",
+      "ok": true,
+      "attendu_ok": true,
+      "ms": 792,
+      "erreur": null,
+      "url": "https://www.data.gouv.fr/api/1/organizations/cour-des-comptes/datasets/?page_size=1"
+    },
+    {
+      "source": "cic",
+      "ok": true,
+      "attendu_ok": true,
+      "ms": 1135,
+      "erreur": null,
+      "url": "https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets/comptes-individuels-des-communes-fichier-global-2025/records?limit=1"
+    },
+    {
+      "source": "decp",
+      "ok": true,
+      "attendu_ok": true,
+      "ms": 1157,
+      "erreur": null,
+      "url": "https://www.data.gouv.fr/api/1/datasets/donnees-essentielles-de-la-commande-publique-fichiers-consolides/"
+    },
+    {
+      "source": "decp_tabular",
+      "ok": true,
+      "attendu_ok": true,
+      "ms": 993,
+      "erreur": null,
+      "url": "https://www.data.gouv.fr/api/1/datasets/donnees-essentielles-de-la-commande-publique-consolidees-format-tabulaire/"
+    },
+    {
+      "source": "depenses_fiscales",
+      "ok": true,
+      "attendu_ok": true,
+      "ms": 1191,
+      "erreur": null,
+      "url": "https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets/plf-2026-budget-vert/records?limit=1"
+    },
+    {
+      "source": "ghs",
+      "ok": true,
+      "attendu_ok": true,
+      "ms": 1201,
+      "erreur": null,
+      "url": "https://www.atih.sante.fr/sites/default/files/content/documents/2026%20-%20ghs_web_20260101.zip"
+    },
+    {
+      "source": "hatvp",
+      "ok": true,
+      "attendu_ok": true,
+      "ms": 4114,
+      "erreur": null,
+      "url": "https://www.hatvp.fr/livraison/opendata/liste.csv"
+    },
+    {
+      "source": "loire_atlantique",
+      "ok": true,
+      "attendu_ok": true,
+      "ms": 1228,
+      "erreur": null,
+      "url": "https://data.ofgl.fr/api/explore/v2.1/catalog/datasets/ofgl-base-communes-consolidee/records?limit=1&refine=dep_code:44"
+    },
+    {
+      "source": "megalis",
+      "ok": true,
+      "attendu_ok": true,
+      "ms": 1266,
+      "erreur": null,
+      "url": "https://www.data.gouv.fr/api/1/datasets/donnees-essentielles-du-profil-acheteur-megalis-bretagne-schema-arretes-2022/"
+    },
+    {
+      "source": "nantes_marches",
+      "ok": true,
+      "attendu_ok": true,
+      "ms": 1448,
+      "erreur": null,
+      "url": "https://data.nantesmetropole.fr/api/explore/v2.1/catalog/datasets/244400404_marches-publics-conclus-2025-nantes/records?limit=1"
+    },
+    {
+      "source": "oecd_dac2a",
+      "ok": true,
+      "attendu_ok": true,
+      "ms": 957,
+      "erreur": null,
+      "url": "https://sdmx.oecd.org/public/rest/data/OECD.DCD.FSD,DSD_DAC2@DF_DAC2A,1.7/FRA.UKR.206.USD.V?startPeriod=2024&endPeriod=2024&format=csvfilewithlabels"
+    },
+    {
+      "source": "oecp",
+      "ok": false,
+      "attendu_ok": false,
+      "ms": 883,
+      "erreur": "HTTPError: HTTP Error 403: Forbidden",
+      "url": "https://www.economie.gouv.fr/daj/observatoire-economique-commande-publique"
+    },
+    {
+      "source": "ofgl",
+      "ok": true,
+      "attendu_ok": true,
+      "ms": 1513,
+      "erreur": null,
+      "url": "https://data.ofgl.fr/api/explore/v2.1/catalog/datasets/ofgl-base-communes-consolidee/records?limit=1"
+    },
+    {
+      "source": "operateurs",
+      "ok": true,
+      "attendu_ok": true,
+      "ms": 1160,
+      "erreur": null,
+      "url": "https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets/plf-2027-pap-operateurs-subventions-lfi-n-1-et-plf-n/records?limit=1"
+    },
+    {
+      "source": "paris_subventions",
+      "ok": true,
+      "attendu_ok": true,
+      "ms": 867,
+      "erreur": null,
+      "url": "https://opendata.paris.fr/api/explore/v2.1/catalog/datasets/subventions-associations-votees-/records?limit=1"
+    },
+    {
+      "source": "point_indice",
+      "ok": true,
+      "attendu_ok": true,
+      "ms": 787,
+      "erreur": null,
+      "url": "https://www.data.gouv.fr/api/1/datasets/valeur-du-point-dindice-majore-de-la-fonction-publique/"
+    },
+    {
+      "source": "protection_sociale",
+      "ok": true,
+      "attendu_ok": true,
+      "ms": 785,
+      "erreur": null,
+      "url": "https://data.drees.solidarites-sante.gouv.fr/api/explore/v2.1/catalog/datasets/305_les-comptes-de-la-protection-sociale/records?limit=1"
+    },
+    {
+      "source": "sirene",
+      "ok": true,
+      "attendu_ok": true,
+      "ms": 6222,
+      "erreur": null,
+      "url": "https://recherche-entreprises.api.gouv.fr/search?q=ugap&per_page=1"
+    },
+    {
+      "source": "ugap",
+      "ok": false,
+      "attendu_ok": false,
+      "ms": 11079,
+      "erreur": "URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1029)>",
+      "url": "https://www.ugap.fr/"
+    }
+  ]
+}
