@@ -61,6 +61,10 @@ CHECKS: dict[str, tuple[str, Callable[[bytes], str | None], bool]] = {
     "ameli": ("https://www.data.gouv.fr/api/1/datasets/open-damir-base-complete-sur-les-depenses-dassurance-maladie-interregimes/", _json_has("resources"), True),
     "ghs": ("https://www.atih.sante.fr/sites/default/files/content/documents/2026%20-%20ghs_web_20260101.zip", _zip, True),
     "oecd_dac2a": ("https://sdmx.oecd.org/public/rest/data/OECD.DCD.FSD,DSD_DAC2@DF_DAC2A,1.7/FRA.UKR.206.USD.V?startPeriod=2024&endPeriod=2024&format=csvfilewithlabels", _min_bytes(200, b"STRUCTURE"), True),
+    # Replis open data de ugap / oecp (attendus OK)
+    "ugap_repli_decp": (f"{ODS_DEC}/decp-2022-marches-valides/records?limit=1&where=startswith(acheteur_id,%22776056467%22)", _json_has("results"), True),
+    "oecp_repli_place": (f"{ODS_DEC}/marches-publics-conclus-recenses-sur-la-plateforme-des-achats-de-letat-/records?limit=1", _json_has("results"), True),
+    "decp_ods": (f"{ODS_DEC}/decp-2022-marches-valides/records?limit=1", _json_has("results"), True),
     # Sources historiquement KO : vérifiées pour mémoire, n'échouent pas le check global.
     "ugap": ("https://www.ugap.fr/", _min_bytes(1000), False),
     "oecp": ("https://www.economie.gouv.fr/daj/observatoire-economique-commande-publique", _min_bytes(1000), False),
