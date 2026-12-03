@@ -10,7 +10,7 @@
 5. **Offre unique** : 24,6 % (DECP 2025, offres connues) ; **robuste 18,8 %** ; TED 19,3 % ; BOAMP sous les seuils 16,8 % (33 % des avis avec nombre d'offres).
 6. **Marseille 70 % → 19,9 %** (micro-achats) ; **Resah 72 % → 32,7 %** hors marchés subséquents (TED : 32,6 %).
 7. **Prix unitaires** : pas d'API ; pilote encadré = 2 acheteurs (Vélizy 2021-2024, Saint-Carreuc 2026) + 1 panier ; comparatif **non comparable** assumé (voir `docs/prix-unitaires-pilote.md`).
-8. **Digues** : `docs/challenge-voix-haute.md` (append-only, boucles 3 à 5) ; ~140 commits atomiques, **aucun push**.
+8. **Digues** : `docs/challenge-voix-haute.md` (append-only, boucles 3 à 5) ; 138 commits atomiques, **aucun push**.
 9. **Tests** : limiteur (4) + prix unitaires (6) ; vérifications croisées dans les docs.
 10. **Règles tenues** : aucun compte, tunnel ni dépense ; aucune protection contournée (Cloudflare economie.gouv.fr, TLS UGAP/Mégalis, CGU Pappers : arrêt).
 
