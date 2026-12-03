@@ -8,6 +8,8 @@ import urllib.parse
 from .base import Report, http_get_json, since_year, write_json, stamp_dir, RAW, NORM, ROOT, now_iso
 from .registry import register
 
+# Les millésimes sont parfois regroupés (2023-2024, 2019-2020, 2011-2015).
+SUFFIX = {2023: "2023-2024", 2024: "2023-2024", 2019: "2019-2020", 2020: "2019-2020"}
 DS = "comptes-individuels-des-communes-fichier-global-{y}"
 BASE_T = "https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets/" + DS + "/records"
 BASE = BASE_T.format(y=2025)
@@ -18,7 +20,7 @@ CITIES = ["PARIS", "LYON", "MARSEILLE", "TOULOUSE", "NANTES", "BORDEAUX", "LILLE
 def fetch(since: str | None = None) -> Report:
     """--since AAAA : millésime du fichier (défaut 2025)."""
     year = since_year(since, 2025)
-    BASE = BASE_T.format(y=year)
+    BASE = BASE_T.format(y=SUFFIX.get(year, year))
     day = stamp_dir(RAW, "cic")
     try:
         rows = []
@@ -50,5 +52,5 @@ def fetch(since: str | None = None) -> Report:
         return Report("cic", True, now_iso(), since=str(year), records=len(rows), endpoint=BASE,
                       files=[str(p.relative_to(ROOT))], notes=f"Échantillon grandes villes CIC {year}.")
     except Exception as e:
-        hint = " (millésime inexistant ? fichiers 2020–2025)" if "404" in str(e) else ""
+        hint = " (millésime inexistant ? jeux 2008–2025, certains regroupés)" if "404" in str(e) else ""
         return Report("cic", False, now_iso(), since=str(year), error=str(e) + hint, endpoint=BASE)
