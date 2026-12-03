@@ -1,54 +1,192 @@
 #!/usr/bin/env python3
-"""API locale en lecture seule sur data/. Stdlib only. http://127.0.0.1:8765/"""
+"""API locale en lecture seule sur data/ (stdlib). http://127.0.0.1:8765/ — local uniquement, ne pas exposer.
+
+Endpoints (JSON ; ?format=csv pour du CSV ; ?limit=&offset= pour paginer) :
+  /health                         état + liste des endpoints
+  /list                           fichiers sous data/
+  /file/<chemin>                  fichier brut sous data/
+  /communes?dep=44&q=nant&min_pop=&max_pop=&sort=-frais_personnel_eur_hab
+                                  masse salariale 2024 de toutes les communes (OFGL)
+  /communes/<code_insee>          une commune
+  /departements?dep=23            synthèse frais de personnel par département
+  /apd/pays?code=UKR&region=Maghreb&q=&annee=2024
+                                  APD nette par pays (OCDE DAC2A, M USD)
+  /apd/serie?code=PSE&mesure=net  série longue 2015–2024 d'un receveur (pays, agrégat ou organisation)
+  /apd/multilaterales             contributions de la France aux organisations (CE, FED, UNRWA…)
+  /decp/acheteurs?q=marseille&min_taux=50&min_n=200&annee=2025
+                                  taux d'offre unique par acheteur
+  /decp/titulaires?q=sfr&siret=&annee=2025
+                                  titulaires récurrents
+  /ugap/annees                    marchés passés par l'UGAP (DECP)
+Paramètre `sort` : nom de colonne, préfixe '-' pour décroissant.
+"""
 from __future__ import annotations
+import csv
+import io
 import json
-from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from functools import lru_cache
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from urllib.parse import urlparse, unquote
+from urllib.parse import parse_qs, unquote, urlparse
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
 
 
-class Handler(SimpleHTTPRequestHandler):
+@lru_cache(maxsize=32)
+def _load(rel: str):
+    p = DATA / rel
+    if not p.exists():
+        return None
+    return json.loads(p.read_text(encoding="utf-8"))
+
+
+def _rows(rel: str) -> list[dict]:
+    d = _load(rel)
+    if d is None:
+        return []
+    return d.get("rows", d) if isinstance(d, dict) else d
+
+
+def _meta(rel: str) -> dict:
+    d = _load(rel)
+    return (d or {}).get("meta", {}) if isinstance(d, dict) else {}
+
+
+def _num(v):
+    try:
+        return float(v)
+    except (TypeError, ValueError):
+        return None
+
+
+def _filter(rows, q: dict, text_fields=(), eq=(), ranges=()):
+    out = rows
+    if q.get("q") and text_fields:
+        s = q["q"].lower()
+        out = [r for r in out if any(s in str(r.get(f) or "").lower() for f in text_fields)]
+    for param, field in eq:
+        if q.get(param):
+            vals = {v.strip().lower() for v in q[param].split(",")}
+            out = [r for r in out if str(r.get(field) or "").lower() in vals]
+    for param, field, op in ranges:
+        if q.get(param) is not None:
+            lim = _num(q[param])
+            if lim is not None:
+                out = [r for r in out if _num(r.get(field)) is not None and (_num(r[field]) >= lim if op == ">=" else _num(r[field]) <= lim)]
+    if q.get("sort"):
+        k = q["sort"].lstrip("-")
+        rev = q["sort"].startswith("-")
+        out = sorted(out, key=lambda r: (_num(r.get(k)) is None, _num(r.get(k)) if _num(r.get(k)) is not None else str(r.get(k) or "")), reverse=rev)
+    return out
+
+
+def _page(rows, q):
+    limit = int(q.get("limit") or 100)
+    offset = int(q.get("offset") or 0)
+    return rows[offset: offset + min(limit, 5000)], len(rows), limit, offset
+
+
+def _year(q, default):
+    return q.get("annee") or default
+
+
+def route(path: str, q: dict):
+    """Retourne (status, payload_dict|None, rows|None, meta)."""
+    if path in ("/", "/health"):
+        doc = (__doc__ or "").split("Endpoints")[1]
+        return 200, {"ok": True, "doc": "Endpoints" + doc, "note": "Local only. Ne pas exposer."}, None, {}
+    if path == "/list":
+        return 200, {"files": sorted(str(p.relative_to(DATA)) for p in DATA.rglob("*") if p.is_file() and p.suffix in {".json", ".csv"} and "_http_cache" not in p.parts)}, None, {}
+
+    if path == "/communes":
+        rel = f"communes/frais_personnel_communes_{_year(q, '2024')}.json"
+        rows = _filter(_rows(rel), q, text_fields=("commune", "com_code"), eq=(("dep", "dep"),),
+                       ranges=(("min_pop", "population", ">="), ("max_pop", "population", "<="),
+                               ("min_eur_hab", "frais_personnel_eur_hab", ">="), ("max_eur_hab", "frais_personnel_eur_hab", "<=")))
+        return 200, None, rows, _meta(rel)
+    if path.startswith("/communes/"):
+        code = path.split("/")[2]
+        rel = f"communes/frais_personnel_communes_{_year(q, '2024')}.json"
+        hit = [r for r in _rows(rel) if r.get("com_code") == code]
+        return (200, {"meta": _meta(rel), "commune": hit[0]}, None, {}) if hit else (404, {"error": "commune inconnue"}, None, {})
+    if path == "/departements":
+        rel = f"communes/frais_personnel_departements_{_year(q, '2024')}.json"
+        return 200, None, _filter(_rows(rel), q, eq=(("dep", "dep"),)), _meta(rel)
+
+    if path == "/apd/pays":
+        app = _load("aide-app.json") or {}
+        rows = [{k: v for k, v in p.items() if not isinstance(v, dict)} for p in app.get("pays", [])]
+        annee = q.get("annee")
+        if annee and annee != "2024":
+            serie = {(r["receveur_code"]): r["valeur_musd"] for r in _rows("international/apd_receveurs_2015_2024.json")
+                     if r["mesure"] == "net" and str(r["annee"]) == annee and r["type"] == "pays"}
+            for r in rows:
+                r[f"net_{annee}"] = serie.get(r["code"])
+        rows = _filter(rows, q, text_fields=("nom", "code"), eq=(("code", "code"), ("region", "region")),
+                       ranges=(("min", "net_2024", ">="),))
+        return 200, None, rows, {**(app.get("meta") or {}), "unite": "M USD courants"}
+    if path == "/apd/serie":
+        rel = "international/apd_receveurs_2015_2024.json"
+        if not q.get("code"):
+            return 400, {"error": "paramètre code requis (ex. UKR, PSE, 4EU002, F)"}, None, {}
+        rows = _filter(_rows(rel), q, eq=(("code", "receveur_code"), ("mesure", "mesure"), ("type", "type")))
+        return 200, None, rows, _meta(rel)
+    if path == "/apd/multilaterales":
+        rel = "international/apd_multilaterales.json"
+        return 200, None, _filter(_rows(rel), q, text_fields=("receveur", "receveur_code"), eq=(("annee", "annee"), ("code", "receveur_code"))), _meta(rel)
+
+    if path == "/decp/acheteurs":
+        rel = f"marches/decp_acheteurs_offre_unique_{_year(q, '2025')}.json"
+        q.setdefault("sort", "-n_offres_connues")
+        rows = _filter(_rows(rel), q, text_fields=("nom", "acheteur_id"), eq=(("siret", "acheteur_id"),),
+                       ranges=(("min_taux", "taux_offre_unique_pct", ">="), ("max_taux", "taux_offre_unique_pct", "<="),
+                               ("min_n", "n_offres_connues", ">=")))
+        return 200, None, rows, _meta(rel)
+    if path == "/decp/titulaires":
+        rel = f"marches/decp_titulaires_recurrents_{_year(q, '2025')}.json"
+        rows = _filter(_rows(rel), q, text_fields=("nom", "titulaire_siret"), eq=(("siret", "titulaire_siret"),),
+                       ranges=(("min_n", "n_marches", ">="),))
+        return 200, None, rows, _meta(rel)
+    if path == "/ugap/annees":
+        rel = "marches/ugap_marches_par_annee.json"
+        return 200, None, _rows(rel), _meta(rel)
+    return 404, {"error": "endpoint inconnu", "voir": "/health"}, None, {}
+
+
+class Handler(BaseHTTPRequestHandler):
+    def _send(self, status: int, body: bytes, ctype: str):
+        self.send_response(status)
+        self.send_header("Content-Type", ctype + "; charset=utf-8")
+        self.send_header("Content-Length", str(len(body)))
+        self.send_header("Access-Control-Allow-Origin", "http://localhost:5173")
+        self.end_headers()
+        self.wfile.write(body)
+
     def do_GET(self):
-        path = unquote(urlparse(self.path).path)
-        if path in ("/", "/health"):
-            body = json.dumps({
-                "ok": True,
-                "endpoints": ["/health", "/list", "/file/<chemin relatif sous data/>"],
-                "note": "Local only. Ne pas exposer.",
-            }).encode()
-            self.send_response(200)
-            self.send_header("Content-Type", "application/json; charset=utf-8")
-            self.send_header("Content-Length", str(len(body)))
-            self.end_headers()
-            self.wfile.write(body)
-            return
-        if path == "/list":
-            files = sorted(str(p.relative_to(DATA)) for p in DATA.rglob("*") if p.is_file() and p.suffix in {".json", ".csv"})
-            body = json.dumps({"files": files}, ensure_ascii=False, indent=2).encode()
-            self.send_response(200)
-            self.send_header("Content-Type", "application/json; charset=utf-8")
-            self.send_header("Content-Length", str(len(body)))
-            self.end_headers()
-            self.wfile.write(body)
-            return
+        u = urlparse(self.path)
+        path = unquote(u.path).rstrip("/") or "/"
+        q = {k: v[-1] for k, v in parse_qs(u.query).items()}
         if path.startswith("/file/"):
-            rel = path[len("/file/"):]
-            target = (DATA / rel).resolve()
+            target = (DATA / path[len("/file/"):]).resolve()
             if not str(target).startswith(str(DATA.resolve())) or not target.is_file():
-                self.send_error(404)
-                return
-            data = target.read_bytes()
-            ctype = "application/json" if target.suffix == ".json" else "text/csv"
-            self.send_response(200)
-            self.send_header("Content-Type", ctype + "; charset=utf-8")
-            self.send_header("Content-Length", str(len(data)))
-            self.end_headers()
-            self.wfile.write(data)
-            return
-        self.send_error(404)
+                return self._send(404, b'{"error":"introuvable"}', "application/json")
+            return self._send(200, target.read_bytes(), "application/json" if target.suffix == ".json" else "text/csv")
+        try:
+            status, payload, rows, meta = route(path, q)
+        except Exception as e:  # noqa: BLE001
+            return self._send(500, json.dumps({"error": str(e)}).encode(), "application/json")
+        if rows is not None:
+            page, total, limit, offset = _page(rows, q)
+            if q.get("format") == "csv":
+                buf = io.StringIO()
+                cols = list(dict.fromkeys(k for r in page for k in r if not isinstance(r[k], (dict, list))))
+                w = csv.DictWriter(buf, fieldnames=cols, extrasaction="ignore")
+                w.writeheader()
+                w.writerows(page)
+                return self._send(status, buf.getvalue().encode(), "text/csv")
+            payload = {"meta": meta, "total": total, "limit": limit, "offset": offset, "rows": page}
+        self._send(status, json.dumps(payload, ensure_ascii=False).encode(), "application/json")
 
     def log_message(self, fmt, *args):
         print("[api]", fmt % args)
@@ -56,5 +194,5 @@ class Handler(SimpleHTTPRequestHandler):
 
 if __name__ == "__main__":
     host, port = "127.0.0.1", 8765
-    print(f"Serving {DATA} on http://{host}:{port}/")
+    print(f"API locale sur http://{host}:{port}/ (données : {DATA})")
     ThreadingHTTPServer((host, port), Handler).serve_forever()
