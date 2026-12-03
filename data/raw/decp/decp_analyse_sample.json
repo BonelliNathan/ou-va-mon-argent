@@ -1,0 +1,551 @@
+{
+  "meta": {
+    "fichier": "decp-2026-12.json",
+    "source_page": "https://www.data.gouv.fr/datasets/donnees-essentielles-de-la-commande-publique-fichiers-consolides",
+    "extrait_le": "2026-12-03",
+    "fuseau": "Europe/Paris",
+    "n_marches": 28253,
+    "limites": "Montant = valeur du marché/accord-cadre, pas prix unitaire. Un marché multi-titulaires compte plusieurs fois côté titulaires. Échantillon mensuel, pas exhaustif année."
+  },
+  "procedures": [
+    {
+      "procedure": "Procédure adaptée",
+      "n": 17857
+    },
+    {
+      "procedure": "Appel d'offres ouvert",
+      "n": 7507
+    },
+    {
+      "procedure": "Marché passé sans publicité ni mise en concurrence préalable",
+      "n": 2202
+    },
+    {
+      "procedure": "Procédure avec négociation",
+      "n": 441
+    },
+    {
+      "procedure": "Appel d'offres restreint",
+      "n": 235
+    },
+    {
+      "procedure": "Dialogue compétitif",
+      "n": 11
+    }
+  ],
+  "single_bid_rate_pct": 20.47,
+  "sans_publicite_ni_concurrence_pct": 7.79,
+  "n_with_offres": 27758,
+  "montant_median": 72470.0,
+  "montant_sum": 15850907727.82,
+  "top_acheteurs": [
+    {
+      "siret": "25560110600024",
+      "n": 139,
+      "montant": 2501196814.26
+    },
+    {
+      "siret": "20005042500012",
+      "n": 175,
+      "montant": 1168673154.19
+    },
+    {
+      "siret": "80076579400022",
+      "n": 1,
+      "montant": 995000000.0
+    },
+    {
+      "siret": "24350013900189",
+      "n": 625,
+      "montant": 459044066.85
+    },
+    {
+      "siret": "22290001100016",
+      "n": 568,
+      "montant": 446620488.64
+    },
+    {
+      "siret": "22350001800013",
+      "n": 734,
+      "montant": 379616146.28
+    },
+    {
+      "siret": "22560001400016",
+      "n": 119,
+      "montant": 341691726.29
+    },
+    {
+      "siret": "20004217400090",
+      "n": 493,
+      "montant": 308824288.07
+    },
+    {
+      "siret": "24290031400012",
+      "n": 443,
+      "montant": 300094056.82
+    },
+    {
+      "siret": "25290114500042",
+      "n": 87,
+      "montant": 284395401.43
+    },
+    {
+      "siret": "23350001600040",
+      "n": 368,
+      "montant": 269615236.2
+    },
+    {
+      "siret": "59920013600241",
+      "n": 2001,
+      "montant": 251722801.8
+    },
+    {
+      "siret": "22580001000012",
+      "n": 153,
+      "montant": 222453195.38
+    },
+    {
+      "siret": "26570280300510",
+      "n": 1,
+      "montant": 192000000.0
+    },
+    {
+      "siret": "20006793200018",
+      "n": 342,
+      "montant": 176107919.87
+    }
+  ],
+  "top_titulaires": [
+    {
+      "siret": "42498265000014",
+      "n": 5,
+      "montant": 996403228.83
+    },
+    {
+      "siret": "44239544800057",
+      "n": 24,
+      "montant": 635159994.33
+    },
+    {
+      "siret": "54210765111620",
+      "n": 12,
+      "montant": 590650336.61
+    },
+    {
+      "siret": "55208131766522",
+      "n": 10,
+      "montant": 374660048.01
+    },
+    {
+      "siret": "50294147900011",
+      "n": 6,
+      "montant": 193478819.52
+    },
+    {
+      "siret": "81862078300055",
+      "n": 1,
+      "montant": 192000000.0
+    },
+    {
+      "siret": "78974076800047",
+      "n": 4,
+      "montant": 184841693.0
+    },
+    {
+      "siret": "43408539500441",
+      "n": 29,
+      "montant": 166447921.8
+    },
+    {
+      "siret": "53060966800047",
+      "n": 2,
+      "montant": 157000000.0
+    },
+    {
+      "siret": "47814756400304",
+      "n": 1,
+      "montant": 150000000.0
+    },
+    {
+      "siret": "47976684200724",
+      "n": 1,
+      "montant": 150000000.0
+    },
+    {
+      "siret": "38247395700191",
+      "n": 24,
+      "montant": 136822280.18
+    },
+    {
+      "siret": "44397617000037",
+      "n": 7,
+      "montant": 118029731.7
+    },
+    {
+      "siret": "81824631600041",
+      "n": 9,
+      "montant": 117445721.25
+    },
+    {
+      "siret": "80324846700034",
+      "n": 3,
+      "montant": 113825085.0
+    },
+    {
+      "siret": "40481849400027",
+      "n": 16,
+      "montant": 112395828.27
+    },
+    {
+      "siret": "40985159900434",
+      "n": 6,
+      "montant": 112122726.0
+    },
+    {
+      "siret": "82815458300011",
+      "n": 5,
+      "montant": 99555997.4
+    },
+    {
+      "siret": "53791623100112",
+      "n": 16,
+      "montant": 96267786.51
+    },
+    {
+      "siret": "41030308500410",
+      "n": 5,
+      "montant": 94057171.87
+    }
+  ],
+  "paris": {
+    "n": 0,
+    "montant": 0
+  },
+  "mobilier_exemples": [
+    {
+      "montant": 7600000.0,
+      "cpv": "39162110",
+      "procedure": "Appel d'offres ouvert",
+      "offres": 6,
+      "objet": "Achat de fournitures scolaires de papeterie, loisirs créatifs, matériels éducatifs et livres - Fournitures scolaires de papeterie, loisirs créatifs et matériels éducatifs",
+      "acheteur": "21350238800019",
+      "titulaires": [
+        "52946084200030"
+      ],
+      "formePrix": "Unitaire",
+      "date": "2026-07-10"
+    },
+    {
+      "montant": 1980000.0,
+      "cpv": "39130000",
+      "procedure": "Appel d'offres ouvert",
+      "offres": 12,
+      "objet": "Acquisition de mobilier pour les services de Brest métropole, de la Ville de Brest et du CCAS de la Ville de Brest. - Mobilier de bureau",
+      "acheteur": "24290031400012",
+      "titulaires": [
+        "41809433000028"
+      ],
+      "formePrix": "Unitaire",
+      "date": "2025-03-05"
+    },
+    {
+      "montant": 1500000.0,
+      "cpv": "39130000",
+      "procedure": "Appel d'offres ouvert",
+      "offres": 20,
+      "objet": "FOURNITURE DE MOBILIERS ET MATERIELS POUR LES SERVICES ET LES COLLEGES DU DEPARTEMENT D'ILLE-ET-VILAINE - SALLE DE REUNION, SALLE D'ATTENTE, ESPACE PARTAGE",
+      "acheteur": "22350001800013",
+      "titulaires": [
+        "33083945700042"
+      ],
+      "formePrix": "Unitaire",
+      "date": "2025-04-03"
+    },
+    {
+      "montant": 1500000.0,
+      "cpv": "39130000",
+      "procedure": "Appel d'offres ouvert",
+      "offres": 20,
+      "objet": "FOURNITURE DE MOBILIERS ET MATERIELS POUR LES SERVICES ET LES COLLEGES DU DEPARTEMENT D'ILLE-ET-VILAINE - MOBILIERS ET MATERIELS DE BUREAU",
+      "acheteur": "22350001800013",
+      "titulaires": [
+        "33083945700042"
+      ],
+      "formePrix": "Unitaire",
+      "date": "2025-04-03"
+    },
+    {
+      "montant": 848113.72,
+      "cpv": "39111000",
+      "procedure": "Appel d'offres ouvert",
+      "offres": 2,
+      "objet": "Construction d'une grande salle évènementielle à vocation principale sportive à Quimper - Lots en AOO - Équipements scénographiques – sièges et gradins télescopiques",
+      "acheteur": "20006812000019",
+      "titulaires": [
+        "45352461300024"
+      ],
+      "formePrix": "Forfaitaire",
+      "date": "2023-08-08"
+    },
+    {
+      "montant": 819202.0,
+      "cpv": "39153000",
+      "procedure": "Appel d'offres ouvert",
+      "offres": 6,
+      "objet": "Exploitation et installation technique du système scénique pour le parc des évènements de Lannion - 2 lots - Lot 2 : Gradin télescopique",
+      "acheteur": "97937837900015",
+      "titulaires": [
+        "32115432000014"
+      ],
+      "formePrix": "Forfaitaire",
+      "date": "2024-10-10"
+    },
+    {
+      "montant": 800000.0,
+      "cpv": "39161000",
+      "procedure": "Procédure adaptée",
+      "offres": 2,
+      "objet": "Fourniture, livraison et installation de mobiliers petite enfance pour les établissements de Mâconnais Beaujolais Agglomération",
+      "acheteur": "20007030800016",
+      "titulaires": [
+        "77672947700021"
+      ],
+      "formePrix": "Unitaire",
+      "date": "2025-09-25"
+    },
+    {
+      "montant": 800000.0,
+      "cpv": "39162110",
+      "procedure": "Appel d'offres ouvert",
+      "offres": 18,
+      "objet": "La consultation a pour objet l’acquisition de fournitures courantes de bureau et scolaires, papier et consommables d’impression pour les services de Brest métropole, des villes de Brest, Guilers, Gouesnou, Guipavas, Plougastel, du CCAS de la ville de Brest et de la SPL Eau du Ponant.\nEn application des articles L.2113-6 à L.2113-7 du Code de la commande publique, la consultation est passée dans le cadre du Groupement de commande permanent pour les besoins récurrents. Brest métropole est coordonnateur de ce groupement de commandes.\n - Fournitures scolaires et arts plastiques",
+      "acheteur": "24290031400012",
+      "titulaires": [
+        "37568030337568"
+      ],
+      "formePrix": "Unitaire",
+      "date": "2025-05-07"
+    },
+    {
+      "montant": 800000.0,
+      "cpv": "39160000",
+      "procedure": "Appel d'offres ouvert",
+      "offres": 5,
+      "objet": "Fourniture de mobiliers pour le Département du Finistère (2 lots) - Accord-cadre mono-attributaire à bons de commande avec montant minimum et montant maximum de fournitures\nLot n°1 MOBILIER DE SALLES DE COURS ET AUTRES ESPACES DE TRAVAIL POUR LES COLLEGES – montant minimum : 250 000€ HT - montant maximum 800 000€ HT\nLot n°2 MOBILIER MOBILE DE SALLES DE COURS ET AUTRES ESPACES DE TRAVAIL POUR LES COLLEGES – montant minimum : 20 000€ HT-  montant maximum 100 000€ HT \n - Lot n°1 MOBILIER DE SALLES DE COURS ET AUTRES ESPACES DE TRAVAIL POUR LES COLLEGES",
+      "acheteur": "22290001100016",
+      "titulaires": [
+        "38365393800027"
+      ],
+      "formePrix": "Unitaire",
+      "date": "2026-05-11"
+    },
+    {
+      "montant": 750000.0,
+      "cpv": "39160000",
+      "procedure": "Appel d'offres ouvert",
+      "offres": 20,
+      "objet": "FOURNITURE DE MOBILIERS ET MATERIELS POUR LES SERVICES ET LES COLLEGES DU DEPARTEMENT D'ILLE-ET-VILAINE - MOBILIERS SCOLAIRES",
+      "acheteur": "22350001800013",
+      "titulaires": [
+        "38365393800027"
+      ],
+      "formePrix": "Unitaire",
+      "date": "2025-04-02"
+    },
+    {
+      "montant": 700000.0,
+      "cpv": "39160000",
+      "procedure": "Appel d'offres ouvert",
+      "offres": 2,
+      "objet": "Fourniture, livraison, et installation de matériels et mobiliers pour les services du Département et du SDIS 89 - Matériel mobilier scolaire",
+      "acheteur": "22890001500220",
+      "titulaires": [
+        "38538195900035"
+      ],
+      "formePrix": "Unitaire",
+      "date": "2023-08-11"
+    },
+    {
+      "montant": 600000.0,
+      "cpv": "39131000",
+      "procedure": "Appel d'offres ouvert",
+      "offres": 20,
+      "objet": "FOURNITURE DE MOBILIERS ET MATERIELS POUR LES SERVICES ET LES COLLEGES DU DEPARTEMENT D'ILLE-ET-VILAINE - VESTIAIRE, RAYONNAGE ET MOBILIERS TECHNIQUES",
+      "acheteur": "22350001800013",
+      "titulaires": [
+        "49916002600039"
+      ],
+      "formePrix": "Unitaire",
+      "date": "2025-04-02"
+    },
+    {
+      "montant": 600000.0,
+      "cpv": "39162110",
+      "procedure": "Appel d'offres ouvert",
+      "offres": 3,
+      "objet": "Fourniture et  livraison de fournitures scolaires pour les écoles maternelles et primaires publiques et structures associées de Quimper",
+      "acheteur": "21290232400012",
+      "titulaires": [
+        "40149482840149"
+      ],
+      "formePrix": "Unitaire",
+      "date": "2025-08-14"
+    },
+    {
+      "montant": 520003.9,
+      "cpv": "39160000",
+      "procedure": "Appel d'offres ouvert",
+      "offres": 5,
+      "objet": "Fourniture et livraison de mobilier scolaire et de restauration pour la Ville de Saint-Brieuc_Relance Lot 1\nECHANTILLONS A FOURNIR - Mobilier scolaire",
+      "acheteur": "21220278200018",
+      "titulaires": [
+        "40267356000023"
+      ],
+      "formePrix": "Mixte",
+      "date": "2025-10-15"
+    },
+    {
+      "montant": 500000.0,
+      "cpv": "39100000",
+      "procedure": "Appel d'offres ouvert",
+      "offres": 1,
+      "objet": "Fourniture et pose de mobiliers bois sur les propriétés départementales",
+      "acheteur": "22290001100016",
+      "titulaires": [
+        "39282364700053"
+      ],
+      "formePrix": "Unitaire",
+      "date": "2024-07-29"
+    },
+    {
+      "montant": 500000.0,
+      "cpv": "39150000-8",
+      "procedure": "Procédure adaptée",
+      "offres": "NC",
+      "objet": "LOT1-FOURNITURE TRAVAUX, POSE ET DEPOSE DE MOBILIER BOIS-RELANCE 20220058",
+      "acheteur": "22830001800113",
+      "titulaires": [
+        "33960966101509"
+      ],
+      "formePrix": "Mixte",
+      "date": "2022-12-27"
+    },
+    {
+      "montant": 450000.0,
+      "cpv": "39143200",
+      "procedure": "Appel d'offres ouvert",
+      "offres": 20,
+      "objet": "FOURNITURE DE MOBILIERS ET MATERIELS POUR LES SERVICES ET LES COLLEGES DU DEPARTEMENT D'ILLE-ET-VILAINE - MOBILIERS DE RESTAURATION COLLECTIVE",
+      "acheteur": "22350001800013",
+      "titulaires": [
+        "74998168400014"
+      ],
+      "formePrix": "Unitaire",
+      "date": "2025-04-02"
+    },
+    {
+      "montant": 450000.0,
+      "cpv": "39100000",
+      "procedure": "Appel d'offres ouvert",
+      "offres": 10,
+      "objet": "Fournitures de mobiliers pour le Département du Finistère - MOBILIER DE SALLES DE RESTAURATION POUR LES COLLEGES",
+      "acheteur": "22290001100016",
+      "titulaires": [
+        "74998168400014"
+      ],
+      "formePrix": "Unitaire",
+      "date": "2026-01-22"
+    },
+    {
+      "montant": 450000.0,
+      "cpv": "39100000",
+      "procedure": "Appel d'offres ouvert",
+      "offres": 10,
+      "objet": "Fournitures de mobiliers pour le Département du Finistère - MOBILIER DE CENTRES DE DOCUMENTATION ET D'INFORMATION ET FOYERS POUR LES COLLEGES",
+      "acheteur": "22290001100016",
+      "titulaires": [
+        "33083945700190"
+      ],
+      "formePrix": "Unitaire",
+      "date": "2026-01-22"
+    },
+    {
+      "montant": 450000.0,
+      "cpv": "39100000",
+      "procedure": "Appel d'offres ouvert",
+      "offres": 10,
+      "objet": "Fournitures de mobiliers pour le Département du Finistère - MOBILIER DE BUREAU ADMINISTRATIF (hors assises)",
+      "acheteur": "22290001100016",
+      "titulaires": [
+        "33083945700190"
+      ],
+      "formePrix": "Unitaire",
+      "date": "2026-01-23"
+    },
+    {
+      "montant": 400000.0,
+      "cpv": "39130000",
+      "procedure": "Appel d'offres ouvert",
+      "offres": 5,
+      "objet": "Acquisition de mobiliers et accessoires ergonomiques pour le personnel du Conseil Départemental du Finistère.\nLa forme retenue pour l’exécution du contrat est à bons de commande avec minimum et maximum mono-attributaire - montant minimum 50 000,00 € HT - montant maximum 400 000,00 € HT en application des articles R2162-2, R2162-4 1° et R2162-13 à R2162-14 du Code de la commande publique",
+      "acheteur": "22290001100016",
+      "titulaires": [
+        "49994663000096"
+      ],
+      "formePrix": "Unitaire",
+      "date": "2025-06-18"
+    },
+    {
+      "montant": 400000.0,
+      "cpv": "39100000",
+      "procedure": "Appel d'offres ouvert",
+      "offres": 5,
+      "objet": "ACCORD-CADRE  / Acquisition de mobiliers standards et ergonomiques de bureaux au profit de la ville de Vannes et du CCAS - MOBILIER STANDARD NEUF",
+      "acheteur": "21560260800014",
+      "titulaires": [
+        "48017335000143"
+      ],
+      "formePrix": "Unitaire",
+      "date": "2025-07-07"
+    },
+    {
+      "montant": 400000.0,
+      "cpv": "39160000",
+      "procedure": "Appel d'offres ouvert",
+      "offres": 12,
+      "objet": "Acquisition de mobilier pour les services de Brest métropole, de la Ville de Brest et du CCAS de la Ville de Brest. - Mobilier pour les écoles maternelles et élémentaires",
+      "acheteur": "24290031400012",
+      "titulaires": [
+        "84966150900026"
+      ],
+      "formePrix": "Unitaire",
+      "date": "2025-03-04"
+    },
+    {
+      "montant": 360000.0,
+      "cpv": "39160000",
+      "procedure": "Appel d'offres ouvert",
+      "offres": 4,
+      "objet": "Fourniture, livraison et installation de mobilier scolaire pour les classes des écoles publiques, les installations périscolaires et les accueils de loisirs et de mobilier pour la restauration scolaire de la ville de Quimper - Mobilier pour l'enseignement, le périscolaire et les accueils de loisirs",
+      "acheteur": "21290232400012",
+      "titulaires": [
+        "38365393800027"
+      ],
+      "formePrix": "Unitaire",
+      "date": "2025-07-20"
+    },
+    {
+      "montant": 350000.0,
+      "cpv": "39111000",
+      "procedure": "Appel d'offres ouvert",
+      "offres": 20,
+      "objet": "FOURNITURE DE MOBILIERS ET MATERIELS POUR LES SERVICES ET LES COLLEGES DU DEPARTEMENT D'ILLE-ET-VILAINE - SIEGES DE BUREAU",
+      "acheteur": "22350001800013",
+      "titulaires": [
+        "49994663000096"
+      ],
+      "formePrix": "Unitaire",
+      "date": "2025-04-10"
+    }
+  ]
+}

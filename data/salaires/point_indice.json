@@ -1,0 +1,175 @@
+{
+  "meta": {
+    "source": "data.gouv valeur du point d'indice",
+    "url": "https://static.data.gouv.fr/resources/valeur-du-point-dindice-majore-de-la-fonction-publique/20230630-224941/valeur-point-d-indice.csv",
+    "page": "https://www.data.gouv.fr/api/1/datasets/valeur-du-point-dindice-majore-de-la-fonction-publique/",
+    "fetched_at": "2026-12-03T05:57:21-05:00",
+    "fiabilite": "vérifié",
+    "note": "Traitement brut mensuel = indice majoré × point mensuel. Hors primes (RIFSEEP, NBI, etc.)."
+  },
+  "valeur_annuelle_indice_100": 5907.34,
+  "point_mensuel_euros": 4.922783,
+  "date_effet": "2023-07-01",
+  "historique": [
+    {
+      "date_effet": "2023-07-01",
+      "date_texte": "2023-06-28",
+      "date_parution_jo": "2023-06-29",
+      "valeur_100_points_euros": "5907.34",
+      "valeur_100_points_francs": "",
+      "lien_legifrance": "https://www.legifrance.gouv.fr/loda/id/JORFTEXT000047749211"
+    },
+    {
+      "date_effet": "2022-07-01",
+      "date_texte": "2022-07-07",
+      "date_parution_jo": "2022-07-08",
+      "valeur_100_points_euros": "5820.04",
+      "valeur_100_points_francs": "",
+      "lien_legifrance": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000046026212"
+    },
+    {
+      "date_effet": "2017-02-01",
+      "date_texte": "2016-05-25",
+      "date_parution_jo": "2016-05-26",
+      "valeur_100_points_euros": "5623.23",
+      "valeur_100_points_francs": "",
+      "lien_legifrance": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000032584286"
+    },
+    {
+      "date_effet": "2016-07-01",
+      "date_texte": "2016-05-25",
+      "date_parution_jo": "2016-05-26",
+      "valeur_100_points_euros": "5589.69",
+      "valeur_100_points_francs": "",
+      "lien_legifrance": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000032584286"
+    },
+    {
+      "date_effet": "2010-07-01",
+      "date_texte": "2010-07-07",
+      "date_parution_jo": "2010-07-08",
+      "valeur_100_points_euros": "5556.35",
+      "valeur_100_points_francs": "",
+      "lien_legifrance": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000022447551"
+    },
+    {
+      "date_effet": "2009-10-01",
+      "date_texte": "2009-09-30",
+      "date_parution_jo": "2009-10-01",
+      "valeur_100_points_euros": "5528.71",
+      "valeur_100_points_francs": "",
+      "lien_legifrance": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000021089930"
+    },
+    {
+      "date_effet": "2009-07-01",
+      "date_texte": "2009-07-03",
+      "date_parution_jo": "2009-07-04",
+      "valeur_100_points_euros": "5512.17",
+      "valeur_100_points_francs": "",
+      "lien_legifrance": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000020815910"
+    },
+    {
+      "date_effet": "2008-10-01",
+      "date_texte": "2008-10-02",
+      "date_parution_jo": "2008-10-03",
+      "valeur_100_points_euros": "5484.75",
+      "valeur_100_points_francs": "",
+      "lien_legifrance": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000019564067"
+    },
+    {
+      "date_effet": "2008-03-01",
+      "date_texte": "2008-02-27",
+      "date_parution_jo": "2008-02-29",
+      "valeur_100_points_euros": "5468.34",
+      "valeur_100_points_francs": "",
+      "lien_legifrance": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000018194389"
+    },
+    {
+      "date_effet": "2007-02-01",
+      "date_texte": "2007-01-25",
+      "date_parution_jo": "2007-01-27",
+      "valeur_100_points_euros": "5441.13",
+      "valeur_100_points_francs": "",
+      "lien_legifrance": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000000646481"
+    },
+    {
+      "date_effet": "2006-07-01",
+      "date_texte": "2006-06-29",
+      "date_parution_jo": "2006-06-30",
+      "valeur_100_points_euros": "5397.95",
+      "valeur_100_points_francs": "",
+      "lien_legifrance": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000000422923"
+    },
+    {
+      "date_effet": "2005-11-01",
+      "date_texte": "2005-10-20",
+      "date_parution_jo": "2005-10-21",
+      "valeur_100_points_euros": "5371.1",
+      "valeur_100_points_francs": "",
+      "lien_legifrance": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000000240944"
+    },
+    {
+      "date_effet": "2005-07-01",
+      "date_texte": "2005-06-29",
+      "date_parution_jo": "2005-06-30",
+      "valeur_100_points_euros": "5328.47",
+      "valeur_100_points_francs": "",
+      "lien_legifrance": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000000810890"
+    },
+    {
+      "date_effet": "2005-02-01",
+      "date_texte": "2005-01-15",
+      "date_parution_jo": "2005-01-18",
+      "valeur_100_points_euros": "5301.96",
+      "valeur_100_points_francs": "",
+      "lien_legifrance": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000000445092"
+    },
+    {
+      "date_effet": "2004-01-01",
+      "date_texte": "2003-12-08",
+      "date_parution_jo": "2003-12-09",
+      "valeur_100_points_euros": "5275.58",
+      "valeur_100_points_francs": "",
+      "lien_legifrance": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000000431431"
+    },
+    {
+      "date_effet": "2002-12-01",
+      "date_texte": "2002-10-24",
+      "date_parution_jo": "2002-10-26",
+      "valeur_100_points_euros": "5249.33",
+      "valeur_100_points_francs": "",
+      "lien_legifrance": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000000227909"
+    },
+    {
+      "date_effet": "2002-03-01",
+      "date_texte": "2002-02-14",
+      "date_parution_jo": "2002-02-16",
+      "valeur_100_points_euros": "5212.84",
+      "valeur_100_points_francs": "",
+      "lien_legifrance": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000000226175"
+    },
+    {
+      "date_effet": "2001-11-01",
+      "date_texte": "2001-09-26",
+      "date_parution_jo": "2001-09-29",
+      "valeur_100_points_euros": "",
+      "valeur_100_points_francs": "33990",
+      "lien_legifrance": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000000773694"
+    },
+    {
+      "date_effet": "2001-05-01",
+      "date_texte": "2001-04-25",
+      "date_parution_jo": "2001-04-28",
+      "valeur_100_points_euros": "",
+      "valeur_100_points_francs": "33754",
+      "lien_legifrance": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000000210853"
+    },
+    {
+      "date_effet": "2000-12-01",
+      "date_texte": "2000-11-29",
+      "date_parution_jo": "2000-11-30",
+      "valeur_100_points_euros": "",
+      "valeur_100_points_francs": "33586",
+      "lien_legifrance": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000000587481"
+    }
+  ]
+}

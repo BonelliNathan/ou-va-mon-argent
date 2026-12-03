@@ -1,0 +1,99 @@
+{
+  "meta": {
+    "source": "Caisse des Dépôts / CGCT L.2123-23 et L.2123-24 (art. 92 loi 2019-1461)",
+    "url": "https://politiques-sociales.caissedesdepots.fr/sites/default/files/Grille%20des%20Indemnit%C3%A9s%202024%20et%202025.pdf",
+    "annee": "à compter du 1er janvier 2024",
+    "fiabilite": "vérifié",
+    "note": "Plafonds maximaux. Le conseil municipal vote le montant réel ≤ plafond. Base IB 1027."
+  },
+  "bareme_communes": [
+    {
+      "strate": "< 500",
+      "pop_min": 0,
+      "pop_max": 499,
+      "maire_pct": 25.5,
+      "maire_mensuel": 1048.18,
+      "adjoint_pct": 9.9,
+      "adjoint_mensuel": 406.94
+    },
+    {
+      "strate": "500 à 999",
+      "pop_min": 500,
+      "pop_max": 999,
+      "maire_pct": 40.3,
+      "maire_mensuel": 1656.54,
+      "adjoint_pct": 10.7,
+      "adjoint_mensuel": 439.83
+    },
+    {
+      "strate": "1 000 à 3 499",
+      "pop_min": 1000,
+      "pop_max": 3499,
+      "maire_pct": 51.6,
+      "maire_mensuel": 2121.03,
+      "adjoint_pct": 19.8,
+      "adjoint_mensuel": 813.88
+    },
+    {
+      "strate": "3 500 à 9 999",
+      "pop_min": 3500,
+      "pop_max": 9999,
+      "maire_pct": 55.0,
+      "maire_mensuel": 2260.79,
+      "adjoint_pct": 22.0,
+      "adjoint_mensuel": 904.31
+    },
+    {
+      "strate": "10 000 à 19 999",
+      "pop_min": 10000,
+      "pop_max": 19999,
+      "maire_pct": 65.0,
+      "maire_mensuel": 2671.84,
+      "adjoint_pct": 27.5,
+      "adjoint_mensuel": 1130.39
+    },
+    {
+      "strate": "20 000 à 49 999",
+      "pop_min": 20000,
+      "pop_max": 49999,
+      "maire_pct": 90.0,
+      "maire_mensuel": 3699.47,
+      "adjoint_pct": 33.0,
+      "adjoint_mensuel": 1356.47
+    },
+    {
+      "strate": "50 000 à 99 999",
+      "pop_min": 50000,
+      "pop_max": 99999,
+      "maire_pct": 110.0,
+      "maire_mensuel": 4521.57,
+      "adjoint_pct": 44.0,
+      "adjoint_mensuel": 1808.63
+    },
+    {
+      "strate": "100 000 à 200 000",
+      "pop_min": 100000,
+      "pop_max": 200000,
+      "maire_pct": 145.0,
+      "maire_mensuel": 5960.25,
+      "adjoint_pct": 66.0,
+      "adjoint_mensuel": 2712.94
+    },
+    {
+      "strate": "> 200 000 / Paris Lyon Marseille",
+      "pop_min": 200001,
+      "pop_max": null,
+      "maire_pct": 145.0,
+      "maire_mensuel": 5960.25,
+      "adjoint_pct": 72.5,
+      "adjoint_mensuel": 2980.13
+    }
+  ],
+  "exemple_art37_rouen_2025": {
+    "source": "https://www.rouen.fr/fr/transparence-remuneration",
+    "somme_10_plus_hautes_brut": 869596.58,
+    "rang1_brut": 144168.84,
+    "femmes": 3,
+    "hommes": 7
+  }
+}

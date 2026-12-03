@@ -1,0 +1,55 @@
+{
+  "fetched_at": "2026-12-03",
+  "reports": [
+    {
+      "source": "ofgl",
+      "ok": true,
+      "notes": "13 communes + totaux 2024"
+    },
+    {
+      "source": "cic",
+      "ok": true,
+      "notes": "CIC 2025 échantillon"
+    },
+    {
+      "source": "decp",
+      "ok": true,
+      "notes": "28k marchés, single-bid 20.5%"
+    },
+    {
+      "source": "sirene",
+      "ok": true,
+      "notes": "8/12 titulaires résolus"
+    },
+    {
+      "source": "hatvp",
+      "ok": true,
+      "notes": "13924 déclarations"
+    },
+    {
+      "source": "point_indice",
+      "ok": true,
+      "notes": "4.922783 €"
+    },
+    {
+      "source": "paris_subventions",
+      "ok": true,
+      "notes": "297 M€ votés 2024"
+    },
+    {
+      "source": "ccomptes",
+      "ok": true,
+      "notes": "accueil OK, PDF non ingérés"
+    },
+    {
+      "source": "ugap",
+      "ok": false,
+      "notes": "TLS / pas d'API catalogue"
+    },
+    {
+      "source": "oecp",
+      "ok": false,
+      "notes": "403"
+    }
+  ]
+}

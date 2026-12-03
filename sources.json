@@ -92,7 +92,7 @@
       "nature": "dons et prêts",
       "mesure": "versements nets et bruts",
       "par_pays": "oui",
-      "verifie_le": "2026-12-02",
+      "verifie_le": "2026-12-03",
       "fiabilite": "vérifié"
     },
     {
@@ -116,7 +116,7 @@
       "unverified_reason": "API de données en échec (HTTP 500) ; le détail par projet n'a pas pu être lu.",
       "feeds": "Détail de la nature de l'aide (écolage, prêts, dons) une fois l'accès rétabli.",
       "figure": "",
-      "verifie_le": "2026-12-02",
+      "verifie_le": "2026-12-03",
       "fiabilite": "non vérifié"
     },
     {
@@ -140,7 +140,7 @@
       "figure": "18 lignes Chine dans les-projets-de-l-afd au 2 décembre 2026.",
       "verified": true,
       "unverified_reason": "",
-      "verifie_le": "2026-12-02",
+      "verifie_le": "2026-12-03",
       "fiabilite": "vérifié"
     },
     {
@@ -164,7 +164,7 @@
       "unverified_reason": "Tableau de bord IATI bloqué aux robots (403) ; la requête Datastore n'a rien renvoyé.",
       "feeds": "Complément projet par projet de l'APD, hors agrégats OCDE.",
       "figure": "",
-      "verifie_le": "2026-12-02",
+      "verifie_le": "2026-12-03",
       "fiabilite": "non vérifié"
     },
     {
@@ -193,7 +193,7 @@
       "figure": "LFI 2026 : mission APD 3,57 Md€ CP ; Défense 66,48 Md€ CP ; programme 117 (dette) 58,62 Md€ CP.",
       "verified": true,
       "unverified_reason": "",
-      "verifie_le": "2026-12-02",
+      "verifie_le": "2026-12-03",
       "fiabilite": "vérifié"
     },
     {
@@ -218,7 +218,7 @@
       "figure": "144,3 M€ à verser à l'AID en 2026 ; engagement AID-21 de 1,2 Md€ sur 2025-2027 (chiffres lus dans le rapport, à relire avant publication).",
       "verified": true,
       "unverified_reason": "",
-      "verifie_le": "2026-12-02",
+      "verifie_le": "2026-12-03",
       "fiabilite": "vérifié"
     },
     {
@@ -242,7 +242,7 @@
       "figure": "",
       "verified": true,
       "unverified_reason": "",
-      "verifie_le": "2026-12-02",
+      "verifie_le": "2026-12-03",
       "fiabilite": "vérifié"
     },
     {
@@ -266,7 +266,7 @@
       "figure": "Proparco : 140 M€ au secteur privé chinois de 2018 à 2023 ; la Chine n'est plus comptée en APD depuis 2021 (réponse 2024).",
       "verified": true,
       "unverified_reason": "",
-      "verifie_le": "2026-12-02",
+      "verifie_le": "2026-12-03",
       "fiabilite": "vérifié"
     },
     {
@@ -292,7 +292,7 @@
       "unverified_reason": "Légifrance refuse les outils automatiques (403). Chiffres relevés par la recherche web, non rouverts.",
       "feeds": "Montants votés du PSR-UE, enveloppes de la LPM, quote-part FMI.",
       "figure": "PSR-UE 2026 voté : 28 439 880 549 €. Quote-part FMI portée de 20 155,1 à 30 232,7 millions de DTS (à vérifier). LPM : relèvement annoncé par la loi n° 2026-791, à vérifier.",
-      "verifie_le": "2026-12-02",
+      "verifie_le": "2026-12-03",
       "fiabilite": "non vérifié"
     },
     {
@@ -316,7 +316,7 @@
       "unverified_reason": "Aucun fichier d'export n'a été téléchargé ; l'URL de téléchargement devinée renvoie 404.",
       "feeds": "Retours de l'UE par bénéficiaire, pour le solde net France.",
       "figure": "",
-      "verifie_le": "2026-12-02",
+      "verifie_le": "2026-12-03",
       "fiabilite": "non vérifié"
     },
     {
@@ -340,7 +340,7 @@
       "unverified_reason": "La page a renvoyé 429, elle n'a pas été lue.",
       "feeds": "Solde net de la France vis-à-vis du budget de l'UE.",
       "figure": "",
-      "verifie_le": "2026-12-02",
+      "verifie_le": "2026-12-03",
       "fiabilite": "non vérifié"
     },
     {
@@ -365,7 +365,7 @@
       "figure": "Action 4 du programme 105 en 2026 : 602,9 M€, dont 205,4 M€ d'opérations de paix et 397,5 M€ de contributions (277 M€ ONU et agences). À relire dans le PDF avant publication.",
       "verified": true,
       "unverified_reason": "",
-      "verifie_le": "2026-12-02",
+      "verifie_le": "2026-12-03",
       "fiabilite": "vérifié"
     },
     {
@@ -390,7 +390,7 @@
       "figure": "Retours UE environ 16,5 Md€ dont PAC environ 9,5 Md€, solde net 2026 environ −7,9 Md€ (à recouper). Ukraine : fourchette 6,2 à 27,2 Md€ selon le périmètre.",
       "verified": true,
       "unverified_reason": "",
-      "verifie_le": "2026-12-02",
+      "verifie_le": "2026-12-03",
       "fiabilite": "vérifié"
     },
     {
@@ -414,7 +414,7 @@
       "figure": "France 2025 : 68,0 Md$ US, 2,0 % du PIB (SIPRI, avril 2026).",
       "verified": true,
       "unverified_reason": "",
-      "verifie_le": "2026-12-02",
+      "verifie_le": "2026-12-03",
       "fiabilite": "vérifié"
     },
     {
@@ -439,7 +439,7 @@
       "unverified_reason": "Le PDF a répondu 200 mais sa taille n'a pas été lue ; le chiffre 2025 vient de la recherche web.",
       "feeds": "Comparaison OTAN, objectif de 2 % du PIB.",
       "figure": "France 2025e : 61 780 M€, 2,05 % du PIB (à relire dans le PDF).",
-      "verifie_le": "2026-12-02",
+      "verifie_le": "2026-12-03",
       "fiabilite": "non vérifié"
     },
     {
@@ -463,7 +463,7 @@
       "unverified_reason": "Connexion sécurisée impossible depuis la boîte. Chiffres relevés par la recherche web, PDF non ouvert.",
       "feeds": "Exécution réelle de la défense, OPEX, Ukraine au sens budgétaire.",
       "figure": "50,5 Md€ de CP hors pensions en 2025 ; OPEX-MISSINT 954,1 M€ (1 212,3 M€ en 2024) ; Ukraine 593 M€ ; flanc OTAN 342 M€ (à relire).",
-      "verifie_le": "2026-12-02",
+      "verifie_le": "2026-12-03",
       "fiabilite": "non vérifié"
     },
     {
@@ -489,7 +489,7 @@
       "figure": "Défense (COFOG GF02) France 2024 : 54 199,0 M€.",
       "verified": true,
       "unverified_reason": "",
-      "verifie_le": "2026-12-02",
+      "verifie_le": "2026-12-03",
       "fiabilite": "vérifié"
     },
     {
@@ -514,7 +514,7 @@
       "verified": true,
       "unverified_reason": "",
       "fiabilite": "vérifié",
-      "verifie_le": "2026-12-02"
+      "verifie_le": "2026-12-03"
     },
     {
       "id": "drees-pdf",
@@ -537,7 +537,7 @@
       "figure": "Dépense courante de santé au sens international 2025 : 353,2 Md€ (11,8 % du PIB), dont 256,5 Md€ de consommation de soins et biens médicaux.",
       "verified": true,
       "unverified_reason": "",
-      "verifie_le": "2026-12-02",
+      "verifie_le": "2026-12-03",
       "fiabilite": "vérifié"
     },
     {
@@ -561,7 +561,7 @@
       "figure": "",
       "verified": true,
       "unverified_reason": "",
-      "verifie_le": "2026-12-02",
+      "verifie_le": "2026-12-03",
       "fiabilite": "vérifié"
     },
     {
@@ -585,7 +585,7 @@
       "figure": "",
       "verified": true,
       "unverified_reason": "",
-      "verifie_le": "2026-12-02",
+      "verifie_le": "2026-12-03",
       "fiabilite": "vérifié"
     },
     {
@@ -609,7 +609,7 @@
       "unverified_reason": "Les annexes chiffrées n'ont pas été téléchargées ; seule la page d'accueil a été ouverte.",
       "feeds": "ONDAM voté et exécuté, comptes des régimes.",
       "figure": "ONDAM 2026 : 274,4 Md€ (loi n° 2025-1403) ; PLFSS 2027 le rectifie à 273,3 Md€ (chiffres de recherche web, à relire dans la loi).",
-      "verifie_le": "2026-12-02",
+      "verifie_le": "2026-12-03",
       "fiabilite": "non vérifié"
     },
     {
@@ -633,7 +633,7 @@
       "unverified_reason": "PDF non ouvert (TLS). Chiffres du Ségur relevés par la recherche web.",
       "feeds": "Investissements hospitaliers, exécution de l'ONDAM.",
       "figure": "Ségur : 6,5 Md€ d'aide, 3,3 Md€ décaissés de 2021 à 2024 (à relire).",
-      "verifie_le": "2026-12-02",
+      "verifie_le": "2026-12-03",
       "fiabilite": "non vérifié"
     },
     {
@@ -657,7 +657,7 @@
       "unverified_reason": "ScanSanté bloqué aux robots ; pas de jeu open data trouvé à l'URL essayée.",
       "feeds": "Détail hospitalier par établissement, une fois les fichiers récupérés à la main.",
       "figure": "",
-      "verifie_le": "2026-12-02",
+      "verifie_le": "2026-12-03",
       "fiabilite": "non vérifié"
     },
     {
@@ -681,7 +681,7 @@
       "unverified_reason": "Hospidiag bloqué aux robots ; aucun fichier n'a été téléchargé.",
       "feeds": "Indicateurs de gestion hospitalière, en complément de l'ATIH.",
       "figure": "",
-      "verifie_le": "2026-12-02",
+      "verifie_le": "2026-12-03",
       "fiabilite": "non vérifié"
     },
     {
@@ -705,7 +705,7 @@
       "figure": "Fichier consolidé de 1,06 Go au moment du test.",
       "verified": true,
       "unverified_reason": "",
-      "verifie_le": "2026-12-02",
+      "verifie_le": "2026-12-03",
       "fiabilite": "vérifié"
     },
     {
@@ -729,7 +729,7 @@
       "figure": "",
       "verified": true,
       "unverified_reason": "",
-      "verifie_le": "2026-12-02",
+      "verifie_le": "2026-12-03",
       "fiabilite": "vérifié"
     },
     {
@@ -753,7 +753,7 @@
       "figure": "1 732 425 avis depuis 2015.",
       "verified": true,
       "unverified_reason": "",
-      "verifie_le": "2026-12-02",
+      "verifie_le": "2026-12-03",
       "fiabilite": "vérifié"
     },
     {
@@ -777,7 +777,7 @@
       "figure": "952 156 avis d'acheteurs français.",
       "verified": true,
       "unverified_reason": "",
-      "verifie_le": "2026-12-02",
+      "verifie_le": "2026-12-03",
       "fiabilite": "vérifié"
     },
     {
@@ -801,7 +801,7 @@
       "unverified_reason": "Page bloquée aux robots (403) ; aucun rapport n'a été téléchargé.",
       "feeds": "Chiffres agrégés du poids de la commande publique.",
       "figure": "",
-      "verifie_le": "2026-12-02",
+      "verifie_le": "2026-12-03",
       "fiabilite": "non vérifié"
     },
     {
@@ -825,7 +825,7 @@
       "figure": "8,947 Md€ de subventions en 2025 (94 808 versements) ; 10,504 Md€ tous flux confondus.",
       "verified": true,
       "unverified_reason": "",
-      "verifie_le": "2026-12-02",
+      "verifie_le": "2026-12-03",
       "fiabilite": "vérifié"
     },
     {
@@ -849,7 +849,7 @@
       "figure": "",
       "verified": true,
       "unverified_reason": "",
-      "verifie_le": "2026-12-02",
+      "verifie_le": "2026-12-03",
       "fiabilite": "vérifié"
     },
     {
@@ -873,7 +873,7 @@
       "figure": "",
       "verified": true,
       "unverified_reason": "",
-      "verifie_le": "2026-12-02",
+      "verifie_le": "2026-12-03",
       "fiabilite": "vérifié"
     },
     {
@@ -897,7 +897,7 @@
       "unverified_reason": "API réservée aux administrations ; aucun enregistrement n'a pu être lu.",
       "feeds": "Détail par association, inaccessible au site grand public sans ouverture des données.",
       "figure": "",
-      "verifie_le": "2026-12-02",
+      "verifie_le": "2026-12-03",
       "fiabilite": "non vérifié"
     },
     {
@@ -921,7 +921,7 @@
       "figure": "",
       "verified": true,
       "unverified_reason": "",
-      "verifie_le": "2026-12-02",
+      "verifie_le": "2026-12-03",
       "fiabilite": "vérifié"
     },
     {
@@ -945,7 +945,7 @@
       "figure": "211 Md€ au sens large en 2023, dont 108 Md€ au sens strict.",
       "verified": true,
       "unverified_reason": "",
-      "verifie_le": "2026-12-02",
+      "verifie_le": "2026-12-03",
       "fiabilite": "vérifié"
     },
     {
@@ -969,7 +969,7 @@
       "figure": "",
       "verified": true,
       "unverified_reason": "",
-      "verifie_le": "2026-12-02",
+      "verifie_le": "2026-12-03",
       "fiabilite": "vérifié"
     },
     {
@@ -993,7 +993,7 @@
       "unverified_reason": "Le PDF a été téléchargé (200) mais son contenu n'a pas été relu ici.",
       "feeds": "Chiffres « socle » et « sens large » de Bercy, une fois le document relu.",
       "figure": "Bercy 2024, d'après la recherche web : 59,8 Md€ (socle) et 166,1 Md€ (sens large), à relire dans le PDF.",
-      "verifie_le": "2026-12-02",
+      "verifie_le": "2026-12-03",
       "fiabilite": "non vérifié"
     },
     {
@@ -1017,7 +1017,7 @@
       "figure": "26 328 enregistrements au 2 décembre 2026.",
       "verified": true,
       "unverified_reason": "",
-      "verifie_le": "2026-12-02",
+      "verifie_le": "2026-12-03",
       "fiabilite": "vérifié"
     },
     {
@@ -1041,7 +1041,7 @@
       "figure": "",
       "verified": true,
       "unverified_reason": "",
-      "verifie_le": "2026-12-02",
+      "verifie_le": "2026-12-03",
       "fiabilite": "vérifié"
     },
     {
@@ -1065,7 +1065,7 @@
       "figure": "PLF 2027 : 459 niches, dont 403 chiffrées. Coût 105,6 Md€ en 2025 (ancienne méthode) et 91,7 Md€ avec la nouvelle méthode de calcul de la TVA.",
       "verified": true,
       "unverified_reason": "",
-      "verifie_le": "2026-12-02",
+      "verifie_le": "2026-12-03",
       "fiabilite": "vérifié"
     },
     {
@@ -1089,7 +1089,7 @@
       "figure": "",
       "verified": true,
       "unverified_reason": "",
-      "verifie_le": "2026-12-02",
+      "verifie_le": "2026-12-03",
       "fiabilite": "vérifié"
     },
     {
@@ -1113,7 +1113,7 @@
       "unverified_reason": "AFT refuse les outils automatiques (403).",
       "feeds": "Encours et détenteurs de la dette de l'État.",
       "figure": "Encours au 30 septembre 2026 : 2 921,147 Md€ (recherche web, à relire sur le site de l'AFT).",
-      "verifie_le": "2026-12-02",
+      "verifie_le": "2026-12-03",
       "fiabilite": "non vérifié"
     },
     {
@@ -1137,7 +1137,7 @@
       "figure": "",
       "verified": true,
       "unverified_reason": "",
-      "verifie_le": "2026-12-02",
+      "verifie_le": "2026-12-03",
       "fiabilite": "vérifié"
     },
     {
@@ -1161,7 +1161,7 @@
       "figure": "88 417 lignes dans la seule base des départements.",
       "verified": true,
       "unverified_reason": "",
-      "verifie_le": "2026-12-02",
+      "verifie_le": "2026-12-03",
       "fiabilite": "vérifié"
     },
     {
@@ -1185,7 +1185,7 @@
       "unverified_reason": "La page d'accueil répond 200, aucun fichier n'a été téléchargé ni relu.",
       "feeds": "Dotations et fiscalité locale, complément de l'OFGL.",
       "figure": "",
-      "verifie_le": "2026-12-02",
+      "verifie_le": "2026-12-03",
       "fiabilite": "non vérifié"
     },
     {
@@ -1209,7 +1209,7 @@
       "figure": "",
       "verified": true,
       "unverified_reason": "",
-      "verifie_le": "2026-12-02",
+      "verifie_le": "2026-12-03",
       "fiabilite": "vérifié"
     },
     {
@@ -1234,7 +1234,7 @@
       "figure": "APU 2024 : 1 672 Md€, soit 57,0 % du PIB (Insee Première n° 2093). Collectivités 322 Md€, opérateurs 122 Md€ (2024).",
       "verified": true,
       "unverified_reason": "",
-      "verifie_le": "2026-12-02",
+      "verifie_le": "2026-12-03",
       "fiabilite": "vérifié"
     },
     {
@@ -1258,7 +1258,7 @@
       "unverified_reason": "Page bloquée aux robots (403).",
       "feeds": "Suivi d'exécution de France 2030.",
       "figure": "T1 2026, d'après la recherche web : enveloppe 54 Md€, 42 Md€ engagés, 18,1 Md€ décaissés, 9 410 projets, 11 580 bénéficiaires.",
-      "verifie_le": "2026-12-02",
+      "verifie_le": "2026-12-03",
       "fiabilite": "non vérifié"
     },
     {
@@ -1282,7 +1282,7 @@
       "unverified_reason": "Page bloquée aux robots (403).",
       "feeds": "Liste des bénéficiaires de France 2030, une fois récupérée à la main.",
       "figure": "",
-      "verifie_le": "2026-12-02",
+      "verifie_le": "2026-12-03",
       "fiabilite": "non vérifié"
     },
     {
@@ -1306,7 +1306,7 @@
       "figure": "",
       "verified": true,
       "unverified_reason": "",
-      "verifie_le": "2026-12-02",
+      "verifie_le": "2026-12-03",
       "fiabilite": "vérifié"
     },
     {
@@ -1330,7 +1330,7 @@
       "figure": "",
       "verified": true,
       "unverified_reason": "",
-      "verifie_le": "2026-12-02",
+      "verifie_le": "2026-12-03",
       "fiabilite": "vérifié"
     },
     {
@@ -1355,7 +1355,7 @@
       "figure": "",
       "verified": true,
       "unverified_reason": "",
-      "verifie_le": "2026-12-02",
+      "verifie_le": "2026-12-03",
       "fiabilite": "vérifié"
     },
     {
@@ -1380,7 +1380,7 @@
       "unverified_reason": "Page d'accueil seulement ; aucun rapport n'a été téléchargé.",
       "feeds": "Explications et projections du poste retraites.",
       "figure": "",
-      "verifie_le": "2026-12-02",
+      "verifie_le": "2026-12-03",
       "fiabilite": "non vérifié"
     },
     {
@@ -1404,7 +1404,7 @@
       "figure": "",
       "verified": true,
       "unverified_reason": "",
-      "verifie_le": "2026-12-02",
+      "verifie_le": "2026-12-03",
       "fiabilite": "vérifié"
     },
     {
@@ -1428,7 +1428,7 @@
       "figure": "",
       "verified": true,
       "unverified_reason": "",
-      "verifie_le": "2026-12-02",
+      "verifie_le": "2026-12-03",
       "fiabilite": "vérifié"
     },
     {
@@ -1452,7 +1452,7 @@
       "figure": "",
       "verified": true,
       "unverified_reason": "",
-      "verifie_le": "2026-12-02",
+      "verifie_le": "2026-12-03",
       "fiabilite": "vérifié"
     },
     {
@@ -1476,7 +1476,7 @@
       "figure": "Les délais et conditions sont à relire sur cada.fr avant d'écrire.",
       "verified": true,
       "unverified_reason": "",
-      "verifie_le": "2026-12-02",
+      "verifie_le": "2026-12-03",
       "fiabilite": "vérifié"
     },
     {
@@ -1507,7 +1507,7 @@
       "mesure": "versements nets",
       "par_pays": "non",
       "fiabilite": "vérifié",
-      "verifie_le": "2026-12-02"
+      "verifie_le": "2026-12-03"
     },
     {
       "id": "ocde-dac3a",
@@ -1536,7 +1536,7 @@
       "mesure": "engagements",
       "par_pays": "oui",
       "fiabilite": "vérifié",
-      "verifie_le": "2026-12-02"
+      "verifie_le": "2026-12-03"
     },
     {
       "id": "afd-concours",
@@ -1566,7 +1566,7 @@
       "mesure": "engagements signés",
       "par_pays": "oui",
       "fiabilite": "partiel",
-      "verifie_le": "2026-12-02"
+      "verifie_le": "2026-12-03"
     },
     {
       "id": "dpt-developpement-2026",
@@ -1595,7 +1595,7 @@
       "mesure": "crédits votés et prévisions d'APD",
       "par_pays": "partiel",
       "fiabilite": "partiel",
-      "verifie_le": "2026-12-02"
+      "verifie_le": "2026-12-03"
     },
     {
       "id": "pap-2026-prets-etats",
@@ -1625,7 +1625,7 @@
       "mesure": "crédits votés",
       "par_pays": "non",
       "fiabilite": "vérifié",
-      "verifie_le": "2026-12-02"
+      "verifie_le": "2026-12-03"
     },
     {
       "id": "pap-2026-p384-fsd",
@@ -1655,7 +1655,7 @@
       "mesure": "crédits votés",
       "par_pays": "non",
       "fiabilite": "non vérifié",
-      "verifie_le": "2026-12-02"
+      "verifie_le": "2026-12-03"
     },
     {
       "id": "ccomptes-neb-apd-2026",
@@ -1684,7 +1684,7 @@
       "mesure": "exécution (CP consommés)",
       "par_pays": "non",
       "fiabilite": "non vérifié",
-      "verifie_le": "2026-12-02"
+      "verifie_le": "2026-12-03"
     },
     {
       "id": "an-rapport-apd-plf2026",
@@ -1714,7 +1714,7 @@
       "mesure": "crédits votés",
       "par_pays": "non",
       "fiabilite": "vérifié",
-      "verifie_le": "2026-12-02"
+      "verifie_le": "2026-12-03"
     },
     {
       "id": "suivipublic-apd-2026",
@@ -1743,7 +1743,7 @@
       "mesure": "crédits votés",
       "par_pays": "non",
       "fiabilite": "partiel",
-      "verifie_le": "2026-12-02"
+      "verifie_le": "2026-12-03"
     },
     {
       "id": "an-qe-4277-dette",
@@ -1772,7 +1772,7 @@
       "mesure": "cumul annulé",
       "par_pays": "partiel",
       "fiabilite": "vérifié",
-      "verifie_le": "2026-12-02"
+      "verifie_le": "2026-12-03"
     },
     {
       "id": "club-de-paris",
@@ -1801,7 +1801,7 @@
       "mesure": "traitements accordés",
       "par_pays": "oui",
       "fiabilite": "partiel",
-      "verifie_le": "2026-12-02"
+      "verifie_le": "2026-12-03"
     },
     {
       "id": "an-qe-4014-algerie",
@@ -1830,7 +1830,7 @@
       "mesure": "versements",
       "par_pays": "oui",
       "fiabilite": "partiel",
-      "verifie_le": "2026-12-02"
+      "verifie_le": "2026-12-03"
     },
     {
       "id": "focus2030-algerie-chine",
@@ -1859,7 +1859,7 @@
       "mesure": "versements",
       "par_pays": "non",
       "fiabilite": "partiel",
-      "verifie_le": "2026-12-02"
+      "verifie_le": "2026-12-03"
     },
     {
       "id": "ambassade-algerie-apd",
@@ -1888,7 +1888,7 @@
       "mesure": "",
       "par_pays": "non",
       "fiabilite": "partiel",
-      "verifie_le": "2026-12-02"
+      "verifie_le": "2026-12-03"
     },
     {
       "id": "chiffrespublics-ukraine",
@@ -1917,7 +1917,7 @@
       "mesure": "engagements et livraisons (méthodes différentes)",
       "par_pays": "oui",
       "fiabilite": "vérifié",
-      "verifie_le": "2026-12-02"
+      "verifie_le": "2026-12-03"
     },
     {
       "id": "an-avis-action-exterieure",
@@ -1946,7 +1946,7 @@
       "mesure": "crédits votés",
       "par_pays": "non",
       "fiabilite": "vérifié",
-      "verifie_le": "2026-12-02"
+      "verifie_le": "2026-12-03"
     },
     {
       "id": "pap-2026-action-exterieure",
@@ -1975,7 +1975,7 @@
       "mesure": "crédits votés",
       "par_pays": "non",
       "fiabilite": "partiel",
-      "verifie_le": "2026-12-02"
+      "verifie_le": "2026-12-03"
     },
     {
       "id": "gavi-france",
@@ -2005,7 +2005,7 @@
       "mesure": "engagement pluriannuel",
       "par_pays": "non",
       "fiabilite": "partiel",
-      "verifie_le": "2026-12-02"
+      "verifie_le": "2026-12-03"
     },
     {
       "id": "an-qe-15647-fonds-mondial",
@@ -2035,7 +2035,7 @@
       "mesure": "engagement pluriannuel",
       "par_pays": "non",
       "fiabilite": "partiel",
-      "verifie_le": "2026-12-02"
+      "verifie_le": "2026-12-03"
     },
     {
       "id": "gpe-pledges",
@@ -2064,7 +2064,7 @@
       "mesure": "engagement pluriannuel",
       "par_pays": "non",
       "fiabilite": "non vérifié",
-      "verifie_le": "2026-12-02"
+      "verifie_le": "2026-12-03"
     },
     {
       "id": "an-avis-apd-tome3",
@@ -2094,7 +2094,7 @@
       "mesure": "crédits votés",
       "par_pays": "non",
       "fiabilite": "partiel",
-      "verifie_le": "2026-12-02"
+      "verifie_le": "2026-12-03"
     },
     {
       "id": "ecologie-finance-climat-2024",
@@ -2123,7 +2123,7 @@
       "mesure": "engagements (méthode française)",
       "par_pays": "non",
       "fiabilite": "non vérifié",
-      "verifie_le": "2026-12-02"
+      "verifie_le": "2026-12-03"
     },
     {
       "id": "tresor-zone-franc",
@@ -2152,7 +2152,7 @@
       "mesure": "engagement hors bilan",
       "par_pays": "non",
       "fiabilite": "vérifié",
-      "verifie_le": "2026-12-02"
+      "verifie_le": "2026-12-03"
     },
     {
       "id": "ccomptes-zone-franc",
@@ -2181,7 +2181,7 @@
       "mesure": "dépense constatée",
       "par_pays": "non",
       "fiabilite": "non vérifié",
-      "verifie_le": "2026-12-02"
+      "verifie_le": "2026-12-03"
     },
     {
       "id": "bdf-zone-franc",
@@ -2210,7 +2210,7 @@
       "mesure": "",
       "par_pays": "non",
       "fiabilite": "partiel",
-      "verifie_le": "2026-12-02"
+      "verifie_le": "2026-12-03"
     },
     {
       "id": "an-qe-comores",
@@ -2239,7 +2239,7 @@
       "mesure": "engagement pluriannuel",
       "par_pays": "oui",
       "fiabilite": "partiel",
-      "verifie_le": "2026-12-02"
+      "verifie_le": "2026-12-03"
     },
     {
       "id": "eprs-ue-tunisie",
@@ -2269,7 +2269,7 @@
       "mesure": "engagement",
       "par_pays": "oui",
       "fiabilite": "non vérifié",
-      "verifie_le": "2026-12-02"
+      "verifie_le": "2026-12-03"
     },
     {
       "id": "consilium-fep",
@@ -2299,7 +2299,7 @@
       "mesure": "engagement",
       "par_pays": "non",
       "fiabilite": "non vérifié",
-      "verifie_le": "2026-12-02"
+      "verifie_le": "2026-12-03"
     },
     {
       "id": "oif-budget-2026",
@@ -2328,7 +2328,7 @@
       "mesure": "contribution appelée",
       "par_pays": "non",
       "fiabilite": "vérifié",
-      "verifie_le": "2026-12-02"
+      "verifie_le": "2026-12-03"
     },
     {
       "id": "cnes-rapport-2025",
@@ -2357,7 +2357,224 @@
       "mesure": "engagement pluriannuel",
       "par_pays": "non",
       "fiabilite": "partiel",
-      "verifie_le": "2026-12-02"
+      "verifie_le": "2026-12-03"
+    },
+    {
+      "id": "ofgl-communes",
+      "name": "OFGL, comptes consolidés des communes",
+      "categories": [
+        "collec"
+      ],
+      "url": "https://data.ofgl.fr/explore/dataset/ofgl-base-communes-consolidee/",
+      "scope": "Agrégats financiers 2018-2025 pour ~35 000 communes (personnel, fonctionnement, achats, dette…).",
+      "api": true,
+      "api_detail": "Opendatasoft v2.1 sans clé.",
+      "format": "JSON",
+      "licence": "Licence Ouverte 2.0",
+      "ease": 5,
+      "test": "200. Totaux 2024 : fonctionnement 85,01 Md€ ; personnel 45,33 Md€.",
+      "verified": true,
+      "figure": "Personnel communes 2024 : 45,33 Md€. Paris 1 340 €/hab.",
+      "api_example": "curl -sSG \"https://data.ofgl.fr/api/explore/v2.1/catalog/datasets/ofgl-base-communes-consolidee/records\" --data-urlencode \"where=year(exer)=2024 and agregat='Frais de personnel'\" --data-urlencode \"select=sum(montant) as tot\"",
+      "unverified_reason": "",
+      "history": "",
+      "update": "",
+      "feeds": "index.html onglets Communes/Marchés/Salaires",
+      "verifie_le": "2026-12-03",
+      "fiabilite": "vérifié"
+    },
+    {
+      "id": "cic-2025",
+      "name": "DGFiP, comptes individuels des communes 2025",
+      "categories": [
+        "collec"
+      ],
+      "url": "https://data.economie.gouv.fr/explore/dataset/comptes-individuels-des-communes-fichier-global-2025/",
+      "scope": "34 860 communes ; champs perso/achat/charge (K€) et €/hab.",
+      "api": true,
+      "api_detail": "Opendatasoft data.economie.gouv.fr",
+      "format": "CSV, JSON",
+      "licence": "Licence Ouverte",
+      "ease": 5,
+      "test": "200. Paris perso 2 844 M€ ; fperso 1 336 €/hab.",
+      "verified": true,
+      "figure": "CIC 2025 Paris personnel ≈ 2,84 Md€.",
+      "api_example": "",
+      "unverified_reason": "",
+      "history": "",
+      "update": "",
+      "feeds": "index.html onglets Communes/Marchés/Salaires",
+      "verifie_le": "2026-12-03",
+      "fiabilite": "vérifié"
+    },
+    {
+      "id": "decp-consolide",
+      "name": "DECP fichiers consolidés (DINUM)",
+      "categories": [
+        "achats"
+      ],
+      "url": "https://www.data.gouv.fr/datasets/donnees-essentielles-de-la-commande-publique-fichiers-consolides",
+      "scope": "Marchés et concessions : acheteur, titulaires SIRET, montant, procédure, offres reçues, CPV. Pas de prix unitaire.",
+      "api": false,
+      "api_detail": "Téléchargement JSON mensuel/annuel ; stats Colmo en complément.",
+      "format": "JSON",
+      "licence": "Licence Ouverte",
+      "ease": 4,
+      "test": "200. Échantillon decp-2026-12.json : 28 253 marchés ; 20,5 % offre unique ; 7,8 % sans publicité.",
+      "verified": true,
+      "figure": "1,90 M marchés dans la base Colmo (1er déc. 2026).",
+      "api_example": "",
+      "unverified_reason": "",
+      "history": "",
+      "update": "",
+      "feeds": "index.html onglets Communes/Marchés/Salaires",
+      "verifie_le": "2026-12-03",
+      "fiabilite": "vérifié"
+    },
+    {
+      "id": "hatvp-liste",
+      "name": "HATVP, liste des déclarations",
+      "categories": [
+        "collec"
+      ],
+      "url": "https://www.hatvp.fr/livraison/opendata/liste.csv",
+      "scope": "Déclarations d'intérêts et de patrimoine des responsables publics (liste, pas les salaires).",
+      "api": false,
+      "api_detail": "CSV plat ; XML consolidé disponible à part.",
+      "format": "CSV",
+      "licence": "Licence Ouverte",
+      "ease": 5,
+      "test": "200. 13 924 lignes au 3 déc. 2026.",
+      "verified": true,
+      "figure": "13 924 déclarations listées.",
+      "api_example": "",
+      "unverified_reason": "",
+      "history": "",
+      "update": "",
+      "feeds": "index.html onglets Communes/Marchés/Salaires",
+      "verifie_le": "2026-12-03",
+      "fiabilite": "vérifié"
+    },
+    {
+      "id": "point-indice",
+      "name": "Valeur du point d'indice de la fonction publique",
+      "categories": [
+        "collec"
+      ],
+      "url": "https://www.data.gouv.fr/datasets/valeur-du-point-dindice-majore-de-la-fonction-publique",
+      "scope": "Historique de la valeur de 100 points d'indice majoré.",
+      "api": false,
+      "format": "CSV",
+      "licence": "Licence Ouverte",
+      "ease": 5,
+      "test": "200. Point mensuel 4,922783 € depuis 2023-07-01.",
+      "verified": true,
+      "figure": "4,922783 € / point depuis le 1er juillet 2023.",
+      "api_example": "",
+      "unverified_reason": "",
+      "history": "",
+      "update": "",
+      "feeds": "index.html onglets Communes/Marchés/Salaires",
+      "verifie_le": "2026-12-03",
+      "api_detail": "",
+      "fiabilite": "vérifié"
+    },
+    {
+      "id": "paris-subventions",
+      "name": "Ville de Paris, subventions aux associations",
+      "categories": [
+        "subv",
+        "collec"
+      ],
+      "url": "https://opendata.paris.fr/explore/dataset/subventions-associations-votees-/",
+      "scope": "Dossiers de subventions votées : bénéficiaire, SIRET, montant, objet.",
+      "api": true,
+      "api_detail": "Opendatasoft Paris",
+      "format": "CSV, JSON",
+      "licence": "Licence Ouverte",
+      "ease": 5,
+      "test": "200. 2024 : 6 903 dossiers, 297,1 M€ votés.",
+      "verified": true,
+      "figure": "297,1 M€ votés en 2024.",
+      "api_example": "",
+      "unverified_reason": "",
+      "history": "",
+      "update": "",
+      "feeds": "index.html onglets Communes/Marchés/Salaires",
+      "verifie_le": "2026-12-03",
+      "fiabilite": "vérifié"
+    },
+    {
+      "id": "art37-remunerations",
+      "name": "Publications art. 37 (10 plus hautes rémunérations)",
+      "categories": [
+        "collec"
+      ],
+      "url": "https://www.collectivites-locales.gouv.fr/connaitre-les-acteurs-et-les-institutions/fonction-publique-territoriale/statistiques-et-bilans-sociaux/effectifs-et-remunerations",
+      "scope": "Obligation de publication sur le site de chaque collectivité > 80 000 hab. ; pas de fichier national unique.",
+      "api": false,
+      "format": "HTML / PDF / CSV locaux",
+      "licence": "variable",
+      "ease": 2,
+      "test": "200 sur Rouen et MESR open data. DGCL liste des liens.",
+      "verified": true,
+      "figure": "Rouen 2025 : somme des 10 = 869 597 € ; MESR 2025 : 1,97 M€.",
+      "unverified_reason": "Couverture nationale incomplète : publication dispersée.",
+      "api_example": "",
+      "history": "",
+      "update": "",
+      "feeds": "index.html onglets Communes/Marchés/Salaires",
+      "verifie_le": "2026-12-03",
+      "api_detail": "",
+      "fiabilite": "vérifié"
+    },
+    {
+      "id": "indemnites-elus",
+      "name": "Barème des indemnités des élus locaux",
+      "categories": [
+        "collec"
+      ],
+      "url": "https://politiques-sociales.caissedesdepots.fr/sites/default/files/Grille%20des%20Indemnit%C3%A9s%202024%20et%202025.pdf",
+      "scope": "Plafonds maximaux maires/adjoints par strate de population (CGCT).",
+      "api": false,
+      "format": "PDF",
+      "licence": "document public",
+      "ease": 2,
+      "test": "200. PDF relu : maire >100k hab. 5 960,25 €/mois max.",
+      "verified": true,
+      "figure": "Maire > 100 000 hab. : plafond 5 960 €/mois (2024).",
+      "api_example": "",
+      "unverified_reason": "",
+      "history": "",
+      "update": "",
+      "feeds": "index.html onglets Communes/Marchés/Salaires",
+      "verifie_le": "2026-12-03",
+      "api_detail": "",
+      "fiabilite": "vérifié"
+    },
+    {
+      "id": "recherche-entreprises",
+      "name": "API Recherche d'entreprises (SIRENE)",
+      "categories": [
+        "achats"
+      ],
+      "url": "https://recherche-entreprises.api.gouv.fr/docs/",
+      "scope": "Raison sociale, tranche d'effectifs, nature juridique à partir d'un SIREN/SIRET.",
+      "api": true,
+      "api_detail": "Rate limit (429 si trop rapide).",
+      "format": "JSON",
+      "licence": "Licence Ouverte",
+      "ease": 4,
+      "test": "200 puis 429 sous charge. 8/12 titulaires DECP résolus à 1 req/s.",
+      "verified": true,
+      "figure": "Enrichit les SIRET DECP ; RBE non inclus.",
+      "api_example": "",
+      "unverified_reason": "",
+      "history": "",
+      "update": "",
+      "feeds": "index.html onglets Communes/Marchés/Salaires",
+      "verifie_le": "2026-12-03",
+      "fiabilite": "vérifié"
     }
   ],
   "china": {

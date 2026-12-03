@@ -15,7 +15,7 @@ Règles : un chiffre sans source n'est pas écrit ; séparer brut et net, engage
 
 ## Ce qui a été examiné
 
-88 sources, 15 postes. Fiabilité : vérifié = lien testé et chiffre relu ; partiel = lien testé, chiffre ou périmètre à confirmer ; non vérifié = lien bloqué ou chiffre repris d'une recherche web.
+97 sources, 15 postes. Fiabilité : vérifié = lien testé et chiffre relu ; partiel = lien testé, chiffre ou périmètre à confirmer ; non vérifié = lien bloqué ou chiffre repris d'une recherche web.
 
 | Source | Poste(s) | Accès | Test (2 déc. 2026) | Fiabilité |
 |---|---|---|---|---|
@@ -107,6 +107,15 @@ Règles : un chiffre sans source n'est pas écrit ; séparer brut et net, engage
 | [Conseil de l'UE, Facilité européenne pour la paix](https://www.consilium.europa.eu/fr/policies/european-peace-facility/) | Défense et Ukraine, Budget de l'Union européenne | téléchargement (HTML) | 403 (blocage du site). | non vérifié |
 | [Organisation internationale de la Francophonie, ouverture de crédits 2026](https://www.francophonie.org/sites/default/files/2025-12/CMF46_resolution_ouverture_credits_2026.pdf) | Organisations internationales | téléchargement (PDF) | 200, PDF de 188 Ko, ligne France relue. | vérifié |
 | [CNES, rapport annuel 2025 (contribution à l'ESA)](https://cnes.fr/sites/default/files/2026-10/rapport-annuel-cnes-2025.pdf) | Organisations internationales | téléchargement (PDF) | 200, PDF de 16 Mo. | partiel |
+| [OFGL, comptes consolidés des communes](https://data.ofgl.fr/explore/dataset/ofgl-base-communes-consolidee/) | Collectivités et opérateurs | API (JSON) | 200. Totaux 2024 : fonctionnement 85,01 Md€ ; personnel 45,33 Md€. | vérifié |
+| [DGFiP, comptes individuels des communes 2025](https://data.economie.gouv.fr/explore/dataset/comptes-individuels-des-communes-fichier-global-2025/) | Collectivités et opérateurs | API (CSV, JSON) | 200. Paris perso 2 844 M€ ; fperso 1 336 €/hab. | vérifié |
+| [DECP fichiers consolidés (DINUM)](https://www.data.gouv.fr/datasets/donnees-essentielles-de-la-commande-publique-fichiers-consolides) | Achats publics | téléchargement (JSON) | 200. Échantillon decp-2026-12.json : 28 253 marchés ; 20,5 % offre unique ; 7,8 % sans publicité. | vérifié |
+| [HATVP, liste des déclarations](https://www.hatvp.fr/livraison/opendata/liste.csv) | Collectivités et opérateurs | téléchargement (CSV) | 200. 13 924 lignes au 3 déc. 2026. | vérifié |
+| [Valeur du point d'indice de la fonction publique](https://www.data.gouv.fr/datasets/valeur-du-point-dindice-majore-de-la-fonction-publique) | Collectivités et opérateurs | téléchargement (CSV) | 200. Point mensuel 4,922783 € depuis 2023-07-01. | vérifié |
+| [Ville de Paris, subventions aux associations](https://opendata.paris.fr/explore/dataset/subventions-associations-votees-/) | Subventions aux associations, Collectivités et opérateurs | API (CSV, JSON) | 200. 2024 : 6 903 dossiers, 297,1 M€ votés. | vérifié |
+| [Publications art. 37 (10 plus hautes rémunérations)](https://www.collectivites-locales.gouv.fr/connaitre-les-acteurs-et-les-institutions/fonction-publique-territoriale/statistiques-et-bilans-sociaux/effectifs-et-remunerations) | Collectivités et opérateurs | téléchargement (HTML / PDF / CSV locaux) | 200 sur Rouen et MESR open data. DGCL liste des liens. | vérifié |
+| [Barème des indemnités des élus locaux](https://politiques-sociales.caissedesdepots.fr/sites/default/files/Grille%20des%20Indemnit%C3%A9s%202024%20et%202025.pdf) | Collectivités et opérateurs | téléchargement (PDF) | 200. PDF relu : maire >100k hab. 5 960,25 €/mois max. | vérifié |
+| [API Recherche d'entreprises (SIRENE)](https://recherche-entreprises.api.gouv.fr/docs/) | Achats publics | API (JSON) | 200 puis 429 sous charge. 8/12 titulaires DECP résolus à 1 req/s. | vérifié |
 
 ## À creuser
 
@@ -141,6 +150,7 @@ Règles : un chiffre sans source n'est pas écrit ; séparer brut et net, engage
 
 Ajouter une ligne datée (heure de Paris) à chaque passage.
 
+- **2026-12-03** — Grain local : communes OFGL/CIC, DECP échantillon, salaires, connecteurs 8 OK/2 KO, onglets UI, challenge voix haute.
 - **2026-12-02 matin** — Page de cadrage et inventaire des postes de dépense rédigés (hors dépôt, sur la page Canvas).
 - **2026-12-02 10:31** — Premier site statique : catalogue de 58 sources, cas de l'aide à la Chine, couverture et trous. Création du dépôt GitHub refusée par le jeton (LISEZMOI-push.md).
 - **2026-12-02 11:00** — Recensement de toutes les aides et transferts vers l'étranger : 30 sources ajoutées (OCDE DAC1, DAC3A, AFD, dette, Ukraine, organisations internationales, climat, zone franc). Tableau par pays dans data/aide-par-pays.json. index.html devient une vue graphique ; docs/sources.md fusionné dans SOURCES.md.
@@ -1769,4 +1779,146 @@ curl -sS "https://chiffrespublics.fr/donnees/debat-aide-a-l-ukraine.csv"
 - **Chiffres relevés :** Souscription de 3,7 Md€ à l'ESA pour 2026-2028 (repris de la recherche).
 - **Limites :** Montant non relu dans le PDF. L'ESA n'est pas de l'aide : la plupart de l'argent revient en contrats en France.
 - **Alimente :** Bloc organisations internationales.
+
+### OFGL, comptes consolidés des communes
+
+- **id :** `ofgl-communes`
+- **URL :** https://data.ofgl.fr/explore/dataset/ofgl-base-communes-consolidee/
+- **Poste(s) :** Collectivités et opérateurs
+- **Périmètre :** Agrégats financiers 2018-2025 pour ~35 000 communes (personnel, fonctionnement, achats, dette…).
+- **API :** oui. Opendatasoft v2.1 sans clé.
+- **Exemple d'appel :**
+
+```bash
+curl -sSG "https://data.ofgl.fr/api/explore/v2.1/catalog/datasets/ofgl-base-communes-consolidee/records" --data-urlencode "where=year(exer)=2024 and agregat='Frais de personnel'" --data-urlencode "select=sum(montant) as tot"
+```
+
+- **Format :** JSON
+- **Licence :** Licence Ouverte 2.0
+- **Facilité :** 5/5
+- **Test du 2 décembre 2026 :** 200. Totaux 2024 : fonctionnement 85,01 Md€ ; personnel 45,33 Md€.
+- **Fiabilité :** vérifié
+- **Chiffres relevés :** Personnel communes 2024 : 45,33 Md€. Paris 1 340 €/hab.
+- **Alimente :** index.html onglets Communes/Marchés/Salaires
+
+### DGFiP, comptes individuels des communes 2025
+
+- **id :** `cic-2025`
+- **URL :** https://data.economie.gouv.fr/explore/dataset/comptes-individuels-des-communes-fichier-global-2025/
+- **Poste(s) :** Collectivités et opérateurs
+- **Périmètre :** 34 860 communes ; champs perso/achat/charge (K€) et €/hab.
+- **API :** oui. Opendatasoft data.economie.gouv.fr
+- **Format :** CSV, JSON
+- **Licence :** Licence Ouverte
+- **Facilité :** 5/5
+- **Test du 2 décembre 2026 :** 200. Paris perso 2 844 M€ ; fperso 1 336 €/hab.
+- **Fiabilité :** vérifié
+- **Chiffres relevés :** CIC 2025 Paris personnel ≈ 2,84 Md€.
+- **Alimente :** index.html onglets Communes/Marchés/Salaires
+
+### DECP fichiers consolidés (DINUM)
+
+- **id :** `decp-consolide`
+- **URL :** https://www.data.gouv.fr/datasets/donnees-essentielles-de-la-commande-publique-fichiers-consolides
+- **Poste(s) :** Achats publics
+- **Périmètre :** Marchés et concessions : acheteur, titulaires SIRET, montant, procédure, offres reçues, CPV. Pas de prix unitaire.
+- **API :** non. Téléchargement JSON mensuel/annuel ; stats Colmo en complément.
+- **Format :** JSON
+- **Licence :** Licence Ouverte
+- **Facilité :** 4/5
+- **Test du 2 décembre 2026 :** 200. Échantillon decp-2026-12.json : 28 253 marchés ; 20,5 % offre unique ; 7,8 % sans publicité.
+- **Fiabilité :** vérifié
+- **Chiffres relevés :** 1,90 M marchés dans la base Colmo (1er déc. 2026).
+- **Alimente :** index.html onglets Communes/Marchés/Salaires
+
+### HATVP, liste des déclarations
+
+- **id :** `hatvp-liste`
+- **URL :** https://www.hatvp.fr/livraison/opendata/liste.csv
+- **Poste(s) :** Collectivités et opérateurs
+- **Périmètre :** Déclarations d'intérêts et de patrimoine des responsables publics (liste, pas les salaires).
+- **API :** non. CSV plat ; XML consolidé disponible à part.
+- **Format :** CSV
+- **Licence :** Licence Ouverte
+- **Facilité :** 5/5
+- **Test du 2 décembre 2026 :** 200. 13 924 lignes au 3 déc. 2026.
+- **Fiabilité :** vérifié
+- **Chiffres relevés :** 13 924 déclarations listées.
+- **Alimente :** index.html onglets Communes/Marchés/Salaires
+
+### Valeur du point d'indice de la fonction publique
+
+- **id :** `point-indice`
+- **URL :** https://www.data.gouv.fr/datasets/valeur-du-point-dindice-majore-de-la-fonction-publique
+- **Poste(s) :** Collectivités et opérateurs
+- **Périmètre :** Historique de la valeur de 100 points d'indice majoré.
+- **API :** non.
+- **Format :** CSV
+- **Licence :** Licence Ouverte
+- **Facilité :** 5/5
+- **Test du 2 décembre 2026 :** 200. Point mensuel 4,922783 € depuis 2023-07-01.
+- **Fiabilité :** vérifié
+- **Chiffres relevés :** 4,922783 € / point depuis le 1er juillet 2023.
+- **Alimente :** index.html onglets Communes/Marchés/Salaires
+
+### Ville de Paris, subventions aux associations
+
+- **id :** `paris-subventions`
+- **URL :** https://opendata.paris.fr/explore/dataset/subventions-associations-votees-/
+- **Poste(s) :** Subventions aux associations, Collectivités et opérateurs
+- **Périmètre :** Dossiers de subventions votées : bénéficiaire, SIRET, montant, objet.
+- **API :** oui. Opendatasoft Paris
+- **Format :** CSV, JSON
+- **Licence :** Licence Ouverte
+- **Facilité :** 5/5
+- **Test du 2 décembre 2026 :** 200. 2024 : 6 903 dossiers, 297,1 M€ votés.
+- **Fiabilité :** vérifié
+- **Chiffres relevés :** 297,1 M€ votés en 2024.
+- **Alimente :** index.html onglets Communes/Marchés/Salaires
+
+### Publications art. 37 (10 plus hautes rémunérations)
+
+- **id :** `art37-remunerations`
+- **URL :** https://www.collectivites-locales.gouv.fr/connaitre-les-acteurs-et-les-institutions/fonction-publique-territoriale/statistiques-et-bilans-sociaux/effectifs-et-remunerations
+- **Poste(s) :** Collectivités et opérateurs
+- **Périmètre :** Obligation de publication sur le site de chaque collectivité > 80 000 hab. ; pas de fichier national unique.
+- **API :** non.
+- **Format :** HTML / PDF / CSV locaux
+- **Licence :** variable
+- **Facilité :** 2/5
+- **Test du 2 décembre 2026 :** 200 sur Rouen et MESR open data. DGCL liste des liens.
+- **Fiabilité :** vérifié
+- **Chiffres relevés :** Rouen 2025 : somme des 10 = 869 597 € ; MESR 2025 : 1,97 M€.
+- **Limites :** Couverture nationale incomplète : publication dispersée.
+- **Alimente :** index.html onglets Communes/Marchés/Salaires
+
+### Barème des indemnités des élus locaux
+
+- **id :** `indemnites-elus`
+- **URL :** https://politiques-sociales.caissedesdepots.fr/sites/default/files/Grille%20des%20Indemnit%C3%A9s%202024%20et%202025.pdf
+- **Poste(s) :** Collectivités et opérateurs
+- **Périmètre :** Plafonds maximaux maires/adjoints par strate de population (CGCT).
+- **API :** non.
+- **Format :** PDF
+- **Licence :** document public
+- **Facilité :** 2/5
+- **Test du 2 décembre 2026 :** 200. PDF relu : maire >100k hab. 5 960,25 €/mois max.
+- **Fiabilité :** vérifié
+- **Chiffres relevés :** Maire > 100 000 hab. : plafond 5 960 €/mois (2024).
+- **Alimente :** index.html onglets Communes/Marchés/Salaires
+
+### API Recherche d'entreprises (SIRENE)
+
+- **id :** `recherche-entreprises`
+- **URL :** https://recherche-entreprises.api.gouv.fr/docs/
+- **Poste(s) :** Achats publics
+- **Périmètre :** Raison sociale, tranche d'effectifs, nature juridique à partir d'un SIREN/SIRET.
+- **API :** oui. Rate limit (429 si trop rapide).
+- **Format :** JSON
+- **Licence :** Licence Ouverte
+- **Facilité :** 4/5
+- **Test du 2 décembre 2026 :** 200 puis 429 sous charge. 8/12 titulaires DECP résolus à 1 req/s.
+- **Fiabilité :** vérifié
+- **Chiffres relevés :** Enrichit les SIRET DECP ; RBE non inclus.
+- **Alimente :** index.html onglets Communes/Marchés/Salaires
 

@@ -20,6 +20,7 @@ from data_defense_sante import sources as s2
 from data_achats_subv_aides import sources as s3
 from data_reste import CATEGORIES, CHINA, TROUS, sources as s4
 from data_intl import CATEGORIES_INTL, all_sources as s5
+from data_local import sources as s6
 from roadmap import A_CREUSER, ETAPES, JOURNAL, TROUS_INTL, PATCHES
 
 DATE = "2 décembre 2026"
@@ -33,10 +34,19 @@ def fiab(s):
 
 
 def catalog():
-    sources = s1() + s2() + s3() + s4() + s5()
+    sources = s1() + s2() + s3() + s4() + s5() + s6()
     for s in sources:
         s.update(PATCHES.get(s["id"], {}))
-        s.setdefault("verifie_le", "2026-12-02")
+        s.setdefault("verifie_le", "2026-12-03")
+        s.setdefault("api_detail", "")
+        s.setdefault("api_example", "")
+        s.setdefault("unverified_reason", "")
+        s.setdefault("figure", "")
+        s.setdefault("feeds", "")
+        s.setdefault("history", "")
+        s.setdefault("update", "")
+        s.setdefault("format", "")
+        s.setdefault("licence", "")
         s["fiabilite"] = fiab(s)
     ids = [s["id"] for s in sources]
     assert len(ids) == len(set(ids)), "id en double"
@@ -104,7 +114,7 @@ def write_sources_md(data):
     ]
     for s in S:
         acc = "API" if s["api"] else "téléchargement"
-        L.append(f"| [{cell(s['name'])}]({s['url']}) | {cell(', '.join(cats[c] for c in s['categories']))} | {acc} ({cell(s['format'])}) | {cell(s['test'])} | {s['fiabilite']} |")
+        L.append(f"| [{cell(s['name'])}]({s['url']}) | {cell(', '.join(cats[c] for c in s['categories']))} | {acc} ({cell(s.get('format',''))}) | {cell(s.get('test',''))} | {s['fiabilite']} |")
     L += ["", "## À creuser", ""]
     L += [f"- {x}" for x in A_CREUSER]
     L += ["", "## Prochaines étapes", ""]
@@ -117,22 +127,22 @@ def write_sources_md(data):
         L += [f"### {s['name']}", "", f"- **id :** `{s['id']}`", f"- **URL :** {s['url']}",
               f"- **Poste(s) :** {', '.join(cats[c] for c in s['categories'])}",
               f"- **Périmètre :** {s['scope']}",
-              f"- **API :** {'oui' if s['api'] else 'non'}. {s['api_detail']}".rstrip()]
+              f"- **API :** {'oui' if s['api'] else 'non'}. {s.get('api_detail','')}".rstrip()]
         if s.get("api_example"):
             L += ["- **Exemple d'appel :**", "", "```bash", s["api_example"], "```", ""]
-        L += [f"- **Format :** {s['format']}", f"- **Licence :** {s['licence']}"]
+        L += [f"- **Format :** {s.get('format','')}", f"- **Licence :** {s.get('licence','')}"]
         if s.get("history"):
             L.append(f"- **Historique :** {s['history']}")
         if s.get("update"):
             L.append(f"- **Mise à jour :** {s['update']}")
-        L += [f"- **Facilité :** {s['ease']}/5", f"- **Test du {DATE} :** {s['test']}", f"- **Fiabilité :** {s['fiabilite']}"]
+        L += [f"- **Facilité :** {s.get('ease','')}/5", f"- **Test du {DATE} :** {s.get('test','')}", f"- **Fiabilité :** {s['fiabilite']}"]
         if s.get("montant"):
             L.append(f"- **Dernier montant :** {s['montant']} ({s.get('annee','')}) ; nature : {s.get('nature','')} ; mesure : {s.get('mesure','')} ; détail par pays : {s.get('par_pays','')}")
         if s.get("figure"):
             L.append(f"- **Chiffres relevés :** {s['figure']}")
         if s.get("unverified_reason"):
             L.append(f"- **Limites :** {s['unverified_reason']}")
-        L += [f"- **Alimente :** {s['feeds']}", ""]
+        L += [f"- **Alimente :** {s.get('feeds','')}", ""]
     (ROOT / "SOURCES.md").write_text("\n".join(L) + "\n", encoding="utf-8")
     (ROOT / "docs" / "sources.md").write_text(
         "# Sources\n\nCe fichier a été fusionné dans [`SOURCES.md`](../SOURCES.md) le 2 décembre 2026. Les fiches détaillées sont en fin de ce fichier.\n",

@@ -22,6 +22,10 @@ Inventaire du 2 décembre 2026 (Europe/Paris), complété le même jour pour les
 | Collectivités et opérateurs | Bonne | Détail des projets financés ; satellites des collectivités | OFGL, DGCL, jaune sur les opérateurs |
 | France 2030 | Partielle | Listes de lauréats et bilans bloqués aux robots | Téléchargement manuel ; rapports du SGPI et de la Cour des comptes |
 
+| Prix unitaires commande publique | Faible | DECP = montant marché, pas ligne article ; UGAP/OECP non API | Mandats communaux, CADA factures, rapports CRC |
+| Salaires individuels | Faible hors art. 37 | Pas de fichier paie national ; art. 37 dispersé | Moisson des pages >80k hab. ; SIASP agrégé |
+| Bénéficiaires effectifs des sociétés | Fermé | RBE accès restreint | INPI (compte) ; s'arrêter au SIREN public |
+
 ## Quatre pistes pour combler
 
 ### 1. Jaunes et documents de politique transversale

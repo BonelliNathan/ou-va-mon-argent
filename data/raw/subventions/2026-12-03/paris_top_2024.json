@@ -1,0 +1,455 @@
+{
+  "total_count": 6903,
+  "results": [
+    {
+      "nom_beneficiaire": "ASSOCIATION D'ACTION SOCIALE EN FAVEUR DES PERSONNELS DE LA VILLE DE PARIS ET DU DEPARTEMENT DE PARIS ASPP",
+      "numero_siret": "32385721900097",
+      "objet_du_dossier": "Demande de subvention d'exploitation 2024.",
+      "montant_vote": 12377000,
+      "nature_de_la_subvention": "Fonctionnement",
+      "direction": "DRH",
+      "annee_budgetaire": "2024"
+    },
+    {
+      "nom_beneficiaire": "THEATRE MUSICAL DE PARIS",
+      "numero_siret": "31669616000019",
+      "objet_du_dossier": "Acompte 2024 DAC",
+      "montant_vote": 9192000,
+      "nature_de_la_subvention": "Fonctionnement",
+      "direction": "DAC",
+      "annee_budgetaire": "2024"
+    },
+    {
+      "nom_beneficiaire": "ABC PUERICULTURE",
+      "numero_siret": "34482479200032",
+      "objet_du_dossier": "BP24 - 25 EAJE",
+      "montant_vote": 7537952,
+      "nature_de_la_subvention": "Fonctionnement",
+      "direction": "DFPE",
+      "annee_budgetaire": "2024"
+    },
+    {
+      "nom_beneficiaire": "THEATRE DE LA VILLE",
+      "numero_siret": "77566172100024",
+      "objet_du_dossier": "Acompte 2024 DAC",
+      "montant_vote": 7290000,
+      "nature_de_la_subvention": "Fonctionnement",
+      "direction": "DAC",
+      "annee_budgetaire": "2024"
+    },
+    {
+      "nom_beneficiaire": "ASSOCIATION POUR LA GESTION DES OEUVRES SOCIALES DES PERSONNELS DES ADMINISTRATIONS PARISIENNES AGOSPAP",
+      "numero_siret": "32385717700279",
+      "objet_du_dossier": "Action social en faveur des agents",
+      "montant_vote": 6742586,
+      "nature_de_la_subvention": "Fonctionnement",
+      "direction": "DRH",
+      "annee_budgetaire": "2024"
+    },
+    {
+      "nom_beneficiaire": "CRESCENDO",
+      "numero_siret": "78481011100251",
+      "objet_du_dossier": "Budget 2024 Crèches associatives au forfait",
+      "montant_vote": 5251300,
+      "nature_de_la_subvention": "Fonctionnement",
+      "direction": "DFPE",
+      "annee_budgetaire": "2024"
+    },
+    {
+      "nom_beneficiaire": "ATELIER PARISIEN D'URBANISME APUR",
+      "numero_siret": "78423753900068",
+      "objet_du_dossier": "Subvention fonctionnement 2024",
+      "montant_vote": 4969700,
+      "nature_de_la_subvention": "Fonctionnement",
+      "direction": "DU",
+      "annee_budgetaire": "2024"
+    },
+    {
+      "nom_beneficiaire": "ALTERALIA",
+      "numero_siret": "35355631900021",
+      "objet_du_dossier": "Mise à l'abri jeunes en recours",
+      "montant_vote": 4959868,
+      "nature_de_la_subvention": "Fonctionnement",
+      "direction": "DSOL",
+      "annee_budgetaire": "2024"
+    },
+    {
+      "nom_beneficiaire": "THEATRE MUSICAL DE PARIS",
+      "numero_siret": "31669616000019",
+      "objet_du_dossier": "Solde Fonctionnement 2024",
+      "montant_vote": 4628000,
+      "nature_de_la_subvention": "Fonctionnement",
+      "direction": "DAC",
+      "annee_budgetaire": "2024"
+    },
+    {
+      "nom_beneficiaire": "LA MAISON KANGOUROU",
+      "numero_siret": "45234009400203",
+      "objet_du_dossier": "FONCTIONNEMENT 2024",
+      "montant_vote": 4553331,
+      "nature_de_la_subvention": "Fonctionnement",
+      "direction": "DFPE",
+      "annee_budgetaire": "2024"
+    },
+    {
+      "nom_beneficiaire": "PARIS JE T'AIME, OFFICE DE TOURISME",
+      "numero_siret": "77567137300220",
+      "objet_du_dossier": "Subvention de fonctionnement de l'Office du tourisme et des Congrès de Paris",
+      "montant_vote": 4300000,
+      "nature_de_la_subvention": "Indéterminée",
+      "direction": "DAE",
+      "annee_budgetaire": "2024"
+    },
+    {
+      "nom_beneficiaire": "FORUM DES IMAGES",
+      "numero_siret": "33212365200023",
+      "objet_du_dossier": "Subvention annuelle de Fonctionnement 2024 - FDI",
+      "montant_vote": 3500000,
+      "nature_de_la_subvention": "Fonctionnement",
+      "direction": "DAE",
+      "annee_budgetaire": "2024"
+    },
+    {
+      "nom_beneficiaire": "MISSION LOCALE DE PARIS",
+      "numero_siret": "53132862300149",
+      "objet_du_dossier": "Subvention de fonctionnement",
+      "montant_vote": 3270000,
+      "nature_de_la_subvention": "Fonctionnement",
+      "direction": "DAE",
+      "annee_budgetaire": "2024"
+    },
+    {
+      "nom_beneficiaire": "EMMAUS SOLIDARITE",
+      "numero_siret": "31723624800017",
+      "objet_du_dossier": "CHU VALADON",
+      "montant_vote": 3095212,
+      "nature_de_la_subvention": "Fonctionnement",
+      "direction": "DSOL",
+      "annee_budgetaire": "2024"
+    },
+    {
+      "nom_beneficiaire": "LA MAISON DES BOUT'CHOU",
+      "numero_siret": "35118614300175",
+      "objet_du_dossier": "Fonctionnement annuel 2024 LMDB",
+      "montant_vote": 3071784,
+      "nature_de_la_subvention": "Fonctionnement",
+      "direction": "DFPE",
+      "annee_budgetaire": "2024"
+    },
+    {
+      "nom_beneficiaire": "THEATRE DE LA VILLE",
+      "numero_siret": "77566172100024",
+      "objet_du_dossier": "Subvention de fonctionnement 2024",
+      "montant_vote": 3000000,
+      "nature_de_la_subvention": "Fonctionnement",
+      "direction": "DAC",
+      "annee_budgetaire": "2024"
+    },
+    {
+      "nom_beneficiaire": "ORCHESTRE DE CHAMBRE DE PARIS",
+      "numero_siret": "31390568900078",
+      "objet_du_dossier": "Acompte 2024 DAC",
+      "montant_vote": 2760000,
+      "nature_de_la_subvention": "Fonctionnement",
+      "direction": "DAC",
+      "annee_budgetaire": "2024"
+    },
+    {
+      "nom_beneficiaire": "ENFANT PRESENT",
+      "numero_siret": "39027802600047",
+      "objet_du_dossier": "Fonctionnement 2024 des établissements parisiens",
+      "montant_vote": 2202480,
+      "nature_de_la_subvention": "Fonctionnement",
+      "direction": "DFPE",
+      "annee_budgetaire": "2024"
+    },
+    {
+      "nom_beneficiaire": "ALTERALIA",
+      "numero_siret": "35355631900021",
+      "objet_du_dossier": "Mise à l'abri jeunes en recours",
+      "montant_vote": 2140221,
+      "nature_de_la_subvention": "Fonctionnement",
+      "direction": "DSOL",
+      "annee_budgetaire": "2024"
+    },
+    {
+      "nom_beneficiaire": "PAVILLON DE L'ARSENAL CENTRE D'INFORMATION DE DOCUMENTATION ET D'EXPOSITION D'URBANISME ET D'ARCHITECTURE DE PARIS ET DE LA METROPOLE PARISIENNE",
+      "numero_siret": "34462055400016",
+      "objet_du_dossier": "Subvention d'équilibre 2024",
+      "montant_vote": 2074867,
+      "nature_de_la_subvention": "Fonctionnement",
+      "direction": "DU",
+      "annee_budgetaire": "2024"
+    },
+    {
+      "nom_beneficiaire": "PAVILLON DE L'ARSENAL CENTRE D'INFORMATION DE DOCUMENTATION ET D'EXPOSITION D'URBANISME ET D'ARCHITECTURE DE PARIS ET DE LA METROPOLE PARISIENNE",
+      "numero_siret": "34462055400016",
+      "objet_du_dossier": "Demande de subvention annuelle de fonctionnement",
+      "montant_vote": 2074867,
+      "nature_de_la_subvention": "Fonctionnement",
+      "direction": "DU",
+      "annee_budgetaire": "2024"
+    },
+    {
+      "nom_beneficiaire": "ASSOCIATION D'ACTION SOCIALE EN FAVEUR DES PERSONNELS DE LA VILLE DE PARIS ET DU DEPARTEMENT DE PARIS ASPP",
+      "numero_siret": "32385721900097",
+      "objet_du_dossier": "PIM 2024",
+      "montant_vote": 2000500,
+      "nature_de_la_subvention": "Investissement",
+      "direction": "DRH",
+      "annee_budgetaire": "2024"
+    },
+    {
+      "nom_beneficiaire": "FORUM DES IMAGES",
+      "numero_siret": "33212365200023",
+      "objet_du_dossier": "Subvention annuelle de Fonctionnement 2024 - FDI",
+      "montant_vote": 2000000,
+      "nature_de_la_subvention": "Fonctionnement",
+      "direction": "DAE",
+      "annee_budgetaire": "2024"
+    },
+    {
+      "nom_beneficiaire": "ENVOLUDIA",
+      "numero_siret": "77573329800332",
+      "objet_du_dossier": "Fonctionnement courant de l'association pour 2024",
+      "montant_vote": 1987659,
+      "nature_de_la_subvention": "Fonctionnement",
+      "direction": "DFPE",
+      "annee_budgetaire": "2024"
+    },
+    {
+      "nom_beneficiaire": "CROIX ROUGE FRANCAISE",
+      "numero_siret": "77567227221138",
+      "objet_du_dossier": "Subvention de fonctionnement 2024 des EAJE",
+      "montant_vote": 1985330,
+      "nature_de_la_subvention": "Indéterminée",
+      "direction": "DFPE",
+      "annee_budgetaire": "2024"
+    },
+    {
+      "nom_beneficiaire": "ASSOCIATION POUR LE SOUTIEN DU THEATRE PRIVE",
+      "numero_siret": "78439642600032",
+      "objet_du_dossier": "Acompte 2024 DAC",
+      "montant_vote": 1873800,
+      "nature_de_la_subvention": "Fonctionnement",
+      "direction": "DAC",
+      "annee_budgetaire": "2024"
+    },
+    {
+      "nom_beneficiaire": "PARIS ATELIERS",
+      "numero_siret": "31293687500094",
+      "objet_du_dossier": "Paris Ateliers - Subvention de fonctionnement 2024",
+      "montant_vote": 1745000,
+      "nature_de_la_subvention": "Fonctionnement",
+      "direction": "DAC",
+      "annee_budgetaire": "2024"
+    },
+    {
+      "nom_beneficiaire": "PARIS ATELIERS",
+      "numero_siret": "31293687500094",
+      "objet_du_dossier": "Acompte 2024 DAC",
+      "montant_vote": 1745000,
+      "nature_de_la_subvention": "Fonctionnement",
+      "direction": "DAC",
+      "annee_budgetaire": "2024"
+    },
+    {
+      "nom_beneficiaire": "PARIS ET COMPAGNIE",
+      "numero_siret": "40895436000041",
+      "objet_du_dossier": "Subvention annuelle de fonctionnement Paris and CO 2024",
+      "montant_vote": 1700000,
+      "nature_de_la_subvention": "Fonctionnement",
+      "direction": "DAE",
+      "annee_budgetaire": "2024"
+    },
+    {
+      "nom_beneficiaire": "THEATRE MUSICAL DE PARIS",
+      "numero_siret": "31669616000019",
+      "objet_du_dossier": "Fonctionnement 2024",
+      "montant_vote": 1675000,
+      "nature_de_la_subvention": "Fonctionnement",
+      "direction": "DAC",
+      "annee_budgetaire": "2024"
+    },
+    {
+      "nom_beneficiaire": "THEATRE DE LA VILLE",
+      "numero_siret": "77566172100024",
+      "objet_du_dossier": "Subvention de fonctionnement 2024",
+      "montant_vote": 1500000,
+      "nature_de_la_subvention": "Fonctionnement",
+      "direction": "DAC",
+      "annee_budgetaire": "2024"
+    },
+    {
+      "nom_beneficiaire": "UNION DEPARTEMENTALE DES ASSOCIATIONS FAMILIALES DE PARIS",
+      "numero_siret": "78441204100013",
+      "objet_du_dossier": "Etablissement d'accueil du jeune enfant (onze structures)",
+      "montant_vote": 1468420,
+      "nature_de_la_subvention": "Fonctionnement",
+      "direction": "DFPE",
+      "annee_budgetaire": "2024"
+    },
+    {
+      "nom_beneficiaire": "MEP - MAISON EUROPEENNE DE LA PHOTOGRAPHIE",
+      "numero_siret": "31373068100050",
+      "objet_du_dossier": "Acompte 2024 DAC",
+      "montant_vote": 1430245,
+      "nature_de_la_subvention": "Fonctionnement",
+      "direction": "DAC",
+      "annee_budgetaire": "2024"
+    },
+    {
+      "nom_beneficiaire": "SOCIÉTÉ DE RETRAITES DES CONSEILLERS DE PARIS AU TITRE DE LEUR MANDAT DÉPARTEMENTAL.",
+      "numero_siret": "53067796200017",
+      "objet_du_dossier": "Subvention 2024 - SDR général - Anciens CP",
+      "montant_vote": 1430000,
+      "nature_de_la_subvention": "Indéterminée",
+      "direction": "DDCT",
+      "annee_budgetaire": "2024"
+    },
+    {
+      "nom_beneficiaire": "ASSOCIATION AURORE",
+      "numero_siret": "77568497003594",
+      "objet_du_dossier": "Fonctionnement Espace d'accueil et de repos à Porte de la Chapelle",
+      "montant_vote": 1411224,
+      "nature_de_la_subvention": "Fonctionnement",
+      "direction": "DSP",
+      "annee_budgetaire": "2024"
+    },
+    {
+      "nom_beneficiaire": "AGENCE PARISIENNE DU CLIMAT (APC)",
+      "numero_siret": "52800732100011",
+      "objet_du_dossier": "CONVENTION PLURIANNUELLE d¿OBJECTIFS , SUBVENTION DE FONCTIONNEMENT",
+      "montant_vote": 1392000,
+      "nature_de_la_subvention": "Fonctionnement",
+      "direction": "DTEC",
+      "annee_budgetaire": "2024"
+    },
+    {
+      "nom_beneficiaire": "ASSOCIATION POUR L'ACCUEIL DE TOUS LES ENFANTS APATE",
+      "numero_siret": "38448701300037",
+      "objet_du_dossier": "APATE - Budget fonctionnement 2024 EAJE",
+      "montant_vote": 1342656,
+      "nature_de_la_subvention": "Fonctionnement",
+      "direction": "DFPE",
+      "annee_budgetaire": "2024"
+    },
+    {
+      "nom_beneficiaire": "ASSOCIATION AURORE",
+      "numero_siret": "77568497003594",
+      "objet_du_dossier": "Mise à l'abri gymnase Croix Nivert",
+      "montant_vote": 1300000,
+      "nature_de_la_subvention": "Fonctionnement",
+      "direction": "DSOL",
+      "annee_budgetaire": "2024"
+    },
+    {
+      "nom_beneficiaire": "MUSEE D'ART ET D'HISTOIRE DU JUDAISME",
+      "numero_siret": "34843510800017",
+      "objet_du_dossier": "Acompte 2024 DAC",
+      "montant_vote": 1283283,
+      "nature_de_la_subvention": "Fonctionnement",
+      "direction": "DAC",
+      "annee_budgetaire": "2024"
+    },
+    {
+      "nom_beneficiaire": "MEP - MAISON EUROPEENNE DE LA PHOTOGRAPHIE",
+      "numero_siret": "31373068100050",
+      "objet_du_dossier": "solde sub de fonctionnement 2024",
+      "montant_vote": 1280245,
+      "nature_de_la_subvention": "Fonctionnement",
+      "direction": "DAC",
+      "annee_budgetaire": "2024"
+    },
+    {
+      "nom_beneficiaire": "ASSOCIATION AURORE",
+      "numero_siret": "77568497003594",
+      "objet_du_dossier": "Gymnase PARIS",
+      "montant_vote": 1250996,
+      "nature_de_la_subvention": "Fonctionnement",
+      "direction": "DSOL",
+      "annee_budgetaire": "2024"
+    },
+    {
+      "nom_beneficiaire": "THEATRE DE LA VILLE",
+      "numero_siret": "77566172100024",
+      "objet_du_dossier": "Subvention de fonctionnement 2024",
+      "montant_vote": 1210000,
+      "nature_de_la_subvention": "Fonctionnement",
+      "direction": "DAC",
+      "annee_budgetaire": "2024"
+    },
+    {
+      "nom_beneficiaire": "ORCHESTRE DE CHAMBRE DE PARIS",
+      "numero_siret": "31390568900078",
+      "objet_du_dossier": "Subvention complément de prix 2024",
+      "montant_vote": 1200000,
+      "nature_de_la_subvention": "Fonctionnement",
+      "direction": "DAC",
+      "annee_budgetaire": "2024"
+    },
+    {
+      "nom_beneficiaire": "SOCIETE DE RETRAITE DES CONSEILLERS MUNICIPAUX DE PARIS",
+      "numero_siret": "42200633800012",
+      "objet_du_dossier": "Subvention 2024 - SDR municipal - Anciens CP",
+      "montant_vote": 1170000,
+      "nature_de_la_subvention": "Indéterminée",
+      "direction": "DDCT",
+      "annee_budgetaire": "2024"
+    },
+    {
+      "nom_beneficiaire": "EMMAUS SOLIDARITE",
+      "numero_siret": "31723624800017",
+      "objet_du_dossier": "Accueil de jour dans les Espaces Solidarité Insertion (ESI)",
+      "montant_vote": 1075320,
+      "nature_de_la_subvention": "Fonctionnement",
+      "direction": "DSOL",
+      "annee_budgetaire": "2024"
+    },
+    {
+      "nom_beneficiaire": "PARIS INITIATIVES ENTREPRISES",
+      "numero_siret": "34802705300043",
+      "objet_du_dossier": "Dotation au fond de prêts Patients",
+      "montant_vote": 1000000,
+      "nature_de_la_subvention": "Investissement",
+      "direction": "DAE",
+      "annee_budgetaire": "2024"
+    },
+    {
+      "nom_beneficiaire": "CRECHE GAN MENAHEM",
+      "numero_siret": "34830108600024",
+      "objet_du_dossier": "GAN MENAHEM - Fonctionnement 2024",
+      "montant_vote": 997350,
+      "nature_de_la_subvention": "Fonctionnement",
+      "direction": "DFPE",
+      "annee_budgetaire": "2024"
+    },
+    {
+      "nom_beneficiaire": "ASSOCIATION D'ACTION SOCIALE EN FAVEUR DES PERSONNELS DE LA VILLE DE PARIS ET DU DEPARTEMENT DE PARIS ASPP",
+      "numero_siret": "32385721900097",
+      "objet_du_dossier": "Rénovation des 3 Croq'pouces, Mazas, Bédier et ADF, et de divers équipements de restauration.",
+      "montant_vote": 977126,
+      "nature_de_la_subvention": "Investissement",
+      "direction": "DRH",
+      "annee_budgetaire": "2024"
+    },
+    {
+      "nom_beneficiaire": "ASSOCIATION INTERNATIONALE DES MAIRES ET RESPONSABLES DES CAPITALES ET METROPOLES PARTIELLEMENT OU ENTIEREMENT FRANCOPHONES AIMF",
+      "numero_siret": "31935615000015",
+      "objet_du_dossier": "Subvention 2024 - Investissement",
+      "montant_vote": 976500,
+      "nature_de_la_subvention": "Investissement",
+      "direction": "DGRI",
+      "annee_budgetaire": "2024"
+    },
+    {
+      "nom_beneficiaire": "MUSEE D'ART ET D'HISTOIRE DU JUDAISME",
+      "numero_siret": "34843510800017",
+      "objet_du_dossier": "Subvention de fonctionnement 2024 pour le musée d'art et d'histoire du JudaIsme",
+      "montant_vote": 955522,
+      "nature_de_la_subvention": "Fonctionnement",
+      "direction": "DAC",
+      "annee_budgetaire": "2024"
+    }
+  ]
+}

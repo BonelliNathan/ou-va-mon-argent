@@ -1,5 +1,5 @@
 {
-  "genere_le": "2026-12-02",
+  "genere_le": "2026-12-03",
   "fuseau": "Europe/Paris",
   "budget": {
     "titre": "Budget général de l'État par mission",
@@ -1453,5 +1453,392 @@
         "fiabilite": "vérifié"
       }
     ]
+  },
+  "communes": {
+    "titre": "Communes — où va l'argent local",
+    "annee": "2024 (OFGL)",
+    "source": "OFGL, comptes consolidés des communes",
+    "url": "https://data.ofgl.fr/",
+    "fiabilite": "vérifié",
+    "france": {
+      "n_communes": 34932,
+      "dep_fonctionnement_md": 85.01,
+      "frais_personnel_md": 45.33,
+      "achats_md": 23.17
+    },
+    "echantillon": [
+      {
+        "code": "75056",
+        "nom": "Paris",
+        "population": 2149216,
+        "dep_fonctionnement": 7740.2,
+        "frais_personnel": 2880.7,
+        "achats": 1186.8,
+        "personnel_eur_hab": 1340,
+        "fonct_eur_hab": 3601,
+        "subventions": 309.9,
+        "info": "Personnel 1340 €/hab ; fonctionnement 3601 €/hab (OFGL 2024)."
+      },
+      {
+        "code": "13055",
+        "nom": "Marseille",
+        "population": 879238,
+        "dep_fonctionnement": 1318.0,
+        "frais_personnel": 775.1,
+        "achats": 314.2,
+        "personnel_eur_hab": 882,
+        "fonct_eur_hab": 1499,
+        "subventions": 106.6,
+        "info": "Personnel 882 €/hab ; fonctionnement 1499 €/hab (OFGL 2024)."
+      },
+      {
+        "code": "69123",
+        "nom": "Lyon",
+        "population": 528550,
+        "dep_fonctionnement": 692.7,
+        "frais_personnel": 404.2,
+        "achats": 151.9,
+        "personnel_eur_hab": 765,
+        "fonct_eur_hab": 1311,
+        "subventions": 75.0,
+        "info": "Personnel 765 €/hab ; fonctionnement 1311 €/hab (OFGL 2024)."
+      },
+      {
+        "code": "31555",
+        "nom": "Toulouse",
+        "population": 509200,
+        "dep_fonctionnement": 628.5,
+        "frais_personnel": 393.0,
+        "achats": 147.8,
+        "personnel_eur_hab": 772,
+        "fonct_eur_hab": 1234,
+        "subventions": 42.6,
+        "info": "Personnel 772 €/hab ; fonctionnement 1234 €/hab (OFGL 2024)."
+      },
+      {
+        "code": "06088",
+        "nom": "Nice",
+        "population": 351011,
+        "dep_fonctionnement": 568.9,
+        "frais_personnel": 320.4,
+        "achats": 143.5,
+        "personnel_eur_hab": 913,
+        "fonct_eur_hab": 1621,
+        "subventions": 26.2,
+        "info": "Personnel 913 €/hab ; fonctionnement 1621 €/hab (OFGL 2024)."
+      },
+      {
+        "code": "44109",
+        "nom": "Nantes",
+        "population": 328144,
+        "dep_fonctionnement": 452.5,
+        "frais_personnel": 234.8,
+        "achats": 101.7,
+        "personnel_eur_hab": 716,
+        "fonct_eur_hab": 1379,
+        "subventions": 61.2,
+        "info": "Personnel 716 €/hab ; fonctionnement 1379 €/hab (OFGL 2024)."
+      },
+      {
+        "code": "34172",
+        "nom": "Montpellier",
+        "population": 305743,
+        "dep_fonctionnement": 313.2,
+        "frais_personnel": 200.7,
+        "achats": 64.3,
+        "personnel_eur_hab": 657,
+        "fonct_eur_hab": 1024,
+        "subventions": 11.5,
+        "info": "Personnel 657 €/hab ; fonctionnement 1024 €/hab (OFGL 2024)."
+      },
+      {
+        "code": "67482",
+        "nom": "Strasbourg",
+        "population": 294229,
+        "dep_fonctionnement": 418.2,
+        "frais_personnel": 220.0,
+        "achats": 103.5,
+        "personnel_eur_hab": 748,
+        "fonct_eur_hab": 1421,
+        "subventions": 44.6,
+        "info": "Personnel 748 €/hab ; fonctionnement 1421 €/hab (OFGL 2024)."
+      },
+      {
+        "code": "33063",
+        "nom": "Bordeaux",
+        "population": 265255,
+        "dep_fonctionnement": 361.9,
+        "frais_personnel": 176.0,
+        "achats": 83.5,
+        "personnel_eur_hab": 663,
+        "fonct_eur_hab": 1364,
+        "subventions": 49.2,
+        "info": "Personnel 663 €/hab ; fonctionnement 1364 €/hab (OFGL 2024)."
+      },
+      {
+        "code": "59350",
+        "nom": "Lille",
+        "population": 238542,
+        "dep_fonctionnement": 375.4,
+        "frais_personnel": 239.4,
+        "achats": 77.1,
+        "personnel_eur_hab": 1004,
+        "fonct_eur_hab": 1574,
+        "subventions": 25.1,
+        "info": "Personnel 1004 €/hab ; fonctionnement 1574 €/hab (OFGL 2024)."
+      },
+      {
+        "code": "35238",
+        "nom": "Rennes",
+        "population": 229178,
+        "dep_fonctionnement": 329.2,
+        "frais_personnel": 188.9,
+        "achats": 65.6,
+        "personnel_eur_hab": 824,
+        "fonct_eur_hab": 1436,
+        "subventions": 39.5,
+        "info": "Personnel 824 €/hab ; fonctionnement 1436 €/hab (OFGL 2024)."
+      },
+      {
+        "code": "21231",
+        "nom": "Dijon",
+        "population": 162650,
+        "dep_fonctionnement": 180.1,
+        "frais_personnel": 90.6,
+        "achats": 47.3,
+        "personnel_eur_hab": 557,
+        "fonct_eur_hab": 1108,
+        "subventions": 15.2,
+        "info": "Personnel 557 €/hab ; fonctionnement 1108 €/hab (OFGL 2024)."
+      },
+      {
+        "code": "87085",
+        "nom": "Limoges",
+        "population": 131770,
+        "dep_fonctionnement": 168.7,
+        "frais_personnel": 109.6,
+        "achats": 30.3,
+        "personnel_eur_hab": 832,
+        "fonct_eur_hab": 1280,
+        "subventions": 4.2,
+        "info": "Personnel 832 €/hab ; fonctionnement 1280 €/hab (OFGL 2024)."
+      }
+    ],
+    "paris_subventions_2024": {
+      "montant_vote_m": 297.1,
+      "n": 6903,
+      "source": "Open Data Paris",
+      "fiabilite": "vérifié",
+      "info": "Montants votés (pas forcément versés). OFGL Paris « subventions droit privé » = 310 M€."
+    },
+    "note": "Échantillon de grandes villes. L'API OFGL couvre les ~35 000 communes ; le détail compte par compte n'est pas dans ces agrégats."
+  },
+  "marches": {
+    "titre": "Marchés publics — qui remporte quoi",
+    "annee": "échantillon fichier mensuel consolidé (decp-2026-12.json)",
+    "source": "DECP consolidées DINUM / data.gouv",
+    "fiabilite": "vérifié",
+    "n_marches": 28253,
+    "single_bid_pct": 20.47,
+    "sans_concurrence_pct": 7.79,
+    "procedures": [
+      {
+        "procedure": "Procédure adaptée",
+        "n": 17857
+      },
+      {
+        "procedure": "Appel d'offres ouvert",
+        "n": 7507
+      },
+      {
+        "procedure": "Marché passé sans publicité ni mise en concurrence préalable",
+        "n": 2202
+      },
+      {
+        "procedure": "Procédure avec négociation",
+        "n": 441
+      },
+      {
+        "procedure": "Appel d'offres restreint",
+        "n": 235
+      },
+      {
+        "procedure": "Dialogue compétitif",
+        "n": 11
+      }
+    ],
+    "top_titulaires": [
+      {
+        "siret": "42498265000014",
+        "nom": "SCC FRANCE (SCC. SCC DIRECT. SCC EXCHANGE. SCC STORE)",
+        "n": 5,
+        "montant_m": 996.4
+      },
+      {
+        "siret": "44239544800057",
+        "nom": "TOTALENERGIES ELECTRICITE ET GAZ FRANCE",
+        "n": 24,
+        "montant_m": 635.2
+      },
+      {
+        "siret": "54210765111620",
+        "nom": "ENGIE",
+        "n": 12,
+        "montant_m": 590.7
+      },
+      {
+        "siret": "55208131766522",
+        "nom": "ELECTRICITE DE FRANCE (EDF)",
+        "n": 10,
+        "montant_m": 374.7
+      },
+      {
+        "siret": "50294147900011",
+        "nom": "GAZ DE BORDEAUX (GDB)",
+        "n": 6,
+        "montant_m": 193.5
+      },
+      {
+        "siret": "81862078300055",
+        "nom": "81862078300055",
+        "n": 1,
+        "montant_m": 192.0
+      },
+      {
+        "siret": "78974076800047",
+        "nom": "VOLTERRES (VOLTERRES)",
+        "n": 4,
+        "montant_m": 184.8
+      },
+      {
+        "siret": "43408539500441",
+        "nom": "SPIE CITYNETWORKS",
+        "n": 29,
+        "montant_m": 166.4
+      },
+      {
+        "siret": "53060966800047",
+        "nom": "53060966800047",
+        "n": 2,
+        "montant_m": 157.0
+      },
+      {
+        "siret": "47814756400304",
+        "nom": "NOMIOS",
+        "n": 1,
+        "montant_m": 150.0
+      }
+    ],
+    "national_colmo": {
+      "nb_marches": 1896117,
+      "nb_acheteurs": 29491,
+      "nb_titulaires": 220388,
+      "source": "statistiques-marches.json Colmo (1er déc. 2026)",
+      "fiabilite": "vérifié"
+    },
+    "chaise": {
+      "titre": "Pourquoi une chaise peut coûter 650 € plutôt que 70 €",
+      "points": [
+        "DECP publie le montant du marché (souvent un accord-cadre), presque jamais le prix unitaire d'un article.",
+        "Une procédure adaptée coûte en moyenne ~6 800 € à organiser (rapport Ravignon, cité AN QE 11531) : sous un certain montant, le coût de procédure dépasse l'économie espérée sur le prix.",
+        "Les produits achetés pour un usage professionnel doivent respecter des normes (ergonomie, incendie, accessibilité) différentes du rayon grand public.",
+        "Le prix public inclut souvent livraison, installation, reprise, garantie longue et allotissement social/environnemental.",
+        "Réponse gouvernementale (AN QE 11531) : sur un panier de fournitures de bureau strictement comparables, l'UGAP était en moyenne 29 % moins chère que la concurrence.",
+        "Allégation parlementaire (AN QE 12593) : chaise facturée ~1 000 € à un hôpital contre 500 € au particulier — non reprise dans un rapport d'audit publié ici.",
+        "Cour des comptes (achats hospitaliers, 2017) : écarts de prix unitaires sur produits traceurs ; un matelas anti-escarres de 121 € à 2 294 € selon la qualité."
+      ],
+      "sources": [
+        "https://questions.assemblee-nationale.fr/q17/17-11531QE.htm",
+        "https://questions.assemblee-nationale.fr/dyn/17/questions/QANR5L17QE12593.pdf",
+        "https://www.ccomptes.fr/sites/default/files/2017-10/20171012-rapport-Achats-hospitaliers.pdf"
+      ]
+    },
+    "limites": "Pas de prix unitaire dans DECP. Bénéficiaires effectifs (RBE) non ouverts. Échantillon mensuel ≠ année complète."
+  },
+  "salaires": {
+    "titre": "Salaires publics et élus",
+    "point_indice": {
+      "point_mensuel": 4.922783,
+      "date_effet": "2023-07-01",
+      "valeur_annuelle_100": 5907.34,
+      "source": "data.gouv / décret 2023-519",
+      "fiabilite": "vérifié",
+      "info": "Traitement brut mensuel = indice majoré × 4,922783 €. Hors primes (RIFSEEP, NBI, heures…)."
+    },
+    "indemnites_elus": {
+      "annee": "barème max. au 1er janv. 2024",
+      "source": "https://politiques-sociales.caissedesdepots.fr/sites/default/files/Grille%20des%20Indemnit%C3%A9s%202024%20et%202025.pdf",
+      "fiabilite": "vérifié",
+      "lignes": [
+        {
+          "strate": "< 500",
+          "maire": 1048.18,
+          "adjoint": 406.94
+        },
+        {
+          "strate": "500 à 999",
+          "maire": 1656.54,
+          "adjoint": 439.83
+        },
+        {
+          "strate": "1 000 à 3 499",
+          "maire": 2121.03,
+          "adjoint": 813.88
+        },
+        {
+          "strate": "3 500 à 9 999",
+          "maire": 2260.79,
+          "adjoint": 904.31
+        },
+        {
+          "strate": "10 000 à 19 999",
+          "maire": 2671.84,
+          "adjoint": 1130.39
+        },
+        {
+          "strate": "20 000 à 49 999",
+          "maire": 3699.47,
+          "adjoint": 1356.47
+        },
+        {
+          "strate": "50 000 à 99 999",
+          "maire": 4521.57,
+          "adjoint": 1808.63
+        },
+        {
+          "strate": "100 000 à 200 000",
+          "maire": 5960.25,
+          "adjoint": 2712.94
+        },
+        {
+          "strate": "> 200 000 / Paris Lyon Marseille",
+          "maire": 5960.25,
+          "adjoint": 2980.13
+        }
+      ],
+      "info": "Plafonds légaux. Le conseil vote un montant ≤ plafond."
+    },
+    "art37": {
+      "rouen_2025": {
+        "source": "https://www.rouen.fr/fr/transparence-remuneration",
+        "somme_10_plus_hautes_brut": 869596.58,
+        "rang1_brut": 144168.84,
+        "femmes": 3,
+        "hommes": 7
+      },
+      "mesr_2025": {
+        "somme_10": 1972637.68,
+        "femmes": 5,
+        "hommes": 5,
+        "source": "data.enseignementsup-recherche.gouv.fr"
+      },
+      "info": "Loi 2019-828 art. 37 : chaque collectivité > 80 000 hab. publie sur son site. Pas de fichier national unique (DGCL liste des liens)."
+    },
+    "hatvp": {
+      "n_declarations": 13924,
+      "source": "HATVP liste.csv",
+      "fiabilite": "vérifié",
+      "info": "Déclarations d'intérêts et de patrimoine, pas les fiches de paie."
+    }
   }
 }

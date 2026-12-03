@@ -1,0 +1,91 @@
+{
+  "meta": {
+    "source": "HATVP liste.csv",
+    "url": "https://www.hatvp.fr/livraison/opendata/liste.csv",
+    "fetched_at": "2026-12-03T05:57:20-05:00",
+    "licence": "Licence Ouverte",
+    "fiabilite": "vérifié",
+    "note": "Liste des déclarations, pas les montants de salaire. Patrimoine/intérêts dans XML séparé."
+  },
+  "n": 13924,
+  "par_mandat": [
+    [
+      "epci",
+      3507
+    ],
+    [
+      "departement",
+      3093
+    ],
+    [
+      "depute",
+      2569
+    ],
+    [
+      "commune",
+      1661
+    ],
+    [
+      "senateur",
+      1165
+    ],
+    [
+      "region",
+      1030
+    ],
+    [
+      "ctsp",
+      386
+    ],
+    [
+      "europe",
+      336
+    ],
+    [
+      "gouvernement",
+      127
+    ],
+    [
+      "autre",
+      48
+    ],
+    [
+      "president",
+      2
+    ]
+  ],
+  "par_document": [
+    [
+      "di",
+      7107
+    ],
+    [
+      "dim",
+      2838
+    ],
+    [
+      "dsp",
+      1052
+    ],
+    [
+      "diam",
+      1045
+    ],
+    [
+      "dia",
+      925
+    ],
+    [
+      "dspm",
+      907
+    ],
+    [
+      "dspfm",
+      49
+    ],
+    [
+      "appreciation",
+      1
+    ]
+  ]
+}

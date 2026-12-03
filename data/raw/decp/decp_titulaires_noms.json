@@ -1,0 +1,65 @@
+[
+  {
+    "siret": "42498265000014",
+    "siren": "424982650",
+    "nom": "SCC FRANCE (SCC. SCC DIRECT. SCC EXCHANGE. SCC STORE)",
+    "tranche": "51",
+    "n_marches": 5,
+    "montant": 996403228.83
+  },
+  {
+    "siret": "44239544800057",
+    "siren": "442395448",
+    "nom": "TOTALENERGIES ELECTRICITE ET GAZ FRANCE",
+    "tranche": "41",
+    "n_marches": 24,
+    "montant": 635159994.33
+  },
+  {
+    "siret": "54210765111620",
+    "siren": "542107651",
+    "nom": "ENGIE",
+    "tranche": "51",
+    "n_marches": 12,
+    "montant": 590650336.61
+  },
+  {
+    "siret": "55208131766522",
+    "siren": "552081317",
+    "nom": "ELECTRICITE DE FRANCE (EDF)",
+    "tranche": "53",
+    "n_marches": 10,
+    "montant": 374660048.01
+  },
+  {
+    "siret": "50294147900011",
+    "n": 6,
+    "montant": 193478819.52,
+    "siren": "502941479",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "siret": "81862078300055",
+    "siren": "818620783",
+    "nom": "MOONGROUP",
+    "tranche": "22",
+    "n_marches": 1,
+    "montant": 192000000.0
+  },
+  {
+    "siret": "78974076800047",
+    "siren": "789740768",
+    "nom": "VOLTERRES (VOLTERRES)",
+    "tranche": "12",
+    "n_marches": 4,
+    "montant": 184841693.0
+  },
+  {
+    "siret": "43408539500441",
+    "siren": "434085395",
+    "nom": "SPIE CITYNETWORKS",
+    "tranche": "51",
+    "n_marches": 29,
+    "montant": 166447921.8
+  }
+]

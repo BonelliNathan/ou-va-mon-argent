@@ -1,0 +1,1044 @@
+{
+  "results": [
+    {
+      "com_code": "75056",
+      "com_name": "Paris",
+      "dep_code": "75",
+      "ptot": 2149216,
+      "agregat": "Dépenses de fonctionnement",
+      "montant": 7740167561.09,
+      "euros_par_habitant": 3601.391186874656,
+      "siren": "217500016"
+    },
+    {
+      "com_code": "75056",
+      "com_name": "Paris",
+      "dep_code": "75",
+      "ptot": 2149216,
+      "agregat": "Frais de personnel",
+      "montant": 2880692331.05,
+      "euros_par_habitant": 1340.3456567650717,
+      "siren": "217500016"
+    },
+    {
+      "com_code": "75056",
+      "com_name": "Paris",
+      "dep_code": "75",
+      "ptot": 2149216,
+      "agregat": "Achats et charges externes",
+      "montant": 1186849876.82,
+      "euros_par_habitant": 552.2245678517189,
+      "siren": "217500016"
+    },
+    {
+      "com_code": "75056",
+      "com_name": "Paris",
+      "dep_code": "75",
+      "ptot": 2149216,
+      "agregat": "Dépenses totales",
+      "montant": 9926761141.77,
+      "euros_par_habitant": 4618.78244986544,
+      "siren": "217500016"
+    },
+    {
+      "com_code": "75056",
+      "com_name": "Paris",
+      "dep_code": "75",
+      "ptot": 2149216,
+      "agregat": "Impôts locaux",
+      "montant": 2632981764.5,
+      "euros_par_habitant": 1225.0894114411954,
+      "siren": "217500016"
+    },
+    {
+      "com_code": "75056",
+      "com_name": "Paris",
+      "dep_code": "75",
+      "ptot": 2149216,
+      "agregat": "Dotation globale de fonctionnement",
+      "montant": 52430.51,
+      "euros_par_habitant": 0.024395179451483704,
+      "siren": "217500016"
+    },
+    {
+      "com_code": "75056",
+      "com_name": "Paris",
+      "dep_code": "75",
+      "ptot": 2149216,
+      "agregat": "Subventions aux personnes de droit privé",
+      "montant": 309940129.02,
+      "euros_par_habitant": 144.21078617505174,
+      "siren": "217500016"
+    },
+    {
+      "com_code": "75056",
+      "com_name": "Paris",
+      "dep_code": "75",
+      "ptot": 2149216,
+      "agregat": "Encours de dette",
+      "montant": 10722599706.21,
+      "euros_par_habitant": 4989.074949288484,
+      "siren": "217500016"
+    },
+    {
+      "com_code": "69123",
+      "com_name": "Lyon",
+      "dep_code": "69",
+      "ptot": 528550,
+      "agregat": "Dépenses de fonctionnement",
+      "montant": 692711162.12,
+      "euros_par_habitant": 1310.5877629741747,
+      "siren": "216901231"
+    },
+    {
+      "com_code": "69123",
+      "com_name": "Lyon",
+      "dep_code": "69",
+      "ptot": 528550,
+      "agregat": "Frais de personnel",
+      "montant": 404233239.41,
+      "euros_par_habitant": 764.7965933402706,
+      "siren": "216901231"
+    },
+    {
+      "com_code": "69123",
+      "com_name": "Lyon",
+      "dep_code": "69",
+      "ptot": 528550,
+      "agregat": "Achats et charges externes",
+      "montant": 151909980.04,
+      "euros_par_habitant": 287.4089112477533,
+      "siren": "216901231"
+    },
+    {
+      "com_code": "69123",
+      "com_name": "Lyon",
+      "dep_code": "69",
+      "ptot": 528550,
+      "agregat": "Dépenses totales",
+      "montant": 878121217.44,
+      "euros_par_habitant": 1661.3777645255889,
+      "siren": "216901231"
+    },
+    {
+      "com_code": "69123",
+      "com_name": "Lyon",
+      "dep_code": "69",
+      "ptot": 528550,
+      "agregat": "Impôts locaux",
+      "montant": 523438051.0,
+      "euros_par_habitant": 990.3283530413395,
+      "siren": "216901231"
+    },
+    {
+      "com_code": "69123",
+      "com_name": "Lyon",
+      "dep_code": "69",
+      "ptot": 528550,
+      "agregat": "Dotation globale de fonctionnement",
+      "montant": 67614902.0,
+      "euros_par_habitant": 127.92527102450099,
+      "siren": "216901231"
+    },
+    {
+      "com_code": "69123",
+      "com_name": "Lyon",
+      "dep_code": "69",
+      "ptot": 528550,
+      "agregat": "Subventions aux personnes de droit privé",
+      "montant": 75004329.27,
+      "euros_par_habitant": 141.90583534197333,
+      "siren": "216901231"
+    },
+    {
+      "com_code": "69123",
+      "com_name": "Lyon",
+      "dep_code": "69",
+      "ptot": 528550,
+      "agregat": "Encours de dette",
+      "montant": 319936712.15,
+      "euros_par_habitant": 605.3102112382934,
+      "siren": "216901231"
+    },
+    {
+      "com_code": "13055",
+      "com_name": "Marseille",
+      "dep_code": "13",
+      "ptot": 879238,
+      "agregat": "Dépenses de fonctionnement",
+      "montant": 1318012233.15,
+      "euros_par_habitant": 1499.0392057099443,
+      "siren": "211300553"
+    },
+    {
+      "com_code": "13055",
+      "com_name": "Marseille",
+      "dep_code": "13",
+      "ptot": 879238,
+      "agregat": "Frais de personnel",
+      "montant": 775096261.73,
+      "euros_par_habitant": 881.5545526126032,
+      "siren": "211300553"
+    },
+    {
+      "com_code": "13055",
+      "com_name": "Marseille",
+      "dep_code": "13",
+      "ptot": 879238,
+      "agregat": "Achats et charges externes",
+      "montant": 314150216.4,
+      "euros_par_habitant": 357.29827009296685,
+      "siren": "211300553"
+    },
+    {
+      "com_code": "13055",
+      "com_name": "Marseille",
+      "dep_code": "13",
+      "ptot": 879238,
+      "agregat": "Dépenses totales",
+      "montant": 1752865226.84,
+      "euros_par_habitant": 1993.6185956930888,
+      "siren": "211300553"
+    },
+    {
+      "com_code": "13055",
+      "com_name": "Marseille",
+      "dep_code": "13",
+      "ptot": 879238,
+      "agregat": "Impôts locaux",
+      "montant": 971910871.0,
+      "euros_par_habitant": 1105.4013486678236,
+      "siren": "211300553"
+    },
+    {
+      "com_code": "13055",
+      "com_name": "Marseille",
+      "dep_code": "13",
+      "ptot": 879238,
+      "agregat": "Dotation globale de fonctionnement",
+      "montant": 240435525.98,
+      "euros_par_habitant": 273.4589792297421,
+      "siren": "211300553"
+    },
+    {
+      "com_code": "13055",
+      "com_name": "Marseille",
+      "dep_code": "13",
+      "ptot": 879238,
+      "agregat": "Subventions aux personnes de droit privé",
+      "montant": 106622577.21,
+      "euros_par_habitant": 121.26702577686586,
+      "siren": "211300553"
+    },
+    {
+      "com_code": "13055",
+      "com_name": "Marseille",
+      "dep_code": "13",
+      "ptot": 879238,
+      "agregat": "Encours de dette",
+      "montant": 1417679297.52,
+      "euros_par_habitant": 1612.3953895532268,
+      "siren": "211300553"
+    },
+    {
+      "com_code": "31555",
+      "com_name": "Toulouse",
+      "dep_code": "31",
+      "ptot": 509200,
+      "agregat": "Dépenses de fonctionnement",
+      "montant": 628536120.24,
+      "euros_par_habitant": 1234.3600161822467,
+      "siren": "213105554"
+    },
+    {
+      "com_code": "31555",
+      "com_name": "Toulouse",
+      "dep_code": "31",
+      "ptot": 509200,
+      "agregat": "Frais de personnel",
+      "montant": 392970404.93,
+      "euros_par_habitant": 771.7407795168892,
+      "siren": "213105554"
+    },
+    {
+      "com_code": "31555",
+      "com_name": "Toulouse",
+      "dep_code": "31",
+      "ptot": 509200,
+      "agregat": "Achats et charges externes",
+      "montant": 147833834.33,
+      "euros_par_habitant": 290.32567621759625,
+      "siren": "213105554"
+    },
+    {
+      "com_code": "31555",
+      "com_name": "Toulouse",
+      "dep_code": "31",
+      "ptot": 509200,
+      "agregat": "Dépenses totales",
+      "montant": 838333386.15,
+      "euros_par_habitant": 1646.3734999018068,
+      "siren": "213105554"
+    },
+    {
+      "com_code": "31555",
+      "com_name": "Toulouse",
+      "dep_code": "31",
+      "ptot": 509200,
+      "agregat": "Impôts locaux",
+      "montant": 426335313.0,
+      "euros_par_habitant": 837.2649509033779,
+      "siren": "213105554"
+    },
+    {
+      "com_code": "31555",
+      "com_name": "Toulouse",
+      "dep_code": "31",
+      "ptot": 509200,
+      "agregat": "Dotation globale de fonctionnement",
+      "montant": 78816409.0,
+      "euros_par_habitant": 154.78477808326787,
+      "siren": "213105554"
+    },
+    {
+      "com_code": "31555",
+      "com_name": "Toulouse",
+      "dep_code": "31",
+      "ptot": 509200,
+      "agregat": "Subventions aux personnes de droit privé",
+      "montant": 42644903.28,
+      "euros_par_habitant": 83.74882812254518,
+      "siren": "213105554"
+    },
+    {
+      "com_code": "31555",
+      "com_name": "Toulouse",
+      "dep_code": "31",
+      "ptot": 509200,
+      "agregat": "Encours de dette",
+      "montant": 273017533.59,
+      "euros_par_habitant": 536.1695475058915,
+      "siren": "213105554"
+    },
+    {
+      "com_code": "44109",
+      "com_name": "Nantes",
+      "dep_code": "44",
+      "ptot": 328144,
+      "agregat": "Dépenses de fonctionnement",
+      "montant": 452458753.2,
+      "euros_par_habitant": 1378.8420729923448,
+      "siren": "214401093"
+    },
+    {
+      "com_code": "44109",
+      "com_name": "Nantes",
+      "dep_code": "44",
+      "ptot": 328144,
+      "agregat": "Frais de personnel",
+      "montant": 234816932.39,
+      "euros_par_habitant": 715.5911197218294,
+      "siren": "214401093"
+    },
+    {
+      "com_code": "44109",
+      "com_name": "Nantes",
+      "dep_code": "44",
+      "ptot": 328144,
+      "agregat": "Achats et charges externes",
+      "montant": 101740430.87,
+      "euros_par_habitant": 310.04812176971086,
+      "siren": "214401093"
+    },
+    {
+      "com_code": "44109",
+      "com_name": "Nantes",
+      "dep_code": "44",
+      "ptot": 328144,
+      "agregat": "Dépenses totales",
+      "montant": 575489553.11,
+      "euros_par_habitant": 1753.7713720500756,
+      "siren": "214401093"
+    },
+    {
+      "com_code": "44109",
+      "com_name": "Nantes",
+      "dep_code": "44",
+      "ptot": 328144,
+      "agregat": "Impôts locaux",
+      "montant": 329145894.29,
+      "euros_par_habitant": 1003.0532153261984,
+      "siren": "214401093"
+    },
+    {
+      "com_code": "44109",
+      "com_name": "Nantes",
+      "dep_code": "44",
+      "ptot": 328144,
+      "agregat": "Dotation globale de fonctionnement",
+      "montant": 69914266.5,
+      "euros_par_habitant": 213.05971311375492,
+      "siren": "214401093"
+    },
+    {
+      "com_code": "44109",
+      "com_name": "Nantes",
+      "dep_code": "44",
+      "ptot": 328144,
+      "agregat": "Subventions aux personnes de droit privé",
+      "montant": 61244317.53,
+      "euros_par_habitant": 186.63854140255498,
+      "siren": "214401093"
+    },
+    {
+      "com_code": "44109",
+      "com_name": "Nantes",
+      "dep_code": "44",
+      "ptot": 328144,
+      "agregat": "Encours de dette",
+      "montant": 322284183.33,
+      "euros_par_habitant": 982.1425451326246,
+      "siren": "214401093"
+    },
+    {
+      "com_code": "33063",
+      "com_name": "Bordeaux",
+      "dep_code": "33",
+      "ptot": 265255,
+      "agregat": "Dépenses de fonctionnement",
+      "montant": 361939919.93,
+      "euros_par_habitant": 1364.4980110836743,
+      "siren": "213300635"
+    },
+    {
+      "com_code": "33063",
+      "com_name": "Bordeaux",
+      "dep_code": "33",
+      "ptot": 265255,
+      "agregat": "Frais de personnel",
+      "montant": 175965029.91,
+      "euros_par_habitant": 663.380633390511,
+      "siren": "213300635"
+    },
+    {
+      "com_code": "33063",
+      "com_name": "Bordeaux",
+      "dep_code": "33",
+      "ptot": 265255,
+      "agregat": "Achats et charges externes",
+      "montant": 83458741.91,
+      "euros_par_habitant": 314.6358858833952,
+      "siren": "213300635"
+    },
+    {
+      "com_code": "33063",
+      "com_name": "Bordeaux",
+      "dep_code": "33",
+      "ptot": 265255,
+      "agregat": "Dépenses totales",
+      "montant": 534080656.09,
+      "euros_par_habitant": 2013.4612206744453,
+      "siren": "213300635"
+    },
+    {
+      "com_code": "33063",
+      "com_name": "Bordeaux",
+      "dep_code": "33",
+      "ptot": 265255,
+      "agregat": "Impôts locaux",
+      "montant": 256388353.57,
+      "euros_par_habitant": 966.5731223539613,
+      "siren": "213300635"
+    },
+    {
+      "com_code": "33063",
+      "com_name": "Bordeaux",
+      "dep_code": "33",
+      "ptot": 265255,
+      "agregat": "Dotation globale de fonctionnement",
+      "montant": 36423463.0,
+      "euros_par_habitant": 137.3148969859192,
+      "siren": "213300635"
+    },
+    {
+      "com_code": "33063",
+      "com_name": "Bordeaux",
+      "dep_code": "33",
+      "ptot": 265255,
+      "agregat": "Subventions aux personnes de droit privé",
+      "montant": 49201253.63,
+      "euros_par_habitant": 185.48662091195266,
+      "siren": "213300635"
+    },
+    {
+      "com_code": "33063",
+      "com_name": "Bordeaux",
+      "dep_code": "33",
+      "ptot": 265255,
+      "agregat": "Encours de dette",
+      "montant": 355713786.01,
+      "euros_par_habitant": 1341.0257526154078,
+      "siren": "213300635"
+    },
+    {
+      "com_code": "59350",
+      "com_name": "Lille",
+      "dep_code": "59",
+      "ptot": 238542,
+      "agregat": "Dépenses de fonctionnement",
+      "montant": 375449065.3,
+      "euros_par_habitant": 1573.9327468538036,
+      "siren": "215903501"
+    },
+    {
+      "com_code": "59350",
+      "com_name": "Lille",
+      "dep_code": "59",
+      "ptot": 238542,
+      "agregat": "Frais de personnel",
+      "montant": 239437395.01,
+      "euros_par_habitant": 1003.7536157573928,
+      "siren": "215903501"
+    },
+    {
+      "com_code": "59350",
+      "com_name": "Lille",
+      "dep_code": "59",
+      "ptot": 238542,
+      "agregat": "Achats et charges externes",
+      "montant": 77097186.48,
+      "euros_par_habitant": 323.2017274945293,
+      "siren": "215903501"
+    },
+    {
+      "com_code": "59350",
+      "com_name": "Lille",
+      "dep_code": "59",
+      "ptot": 238542,
+      "agregat": "Dépenses totales",
+      "montant": 506991310.21,
+      "euros_par_habitant": 2125.3754483906396,
+      "siren": "215903501"
+    },
+    {
+      "com_code": "59350",
+      "com_name": "Lille",
+      "dep_code": "59",
+      "ptot": 238542,
+      "agregat": "Impôts locaux",
+      "montant": 257841446.0,
+      "euros_par_habitant": 1080.905861441591,
+      "siren": "215903501"
+    },
+    {
+      "com_code": "59350",
+      "com_name": "Lille",
+      "dep_code": "59",
+      "ptot": 238542,
+      "agregat": "Dotation globale de fonctionnement",
+      "montant": 67280917.0,
+      "euros_par_habitant": 282.0506116323331,
+      "siren": "215903501"
+    },
+    {
+      "com_code": "59350",
+      "com_name": "Lille",
+      "dep_code": "59",
+      "ptot": 238542,
+      "agregat": "Subventions aux personnes de droit privé",
+      "montant": 25059431.77,
+      "euros_par_habitant": 105.05249293625441,
+      "siren": "215903501"
+    },
+    {
+      "com_code": "59350",
+      "com_name": "Lille",
+      "dep_code": "59",
+      "ptot": 238542,
+      "agregat": "Encours de dette",
+      "montant": 362187934.52,
+      "euros_par_habitant": 1518.3403112240192,
+      "siren": "215903501"
+    },
+    {
+      "com_code": "67482",
+      "com_name": "Strasbourg",
+      "dep_code": "67",
+      "ptot": 294229,
+      "agregat": "Dépenses de fonctionnement",
+      "montant": 418209593.16,
+      "euros_par_habitant": 1421.3744843642198,
+      "siren": "216704825"
+    },
+    {
+      "com_code": "67482",
+      "com_name": "Strasbourg",
+      "dep_code": "67",
+      "ptot": 294229,
+      "agregat": "Frais de personnel",
+      "montant": 219966051.76,
+      "euros_par_habitant": 747.6015340432112,
+      "siren": "216704825"
+    },
+    {
+      "com_code": "67482",
+      "com_name": "Strasbourg",
+      "dep_code": "67",
+      "ptot": 294229,
+      "agregat": "Achats et charges externes",
+      "montant": 103465849.03,
+      "euros_par_habitant": 351.650751727396,
+      "siren": "216704825"
+    },
+    {
+      "com_code": "67482",
+      "com_name": "Strasbourg",
+      "dep_code": "67",
+      "ptot": 294229,
+      "agregat": "Dépenses totales",
+      "montant": 562926032.34,
+      "euros_par_habitant": 1913.2241632877794,
+      "siren": "216704825"
+    },
+    {
+      "com_code": "67482",
+      "com_name": "Strasbourg",
+      "dep_code": "67",
+      "ptot": 294229,
+      "agregat": "Impôts locaux",
+      "montant": 284994356.0,
+      "euros_par_habitant": 968.6140931043507,
+      "siren": "216704825"
+    },
+    {
+      "com_code": "67482",
+      "com_name": "Strasbourg",
+      "dep_code": "67",
+      "ptot": 294229,
+      "agregat": "Dotation globale de fonctionnement",
+      "montant": 51761486.0,
+      "euros_par_habitant": 175.9224481611262,
+      "siren": "216704825"
+    },
+    {
+      "com_code": "67482",
+      "com_name": "Strasbourg",
+      "dep_code": "67",
+      "ptot": 294229,
+      "agregat": "Subventions aux personnes de droit privé",
+      "montant": 44589001.22,
+      "euros_par_habitant": 151.54522912425355,
+      "siren": "216704825"
+    },
+    {
+      "com_code": "67482",
+      "com_name": "Strasbourg",
+      "dep_code": "67",
+      "ptot": 294229,
+      "agregat": "Encours de dette",
+      "montant": 377996969.27,
+      "euros_par_habitant": 1284.703306846028,
+      "siren": "216704825"
+    },
+    {
+      "com_code": "35238",
+      "com_name": "Rennes",
+      "dep_code": "35",
+      "ptot": 229178,
+      "agregat": "Dépenses de fonctionnement",
+      "montant": 329196039.57,
+      "euros_par_habitant": 1436.4207714963914,
+      "siren": "213502388"
+    },
+    {
+      "com_code": "35238",
+      "com_name": "Rennes",
+      "dep_code": "35",
+      "ptot": 229178,
+      "agregat": "Frais de personnel",
+      "montant": 188870611.24,
+      "euros_par_habitant": 824.1219106546004,
+      "siren": "213502388"
+    },
+    {
+      "com_code": "35238",
+      "com_name": "Rennes",
+      "dep_code": "35",
+      "ptot": 229178,
+      "agregat": "Achats et charges externes",
+      "montant": 65584755.81,
+      "euros_par_habitant": 286.1738727539293,
+      "siren": "213502388"
+    },
+    {
+      "com_code": "35238",
+      "com_name": "Rennes",
+      "dep_code": "35",
+      "ptot": 229178,
+      "agregat": "Dépenses totales",
+      "montant": 420530255.65,
+      "euros_par_habitant": 1834.9503689272094,
+      "siren": "213502388"
+    },
+    {
+      "com_code": "35238",
+      "com_name": "Rennes",
+      "dep_code": "35",
+      "ptot": 229178,
+      "agregat": "Impôts locaux",
+      "montant": 208129100.0,
+      "euros_par_habitant": 908.1547967082355,
+      "siren": "213502388"
+    },
+    {
+      "com_code": "35238",
+      "com_name": "Rennes",
+      "dep_code": "35",
+      "ptot": 229178,
+      "agregat": "Dotation globale de fonctionnement",
+      "montant": 57386612.0,
+      "euros_par_habitant": 250.40192339578843,
+      "siren": "213502388"
+    },
+    {
+      "com_code": "35238",
+      "com_name": "Rennes",
+      "dep_code": "35",
+      "ptot": 229178,
+      "agregat": "Subventions aux personnes de droit privé",
+      "montant": 39506204.89,
+      "euros_par_habitant": 172.38218716456205,
+      "siren": "213502388"
+    },
+    {
+      "com_code": "35238",
+      "com_name": "Rennes",
+      "dep_code": "35",
+      "ptot": 229178,
+      "agregat": "Encours de dette",
+      "montant": 282053660.48,
+      "euros_par_habitant": 1230.7187447311696,
+      "siren": "213502388"
+    },
+    {
+      "com_code": "06088",
+      "com_name": "Nice",
+      "dep_code": "06",
+      "ptot": 351011,
+      "agregat": "Dépenses de fonctionnement",
+      "montant": 568938038.63,
+      "euros_par_habitant": 1620.8552969280165,
+      "siren": "210600888"
+    },
+    {
+      "com_code": "06088",
+      "com_name": "Nice",
+      "dep_code": "06",
+      "ptot": 351011,
+      "agregat": "Frais de personnel",
+      "montant": 320428710.73,
+      "euros_par_habitant": 912.8737011945495,
+      "siren": "210600888"
+    },
+    {
+      "com_code": "06088",
+      "com_name": "Nice",
+      "dep_code": "06",
+      "ptot": 351011,
+      "agregat": "Achats et charges externes",
+      "montant": 143512715.69,
+      "euros_par_habitant": 408.8553227391734,
+      "siren": "210600888"
+    },
+    {
+      "com_code": "06088",
+      "com_name": "Nice",
+      "dep_code": "06",
+      "ptot": 351011,
+      "agregat": "Dépenses totales",
+      "montant": 729840372.05,
+      "euros_par_habitant": 2079.252137539849,
+      "siren": "210600888"
+    },
+    {
+      "com_code": "06088",
+      "com_name": "Nice",
+      "dep_code": "06",
+      "ptot": 351011,
+      "agregat": "Impôts locaux",
+      "montant": 406628234.37,
+      "euros_par_habitant": 1158.4486935452167,
+      "siren": "210600888"
+    },
+    {
+      "com_code": "06088",
+      "com_name": "Nice",
+      "dep_code": "06",
+      "ptot": 351011,
+      "agregat": "Dotation globale de fonctionnement",
+      "montant": 71585030.0,
+      "euros_par_habitant": 203.93956314759367,
+      "siren": "210600888"
+    },
+    {
+      "com_code": "06088",
+      "com_name": "Nice",
+      "dep_code": "06",
+      "ptot": 351011,
+      "agregat": "Subventions aux personnes de droit privé",
+      "montant": 26203934.67,
+      "euros_par_habitant": 74.6527449851999,
+      "siren": "210600888"
+    },
+    {
+      "com_code": "06088",
+      "com_name": "Nice",
+      "dep_code": "06",
+      "ptot": 351011,
+      "agregat": "Encours de dette",
+      "montant": 547123535.6,
+      "euros_par_habitant": 1558.7076632926035,
+      "siren": "210600888"
+    },
+    {
+      "com_code": "34172",
+      "com_name": "Montpellier",
+      "dep_code": "34",
+      "ptot": 305743,
+      "agregat": "Dépenses de fonctionnement",
+      "montant": 313205784.87,
+      "euros_par_habitant": 1024.4086859551976,
+      "siren": "213401722"
+    },
+    {
+      "com_code": "34172",
+      "com_name": "Montpellier",
+      "dep_code": "34",
+      "ptot": 305743,
+      "agregat": "Frais de personnel",
+      "montant": 200730148.44,
+      "euros_par_habitant": 656.5322785476691,
+      "siren": "213401722"
+    },
+    {
+      "com_code": "34172",
+      "com_name": "Montpellier",
+      "dep_code": "34",
+      "ptot": 305743,
+      "agregat": "Achats et charges externes",
+      "montant": 64303204.51,
+      "euros_par_habitant": 210.31783069440672,
+      "siren": "213401722"
+    },
+    {
+      "com_code": "34172",
+      "com_name": "Montpellier",
+      "dep_code": "34",
+      "ptot": 305743,
+      "agregat": "Dépenses totales",
+      "montant": 540724036.48,
+      "euros_par_habitant": 1768.5573716487377,
+      "siren": "213401722"
+    },
+    {
+      "com_code": "34172",
+      "com_name": "Montpellier",
+      "dep_code": "34",
+      "ptot": 305743,
+      "agregat": "Impôts locaux",
+      "montant": 222023131.49,
+      "euros_par_habitant": 726.1756818308187,
+      "siren": "213401722"
+    },
+    {
+      "com_code": "34172",
+      "com_name": "Montpellier",
+      "dep_code": "34",
+      "ptot": 305743,
+      "agregat": "Dotation globale de fonctionnement",
+      "montant": 80028390.0,
+      "euros_par_habitant": 261.75052249765326,
+      "siren": "213401722"
+    },
+    {
+      "com_code": "34172",
+      "com_name": "Montpellier",
+      "dep_code": "34",
+      "ptot": 305743,
+      "agregat": "Subventions aux personnes de droit privé",
+      "montant": 11542352.04,
+      "euros_par_habitant": 37.75181129249075,
+      "siren": "213401722"
+    },
+    {
+      "com_code": "34172",
+      "com_name": "Montpellier",
+      "dep_code": "34",
+      "ptot": 305743,
+      "agregat": "Encours de dette",
+      "montant": 409255608.18,
+      "euros_par_habitant": 1338.5608441730474,
+      "siren": "213401722"
+    },
+    {
+      "com_code": "21231",
+      "com_name": "Dijon",
+      "dep_code": "21",
+      "ptot": 162650,
+      "agregat": "Dépenses de fonctionnement",
+      "montant": 180142252.33,
+      "euros_par_habitant": 1107.5453570857671,
+      "siren": "212102313"
+    },
+    {
+      "com_code": "21231",
+      "com_name": "Dijon",
+      "dep_code": "21",
+      "ptot": 162650,
+      "agregat": "Frais de personnel",
+      "montant": 90571599.29,
+      "euros_par_habitant": 556.8496728558255,
+      "siren": "212102313"
+    },
+    {
+      "com_code": "21231",
+      "com_name": "Dijon",
+      "dep_code": "21",
+      "ptot": 162650,
+      "agregat": "Achats et charges externes",
+      "montant": 47266484.6,
+      "euros_par_habitant": 290.6024260682447,
+      "siren": "212102313"
+    },
+    {
+      "com_code": "21231",
+      "com_name": "Dijon",
+      "dep_code": "21",
+      "ptot": 162650,
+      "agregat": "Dépenses totales",
+      "montant": 250870909.9,
+      "euros_par_habitant": 1542.3972327082693,
+      "siren": "212102313"
+    },
+    {
+      "com_code": "21231",
+      "com_name": "Dijon",
+      "dep_code": "21",
+      "ptot": 162650,
+      "agregat": "Impôts locaux",
+      "montant": 137729764.0,
+      "euros_par_habitant": 846.7861297264064,
+      "siren": "212102313"
+    },
+    {
+      "com_code": "21231",
+      "com_name": "Dijon",
+      "dep_code": "21",
+      "ptot": 162650,
+      "agregat": "Dotation globale de fonctionnement",
+      "montant": 26682212.9,
+      "euros_par_habitant": 164.0468054103904,
+      "siren": "212102313"
+    },
+    {
+      "com_code": "21231",
+      "com_name": "Dijon",
+      "dep_code": "21",
+      "ptot": 162650,
+      "agregat": "Subventions aux personnes de droit privé",
+      "montant": 15155890.05,
+      "euros_par_habitant": 93.18100245926837,
+      "siren": "212102313"
+    },
+    {
+      "com_code": "21231",
+      "com_name": "Dijon",
+      "dep_code": "21",
+      "ptot": 162650,
+      "agregat": "Encours de dette",
+      "montant": 100588392.5,
+      "euros_par_habitant": 618.4346295727021,
+      "siren": "212102313"
+    },
+    {
+      "com_code": "87085",
+      "com_name": "Limoges",
+      "dep_code": "87",
+      "ptot": 131770,
+      "agregat": "Dépenses de fonctionnement",
+      "montant": 168671985.01,
+      "euros_par_habitant": 1280.048455718297,
+      "siren": "218708501"
+    },
+    {
+      "com_code": "87085",
+      "com_name": "Limoges",
+      "dep_code": "87",
+      "ptot": 131770,
+      "agregat": "Frais de personnel",
+      "montant": 109583428.33,
+      "euros_par_habitant": 831.62653358124,
+      "siren": "218708501"
+    },
+    {
+      "com_code": "87085",
+      "com_name": "Limoges",
+      "dep_code": "87",
+      "ptot": 131770,
+      "agregat": "Achats et charges externes",
+      "montant": 30309669.36,
+      "euros_par_habitant": 230.01949882370798,
+      "siren": "218708501"
+    },
+    {
+      "com_code": "87085",
+      "com_name": "Limoges",
+      "dep_code": "87",
+      "ptot": 131770,
+      "agregat": "Dépenses totales",
+      "montant": 225938660.38,
+      "euros_par_habitant": 1714.6441555741064,
+      "siren": "218708501"
+    },
+    {
+      "com_code": "87085",
+      "com_name": "Limoges",
+      "dep_code": "87",
+      "ptot": 131770,
+      "agregat": "Impôts locaux",
+      "montant": 131490697.92,
+      "euros_par_habitant": 997.8803818775139,
+      "siren": "218708501"
+    },
+    {
+      "com_code": "87085",
+      "com_name": "Limoges",
+      "dep_code": "87",
+      "ptot": 131770,
+      "agregat": "Dotation globale de fonctionnement",
+      "montant": 27684401.36,
+      "euros_par_habitant": 210.09639037717236,
+      "siren": "218708501"
+    },
+    {
+      "com_code": "87085",
+      "com_name": "Limoges",
+      "dep_code": "87",
+      "ptot": 131770,
+      "agregat": "Subventions aux personnes de droit privé",
+      "montant": 4179406.44,
+      "euros_par_habitant": 31.717435228048874,
+      "siren": "218708501"
+    },
+    {
+      "com_code": "87085",
+      "com_name": "Limoges",
+      "dep_code": "87",
+      "ptot": 131770,
+      "agregat": "Encours de dette",
+      "montant": 110972331.01,
+      "euros_par_habitant": 842.16688935266,
+      "siren": "218708501"
+    }
+  ]
+}

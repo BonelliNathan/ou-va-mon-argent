@@ -1,0 +1,99 @@
+{
+  "meta": {
+    "source": "API Recherche d'entreprises",
+    "url": "https://recherche-entreprises.api.gouv.fr/search",
+    "fetched_at": "2026-12-03T05:58:15-05:00",
+    "fiabilite": "partiel",
+    "note": "RBE (bénéficiaires effectifs) non ouvert librement."
+  },
+  "results": [
+    {
+      "siret": "42498265000014",
+      "siren": "424982650",
+      "nom": "SCC FRANCE (SCC. SCC DIRECT. SCC EXCHANGE. SCC STORE)",
+      "tranche_effectif": "51",
+      "nature_juridique": "5710",
+      "ok": true
+    },
+    {
+      "siret": "44239544800057",
+      "siren": "442395448",
+      "nom": "TOTALENERGIES ELECTRICITE ET GAZ FRANCE",
+      "tranche_effectif": "41",
+      "nature_juridique": "5599",
+      "ok": true
+    },
+    {
+      "siret": "54210765111620",
+      "siren": "542107651",
+      "nom": "ENGIE",
+      "tranche_effectif": "51",
+      "nature_juridique": "5599",
+      "ok": true
+    },
+    {
+      "siret": "55208131766522",
+      "siren": "552081317",
+      "nom": "ELECTRICITE DE FRANCE (EDF)",
+      "tranche_effectif": "53",
+      "nature_juridique": "5599",
+      "ok": true
+    },
+    {
+      "siret": "50294147900011",
+      "siren": "502941479",
+      "nom": "GAZ DE BORDEAUX (GDB)",
+      "tranche_effectif": "22",
+      "nature_juridique": "5710",
+      "ok": true
+    },
+    {
+      "siret": "81862078300055",
+      "siren": "818620783",
+      "ok": false,
+      "error": "HTTP Error 429: Too Many Requests"
+    },
+    {
+      "siret": "78974076800047",
+      "siren": "789740768",
+      "nom": "VOLTERRES (VOLTERRES)",
+      "tranche_effectif": "12",
+      "nature_juridique": "5710",
+      "ok": true
+    },
+    {
+      "siret": "43408539500441",
+      "siren": "434085395",
+      "nom": "SPIE CITYNETWORKS",
+      "tranche_effectif": "51",
+      "nature_juridique": "5710",
+      "ok": true
+    },
+    {
+      "siret": "53060966800047",
+      "siren": "530609668",
+      "ok": false,
+      "error": "HTTP Error 429: Too Many Requests"
+    },
+    {
+      "siret": "47814756400304",
+      "siren": "478147564",
+      "nom": "NOMIOS",
+      "tranche_effectif": "32",
+      "nature_juridique": "5710",
+      "ok": true
+    },
+    {
+      "siret": "47976684200724",
+      "siren": "479766842",
+      "ok": false,
+      "error": "HTTP Error 429: Too Many Requests"
+    },
+    {
+      "siret": "38247395700191",
+      "siren": "382473957",
+      "ok": false,
+      "error": "HTTP Error 429: Too Many Requests"
+    }
+  ]
+}

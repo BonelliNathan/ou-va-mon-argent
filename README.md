@@ -24,6 +24,17 @@ Autres fichiers :
 
 Aucun outil ni réseau nécessaire : double-cliquer sur `index.html` (les données sont recopiées dans la page, elle s'ouvre en `file://`). Survoler une barre affiche une explication.
 
+## Connecteurs (pas d'IA en live)
+
+```bash
+python3 -m connectors list
+python3 -m connectors ofgl --since 2024
+python3 -m connectors all --since 2024
+python3 api/serve.py   # http://127.0.0.1:8765/ lecture seule
+```
+
+Détail : `connectors/README.md`. Journal de challenge : `docs/challenge-voix-haute.md`.
+
 ## Mettre à jour
 
 ```bash

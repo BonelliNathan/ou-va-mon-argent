@@ -93,6 +93,66 @@ function stack(items, total){
   draw();
 })();
 
+
+// Communes
+(function(){
+  const C = D.communes; if(!C) return;
+  const el = document.getElementById('tab-communes');
+  const F = C.france;
+  let h = '<div class="card"><h2>' + esc(C.titre) + '</h2><p class="lead">France entière : ' + fr(F.n_communes,0) + ' communes — fonctionnement ' + fr(F.dep_fonctionnement_md,1) + ' Md€, dont personnel ' + fr(F.frais_personnel_md,1) + ' Md€ et achats ' + fr(F.achats_md,1) + ' Md€.</p>' + badges(C);
+  h += '<div class="grid3">';
+  h += '<div class="kpi"' + tipAttr('Personnel', 'Frais de personnel des communes (agrégat OFGL, proche du chapitre 012).') + '><div class="n">' + fr(F.frais_personnel_md,1) + ' Md€</div><div class="t">Frais de personnel 2024</div></div>';
+  h += '<div class="kpi"' + tipAttr('Fonctionnement', 'Dépenses de fonctionnement consolidées.') + '><div class="n">' + fr(F.dep_fonctionnement_md,1) + ' Md€</div><div class="t">Dépenses de fonctionnement</div></div>';
+  h += '<div class="kpi"' + tipAttr('Paris subventions', C.paris_subventions_2024.info) + '><div class="n">' + fr(C.paris_subventions_2024.montant_vote_m,0) + ' M€</div><div class="t">Subventions votées à Paris (' + fr(C.paris_subventions_2024.n,0) + ' dossiers)</div>' + badges(C.paris_subventions_2024) + '</div>';
+  h += '</div><p class="note">' + esc(C.note) + '</p></div>';
+  h += '<div class="card"><h2>Comparer des villes (€/hab)</h2><p class="lead">Survolez une barre. Écart personnel : Paris ' + fr(C.echantillon[0].personnel_eur_hab,0) + ' €/hab vs Dijon selon l\'échantillon.</p>';
+  const items = C.echantillon.map(c => ({label: c.nom, v: c.personnel_eur_hab, tip: c.info + ' Fonctionnement ' + fr(c.dep_fonctionnement,1) + ' M€ ; personnel ' + fr(c.frais_personnel,1) + ' M€ ; achats ' + fr(c.achats,1) + ' M€.'}));
+  h += bars(items, {dec:0});
+  h += '<h3>Recherche dans l\'échantillon</h3><input id="com-q" placeholder="Nom de commune…" style="width:100%;max-width:320px;padding:8px;border:1px solid var(--line);border-radius:8px;font:inherit">';
+  h += '<div style="max-height:420px;overflow:auto;margin-top:10px"><table id="ctab"><thead><tr><th>Commune</th><th>Pop.</th><th>Fonct. M€</th><th>Personnel M€</th><th>€/hab pers.</th><th>Achats M€</th><th>Subv. M€</th></tr></thead><tbody></tbody></table></div></div>';
+  el.innerHTML = h;
+  function draw(q){
+    const qq=(q||'').toLowerCase();
+    const rows=C.echantillon.filter(c => !qq || c.nom.toLowerCase().includes(qq));
+    el.querySelector('#ctab tbody').innerHTML = rows.map(c => '<tr' + tipAttr(c.nom,c.info) + '><td>'+esc(c.nom)+'</td><td>'+fr(c.population,0)+'</td><td>'+fr(c.dep_fonctionnement,1)+'</td><td>'+fr(c.frais_personnel,1)+'</td><td>'+fr(c.personnel_eur_hab,0)+'</td><td>'+fr(c.achats,1)+'</td><td>'+fr(c.subventions,1)+'</td></tr>').join('');
+  }
+  draw('');
+  el.querySelector('#com-q').oninput = e => draw(e.target.value);
+})();
+
+// Marchés
+(function(){
+  const M = D.marches; if(!M) return;
+  const el = document.getElementById('tab-marches');
+  let h = '<div class="card"><h2>' + esc(M.titre) + '</h2><p class="lead">Échantillon : ' + fr(M.n_marches,0) + ' marchés. ' + esc(M.limites) + '</p>' + badges(M);
+  h += '<div class="grid3">';
+  h += '<div class="kpi"' + tipAttr('Une seule offre', 'Part des marchés de l\'échantillon avec offresRecues = 1.') + '><div class="n">' + fr(M.single_bid_pct,1) + ' %</div><div class="t">Marchés à offre unique</div></div>';
+  h += '<div class="kpi"' + tipAttr('Sans publicité', 'Procédure « sans publicité ni mise en concurrence préalable ».') + '><div class="n">' + fr(M.sans_concurrence_pct,1) + ' %</div><div class="t">Sans publicité ni concurrence</div></div>';
+  h += '<div class="kpi"' + tipAttr('Stock national', M.national_colmo.source) + '><div class="n">' + fr(M.national_colmo.nb_marches/1e6,2) + ' M</div><div class="t">Marchés dans la base consolidée (Colmo)</div></div></div>';
+  h += '<h3>Procédures (échantillon)</h3>' + bars(M.procedures.map(p => ({label:p.procedure, v:p.n, tip:p.n + ' marchés'})), {dec:0});
+  h += '<h3>Plus gros titulaires de l\'échantillon</h3>' + bars(M.top_titulaires.map(t => ({label:t.nom, v:t.montant_m, tip:t.n + ' marchés ; SIRET ' + t.siret})), {dec:1});
+  h += '</div><div class="card"><h2>' + esc(M.chaise.titre) + '</h2><ul style="margin:0;padding-left:18px">';
+  M.chaise.points.forEach(pt => { h += '<li style="margin:6px 0">' + esc(pt) + '</li>'; });
+  h += '</ul><p class="note">Sources : ' + M.chaise.sources.map(esc).join(' · ') + '</p></div>';
+  el.innerHTML = h;
+})();
+
+// Salaires
+(function(){
+  const S = D.salaires; if(!S) return;
+  const el = document.getElementById('tab-salaires');
+  let h = '<div class="card"><h2>' + esc(S.titre) + '</h2>';
+  h += '<div class="grid3"><div class="kpi"' + tipAttr('Point d\'indice', S.point_indice.info) + '><div class="n">' + fr(S.point_indice.point_mensuel,4) + ' €</div><div class="t">Point d\'indice mensuel depuis ' + esc(S.point_indice.date_effet) + '</div>' + badges(S.point_indice) + '</div>';
+  h += '<div class="kpi"' + tipAttr('Rouen art. 37', S.art37.info) + '><div class="n">' + fr(S.art37.rouen_2025.somme_10_plus_hautes_brut/1000,0) + ' k€</div><div class="t">Somme des 10 plus hautes rémunérations — Rouen 2025</div></div>';
+  h += '<div class="kpi"' + tipAttr('MESR', 'Publication art. 37 du ministère.') + '><div class="n">' + fr(S.art37.mesr_2025.somme_10/1e6,2) + ' M€</div><div class="t">Somme des 10 plus hautes — MESR 2025</div></div></div>';
+  h += '<p class="note">' + esc(S.art37.info) + ' Exemple Rouen : 1er = ' + fr(S.art37.rouen_2025.rang1_brut,0) + ' € brut.</p></div>';
+  h += '<div class="card"><h2>Plafonds d\'indemnités des maires et adjoints</h2><p class="lead">' + esc(S.indemnites_elus.info) + '</p>' + badges(S.indemnites_elus);
+  h += bars(S.indemnites_elus.lignes.map(l => ({label:l.strate, v:l.maire, tip:'Maire max. ' + fr(l.maire,0) + ' €/mois ; adjoint max. ' + fr(l.adjoint,0) + ' €/mois.'})), {dec:0});
+  h += '</div><div class="card"><h2>HATVP</h2><p class="lead">' + fr(S.hatvp.n_declarations,0) + ' déclarations listées. ' + esc(S.hatvp.info) + '</p>' + badges(S.hatvp) + '</div>';
+  el.innerHTML = h;
+})();
+
+
 // Onglets, infobulle, pied de page
 document.querySelectorAll('#nav button').forEach(b => b.onclick = () => {
   document.querySelectorAll('#nav button').forEach(x => x.classList.toggle('on', x === b));

@@ -1,0 +1,274 @@
+{
+  "year": 2024,
+  "fetched_at": "2026-12-03T05:58:41-05:00",
+  "data": {
+    "total_count": 53,
+    "results": [
+      {
+        "agregat": "Achats et charges externes",
+        "n": 34932,
+        "tot": 23171670379.26
+      },
+      {
+        "agregat": "Annuité de la dette",
+        "n": 34932,
+        "tot": 8858834673.619999
+      },
+      {
+        "agregat": "Autres dotations de fonctionnement",
+        "n": 34695,
+        "tot": 438531102.49
+      },
+      {
+        "agregat": "Autres dotations et subventions",
+        "n": 34932,
+        "tot": 7901292521.95
+      },
+      {
+        "agregat": "Autres dépenses d'investissement",
+        "n": 34932,
+        "tot": 1018750114.0799999
+      },
+      {
+        "agregat": "Autres dépenses de fonctionnement",
+        "n": 34932,
+        "tot": 3314812699.23
+      },
+      {
+        "agregat": "Autres impôts et taxes",
+        "n": 34060,
+        "tot": 9816092673.36
+      },
+      {
+        "agregat": "Autres recettes d'investissement",
+        "n": 34932,
+        "tot": 2522491284.56
+      },
+      {
+        "agregat": "Autres recettes de fonctionnement",
+        "n": 34932,
+        "tot": 4771237140.610001
+      },
+      {
+        "agregat": "Capacité ou besoin de financement",
+        "n": 34932,
+        "tot": -2605771144.9500003
+      },
+      {
+        "agregat": "Charges financières",
+        "n": 34932,
+        "tot": 1851020709.15
+      },
+      {
+        "agregat": "Concours de l'Etat",
+        "n": 34932,
+        "tot": 16239080815.39
+      },
+      {
+        "agregat": "Crédits de trésorerie",
+        "n": 34932,
+        "tot": 1299288228.65
+      },
+      {
+        "agregat": "Dotation globale de fonctionnement",
+        "n": 34497,
+        "tot": 12449988086.47
+      },
+      {
+        "agregat": "Dépenses d'intervention",
+        "n": 34932,
+        "tot": 11338826698.77
+      },
+      {
+        "agregat": "Dépenses d'investissement",
+        "n": 34932,
+        "tot": 38163761989.0
+      },
+      {
+        "agregat": "Dépenses d'investissement hors remb",
+        "n": 34932,
+        "tot": 31155948024.53
+      },
+      {
+        "agregat": "Dépenses d'équipement",
+        "n": 34932,
+        "tot": 28538595232.87
+      },
+      {
+        "agregat": "Dépenses de fonctionnement",
+        "n": 34932,
+        "tot": 85007104817.61
+      },
+      {
+        "agregat": "Dépenses totales",
+        "n": 34932,
+        "tot": 123170866806.61
+      },
+      {
+        "agregat": "Dépenses totales hors remb",
+        "n": 34932,
+        "tot": 116163052842.14
+      },
+      {
+        "agregat": "Dépôts au Trésor",
+        "n": 34932,
+        "tot": 28826933936.39
+      },
+      {
+        "agregat": "Emprunts hors GAD",
+        "n": 34932,
+        "tot": 7894056412.04
+      },
+      {
+        "agregat": "Encours de dette",
+        "n": 34932,
+        "tot": 72015046446.12
+      },
+      {
+        "agregat": "Encours de dette - Dettes bancaires et assimilées",
+        "n": 30490,
+        "tot": 68551927349.49
+      },
+      {
+        "agregat": "Encours de dette - Dépôts et cautionnements reçus",
+        "n": 27098,
+        "tot": 145857923.26
+      },
+      {
+        "agregat": "Epargne brute",
+        "n": 34932,
+        "tot": 14887521462.1
+      },
+      {
+        "agregat": "Epargne de gestion",
+        "n": 34932,
+        "tot": 16535544690.480001
+      },
+      {
+        "agregat": "Epargne nette",
+        "n": 34932,
+        "tot": 7879707497.630001
+      },
+      {
+        "agregat": "FCTVA",
+        "n": 34932,
+        "tot": 3238871610.97
+      },
+      {
+        "agregat": "Fiscalité reversée",
+        "n": 32957,
+        "tot": 10939325460.33
+      },
+      {
+        "agregat": "Flux net de dette",
+        "n": 34932,
+        "tot": 886242447.57
+      },
+      {
+        "agregat": "Fonds de roulement",
+        "n": 34932,
+        "tot": 30124794571.59
+      },
+      {
+        "agregat": "Fonds de soutien aux emprunts à risque",
+        "n": 87,
+        "tot": 176274248.79
+      },
+      {
+        "agregat": "Frais de personnel",
+        "n": 34932,
+        "tot": 45330774331.2
+      },
+      {
+        "agregat": "Impôts et taxes",
+        "n": 34932,
+        "tot": 64610581585.72
+      },
+      {
+        "agregat": "Impôts locaux",
+        "n": 34931,
+        "tot": 54794488912.36
+      },
+      {
+        "agregat": "Produit des cessions d'immobilisations",
+        "n": 34932,
+        "tot": 1665535416.89
+      },
+      {
+        "agregat": "Péréquations et compensations fiscales",
+        "n": 34845,
+        "tot": 3350561626.43
+      },
+      {
+        "agregat": "Recettes d'investissement",
+        "n": 34932,
+        "tot": 21556711829.52
+      },
+      {
+        "agregat": "Recettes d'investissement hors emprunts",
+        "n": 34932,
+        "tot": 13662655417.48
+      },
+      {
+        "agregat": "Recettes de fonctionnement",
+        "n": 34932,
+        "tot": 99894626279.71
+      },
+      {
+        "agregat": "Recettes totales",
+        "n": 34932,
+        "tot": 121451338109.23
+      },
+      {
+        "agregat": "Recettes totales hors emprunts",
+        "n": 34932,
+        "tot": 113557281697.19
+      },
+      {
+        "agregat": "Remboursements d'emprunts hors GAD",
+        "n": 34932,
+        "tot": 7007813964.47
+      },
+      {
+        "agregat": "Subventions aux personnes de droit privé",
+        "n": 32618,
+        "tot": 3281527076.86
+      },
+      {
+        "agregat": "Subventions d'équipement versées",
+        "n": 34932,
+        "tot": 1598602677.58
+      },
+      {
+        "agregat": "Subventions reçues et participations",
+        "n": 34932,
+        "tot": 4531468625.440001
+      },
+      {
+        "agregat": "TVA",
+        "n": 4171,
+        "tot": 1422577235.94
+      },
+      {
+        "agregat": "Taxe d'enlévement des ordures ménagères",
+        "n": 654,
+        "tot": 559585843.31
+      },
+      {
+        "agregat": "Variation du fonds de roulement",
+        "n": 34932,
+        "tot": -1719528697.3799992
+      },
+      {
+        "agregat": "Ventes de biens et services",
+        "n": 34932,
+        "tot": 9742258112.55
+      },
+      {
+        "agregat": "Versement transport",
+        "n": 55,
+        "tot": 7159318.72
+      }
+    ]
+  }
+}

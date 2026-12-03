@@ -30,6 +30,7 @@ ETAPES = [
 ]
 
 JOURNAL = [
+    ("2026-12-03", "Grain local : communes OFGL/CIC, DECP échantillon, salaires, connecteurs 8 OK/2 KO, onglets UI, challenge voix haute."),
     ("2026-12-02 matin", "Page de cadrage et inventaire des postes de dépense rédigés (hors dépôt, sur la page Canvas)."),
     ("2026-12-02 10:31", "Premier site statique : catalogue de 58 sources, cas de l'aide à la Chine, couverture et trous. Création du dépôt GitHub refusée par le jeton (LISEZMOI-push.md)."),
     ("2026-12-02 11:00", "Recensement de toutes les aides et transferts vers l'étranger : 30 sources ajoutées (OCDE DAC1, DAC3A, AFD, dette, Ukraine, organisations internationales, climat, zone franc). Tableau par pays dans data/aide-par-pays.json. index.html devient une vue graphique ; docs/sources.md fusionné dans SOURCES.md."),

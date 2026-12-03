@@ -1,0 +1,13 @@
+{
+  "meta": {
+    "source": "OFGL",
+    "annee": 2024,
+    "fetched_at": "2026-12-03T06:00:43-05:00",
+    "fiabilite": "vérifié",
+    "url": "https://data.ofgl.fr/api/explore/v2.1/catalog/datasets/ofgl-base-communes-consolidee/records"
+  },
+  "depenses_fonctionnement": 85007104817.61,
+  "frais_personnel": 45330774331.2,
+  "achats_charges_ext": 23171670379.26,
+  "n_communes": 34932
+}

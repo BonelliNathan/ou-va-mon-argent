@@ -1,3 +1,7 @@
 .DS_Store
 *.pyc
 __pycache__/
+
+# DECP mensuels lourds (re-télécharger via python -m connectors decp)
+data/raw/decp/decp-20*.json
+

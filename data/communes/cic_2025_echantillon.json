@@ -1,0 +1,101 @@
+{
+  "meta": {
+    "source": "DGFiP CIC 2025",
+    "url": "https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets/comptes-individuels-des-communes-fichier-global-2025/records",
+    "fetched_at": "2026-12-03T06:02:23-05:00",
+    "fiabilite": "vérifié",
+    "note": "perso/achat/charge en K€; fperso en €/hab. Croiser avec OFGL."
+  },
+  "communes": [
+    {
+      "nom": "LYON",
+      "dep": "069",
+      "population": 526912,
+      "personnel_k€": 406895.12,
+      "achats_k€": 137720.74,
+      "charges_k€": 747211.97,
+      "personnel_eur_hab": 772.23,
+      "personnel_moyenne_strate": 798.12
+    },
+    {
+      "nom": "MARSEILLE",
+      "dep": "013",
+      "population": 883466,
+      "personnel_k€": 806918.15,
+      "achats_k€": 289302.02,
+      "charges_k€": 1434716.9,
+      "personnel_eur_hab": 913.36,
+      "personnel_moyenne_strate": 798.12
+    },
+    {
+      "nom": "TOULOUSE",
+      "dep": "031",
+      "population": 516735,
+      "personnel_k€": 388233.81,
+      "achats_k€": 136670.38,
+      "charges_k€": 667679.95,
+      "personnel_eur_hab": 751.32,
+      "personnel_moyenne_strate": 798.12
+    },
+    {
+      "nom": "NANTES",
+      "dep": "044",
+      "population": 329809,
+      "personnel_k€": 241271.49,
+      "achats_k€": 103451.77,
+      "charges_k€": 478541.66,
+      "personnel_eur_hab": 731.55,
+      "personnel_moyenne_strate": 798.12
+    },
+    {
+      "nom": "BORDEAUX",
+      "dep": "033",
+      "population": 268822,
+      "personnel_k€": 183054.74,
+      "achats_k€": 85695.73,
+      "charges_k€": 403303.98,
+      "personnel_eur_hab": 680.95,
+      "personnel_moyenne_strate": 798.12
+    },
+    {
+      "nom": "LILLE",
+      "dep": "059",
+      "population": 240523,
+      "personnel_k€": 244447.52,
+      "achats_k€": 79676.17,
+      "charges_k€": 402945.18,
+      "personnel_eur_hab": 1016.32,
+      "personnel_moyenne_strate": 798.12
+    },
+    {
+      "nom": "DIJON",
+      "dep": "021",
+      "population": 163169,
+      "personnel_k€": 92240.9,
+      "achats_k€": 48103.79,
+      "charges_k€": 196944.73,
+      "personnel_eur_hab": 565.31,
+      "personnel_moyenne_strate": 798.12
+    },
+    {
+      "nom": "RENNES",
+      "dep": "035",
+      "population": 231985,
+      "personnel_k€": 191880.07,
+      "achats_k€": 51035.17,
+      "charges_k€": 343482.78,
+      "personnel_eur_hab": 827.12,
+      "personnel_moyenne_strate": 798.12
+    },
+    {
+      "nom": "NICE",
+      "dep": "006",
+      "population": 356603,
+      "personnel_k€": 311001.43,
+      "achats_k€": 140719.89,
+      "charges_k€": 651521.18,
+      "personnel_eur_hab": 872.12,
+      "personnel_moyenne_strate": 798.12
+    }
+  ]
+}
