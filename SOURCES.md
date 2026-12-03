@@ -2022,3 +2022,23 @@ Total sources.json : **102** (+5). Ids : ofgl-communes-44, nantes-marches-2022-2
 - **Israël** : absent de DAC2A France (SDMX `FRA.ISR` → 404 NoRecordsFound). **Territoires palestiniens (PSE)** : présents ; humanitaire en hausse 2023–2024.
 - Lancer : `cd app && npm install && npm run dev` (http://localhost:5173). Build : `npm run build`.
 - Modes UI : **Simple** (graphiques + drill-down) | **Détaillé** (tables + fiabilité + pointeurs connecteurs).
+
+## Boucle 3 (3 déc. 2026, 09:23–11:15 Bogotá) — sources ajoutées
+
+Connecteurs : `python3 -m connectors check` (tests en direct), `--since AAAA|AAAA-MM-JJ|auto` partout, cache + retries dans `connectors/base.py`.
+
+| Source | Connecteur | Fiabilité | Chiffre clé |
+|---|---|---|---|
+| [DECP consolidées (schéma 2022) via data.economie.gouv.fr — agrégations serveur](https://data.economie.gouv.fr/explore/dataset/decp-2022-marches-valides/) | data/marches/decp_*_2025.* | vérifié | Offre unique 2025 : Réseau des acheteurs hospitaliers 72,4 % (2 266 marchés), Marseille 70,3 % (2 163), Paris 26,9 % (2 353). 46,4 % des marchés à prix « Unitaire » (prix non publiés). |
+| [DECP v3 (arrêté 2019) — marchés valides, data.economie.gouv.fr](https://data.economie.gouv.fr/explore/dataset/decp-v3-marches-valides/) | data/marches/ugap_* | vérifié | UGAP, DECP 2024 : 476 marchés, 24,45 Md€ déclarés (plafonds d'accords-cadres). |
+| [Marchés publics conclus recensés sur la plateforme des achats de l'État (PLACE)](https://data.economie.gouv.fr/explore/dataset/marches-publics-conclus-recenses-sur-la-plateforme-des-achats-de-letat-/) | data/marches/place_etat_* | vérifié | Part PME 26,8 % (2013), 26,9 % (2014) ; champ vide ensuite. |
+| [OECP / DAJ — observatoire économique de la commande publique (page)](https://www.economie.gouv.fr/daj/observatoire-economique-commande-publique) | — | non vérifié | Rapports PDF de recensement. HTTP 403 depuis la box. |
+| [UGAP — site et catalogue](https://www.ugap.fr/) | — | non vérifié | Catalogue, prix : non ouverts (CADA : secret des affaires). TLS EOF depuis la box. |
+| [OFGL — frais de personnel de toutes les communes (export complet)](https://data.ofgl.fr/explore/dataset/ofgl-base-communes-consolidee/) | data/communes/frais_personnel_* | vérifié | Masse salariale communale 2024 : 45,33 Md€ ; Nantes 715,6 €/hab ; Creuse médiane 365 €/hab. |
+| [OCDE DAC2A — APD France par receveur, 2015–2024, toutes mesures](https://sdmx.oecd.org/public/rest/data/OECD.DCD.FSD,DSD_DAC2@DF_DAC2A,1.7/FRA..206.USD.V) | data/international/apd_* | vérifié | Commission européenne 1 279 → 3 535 M USD (2015→2024) ; UNRWA 36 M USD (2024) ; FED 287 M USD (2024). |
+| [Base de données publique des médicaments — prix des présentations remboursables](https://base-donnees-publique.medicaments.gouv.fr/telechargement) | data/sante/medicaments_prix* | vérifié | Prix le plus élevé : Amvuttra 25 mg, 66 596,25 €. |
+| [Sénat — note de présentation PLF 2026, mission Action extérieure de l'État](https://www.senat.fr/fileadmin/cru-1762483659/Commissions/Finances/2025-2026/PLF_2026/NP/AEE_NP_PLF_2026.pdf) | data/international/fep_ukraine.json | vérifié | FEP (MEAE, non létal) 104,1 M€ en 2026 ; volet létal porté par le ministère des Armées (non chiffré). |
+| [Assemblée nationale — avis affaires étrangères PLF 2026 (l17b1990)](https://www.assemblee-nationale.fr/dyn/17/rapports/cion_afetr/l17b1990-ti_rapport-avis.pdf) | data/international/fep_ukraine.json | vérifié | FEP MEAE : −40 M€ entre LFI 2024 et 2025. |
+| [Flux France↔UE 2024 (La Note, citant jaune PLF 2026 et fichier Commission)](https://lanote.net/articles/france-budget-ue) | data/international/ue_flux_france.json | partiel | France 2024 : PSR-UE 22,3 Md€ ; solde net comptable −7,9 Md€. |
+
+Replis sans contournement : `ugap` (site TLS EOF) → DECP UGAP-acheteur ; `oecp` (403) → PLACE État. Voir `docs/challenge-voix-haute.md`.
