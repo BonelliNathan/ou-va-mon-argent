@@ -26,3 +26,20 @@ class T(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestComparatif(unittest.TestCase):
+    D = json.loads((Path(__file__).resolve().parents[1] / "data/prix_unitaires/comparatif_mobilier.json").read_text(encoding="utf-8"))
+
+    def test_ttc_coherent(self):
+        for r in self.D["lignes"]:
+            self.assertGreaterEqual(r["prix_ttc"], r["prix_ht"], r)
+            self.assertAlmostEqual(r["prix_ttc"] / r["prix_ht"], 1.2, delta=0.01, msg=r)
+
+    def test_aucun_groupe_marque_comparable(self):
+        self.assertTrue(all(not g["comparable"] for g in self.D["groupes"].values()))
+
+    def test_panier_luitre(self):
+        o = self.D["paniers"][0]["offres_total_ht"]
+        self.assertEqual(min(o, key=o.get), "MENON BURO")
+        self.assertAlmostEqual(max(o.values()) / min(o.values()), 1.58, delta=0.01)
