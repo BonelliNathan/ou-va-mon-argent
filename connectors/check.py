@@ -68,6 +68,7 @@ CHECKS: dict[str, tuple[str, Callable[[bytes], str | None], bool]] = {
     "medicaments_prix": ("https://base-donnees-publique.medicaments.gouv.fr/download/file/CIS_CIP_bdpm.txt", _min_bytes(1_000_000), True),
     "decp_ods": (f"{ODS_DEC}/decp-2022-marches-valides/records?limit=1", _json_has("results"), True),
     "decp_pourquoi_unique": (f"{ODS_DEC}/decp-2022-marches-valides/records?limit=1&where=offresrecues%3D%271%27", _json_has("results"), True),
+    "sirene_bulk": ("https://www.data.gouv.fr/api/1/datasets/base-sirene-des-entreprises-et-de-leurs-etablissements-siren-siret/", _json_has("resources"), True),
     # Sources historiquement KO : vérifiées pour mémoire, n'échouent pas le check global.
     "ugap": ("https://www.ugap.fr/", _min_bytes(1000), False),
     "oecp": ("https://www.economie.gouv.fr/daj/observatoire-economique-commande-publique", _min_bytes(1000), False),
