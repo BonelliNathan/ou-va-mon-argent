@@ -1,0 +1,113 @@
+{
+  "meta": {
+    "titre": "Contribution française à l'Ukraine PAR LE CANAL EUROPÉEN (hors aide bilatérale)",
+    "extrait_le": "2026-12-03T09:56:16-05:00",
+    "unite": "voir chaque ligne",
+    "fiabilite": "vérifié (4 documents officiels lus en PDF : Jaune PLF 2027, Sénat n°736 et n°12, Cour des comptes via extrait)",
+    "avertissement": "Aucun document budgétaire ne ventile la part du PSR-UE affectée à l'Ukraine (cf. amendement d'appel Sénat I-2982, PLF 2027). Les montants ci-dessous sont soit des chiffres publiés par l'administration/le Sénat/la Cour, soit des quote-parts calculées signalées 'estimation'. NE PAS les additionner : coûts, garanties (risque) et prêts ne sont pas de même nature."
+  },
+  "flux": [
+    {
+      "id": "facilite_ukraine_dons",
+      "libelle": "Facilité Ukraine — dons (17 Md€ sur 2024-2027)",
+      "nature": "coût budgétaire (via PSR-UE)",
+      "montant_france_md_eur": 2.9,
+      "periode": "2024-2027",
+      "deja_constate_fin_2025_md_eur": 1.1,
+      "statut": "publié (Sénat, quote-part de la France dans les 17 Md€ ≈ 17 %)",
+      "source": "https://www.senat.fr/rap/l25-736-233/l25-736-2331.pdf",
+      "citation": "« le coût pour la France de la « facilité Ukraine » est de 2,9 milliards d'euros sur 2024-2027 (sa quote-part dans les 17 milliards d'aides non-remboursables). À fin 2025, l'impact sur le PSR-UE […] est de 1,1 milliard d'euros »"
+    },
+    {
+      "id": "facilite_ukraine_prets",
+      "libelle": "Facilité Ukraine — prêts (33 Md€) garantis par la marge sous plafond",
+      "nature": "garantie (risque), pas un coût tant qu'il n'y a pas de défaut",
+      "montant_france_md_eur": 5.6,
+      "statut": "estimation Cour des comptes en cas de défaut de l'Ukraine (quote-part moyenne 16,9 %)",
+      "source": "https://www.senat.fr/rap/l25-736-233/l25-736-2331.pdf",
+      "citation": "« auxquels il faudrait rajouter 5,6 milliards d'euros en cas de défaut de l'Ukraine »"
+    },
+    {
+      "id": "amf_plus_interets",
+      "libelle": "AMF+ (18 Md€, 2023) — intérêts pris en charge par le budget",
+      "nature": "coût budgétaire annuel",
+      "montant_france_meur": {
+        "2024": 97.1,
+        "2025": 93.1
+      },
+      "projection": "≈ 100 M€/an les années suivantes",
+      "source": "https://www.senat.fr/rap/l25-736-233/l25-736-2331.pdf",
+      "statut": "publié (Sénat)"
+    },
+    {
+      "id": "amf_exceptionnelle_garantie",
+      "libelle": "AMF exceptionnelle (6 Md€, 2022) — garantie bilatérale des États",
+      "nature": "garantie",
+      "plafond_legal_meur": 1006,
+      "quote_part_effective_accord_meur": 638.7,
+      "source": "https://www.senat.fr/rap/r25-012/r25-0121.pdf",
+      "statut": "publié (Sénat, art. 149 LFI 2023 ; accord de garantie du 23/01/2023)"
+    },
+    {
+      "id": "exposition_max_prets",
+      "libelle": "Exposition maximale de la France aux prêts UE (33 + 18 = 51 Md€), défaut intégral",
+      "nature": "scénario catastrophe",
+      "montant_france_md_eur": 8.7,
+      "lissage": "≈ 340 M€/an pendant 25 ans (prêts 35 ans, grâce 10 ans)",
+      "statut": "calcul du Sénat avec clé de 17 %",
+      "source": "https://www.senat.fr/rap/r25-012/r25-0121.pdf"
+    },
+    {
+      "id": "fep",
+      "libelle": "Facilité européenne pour la paix — part Affaires étrangères",
+      "nature": "coût budgétaire (hors budget UE)",
+      "montant_france_meur": {
+        "2025": 104.1,
+        "2026_plf": 104.1
+      },
+      "ue_total_ukraine_md_eur": 11.1,
+      "statut": "publié (Sénat PLF 2026 ; Jaune 2027 pour le total UE)",
+      "note": "Part Armées (létal) non publiée. Les 11,1 Md€ sont des mesures décidées pour l'Ukraine par l'ensemble de l'UE, pas la contribution française.",
+      "source": "https://www.assemblee-nationale.fr/dyn/contenu/visualisation/1129751/file/13-Jaune%202027%20-%20Relations%20financi%C3%A8res%20avec%20l%27Union%20europ%C3%A9enne.pdf",
+      "fichier": "data/international/fep_ukraine.json"
+    },
+    {
+      "id": "era_avoirs_gels",
+      "libelle": "Prêt ERA / AMF 'avoirs gelés' (18,1 Md€ versés en 2025)",
+      "nature": "prêt remboursé par les revenus d'aubaine des avoirs russes immobilisés (Euroclear), garanti par la marge sous plafond",
+      "montant_france": "non chiffré — pas de dépense française directe ; risque résiduel via le PSR-UE",
+      "revenus_aubaine_md_eur": {
+        "juillet_2024_FEP": 1.4,
+        "avril_2025_FEP": 1.9,
+        "aout_2025": 1.6,
+        "mars_2026": 1.4
+      },
+      "repartition": "2024 : 90 % FEP / 10 % Facilité Ukraine ; depuis le 2e semestre 2025 : 5 % FEP / 95 % remboursement ERA",
+      "quote_part_ue_dans_ERA_pct": 40.22,
+      "source": "https://www.senat.fr/rap/r25-012/r25-0121.pdf",
+      "statut": "publié"
+    },
+    {
+      "id": "pret_90_md",
+      "libelle": "Prêt de 90 Md€ pour 2026-2027 (accord du 04/02/2026, emprunt commun UE)",
+      "nature": "service de la dette porté par le budget UE",
+      "service_dette_ue_md_eur": {
+        "2027": 1.0,
+        "a_partir_de_2028_par_an": 3.0
+      },
+      "montant_france": {
+        "2027_meur": 170,
+        "annuel_2028_meur": 510,
+        "hypothese": "clé 17 % (Sénat) ; 19,24 % donnerait 192 / 577 M€"
+      },
+      "statut": "ESTIMATION (calcul du site dettedelafrance.fr, non publié par l'administration)",
+      "source": "https://dettedelafrance.fr/guerre-ukraine-cout-finances-publiques-france"
+    }
+  ],
+  "lecture": "Le seul coût budgétaire français déjà mesuré par le canal UE : dons de la Facilité Ukraine (1,1 Md€ fin 2025 sur 2,9 Md€ attendus), intérêts de l'AMF+ (≈ 93-97 M€/an) et FEP MEAE (104 M€/an). Le reste est du risque (garanties/prêts), non une dépense.",
+  "manques": [
+    "Part française de l'aide macro-financière effectivement 'consommée' par l'Ukraine : non publiée",
+    "Part Armées de la FEP",
+    "Détail du PSR 2026-2027 consacré à l'Ukraine (le Sénat demande cette transparence : amendement I-2982)"
+  ]
+}

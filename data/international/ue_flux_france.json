@@ -2,30 +2,30 @@
   "meta": {
     "titre": "Flux France ↔ Union européenne et cascade vers l'aide extérieure",
     "extrait_le": "2026-12-03T09:37:38-05:00",
-    "regle": "Chiffres officiels quand l'URL primaire a été lue ; sinon 'partiel' avec la source secondaire qui cite le document officiel."
+    "regle": "Chiffres officiels quand l'URL primaire a été lue ; sinon 'partiel'. Mis à jour 3 déc. 2026 après lecture du Jaune PLF 2027 (PDF)."
   },
   "budget_ue_2024": {
     "psr_ue_execute_md_eur": 22.276,
     "ressources_propres_totales_md_eur": 24.3,
     "depenses_ue_en_france_md_eur": 16.456,
-    "solde_net_comptable_md_eur": -7.9,
+    "solde_net_comptable_md_eur": -7.8,
     "solde_net_methode_commission_md_eur": -5.0,
     "ngeu_recus_md_eur": 8.9,
     "detail_ressources_md_eur": {
-      "RNB": 16.6,
-      "TVA": 4.3,
-      "droits_de_douane_nets": 1.9,
-      "plastique": 1.5
+      "RNB": 16.312,
+      "TVA": 4.357,
+      "plastique": 1.607,
+      "droits_de_douane_nets_avant_frais": 2.596
     },
-    "fiabilite": "partiel",
-    "source": "Annexe « Relations financières avec l'UE » (jaune PLF 2026, direction du budget) et fichier « EU spending and revenue » (Commission, DG BUDG), cités par La Note (lanote.net) et le rapport du Sénat sur le PLF 2026",
-    "url_primaire": "https://commission.europa.eu/strategy-and-policy/eu-budget/long-term-eu-budget/2021-2027/spending-and-revenue_en",
-    "pourquoi_partiel": "Commission : HTTP 429 depuis la box ; budget.gouv.fr : 403. Chiffres non relus dans le fichier primaire."
+    "fiabilite": "vérifié (Jaune PLF 2027)",
+    "source": "Jaune « Relations financières avec l'UE » PLF 2027 (direction du budget), PDF lu",
+    "url_primaire": "https://www.assemblee-nationale.fr/dyn/contenu/visualisation/1129751/file/13-Jaune%202027%20-%20Relations%20financi%C3%A8res%20avec%20l%27Union%20europ%C3%A9enne.pdf",
+    "pourquoi_partiel": "Corrigé le 3 déc. : la version précédente (RNB 16,6 / TVA 4,3 / douane 1,9 / plastique 1,5 ; solde −7,9) venait d'une source secondaire et différait légèrement du tableau officiel. Reste non relu : fichier Commission (429)."
   },
   "psr_ue_2026_vote_eur": {
-    "montant": 28439880549,
-    "fiabilite": "non vérifié",
-    "source": "Loi n° 2026-103, art. 143 (montant repris de la recherche web, Légifrance non relu)"
+    "montant_meur_lfi": 28440,
+    "fiabilite": "vérifié (Jaune PLF 2027 ; montant exact Légifrance 28 439 880 549 € non relu)",
+    "source": "https://www.assemblee-nationale.fr/dyn/contenu/visualisation/1129751/file/13-Jaune%202027%20-%20Relations%20financi%C3%A8res%20avec%20l%27Union%20europ%C3%A9enne.pdf"
   },
   "apd_via_ue_musd": {
     "commission_europeenne": {
@@ -153,5 +153,59 @@
       "2023": 92.324,
       "2024": 97.339
     }
+  },
+  "serie_psr_ue_jaune_plf_2027": {
+    "unite": "M€",
+    "source": "https://www.assemblee-nationale.fr/dyn/contenu/visualisation/1129751/file/13-Jaune%202027%20-%20Relations%20financi%C3%A8res%20avec%20l%27Union%20europ%C3%A9enne.pdf",
+    "fiabilite": "vérifié (PDF lu, tableau p.149)",
+    "psr_ue_execute": {
+      "2021": 26368,
+      "2022": 24230,
+      "2023": 23873,
+      "2024": 22276,
+      "2025": 22962
+    },
+    "psr_ue_lfi": {
+      "2025": 23098,
+      "2026": 28440,
+      "2027_plf": 30906
+    },
+    "detail_execute": {
+      "2024": {
+        "TVA": 4357,
+        "RNB": 16312,
+        "plastique": 1607,
+        "ressources_propres_traditionnelles": 2596,
+        "frais_perception": 649,
+        "contribution_nette": 24223
+      },
+      "2025": {
+        "TVA": 4206,
+        "RNB": 17318,
+        "plastique": 1437,
+        "ressources_propres_traditionnelles": 2842,
+        "frais_perception": 710,
+        "contribution_nette": 25093
+      }
+    },
+    "solde_net_2025": {
+      "comptable_md_eur": -9.5,
+      "commission_hors_ngeu_md_eur": -6.4,
+      "pct_rnb": [
+        -0.31,
+        -0.21
+      ],
+      "rang": "2e contributeur net (Allemagne −21,8 ; Pays-Bas −6,8 ; Italie −6,2)"
+    },
+    "retours_md_eur": {
+      "2024": 16.5,
+      "2025": 16.4
+    },
+    "contribution_ue_md_eur": {
+      "2024": 24.3,
+      "2025": 25.9,
+      "note": "chiffres du texte du Jaune (p.156), convention différente de la 'contribution nette' du tableau p.149"
+    },
+    "solde_2024_deduit": "−9,5 + 1,7 = −7,8 Md€ (comptable) ; −6,4 + 1,4 = −5,0 (Commission)"
   }
 }
