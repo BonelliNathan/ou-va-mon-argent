@@ -128,6 +128,24 @@ def ods_paginate(base: str, params: dict, page_size: int = 100, max_rows: int = 
         offset += len(rows)
 
 
+def ods_fetch_all(records_url: str, params: Optional[dict] = None, bulk_threshold: int = 1000,
+                  timeout: int = 180, cache_ttl: int = 0) -> list[dict]:
+    """Récupère toutes les lignes d'un jeu Opendatasoft en choisissant la voie la moins coûteuse :
+
+    * total <= bulk_threshold : pagination /records (100 lignes par appel, plafond ODS : offset+limit <= 10 000) ;
+    * sinon : UN appel /exports/json (aucun plafond de 10 000, un seul appel décompté du quota quotidien).
+    `params` accepte where / select / order_by / group_by (mêmes filtres que /records).
+    """
+    params = dict(params or {})
+    probe = http_get_json(f"{records_url}?{urllib.parse.urlencode(dict(params, limit=0))}", timeout=60, retries=3, cache_ttl=cache_ttl)
+    total = int(probe.get("total_count") or 0)
+    if "group_by" not in params and total <= bulk_threshold:
+        return list(ods_paginate(records_url, params, page_size=100, max_rows=max(total, 1), timeout=timeout, cache_ttl=cache_ttl))
+    exp = records_url.rsplit("/records", 1)[0] + "/exports/json"
+    q = {k: v for k, v in params.items() if k not in ("limit", "offset")}
+    return http_get_json(f"{exp}?{urllib.parse.urlencode(q)}", timeout=timeout, retries=3, cache_ttl=cache_ttl)
+
+
 def datagouv_paginate(url: str, timeout: int = 60, max_pages: int = 200, cache_ttl: int = 0):
     """Itère une API data.gouv paginée (champ next_page) — API v1 ou tabular-api (links.next)."""
     pages = 0
