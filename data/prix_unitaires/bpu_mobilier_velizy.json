@@ -1,0 +1,174 @@
+{
+  "meta": {
+    "fetched_at": "2026-12-03T10:36:56-05:00",
+    "fiabilite": "vérifié (lu dans le PDF source ; contrôles de cohérence dans les tests)",
+    "methode": "pilote de scraping, 3 PDF publics, robots.txt vérifié, 3 s entre requêtes, cache",
+    "acheteur": "Ville de Vélizy-Villacoublay (SIREN 217 800 624 à vérifier dans SIRENE)",
+    "limites": "une commune, un titulaire par lot ; désignations réduites (« Chaise » deux fois : références non précisées) ; prix HT"
+  },
+  "delibérations": [
+    {
+      "id": "2023-02-15/39",
+      "url": "https://www.velizy-villacoublay.fr/uploads/media/default/0001/15/8066721ffffbd3c451ed4ab0e49559f54a10b47e.pdf",
+      "date": "2023-02-15",
+      "objet": "Marché 2020-38, lot 2 mobilier éducatif (MOBIDECOR), avenant n° 2",
+      "lignes": [
+        {
+          "produit": "Table rectangulaire, 120x60cm",
+          "initial_ht": 74.5,
+          "revise_ht": 91.72,
+          "taux_pct": 23.1
+        },
+        {
+          "produit": "Table rectangulaire, 60x50cm",
+          "initial_ht": 54.5,
+          "revise_ht": 67.1,
+          "taux_pct": 23.1
+        },
+        {
+          "produit": "Chaise",
+          "initial_ht": 24.5,
+          "revise_ht": 30.16,
+          "taux_pct": 23.1
+        },
+        {
+          "produit": "Table 1 place",
+          "initial_ht": 49.5,
+          "revise_ht": 60.94,
+          "taux_pct": 23.1
+        },
+        {
+          "produit": "Casier, pour table 1 place",
+          "initial_ht": 9.0,
+          "revise_ht": 11.08,
+          "taux_pct": 23.1
+        },
+        {
+          "produit": "Table 2 places",
+          "initial_ht": 55.5,
+          "revise_ht": 68.33,
+          "taux_pct": 23.1
+        },
+        {
+          "produit": "Casier, pour table 2 places",
+          "initial_ht": 9.0,
+          "revise_ht": 11.08,
+          "taux_pct": 23.1
+        },
+        {
+          "produit": "Chaise",
+          "initial_ht": 32.5,
+          "revise_ht": 40.01,
+          "taux_pct": 23.1
+        },
+        {
+          "produit": "Armoire haute",
+          "initial_ht": 295.0,
+          "revise_ht": 363.2,
+          "taux_pct": 23.1
+        },
+        {
+          "produit": "Armoire basse",
+          "initial_ht": 235.0,
+          "revise_ht": 289.33,
+          "taux_pct": 23.1
+        },
+        {
+          "produit": "Bureau de professeur",
+          "initial_ht": 230.0,
+          "revise_ht": 283.18,
+          "taux_pct": 23.1
+        }
+      ]
+    },
+    {
+      "id": "2024-02-07/10",
+      "url": "https://www.velizy-villacoublay.fr/uploads/media/default/0001/17/f271b6b2ef105306c70b7f4f61c34fafd61ecff4.pdf",
+      "date": "2024-02-07",
+      "objet": "Marché 2020-38, lot 2 mobilier éducatif (MOBIDECOR), avenant n° 3",
+      "lignes": [
+        {
+          "produit": "Table rectangulaire, 120x60cm",
+          "precedent_ht": 91.72,
+          "revise_ht": 95.85
+        },
+        {
+          "produit": "Table rectangulaire, 60x50cm",
+          "precedent_ht": 67.1,
+          "revise_ht": 70.12
+        },
+        {
+          "produit": "Chaise",
+          "precedent_ht": 30.16,
+          "revise_ht": 31.52
+        },
+        {
+          "produit": "Table 1 place",
+          "precedent_ht": 60.94,
+          "revise_ht": 63.69
+        },
+        {
+          "produit": "Casier, pour table 1 place",
+          "precedent_ht": 11.08,
+          "revise_ht": 11.58
+        },
+        {
+          "produit": "Table 2 places",
+          "precedent_ht": 68.33,
+          "revise_ht": 71.41
+        },
+        {
+          "produit": "Casier, pour table 2 places",
+          "precedent_ht": 11.08,
+          "revise_ht": 11.58
+        },
+        {
+          "produit": "Chaise",
+          "precedent_ht": 40.01,
+          "revise_ht": 41.81
+        },
+        {
+          "produit": "Armoire haute",
+          "precedent_ht": 363.2,
+          "revise_ht": 379.55
+        },
+        {
+          "produit": "Armoire basse",
+          "precedent_ht": 289.33,
+          "revise_ht": 302.35
+        },
+        {
+          "produit": "Bureau de professeur",
+          "precedent_ht": 283.18,
+          "revise_ht": 295.92
+        }
+      ]
+    },
+    {
+      "id": "2023-02-15/40",
+      "url": "https://www.velizy-villacoublay.fr/uploads/media/default/0001/15/b50a59b6d6cdc277a51c78aad0c63cb17047f98e.pdf",
+      "date": "2023-02-15",
+      "objet": "Marché 2020-38, lot 6 mobilier de restauration des écoles (DPC), avenant n° 2",
+      "lignes": [
+        {
+          "produit": "Table rectangulaire de restauration, 160x180cm",
+          "initial_ht": 149.83,
+          "revise_ht": 172.35,
+          "taux_pct": 15.0
+        },
+        {
+          "produit": "Chaise de restauration, hauteur adultes",
+          "initial_ht": 41.53,
+          "revise_ht": 47.73,
+          "taux_pct": 14.9
+        },
+        {
+          "produit": "Chaise de restauration, hauteur enfants de maternelle",
+          "initial_ht": 40.47,
+          "revise_ht": 46.51,
+          "taux_pct": 14.9
+        }
+      ]
+    }
+  ]
+}
