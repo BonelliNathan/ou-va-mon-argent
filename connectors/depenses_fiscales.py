@@ -1,7 +1,6 @@
-"""PLF Budget vert — dépenses fiscales (data.economie)."""
+"""PLF Budget vert — dépenses fiscales (data.economie). --since : saute si le jeu n'a pas changé depuis."""
 from __future__ import annotations
-import urllib.request
-from .base import Report, write_json, stamp_dir, RAW, ROOT, now_iso
+from .base import Report, http_get, ods_modified, unchanged_since, stamp_dir, RAW, ROOT, now_iso
 from .registry import register
 
 CSV = "https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets/plf-2026-budget-vert/exports/csv?use_labels=true"
@@ -11,13 +10,14 @@ CSV = "https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets/plf-2026-
 def fetch(since: str | None = None) -> Report:
     day = stamp_dir(RAW, "depenses_fiscales")
     try:
-        req = urllib.request.Request(CSV, headers={"User-Agent": "depenses-etat/0.6"})
-        with urllib.request.urlopen(req, timeout=120) as r:
-            raw = r.read()
+        mod = ods_modified(CSV)
+        if unchanged_since(since, mod):
+            return Report("depenses_fiscales", True, now_iso(), since=since, endpoint=CSV, notes=f"Inchangé depuis {since} (modifié {mod}).")
+        raw = http_get(CSV, timeout=120, retries=3)
         p = day / "budget_vert.csv"
         p.write_bytes(raw)
         return Report("depenses_fiscales", True, now_iso(), since=since,
                       files=[str(p.relative_to(ROOT))], records=raw.count(b"\n"),
                       endpoint=CSV, notes="Budget vert PLF 2026 (~88 Md€ DF). Agrégats: data/fiscal/depenses_fiscales_plf2026.json")
     except Exception as e:
-        return Report("depenses_fiscales", False, now_iso(), error=str(e), endpoint=CSV)
+        return Report("depenses_fiscales", False, now_iso(), since=since, error=str(e), endpoint=CSV)
