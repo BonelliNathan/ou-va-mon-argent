@@ -1,0 +1,59 @@
+[
+  {
+    "objet": "AC MONO CONTR. BUTS CONTR. VISUELS MOBILIERS SPORTIFS DE LA VILLE DE NANTES ET DES SITES METROPOLITAINS",
+    "titulaire": "SPORTEST SPORTES-ATLANTIQUE LOISIRS SERVICES",
+    "siret": "43145914800042",
+    "montant": "Tranche de 90K€ à 214 999,99 euros HT",
+    "sirene": {
+      "siren": "431459148",
+      "nom": "SPORTEST",
+      "tranche_effectif": "11",
+      "section_activite": "M",
+      "nature_juridique": "5499"
+    }
+  },
+  {
+    "objet": "MISSIONS DIAGNOSTICS ACCESSIBILITE SUR LE PATRIMOINE IMMOBILIER VDN / NM / CCAS LOT 3JEUNESSE/PTE ENFANCE/ASSO/CCAS",
+    "titulaire": "ATIPY DIVERCITES - AGCE ADEQUAT - BISSAPACCESMETRIEINGEBATI",
+    "siret": "79830451500041",
+    "montant": "Tranche supérieure à 215 K€ HT",
+    "sirene": {
+      "siren": "798304515",
+      "nom": "ATIPY (DIVERCITIES - AGENCE ADEQUAT - BISSAP)",
+      "tranche_effectif": "11",
+      "section_activite": "M",
+      "nature_juridique": "5499"
+    }
+  },
+  {
+    "objet": "FOURNITURES DE BUREAU AC MONO FOURNITURES DE BUREAU",
+    "titulaire": "LYRECO FRANCE",
+    "siret": "57172266900264",
+    "montant": "Tranche supérieure à 215 K€ HT",
+    "sirene": {
+      "error": "HTTP Error 429: Too Many Requests"
+    }
+  },
+  {
+    "objet": "ELABORATION D'UN SCHEMA IMMOBILIER D'UN ENSEMBLE D'IMMEUBLES APPARTENANT AU PATRIMOIDE DE LA VILLE DE NANTESLOT UNIQUE",
+    "titulaire": "TBMAESTRO",
+    "siret": "53377351100027",
+    "montant": "Tranche de 25K€ à 89 999,99 euros HT",
+    "sirene": {
+      "error": "HTTP Error 429: Too Many Requests"
+    }
+  },
+  {
+    "objet": "FOURNITURE DE MOBILIER POUR LES PARTIES COMMUNES DES BATIMENTS DE LA VILLE DE NANTES ET NANTES METROPOLELOT UNIQUE - PU",
+    "titulaire": "BUROMAT",
+    "siret": "30270097600053",
+    "montant": "Tranche de 90K€ à 214 999,99 euros HT",
+    "sirene": {
+      "siren": "302700976",
+      "nom": "BOREAM",
+      "tranche_effectif": "11",
+      "section_activite": "G",
+      "nature_juridique": "5710"
+    }
+  }
+]

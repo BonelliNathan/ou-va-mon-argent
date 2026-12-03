@@ -1,0 +1,804 @@
+{
+  "meta": {
+    "ville": "Nantes",
+    "source": "data.nantesmetropole.fr",
+    "annees": [
+      2022,
+      2023,
+      2024,
+      2025
+    ],
+    "n_marches": 1690,
+    "fiabilite": "vérifié",
+    "note": "Montants souvent en tranches, pas prix unitaire. forme_du_prix peut mentionner prix unitaires sans les publier."
+  },
+  "procedures": [
+    [
+      "Procédure adaptée",
+      731
+    ],
+    [
+      "Appel d'offres ouvert",
+      406
+    ],
+    [
+      "Procédure adaptée (MAPA)",
+      174
+    ],
+    [
+      "Appel d’offres ouvert",
+      158
+    ],
+    [
+      "Marché subséquent à un accord-cadre",
+      69
+    ],
+    [
+      "Procédure négociée après publicité préalable et mise en concurrence",
+      57
+    ],
+    [
+      "Procédure négociée sans publicité préalable et sans mise en concurrence",
+      29
+    ],
+    [
+      "Marché passé sans publicité ni mise en concurrence préalable",
+      23
+    ],
+    [
+      "Autre",
+      17
+    ],
+    [
+      "Appel d’offres restreint",
+      7
+    ],
+    [
+      "Procédure avec négociation",
+      7
+    ],
+    [
+      "Concours",
+      5
+    ],
+    [
+      "Appel d'offres restreint",
+      3
+    ],
+    [
+      "Procédure négociée ouverte",
+      3
+    ],
+    [
+      "Procédure non négociée ouverte",
+      1
+    ]
+  ],
+  "formes_prix": [
+    [
+      "Forfaitaire",
+      578
+    ],
+    [
+      "Prix révisables",
+      415
+    ],
+    [
+      "Prix fermes",
+      326
+    ],
+    [
+      "Unitaire",
+      191
+    ],
+    [
+      "Prix fermes actualisables",
+      120
+    ],
+    [
+      "Mixte",
+      50
+    ],
+    [
+      null,
+      10
+    ]
+  ],
+  "top_titulaires_par_nombre": [
+    {
+      "nom": null,
+      "n": 451
+    },
+    {
+      "nom": "LUCATHERMY",
+      "n": 17
+    },
+    {
+      "nom": "VOLUME ET COULEURS",
+      "n": 15
+    },
+    {
+      "nom": "VAL PG",
+      "n": 14
+    },
+    {
+      "nom": "EL 2D",
+      "n": 13
+    },
+    {
+      "nom": "AMH - ATELIER MENUISERIE HEULINOIS",
+      "n": 11
+    },
+    {
+      "nom": "CLERSOL NANT NET",
+      "n": 10
+    },
+    {
+      "nom": "IMPRIGRAPH",
+      "n": 10
+    },
+    {
+      "nom": "BRETAGNE DEMENAGEMENTS ENTREPRISES AVIZO LA MOBILITE DES ENTREPRISES",
+      "n": 9
+    },
+    {
+      "nom": "EL 2D ERECCA",
+      "n": 8
+    },
+    {
+      "nom": "ATLANTIC SOLS CONFORT",
+      "n": 8
+    },
+    {
+      "nom": "SERVICE REGIONAL NETTOYAGE SERENET",
+      "n": 8
+    },
+    {
+      "nom": "PROLUDIC",
+      "n": 7
+    },
+    {
+      "nom": "FEDERATION AMICALES LAIQUES FAL",
+      "n": 7
+    },
+    {
+      "nom": "SPORTINGSOLS",
+      "n": 7
+    },
+    {
+      "nom": "OUEST HORIZON",
+      "n": 7
+    },
+    {
+      "nom": "SATEM",
+      "n": 7
+    },
+    {
+      "nom": "ADC PROPRETE",
+      "n": 6
+    },
+    {
+      "nom": "B LIVE",
+      "n": 6
+    },
+    {
+      "nom": "LEO LAGRANGE OUEST",
+      "n": 6
+    }
+  ],
+  "mobilier_exemples": [
+    {
+      "annee": 2022,
+      "montant": "Tranche de 90K€ à 214 999,99 euros HT",
+      "forme": "Prix fermes actualisables",
+      "objet": "AC MONO CONTR. BUTS CONTR. VISUELS MOBILIERS SPORTIFS DE LA VILLE DE NANTES ET DES SITES METROPOLITAINS",
+      "titulaire": "SPORTEST SPORTES-ATLANTIQUE LOISIRS SERVICES",
+      "siret": "43145914800042",
+      "procedure": "Procédure négociée après publicité préalable et mise en concurrence"
+    },
+    {
+      "annee": 2022,
+      "montant": "Tranche supérieure à 215 K€ HT",
+      "forme": "Prix fermes",
+      "objet": "MISSIONS DIAGNOSTICS ACCESSIBILITE SUR LE PATRIMOINE IMMOBILIER VDN / NM / CCAS LOT 3JEUNESSE/PTE ENFANCE/ASSO/CCAS",
+      "titulaire": "ATIPY DIVERCITES - AGCE ADEQUAT - BISSAPACCESMETRIEINGEBATI",
+      "siret": "79830451500041",
+      "procedure": "Appel d’offres ouvert"
+    },
+    {
+      "annee": 2022,
+      "montant": "Tranche supérieure à 215 K€ HT",
+      "forme": "Prix fermes",
+      "objet": "MISSIONS DIAGNOSTICS ACCESSIBILITE SUR LE PATRIMOINE IMMOBILIER VDN / NM / CCAS LOT 2CULTURE /PATRIMOINE /BAT. SCES",
+      "titulaire": "ATIPY DIVERCITES - AGCE ADEQUAT - BISSAPACCESMETRIEINGEBATI",
+      "siret": "79830451500041",
+      "procedure": "Appel d’offres ouvert"
+    },
+    {
+      "annee": 2022,
+      "montant": "Tranche supérieure à 215 K€ HT",
+      "forme": "Prix fermes actualisables",
+      "objet": "FOURNITURES DE BUREAU AC MONO FOURNITURES DE BUREAU",
+      "titulaire": "LYRECO FRANCE",
+      "siret": "57172266900264",
+      "procedure": "Appel d’offres ouvert"
+    },
+    {
+      "annee": 2022,
+      "montant": "Tranche de 25K€ à 89 999,99 euros HT",
+      "forme": "Prix fermes",
+      "objet": "ELABORATION D'UN SCHEMA IMMOBILIER D'UN ENSEMBLE D'IMMEUBLES APPARTENANT AU PATRIMOIDE DE LA VILLE DE NANTESLOT UNIQUE",
+      "titulaire": "TBMAESTRO",
+      "siret": "53377351100027",
+      "procedure": "Procédure adaptée"
+    },
+    {
+      "annee": 2022,
+      "montant": "Tranche supérieure à 215 K€ HT",
+      "forme": "Prix fermes",
+      "objet": "MISSIONS DIAGNOSTICS ACCESSIBILITE SUR LE PATRIMOINE IMMOBILIER VDN / NM / CCAS LOT 4SPORTS ET DIVERS",
+      "titulaire": "ATIPY DIVERCITES - AGCE ADEQUAT - BISSAPACCESMETRIEINGEBATI",
+      "siret": "79830451500041",
+      "procedure": "Appel d’offres ouvert"
+    },
+    {
+      "annee": 2022,
+      "montant": "Tranche de 90K€ à 214 999,99 euros HT",
+      "forme": "Prix révisables",
+      "objet": "FOURNITURE DE MOBILIER POUR LES PARTIES COMMUNES DES BATIMENTS DE LA VILLE DE NANTES ET NANTES METROPOLELOT UNIQUE - PU",
+      "titulaire": "BUROMAT",
+      "siret": "30270097600053",
+      "procedure": "Procédure adaptée"
+    },
+    {
+      "annee": 2022,
+      "montant": "Tranche supérieure à 215 K€ HT",
+      "forme": "Prix fermes",
+      "objet": "MISSIONS DIAGNOSTICS ACCESSIBILITE SUR LE PATRIMOINE IMMOBILIER VDN / NM / CCAS LOT 1GS 1ER DEGRE",
+      "titulaire": "ATIPY DIVERCITES - AGCE ADEQUAT - BISSAPACCESMETRIEINGEBATI",
+      "siret": "79830451500041",
+      "procedure": "Appel d’offres ouvert"
+    },
+    {
+      "annee": 2023,
+      "montant": 35758,
+      "forme": "Prix révisables",
+      "objet": "DAEELE - REAMENAGEMENT DE L'ANCIENNE SALLE DE RESTAURATION EN BUREAUX 9 CHAUFFAGE VENTILATIO CLIMATIS",
+      "titulaire": "EL 2D ERECCA",
+      "siret": "32802398100041",
+      "procedure": "Procédure adaptée (MAPA)"
+    },
+    {
+      "annee": 2023,
+      "montant": 2000000,
+      "forme": "Prix fermes actualisables",
+      "objet": "ACQUISITION DE MOBILIERS SCOLAIRE, DE PETITE ENFANCE ET DE BUREAU POUR LE GPM CDE NM, VDN ET CCAS 1 MOBILIER DE CLASSE, DE BUREAU",
+      "titulaire": "MOBIDECOR MBF",
+      "siret": "53746880300037",
+      "procedure": "Appel d'offres ouvert"
+    },
+    {
+      "annee": 2023,
+      "montant": 1000000,
+      "forme": "Prix révisables",
+      "objet": "ACQUISITION DE MOBILIERS SCOLAIRE, DE PETITE ENFANCE ET DE BUREAU POUR LE GPM CDE NM, VDN ET CCAS 4 MOBILIER INNOVANT CLASSES FLEX",
+      "titulaire": "MOBIDECOR MBF",
+      "siret": "53746880300037",
+      "procedure": "Appel d'offres ouvert"
+    },
+    {
+      "annee": 2023,
+      "montant": 1000000,
+      "forme": "Prix révisables",
+      "objet": "ACQUISITION DE MOBILIERS SCOLAIRE, DE PETITE ENFANCE ET DE BUREAU POUR LE GPM CDE NM, VDN ET CCAS 2 MOBILIERS SALLES ANNEXES",
+      "titulaire": "DENIS PAPIN COLLECTIVITES DPC COLLECTIVITES",
+      "siret": "38365393800027",
+      "procedure": "Appel d'offres ouvert"
+    },
+    {
+      "annee": 2023,
+      "montant": 18047,
+      "forme": "Prix révisables",
+      "objet": "DAEELE - REAMENAGEMENT DE L'ANCIENNE SALLE DE RESTAURATION EN BUREAUX 1 GROS OEUVRE",
+      "titulaire": "SOGEA ATLANTIQUE BTP SISTEO",
+      "siret": "50138325100102",
+      "procedure": "Procédure adaptée (MAPA)"
+    },
+    {
+      "annee": 2023,
+      "montant": 67000,
+      "forme": "Prix révisables",
+      "objet": "FOURNITURE MAINTENANCE ECONOMIE CIRCULAIRE DE L'ENVIRONNEMEN T POSTE DE TRAVAIL INFORMATIQUE NEUFS ET RECONDITIONNEES 3 LOGICIELS BUREAUTIQUES",
+      "titulaire": "SCC FRANCE",
+      "siret": "42498265000014",
+      "procedure": "Procédure négociée après publicité préalable et mise en concurrence"
+    },
+    {
+      "annee": 2023,
+      "montant": 12813,
+      "forme": "Prix révisables",
+      "objet": "DAEELE - REAMENAGEMENT DE L'ANCIENNE SALLE DE RESTAURATION EN BUREAUX 5 PLAFONDS SUSPENDUS",
+      "titulaire": "PLAFISOL PLAFISOL",
+      "siret": "38904431400034",
+      "procedure": "Procédure adaptée (MAPA)"
+    },
+    {
+      "annee": 2023,
+      "montant": 31000,
+      "forme": "Prix révisables",
+      "objet": "PRESTATIONS INTERVENTION CONSERVATION-RESTAURATION, MISSIONS CONSEIL-CONSERVATION OEUVRES ARTS, DOCS, OBJETS PATRIMONIAUX 1 PETITS OBJETS MOBILIERS",
+      "titulaire": "JULIA BECKER GROUPEMENT SOLIDAIRE MUTI LIGNE",
+      "siret": null,
+      "procedure": "Appel d'offres ouvert"
+    },
+    {
+      "annee": 2023,
+      "montant": 250000,
+      "forme": "Prix fermes actualisables",
+      "objet": "AC ACQUISITION-INSTALLATION DE MATERIELS-MOBILIERS DE SPORT GROUPEMENT DE COMMANDES VDN / NM 2 MOBILIERS ET MATERIELS DE GYM",
+      "titulaire": "KASSIOPE",
+      "siret": "44129942700019",
+      "procedure": "Appel d'offres ouvert"
+    },
+    {
+      "annee": 2023,
+      "montant": 45000,
+      "forme": "Prix fermes actualisables",
+      "objet": "AC ACQUISITION-INSTALLATION DE MATERIELS-MOBILIERS DE SPORT GROUPEMENT DE COMMANDES VDN / NM 5 FILET MOB. SPORTIF/PROTECTION",
+      "titulaire": "HUCK OCCITANIA",
+      "siret": "33187442000028",
+      "procedure": "Appel d'offres ouvert"
+    },
+    {
+      "annee": 2023,
+      "montant": 150000,
+      "forme": "Prix fermes actualisables",
+      "objet": "AC ACQUISITION-INSTALLATION DE MATERIELS-MOBILIERS DE SPORT GROUPEMENT DE COMMANDES VDN / NM 4 MOBILIERS-MATERIEL MUSCULATION",
+      "titulaire": "EXERCYCLE FRANCE",
+      "siret": "51422493000032",
+      "procedure": "Appel d'offres ouvert"
+    },
+    {
+      "annee": 2023,
+      "montant": 70000,
+      "forme": "Prix fermes actualisables",
+      "objet": "AC ACQUISITION-INSTALLATION DE MATERIELS-MOBILIERS DE SPORT GROUPEMENT DE COMMANDES VDN / NM 7 MATERIELS DE PISCINE",
+      "titulaire": "LA MAISON DE LA PISCINE",
+      "siret": "32649239400035",
+      "procedure": "Appel d'offres ouvert"
+    },
+    {
+      "annee": 2023,
+      "montant": 14785,
+      "forme": "Prix révisables",
+      "objet": "DAEELE - REAMENAGEMENT DE L'ANCIENNE SALLE DE RESTAURATION EN BUREAUX 6 REVETEMENTS DE SOLS SOUPLES",
+      "titulaire": "JPL ENTREPRISE",
+      "siret": "89500086700013",
+      "procedure": "Procédure adaptée (MAPA)"
+    },
+    {
+      "annee": 2023,
+      "montant": 125000,
+      "forme": "Prix fermes actualisables",
+      "objet": "AC ACQUISITION-INSTALLATION DE MATERIELS-MOBILIERS DE SPORT GROUPEMENT DE COMMANDES VDN / NM 1 BUTS ET POTEAUX",
+      "titulaire": "MARTY SPORTS HEXA CONCEPT",
+      "siret": "31712174700024",
+      "procedure": "Appel d'offres ouvert"
+    },
+    {
+      "annee": 2023,
+      "montant": 80798,
+      "forme": "Prix fermes actualisables",
+      "objet": "TRAVAUX DE RESTRUCTURATION ET EXTENSION DU GROUPE SCOLAIRE DES PLANTES 21 JEUX ET MOBILIER",
+      "titulaire": "VALLOIS",
+      "siret": "42030789400089",
+      "procedure": "Appel d'offres ouvert"
+    },
+    {
+      "annee": 2023,
+      "montant": 33416,
+      "forme": "Prix révisables",
+      "objet": "DAEELE - REAMENAGEMENT DE L'ANCIENNE SALLE DE RESTAURATION EN BUREAUX 4 MENUISERIES BOIS",
+      "titulaire": "ARCOBOIS",
+      "siret": "47953911600018",
+      "procedure": "Procédure adaptée (MAPA)"
+    },
+    {
+      "annee": 2023,
+      "montant": 12784,
+      "forme": "Prix révisables",
+      "objet": "DAEELE - REAMENAGEMENT DE L'ANCIENNE SALLE DE RESTAURATION EN BUREAUX 7 PEINTURE",
+      "titulaire": "VOLUME ET COULEURS",
+      "siret": "41922976000048",
+      "procedure": "Procédure adaptée (MAPA)"
+    },
+    {
+      "annee": 2023,
+      "montant": 17114,
+      "forme": "Prix révisables",
+      "objet": "TRAVAUX AMENAGEMENT PAYSAGERS JARDINS FAMILIAUX LA CONTRIE 2 MOBILIERS",
+      "titulaire": "ATLANTIC PAYSAGES",
+      "siret": "37833478300032",
+      "procedure": "Procédure adaptée (MAPA)"
+    },
+    {
+      "annee": 2023,
+      "montant": 50000,
+      "forme": "Prix fermes actualisables",
+      "objet": "AC ACQUISITION STRUCTURES ET MOBILIERS EVENEMENTIELS GROUPEMENT DE COMMANDES VDN / NM 1 ACQUI. STRUCTURE EVENEMENTIEL",
+      "titulaire": "EQUIP CITE",
+      "siret": "38344672100037",
+      "procedure": "Procédure adaptée (MAPA)"
+    },
+    {
+      "annee": 2023,
+      "montant": 614990,
+      "forme": "Prix révisables",
+      "objet": "FOURNITURES D'OUTILLAGES TECHNIQUES ET CONSOMMABLES DIVERS POUR LE GROUPEMENT DE COMMANDES VDN ET SON CCAS ET NM 9 QUINCAILLERIE BAT AMEUBLEMENT",
+      "titulaire": "LEGALLAIS",
+      "siret": "56382048900182",
+      "procedure": "Appel d'offres ouvert"
+    },
+    {
+      "annee": 2023,
+      "montant": 1000000,
+      "forme": "Prix fermes actualisables",
+      "objet": "ACQUISITION DE MOBILIERS SCOLAIRE, DE PETITE ENFANCE ET DE BUREAU POUR LE GPM CDE NM, VDN ET CCAS 3 RESTAURANTS SCOLAIRES",
+      "titulaire": "MOBIDECOR MBF",
+      "siret": "53746880300037",
+      "procedure": "Appel d'offres ouvert"
+    },
+    {
+      "annee": 2023,
+      "montant": 2000000,
+      "forme": "Prix fermes",
+      "objet": "ACQUISITION DE MOBILIERS SCOLAIRE, DE PETITE ENFANCE ET DE BUREAU POUR LE GPM CDE NM, VDN ET CCAS 5 BUREAU CLASSEMENT ASSISES VEST",
+      "titulaire": "VENDEE BUREAU",
+      "siret": "42996328300024",
+      "procedure": "Procédure négociée après publicité préalable et mise en concurrence"
+    }
+  ],
+  "bp_2022_mobilier_articles": [
+    {
+      "article": "6811",
+      "libelle": "DOTATIONS AUX AMORTISSEMENTS DES IMMOBILISATIONS INCORPORELL",
+      "montant": 16180000.0,
+      "chapitre": "042",
+      "fonction": "OPÉRATIONS NON VENTILABLES",
+      "section": "F"
+    },
+    {
+      "article": "2041511",
+      "libelle": "BIENS MOBILIERS, MATÉRIEL ET ÉTUDES",
+      "montant": 5598410.0,
+      "chapitre": "204",
+      "fonction": "ADMINISTRATION GÉNÉRALE DE LA COLLECTIVITÉ",
+      "section": "I"
+    },
+    {
+      "article": "6132",
+      "libelle": "LOCATIONS IMMOBILIÈRES",
+      "montant": 3975512.0,
+      "chapitre": "011",
+      "fonction": "ADMINISTRATION GÉNÉRALE DE LA COLLECTIVITÉ",
+      "section": "F"
+    },
+    {
+      "article": "238",
+      "libelle": "AVANCES VERSÉES SUR COMMANDES D'IMMOBILISATIONS CORPORELLES",
+      "montant": 3850000.0,
+      "chapitre": "041",
+      "fonction": "OPÉRATIONS NON VENTILABLES",
+      "section": "I"
+    },
+    {
+      "article": "280421",
+      "libelle": "BIENS MOBILIERS, MATÉRIEL ET ÉTUDES",
+      "montant": 1200000.0,
+      "chapitre": "040",
+      "fonction": "OPÉRATIONS NON VENTILABLES",
+      "section": "I"
+    },
+    {
+      "article": "237",
+      "libelle": "AVANCES VERSÉES SUR COMMANDES D'IMMOBILISATIONS INCORPORELLE",
+      "montant": 1130000.0,
+      "chapitre": "041",
+      "fonction": "OPÉRATIONS NON VENTILABLES",
+      "section": "I"
+    },
+    {
+      "article": "21841",
+      "libelle": "MATÉRIEL DE BUREAU ET MOBILIER SCOLAIRE",
+      "montant": 898000.0,
+      "chapitre": "21",
+      "fonction": "CLASSES REGROUPÉES",
+      "section": "I"
+    },
+    {
+      "article": "2188",
+      "libelle": "AUTRES IMMOBILISATIONS CORPORELLES",
+      "montant": 730280.0,
+      "chapitre": "21",
+      "fonction": "CLASSES REGROUPÉES",
+      "section": "I"
+    },
+    {
+      "article": "024",
+      "libelle": "PRODUITS DES CESSIONS D'IMMOBILISATIONS",
+      "montant": 630379.0,
+      "chapitre": "024",
+      "fonction": "ADMINISTRATION GÉNÉRALE DE LA COLLECTIVITÉ",
+      "section": "I"
+    },
+    {
+      "article": "281841",
+      "libelle": "MATÉRIEL DE BUREAU ET MOBILIER SCOLAIRE",
+      "montant": 600000.0,
+      "chapitre": "040",
+      "fonction": "OPÉRATIONS NON VENTILABLES",
+      "section": "I"
+    },
+    {
+      "article": "281848",
+      "libelle": "AUTRES MATÉRIELS DE BUREAU ET MOBILIERS",
+      "montant": 600000.0,
+      "chapitre": "040",
+      "fonction": "OPÉRATIONS NON VENTILABLES",
+      "section": "I"
+    },
+    {
+      "article": "2188",
+      "libelle": "AUTRES IMMOBILISATIONS CORPORELLES",
+      "montant": 561241.3300000001,
+      "chapitre": "21",
+      "fonction": "SALLES DE SPORT, GYMNASES",
+      "section": "I"
+    },
+    {
+      "article": "21621",
+      "libelle": "BIENS SOUS-JACENTS (BIENS HISTORIQUES & CULTURELS MOBILIERS)",
+      "montant": 500000.0,
+      "chapitre": "041",
+      "fonction": "OPÉRATIONS NON VENTILABLES",
+      "section": "I"
+    },
+    {
+      "article": "2088",
+      "libelle": "AUTRES IMMOBILISATIONS INCORPORELLES",
+      "montant": 500000.0,
+      "chapitre": "20",
+      "fonction": "AUTRES ACTIONS D'AMÉNAGEMENT URBAIN",
+      "section": "I"
+    },
+    {
+      "article": "2188",
+      "libelle": "AUTRES IMMOBILISATIONS CORPORELLES",
+      "montant": 425117.06,
+      "chapitre": "21",
+      "fonction": "HÉBERGEMENT ET RESTAURATION SCOLAIRES",
+      "section": "I"
+    },
+    {
+      "article": "722",
+      "libelle": "IMMOBILISATIONS CORPORELLES",
+      "montant": 400000.0,
+      "chapitre": "042",
+      "fonction": "OPÉRATIONS NON VENTILABLES",
+      "section": "F"
+    },
+    {
+      "article": "21848",
+      "libelle": "AUTRES MATÉRIELS DE BUREAU ET MOBILIERS",
+      "montant": 385000.0,
+      "chapitre": "21",
+      "fonction": "AUTRES ACTIVITÉS POUR LES JEUNES",
+      "section": "I"
+    },
+    {
+      "article": "21848",
+      "libelle": "AUTRES MATÉRIELS DE BUREAU ET MOBILIERS",
+      "montant": 214849.06,
+      "chapitre": "21",
+      "fonction": "ADMINISTRATION GÉNÉRALE DE LA COLLECTIVITÉ",
+      "section": "I"
+    },
+    {
+      "article": "21621",
+      "libelle": "BIENS SOUS-JACENTS (BIENS HISTORIQUES & CULTURELS MOBILIERS)",
+      "montant": 200249.0,
+      "chapitre": "21",
+      "fonction": "MUSÉES",
+      "section": "I"
+    },
+    {
+      "article": "21848",
+      "libelle": "AUTRES MATÉRIELS DE BUREAU ET MOBILIERS",
+      "montant": 200000.0,
+      "chapitre": "040",
+      "fonction": "OPÉRATIONS NON VENTILABLES",
+      "section": "I"
+    },
+    {
+      "article": "2188",
+      "libelle": "AUTRES IMMOBILISATIONS CORPORELLES",
+      "montant": 192735.1,
+      "chapitre": "21",
+      "fonction": "ACTIVITÉS ARTISTIQUES, ACTIONS ET MANIFESTATIONS CULTURELLES",
+      "section": "I"
+    },
+    {
+      "article": "2188",
+      "libelle": "AUTRES IMMOBILISATIONS CORPORELLES",
+      "montant": 148720.75,
+      "chapitre": "21",
+      "fonction": "AUTRES ACTIVITÉS POUR LES JEUNES",
+      "section": "I"
+    },
+    {
+      "article": "2188",
+      "libelle": "AUTRES IMMOBILISATIONS CORPORELLES",
+      "montant": 146895.37,
+      "chapitre": "21",
+      "fonction": "SERVICES COMMUNS",
+      "section": "I"
+    },
+    {
+      "article": "61558",
+      "libelle": "ENTRETIEN AUTRES BIENS MOBILIERS",
+      "montant": 140976.0,
+      "chapitre": "011",
+      "fonction": "ADMINISTRATION GÉNÉRALE DE LA COLLECTIVITÉ",
+      "section": "F"
+    },
+    {
+      "article": "20421",
+      "libelle": "BIENS MOBILIERS, MATÉRIEL ET ÉTUDES",
+      "montant": 140000.0,
+      "chapitre": "204",
+      "fonction": "SERVICES COMMUNS",
+      "section": "I"
+    },
+    {
+      "article": "6132",
+      "libelle": "LOCATIONS IMMOBILIÈRES",
+      "montant": 138000.0,
+      "chapitre": "011",
+      "fonction": "CLASSES REGROUPÉES",
+      "section": "F"
+    },
+    {
+      "article": "2188",
+      "libelle": "AUTRES IMMOBILISATIONS CORPORELLES",
+      "montant": 133908.3,
+      "chapitre": "21",
+      "fonction": "AUTRES ACTIONS EN FAVEUR DE LA PETITE ENFANCE",
+      "section": "I"
+    },
+    {
+      "article": "2188",
+      "libelle": "AUTRES IMMOBILISATIONS CORPORELLES",
+      "montant": 126003.45,
+      "chapitre": "21",
+      "fonction": "ESPACES VERTS URBAINS",
+      "section": "I"
+    },
+    {
+      "article": "2188",
+      "libelle": "AUTRES IMMOBILISATIONS CORPORELLES",
+      "montant": 113000.0,
+      "chapitre": "21",
+      "fonction": "SERVICES COMMUNS",
+      "section": "I"
+    },
+    {
+      "article": "21848",
+      "libelle": "AUTRES MATÉRIELS DE BUREAU ET MOBILIERS",
+      "montant": 106244.2,
+      "chapitre": "21",
+      "fonction": "AUTRES ACTIONS EN FAVEUR DE LA PETITE ENFANCE",
+      "section": "I"
+    },
+    {
+      "article": "6132",
+      "libelle": "LOCATIONS IMMOBILIÈRES",
+      "montant": 100000.0,
+      "chapitre": "011",
+      "fonction": "AUTRES ACTIVITÉS POUR LES JEUNES",
+      "section": "F"
+    },
+    {
+      "article": "2188",
+      "libelle": "AUTRES IMMOBILISATIONS CORPORELLES",
+      "montant": 100000.0,
+      "chapitre": "040",
+      "fonction": "OPÉRATIONS NON VENTILABLES",
+      "section": "I"
+    },
+    {
+      "article": "2188",
+      "libelle": "AUTRES IMMOBILISATIONS CORPORELLES",
+      "montant": 80000.0,
+      "chapitre": "21",
+      "fonction": "POLITIQUE DE LA VILLE",
+      "section": "I"
+    },
+    {
+      "article": "61558",
+      "libelle": "ENTRETIEN AUTRES BIENS MOBILIERS",
+      "montant": 62670.0,
+      "chapitre": "011",
+      "fonction": "ACTIVITÉS ARTISTIQUES, ACTIONS ET MANIFESTATIONS CULTURELLES",
+      "section": "F"
+    },
+    {
+      "article": "2188",
+      "libelle": "AUTRES IMMOBILISATIONS CORPORELLES",
+      "montant": 60000.0,
+      "chapitre": "21",
+      "fonction": "PATRIMOINE",
+      "section": "I"
+    },
+    {
+      "article": "2188",
+      "libelle": "AUTRES IMMOBILISATIONS CORPORELLES",
+      "montant": 58474.0,
+      "chapitre": "21",
+      "fonction": "ADMINISTRATION GÉNÉRALE DE LA COLLECTIVITÉ",
+      "section": "I"
+    },
+    {
+      "article": "61558",
+      "libelle": "ENTRETIEN AUTRES BIENS MOBILIERS",
+      "montant": 56500.0,
+      "chapitre": "011",
+      "fonction": "POLICE, SÉCURITÉ, JUSTICE",
+      "section": "F"
+    },
+    {
+      "article": "21621",
+      "libelle": "BIENS SOUS-JACENTS (BIENS HISTORIQUES & CULTURELS MOBILIERS)",
+      "montant": 48181.48,
+      "chapitre": "21",
+      "fonction": "BIBLIOTHÈQUES, MÉDIATHÈQUES",
+      "section": "I"
+    },
+    {
+      "article": "20421",
+      "libelle": "BIENS MOBILIERS, MATÉRIEL ET ÉTUDES",
+      "montant": 45000.0,
+      "chapitre": "204",
+      "fonction": "AUTRES ACTIONS",
+      "section": "I"
+    },
+    {
+      "article": "61558",
+      "libelle": "ENTRETIEN AUTRES BIENS MOBILIERS",
+      "montant": 44685.0,
+      "chapitre": "011",
+      "fonction": "ESPACES VERTS URBAINS",
+      "section": "F"
+    }
+  ],
+  "bp_2022_chapitres_depenses_m€": {
+    "012": 212.971,
+    "23": 110.327,
+    "65": 99.977,
+    "011": 88.072,
+    "16": 26.222,
+    "21": 12.479,
+    "204": 10.888,
+    "014": 4.979,
+    "66": 4.61,
+    "20": 4.298,
+    "26": 0.9,
+    "27": 0.275,
+    "6586": 0.272,
+    "67": 0.2,
+    "68": 0.14,
+    "45411001": 0.1,
+    "13": 0.01,
+    "001": 0.0,
+    "45412001": 0.0
+  }
+}

@@ -33,9 +33,11 @@ Ne pas exposer sur Internet. Sert `data/**/*.json` en lecture seule.
 | `point_indice` | data.gouv CSV | Rare (dernier changement 2023-07) | LO | OK |
 | `paris_subventions` | opendata.paris.fr | Régulier | LO | OK |
 | `ccomptes` | ccomptes.fr | TLS/PDF | — | **KO** souvent |
-| `ugap` | ugap.fr | Pas d'API catalogue | — | **KO** / pas d'open data prix |
+| `ugap` | ugap.fr | Pas d'API ; TLS KO ; CADA occultation prix unitaires | — | **KO** |
+| `nantes_marches` | data.nantesmetropole.fr | counts marchés | LO | OK |
+| `loire_atlantique` | OFGL+Nantes (44) | live check | LO | OK |
 | `cic` | data.economie.gouv.fr CIC 2025 | ~35k communes | LO | OK (échantillon) |
-| `oecp` | economie.gouv.fr/daj/... | 403 robots | — | **KO** |
+| `oecp` | economie.gouv.fr/daj/... | 403 ; absent de data.gouv | — | **KO** |
 
 ## Ce que DECP ne donne pas
 

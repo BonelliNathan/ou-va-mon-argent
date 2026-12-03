@@ -1,0 +1,94 @@
+[
+  {
+    "portal": "nantes",
+    "query": "mandat",
+    "title": "Indemnités des déplacements réalisés au cours de l'année 2024 par les élus de la Ville de Nantes",
+    "id": "244400404_indemnites-deplacements-2024-elus-ville-de-nantes"
+  },
+  {
+    "portal": "nantes",
+    "query": "mandat",
+    "title": "Point d'étape des engagements de la municipalité de Nantes à mi-mandat (2017) - Engagements",
+    "id": "244400404_point-engagements-municipalite-nantes-mi-mandat-2017-engagements"
+  },
+  {
+    "portal": "nantes",
+    "query": "mandat",
+    "title": "Point d'étape des engagements de la municipalité de Nantes à la fin de mandat (2019) - Récapitulatif chiffré",
+    "id": "244400404_point-engagements-municipalite-nantes-fin-mandat-2019-recap"
+  },
+  {
+    "portal": "nantes",
+    "query": "mandat",
+    "title": "Marchés publics conclus en 2014 par les mandataires de Nantes Métropole",
+    "id": "244400404_marches-publics-conclus-2014-mandataires-nantes-metropole"
+  },
+  {
+    "portal": "nantes",
+    "query": "mandat",
+    "title": "Point d'étape des engagements de la municipalité de Nantes à la fin de mandat (2019) - Engagements",
+    "id": "244400404_point-engagements-municipalite-nantes-fin-mandat-2019-engagements"
+  },
+  {
+    "portal": "nantes",
+    "query": "facture",
+    "title": "Tarification commerce de la ville de Nantes",
+    "id": "244400404_tarification-commerce-nantes"
+  },
+  {
+    "portal": "nantes",
+    "query": "facture",
+    "title": "Algorithmes de Nantes Métropole",
+    "id": "244400404_algorithmes-nantes-metropole"
+  },
+  {
+    "portal": "nantes",
+    "query": "prix unitaire",
+    "title": "Marchés publics conclus en 2018 par la Ville de Nantes",
+    "id": "244400404_marches-publics-conclus-2018-nantes"
+  },
+  {
+    "portal": "nantes",
+    "query": "prix unitaire",
+    "title": "Marchés publics conclus en 2022 par la Ville de Nantes",
+    "id": "244400404_marches-publics-conclus-2022-nantes"
+  },
+  {
+    "portal": "nantes",
+    "query": "prix unitaire",
+    "title": "Marchés publics conclus en 2023 par le CCAS de la Ville de Nantes",
+    "id": "244400404_marches-publics-conclus-2023-ccas-nantes"
+  },
+  {
+    "portal": "nantes",
+    "query": "prix unitaire",
+    "title": "Marchés publics conclus en 2024 par le CCAS de la Ville de Nantes",
+    "id": "244400404_marches-publics-conclus-2024-ccas-nantes"
+  },
+  {
+    "portal": "nantes",
+    "query": "prix unitaire",
+    "title": "Marchés publics conclus en 2022 par Nantes Métropole",
+    "id": "244400404_marches-publics-conclus-2022-nantes-metropole"
+  },
+  {
+    "portal": "lyon",
+    "query": "mandat",
+    "error": "HTTP Error 404: Not Found"
+  },
+  {
+    "portal": "lyon",
+    "query": "facture",
+    "error": "HTTP Error 404: Not Found"
+  },
+  {
+    "portal": "lyon",
+    "query": "marché",
+    "error": "HTTP Error 404: Not Found"
+  },
+  {
+    "portal": "lyon",
+    "query": "budget",
+    "error": "HTTP Error 404: Not Found"
+  }
+]

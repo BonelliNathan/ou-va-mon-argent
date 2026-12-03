@@ -1,6 +1,6 @@
 # SOURCES — feuille de route du projet
 
-Mis à jour le 2 décembre 2026 (Europe/Paris). Fichier unique à lire en premier par tout agent ou contributeur qui reprend le projet.
+Mis à jour le 3 décembre 2026 (Europe/Paris). Fichier unique à lire en premier par tout agent ou contributeur qui reprend le projet.
 
 ## Comment ce dépôt est organisé
 
@@ -15,7 +15,7 @@ Règles : un chiffre sans source n'est pas écrit ; séparer brut et net, engage
 
 ## Ce qui a été examiné
 
-97 sources, 15 postes. Fiabilité : vérifié = lien testé et chiffre relu ; partiel = lien testé, chiffre ou périmètre à confirmer ; non vérifié = lien bloqué ou chiffre repris d'une recherche web.
+102 sources, 15 postes. Fiabilité : vérifié = lien testé et chiffre relu ; partiel = lien testé, chiffre ou périmètre à confirmer ; non vérifié = lien bloqué ou chiffre repris d'une recherche web.
 
 | Source | Poste(s) | Accès | Test (2 déc. 2026) | Fiabilité |
 |---|---|---|---|---|
@@ -1922,3 +1922,36 @@ curl -sSG "https://data.ofgl.fr/api/explore/v2.1/catalog/datasets/ofgl-base-comm
 - **Chiffres relevés :** Enrichit les SIRET DECP ; RBE non inclus.
 - **Alimente :** index.html onglets Communes/Marchés/Salaires
 
+
+## Journal — Pass 4 (3 décembre 2026, America/Bogota / Europe/Paris)
+
+### Deep-dive Loire-Atlantique (44)
+- **OFGL 2024** : 207 communes — personnel 0,969 Md€, fonctionnement 1,694 Md€, achats 0,435 Md€ ; p50 personnel 431 €/hab, p90 801 €/hab. Top : Nantes 234,8 M€ (716 €/hab), Saint-Nazaire 68 M€ (921), Saint-Herblain 51,8 M€ (1031).
+- Fichiers : `data/departements/44/ofgl_2024.json|.csv`, `cic_2025.json`, `summary.json`.
+- **DECP mensuel** filtré 44 : seulement **75** marchés → trop mince. Single-bid ~15 %.
+- **Nantes Métropole open data** : 1690 marchés 2022-2025 ; procédures (MAPA 731, AO ouvert 406…) ; formes de prix (forfaitaire 578, unitaire 191…). BP art. **21841** mobilier scolaire = **898 000 €** (agrégat, pas €/unité).
+- Connector `loire_atlantique` : live check OK (207).
+
+### Prix unitaires / mandats
+- Sondes data.gouv + portails Nantes/Bordeaux/Strasbourg/Rennes/Paris/Toulouse : **aucun** journal des mandats ni factures ligne à ligne en open data.
+- Doctrine CADA documentée dans `docs/cada-chorus-et-prix-unitaires.md` : 201803461 (Chorus dump KO), 20221455 / 20231923 / 202400320 / 20237174 (unitaires occultés), 20226583 (mandats communaux communicables pièce à pièce).
+- Templates de demande CRPA / L2121-26 inclus.
+
+### Connectors
+| id | statut 3 déc. 2026 |
+|---|---|
+| ofgl, cic, decp, hatvp, sirene, point_indice, paris_subventions, ccomptes, loire_atlantique | OK |
+| ugap | **KO** TLS EOF ; 0 jeu UGAP sur data.gouv |
+| oecp | **KO** HTTP 403 ; 0 jeu OECP sur data.gouv |
+
+### UI
+- Nouvel onglet **Loire-Atlantique** dans `index.html` (données embarquées depuis `vue-ensemble.json`).
+
+### Challenge
+- Digues append-only dans `docs/challenge-voix-haute.md` (Pass 4).
+
+
+
+### Sources ajoutées Pass 4
+
+Total sources.json : **102** (+5). Ids : ofgl-communes-44, nantes-marches-2022-2025, cada-201803461-chorus, cada-20221455-prix-unitaires, cada-20226583-mandats.

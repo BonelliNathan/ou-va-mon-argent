@@ -1840,5 +1840,462 @@
       "fiabilite": "vérifié",
       "info": "Déclarations d'intérêts et de patrimoine, pas les fiches de paie."
     }
+  },
+  "departement_44": {
+    "titre": "Deep-dive Loire-Atlantique (44)",
+    "fiabilite": "vérifié",
+    "source": "OFGL 2024 + CIC 2025 + DECP mensuel + Nantes Métropole open data",
+    "urls": [
+      "https://data.ofgl.fr/",
+      "https://data.economie.gouv.fr/",
+      "https://www.data.gouv.fr/datasets/donnees-essentielles-de-la-commande-publique-fichiers-consolides/",
+      "https://data.nantesmetropole.fr/"
+    ],
+    "ofgl_2024": {
+      "n_communes": 207,
+      "personnel_md": 0.969,
+      "fonctionnement_md": 1.694,
+      "achats_md": 0.435,
+      "personnel_eur_hab_p50": 431,
+      "personnel_eur_hab_p90": 801,
+      "top5_personnel": [
+        {
+          "nom": "Nantes",
+          "m€": 234.8,
+          "€/hab": 716
+        },
+        {
+          "nom": "Saint-Nazaire",
+          "m€": 68.0,
+          "€/hab": 921
+        },
+        {
+          "nom": "Saint-Herblain",
+          "m€": 51.8,
+          "€/hab": 1031
+        },
+        {
+          "nom": "Rezé",
+          "m€": 40.0,
+          "€/hab": 915
+        },
+        {
+          "nom": "Saint-Sébastien-sur-Loire",
+          "m€": 23.2,
+          "€/hab": 801
+        }
+      ]
+    },
+    "top_communes": [
+      {
+        "nom": "Nantes",
+        "insee": "44109",
+        "pop": 328144,
+        "personnel_m": 234.8,
+        "personnel_eur_hab": 716,
+        "fonctionnement_m": 452.5,
+        "achats_m": 101.7
+      },
+      {
+        "nom": "Saint-Nazaire",
+        "insee": "44184",
+        "pop": 73760,
+        "personnel_m": 68.0,
+        "personnel_eur_hab": 921,
+        "fonctionnement_m": 112.7,
+        "achats_m": 25.7
+      },
+      {
+        "nom": "Saint-Herblain",
+        "insee": "44162",
+        "pop": 50253,
+        "personnel_m": 51.8,
+        "personnel_eur_hab": 1031,
+        "fonctionnement_m": 73.7,
+        "achats_m": 15.7
+      },
+      {
+        "nom": "Rezé",
+        "insee": "44143",
+        "pop": 43720,
+        "personnel_m": 40.0,
+        "personnel_eur_hab": 915,
+        "fonctionnement_m": 66.0,
+        "achats_m": 11.1
+      },
+      {
+        "nom": "Saint-Sébastien-sur-Loire",
+        "insee": "44190",
+        "pop": 28937,
+        "personnel_m": 23.2,
+        "personnel_eur_hab": 801,
+        "fonctionnement_m": 33.9,
+        "achats_m": 6.2
+      },
+      {
+        "nom": "Orvault",
+        "insee": "44114",
+        "pop": 28545,
+        "personnel_m": 26.8,
+        "personnel_eur_hab": 940,
+        "fonctionnement_m": 37.0,
+        "achats_m": 7.1
+      },
+      {
+        "nom": "Vertou",
+        "insee": "44215",
+        "pop": 26502,
+        "personnel_m": 18.5,
+        "personnel_eur_hab": 699,
+        "fonctionnement_m": 27.6,
+        "achats_m": 6.4
+      },
+      {
+        "nom": "Couëron",
+        "insee": "44047",
+        "pop": 23329,
+        "personnel_m": 18.8,
+        "personnel_eur_hab": 807,
+        "fonctionnement_m": 27.0,
+        "achats_m": 5.2
+      },
+      {
+        "nom": "Carquefou",
+        "insee": "44026",
+        "pop": 21029,
+        "personnel_m": 17.4,
+        "personnel_eur_hab": 827,
+        "fonctionnement_m": 27.1,
+        "achats_m": 6.0
+      },
+      {
+        "nom": "La Chapelle-sur-Erdre",
+        "insee": "44035",
+        "pop": 20813,
+        "personnel_m": 15.5,
+        "personnel_eur_hab": 747,
+        "fonctionnement_m": 21.6,
+        "achats_m": 4.4
+      },
+      {
+        "nom": "Bouguenais",
+        "insee": "44020",
+        "pop": 20732,
+        "personnel_m": 18.5,
+        "personnel_eur_hab": 893,
+        "fonctionnement_m": 26.6,
+        "achats_m": 5.7
+      },
+      {
+        "nom": "Pornic",
+        "insee": "44131",
+        "pop": 18355,
+        "personnel_m": 10.3,
+        "personnel_eur_hab": 562,
+        "fonctionnement_m": 18.4,
+        "achats_m": 5.6
+      },
+      {
+        "nom": "La Baule-Escoublac",
+        "insee": "44055",
+        "pop": 17034,
+        "personnel_m": 16.9,
+        "personnel_eur_hab": 993,
+        "fonctionnement_m": 33.6,
+        "achats_m": 10.7
+      },
+      {
+        "nom": "Guérande",
+        "insee": "44069",
+        "pop": 16733,
+        "personnel_m": 12.2,
+        "personnel_eur_hab": 729,
+        "fonctionnement_m": 20.9,
+        "achats_m": 4.9
+      },
+      {
+        "nom": "Sainte-Luce-sur-Loire",
+        "insee": "44172",
+        "pop": 15784,
+        "personnel_m": 10.2,
+        "personnel_eur_hab": 644,
+        "fonctionnement_m": 15.9,
+        "achats_m": 3.6
+      }
+    ],
+    "decp_mois": {
+      "n": 75,
+      "single_bid_pct": 14.93,
+      "sans_pub_pct": 2.67,
+      "note": "Échantillon DECP mensuel national filtré sur code postal / SIRET 44 — trop mince pour conclure.",
+      "top_acheteurs": [
+        {
+          "siret": "21440184600016",
+          "n": 1,
+          "montant": 12000000.0,
+          "nom": "COMMUNE DE SAINT-NAZAIRE"
+        },
+        {
+          "siret": "24440064400013",
+          "n": 2,
+          "montant": 9589993.8,
+          "nom": "COMMUNAUTE D'AGGLO DE LA REGION NAZAIRIENNE ET DE L'ESTUAIRE (CARENE)"
+        },
+        {
+          "siret": "21440067300015",
+          "n": 19,
+          "montant": 8132093.11,
+          "nom": "COMMUNE DE GUEMENE-PENFAO"
+        },
+        {
+          "siret": "20007154600010",
+          "n": 2,
+          "montant": 3573333.0,
+          "nom": "CC SUD RETZ ATLANTIQUE"
+        },
+        {
+          "siret": "21440128300012",
+          "n": 28,
+          "montant": 2292474.3,
+          "nom": "COMMUNE DE PLESSE"
+        }
+      ],
+      "top_titulaires": [
+        {
+          "siret": "31319676800094",
+          "n": 1,
+          "montant": 12000000.0,
+          "nom": "EIFFAGE ENERGIE SYSTEMES - LOIRE OCEAN (EES-LO)"
+        },
+        {
+          "siret": "41316684400055",
+          "n": 1,
+          "montant": 12000000.0,
+          "nom": "LUCITEA ATLANTIQUE"
+        },
+        {
+          "siret": "50875086600115",
+          "n": 1,
+          "montant": 12000000.0,
+          "nom": "IN' ENERGIES (ADVANCED ENERGIES - OMEXOM ENERGIES RENOUVELABLES TOURS)"
+        },
+        {
+          "siret": "77566487304147",
+          "n": 1,
+          "montant": 12000000.0,
+          "nom": "BOUYGUES ENERGIES & SERVICES (BOUYGUES ENERGIES & SERVICES)"
+        },
+        {
+          "siret": "34431386100389",
+          "n": 1,
+          "montant": 9400000.0,
+          "nom": "SOGEA OUEST TP"
+        }
+      ]
+    },
+    "nantes": {
+      "n_marches_2022_2025": 1690,
+      "procedures": [
+        {
+          "nom": "Procédure adaptée",
+          "n": 731
+        },
+        {
+          "nom": "Appel d'offres ouvert",
+          "n": 406
+        },
+        {
+          "nom": "Procédure adaptée (MAPA)",
+          "n": 174
+        },
+        {
+          "nom": "Appel d’offres ouvert",
+          "n": 158
+        },
+        {
+          "nom": "Marché subséquent à un accord-cadre",
+          "n": 69
+        },
+        {
+          "nom": "Procédure négociée après publicité préalable et mise en concurrence",
+          "n": 57
+        }
+      ],
+      "formes_prix": [
+        {
+          "nom": "Forfaitaire",
+          "n": 578
+        },
+        {
+          "nom": "Prix révisables",
+          "n": 415
+        },
+        {
+          "nom": "Prix fermes",
+          "n": 326
+        },
+        {
+          "nom": "Unitaire",
+          "n": 191
+        },
+        {
+          "nom": "Prix fermes actualisables",
+          "n": 120
+        },
+        {
+          "nom": "Mixte",
+          "n": 50
+        }
+      ],
+      "bp_personnel_012_m": 212.971,
+      "bp_mobilier_scolaire_21841": {
+        "article": "21841",
+        "libelle": "MATÉRIEL DE BUREAU ET MOBILIER SCOLAIRE",
+        "montant": 898000.0,
+        "chapitre": "21",
+        "fonction": "CLASSES REGROUPÉES",
+        "section": "I"
+      },
+      "mobilier_exemples": [
+        {
+          "annee": 2022,
+          "montant": "Tranche de 90K€ à 214 999,99 euros HT",
+          "forme": "Prix fermes actualisables",
+          "objet": "AC MONO CONTR. BUTS CONTR. VISUELS MOBILIERS SPORTIFS DE LA VILLE DE NANTES ET DES SITES METROPOLITAINS",
+          "titulaire": "SPORTEST SPORTES-ATLANTIQUE LOISIRS SERVICES",
+          "siret": "43145914800042",
+          "procedure": "Procédure négociée après publicité préalable et mise en concurrence"
+        },
+        {
+          "annee": 2022,
+          "montant": "Tranche supérieure à 215 K€ HT",
+          "forme": "Prix fermes",
+          "objet": "MISSIONS DIAGNOSTICS ACCESSIBILITE SUR LE PATRIMOINE IMMOBILIER VDN / NM / CCAS LOT 3JEUNESSE/PTE ENFANCE/ASSO/CCAS",
+          "titulaire": "ATIPY DIVERCITES - AGCE ADEQUAT - BISSAPACCESMETRIEINGEBATI",
+          "siret": "79830451500041",
+          "procedure": "Appel d’offres ouvert"
+        },
+        {
+          "annee": 2022,
+          "montant": "Tranche supérieure à 215 K€ HT",
+          "forme": "Prix fermes",
+          "objet": "MISSIONS DIAGNOSTICS ACCESSIBILITE SUR LE PATRIMOINE IMMOBILIER VDN / NM / CCAS LOT 2CULTURE /PATRIMOINE /BAT. SCES",
+          "titulaire": "ATIPY DIVERCITES - AGCE ADEQUAT - BISSAPACCESMETRIEINGEBATI",
+          "siret": "79830451500041",
+          "procedure": "Appel d’offres ouvert"
+        },
+        {
+          "annee": 2022,
+          "montant": "Tranche supérieure à 215 K€ HT",
+          "forme": "Prix fermes actualisables",
+          "objet": "FOURNITURES DE BUREAU AC MONO FOURNITURES DE BUREAU",
+          "titulaire": "LYRECO FRANCE",
+          "siret": "57172266900264",
+          "procedure": "Appel d’offres ouvert"
+        },
+        {
+          "annee": 2022,
+          "montant": "Tranche de 25K€ à 89 999,99 euros HT",
+          "forme": "Prix fermes",
+          "objet": "ELABORATION D'UN SCHEMA IMMOBILIER D'UN ENSEMBLE D'IMMEUBLES APPARTENANT AU PATRIMOIDE DE LA VILLE DE NANTESLOT UNIQUE",
+          "titulaire": "TBMAESTRO",
+          "siret": "53377351100027",
+          "procedure": "Procédure adaptée"
+        },
+        {
+          "annee": 2022,
+          "montant": "Tranche supérieure à 215 K€ HT",
+          "forme": "Prix fermes",
+          "objet": "MISSIONS DIAGNOSTICS ACCESSIBILITE SUR LE PATRIMOINE IMMOBILIER VDN / NM / CCAS LOT 4SPORTS ET DIVERS",
+          "titulaire": "ATIPY DIVERCITES - AGCE ADEQUAT - BISSAPACCESMETRIEINGEBATI",
+          "siret": "79830451500041",
+          "procedure": "Appel d’offres ouvert"
+        },
+        {
+          "annee": 2022,
+          "montant": "Tranche de 90K€ à 214 999,99 euros HT",
+          "forme": "Prix révisables",
+          "objet": "FOURNITURE DE MOBILIER POUR LES PARTIES COMMUNES DES BATIMENTS DE LA VILLE DE NANTES ET NANTES METROPOLELOT UNIQUE - PU",
+          "titulaire": "BUROMAT",
+          "siret": "30270097600053",
+          "procedure": "Procédure adaptée"
+        },
+        {
+          "annee": 2022,
+          "montant": "Tranche supérieure à 215 K€ HT",
+          "forme": "Prix fermes",
+          "objet": "MISSIONS DIAGNOSTICS ACCESSIBILITE SUR LE PATRIMOINE IMMOBILIER VDN / NM / CCAS LOT 1GS 1ER DEGRE",
+          "titulaire": "ATIPY DIVERCITES - AGCE ADEQUAT - BISSAPACCESMETRIEINGEBATI",
+          "siret": "79830451500041",
+          "procedure": "Appel d’offres ouvert"
+        }
+      ],
+      "mobilier_sirene": [
+        {
+          "objet": "AC MONO CONTR. BUTS CONTR. VISUELS MOBILIERS SPORTIFS DE LA VILLE DE NANTES ET DES SITES METROPOLITAINS",
+          "titulaire": "SPORTEST SPORTES-ATLANTIQUE LOISIRS SERVICES",
+          "siret": "43145914800042",
+          "montant": "Tranche de 90K€ à 214 999,99 euros HT",
+          "sirene": {
+            "siren": "431459148",
+            "nom": "SPORTEST",
+            "tranche_effectif": "11",
+            "section_activite": "M",
+            "nature_juridique": "5499"
+          }
+        },
+        {
+          "objet": "MISSIONS DIAGNOSTICS ACCESSIBILITE SUR LE PATRIMOINE IMMOBILIER VDN / NM / CCAS LOT 3JEUNESSE/PTE ENFANCE/ASSO/CCAS",
+          "titulaire": "ATIPY DIVERCITES - AGCE ADEQUAT - BISSAPACCESMETRIEINGEBATI",
+          "siret": "79830451500041",
+          "montant": "Tranche supérieure à 215 K€ HT",
+          "sirene": {
+            "siren": "798304515",
+            "nom": "ATIPY (DIVERCITIES - AGENCE ADEQUAT - BISSAP)",
+            "tranche_effectif": "11",
+            "section_activite": "M",
+            "nature_juridique": "5499"
+          }
+        },
+        {
+          "objet": "FOURNITURES DE BUREAU AC MONO FOURNITURES DE BUREAU",
+          "titulaire": "LYRECO FRANCE",
+          "siret": "57172266900264",
+          "montant": "Tranche supérieure à 215 K€ HT",
+          "sirene": {
+            "error": "HTTP Error 429: Too Many Requests"
+          }
+        },
+        {
+          "objet": "ELABORATION D'UN SCHEMA IMMOBILIER D'UN ENSEMBLE D'IMMEUBLES APPARTENANT AU PATRIMOIDE DE LA VILLE DE NANTESLOT UNIQUE",
+          "titulaire": "TBMAESTRO",
+          "siret": "53377351100027",
+          "montant": "Tranche de 25K€ à 89 999,99 euros HT",
+          "sirene": {
+            "error": "HTTP Error 429: Too Many Requests"
+          }
+        },
+        {
+          "objet": "FOURNITURE DE MOBILIER POUR LES PARTIES COMMUNES DES BATIMENTS DE LA VILLE DE NANTES ET NANTES METROPOLELOT UNIQUE - PU",
+          "titulaire": "BUROMAT",
+          "siret": "30270097600053",
+          "montant": "Tranche de 90K€ à 214 999,99 euros HT",
+          "sirene": {
+            "siren": "302700976",
+            "nom": "BOREAM",
+            "tranche_effectif": "11",
+            "section_activite": "G",
+            "nature_juridique": "5710"
+          }
+        }
+      ]
+    },
+    "prix_unitaires": {
+      "open_data_trouve": false,
+      "plus_proche": "BP Nantes article 21841 — Matériel de bureau et mobilier scolaire = 898 000 € (agrégat, pas €/chaise)",
+      "cada": "Avis 201803461 (Chorus dump défavorable) ; conseil 20221455 + avis 20231923/202400320 (prix unitaires occultés) ; avis 20226583 (mandats communicables pièce à pièce sous occultation).",
+      "doc": "docs/cada-chorus-et-prix-unitaires.md"
+    },
+    "note": "Aucun jeu open data national de mandats/grand livre/factures ligne à ligne trouvé (sonde data.gouv + Nantes/Bordeaux/Strasbourg/Rennes/Paris/Toulouse, 3 déc. 2026)."
   }
 }

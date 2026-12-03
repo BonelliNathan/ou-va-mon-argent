@@ -1,0 +1,185 @@
+{
+  "meta": {
+    "dep": "44",
+    "nom": "Loire-Atlantique",
+    "generated": "2026-12-03",
+    "fiabilite": "vérifié",
+    "fetched_at": "2026-12-03T06:29:35-05:00"
+  },
+  "ofgl_2024": {
+    "n_communes": 207,
+    "personnel_md": 0.969,
+    "fonctionnement_md": 1.694,
+    "achats_md": 0.435,
+    "personnel_eur_hab_p50": 431,
+    "personnel_eur_hab_p90": 801,
+    "top5_personnel": [
+      {
+        "nom": "Nantes",
+        "m€": 234.8,
+        "€/hab": 716
+      },
+      {
+        "nom": "Saint-Nazaire",
+        "m€": 68.0,
+        "€/hab": 921
+      },
+      {
+        "nom": "Saint-Herblain",
+        "m€": 51.8,
+        "€/hab": 1031
+      },
+      {
+        "nom": "Rezé",
+        "m€": 40.0,
+        "€/hab": 915
+      },
+      {
+        "nom": "Saint-Sébastien-sur-Loire",
+        "m€": 23.2,
+        "€/hab": 801
+      }
+    ]
+  },
+  "decp_mois_echantillon": {
+    "n": 75,
+    "single_bid_pct": 14.93,
+    "sans_pub_pct": 2.67,
+    "top_acheteurs": [
+      {
+        "siret": "21440184600016",
+        "n": 1,
+        "montant": 12000000.0,
+        "nom": "COMMUNE DE SAINT-NAZAIRE"
+      },
+      {
+        "siret": "24440064400013",
+        "n": 2,
+        "montant": 9589993.8,
+        "nom": "COMMUNAUTE D'AGGLO DE LA REGION NAZAIRIENNE ET DE L'ESTUAIRE (CARENE)"
+      },
+      {
+        "siret": "21440067300015",
+        "n": 19,
+        "montant": 8132093.11,
+        "nom": "COMMUNE DE GUEMENE-PENFAO"
+      },
+      {
+        "siret": "20007154600010",
+        "n": 2,
+        "montant": 3573333.0,
+        "nom": "CC SUD RETZ ATLANTIQUE"
+      },
+      {
+        "siret": "21440128300012",
+        "n": 28,
+        "montant": 2292474.3,
+        "nom": "COMMUNE DE PLESSE"
+      }
+    ],
+    "top_titulaires": [
+      {
+        "siret": "31319676800094",
+        "n": 1,
+        "montant": 12000000.0,
+        "nom": "EIFFAGE ENERGIE SYSTEMES - LOIRE OCEAN (EES-LO)"
+      },
+      {
+        "siret": "41316684400055",
+        "n": 1,
+        "montant": 12000000.0,
+        "nom": "LUCITEA ATLANTIQUE"
+      },
+      {
+        "siret": "50875086600115",
+        "n": 1,
+        "montant": 12000000.0,
+        "nom": "IN' ENERGIES (ADVANCED ENERGIES - OMEXOM ENERGIES RENOUVELABLES TOURS)"
+      },
+      {
+        "siret": "77566487304147",
+        "n": 1,
+        "montant": 12000000.0,
+        "nom": "BOUYGUES ENERGIES & SERVICES (BOUYGUES ENERGIES & SERVICES)"
+      },
+      {
+        "siret": "34431386100389",
+        "n": 1,
+        "montant": 9400000.0,
+        "nom": "SOGEA OUEST TP"
+      }
+    ]
+  },
+  "nantes_marches_2022_2025": {
+    "n": 1690,
+    "procedures": [
+      [
+        "Procédure adaptée",
+        731
+      ],
+      [
+        "Appel d'offres ouvert",
+        406
+      ],
+      [
+        "Procédure adaptée (MAPA)",
+        174
+      ],
+      [
+        "Appel d’offres ouvert",
+        158
+      ],
+      [
+        "Marché subséquent à un accord-cadre",
+        69
+      ]
+    ],
+    "formes_prix": [
+      [
+        "Forfaitaire",
+        578
+      ],
+      [
+        "Prix révisables",
+        415
+      ],
+      [
+        "Prix fermes",
+        326
+      ],
+      [
+        "Unitaire",
+        191
+      ],
+      [
+        "Prix fermes actualisables",
+        120
+      ],
+      [
+        "Mixte",
+        50
+      ]
+    ],
+    "mobilier_n": 30,
+    "bp_012_personnel_m€": 212.971,
+    "bp_mobilier_scolaire_21841": {
+      "article": "21841",
+      "libelle": "MATÉRIEL DE BUREAU ET MOBILIER SCOLAIRE",
+      "montant": 898000.0,
+      "chapitre": "21",
+      "fonction": "CLASSES REGROUPÉES",
+      "section": "I"
+    }
+  },
+  "limites": [
+    "DECP mensuel national ne couvre que 75 marchés localisés 44.",
+    "Prix unitaires absents des open data et souvent non communicables via CADA.",
+    "BP = crédits votés par article, pas factures."
+  ],
+  "live_check_ofgl_personnel": {
+    "tot": 969457278.67,
+    "n": 207
+  },
+  "nantes_marches_2025_total": 442,
+  "sirene_note": "Enrichi via recherche-entreprises.api.gouv.fr (quelques 429)."
+}

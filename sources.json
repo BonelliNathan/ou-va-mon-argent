@@ -1,8 +1,8 @@
 {
   "titre": "Catalogue des sources — dépenses publiques françaises",
-  "generated": "2026-12-02",
+  "generated": "2026-12-03",
   "timezone": "Europe/Paris",
-  "generated_label": "2 décembre 2026",
+  "generated_label": "3 décembre 2026",
   "categories": [
     {
       "id": "apd",
@@ -2573,6 +2573,100 @@
       "history": "",
       "update": "",
       "feeds": "index.html onglets Communes/Marchés/Salaires",
+      "verifie_le": "2026-12-03",
+      "fiabilite": "vérifié"
+    },
+    {
+      "id": "ofgl-communes-44",
+      "name": "OFGL — communes Loire-Atlantique (base consolidée 2024)",
+      "categories": [
+        "communes"
+      ],
+      "url": "https://data.ofgl.fr/explore/dataset/ofgl-base-communes-consolidee/",
+      "scope": "207 communes du 44 : frais de personnel, fonctionnement, achats, €/hab.",
+      "api": true,
+      "api_detail": "Explore API v2.1",
+      "format": "JSON/CSV",
+      "licence": "Licence Ouverte",
+      "test": "200 via connector loire_atlantique / dump data/departements/44/ofgl_2024.json",
+      "figure": "Personnel 0,969 Md€ ; p50 431 €/hab ; p90 801 €/hab",
+      "verified": true,
+      "montant": 969000000.0,
+      "annee": "2024",
+      "nature": "dépenses",
+      "mesure": "brut",
+      "verifie_le": "2026-12-03",
+      "fiabilite": "vérifié"
+    },
+    {
+      "id": "nantes-marches-2022-2025",
+      "name": "Nantes Métropole — marchés publics conclus 2022-2025",
+      "categories": [
+        "marches"
+      ],
+      "url": "https://data.nantesmetropole.fr/",
+      "scope": "1690 marchés Ville/Métropole/CCAS ; procédures, formes de prix, titulaires SIRET.",
+      "api": true,
+      "format": "JSON",
+      "licence": "Licence Ouverte",
+      "test": "200 connector nantes_marches ; dumps data/departements/44/nantes/",
+      "figure": "1690 marchés ; 191 à forme Unitaire (montant total, pas €/unité)",
+      "verified": true,
+      "annee": "2022-2025",
+      "nature": "marchés",
+      "verifie_le": "2026-12-03",
+      "fiabilite": "vérifié"
+    },
+    {
+      "id": "cada-201803461-chorus",
+      "name": "CADA avis 201803461 — dump Chorus défavorable",
+      "categories": [
+        "marches"
+      ],
+      "url": "https://www.cada.fr/201803461",
+      "scope": "Refus de communication brute des bases Chorus 2012-2017 (charge disproportionnée).",
+      "api": false,
+      "format": "HTML",
+      "licence": "n/a",
+      "test": "Lien public ; extrait documenté docs/cada-chorus-et-prix-unitaires.md",
+      "verified": true,
+      "annee": "2019",
+      "nature": "doctrine",
+      "verifie_le": "2026-12-03",
+      "fiabilite": "vérifié"
+    },
+    {
+      "id": "cada-20221455-prix-unitaires",
+      "name": "CADA conseil 20221455 + avis 20231923/202400320 — occultation prix unitaires",
+      "categories": [
+        "marches"
+      ],
+      "url": "https://www.data.gouv.fr/explore/cada/20231923",
+      "scope": "Factures/BPU/DQE : prix unitaires non communicables aux tiers (secret des affaires).",
+      "api": false,
+      "format": "HTML",
+      "licence": "n/a",
+      "test": "Explore CADA data.gouv ; doc locale docs/cada-chorus-et-prix-unitaires.md",
+      "verified": true,
+      "annee": "2022-2024",
+      "nature": "doctrine",
+      "verifie_le": "2026-12-03",
+      "fiabilite": "vérifié"
+    },
+    {
+      "id": "cada-20226583-mandats",
+      "name": "CADA avis 20226583 — mandats communaux communicables pièce à pièce",
+      "categories": [
+        "communes"
+      ],
+      "url": "https://www.data.gouv.fr/explore/cada/20226583",
+      "scope": "Mandats/bordereaux ciblés (L2121-26 CGCT) communicables sous occultation ; dump massif refusé.",
+      "api": false,
+      "format": "HTML",
+      "test": "Explore CADA ; template dans docs/cada-chorus-et-prix-unitaires.md",
+      "verified": true,
+      "annee": "2022",
+      "nature": "doctrine",
       "verifie_le": "2026-12-03",
       "fiabilite": "vérifié"
     }

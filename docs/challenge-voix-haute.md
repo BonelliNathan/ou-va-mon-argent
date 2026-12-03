@@ -94,3 +94,134 @@ Journal tenu pendant le travail, heure de Paris (Europe/Paris). Chaque entrée f
 - Action : onglets Communes / Marchés / Salaires ; 10 connecteurs (8 OK, 2 KO) ; API locale `api/serve.py`.
 - Résultat : index.html régénéré ; captures preview communes/marchés/salaires.
 
+
+## [12:25] Pass 4 — quel département pour un deep-dive exhaustif ?
+
+- Constat : on a un échantillon de 13 grandes villes et un mois DECP national, pas une maille « tout un département ».
+- Challenge : « Montrez TOUTES les communes d'un département + qui gagne les marchés là-bas. Un journaliste local vérifierait commune par commune. »
+- Digue déclenchée par : besoin d'open data riche (OFGL complet + DECP filtrable par lieu/acheteur + idéalement mandats).
+- Action : sonder Loire-Atlantique (44), Isère (38), Bas-Rhin (67) sur OFGL (n communes), DECP (marchés avec lieuExecution code département), portails open data locaux.
+- Résultat : (en cours)
+
+
+## [12:28] Pass 4 — choix du département : Loire-Atlantique (44)
+
+- Constat : Isère 512 communes, Bas-Rhin 514, Loire-Atlantique **207** ; portail Nantes Métropole très fourni (marchés, BP article, subventions).
+- Challenge : « Un département moyen avec open data local riche vaut mieux qu'un gros département pauvre en portail. »
+- Digue déclenchée par : Nantes publie BP par article M14 + marchés 2022-2025 ; OFGL/CIC couvrent les 207 communes.
+- Action : dump intégral OFGL 2024 + CIC 2025 pour le 44 ; DECP mensuel filtré 44 ; exports Nantes.
+- Résultat : `data/departements/44/` — 207/207 communes ; personnel OFGL 44 = **0,969 Md€** ; Nantes personnel 234,8 M€.
+
+## [12:35] Pass 4 — DECP mensuel trop mince pour le 44
+
+- Constat : seulement **75 marchés** avec lieuExecution=44 dans decp-2026-12.json.
+- Challenge : « Ce n'est pas un deep-dive marchés départemental. »
+- Digue déclenchée par : 75 << activité réelle ; single-bid 14,9 % sur ce mini-échantillon (non généralisable).
+- Action : basculer sur les jeux Nantes Métropole 2022-2025 (**1 690 marchés** ville) + garder DECP 44 comme contrôle national.
+- Résultat : `nantes_analyse.json` — procédure adaptée dominante ; **191** marchés « forme Unitaire » mais montants en **tranches**, jamais €/article.
+
+## [12:40] Pass 4 — où sont les mandats / prix unitaires ?
+
+- Constat : recherches data.gouv « mandats de paiement », « grand livre », « factures payées », « prix unitaire » → **0 jeu communal pertinent**.
+- Challenge : « Sans mandats, la chaise à 650 € reste indémontrable en open data. »
+- Digue déclenchée par : BP Nantes article **21841 « Matériel de bureau et mobilier scolaire » = 898 000 €** (2022) — agrégat, pas un prix de chaise ; marché BUROMAT « mobilier parties communes » en tranche 90–215 k€.
+- Action : lire la doctrine CADA sur les prix unitaires (avis UGAP 20231923 / conseil 20221455).
+- Résultat : **les bordereaux de prix unitaires ne sont en principe pas communicables aux tiers** (secret des affaires). Factures/bons de commande seulement après **occultation des prix unitaires**. Digue juridique, pas seulement technique.
+
+## [12:45] Pass 4 — CADA / Chorus
+
+- Constat : avis CADA **201803461** (18/04/2019) sur dump Chorus 2012-2017.
+- Challenge : « Peut-on forcer l'ouverture de Chorus Pro via CADA ? »
+- Digue déclenchée par : avis **défavorable** — 10 M paiements/an, milliers de tables, charge disproportionnée, mélange de secrets protégés.
+- Action : rédiger `docs/cada-chorus-et-prix-unitaires.md` (modèles de demande ciblée vs dump massif).
+- Résultat : dump brut = refus probable ; demande ciblée (un marché, une facture) = possible avec occultations.
+
+## [12:50] Pass 4 — UGAP / OECP toujours KO en fetch
+
+- Constat : UGAP TLS eof ; OECP 403 ; aucun jeu OECP sur data.gouv.
+- Challenge : « Contourner sans violer les règles. »
+- Digue déclenchée par : CADA 20231923 porte sur l'UGAP (bons de commande / livrables conseil) — pas le catalogue prix.
+- Action : documenter KO ; garder AN QE 11531 comme seule comparaison de panier sourcée ; connecteurs restent KO avec note CADA.
+- Résultat : pas de déblocage technique ; déblocage juridique partiel via CADA au cas par cas.
+
+
+## [13:00] Pass 4 — summary 44 figé, connector live OK
+
+**Décision prise :** `data/departements/44/summary.json` + connector `loire_atlantique` (live check OFGL 207 + Nantes marchés 2025 count).
+**Pourquoi pas l’inverse :** Ne pas re-télécharger 207 communes à chaque CLI ; le dump lourd est déjà versionné en JSON/CSV ; le connector vérifie la fraîcheur.
+**Preuve / source :** Connector OK records=207 ; summary personnel 0,969 Md€, p50 431 €/hab, p90 801 €/hab.
+**Risque restant :** DECP mensuel national trop mince (75) — s’appuyer sur Nantes 1690 pour concentration.
+
+## [13:05] Pass 4 — UGAP TLS / OECP 403 toujours KO
+
+**Décision prise :** Documenter KO + doctrine CADA (prix unitaires non communicables) ; pas de workaround cookie/scraping invasif.
+**Pourquoi pas l’inverse :** Contourner TLS/403 via browser session cookies = hors règles ; AN QE 11531 déjà cité pour panier UGAP -29%.
+**Preuve / source :** connectors ugap/oecp rejoués KO ; docs/cada-chorus-et-prix-unitaires.md.
+**Risque restant :** Prix unitaires catalogues centraux restent opaques sans publication volontaire.
+
+## [13:10] Pass 4 — chercher mandats / grand livre publiés
+
+**Décision prise :** Sonde data.gouv + portails métropoles (Nantes, Lyon, Bordeaux, Strasbourg, Grenoble) pour « mandat » « grand livre » « facture » « prix unitaire ».
+**Pourquoi pas l’inverse :** Ne pas inventer d’exemples ; si vide, documenter le vide comme digue.
+**Preuve / source :** (à remplir après sonde)
+**Risque restant :** Même si un PDF de mandat sort, le prix unitaire peut être occulté.
+
+
+## [13:25] Pass 4 — open data mandats / prix unitaires = vide
+
+**Décision prise :** Documenter l'absence : 0 hit data.gouv sur mandats/factures/BPU ; portails métropoles = marchés + BP seulement. Enrichir docs/cada avec avis 20226583 (mandats piece-à-piece), 202400320, 20237174.
+**Pourquoi pas l'inverse :** Inventer un « exemple de chaise à 650 € » sans source violerait la règle chiffre-sans-source.
+**Preuve / source :** data/departements/44/mandats_prix_unitaires_probe*.json ; cada explore links.
+**Risque restant :** Une commune isolée peut publier un PDF hors portail open data — hors radar API.
+
+## [13:35] Pass 4 — index : onglet Loire-Atlantique
+
+**Décision prise :** Nouvel onglet `dept44` dans index.html + bloc `departement_44` dans vue-ensemble.json (OFGL 207, top communes, formes de prix Nantes, article BP 21841 = 898 k€).
+**Pourquoi pas l'inverse :** Ne pas noyer le tab Communes France entière ; deep-dive séparé = lisible.
+**Preuve / source :** index.html tab-dept44 ; data/departements/44/summary.json.
+**Risque restant :** DECP mensuel 75 marchés — KPI single-bid départemental fragile ; affiché avec caveat.
+
+## [13:40] Pass 4 — UGAP/OECP : pas de contournement invasif
+
+**Décision prise :** Laisser KO ; noter CADA occultation prix unitaires ; pas de cookies/session browser pour forcer le catalogue.
+**Pourquoi pas l'inverse :** Workaround TLS via session authentifiée = hors règles safety.
+**Preuve / source :** connectors rejoués KO 3 déc. 2026 06:29 America/Bogota.
+**Risque restant :** Un miroir PDF OECP sur data.gouv pourrait apparaître plus tard — à re-sonder.
+
+
+## [14:00] Pass 4 — bug JS slice Python dans index
+
+**Décision prise :** Remplacer `(m.objet||'')[:80]` (syntaxe Python) par `.slice(0,80)` ; tous les onglets étaient vides.
+**Pourquoi pas l'inverse :** Laisser le syntax error aurait cassé Budget/Communes/Marchés aussi.
+**Preuve / source :** `node --check` Unexpected token ':' ; screenshots post-fix distincts (md5 différents).
+**Risque restant :** Autres fragments générés par Python dans le HTML à auditer.
+
+## [14:10] Pass 4 — SIRENE enrichissement partiel (429)
+
+**Décision prise :** Enrichir top acheteurs/titulaires DECP 44 + 5 titulaires mobilier Nantes via recherche-entreprises ; accepter quelques 429.
+**Pourquoi pas l'inverse :** Ne pas marteler l'API ; pacing 1,1s déjà en place.
+**Preuve / source :** data/departements/44/decp_sirene_enrich.json ; Guémené-Penfao, Eiffage, SPORTEST, BOREAM…
+**Risque restant :** Échantillon DECP mensuel 75 marchés ≠ exhaustif département.
+
+## [14:20] Pass 4 — clôture boucle (commit local)
+
+**Décision prise :** Commit local sans push ; screenshots dans screenshots/ ; rapport FR au parent.
+**Pourquoi pas l'inverse :** Consignes : jamais push / jamais public.
+**Preuve / source :** git status + log local.
+**Risque restant :** Canvas cloud non re-sync dans cette boucle (index local prioritaire).
+
+
+## [14:35] Pass 4 — « forme Unitaire » ≠ prix unitaire publié
+
+**Décision prise :** Noter qu'un marché Nantes 2024 « Unitaire » (ex. square des Lauriers, 428 208 €) donne le **montant total**, pas le €/m² ou €/banc.
+**Pourquoi pas l'inverse :** Confondre forme de prix contractuelle et open data ligne à ligne induirait en erreur sur la « chaise à 650 € ».
+**Preuve / source :** API Nantes `forme_du_prix=Unitaire`, `montant_eur=428208.28` ; data.gouv BPU/DCE = 0 hit.
+**Risque restant :** Profils acheteurs (AWS, Megalis) peuvent héberger des DCE PDF avec BPU — hors open data indexé, à sonder manuellement plus tard.
+
+## [14:40] Pass 4 — Isère/Bas-Rhin ont plus de communes OFGL, 44 a le meilleur portail marchés
+
+**Décision prise :** Maintenir 44 malgré 207 communes vs 512/514 : Nantes open data marchés 1690 + BP articles compensent.
+**Pourquoi pas l'inverse :** Un dump OFGL 38/67 sans marchés locaux riches n'aurait pas servi l'objectif prix/concentration.
+**Preuve / source :** OFGL count live ; connector nantes_marches OK 1690.
+**Risque restant :** Refaire 38 ou 67 en Pass 5 si besoin de volume communal.
+

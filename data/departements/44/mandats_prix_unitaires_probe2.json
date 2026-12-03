@@ -1,0 +1,218 @@
+[
+  {
+    "portal": "bordeaux",
+    "q": "mandat",
+    "title": "Indemnités des élus de la ville du Haillan",
+    "id": "leh_indemnites_elus_2020"
+  },
+  {
+    "portal": "bordeaux",
+    "q": "marché public",
+    "title": "Marchés Publics de Bordeaux Métropole - de 2018 à 2024",
+    "id": "met_marches_publics_2019"
+  },
+  {
+    "portal": "bordeaux",
+    "q": "marché public",
+    "title": "Marchés publics notifiés en 2016",
+    "id": "marches_publics_notifies_2016"
+  },
+  {
+    "portal": "bordeaux",
+    "q": "marché public",
+    "title": "Marchés Publics de Bordeaux Métropole et des communes mutulalisées- depuis 2024",
+    "id": "met_marches_publics_2024"
+  },
+  {
+    "portal": "bordeaux",
+    "q": "marché public",
+    "title": "Marchés publics notifiés en 2018",
+    "id": "marches_publics_notifies_2018"
+  },
+  {
+    "portal": "bordeaux",
+    "q": "budget",
+    "title": "Budget supplémentaire 2021 de la ville de Bordeaux",
+    "id": "bor_budgetsupp_2021"
+  },
+  {
+    "portal": "bordeaux",
+    "q": "budget",
+    "title": "Budget supplémentaire 2019 de la ville de Bordeaux",
+    "id": "bor_budgetsupp_2019"
+  },
+  {
+    "portal": "bordeaux",
+    "q": "budget",
+    "title": "Budget primitif 2012 de Bordeaux Métropole",
+    "id": "budget_primitif_2012"
+  },
+  {
+    "portal": "bordeaux",
+    "q": "budget",
+    "title": "Compte Administratif 2017 de Bordeaux Métropole",
+    "id": "compte-administratif-bordeaux-metropole-2017"
+  },
+  {
+    "portal": "strasbourg",
+    "q": "mandat",
+    "title": "Origine géographique des titulaires de marchés 2018-2023",
+    "id": "origine_geographique_des_titulaires_de_marches"
+  },
+  {
+    "portal": "strasbourg",
+    "q": "mandat",
+    "title": "2014-2020 Plans des quartiers \"Elus\"",
+    "id": "plans_des_quartiers_elus"
+  },
+  {
+    "portal": "strasbourg",
+    "q": "mandat",
+    "title": "2020-2026 Plans des quartiers élus",
+    "id": "plans_referents_quartiers_elus_2020"
+  },
+  {
+    "portal": "strasbourg",
+    "q": "mandat",
+    "title": "2014-2020 Quartiers \"Elus\" de la ville de Strasbourg",
+    "id": "strasbourg-quartiers-elus"
+  },
+  {
+    "portal": "strasbourg",
+    "q": "marché public",
+    "title": "Noël 2019 - Chalet",
+    "id": "noel-2019-chalet"
+  },
+  {
+    "portal": "strasbourg",
+    "q": "marché public",
+    "title": "Sites des marchés d'approvisionnement de Strasbourg",
+    "id": "sites-marches-d-approvisionnement"
+  },
+  {
+    "portal": "strasbourg",
+    "q": "marché public",
+    "title": "Origine géographique des titulaires de marchés 2018-2023",
+    "id": "origine_geographique_des_titulaires_de_marches"
+  },
+  {
+    "portal": "strasbourg",
+    "q": "marché public",
+    "title": "Données essentielles des marchés publics 2018-2023",
+    "id": "donnees_essentielles_des_marches_publics"
+  },
+  {
+    "portal": "strasbourg",
+    "q": "budget",
+    "title": "Comptes de la Ville de Strasbourg",
+    "id": "comptes-des-collectivites"
+  },
+  {
+    "portal": "strasbourg",
+    "q": "budget",
+    "title": "Origine géographique des titulaires de marchés 2018-2023",
+    "id": "origine_geographique_des_titulaires_de_marches"
+  },
+  {
+    "portal": "strasbourg",
+    "q": "budget",
+    "title": "Données essentielles des marchés publics 2018-2023",
+    "id": "donnees_essentielles_des_marches_publics"
+  },
+  {
+    "portal": "strasbourg",
+    "q": "budget",
+    "title": "Budget participatif",
+    "id": "budget_participatif"
+  },
+  {
+    "portal": "strasbourg",
+    "q": "dépense",
+    "title": "Boucles sportives : Vitaboucle",
+    "id": "boucles_sportives_vitaboucle"
+  },
+  {
+    "portal": "rennes",
+    "q": "mandat",
+    "title": "Circonscriptions d'Ille-et-Vilaine",
+    "id": "circonscription_iev"
+  },
+  {
+    "portal": "rennes",
+    "q": "mandat",
+    "title": "Circonscriptions sur les communes de Rennes Métropole",
+    "id": "circonscription_rm"
+  },
+  {
+    "portal": "rennes",
+    "q": "marché public",
+    "title": "Eléments topographiques liés aux axes de ruissellement (cuvettes et remblais) sur Rennes Métropole",
+    "id": "element_topographique_ruissellement"
+  },
+  {
+    "portal": "rennes",
+    "q": "marché public",
+    "title": "Statistiques des mutations immobilières à la commune et au sous-quartier (DVF)",
+    "id": "statistique_mutation_immobiliere_dvf_rm"
+  },
+  {
+    "portal": "rennes",
+    "q": "marché public",
+    "title": "Mutations immobilières sur Rennes Métropole (DVF)",
+    "id": "mutation_immobiliere_dvf_rm"
+  },
+  {
+    "portal": "rennes",
+    "q": "marché public",
+    "title": "Marchés conclus par Rennes Métropole et la ville de Rennes",
+    "id": "marche-conclu"
+  },
+  {
+    "portal": "rennes",
+    "q": "budget",
+    "title": "BP 2017 - Ville De Rennes - Budgets Annexes",
+    "id": "bp-2017-ville-de-rennes-budgets-annexes"
+  },
+  {
+    "portal": "rennes",
+    "q": "budget",
+    "title": "BP 2018 - Ville De Rennes - Budgets Annexes",
+    "id": "bp-2018-ville-de-rennes-budgets-annexes"
+  },
+  {
+    "portal": "rennes",
+    "q": "budget",
+    "title": "BP 2017 - Rennes Métropole",
+    "id": "bp-2017-rennes-metropole"
+  },
+  {
+    "portal": "rennes",
+    "q": "budget",
+    "title": "CA 2018 - Subvention aux associations - Ville de Thorigné-Fouillard",
+    "id": "ca-2018-subvention-aux-associations-ville-de-thorigne-fouillard"
+  },
+  {
+    "portal": "rennes",
+    "q": "dépense",
+    "title": "BP 2017 - Ville De Rennes - Budgets Annexes",
+    "id": "bp-2017-ville-de-rennes-budgets-annexes"
+  },
+  {
+    "portal": "rennes",
+    "q": "dépense",
+    "title": "BP 2018 - Ville De Rennes - Budgets Annexes",
+    "id": "bp-2018-ville-de-rennes-budgets-annexes"
+  },
+  {
+    "portal": "rennes",
+    "q": "dépense",
+    "title": "BP 2014 - Ville de Rennes - Budget Annexes",
+    "id": "bp-2014-budgets-annexes"
+  },
+  {
+    "portal": "rennes",
+    "q": "dépense",
+    "title": "BP 2013 - Ville de Rennes - Budget Annexes",
+    "id": "bp-2013-budget-annexes"
+  }
+]

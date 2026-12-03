@@ -1,15 +1,17 @@
 {
   "reports": [
     {
-      "source": "oecp",
-      "ok": false,
-      "fetched_at": "2026-12-03T06:02:29-05:00",
+      "source": "nantes_marches",
+      "ok": true,
+      "fetched_at": "2026-12-03T06:35:18-05:00",
       "since": null,
-      "files": [],
-      "records": 0,
-      "error": "HTTP Error 403: Forbidden",
-      "notes": "403/blocage fréquent. Téléchargement manuel des rapports OECP.",
-      "endpoint": "https://www.economie.gouv.fr/daj/observatoire-economique-commande-publique"
+      "files": [
+        "data/raw/nantes_marches/2026-12-03/counts.json"
+      ],
+      "records": 1690,
+      "error": null,
+      "notes": "Comptes par millésime; dumps détaillés dans data/departements/44/nantes/",
+      "endpoint": "https://data.nantesmetropole.fr/api/explore/v2.1/catalog/datasets"
     }
   ]
 }

@@ -1,0 +1,214 @@
+[
+  {
+    "siret": "21440184600016",
+    "n": 1,
+    "montant": 12000000.0,
+    "nom": "COMMUNE DE SAINT-NAZAIRE",
+    "sirene": {
+      "siren": "214401846",
+      "nom": "COMMUNE DE SAINT-NAZAIRE",
+      "tranche_effectif": "42",
+      "section_activite": "O",
+      "nature_juridique": "7210"
+    }
+  },
+  {
+    "siret": "24440064400013",
+    "n": 2,
+    "montant": 9589993.8,
+    "nom": "COMMUNAUTE D'AGGLO DE LA REGION NAZAIRIENNE ET DE L'ESTUAIRE (CARENE)",
+    "sirene": {
+      "siren": "244400644",
+      "nom": "COMMUNAUTE D'AGGLO DE LA REGION NAZAIRIENNE ET DE L'ESTUAIRE (CARENE)",
+      "tranche_effectif": "41",
+      "section_activite": "O",
+      "nature_juridique": "7348"
+    }
+  },
+  {
+    "siret": "21440067300015",
+    "n": 19,
+    "montant": 8132093.11,
+    "nom": null,
+    "sirene": {
+      "siren": "214400673",
+      "nom": "COMMUNE DE GUEMENE-PENFAO",
+      "tranche_effectif": "22",
+      "section_activite": "O",
+      "nature_juridique": "7210"
+    }
+  },
+  {
+    "siret": "20007154600010",
+    "n": 2,
+    "montant": 3573333.0,
+    "nom": null,
+    "sirene": {
+      "siren": "200071546",
+      "nom": "CC SUD RETZ ATLANTIQUE",
+      "tranche_effectif": "22",
+      "section_activite": "O",
+      "nature_juridique": "7346"
+    }
+  },
+  {
+    "siret": "21440128300012",
+    "n": 28,
+    "montant": 2292474.3,
+    "nom": null,
+    "sirene": {
+      "siren": "214401283",
+      "nom": "COMMUNE DE PLESSE",
+      "tranche_effectif": "22",
+      "section_activite": "O",
+      "nature_juridique": "7210"
+    }
+  },
+  {
+    "siret": "21440132500011",
+    "n": 4,
+    "montant": 1922102.17,
+    "nom": null,
+    "sirene": {
+      "siren": "214401325",
+      "nom": "COMMUNE DE PORNICHET",
+      "tranche_effectif": "32",
+      "section_activite": "O",
+      "nature_juridique": "7210"
+    }
+  },
+  {
+    "siret": "21440135800095",
+    "n": 5,
+    "montant": 1760694.11,
+    "nom": null,
+    "sirene": {
+      "siren": "214401358",
+      "nom": "COMMUNE DU POULIGUEN",
+      "tranche_effectif": "22",
+      "section_activite": "O",
+      "nature_juridique": "7210"
+    }
+  },
+  {
+    "siret": "21440201800011",
+    "n": 1,
+    "montant": 948608.69,
+    "nom": null,
+    "sirene": {
+      "error": "HTTP Error 429: Too Many Requests"
+    }
+  },
+  {
+    "type": "titulaire",
+    "siret": "31319676800094",
+    "n": 1,
+    "montant": 12000000.0,
+    "nom": null,
+    "tranche": null,
+    "sirene": {
+      "siren": "313196768",
+      "nom": "EIFFAGE ENERGIE SYSTEMES - LOIRE OCEAN (EES-LO)",
+      "tranche_effectif": "32",
+      "section_activite": "F",
+      "nature_juridique": "5710"
+    }
+  },
+  {
+    "type": "titulaire",
+    "siret": "41316684400055",
+    "n": 1,
+    "montant": 12000000.0,
+    "nom": "LUCITEA ATLANTIQUE",
+    "tranche": "12",
+    "sirene": {
+      "siren": "413166844",
+      "nom": "LUCITEA ATLANTIQUE",
+      "tranche_effectif": "12",
+      "section_activite": "F",
+      "nature_juridique": "5710"
+    }
+  },
+  {
+    "type": "titulaire",
+    "siret": "50875086600115",
+    "n": 1,
+    "montant": 12000000.0,
+    "nom": "IN' ENERGIES (ADVANCED ENERGIES - OMEXOM ENERGIES RENOUVELABLES TOURS)",
+    "tranche": "21",
+    "sirene": {
+      "error": "HTTP Error 429: Too Many Requests"
+    }
+  },
+  {
+    "type": "titulaire",
+    "siret": "77566487304147",
+    "n": 1,
+    "montant": 12000000.0,
+    "nom": "BOUYGUES ENERGIES & SERVICES (BOUYGUES ENERGIES & SERVICES)",
+    "tranche": "51",
+    "sirene": {
+      "siren": "775664873",
+      "nom": "BOUYGUES ENERGIES & SERVICES (BOUYGUES ENERGIES & SERVICES)",
+      "tranche_effectif": "51",
+      "section_activite": "F",
+      "nature_juridique": "5710"
+    }
+  },
+  {
+    "type": "titulaire",
+    "siret": "34431386100389",
+    "n": 1,
+    "montant": 9400000.0,
+    "nom": "SOGEA OUEST TP",
+    "tranche": "31",
+    "sirene": {
+      "siren": "344313861",
+      "nom": "SOGEA OUEST TP",
+      "tranche_effectif": "31",
+      "section_activite": "F",
+      "nature_juridique": "5710"
+    }
+  },
+  {
+    "type": "titulaire",
+    "siret": "41008426300038",
+    "n": 1,
+    "montant": 9400000.0,
+    "nom": null,
+    "tranche": null,
+    "sirene": {
+      "siren": "410084263",
+      "nom": "ATLANTIQUE ASSAINISSEMENT ET AMENAGEMENT (S3A)",
+      "tranche_effectif": "21",
+      "section_activite": "F",
+      "nature_juridique": "5710"
+    }
+  },
+  {
+    "type": "titulaire",
+    "siret": "83483196800021",
+    "n": 1,
+    "montant": 9400000.0,
+    "nom": "ATES (ATLANTIQUE TRAVAUX ENVIRONNEMENT SERVICE)",
+    "tranche": "12",
+    "sirene": {
+      "siren": "834831968",
+      "nom": "ATES (ATLANTIQUE TRAVAUX ENVIRONNEMENT SERVICE)",
+      "tranche_effectif": "12",
+      "section_activite": "F",
+      "nature_juridique": "5710"
+    }
+  },
+  {
+    "type": "titulaire",
+    "siret": "72202858672202",
+    "n": 4,
+    "montant": 3845222.59,
+    "nom": null,
+    "tranche": null,
+    "sirene": {
+      "error": "HTTP Error 429: Too Many Requests"
+    }
+  }
+]

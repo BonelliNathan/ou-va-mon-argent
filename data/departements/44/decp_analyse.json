@@ -1,0 +1,1552 @@
+{
+  "meta": {
+    "dep": "44",
+    "fichier": "data/raw/decp/2026-12-03/decp-2026-12.json",
+    "n_marches": 75,
+    "fiabilite": "vérifié",
+    "note": "Filtre lieuExecution code 44 OU SIRET acheteur 2144/2444/2244 OU SIREN commune OFGL 44. Échantillon mensuel DECP."
+  },
+  "single_bid_rate_pct": 14.93,
+  "sans_publicite_pct": 2.67,
+  "procedures": [
+    [
+      "Procédure adaptée",
+      58
+    ],
+    [
+      "Appel d'offres ouvert",
+      15
+    ],
+    [
+      "Marché passé sans publicité ni mise en concurrence préalable",
+      2
+    ]
+  ],
+  "montant_sum": 41572524.16,
+  "top_acheteurs": [
+    {
+      "siret": "21440184600016",
+      "n": 1,
+      "montant": 12000000.0,
+      "nom": "COMMUNE DE SAINT-NAZAIRE"
+    },
+    {
+      "siret": "24440064400013",
+      "n": 2,
+      "montant": 9589993.8,
+      "nom": "COMMUNAUTE D'AGGLO DE LA REGION NAZAIRIENNE ET DE L'ESTUAIRE (CARENE)"
+    },
+    {
+      "siret": "21440067300015",
+      "n": 19,
+      "montant": 8132093.11,
+      "nom": null
+    },
+    {
+      "siret": "20007154600010",
+      "n": 2,
+      "montant": 3573333.0,
+      "nom": null
+    },
+    {
+      "siret": "21440128300012",
+      "n": 28,
+      "montant": 2292474.3,
+      "nom": null
+    },
+    {
+      "siret": "21440132500011",
+      "n": 4,
+      "montant": 1922102.17,
+      "nom": null
+    },
+    {
+      "siret": "21440135800095",
+      "n": 5,
+      "montant": 1760694.11,
+      "nom": null
+    },
+    {
+      "siret": "21440201800011",
+      "n": 1,
+      "montant": 948608.69,
+      "nom": null
+    },
+    {
+      "siret": "24440061000055",
+      "n": 5,
+      "montant": 480426.01,
+      "nom": null
+    },
+    {
+      "siret": "25440124300012",
+      "n": 3,
+      "montant": 384633.0,
+      "nom": null
+    }
+  ],
+  "top_titulaires": [
+    {
+      "siret": "31319676800094",
+      "n": 1,
+      "montant": 12000000.0,
+      "nom": null,
+      "tranche": null
+    },
+    {
+      "siret": "41316684400055",
+      "n": 1,
+      "montant": 12000000.0,
+      "nom": "LUCITEA ATLANTIQUE",
+      "tranche": "12"
+    },
+    {
+      "siret": "50875086600115",
+      "n": 1,
+      "montant": 12000000.0,
+      "nom": "IN' ENERGIES (ADVANCED ENERGIES - OMEXOM ENERGIES RENOUVELABLES TOURS)",
+      "tranche": "21"
+    },
+    {
+      "siret": "77566487304147",
+      "n": 1,
+      "montant": 12000000.0,
+      "nom": "BOUYGUES ENERGIES & SERVICES (BOUYGUES ENERGIES & SERVICES)",
+      "tranche": "51"
+    },
+    {
+      "siret": "34431386100389",
+      "n": 1,
+      "montant": 9400000.0,
+      "nom": "SOGEA OUEST TP",
+      "tranche": "31"
+    },
+    {
+      "siret": "41008426300038",
+      "n": 1,
+      "montant": 9400000.0,
+      "nom": null,
+      "tranche": null
+    },
+    {
+      "siret": "83483196800021",
+      "n": 1,
+      "montant": 9400000.0,
+      "nom": "ATES (ATLANTIQUE TRAVAUX ENVIRONNEMENT SERVICE)",
+      "tranche": "12"
+    },
+    {
+      "siret": "72202858672202",
+      "n": 4,
+      "montant": 3845222.59,
+      "nom": null,
+      "tranche": null
+    },
+    {
+      "siret": "48718001000018",
+      "n": 1,
+      "montant": 3333333.0,
+      "nom": "ENTREPRISE BODIN",
+      "tranche": "21"
+    },
+    {
+      "siret": "78818429900014",
+      "n": 3,
+      "montant": 2094202.25,
+      "nom": "SAS LANDAIS ANDRE",
+      "tranche": "22"
+    },
+    {
+      "siret": "32308615700027",
+      "n": 2,
+      "montant": 1907404.59,
+      "nom": null,
+      "tranche": null
+    },
+    {
+      "siret": "33470878100029",
+      "n": 1,
+      "montant": 948608.69,
+      "nom": null,
+      "tranche": null
+    },
+    {
+      "siret": "79324674500053",
+      "n": 1,
+      "montant": 700000.0,
+      "nom": null,
+      "tranche": null
+    },
+    {
+      "siret": "45311138700024",
+      "n": 1,
+      "montant": 489000.0,
+      "nom": null,
+      "tranche": null
+    },
+    {
+      "siret": "92499894100026",
+      "n": 1,
+      "montant": 390000.0,
+      "nom": null,
+      "tranche": null
+    }
+  ],
+  "marches": [
+    {
+      "id": "2025040208MVA",
+      "objet": "TRAVAUX NEUFS DE RESEAUX SOUPLES",
+      "montant": 12000000.0,
+      "procedure": "Appel d'offres ouvert",
+      "offres": 5,
+      "cpv": "45316110-9",
+      "acheteur": "21440184600016",
+      "titulaires": [
+        "31319676800094",
+        "41316684400055",
+        "50875086600115",
+        "77566487304147"
+      ],
+      "date": "2025-12-08",
+      "lieu": {
+        "code": "44184",
+        "typeCode": "Code commune"
+      },
+      "formePrix": "Mixte"
+    },
+    {
+      "id": "202409030839B",
+      "objet": "EXTENSION SUR LES RESEAUX D EAUX USEES",
+      "montant": 9400000.0,
+      "procedure": "Appel d'offres ouvert",
+      "offres": "NC",
+      "cpv": "45232410-9",
+      "acheteur": "24440064400013",
+      "titulaires": [
+        "34431386100389",
+        "41008426300038",
+        "83483196800021"
+      ],
+      "date": "2025-03-21",
+      "lieu": {
+        "code": "44013",
+        "typeCode": "Code commune"
+      },
+      "formePrix": "Mixte"
+    },
+    {
+      "id": "2025CCSRA/11",
+      "objet": "ENTRETIEN DE LA VOIRIE ET ASSAINISSEMENT",
+      "montant": 3333333.0,
+      "procedure": "Procédure adaptée",
+      "offres": 3,
+      "cpv": "45233141-9",
+      "acheteur": "20007154600010",
+      "titulaires": [
+        "48718001000018"
+      ],
+      "date": "2025-07-02",
+      "lieu": {
+        "code": "44270",
+        "typeCode": "Code postal"
+      },
+      "formePrix": "Unitaire"
+    },
+    {
+      "id": "2025T00010",
+      "objet": "TRAVAUX d'entretien et d'amélioration de la voirie, sur le territoire de 4 communes membres du groupement de commande. Lot 5 : Travaux d'aménagement de la voirie communale en agglomération",
+      "montant": 2000000.0,
+      "procedure": "Procédure adaptée",
+      "offres": 2,
+      "cpv": "45233140",
+      "acheteur": "21440067300015",
+      "titulaires": [
+        "78818429900014"
+      ],
+      "date": "2025-05-28",
+      "lieu": {
+        "code": "44",
+        "typeCode": "Code département"
+      },
+      "formePrix": "Unitaire"
+    },
+    {
+      "id": "2025T00014",
+      "objet": "TRAVAUX d'entretien et d'amélioration de la voirie sur le territoire de 4 communes membres du groupement de commande. Lot 4: Mise en œuvre d'enrobés sur chaussée",
+      "montant": 2000000.0,
+      "procedure": "Procédure adaptée",
+      "offres": 5,
+      "cpv": "45233140",
+      "acheteur": "21440067300015",
+      "titulaires": [
+        "72202858672202"
+      ],
+      "date": "2025-06-02",
+      "lieu": {
+        "code": "44",
+        "typeCode": "Code département"
+      },
+      "formePrix": "Unitaire"
+    },
+    {
+      "id": "202525TVX0102",
+      "objet": "GROS OEUVRE",
+      "montant": 1297450.76,
+      "procedure": "Appel d'offres ouvert",
+      "offres": 6,
+      "cpv": "45223220-4",
+      "acheteur": "21440132500011",
+      "titulaires": [
+        "32308615700027"
+      ],
+      "date": "2025-04-22",
+      "lieu": {
+        "code": "44380",
+        "typeCode": "Code postal"
+      },
+      "formePrix": "Forfaitaire"
+    },
+    {
+      "id": "202501401",
+      "objet": "TRAVAUX CREATION TERRAIN FOOTBALL SYNTHETIQUE",
+      "montant": 948608.69,
+      "procedure": "Procédure adaptée",
+      "offres": "NC",
+      "cpv": "45212221-1",
+      "acheteur": "21440201800011",
+      "titulaires": [
+        "33470878100029"
+      ],
+      "date": "2026-02-10",
+      "lieu": {
+        "code": "44240",
+        "typeCode": "Code postal"
+      },
+      "formePrix": "Forfaitaire"
+    },
+    {
+      "id": "2026T00853",
+      "objet": "Travaux d'aménagements du Chemin de La Tannerie et ses abords (Voirie – Liaison douce – Parking) à Guémené-Penfao 44290",
+      "montant": 725222.59,
+      "procedure": "Procédure adaptée",
+      "offres": 7,
+      "cpv": "45233140",
+      "acheteur": "21440067300015",
+      "titulaires": [
+        "72202858672202"
+      ],
+      "date": "2026-02-05",
+      "lieu": {
+        "code": "44",
+        "typeCode": "Code département"
+      },
+      "formePrix": "Unitaire"
+    },
+    {
+      "id": "2025S00019",
+      "objet": "Marché public de Services pour la fourniture de denrées et la préparation sur place de repas en restauration scolaire",
+      "montant": 700000.0,
+      "procedure": "Procédure adaptée",
+      "offres": 2,
+      "cpv": "55523100",
+      "acheteur": "21440067300015",
+      "titulaires": [
+        "79324674500053"
+      ],
+      "date": "2025-08-06",
+      "lieu": {
+        "code": "44",
+        "typeCode": "Code département"
+      },
+      "formePrix": "Unitaire"
+    },
+    {
+      "id": "202525IBP1303",
+      "objet": "GROS OEUVRE",
+      "montant": 609953.83,
+      "procedure": "Procédure adaptée",
+      "offres": 5,
+      "cpv": "45262311-4",
+      "acheteur": "21440135800095",
+      "titulaires": [
+        "32308615700027"
+      ],
+      "date": "2025-12-05",
+      "lieu": {
+        "code": "44510",
+        "typeCode": "Code postal"
+      },
+      "formePrix": "Forfaitaire"
+    },
+    {
+      "id": "2025T00013",
+      "objet": "TRAVAUX d'entretien et d'amélioration de la voirie, sur le territoire de 4 communes membres du groupement de commande. Lot 3 : Enduits superficiels d'usure",
+      "montant": 600000.0,
+      "procedure": "Procédure adaptée",
+      "offres": 3,
+      "cpv": "45233140",
+      "acheteur": "21440067300015",
+      "titulaires": [
+        "72202858672202"
+      ],
+      "date": "2025-06-02",
+      "lieu": {
+        "code": "44",
+        "typeCode": "Code département"
+      },
+      "formePrix": "Unitaire"
+    },
+    {
+      "id": "2025T00011",
+      "objet": "TRAVAUX d'entretien et d'amélioration de la voirie, sur le territoire de 4 communes membres du groupement de commande. Lot 1 : Point A Temps",
+      "montant": 520000.0,
+      "procedure": "Procédure adaptée",
+      "offres": 3,
+      "cpv": "45233140",
+      "acheteur": "21440067300015",
+      "titulaires": [
+        "72202858672202"
+      ],
+      "date": "2025-06-02",
+      "lieu": {
+        "code": "44",
+        "typeCode": "Code département"
+      },
+      "formePrix": "Unitaire"
+    },
+    {
+      "id": "2025T12288",
+      "objet": "Travaux de rénovation d'un terrain de football en gazon synthétique datant de 2008 à Guémené-Penfao, stade de Bellevue",
+      "montant": 489000.0,
+      "procedure": "Procédure adaptée",
+      "offres": 5,
+      "cpv": "45212221",
+      "acheteur": "21440067300015",
+      "titulaires": [
+        "45311138700024"
+      ],
+      "date": "2025-12-23",
+      "lieu": {
+        "code": "44",
+        "typeCode": "Code département"
+      },
+      "formePrix": "Unitaire"
+    },
+    {
+      "id": "202525IBP1312",
+      "objet": "MENUISERIES INTERIEURES AGENCEMENT",
+      "montant": 390000.0,
+      "procedure": "Procédure adaptée",
+      "offres": 2,
+      "cpv": "45421000-4",
+      "acheteur": "21440135800095",
+      "titulaires": [
+        "92499894100026"
+      ],
+      "date": "2025-12-05",
+      "lieu": {
+        "code": "44510",
+        "typeCode": "Code postal"
+      },
+      "formePrix": "Forfaitaire"
+    },
+    {
+      "id": "202525IBP1316",
+      "objet": "PLOMBERIE CHAUFFAGE VENTILATION",
+      "montant": 355000.0,
+      "procedure": "Procédure adaptée",
+      "offres": 5,
+      "cpv": "45331000-6",
+      "acheteur": "21440135800095",
+      "titulaires": [
+        "53957652000032"
+      ],
+      "date": "2025-12-05",
+      "lieu": {
+        "code": "44510",
+        "typeCode": "Code postal"
+      },
+      "formePrix": "Forfaitaire"
+    },
+    {
+      "id": "202525TVX0103",
+      "objet": "CHARPENTE BOIS",
+      "montant": 317800.0,
+      "procedure": "Appel d'offres ouvert",
+      "offres": 3,
+      "cpv": "45261100-5",
+      "acheteur": "21440132500011",
+      "titulaires": [
+        "43222986200011"
+      ],
+      "date": "2025-04-22",
+      "lieu": {
+        "code": "44380",
+        "typeCode": "Code postal"
+      },
+      "formePrix": "Forfaitaire"
+    },
+    {
+      "id": "2026S04767",
+      "objet": "Maîtrise d’œuvre et dossiers réglementaires d’un programme d’Aménagement Hydraulique sur la Chère et  ses affluents ",
+      "montant": 307925.0,
+      "procedure": "Appel d'offres ouvert",
+      "offres": 2,
+      "cpv": "79311000",
+      "acheteur": "25440124300012",
+      "titulaires": [
+        "40150379200517"
+      ],
+      "date": "2022-04-13",
+      "lieu": {
+        "code": "44",
+        "typeCode": "Code département"
+      },
+      "formePrix": "Forfaitaire"
+    },
+    {
+      "id": "2025S00015",
+      "objet": "Marché d’exploitation d’installations de chauffage, climatisation, eau chaude sanitaire et ventilation de bâtiments communaux (P1-P2-P3), pour 5 à 8 ans.",
+      "montant": 280000.0,
+      "procedure": "Appel d'offres ouvert",
+      "offres": 1,
+      "cpv": "50324200",
+      "acheteur": "21440067300015",
+      "titulaires": [
+        "55204695502411"
+      ],
+      "date": "2025-05-30",
+      "lieu": {
+        "code": "44",
+        "typeCode": "Code département"
+      },
+      "formePrix": "Mixte"
+    },
+    {
+      "id": "2024T00012",
+      "objet": "Construction écologique et participative d’un\nespace santé :\n- La démolition d'une maison d'habitation\n- La construction d'un bâtiment en R+2 neuf intégrant du réemploi\n- Des aménagements extérieurs \n\n - Gros OEuvre - Enduits Extérieurs   ",
+      "montant": 275460.0,
+      "procedure": "Procédure adaptée",
+      "offres": 29,
+      "cpv": "45223220",
+      "acheteur": "21440128300012",
+      "titulaires": [
+        "44298178300024"
+      ],
+      "date": "2024-07-23",
+      "lieu": {
+        "code": "44",
+        "typeCode": "Code département"
+      },
+      "formePrix": "Forfaitaire"
+    },
+    {
+      "id": "2025IBP13A02",
+      "objet": "CONSTRUC MEDIATHEQUE RENOV ECOLE PLESAGE RELANCE LOT 2 TERRASSEMENT VRD",
+      "montant": 259289.61,
+      "procedure": "Procédure adaptée",
+      "offres": 1,
+      "cpv": "45112500-0",
+      "acheteur": "21440135800095",
+      "titulaires": [
+        "34369137400023"
+      ],
+      "date": "2026-05-19",
+      "lieu": {
+        "code": "44510",
+        "typeCode": "Code postal"
+      },
+      "formePrix": "Forfaitaire"
+    },
+    {
+      "id": "202525TVX0108",
+      "objet": "SERRURERIE - METALLERIE",
+      "montant": 256883.6,
+      "procedure": "Appel d'offres ouvert",
+      "offres": 4,
+      "cpv": "45421148-3",
+      "acheteur": "21440132500011",
+      "titulaires": [
+        "34053956800030"
+      ],
+      "date": "2025-04-28",
+      "lieu": {
+        "code": "44380",
+        "typeCode": "Code postal"
+      },
+      "formePrix": "Forfaitaire"
+    },
+    {
+      "id": "2024CCSRA/6-1",
+      "objet": "LOT 1 CONTROLE REGLEMENTAIRE DES HYDRANTS",
+      "montant": 240000.0,
+      "procedure": "Appel d'offres ouvert",
+      "offres": 2,
+      "cpv": "71631440-6",
+      "acheteur": "20007154600010",
+      "titulaires": [
+        "33937998400109"
+      ],
+      "date": "2024-04-15",
+      "lieu": {
+        "code": "44270",
+        "typeCode": "Code postal"
+      },
+      "formePrix": "Unitaire"
+    },
+    {
+      "id": "2024T00013",
+      "objet": "Construction écologique et participative d’un\nespace santé :\n- La démolition d'une maison d'habitation\n- La construction d'un bâtiment en R+2 neuf intégrant du réemploi\n- Des aménagements extérieurs \n\n - Charpente et mur ossature bois   ",
+      "montant": 224909.96,
+      "procedure": "Procédure adaptée",
+      "offres": 29,
+      "cpv": "45261100",
+      "acheteur": "21440128300012",
+      "titulaires": [
+        "43149525800011"
+      ],
+      "date": "2024-07-23",
+      "lieu": {
+        "code": "44",
+        "typeCode": "Code département"
+      },
+      "formePrix": "Forfaitaire"
+    },
+    {
+      "id": "2024T00003",
+      "objet": "Travaux de restauration de la Chapelle St Georges de Penfao, inscrite Monuments Historiques - Maçonnerie - Pierre de taille",
+      "montant": 210076.45,
+      "procedure": "Procédure adaptée",
+      "offres": 3,
+      "cpv": "45262522",
+      "acheteur": "21440067300015",
+      "titulaires": [
+        "83761517800022"
+      ],
+      "date": "2024-09-11",
+      "lieu": {
+        "code": "44",
+        "typeCode": "Code département"
+      },
+      "formePrix": "Forfaitaire"
+    },
+    {
+      "id": "202509121137",
+      "objet": "TRAVAUX DE RENATURATION DU RUISSEAU DE PORCE",
+      "montant": 189993.8,
+      "procedure": "Procédure adaptée",
+      "offres": "NC",
+      "cpv": "45112500-0",
+      "acheteur": "24440064400013",
+      "titulaires": [
+        "41033585500210"
+      ],
+      "date": "2026-01-13",
+      "lieu": {
+        "code": "44184",
+        "typeCode": "Code commune"
+      },
+      "formePrix": "Unitaire"
+    },
+    {
+      "id": "2026202526L2",
+      "objet": "L2 Etanchéité et bardage métallique",
+      "montant": 189856.1,
+      "procedure": "Procédure adaptée",
+      "offres": 3,
+      "cpv": "45260000-7",
+      "acheteur": "20006786600018",
+      "titulaires": [
+        "34918679100035"
+      ],
+      "date": "2026-03-30",
+      "lieu": {
+        "code": "44330",
+        "typeCode": "Code postal"
+      },
+      "formePrix": "Forfaitaire"
+    },
+    {
+      "id": "2026251271",
+      "objet": "M25127_LOT1_PRESTATIONS DE BALAYAGE MECANIQUE SUR LES PARCS D ACTIVITES COMMUNAUTAIRES",
+      "montant": 180000.0,
+      "procedure": "Appel d'offres ouvert",
+      "offres": "NC",
+      "cpv": "90610000-6",
+      "acheteur": "24440061000055",
+      "titulaires": [
+        "86780051800609"
+      ],
+      "date": "2026-08-06",
+      "lieu": {
+        "code": "44097",
+        "typeCode": "Code commune"
+      },
+      "formePrix": "Mixte"
+    },
+    {
+      "id": "2024T00016",
+      "objet": "Construction écologique et participative d’un\nespace santé :\n- La démolition d'une maison d'habitation\n- La construction d'un bâtiment en R+2 neuf intégrant du réemploi\n- Des aménagements extérieurs \n\n - Cloisons sèches - Isolation biosourcée   ",
+      "montant": 165301.43,
+      "procedure": "Procédure adaptée",
+      "offres": 29,
+      "cpv": "45320000",
+      "acheteur": "21440128300012",
+      "titulaires": [
+        "39490746300035"
+      ],
+      "date": "2024-07-23",
+      "lieu": {
+        "code": "44",
+        "typeCode": "Code département"
+      },
+      "formePrix": "Forfaitaire"
+    },
+    {
+      "id": "2024T00017",
+      "objet": "Construction écologique et participative d’un\nespace santé :\n- La démolition d'une maison d'habitation\n- La construction d'un bâtiment en R+2 neuf intégrant du réemploi\n- Des aménagements extérieurs \n\n - Menuiseries intérieures - Faux Plafond   ",
+      "montant": 163525.75,
+      "procedure": "Procédure adaptée",
+      "offres": 29,
+      "cpv": "45421000",
+      "acheteur": "21440128300012",
+      "titulaires": [
+        "47861536200025"
+      ],
+      "date": "2024-07-23",
+      "lieu": {
+        "code": "44",
+        "typeCode": "Code département"
+      },
+      "formePrix": "Forfaitaire"
+    },
+    {
+      "id": "2025S11251",
+      "objet": "Renouvellement des contrats d'assurance de la collectivité (responsabilité civile, flotte automobile, dommages aux biens, protection juridique et protection fonctionnelle). - Assurance des dommages aux biens et des risques annexes ",
+      "montant": 160514.35,
+      "procedure": "Appel d'offres ouvert",
+      "offres": 1,
+      "cpv": "66515000",
+      "acheteur": "21440128300012",
+      "titulaires": [
+        "30130960500410"
+      ],
+      "date": "2025-11-10",
+      "lieu": {
+        "code": "44",
+        "typeCode": "Code département"
+      },
+      "formePrix": "Forfaitaire"
+    },
+    {
+      "id": "2025T00012",
+      "objet": "TRAVAUX d'entretien et d'amélioration de la voirie, sur le territoire de 4 communes membres du groupement de commande. Lot 2: Pontage de fissures",
+      "montant": 160000.0,
+      "procedure": "Procédure adaptée",
+      "offres": 3,
+      "cpv": "45233140",
+      "acheteur": "21440067300015",
+      "titulaires": [
+        "34366417300063"
+      ],
+      "date": "2025-05-28",
+      "lieu": {
+        "code": "44",
+        "typeCode": "Code département"
+      },
+      "formePrix": "Unitaire"
+    },
+    {
+      "id": "2024T00015",
+      "objet": "Construction écologique et participative d’un\nespace santé :\n- La démolition d'une maison d'habitation\n- La construction d'un bâtiment en R+2 neuf intégrant du réemploi\n- Des aménagements extérieurs \n\n - Menuiseries extérieures aluminium   ",
+      "montant": 154644.4,
+      "procedure": "Procédure adaptée",
+      "offres": 29,
+      "cpv": "45421000",
+      "acheteur": "21440128300012",
+      "titulaires": [
+        "33788464700039"
+      ],
+      "date": "2024-07-23",
+      "lieu": {
+        "code": "44",
+        "typeCode": "Code département"
+      },
+      "formePrix": "Forfaitaire"
+    },
+    {
+      "id": "2025IBP13A07",
+      "objet": "CONSTRUC MEDIATHEQUE RENOV ECOLE PLESAGE RELANCE LOT 7 COUVERTURE",
+      "montant": 146450.67,
+      "procedure": "Procédure adaptée",
+      "offres": 6,
+      "cpv": "45261210-9",
+      "acheteur": "21440135800095",
+      "titulaires": [
+        "34263611500020"
+      ],
+      "date": "2026-05-19",
+      "lieu": {
+        "code": "44510",
+        "typeCode": "Code postal"
+      },
+      "formePrix": "Forfaitaire"
+    },
+    {
+      "id": "202601LOT03",
+      "objet": "REHABILITATION SITE ANCIENNE ECOLE - LOT 03 - VRD",
+      "montant": 135454.14,
+      "procedure": "Procédure adaptée",
+      "offres": 6,
+      "cpv": "45000000-7",
+      "acheteur": "21440152300011",
+      "titulaires": [
+        "38108782400011"
+      ],
+      "date": "2025-12-29",
+      "lieu": {
+        "code": "44160",
+        "typeCode": "Code postal"
+      },
+      "formePrix": "Forfaitaire"
+    },
+    {
+      "id": "2024T00004",
+      "objet": "Travaux de restauration de la Chapelle St Georges de Penfao, inscrite Monuments Historiques - Charpente",
+      "montant": 114080.21,
+      "procedure": "Procédure adaptée",
+      "offres": 2,
+      "cpv": "45261100",
+      "acheteur": "21440067300015",
+      "titulaires": [
+        "32621613232621"
+      ],
+      "date": "2024-10-01",
+      "lieu": {
+        "code": "44",
+        "typeCode": "Code département"
+      },
+      "formePrix": "Forfaitaire"
+    },
+    {
+      "id": "2024F00003",
+      "objet": "Location longue durée d'un tractopelle avec option d'achat",
+      "montant": 110583.94,
+      "procedure": "Procédure adaptée",
+      "offres": 7,
+      "cpv": "42418000",
+      "acheteur": "21440128300012",
+      "titulaires": [
+        "80926449200012"
+      ],
+      "date": "2024-06-01",
+      "lieu": {
+        "code": "44",
+        "typeCode": "Code département"
+      },
+      "formePrix": "Forfaitaire"
+    },
+    {
+      "id": "2024T00005",
+      "objet": "Travaux de restauration de la Chapelle St Georges de Penfao, inscrite Monuments Historiques - Couverture",
+      "montant": 107365.74,
+      "procedure": "Procédure adaptée",
+      "offres": 3,
+      "cpv": "45261210",
+      "acheteur": "21440067300015",
+      "titulaires": [
+        "30938222400017"
+      ],
+      "date": "2024-09-12",
+      "lieu": {
+        "code": "44",
+        "typeCode": "Code département"
+      },
+      "formePrix": "Forfaitaire"
+    },
+    {
+      "id": "2025S11253",
+      "objet": "Renouvellement des contrats d'assurance de la collectivité (responsabilité civile, flotte automobile, dommages aux biens, protection juridique et protection fonctionnelle). - Assurance des véhicules à moteur et des risques annexes",
+      "montant": 100520.0,
+      "procedure": "Appel d'offres ouvert",
+      "offres": 1,
+      "cpv": "66514110",
+      "acheteur": "21440128300012",
+      "titulaires": [
+        "38384469300887"
+      ],
+      "date": "2025-11-10",
+      "lieu": {
+        "code": "44",
+        "typeCode": "Code département"
+      },
+      "formePrix": "Forfaitaire"
+    },
+    {
+      "id": "2024F00002",
+      "objet": "Acquisition d’un tracteur 4 roues motrices d’occasion pour les services techniques municipaux, destiné à porter une épareuse. Le marché inclut livraison, mise en route, démonstration et formation.",
+      "montant": 98000.0,
+      "procedure": "Procédure adaptée",
+      "offres": 2,
+      "cpv": "16720000",
+      "acheteur": "21440067300015",
+      "titulaires": [
+        "80529317200013"
+      ],
+      "date": "2024-08-18",
+      "lieu": {
+        "code": "44",
+        "typeCode": "Code département"
+      },
+      "formePrix": "Forfaitaire"
+    },
+    {
+      "id": "2026260591",
+      "objet": "MPA26059_EVALUATION DE LA STRATEGIE TERRITORIALE EAU 2018-2022/2026 ET DEFINITION D'UNE NOUVELLE FEUILLE DE ROUTE 2027-2032 INCLUANT LE VOLET MILIEUX AQUATIQUES LOT1_EVALUATION_DE_LA_STRATEGIE_TERRITORIALE_EAU_2018-2022/2026",
+      "montant": 93630.0,
+      "procedure": "Procédure adaptée",
+      "offres": "NC",
+      "cpv": "79419000-4",
+      "acheteur": "24440061000055",
+      "titulaires": [
+        "34508145900330"
+      ],
+      "date": "2026-10-06",
+      "lieu": {
+        "code": "44097",
+        "typeCode": "Code commune"
+      },
+      "formePrix": "Mixte"
+    },
+    {
+      "id": "2024T00023",
+      "objet": "Consultation pour le lot 12 \"PLOMBERIE CHAUFFAGE VENTILATION CLIMATISATION\" dans le cadre du marché de construction de la maison de santé de Plessé suite à une infructuosité",
+      "montant": 91250.0,
+      "procedure": "Marché passé sans publicité ni mise en concurrence préalable",
+      "offres": 1,
+      "cpv": "45330000",
+      "acheteur": "21440128300012",
+      "titulaires": [
+        "41302869700014"
+      ],
+      "date": "2024-07-23",
+      "lieu": {
+        "code": "44",
+        "typeCode": "Code département"
+      },
+      "formePrix": "Forfaitaire"
+    },
+    {
+      "id": "2026030",
+      "objet": "Travaux de curage de la lagune B3 de la station dépuration de Viais sur la commune de Pont Saint Martin sur le territoire de Grand Lieu Communauté",
+      "montant": 89949.73,
+      "procedure": "Procédure adaptée",
+      "offres": 2,
+      "cpv": "45232410-9",
+      "acheteur": "24440043800127",
+      "titulaires": [
+        "34530688000203"
+      ],
+      "date": "2026-11-26",
+      "lieu": {
+        "code": "44118",
+        "typeCode": "Code postal"
+      },
+      "formePrix": "Unitaire"
+    },
+    {
+      "id": "2024T00018",
+      "objet": "Construction écologique et participative d’un\nespace santé :\n- La démolition d'une maison d'habitation\n- La construction d'un bâtiment en R+2 neuf intégrant du réemploi\n- Des aménagements extérieurs \n\n - Courant Fort - Courant Faible    ",
+      "montant": 88467.9,
+      "procedure": "Procédure adaptée",
+      "offres": 29,
+      "cpv": "45310000",
+      "acheteur": "21440128300012",
+      "titulaires": [
+        "50790236900028"
+      ],
+      "date": "2024-07-23",
+      "lieu": {
+        "code": "44",
+        "typeCode": "Code département"
+      },
+      "formePrix": "Forfaitaire"
+    },
+    {
+      "id": "2024T00014",
+      "objet": "Construction écologique et participative d’un\nespace santé :\n- La démolition d'une maison d'habitation\n- La construction d'un bâtiment en R+2 neuf intégrant du réemploi\n- Des aménagements extérieurs \n\n - Couverture tuiles mécaniques de réemploi - Zinguerie   ",
+      "montant": 80892.34,
+      "procedure": "Procédure adaptée",
+      "offres": 29,
+      "cpv": "45261211",
+      "acheteur": "21440128300012",
+      "titulaires": [
+        "38538641200014"
+      ],
+      "date": "2024-07-23",
+      "lieu": {
+        "code": "44",
+        "typeCode": "Code département"
+      },
+      "formePrix": "Forfaitaire"
+    },
+    {
+      "id": "2024T00024",
+      "objet": "Programme d'Aménagement de la Voirie Communale - Année 2024",
+      "montant": 80430.95,
+      "procedure": "Procédure adaptée",
+      "offres": 3,
+      "cpv": "45233220",
+      "acheteur": "21440128300012",
+      "titulaires": [
+        "78818429900014"
+      ],
+      "date": "2024-08-01",
+      "lieu": {
+        "code": "44",
+        "typeCode": "Code département"
+      },
+      "formePrix": "Forfaitaire"
+    },
+    {
+      "id": "2026251272",
+      "objet": "M25127A_LOT2_PRESTATIONS DE GESTION DES CORBEILLES ET DES ENVOLS SUR LES PARCS D ACTIVITES",
+      "montant": 80000.0,
+      "procedure": "Appel d'offres ouvert",
+      "offres": "NC",
+      "cpv": "90610000-6",
+      "acheteur": "24440061000055",
+      "titulaires": [
+        "86780051800609"
+      ],
+      "date": "2026-08-06",
+      "lieu": {
+        "code": "44097",
+        "typeCode": "Code commune"
+      },
+      "formePrix": "Mixte"
+    },
+    {
+      "id": "2024T00011",
+      "objet": "Construction écologique et participative d’un\nespace santé :\n- La démolition d'une maison d'habitation\n- La construction d'un bâtiment en R+2 neuf intégrant du réemploi\n- Des aménagements extérieurs \n\n - Voirie &amp; Réseaux divers   ",
+      "montant": 75000.0,
+      "procedure": "Procédure adaptée",
+      "offres": 29,
+      "cpv": "45112500",
+      "acheteur": "21440128300012",
+      "titulaires": [
+        "34369137400031"
+      ],
+      "date": "2024-07-23",
+      "lieu": {
+        "code": "44",
+        "typeCode": "Code département"
+      },
+      "formePrix": "Forfaitaire"
+    },
+    {
+      "id": "202626009",
+      "objet": "MPA26009_TRAVAUX_DE_REHABILITATION_PARTIELLE_DE_L_AIRE_D_ACCUEIL_DES_GENS_DU_VOYAGE_DE_L_AIRE_PERMANENTE_DU_POULIGUEN",
+      "montant": 73696.01,
+      "procedure": "Procédure adaptée",
+      "offres": "NC",
+      "cpv": "45232410-9",
+      "acheteur": "24440061000055",
+      "titulaires": [
+        "39930737000417"
+      ],
+      "date": "2026-03-05",
+      "lieu": {
+        "code": "44135",
+        "typeCode": "Code commune"
+      },
+      "formePrix": "Mixte"
+    },
+    {
+      "id": "2024T00019",
+      "objet": "Construction écologique et participative d’un\nespace santé :\n- La démolition d'une maison d'habitation\n- La construction d'un bâtiment en R+2 neuf intégrant du réemploi\n- Des aménagements extérieurs \n\n - Chape - Isolation - Carrelage - Faïence - Sol caoutchouc   ",
+      "montant": 69950.0,
+      "procedure": "Procédure adaptée",
+      "offres": 29,
+      "cpv": "45262321",
+      "acheteur": "21440128300012",
+      "titulaires": [
+        "3448693344333z"
+      ],
+      "date": "2024-07-23",
+      "lieu": {
+        "code": "44",
+        "typeCode": "Code département"
+      },
+      "formePrix": "Forfaitaire"
+    },
+    {
+      "id": "2024T00008",
+      "objet": "Travaux de rénovation de la maison Petitjean à Plessé - MENUISERIES EXTERIEURES",
+      "montant": 68685.42,
+      "procedure": "Procédure adaptée",
+      "offres": 6,
+      "cpv": "45421000",
+      "acheteur": "21440128300012",
+      "titulaires": [
+        "43149525800011"
+      ],
+      "date": "2023-12-21",
+      "lieu": {
+        "code": "44",
+        "typeCode": "Code département"
+      },
+      "formePrix": "Forfaitaire"
+    },
+    {
+      "id": "2024T00005",
+      "objet": "Travaux de rénovation de la maison Petitjean à Plessé - ISOLATION - CLOISONS - PLATRERIE",
+      "montant": 65193.75,
+      "procedure": "Procédure adaptée",
+      "offres": 6,
+      "cpv": "45324000",
+      "acheteur": "21440128300012",
+      "titulaires": [
+        "88840469600013"
+      ],
+      "date": "2023-06-29",
+      "lieu": {
+        "code": "44",
+        "typeCode": "Code département"
+      },
+      "formePrix": "Forfaitaire"
+    },
+    {
+      "id": "2024S00002",
+      "objet": "Tonte et entretien de deux terrains de football engazonnés de la commune de Plessé - Entretien de 2 terrains de football engazonnés",
+      "montant": 60640.0,
+      "procedure": "Procédure adaptée",
+      "offres": 4,
+      "cpv": "77320000",
+      "acheteur": "21440128300012",
+      "titulaires": [
+        "83407334800023"
+      ],
+      "date": "2024-04-03",
+      "lieu": {
+        "code": "44",
+        "typeCode": "Code département"
+      },
+      "formePrix": "Forfaitaire"
+    },
+    {
+      "id": "202603",
+      "objet": "REVISION GENERALE DU PLU",
+      "montant": 59750.0,
+      "procedure": "Procédure adaptée",
+      "offres": 1,
+      "cpv": "79314000-8",
+      "acheteur": "21440050900011",
+      "titulaires": [
+        "81790607600028"
+      ],
+      "date": "2026-09-30",
+      "lieu": {
+        "code": "44160",
+        "typeCode": "Code postal"
+      },
+      "formePrix": "Forfaitaire"
+    },
+    {
+      "id": "2026260592",
+      "objet": "MPA26059_EVALUATION DE LA STRATEGIE TERRITORIALE EAU 2018-2022/2026 ET DEFINITION D'UNE NOUVELLE FEUILLE DE ROUTE 2027-2032 INCLUANT LE VOLET MILIEUX AQUATIQUES LOT2_DEFINITION D UNE NOUVELLE FEUILLE DE ROUTE 2027-2032 INCLUANT LE VOLET MILIEUX AQUATIQUES",
+      "montant": 53100.0,
+      "procedure": "Procédure adaptée",
+      "offres": "NC",
+      "cpv": "79419000-4",
+      "acheteur": "24440061000055",
+      "titulaires": [
+        "80830763100024"
+      ],
+      "date": "2026-10-06",
+      "lieu": {
+        "code": "44097",
+        "typeCode": "Code commune"
+      },
+      "formePrix": "Mixte"
+    },
+    {
+      "id": "202525TVX0113",
+      "objet": "SOLS SOUPLES - PEINTURE",
+      "montant": 49967.81,
+      "procedure": "Appel d'offres ouvert",
+      "offres": 4,
+      "cpv": "45432111-5",
+      "acheteur": "21440132500011",
+      "titulaires": [
+        "92258873600012"
+      ],
+      "date": "2025-04-28",
+      "lieu": {
+        "code": "44380",
+        "typeCode": "Code postal"
+      },
+      "formePrix": "Forfaitaire"
+    },
+    {
+      "id": "2026S04753",
+      "objet": "Maîtrise d’œuvre agréée de travaux de confortement du système d’endiguement de Saint-Nicolas de Redon",
+      "montant": 43710.0,
+      "procedure": "Procédure adaptée",
+      "offres": 2,
+      "cpv": "70000000",
+      "acheteur": "25440124300012",
+      "titulaires": [
+        "30139256900184"
+      ],
+      "date": "2022-09-19",
+      "lieu": {
+        "code": "44",
+        "typeCode": "Code département"
+      },
+      "formePrix": "Forfaitaire"
+    },
+    {
+      "id": "2026T06687",
+      "objet": "Cette consultation concerne des lots déclarés sans suite du premier marché : Lot n°09 CHAPE – REVÊTEMENTS DE SOL DUR – FAÏENCES et lot n°14 MONTE PLAT - CHAPE – REVETEMENTS DE SOL DUR – FAÏENCES",
+      "montant": 40956.56,
+      "procedure": "Procédure adaptée",
+      "offres": 2,
+      "cpv": "45262321",
+      "acheteur": "21440067300015",
+      "titulaires": [
+        "83185167000016"
+      ],
+      "date": "2026-08-07",
+      "lieu": {
+        "code": "44",
+        "typeCode": "Code département"
+      },
+      "formePrix": "Forfaitaire"
+    },
+    {
+      "id": "2024T00022",
+      "objet": "Consultation pour le lot 5 \"ÉCHAFAUDAGE COMMUN\" dans le cadre du marché de construction de la maison de santé de Plessé suite à une infructuosité.",
+      "montant": 40260.0,
+      "procedure": "Marché passé sans publicité ni mise en concurrence préalable",
+      "offres": 3,
+      "cpv": "45262100",
+      "acheteur": "21440128300012",
+      "titulaires": [
+        "40003590300022"
+      ],
+      "date": "2024-07-23",
+      "lieu": {
+        "code": "44",
+        "typeCode": "Code département"
+      },
+      "formePrix": "Forfaitaire"
+    },
+    {
+      "id": "2024T00007",
+      "objet": "Travaux de restauration de la Chapelle St Georges de Penfao, inscrite Monuments Historiques - Menuiserie bois, ferrages et peintures",
+      "montant": 37188.39,
+      "procedure": "Procédure adaptée",
+      "offres": 1,
+      "cpv": "45421000",
+      "acheteur": "21440067300015",
+      "titulaires": [
+        "31715729500021"
+      ],
+      "date": "2024-09-12",
+      "lieu": {
+        "code": "44",
+        "typeCode": "Code département"
+      },
+      "formePrix": "Forfaitaire"
+    },
+    {
+      "id": "2025S11252",
+      "objet": "Renouvellement des contrats d'assurance de la collectivité (responsabilité civile, flotte automobile, dommages aux biens, protection juridique et protection fonctionnelle). - Assurance des responsabilités et des risques annexes",
+      "montant": 36819.85,
+      "procedure": "Appel d'offres ouvert",
+      "offres": 4,
+      "cpv": "66516000",
+      "acheteur": "21440128300012",
+      "titulaires": [
+        "34153981500017"
+      ],
+      "date": "2025-11-10",
+      "lieu": {
+        "code": "44",
+        "typeCode": "Code département"
+      },
+      "formePrix": "Forfaitaire"
+    },
+    {
+      "id": "2024S00045",
+      "objet": "Etude géotechnique pour la réalisation d'un programme d'aménagements hydrauliques sur le territoire de la Communauté de Communes de Châteaubriant Derval",
+      "montant": 32998.0,
+      "procedure": "Procédure adaptée",
+      "offres": 13,
+      "cpv": "71332000",
+      "acheteur": "25440124300012",
+      "titulaires": [
+        "82082937200029"
+      ],
+      "date": "2024-04-24",
+      "lieu": {
+        "code": "44",
+        "typeCode": "Code département"
+      },
+      "formePrix": "Mixte"
+    },
+    {
+      "id": "2024S00001",
+      "objet": "Tonte et entretien de deux terrains de football engazonnés de la commune de Plessé - Location de robots de tonte",
+      "montant": 30800.0,
+      "procedure": "Procédure adaptée",
+      "offres": 4,
+      "cpv": "77314000",
+      "acheteur": "21440128300012",
+      "titulaires": [
+        "83407334800023"
+      ],
+      "date": "2024-04-03",
+      "lieu": {
+        "code": "44",
+        "typeCode": "Code département"
+      },
+      "formePrix": "Forfaitaire"
+    },
+    {
+      "id": "2024T00004",
+      "objet": "Travaux de rénovation de la maison Petitjean à Plessé - CHARPENTE BOIS",
+      "montant": 26435.76,
+      "procedure": "Procédure adaptée",
+      "offres": 1,
+      "cpv": "45261100",
+      "acheteur": "21440128300012",
+      "titulaires": [
+        "43149525800011"
+      ],
+      "date": "2023-07-20",
+      "lieu": {
+        "code": "44",
+        "typeCode": "Code département"
+      },
+      "formePrix": "Forfaitaire"
+    },
+    {
+      "id": "2024T00021",
+      "objet": "Construction écologique et participative d’un\nespace santé :\n- La démolition d'une maison d'habitation\n- La construction d'un bâtiment en R+2 neuf intégrant du réemploi\n- Des aménagements extérieurs \n\n - Ascenseur",
+      "montant": 25500.0,
+      "procedure": "Procédure adaptée",
+      "offres": 29,
+      "cpv": "45313100",
+      "acheteur": "21440128300012",
+      "titulaires": [
+        "72202474200172"
+      ],
+      "date": "2024-07-23",
+      "lieu": {
+        "code": "44",
+        "typeCode": "Code département"
+      },
+      "formePrix": "Forfaitaire"
+    },
+    {
+      "id": "2024T00010",
+      "objet": "Construction écologique et participative d’un\nespace santé :\n- La démolition d'une maison d'habitation\n- La construction d'un bâtiment en R+2 neuf intégrant du réemploi\n- Des aménagements extérieurs \n\n - Démolition",
+      "montant": 25485.69,
+      "procedure": "Procédure adaptée",
+      "offres": 29,
+      "cpv": "45000000",
+      "acheteur": "21440128300012",
+      "titulaires": [
+        "34842228800053"
+      ],
+      "date": "2024-07-23",
+      "lieu": {
+        "code": "44",
+        "typeCode": "Code département"
+      },
+      "formePrix": "Forfaitaire"
+    },
+    {
+      "id": "2024T00020",
+      "objet": "Construction écologique et participative d’un\nespace santé :\n- La démolition d'une maison d'habitation\n- La construction d'un bâtiment en R+2 neuf intégrant du réemploi\n- Des aménagements extérieurs \n\n - Peinture",
+      "montant": 25043.21,
+      "procedure": "Procédure adaptée",
+      "offres": 29,
+      "cpv": "45442100",
+      "acheteur": "21440128300012",
+      "titulaires": [
+        "30563510400014"
+      ],
+      "date": "2024-07-23",
+      "lieu": {
+        "code": "44",
+        "typeCode": "Code département"
+      },
+      "formePrix": "Forfaitaire"
+    },
+    {
+      "id": "2026T06688",
+      "objet": "Cette consultation concerne des lots déclarés sans suite du premier marché : Lot n°09 CHAPE – REVÊTEMENTS DE SOL DUR – FAÏENCES et lot n°14 MONTE PLAT - MONTE CHARGE",
+      "montant": 21200.0,
+      "procedure": "Procédure adaptée",
+      "offres": 4,
+      "cpv": "45000000",
+      "acheteur": "21440067300015",
+      "titulaires": [
+        "38193488400028"
+      ],
+      "date": "2026-08-25",
+      "lieu": {
+        "code": "44",
+        "typeCode": "Code département"
+      },
+      "formePrix": "Forfaitaire"
+    },
+    {
+      "id": "2024T00006",
+      "objet": "Travaux de restauration de la Chapelle St Georges de Penfao, inscrite Monuments Historiques - Vitraux",
+      "montant": 17350.67,
+      "procedure": "Procédure adaptée",
+      "offres": 1,
+      "cpv": "45454100",
+      "acheteur": "21440067300015",
+      "titulaires": [
+        "50969872600031"
+      ],
+      "date": "2024-09-11",
+      "lieu": {
+        "code": "44",
+        "typeCode": "Code département"
+      },
+      "formePrix": "Forfaitaire"
+    },
+    {
+      "id": "2024T00007",
+      "objet": "Travaux de rénovation de la maison Petitjean à Plessé - PARQUETS",
+      "montant": 16100.65,
+      "procedure": "Procédure adaptée",
+      "offres": 6,
+      "cpv": "45432110",
+      "acheteur": "21440128300012",
+      "titulaires": [
+        "43149525800011"
+      ],
+      "date": "2023-06-29",
+      "lieu": {
+        "code": "44",
+        "typeCode": "Code département"
+      },
+      "formePrix": "Forfaitaire"
+    },
+    {
+      "id": "2023T00002",
+      "objet": "Travaux de rénovation de la maison Petitjean à Plessé - TERRASSEMENT VRD",
+      "montant": 13771.3,
+      "procedure": "Procédure adaptée",
+      "offres": 1,
+      "cpv": "45112500",
+      "acheteur": "21440128300012",
+      "titulaires": [
+        "78818429900014"
+      ],
+      "date": "2023-07-20",
+      "lieu": {
+        "code": "44",
+        "typeCode": "Code département"
+      },
+      "formePrix": "Forfaitaire"
+    },
+    {
+      "id": "2025S00004",
+      "objet": "Organisation de séjours de vacances pour des enfants de 6 à 15 ans en France pour l'éte 2025 - - Séjour dépaysant : 1 séjour 12/15ans de 6 à 8 jours en juillet ou août",
+      "montant": 13156.0,
+      "procedure": "Procédure adaptée",
+      "offres": 4,
+      "cpv": "55243000",
+      "acheteur": "21220113100019",
+      "titulaires": [
+        "77566641500010"
+      ],
+      "date": "2025-02-03",
+      "lieu": {
+        "code": "44",
+        "typeCode": "Code département"
+      },
+      "formePrix": "Unitaire"
+    },
+    {
+      "id": "2026S06816",
+      "objet": "Prestations de service pour la gestion, l'exploitation et la maintenance préventive et curative de l'ensemble des composantes matérielles et logicielles du système informatique de la Commune de Guémené-Penfao, pour une durée de 2 ans renouvelables dans la limite de 4 années.",
+      "montant": 8862.5,
+      "procedure": "Procédure adaptée",
+      "offres": 6,
+      "cpv": "72250000",
+      "acheteur": "21440067300015",
+      "titulaires": [
+        "33245327300010"
+      ],
+      "date": "2026-08-26",
+      "lieu": {
+        "code": "44",
+        "typeCode": "Code département"
+      },
+      "formePrix": "Mixte"
+    },
+    {
+      "id": "2024T00006",
+      "objet": "Travaux de rénovation de la maison Petitjean à Plessé - MENUISERIES INTERIEURES",
+      "montant": 8663.35,
+      "procedure": "Procédure adaptée",
+      "offres": 6,
+      "cpv": "45421000",
+      "acheteur": "21440128300012",
+      "titulaires": [
+        "43149525800011"
+      ],
+      "date": "2023-06-29",
+      "lieu": {
+        "code": "44",
+        "typeCode": "Code département"
+      },
+      "formePrix": "Forfaitaire"
+    },
+    {
+      "id": "2025S11254",
+      "objet": "Renouvellement des contrats d'assurance de la collectivité (responsabilité civile, flotte automobile, dommages aux biens, protection juridique et protection fonctionnelle). - Assurance de la protection juridique de la collectivité",
+      "montant": 7624.3,
+      "procedure": "Appel d'offres ouvert",
+      "offres": 2,
+      "cpv": "66513100",
+      "acheteur": "21440128300012",
+      "titulaires": [
+        "91804957800019"
+      ],
+      "date": "2025-11-10",
+      "lieu": {
+        "code": "44",
+        "typeCode": "Code département"
+      },
+      "formePrix": "Forfaitaire"
+    },
+    {
+      "id": "2024T00008",
+      "objet": "Travaux de restauration de la Chapelle St Georges de Penfao, inscrite Monuments Historiques - Cloche",
+      "montant": 2790.0,
+      "procedure": "Procédure adaptée",
+      "offres": 3,
+      "cpv": "45454100",
+      "acheteur": "21440067300015",
+      "titulaires": [
+        "51107590500022"
+      ],
+      "date": "2024-09-12",
+      "lieu": {
+        "code": "44",
+        "typeCode": "Code département"
+      },
+      "formePrix": "Forfaitaire"
+    }
+  ]
+}
