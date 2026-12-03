@@ -201,6 +201,72 @@ export function DetailedView({ data }: Props) {
         </div>
       </section>
 
+      {data.ue && (
+        <section className="panel">
+          <h2>France ↔ Union européenne (2024)</h2>
+          <p className="badge-row">
+            <span className="badge warn">{data.ue.budget_ue_2024.fiabilite}</span>
+          </p>
+          <div className="table-wrap">
+            <table>
+              <tbody>
+                <tr><td>Prélèvement sur recettes UE (exécuté)</td><td>{frNum(data.ue.budget_ue_2024.psr_ue_execute_md_eur, 1)} Md€</td></tr>
+                <tr><td>Ressources propres totales versées</td><td>{frNum(data.ue.budget_ue_2024.ressources_propres_totales_md_eur, 1)} Md€</td></tr>
+                <tr><td>Dépenses UE en France (hors NGEU)</td><td>{frNum(data.ue.budget_ue_2024.depenses_ue_en_france_md_eur, 1)} Md€</td></tr>
+                <tr><td>Solde net — méthode comptable</td><td>{frNum(data.ue.budget_ue_2024.solde_net_comptable_md_eur, 1)} Md€</td></tr>
+                <tr><td>Solde net — méthode Commission</td><td>{frNum(data.ue.budget_ue_2024.solde_net_methode_commission_md_eur, 1)} Md€</td></tr>
+                <tr><td>NextGenerationEU reçu</td><td>{frNum(data.ue.budget_ue_2024.ngeu_recus_md_eur, 1)} Md€</td></tr>
+                {Object.entries(data.ue.budget_ue_2024.detail_ressources_md_eur).map(([k, v]) => (
+                  <tr key={k}><td>dont ressource {k}</td><td>{frNum(v, 1)} Md€</td></tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="note">{data.ue.budget_ue_2024.pourquoi_partiel}</p>
+          <p className="note">{data.ue.apd_via_ue_musd.note}</p>
+        </section>
+      )}
+
+      {data.fep && (
+        <section className="panel">
+          <h2>Facilité européenne pour la paix (FEP)</h2>
+          <p>
+            Contribution du ministère des Affaires étrangères :{' '}
+            <strong>{frNum(data.fep.contribution_meae_programme_105['2025_meur'], 1)} M€</strong> en 2025 et{' '}
+            <strong>{frNum(data.fep.contribution_meae_programme_105['2026_plf_meur'], 1)} M€</strong> en 2026 (PLF). Plafond de la
+            facilité : {frNum(data.fep.plafond_fep_md_eur.initial, 1)} → {frNum(data.fep.plafond_fep_md_eur.actuel, 0)} Md€.
+          </p>
+          <p className="note">{data.fep.contribution_meae_programme_105.perimetre}</p>
+          <p className="note">{data.fep.nature}</p>
+          <ul>
+            {data.fep.sources.map((x) => (
+              <li key={x.url}><a href={x.url} target="_blank" rel="noreferrer">{x.nom}</a> — <em>{x.citation}</em></li>
+            ))}
+          </ul>
+          <h3>Manques</h3>
+          <ul>{data.fep.manques.map((m) => <li key={m}>{m}</li>)}</ul>
+        </section>
+      )}
+
+      {data.multilaterales && (
+        <section className="panel">
+          <h2>Organisations multilatérales (APD nette, M USD)</h2>
+          <div className="table-wrap">
+            <table>
+              <thead><tr><th>Organisation</th><th>2020</th><th>2022</th><th>2024</th></tr></thead>
+              <tbody>
+                {data.multilaterales.map((m) => (
+                  <tr key={m.code}>
+                    <td>{m.nom} <span className="muted">{m.code}</span></td>
+                    <td>{frNum(m.net['2020'], 1)}</td><td>{frNum(m.net['2022'], 1)}</td><td>{frNum(m.net['2024'], 1)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      )}
+
       <section className="panel">
         <h2>Connecteurs & fichiers</h2>
         <ul>
@@ -208,10 +274,10 @@ export function DetailedView({ data }: Props) {
             Données UI : <code>app/public/aide-app.json</code> (généré depuis <code>data/</code>)
           </li>
           <li>
-            Complet : <code>data/aide-par-pays.json</code> · guerre : <code>data/aide-guerre-et-geopolitique.json</code>
+            Complet : <code>data/aide-par-pays.json</code> · guerre : <code>data/aide-guerre-et-geopolitique.json</code> · UE/FEP : <code>data/international/</code>
           </li>
           <li>
-            Build historique : <code>python3 tools/build_aides.py</code> (extractions <code>data/raw/dac2a_*.csv</code>)
+            Connecteurs : <code>python3 -m connectors oecd_apd</code> · <code>decp_ods</code> · <code>check</code>. Build historique : <code>python3 tools/build_aides.py</code> (extractions <code>data/raw/dac2a_*.csv</code>)
           </li>
           <li>
             Catalogue : <code>SOURCES.md</code> / <code>sources.json</code>
