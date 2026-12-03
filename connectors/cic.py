@@ -5,15 +5,20 @@ API Opendatasoft. Champs perso/achat/charge en milliers d'euros; fperso/mperso e
 """
 from __future__ import annotations
 import urllib.parse
-from .base import Report, http_get_json, write_json, stamp_dir, RAW, NORM, ROOT, now_iso
+from .base import Report, http_get_json, since_year, write_json, stamp_dir, RAW, NORM, ROOT, now_iso
 from .registry import register
 
-BASE = "https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets/comptes-individuels-des-communes-fichier-global-2025/records"
+DS = "comptes-individuels-des-communes-fichier-global-{y}"
+BASE_T = "https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets/" + DS + "/records"
+BASE = BASE_T.format(y=2025)
 CITIES = ["PARIS", "LYON", "MARSEILLE", "TOULOUSE", "NANTES", "BORDEAUX", "LILLE", "DIJON", "RENNES", "NICE"]
 
 
 @register("cic")
 def fetch(since: str | None = None) -> Report:
+    """--since AAAA : millésime du fichier (défaut 2025)."""
+    year = since_year(since, 2025)
+    BASE = BASE_T.format(y=year)
     day = stamp_dir(RAW, "cic")
     try:
         rows = []
@@ -29,11 +34,11 @@ def fetch(since: str | None = None) -> Report:
                 "where": "inom='" + name + "'",
                 "limit": 3,
             })
-            d = http_get_json(f"{BASE}?{q}", timeout=60)
+            d = http_get_json(f"{BASE}?{q}", timeout=60, retries=3)
             rows.extend(d.get("results") or [])
         write_json(day / "sample.json", {"results": rows})
         out = {
-            "meta": {"source": "DGFiP CIC 2025", "url": BASE, "fetched_at": now_iso(), "fiabilite": "vérifié",
+            "meta": {"source": f"DGFiP CIC {year}", "url": BASE, "fetched_at": now_iso(), "fiabilite": "vérifié",
                      "note": "perso/achat/charge en K€; fperso en €/hab. Croiser avec OFGL."},
             "communes": [{
                 "nom": r["inom"], "dep": r["dep"], "population": r["pop1"],
@@ -41,8 +46,9 @@ def fetch(since: str | None = None) -> Report:
                 "personnel_eur_hab": r.get("fperso"), "personnel_moyenne_strate": r.get("mperso"),
             } for r in rows],
         }
-        p = write_json(NORM / "communes" / "cic_2025_echantillon.json", out)
-        return Report("cic", True, now_iso(), records=len(rows), endpoint=BASE,
-                      files=[str(p.relative_to(ROOT))], notes="Échantillon grandes villes CIC 2025.")
+        p = write_json(NORM / "communes" / f"cic_{year}_echantillon.json", out)
+        return Report("cic", True, now_iso(), since=str(year), records=len(rows), endpoint=BASE,
+                      files=[str(p.relative_to(ROOT))], notes=f"Échantillon grandes villes CIC {year}.")
     except Exception as e:
-        return Report("cic", False, now_iso(), error=str(e), endpoint=BASE)
+        hint = " (millésime inexistant ? fichiers 2020–2025)" if "404" in str(e) else ""
+        return Report("cic", False, now_iso(), since=str(year), error=str(e) + hint, endpoint=BASE)
