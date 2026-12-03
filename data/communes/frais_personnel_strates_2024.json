@@ -1,0 +1,42 @@
+{
+  "meta": {
+    "source": "OFGL",
+    "annee": 2024,
+    "fetched_at": "2026-12-03T09:35:33-05:00",
+    "fiabilite": "vérifié"
+  },
+  "strates": [
+    {
+      "strate": "0–500 hab",
+      "n_communes": 18107,
+      "eur_hab_mediane": 193.0,
+      "masse_md_eur": 1.031
+    },
+    {
+      "strate": "500–2000 hab",
+      "n_communes": 11253,
+      "eur_hab_mediane": 297.0,
+      "masse_md_eur": 3.794
+    },
+    {
+      "strate": "2000–10000 hab",
+      "n_communes": 4519,
+      "eur_hab_mediane": 464.0,
+      "masse_md_eur": 10.418
+    },
+    {
+      "strate": "10000–50000 hab",
+      "n_communes": 914,
+      "eur_hab_mediane": 758.0,
+      "masse_md_eur": 15.081
+    },
+    {
+      "strate": "50000–+ hab",
+      "n_communes": 133,
+      "eur_hab_mediane": 868.0,
+      "masse_md_eur": 15.006
+    }
+  ],
+  "total_md_eur": 45.331,
+  "n_communes": 34932
+}

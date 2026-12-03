@@ -1,0 +1,627 @@
+{
+  "meta": {
+    "source": "OFGL (agrégé localement)",
+    "url": "https://data.ofgl.fr/api/explore/v2.1/catalog/datasets/ofgl-base-communes-consolidee/records",
+    "fetched_at": "2026-12-03T09:35:33-05:00",
+    "fiabilite": "vérifié",
+    "unite": "Md€ / €/hab",
+    "annee": 2024,
+    "n": 101,
+    "colonnes": [
+      "dep",
+      "n_communes",
+      "frais_personnel_md_eur",
+      "eur_hab_mediane"
+    ],
+    "note": "",
+    "schema": "depenses-etat/normalized@1"
+  },
+  "rows": [
+    {
+      "dep": "01",
+      "n_communes": 392,
+      "frais_personnel_md_eur": 0.3003,
+      "eur_hab_mediane": 283.0
+    },
+    {
+      "dep": "02",
+      "n_communes": 798,
+      "frais_personnel_md_eur": 0.2442,
+      "eur_hab_mediane": 187.0
+    },
+    {
+      "dep": "03",
+      "n_communes": 317,
+      "frais_personnel_md_eur": 0.1825,
+      "eur_hab_mediane": 336.0
+    },
+    {
+      "dep": "04",
+      "n_communes": 198,
+      "frais_personnel_md_eur": 0.1264,
+      "eur_hab_mediane": 491.0
+    },
+    {
+      "dep": "05",
+      "n_communes": 162,
+      "frais_personnel_md_eur": 0.1022,
+      "eur_hab_mediane": 475.0
+    },
+    {
+      "dep": "06",
+      "n_communes": 163,
+      "frais_personnel_md_eur": 1.0443,
+      "eur_hab_mediane": 578.0
+    },
+    {
+      "dep": "07",
+      "n_communes": 335,
+      "frais_personnel_md_eur": 0.1536,
+      "eur_hab_mediane": 354.0
+    },
+    {
+      "dep": "08",
+      "n_communes": 448,
+      "frais_personnel_md_eur": 0.1239,
+      "eur_hab_mediane": 180.0
+    },
+    {
+      "dep": "09",
+      "n_communes": 326,
+      "frais_personnel_md_eur": 0.0809,
+      "eur_hab_mediane": 307.0
+    },
+    {
+      "dep": "10",
+      "n_communes": 431,
+      "frais_personnel_md_eur": 0.177,
+      "eur_hab_mediane": 184.0
+    },
+    {
+      "dep": "11",
+      "n_communes": 433,
+      "frais_personnel_md_eur": 0.2516,
+      "eur_hab_mediane": 435.0
+    },
+    {
+      "dep": "12",
+      "n_communes": 285,
+      "frais_personnel_md_eur": 0.1301,
+      "eur_hab_mediane": 317.0
+    },
+    {
+      "dep": "13",
+      "n_communes": 118,
+      "frais_personnel_md_eur": 1.8652,
+      "eur_hab_mediane": 670.0
+    },
+    {
+      "dep": "14",
+      "n_communes": 528,
+      "frais_personnel_md_eur": 0.3549,
+      "eur_hab_mediane": 167.0
+    },
+    {
+      "dep": "15",
+      "n_communes": 246,
+      "frais_personnel_md_eur": 0.0793,
+      "eur_hab_mediane": 403.0
+    },
+    {
+      "dep": "16",
+      "n_communes": 362,
+      "frais_personnel_md_eur": 0.1854,
+      "eur_hab_mediane": 286.0
+    },
+    {
+      "dep": "17",
+      "n_communes": 463,
+      "frais_personnel_md_eur": 0.368,
+      "eur_hab_mediane": 287.0
+    },
+    {
+      "dep": "18",
+      "n_communes": 285,
+      "frais_personnel_md_eur": 0.1803,
+      "eur_hab_mediane": 354.0
+    },
+    {
+      "dep": "19",
+      "n_communes": 279,
+      "frais_personnel_md_eur": 0.142,
+      "eur_hab_mediane": 350.0
+    },
+    {
+      "dep": "21",
+      "n_communes": 698,
+      "frais_personnel_md_eur": 0.2436,
+      "eur_hab_mediane": 153.0
+    },
+    {
+      "dep": "22",
+      "n_communes": 348,
+      "frais_personnel_md_eur": 0.3547,
+      "eur_hab_mediane": 351.0
+    },
+    {
+      "dep": "23",
+      "n_communes": 256,
+      "frais_personnel_md_eur": 0.0569,
+      "eur_hab_mediane": 365.0
+    },
+    {
+      "dep": "24",
+      "n_communes": 503,
+      "frais_personnel_md_eur": 0.2013,
+      "eur_hab_mediane": 300.0
+    },
+    {
+      "dep": "25",
+      "n_communes": 569,
+      "frais_personnel_md_eur": 0.2308,
+      "eur_hab_mediane": 124.0
+    },
+    {
+      "dep": "26",
+      "n_communes": 363,
+      "frais_personnel_md_eur": 0.2583,
+      "eur_hab_mediane": 301.0
+    },
+    {
+      "dep": "27",
+      "n_communes": 585,
+      "frais_personnel_md_eur": 0.2646,
+      "eur_hab_mediane": 154.0
+    },
+    {
+      "dep": "28",
+      "n_communes": 365,
+      "frais_personnel_md_eur": 0.204,
+      "eur_hab_mediane": 202.0
+    },
+    {
+      "dep": "29",
+      "n_communes": 277,
+      "frais_personnel_md_eur": 0.4419,
+      "eur_hab_mediane": 367.0
+    },
+    {
+      "dep": "2A",
+      "n_communes": 124,
+      "frais_personnel_md_eur": 0.1477,
+      "eur_hab_mediane": 588.0
+    },
+    {
+      "dep": "2B",
+      "n_communes": 236,
+      "frais_personnel_md_eur": 0.1202,
+      "eur_hab_mediane": 461.0
+    },
+    {
+      "dep": "30",
+      "n_communes": 351,
+      "frais_personnel_md_eur": 0.4226,
+      "eur_hab_mediane": 370.0
+    },
+    {
+      "dep": "31",
+      "n_communes": 586,
+      "frais_personnel_md_eur": 0.9415,
+      "eur_hab_mediane": 247.0
+    },
+    {
+      "dep": "32",
+      "n_communes": 461,
+      "frais_personnel_md_eur": 0.0772,
+      "eur_hab_mediane": 135.0
+    },
+    {
+      "dep": "33",
+      "n_communes": 535,
+      "frais_personnel_md_eur": 1.031,
+      "eur_hab_mediane": 333.0
+    },
+    {
+      "dep": "34",
+      "n_communes": 342,
+      "frais_personnel_md_eur": 0.8214,
+      "eur_hab_mediane": 439.0
+    },
+    {
+      "dep": "35",
+      "n_communes": 332,
+      "frais_personnel_md_eur": 0.6294,
+      "eur_hab_mediane": 334.0
+    },
+    {
+      "dep": "36",
+      "n_communes": 241,
+      "frais_personnel_md_eur": 0.1231,
+      "eur_hab_mediane": 378.0
+    },
+    {
+      "dep": "37",
+      "n_communes": 272,
+      "frais_personnel_md_eur": 0.3712,
+      "eur_hab_mediane": 335.0
+    },
+    {
+      "dep": "38",
+      "n_communes": 512,
+      "frais_personnel_md_eur": 0.8657,
+      "eur_hab_mediane": 330.0
+    },
+    {
+      "dep": "39",
+      "n_communes": 494,
+      "frais_personnel_md_eur": 0.095,
+      "eur_hab_mediane": 144.0
+    },
+    {
+      "dep": "40",
+      "n_communes": 327,
+      "frais_personnel_md_eur": 0.245,
+      "eur_hab_mediane": 307.0
+    },
+    {
+      "dep": "41",
+      "n_communes": 267,
+      "frais_personnel_md_eur": 0.1824,
+      "eur_hab_mediane": 306.0
+    },
+    {
+      "dep": "42",
+      "n_communes": 323,
+      "frais_personnel_md_eur": 0.4617,
+      "eur_hab_mediane": 301.0
+    },
+    {
+      "dep": "43",
+      "n_communes": 257,
+      "frais_personnel_md_eur": 0.0893,
+      "eur_hab_mediane": 301.0
+    },
+    {
+      "dep": "44",
+      "n_communes": 207,
+      "frais_personnel_md_eur": 0.9695,
+      "eur_hab_mediane": 431.0
+    },
+    {
+      "dep": "45",
+      "n_communes": 325,
+      "frais_personnel_md_eur": 0.4404,
+      "eur_hab_mediane": 274.0
+    },
+    {
+      "dep": "46",
+      "n_communes": 313,
+      "frais_personnel_md_eur": 0.0827,
+      "eur_hab_mediane": 246.0
+    },
+    {
+      "dep": "47",
+      "n_communes": 319,
+      "frais_personnel_md_eur": 0.1669,
+      "eur_hab_mediane": 267.0
+    },
+    {
+      "dep": "48",
+      "n_communes": 152,
+      "frais_personnel_md_eur": 0.0409,
+      "eur_hab_mediane": 386.0
+    },
+    {
+      "dep": "49",
+      "n_communes": 176,
+      "frais_personnel_md_eur": 0.41,
+      "eur_hab_mediane": 334.0
+    },
+    {
+      "dep": "50",
+      "n_communes": 445,
+      "frais_personnel_md_eur": 0.2769,
+      "eur_hab_mediane": 183.0
+    },
+    {
+      "dep": "51",
+      "n_communes": 611,
+      "frais_personnel_md_eur": 0.2833,
+      "eur_hab_mediane": 157.0
+    },
+    {
+      "dep": "52",
+      "n_communes": 426,
+      "frais_personnel_md_eur": 0.063,
+      "eur_hab_mediane": 152.0
+    },
+    {
+      "dep": "53",
+      "n_communes": 240,
+      "frais_personnel_md_eur": 0.146,
+      "eur_hab_mediane": 315.0
+    },
+    {
+      "dep": "54",
+      "n_communes": 591,
+      "frais_personnel_md_eur": 0.347,
+      "eur_hab_mediane": 180.0
+    },
+    {
+      "dep": "55",
+      "n_communes": 499,
+      "frais_personnel_md_eur": 0.044,
+      "eur_hab_mediane": 149.0
+    },
+    {
+      "dep": "56",
+      "n_communes": 249,
+      "frais_personnel_md_eur": 0.4449,
+      "eur_hab_mediane": 369.0
+    },
+    {
+      "dep": "57",
+      "n_communes": 725,
+      "frais_personnel_md_eur": 0.4849,
+      "eur_hab_mediane": 201.0
+    },
+    {
+      "dep": "58",
+      "n_communes": 309,
+      "frais_personnel_md_eur": 0.1113,
+      "eur_hab_mediane": 304.0
+    },
+    {
+      "dep": "59",
+      "n_communes": 648,
+      "frais_personnel_md_eur": 1.773,
+      "eur_hab_mediane": 331.0
+    },
+    {
+      "dep": "60",
+      "n_communes": 680,
+      "frais_personnel_md_eur": 0.4353,
+      "eur_hab_mediane": 231.0
+    },
+    {
+      "dep": "61",
+      "n_communes": 385,
+      "frais_personnel_md_eur": 0.0948,
+      "eur_hab_mediane": 129.0
+    },
+    {
+      "dep": "62",
+      "n_communes": 890,
+      "frais_personnel_md_eur": 0.8544,
+      "eur_hab_mediane": 231.0
+    },
+    {
+      "dep": "63",
+      "n_communes": 464,
+      "frais_personnel_md_eur": 0.3598,
+      "eur_hab_mediane": 330.0
+    },
+    {
+      "dep": "64",
+      "n_communes": 545,
+      "frais_personnel_md_eur": 0.4001,
+      "eur_hab_mediane": 188.0
+    },
+    {
+      "dep": "65",
+      "n_communes": 469,
+      "frais_personnel_md_eur": 0.1216,
+      "eur_hab_mediane": 132.0
+    },
+    {
+      "dep": "66",
+      "n_communes": 226,
+      "frais_personnel_md_eur": 0.3577,
+      "eur_hab_mediane": 557.0
+    },
+    {
+      "dep": "67",
+      "n_communes": 514,
+      "frais_personnel_md_eur": 0.5387,
+      "eur_hab_mediane": 224.0
+    },
+    {
+      "dep": "68",
+      "n_communes": 366,
+      "frais_personnel_md_eur": 0.3743,
+      "eur_hab_mediane": 256.0
+    },
+    {
+      "dep": "69",
+      "n_communes": 266,
+      "frais_personnel_md_eur": 1.2473,
+      "eur_hab_mediane": 331.0
+    },
+    {
+      "dep": "70",
+      "n_communes": 539,
+      "frais_personnel_md_eur": 0.0684,
+      "eur_hab_mediane": 139.0
+    },
+    {
+      "dep": "71",
+      "n_communes": 564,
+      "frais_personnel_md_eur": 0.2925,
+      "eur_hab_mediane": 245.0
+    },
+    {
+      "dep": "72",
+      "n_communes": 354,
+      "frais_personnel_md_eur": 0.2964,
+      "eur_hab_mediane": 287.0
+    },
+    {
+      "dep": "73",
+      "n_communes": 273,
+      "frais_personnel_md_eur": 0.3283,
+      "eur_hab_mediane": 389.0
+    },
+    {
+      "dep": "74",
+      "n_communes": 279,
+      "frais_personnel_md_eur": 0.5913,
+      "eur_hab_mediane": 380.0
+    },
+    {
+      "dep": "75",
+      "n_communes": 1,
+      "frais_personnel_md_eur": 2.8807,
+      "eur_hab_mediane": 1340.0
+    },
+    {
+      "dep": "76",
+      "n_communes": 708,
+      "frais_personnel_md_eur": 0.8419,
+      "eur_hab_mediane": 254.0
+    },
+    {
+      "dep": "77",
+      "n_communes": 507,
+      "frais_personnel_md_eur": 1.0231,
+      "eur_hab_mediane": 323.0
+    },
+    {
+      "dep": "78",
+      "n_communes": 259,
+      "frais_personnel_md_eur": 1.1201,
+      "eur_hab_mediane": 387.0
+    },
+    {
+      "dep": "79",
+      "n_communes": 256,
+      "frais_personnel_md_eur": 0.1675,
+      "eur_hab_mediane": 293.0
+    },
+    {
+      "dep": "80",
+      "n_communes": 772,
+      "frais_personnel_md_eur": 0.255,
+      "eur_hab_mediane": 183.0
+    },
+    {
+      "dep": "81",
+      "n_communes": 314,
+      "frais_personnel_md_eur": 0.1793,
+      "eur_hab_mediane": 205.0
+    },
+    {
+      "dep": "82",
+      "n_communes": 195,
+      "frais_personnel_md_eur": 0.1338,
+      "eur_hab_mediane": 339.0
+    },
+    {
+      "dep": "83",
+      "n_communes": 153,
+      "frais_personnel_md_eur": 0.8767,
+      "eur_hab_mediane": 635.0
+    },
+    {
+      "dep": "84",
+      "n_communes": 151,
+      "frais_personnel_md_eur": 0.4092,
+      "eur_hab_mediane": 498.0
+    },
+    {
+      "dep": "85",
+      "n_communes": 254,
+      "frais_personnel_md_eur": 0.3267,
+      "eur_hab_mediane": 300.0
+    },
+    {
+      "dep": "86",
+      "n_communes": 265,
+      "frais_personnel_md_eur": 0.2058,
+      "eur_hab_mediane": 338.0
+    },
+    {
+      "dep": "87",
+      "n_communes": 195,
+      "frais_personnel_md_eur": 0.2368,
+      "eur_hab_mediane": 434.0
+    },
+    {
+      "dep": "88",
+      "n_communes": 507,
+      "frais_personnel_md_eur": 0.1815,
+      "eur_hab_mediane": 229.0
+    },
+    {
+      "dep": "89",
+      "n_communes": 423,
+      "frais_personnel_md_eur": 0.1629,
+      "eur_hab_mediane": 296.0
+    },
+    {
+      "dep": "90",
+      "n_communes": 101,
+      "frais_personnel_md_eur": 0.076,
+      "eur_hab_mediane": 210.0
+    },
+    {
+      "dep": "91",
+      "n_communes": 194,
+      "frais_personnel_md_eur": 1.0502,
+      "eur_hab_mediane": 462.0
+    },
+    {
+      "dep": "92",
+      "n_communes": 36,
+      "frais_personnel_md_eur": 1.6476,
+      "eur_hab_mediane": 971.0
+    },
+    {
+      "dep": "93",
+      "n_communes": 40,
+      "frais_personnel_md_eur": 1.6899,
+      "eur_hab_mediane": 968.0
+    },
+    {
+      "dep": "94",
+      "n_communes": 47,
+      "frais_personnel_md_eur": 1.3775,
+      "eur_hab_mediane": 903.0
+    },
+    {
+      "dep": "95",
+      "n_communes": 183,
+      "frais_personnel_md_eur": 1.0059,
+      "eur_hab_mediane": 503.0
+    },
+    {
+      "dep": "971",
+      "n_communes": 32,
+      "frais_personnel_md_eur": 0.4422,
+      "eur_hab_mediane": 1078.0
+    },
+    {
+      "dep": "972",
+      "n_communes": 34,
+      "frais_personnel_md_eur": 0.3878,
+      "eur_hab_mediane": 1082.0
+    },
+    {
+      "dep": "973",
+      "n_communes": 22,
+      "frais_personnel_md_eur": 0.2382,
+      "eur_hab_mediane": 829.0
+    },
+    {
+      "dep": "974",
+      "n_communes": 24,
+      "frais_personnel_md_eur": 0.8376,
+      "eur_hab_mediane": 1019.0
+    },
+    {
+      "dep": "976",
+      "n_communes": 17,
+      "frais_personnel_md_eur": 0.1588,
+      "eur_hab_mediane": 688.0
+    }
+  ]
+}
