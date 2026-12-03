@@ -126,6 +126,14 @@ def since_year(since: Optional[str], default: int) -> int:
     return int(str(since)[:4])
 
 
+def resources_since(meta: dict, since: Optional[str]) -> list[dict]:
+    """Ressources d'un jeu data.gouv modifiées depuis `since` (toutes si since=None)."""
+    res = meta.get("resources") or []
+    if not since:
+        return res
+    return [r for r in res if (r.get("last_modified") or r.get("created_at") or "") >= str(since)]
+
+
 STATE = ROOT / "data" / "raw" / "_state.json"
 
 
