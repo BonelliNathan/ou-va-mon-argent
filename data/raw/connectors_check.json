@@ -1,19 +1,35 @@
 {
-  "checked_at": "2026-12-03T10:28:47-05:00",
+  "checked_at": "2026-12-03T10:39:52-05:00",
   "results": [
     {
       "source": "ameli",
       "ok": true,
       "attendu_ok": true,
-      "ms": 963,
+      "ms": 1017,
       "erreur": null,
       "url": "https://www.data.gouv.fr/api/1/datasets/open-damir-base-complete-sur-les-depenses-dassurance-maladie-interregimes/"
+    },
+    {
+      "source": "boamp_offres",
+      "ok": true,
+      "attendu_ok": true,
+      "ms": 879,
+      "erreur": null,
+      "url": "https://boamp-datadila.opendatasoft.com/api/explore/v2.1/catalog/datasets/boamp/records?limit=1&select=idweb,famille&where=famille%3D%27MAPA%27"
+    },
+    {
+      "source": "bpu_pilote",
+      "ok": true,
+      "attendu_ok": true,
+      "ms": 703,
+      "erreur": null,
+      "url": "https://www.velizy-villacoublay.fr/robots.txt"
     },
     {
       "source": "ccomptes",
       "ok": true,
       "attendu_ok": true,
-      "ms": 697,
+      "ms": 830,
       "erreur": null,
       "url": "https://www.data.gouv.fr/api/1/organizations/cour-des-comptes/datasets/?page_size=1"
     },
@@ -21,7 +37,7 @@
       "source": "cic",
       "ok": true,
       "attendu_ok": true,
-      "ms": 1149,
+      "ms": 1133,
       "erreur": null,
       "url": "https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets/comptes-individuels-des-communes-fichier-global-2025/records?limit=1"
     },
@@ -29,7 +45,7 @@
       "source": "decp",
       "ok": true,
       "attendu_ok": true,
-      "ms": 868,
+      "ms": 1114,
       "erreur": null,
       "url": "https://www.data.gouv.fr/api/1/datasets/donnees-essentielles-de-la-commande-publique-fichiers-consolides/"
     },
@@ -37,15 +53,23 @@
       "source": "decp_ods",
       "ok": true,
       "attendu_ok": true,
-      "ms": 983,
+      "ms": 667,
       "erreur": null,
       "url": "https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets/decp-2022-marches-valides/records?limit=1"
+    },
+    {
+      "source": "decp_offre_unique_robuste",
+      "ok": true,
+      "attendu_ok": true,
+      "ms": 1151,
+      "erreur": null,
+      "url": "https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets/decp-2022-marches-valides/records?limit=1&select=acheteur_id,offresrecues,montant,procedure,objet&where=offresrecues%3D%271%27"
     },
     {
       "source": "decp_pourquoi_unique",
       "ok": true,
       "attendu_ok": true,
-      "ms": 1083,
+      "ms": 932,
       "erreur": null,
       "url": "https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets/decp-2022-marches-valides/records?limit=1&where=offresrecues%3D%271%27"
     },
@@ -53,7 +77,7 @@
       "source": "decp_tabular",
       "ok": true,
       "attendu_ok": true,
-      "ms": 671,
+      "ms": 827,
       "erreur": null,
       "url": "https://www.data.gouv.fr/api/1/datasets/donnees-essentielles-de-la-commande-publique-consolidees-format-tabulaire/"
     },
@@ -61,7 +85,7 @@
       "source": "depenses_fiscales",
       "ok": true,
       "attendu_ok": true,
-      "ms": 872,
+      "ms": 747,
       "erreur": null,
       "url": "https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets/plf-2026-budget-vert/records?limit=1"
     },
@@ -69,7 +93,7 @@
       "source": "ghs",
       "ok": true,
       "attendu_ok": true,
-      "ms": 1039,
+      "ms": 1153,
       "erreur": null,
       "url": "https://www.atih.sante.fr/sites/default/files/content/documents/2026%20-%20ghs_web_20260101.zip"
     },
@@ -77,7 +101,7 @@
       "source": "hatvp",
       "ok": true,
       "attendu_ok": true,
-      "ms": 3216,
+      "ms": 3892,
       "erreur": null,
       "url": "https://www.hatvp.fr/livraison/opendata/liste.csv"
     },
@@ -85,7 +109,7 @@
       "source": "loire_atlantique",
       "ok": true,
       "attendu_ok": true,
-      "ms": 1450,
+      "ms": 1350,
       "erreur": null,
       "url": "https://data.ofgl.fr/api/explore/v2.1/catalog/datasets/ofgl-base-communes-consolidee/records?limit=1&refine=dep_code:44"
     },
@@ -93,7 +117,7 @@
       "source": "medicaments_prix",
       "ok": true,
       "attendu_ok": true,
-      "ms": 1756,
+      "ms": 1464,
       "erreur": null,
       "url": "https://base-donnees-publique.medicaments.gouv.fr/download/file/CIS_CIP_bdpm.txt"
     },
@@ -101,7 +125,7 @@
       "source": "megalis",
       "ok": true,
       "attendu_ok": true,
-      "ms": 1025,
+      "ms": 871,
       "erreur": null,
       "url": "https://www.data.gouv.fr/api/1/datasets/donnees-essentielles-du-profil-acheteur-megalis-bretagne-schema-arretes-2022/"
     },
@@ -109,7 +133,7 @@
       "source": "nantes_marches",
       "ok": true,
       "attendu_ok": true,
-      "ms": 1974,
+      "ms": 1160,
       "erreur": null,
       "url": "https://data.nantesmetropole.fr/api/explore/v2.1/catalog/datasets/244400404_marches-publics-conclus-2025-nantes/records?limit=1"
     },
@@ -117,7 +141,7 @@
       "source": "oecd_dac2a",
       "ok": true,
       "attendu_ok": true,
-      "ms": 81,
+      "ms": 124,
       "erreur": null,
       "url": "https://sdmx.oecd.org/public/rest/data/OECD.DCD.FSD,DSD_DAC2@DF_DAC2A,1.7/FRA.UKR.206.USD.V?startPeriod=2024&endPeriod=2024&format=csvfilewithlabels"
     },
@@ -125,7 +149,7 @@
       "source": "oecp",
       "ok": false,
       "attendu_ok": false,
-      "ms": 929,
+      "ms": 926,
       "erreur": "HTTPError: HTTP Error 403: Forbidden",
       "url": "https://www.economie.gouv.fr/daj/observatoire-economique-commande-publique"
     },
@@ -133,7 +157,7 @@
       "source": "oecp_repli_place",
       "ok": true,
       "attendu_ok": true,
-      "ms": 862,
+      "ms": 769,
       "erreur": null,
       "url": "https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets/marches-publics-conclus-recenses-sur-la-plateforme-des-achats-de-letat-/records?limit=1"
     },
@@ -141,7 +165,7 @@
       "source": "ofgl",
       "ok": true,
       "attendu_ok": true,
-      "ms": 1183,
+      "ms": 1410,
       "erreur": null,
       "url": "https://data.ofgl.fr/api/explore/v2.1/catalog/datasets/ofgl-base-communes-consolidee/records?limit=1"
     },
@@ -149,7 +173,7 @@
       "source": "ofgl_communes",
       "ok": true,
       "attendu_ok": true,
-      "ms": 1354,
+      "ms": 890,
       "erreur": null,
       "url": "https://data.ofgl.fr/api/explore/v2.1/catalog/datasets/ofgl-base-communes-consolidee/records?limit=1&where=agregat%3D%27Frais%20de%20personnel%27"
     },
@@ -157,7 +181,7 @@
       "source": "operateurs",
       "ok": true,
       "attendu_ok": true,
-      "ms": 741,
+      "ms": 756,
       "erreur": null,
       "url": "https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets/plf-2027-pap-operateurs-subventions-lfi-n-1-et-plf-n/records?limit=1"
     },
@@ -165,7 +189,7 @@
       "source": "paris_subventions",
       "ok": true,
       "attendu_ok": true,
-      "ms": 776,
+      "ms": 786,
       "erreur": null,
       "url": "https://opendata.paris.fr/api/explore/v2.1/catalog/datasets/subventions-associations-votees-/records?limit=1"
     },
@@ -173,7 +197,7 @@
       "source": "point_indice",
       "ok": true,
       "attendu_ok": true,
-      "ms": 938,
+      "ms": 868,
       "erreur": null,
       "url": "https://www.data.gouv.fr/api/1/datasets/valeur-du-point-dindice-majore-de-la-fonction-publique/"
     },
@@ -181,7 +205,7 @@
       "source": "protection_sociale",
       "ok": true,
       "attendu_ok": true,
-      "ms": 843,
+      "ms": 1318,
       "erreur": null,
       "url": "https://data.drees.solidarites-sante.gouv.fr/api/explore/v2.1/catalog/datasets/305_les-comptes-de-la-protection-sociale/records?limit=1"
     },
@@ -189,7 +213,7 @@
       "source": "sirene",
       "ok": true,
       "attendu_ok": true,
-      "ms": 6473,
+      "ms": 6275,
       "erreur": null,
       "url": "https://recherche-entreprises.api.gouv.fr/search?q=ugap&per_page=1"
     },
@@ -197,15 +221,23 @@
       "source": "sirene_bulk",
       "ok": true,
       "attendu_ok": true,
-      "ms": 916,
+      "ms": 1256,
       "erreur": null,
       "url": "https://www.data.gouv.fr/api/1/datasets/base-sirene-des-entreprises-et-de-leurs-etablissements-siren-siret/"
+    },
+    {
+      "source": "ted_offres",
+      "ok": true,
+      "attendu_ok": true,
+      "ms": 509,
+      "erreur": null,
+      "url": "POST:https://api.ted.europa.eu/v3/notices/search"
     },
     {
       "source": "ugap",
       "ok": false,
       "attendu_ok": false,
-      "ms": 11015,
+      "ms": 10851,
       "erreur": "URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1029)>",
       "url": "https://www.ugap.fr/"
     },
@@ -213,7 +245,7 @@
       "source": "ugap_repli_decp",
       "ok": true,
       "attendu_ok": true,
-      "ms": 1046,
+      "ms": 576,
       "erreur": null,
       "url": "https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets/decp-2022-marches-valides/records?limit=1&where=startswith(acheteur_id,%22776056467%22)"
     }
