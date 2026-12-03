@@ -24,9 +24,14 @@ function Tip({ active, payload }: { active?: boolean; payload?: { payload: Achet
 function Simple({ data }: { data: Marches }) {
   const narrow = useNarrow();
   const [min, setMin] = useState(200);
+  const [robuste, setRobuste] = useState(false);
   const rows = useMemo(
-    () => data.acheteurs.filter((a) => a.connus >= min).sort((a, b) => b.taux - a.taux).slice(0, narrow ? 12 : 20),
-    [data, min, narrow],
+    () =>
+      (robuste
+        ? data.acheteurs.filter((a) => (a.n_robuste || 0) >= Math.max(20, min / 10) && a.taux_robuste != null).map((a) => ({ ...a, taux: a.taux_robuste as number }))
+        : data.acheteurs.filter((a) => a.connus >= min)
+      ).sort((a, b) => b.taux - a.taux).slice(0, narrow ? 12 : 20),
+    [data, min, narrow, robuste],
   );
   return (
     <div className="simple">
@@ -36,6 +41,11 @@ function Simple({ data }: { data: Marches }) {
           Au national : <strong>{frNum(data.reference.taux_national_pct, 1)} %</strong> des marchés (à nombre d’offres connu) n’ont qu’une offre ;{' '}
           <strong>{frNum(data.reference.taux_national_hors_spmc_pct, 1)} %</strong> hors marchés passés sans mise en concurrence.
         </p>
+        <label>
+          <input type="checkbox" checked={robuste} onChange={(e) => setRobuste(e.target.checked)} /> Indicateur robuste (marchés ≥ 40 000 €, hors sans-concurrence et subséquents
+          {data.reference.taux_robuste_national_pct != null && <> ; national {frNum(data.reference.taux_robuste_national_pct, 1)} %</>})
+        </label>
+        <br />
         <label>
           Acheteurs avec au moins{' '}
           <select value={min} onChange={(e) => setMin(Number(e.target.value))}>
@@ -49,7 +59,7 @@ function Simple({ data }: { data: Marches }) {
               <XAxis type="number" domain={[0, 100]} unit=" %" />
               <YAxis type="category" dataKey={(a: Acheteur) => label(a).slice(0, narrow ? 18 : 34)} width={narrow ? 110 : 230} tick={{ fontSize: narrow ? 10 : 12 }} />
               <Tooltip content={<Tip />} />
-              <ReferenceLine x={data.reference.taux_national_pct} stroke="#c8693c" strokeDasharray="4 3" />
+              <ReferenceLine x={robuste && data.reference.taux_robuste_national_pct ? data.reference.taux_robuste_national_pct : data.reference.taux_national_pct} stroke="#c8693c" strokeDasharray="4 3" />
               <Bar dataKey="taux" isAnimationActive={false}>
                 {rows.map((a) => <Cell key={a.id} fill={a.taux >= 50 ? '#c8693c' : '#2f5d8a'} />)}
               </Bar>
@@ -83,13 +93,14 @@ function Detailed({ data }: { data: Marches }) {
         </select>
         <div className="table-wrap">
           <table>
-            <thead><tr><th>Acheteur</th><th>Marchés (offres connues)</th><th>Offre unique</th><th>Taux</th><th>Hors SPMC</th><th>Procédure dominante</th><th>CPV</th><th>Montant déclaré (plafonds)</th></tr></thead>
+            <thead><tr><th>Acheteur</th><th>Marchés (offres connues)</th><th>Offre unique</th><th>Taux</th><th>Hors SPMC</th><th>Robuste (≥ 40 k€)</th><th>Procédure dominante</th><th>CPV</th><th>Montant déclaré (plafonds)</th></tr></thead>
             <tbody>
               {rows.map((a) => (
                 <tr key={a.id}>
                   <td>{label(a)} <span className="muted">{a.id}</span></td>
                   <td>{a.connus}</td><td>{a.unique}</td><td>{frNum(a.taux, 1)} %</td>
                   <td>{a.taux_hors_spmc != null ? `${frNum(a.taux_hors_spmc, 1)} %` : '—'}</td>
+                  <td>{a.taux_robuste != null ? `${frNum(a.taux_robuste, 1)} % (${a.n_robuste})` : '—'}</td>
                   <td>{a.procedure || '—'}</td><td>{a.cpv.join(', ') || '—'}</td><td>{frNum(a.montant_eur / 1e6, 1)} M€</td>
                 </tr>
               ))}
