@@ -19,6 +19,20 @@ def S(**kw):
 
 
 NEW = [
+    S(id="ted-api-v3", name="TED — API de recherche v3 (avis d'attribution eForms)", categories=["achats"], url="https://api.ted.europa.eu/v3/notices/search",
+      scope="Avis d'attribution européens (France 2025 : 32 783) ; nombre d'offres et motif d'attribution directe pour les avis eForms (16 822). Connecteur `ted_offres`.",
+      format="JSON (POST anonyme, limit ≤ 250, fenêtres hebdomadaires)", test="200 sans clé. Offre unique France 2025 : 19,3 % (ouverte 16,9 %, négociée sans publication 87,6 %).",
+      figure="GIP Resah : 32,6 % d'offre unique (46 avis TED) contre 72,4 % dans DECP.", feeds="data/marches/ted_offres_fra_2025.json", licence="Réutilisation libre (UE)"),
+    S(id="sirene-stock-parquet", name="SIRENE — StockUniteLegale (Parquet, data.gouv.fr)", categories=["achats"], url="https://www.data.gouv.fr/datasets/base-sirene-des-entreprises-et-de-leurs-etablissements-siren-siret/",
+      scope="Fichier stock mensuel (722 Mo) lu en local avec DuckDB : noms des acheteurs sans appel API. Connecteur `sirene_bulk`.", format="Parquet",
+      test="1 021 SIREN résolus en 0,6 s ; 8 acheteurs sans nom sur 1 042.", feeds="data/marches/noms_siren_bulk.json"),
+    S(id="oecp-recensement-2022-wayback", name="OECP — Chiffres du recensement 2022 (PDF, via Internet Archive)", categories=["achats"],
+      url="https://web.archive.org/web/2024/https://www.economie.gouv.fr/files/files/directions_services/daj/marches_publics/oecp/recensement/Chiffres-recensement2022.pdf",
+      scope="160,3 Md€ de contrats initiaux, 235 629 contrats, PME 60,8 % en nombre / 29,5 % en valeur. La page d'origine est derrière un défi anti-bot (non contourné) ; le PDF 2023 n'est pas archivé.",
+      format="PDF (archive)", test="PDF obtenu via Wayback.", feeds="data/marches/oecp_recensement_2019_2022.json", fiabilite="vérifié (copie d'archive)"),
+    S(id="decp-robuste", name="DECP — indicateur robuste d'offre unique (calcul local)", categories=["achats"], url=ODS + "decp-2022-marches-valides/",
+      scope="Marchés ≥ 40 000 €, hors sans-concurrence, hors « subséquent » (166 571 marchés 2025). Connecteur `decp_offre_unique_robuste`.", format="JSON",
+      test="Taux national 19,7 % ; Marseille 19,9 % ; Resah 64,2 %.", feeds="data/marches/decp_offre_unique_robuste_2025.json"),
     S(id="decp-ods-2022", name="DECP consolidées (schéma 2022) via data.economie.gouv.fr — agrégations serveur", categories=["achats"],
       url=ODS + "decp-2022-marches-valides/", scope="~750 000 marchés (2024–2026 surtout) : acheteur, titulaire, procédure, offres reçues, forme de prix. Connecteur `decp_ods`.",
       format="JSON (ODS v2.1, exports + group_by)", test="200. 2025 : 257 683 marchés ; offre unique 24,6 % ; 1 042 acheteurs ≥ 50 marchés.",

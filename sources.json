@@ -3276,6 +3276,98 @@
       "unverified_reason": "",
       "history": "",
       "update": ""
+    },
+    {
+      "id": "ted-api-v3",
+      "name": "TED — API de recherche v3 (avis d'attribution eForms)",
+      "categories": [
+        "achats"
+      ],
+      "url": "https://api.ted.europa.eu/v3/notices/search",
+      "scope": "Avis d'attribution européens (France 2025 : 32 783) ; nombre d'offres et motif d'attribution directe pour les avis eForms (16 822). Connecteur `ted_offres`.",
+      "format": "JSON (POST anonyme, limit ≤ 250, fenêtres hebdomadaires)",
+      "test": "200 sans clé. Offre unique France 2025 : 19,3 % (ouverte 16,9 %, négociée sans publication 87,6 %).",
+      "figure": "GIP Resah : 32,6 % d'offre unique (46 avis TED) contre 72,4 % dans DECP.",
+      "feeds": "data/marches/ted_offres_fra_2025.json",
+      "licence": "Réutilisation libre (UE)",
+      "api": true,
+      "verified": true,
+      "fiabilite": "vérifié",
+      "verifie_le": "2026-12-03",
+      "api_detail": "",
+      "api_example": "",
+      "unverified_reason": "",
+      "history": "",
+      "update": ""
+    },
+    {
+      "id": "sirene-stock-parquet",
+      "name": "SIRENE — StockUniteLegale (Parquet, data.gouv.fr)",
+      "categories": [
+        "achats"
+      ],
+      "url": "https://www.data.gouv.fr/datasets/base-sirene-des-entreprises-et-de-leurs-etablissements-siren-siret/",
+      "scope": "Fichier stock mensuel (722 Mo) lu en local avec DuckDB : noms des acheteurs sans appel API. Connecteur `sirene_bulk`.",
+      "format": "Parquet",
+      "test": "1 021 SIREN résolus en 0,6 s ; 8 acheteurs sans nom sur 1 042.",
+      "feeds": "data/marches/noms_siren_bulk.json",
+      "api": true,
+      "verified": true,
+      "fiabilite": "vérifié",
+      "verifie_le": "2026-12-03",
+      "licence": "Licence Ouverte 2.0",
+      "api_detail": "",
+      "api_example": "",
+      "unverified_reason": "",
+      "history": "",
+      "update": "",
+      "figure": ""
+    },
+    {
+      "id": "oecp-recensement-2022-wayback",
+      "name": "OECP — Chiffres du recensement 2022 (PDF, via Internet Archive)",
+      "categories": [
+        "achats"
+      ],
+      "url": "https://web.archive.org/web/2024/https://www.economie.gouv.fr/files/files/directions_services/daj/marches_publics/oecp/recensement/Chiffres-recensement2022.pdf",
+      "scope": "160,3 Md€ de contrats initiaux, 235 629 contrats, PME 60,8 % en nombre / 29,5 % en valeur. La page d'origine est derrière un défi anti-bot (non contourné) ; le PDF 2023 n'est pas archivé.",
+      "format": "PDF (archive)",
+      "test": "PDF obtenu via Wayback.",
+      "feeds": "data/marches/oecp_recensement_2019_2022.json",
+      "fiabilite": "vérifié (copie d'archive)",
+      "api": true,
+      "verified": true,
+      "verifie_le": "2026-12-03",
+      "licence": "Licence Ouverte 2.0",
+      "api_detail": "",
+      "api_example": "",
+      "unverified_reason": "",
+      "history": "",
+      "update": "",
+      "figure": ""
+    },
+    {
+      "id": "decp-robuste",
+      "name": "DECP — indicateur robuste d'offre unique (calcul local)",
+      "categories": [
+        "achats"
+      ],
+      "url": "https://data.economie.gouv.fr/explore/dataset/decp-2022-marches-valides/",
+      "scope": "Marchés ≥ 40 000 €, hors sans-concurrence, hors « subséquent » (166 571 marchés 2025). Connecteur `decp_offre_unique_robuste`.",
+      "format": "JSON",
+      "test": "Taux national 19,7 % ; Marseille 19,9 % ; Resah 64,2 %.",
+      "feeds": "data/marches/decp_offre_unique_robuste_2025.json",
+      "api": true,
+      "verified": true,
+      "fiabilite": "vérifié",
+      "verifie_le": "2026-12-03",
+      "licence": "Licence Ouverte 2.0",
+      "api_detail": "",
+      "api_example": "",
+      "unverified_reason": "",
+      "history": "",
+      "update": "",
+      "figure": ""
     }
   ],
   "china": {
