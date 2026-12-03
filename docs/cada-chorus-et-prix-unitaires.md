@@ -133,3 +133,19 @@ Remplacer le point 1-2 par : « les données de paiement du marché [ID Chorus /
 
 - <https://www.data.gouv.fr/datasets/avis-et-conseils-de-la-cada>
 - API de recherche historique : mentionnée sur la fiche data.gouv (`http://cada.data.gouv.fr/api/` — à retester ; non utilisée avec succès ici pour UGAP).
+
+
+## Modèle de demande ciblée — BPU / prix d'un accord-cadre (à envoyer par Nathan, rien n'a été envoyé)
+*Doctrine : les prix unitaires du titulaire retenu ne sont en principe pas communicables (secret des affaires), mais **le prix global, l'acte d'engagement et les pièces annexées à une délibération ou une décision publique le sont**. On demande donc ce qui est communicable et on accepte l'occultation.*
+
+**Objet :** Demande de communication de documents administratifs (art. L311-1 et suivants du CRPA) — marché n° [N°] « [objet] » (titulaire : [titulaire]).
+
+Madame, Monsieur,
+Sur le fondement des articles L311-1 et suivants du code des relations entre le public et l'administration, je vous prie de me communiquer, par courriel et dans un format réutilisable (PDF texte ou tableur) :
+1. l'acte d'engagement signé du marché n° [N°] et ses annexes financières **dans la mesure où elles sont communicables** (à défaut, avec occultation des seuls éléments couverts par le secret des affaires, art. L311-6 CRPA) ;
+2. les éventuelles délibérations ou décisions approuvant le marché ou ses avenants, avec leurs annexes (bordereau de prix révisé le cas échéant) ;
+3. l'avis d'attribution ou le rapport d'analyse des offres indiquant le nombre d'offres reçues et le motif du choix.
+Je vous remercie de bien vouloir indiquer la voie de recours (CADA) en cas de refus.
+Veuillez agréer…
+
+**Cibles proposées (ordre de valeur) :** (1) Ville de Marseille — un marché de fournitures à offre unique du jeu DECP (objet et motif) ; (2) un marché subséquent Resah/UniHA d'un CHU (pour tester H-R1) ; (3) Saint-Carreuc ou Luitré-Dompierre : pourquoi l'offre la moins chère n'a pas été retenue (Saint-Carreuc). En cas de silence 1 mois : saisine de la CADA (modèle sur cada.fr).
