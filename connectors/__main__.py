@@ -3,7 +3,7 @@ from __future__ import annotations
 import argparse, json, sys
 
 # Import side-effects: register connectors
-from . import ofgl, decp, hatvp, sirene, point_indice, paris_subventions, ccomptes, ugap, oecp, cic, loire_atlantique, nantes_marches, megalis, protection_sociale, depenses_fiscales, operateurs, ameli, ghs, decp_ods, ofgl_communes, oecd_apd  # noqa: F401
+from . import ofgl, decp, hatvp, sirene, point_indice, paris_subventions, ccomptes, ugap, oecp, cic, loire_atlantique, nantes_marches, megalis, protection_sociale, depenses_fiscales, operateurs, ameli, ghs, decp_ods, ofgl_communes, oecd_apd, medicaments_prix  # noqa: F401
 from .registry import REGISTRY
 from .base import write_json, ROOT, last_run, mark_run
 
