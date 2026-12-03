@@ -1,7 +1,6 @@
-"""Opérateurs de l'État — PAP subventions (data.economie)."""
+"""Opérateurs de l'État — PAP subventions (data.economie). --since : saute si le jeu n'a pas changé depuis."""
 from __future__ import annotations
-import json, urllib.request
-from .base import Report, write_json, stamp_dir, RAW, ROOT, now_iso
+from .base import (Report, ods_paginate, ods_modified, unchanged_since, write_json, stamp_dir, RAW, ROOT, now_iso)
 from .registry import register
 
 API = "https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets/plf-2027-pap-operateurs-subventions-lfi-n-1-et-plf-n/records"
@@ -11,18 +10,13 @@ API = "https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets/plf-2027-
 def fetch(since: str | None = None) -> Report:
     day = stamp_dir(RAW, "operateurs")
     try:
-        rows=[]; offset=0
-        while True:
-            req = urllib.request.Request(f"{API}?limit=100&offset={offset}", headers={"User-Agent": "depenses-etat/0.6"})
-            with urllib.request.urlopen(req, timeout=90) as r:
-                d = json.loads(r.read())
-            batch = d.get("results") or []
-            rows.extend(batch)
-            if len(batch) < 100: break
-            offset += 100
+        mod = ods_modified(API)
+        if unchanged_since(since, mod):
+            return Report("operateurs", True, now_iso(), since=since, endpoint=API, notes=f"Inchangé depuis {since} (modifié {mod}).")
+        rows = list(ods_paginate(API, {}, page_size=100, max_rows=10_000, timeout=90))
         p = write_json(day / "subventions.json", rows)
         return Report("operateurs", True, now_iso(), since=since,
                       files=[str(p.relative_to(ROOT))], records=len(rows),
-                      endpoint=API, notes="Voir data/operateurs/vue_operateurs.json")
+                      endpoint=API, notes=f"Modifié {mod}. Voir data/operateurs/vue_operateurs.json")
     except Exception as e:
-        return Report("operateurs", False, now_iso(), error=str(e), endpoint=API)
+        return Report("operateurs", False, now_iso(), since=since, error=str(e), endpoint=API)
