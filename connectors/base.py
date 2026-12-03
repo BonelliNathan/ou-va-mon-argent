@@ -134,6 +134,18 @@ def resources_since(meta: dict, since: Optional[str]) -> list[dict]:
     return [r for r in res if (r.get("last_modified") or r.get("created_at") or "") >= str(since)]
 
 
+def ods_modified(dataset_url: str) -> Optional[str]:
+    """Date ISO de dernière modification des données d'un jeu Opendatasoft (metas.default.data_processed)."""
+    d = http_get_json(dataset_url.split("/records")[0].split("/exports")[0], timeout=45, retries=2)
+    m = (d.get("metas") or {}).get("default") or {}
+    return m.get("data_processed") or m.get("modified")
+
+
+def unchanged_since(since: Optional[str], modified: Optional[str]) -> bool:
+    """True si le jeu n'a pas changé depuis `since` (comparaison ISO sur les 10 premiers caractères)."""
+    return bool(since and modified and str(modified)[:10] <= str(since)[:10])
+
+
 STATE = ROOT / "data" / "raw" / "_state.json"
 
 
