@@ -2807,29 +2807,55 @@
     "note": "Comptes de la protection sociale (DREES) = prestations tous régimes. ONDAM = objectif annuel assurance maladie (périmètre distinct).",
     "atih_mco": {
       "annee": "2025",
-      "nb_sejours": 644235749,
-      "nb_jours": 2246563898,
-      "note": "Activité (séjours/journées), PAS des dépenses en euros. Somme brute toutes lignes année (peut multi-compter si plusieurs mailles).",
-      "top_domaines": [
+      "nb_sejours": 84831856,
+      "nb_jours": 298152084,
+      "note": "Filtre national region=Tous, type_etab=Tous, domaine=Tous. Activité ≠ dépenses €.",
+      "par_cas": [
         {
-          "domaine": "Tous",
-          "sejours": 339321750
+          "cas": "Tous",
+          "sejours": 42415928
         },
         {
+          "cas": "Médecine",
+          "sejours": 18177466
+        },
+        {
+          "cas": "Chirurgie",
+          "sejours": 12826618
+        },
+        {
+          "cas": "Interventionnel",
+          "sejours": 7892488
+        },
+        {
+          "cas": "Obstétrique",
+          "sejours": 2178548
+        },
+        {
+          "cas": "Nouveaux-nés",
+          "sejours": 1340808
+        }
+      ],
+      "top_domaines": [
+        {
           "domaine": "D01 - Digestif",
-          "sejours": 54448018
+          "sejours": 3629919
         },
         {
           "domaine": "D02 - Orthopédie traumatologie",
-          "sejours": 29246840
+          "sejours": 1950433
         },
         {
           "domaine": "D26 - Suivi thérapeutique",
-          "sejours": 23498820
+          "sejours": 1566670
         },
         {
           "domaine": "D15 - Uro-néphrologie et génital",
-          "sejours": 21391882
+          "sejours": 1426302
+        },
+        {
+          "domaine": "D11 - Ophtalmologie",
+          "sejours": 1409341
         }
       ]
     }
