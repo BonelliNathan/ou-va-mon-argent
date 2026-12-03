@@ -500,3 +500,15 @@ Journal tenu pendant le travail, heure de Paris (Europe/Paris). Chaque entrée f
 **Décision prise :** scraping encadré (dernier recours) de délibérations publiques annexant le BPU révisé, pas de DCE (BPU vides).
 **Preuve :** Vélizy : chaise 24,50 → 31,52 € HT (+28,66 % en trois ans), tests de cohérence ; Niort : aucun prix unitaire ; Montélimar : extrait non vérifié, écarté.
 **Risque restant :** une commune, un titulaire, prix de bordereau (pas prix payés) ; comparatif multi-acheteurs = CADA.
+
+## [10:40–11:00] Boucle 6 — extension du pilote de prix unitaires et comparatif mobilier
+
+**Question : « 5 à 10 autres acheteurs publient-ils des prix unitaires de chaises, tables, bureaux ? »**
+**Décision prise :** recherche web ciblée, lecture des seuls PDF des collectivités elles-mêmes ; arrêt sur les agrégateurs aux CGU illisibles (Pappers : 403) et sur les hôtes inaccessibles (Mégalis : TLS EOF depuis la box → lecture manuelle par l'outil de lecture web, marquée « non automatisée »).
+**Preuve :** 13 acheteurs examinés, **2** avec prix unitaires (Vélizy BPU 2021-2024 ; Saint-Carreuc chaise maternelle 60,83 € HT retenue vs 57,45 € HT non retenue), 1 panier sans prix unitaire (Luitré-Dompierre, 4 devis de 5 251,80 à 8 274,30 € HT, écart 58 %), les autres sans prix. `docs/prix-unitaires-pilote.md`.
+**Risque restant :** échantillon minuscule ; bordereau ≠ prix payé ; devis ponctuel ≠ accord-cadre ; aucun couple réellement comparable → pas de classement, signalé dans les données et dans l'app.
+
+**Question : « comparatif chaise / table / bureau entre acheteurs ? »**
+**Décision prise :** HT en référence, TTC calculé à 20 % et marqué, année conservée sans indexation, drapeaux de non-comparabilité sur chaque ligne.
+**Preuve :** 26 lignes (chaise 10, table 13, bureau 3), 6 tests de cohérence (TTC, chaîne d'avenants +28,66 %, panier).
+**Risque restant :** lecture visuelle d'un seul document par acheteur ; la doctrine CADA (BPU non communicable) explique la rareté → modèle de demande ciblée dans `docs/cada-chorus-et-prix-unitaires.md` (non envoyé).
