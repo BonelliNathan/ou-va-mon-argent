@@ -415,3 +415,35 @@ Journal tenu pendant le travail, heure de Paris (Europe/Paris). Chaque entrée f
 **Preuve :** cloudflared (QUIC timeout puis http2 TLS EOF, edge résolu en 198.18.0.1) → 530 ; localtunnel enregistre l'URL mais renvoie 502/503 ; ssh localhost.run/pinggy → connexion fermée. Aucune URL publique valide.
 **Risque restant :** Nathan ne peut pas ouvrir l'app depuis son mobile tant qu'un hébergement gratuit avec son compte (ou un tunnel depuis son PC) n'est pas mis en place.
 
+
+## [09:23–09:45] Boucle 3 — connecteurs réparés, DECP agrégé, APD multilatéral
+
+**Question qui m'a fait creuser : « UGAP bloqué en TLS et OECP en 403 — que reste-t-il d'ouvert sur la commande publique ? »**
+**Décision prise :** repli open data au lieu de contournement : UGAP → marchés où l'UGAP est *acheteur* (DECP, SIREN 776056467) ; OECP → PLACE (marchés de l'État 2013–2017). Aucun contournement TLS/403.
+**Pourquoi pas l'inverse :** forcer TLS ou usurper un navigateur = contournement interdit ; abandonner = perdre toute vue sur l'UGAP.
+**Preuve :** `python3 -m connectors ugap` OK (1 658 marchés, 476 en 2024 pour 24,45 Md€ déclarés = plafonds d'accords-cadres) ; `oecp` OK (53 603 marchés).
+**Risque restant :** pas de prix catalogue UGAP ; PLACE s'arrête en 2017 ; champ PME vide après 2014 (None, pas 0 %).
+
+**Question : « les fichiers DECP mensuels (200 Mo) sont-ils la seule voie pour le taux d'offre unique par acheteur ? »**
+**Décision prise :** connecteur `decp_ods` — agrégations côté serveur Opendatasoft (data.economie.gouv.fr) sur ~750 000 marchés.
+**Pourquoi pas l'inverse :** télécharger chaque mois = lent, fragile, peu incrémental.
+**Preuve :** 2025 → 257 683 marchés, offre unique 24,6 % (offres connues), 1 042 acheteurs ≥ 50 marchés ; Réseau des acheteurs hospitaliers 72,4 % (2 266), Marseille 70,3 % (2 163), Paris 26,9 % (2 353).
+**Risque restant :** `montant` = valeur déclarée (accords-cadres) → ne pas sommer comme dépense ; 'MQ NC' exclu du dénominateur ; un taux élevé n'est pas une preuve de fraude (voir pistes : procédures/CPV).
+
+**Question : « salaires publics par commune : qu'existe-t-il d'ouvert ? »**
+**Décision prise :** masse salariale OFGL (frais de personnel) pour les 34 932 communes, pas de salaires individuels (n'existent pas en open data).
+**Preuve :** 45,33 Md€ ; médiane €/hab 193 (<500 hab) → 868 (≥50 000) ; cohérent Creuse 365 / 44 431.
+**Risque restant :** agrégat communal consolidé, ≠ rémunération individuelle ni agents de l'État sur la commune.
+
+**Question : « Israël reçoit-il de l'APD française ? »**
+**Décision prise :** vérifier sur 2015–2024 avec le connecteur `oecd_apd` (146 pays, mesures net/brut/dons/prêts/humanitaire/multilatéral).
+**Preuve :** 0 ligne ISR ; PSE 42,8 (2015) → 75,2 M USD (2024) ; UNRWA 55 (2023) / 36 (2024) M USD ; CE 3 535 M USD (2024), FED 287.
+**Risque restant :** absence d'APD ≠ absence de flux (armement, coopération militaire, UE non ventilée) — non chiffrés.
+
+**Question : « où trouver un prix unitaire public ? »**
+**Décision prise :** base publique des médicaments (13 709 présentations avec prix, médiane 8,76 €, 55 > 10 000 €) + constat DECP : 46,4 % des marchés 2025 sont à prix « Unitaire » sans prix publiés.
+**Risque restant :** prix de remboursement ≠ prix d'achat hospitalier ; autres prix unitaires → CADA.
+
+**Question : « la facilité européenne pour la paix (FEP) : combien paie la France et est-ce de l'Ukraine ? »**
+**Décision prise :** lire la note du Sénat PLF 2026 (PDF primaire parlementaire) plutôt qu'une synthèse web.
+**Preuve :** pdftotext → « 104,1 millions d'euros » (programme 105, stable 2025/2026) ; volet non létal ; létal porté par le ministère des Armées ; plafond FEP 5,7 → 17 Md€.
