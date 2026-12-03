@@ -3368,6 +3368,30 @@
       "history": "",
       "update": "",
       "figure": ""
+    },
+    {
+      "id": "boamp-ods",
+      "name": "BOAMP — avis de résultat MAPA et FNS (API ODS, /exports)",
+      "categories": [
+        "achats"
+      ],
+      "url": "https://boamp-datadila.opendatasoft.com/explore/dataset/boamp/",
+      "scope": "Avis de résultat sous les seuils européens (2025 : 9 391). Nombre d'offres : MAPA (champ structuré) et FNS (texte libre, 33 % des avis). Connecteur `boamp_offres`.",
+      "format": "JSON (ODS v2.1, export)",
+      "test": "200. Offre unique 2025 : 16,8 % (6 064 lots avec nombre d'offres).",
+      "feeds": "data/marches/boamp_offres_2025.json",
+      "scope_limits": "FNS : lecture de texte libre ; procédure non renseignée ; titulaires personnes physiques non conservés.",
+      "api": true,
+      "verified": true,
+      "fiabilite": "vérifié",
+      "verifie_le": "2026-12-03",
+      "licence": "Licence Ouverte 2.0",
+      "api_detail": "",
+      "api_example": "",
+      "unverified_reason": "",
+      "history": "",
+      "update": "",
+      "figure": ""
     }
   ],
   "china": {

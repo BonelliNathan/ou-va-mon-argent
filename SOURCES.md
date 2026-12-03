@@ -2029,6 +2029,7 @@ Connecteurs : `python3 -m connectors check` (tests en direct), `--since AAAA|AAA
 
 | Source | Connecteur | Fiabilité | Chiffre clé |
 |---|---|---|---|
+| [BOAMP — avis de résultat MAPA et FNS (API ODS, /exports)](https://boamp-datadila.opendatasoft.com/explore/dataset/boamp/) | data/marches/boamp_offres_2025.json | vérifié | Avis de résultat sous les seuils européens (2025 : 9 391). Nombre d'offres : MAPA (champ structuré) et FNS (texte libre, 33 % des avis). Connecteur `boamp_offres`. |
 | [TED — API de recherche v3 (avis d'attribution eForms)](https://api.ted.europa.eu/v3/notices/search) | data/marches/ted_offres_fra_2025.json | vérifié | GIP Resah : 32,6 % d'offre unique (46 avis TED) contre 72,4 % dans DECP. |
 | [SIRENE — StockUniteLegale (Parquet, data.gouv.fr)](https://www.data.gouv.fr/datasets/base-sirene-des-entreprises-et-de-leurs-etablissements-siren-siret/) | data/marches/noms_siren_bulk.json | vérifié | Fichier stock mensuel (722 Mo) lu en local avec DuckDB : noms des acheteurs sans appel API. Connecteur `sirene_bulk`. |
 | [OECP — Chiffres du recensement 2022 (PDF, via Internet Archive)](https://web.archive.org/web/2024/https://www.economie.gouv.fr/files/files/directions_services/daj/marches_publics/oecp/recensement/Chiffres-recensement2022.pdf) | data/marches/oecp_recensement_2019_2022.json | vérifié (copie d'archive) | 160,3 Md€ de contrats initiaux, 235 629 contrats, PME 60,8 % en nombre / 29,5 % en valeur. La page d'origine est derrière un défi anti-bot (non contourné) ; le PDF 2023 n'est pas archivé. |

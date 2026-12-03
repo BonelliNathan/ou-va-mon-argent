@@ -19,6 +19,10 @@ def S(**kw):
 
 
 NEW = [
+    S(id="boamp-ods", name="BOAMP — avis de résultat MAPA et FNS (API ODS, /exports)", categories=["achats"], url="https://boamp-datadila.opendatasoft.com/explore/dataset/boamp/",
+      scope="Avis de résultat sous les seuils européens (2025 : 9 391). Nombre d'offres : MAPA (champ structuré) et FNS (texte libre, 33 % des avis). Connecteur `boamp_offres`.",
+      format="JSON (ODS v2.1, export)", test="200. Offre unique 2025 : 16,8 % (6 064 lots avec nombre d'offres).", feeds="data/marches/boamp_offres_2025.json",
+      scope_limits="FNS : lecture de texte libre ; procédure non renseignée ; titulaires personnes physiques non conservés."),
     S(id="ted-api-v3", name="TED — API de recherche v3 (avis d'attribution eForms)", categories=["achats"], url="https://api.ted.europa.eu/v3/notices/search",
       scope="Avis d'attribution européens (France 2025 : 32 783) ; nombre d'offres et motif d'attribution directe pour les avis eForms (16 822). Connecteur `ted_offres`.",
       format="JSON (POST anonyme, limit ≤ 250, fenêtres hebdomadaires)", test="200 sans clé. Offre unique France 2025 : 19,3 % (ouverte 16,9 %, négociée sans publication 87,6 %).",
