@@ -28,7 +28,7 @@ function Simple({ data }: { data: Marches }) {
   const rows = useMemo(
     () =>
       (robuste
-        ? data.acheteurs.filter((a) => (a.n_robuste || 0) >= Math.max(20, min / 10) && a.taux_robuste != null).map((a) => ({ ...a, taux: a.taux_robuste as number }))
+        ? data.acheteurs.filter((a) => (a.n_robuste || 0) >= Math.max(20, min / 10) && a.taux_robuste != null && !a.centrale).map((a) => ({ ...a, taux: a.taux_robuste as number }))
         : data.acheteurs.filter((a) => a.connus >= min)
       ).sort((a, b) => b.taux - a.taux).slice(0, narrow ? 12 : 20),
     [data, min, narrow, robuste],
@@ -42,7 +42,7 @@ function Simple({ data }: { data: Marches }) {
           <strong>{frNum(data.reference.taux_national_hors_spmc_pct, 1)} %</strong> hors marchés passés sans mise en concurrence.
         </p>
         <label>
-          <input type="checkbox" checked={robuste} onChange={(e) => setRobuste(e.target.checked)} /> Indicateur robuste (marchés ≥ 40 000 €, hors sans-concurrence et subséquents
+          <input type="checkbox" checked={robuste} onChange={(e) => setRobuste(e.target.checked)} /> Indicateur robuste (marchés ≥ 40 000 €, hors sans-concurrence, hors marchés subséquents d'accords-cadres ; centrales d'achat exclues
           {data.reference.taux_robuste_national_pct != null && <> ; national {frNum(data.reference.taux_robuste_national_pct, 1)} %</>})
         </label>
         <br />
@@ -100,7 +100,7 @@ function Detailed({ data }: { data: Marches }) {
                   <td>{label(a)} <span className="muted">{a.id}</span></td>
                   <td>{a.connus}</td><td>{a.unique}</td><td>{frNum(a.taux, 1)} %</td>
                   <td>{a.taux_hors_spmc != null ? `${frNum(a.taux_hors_spmc, 1)} %` : '—'}</td>
-                  <td>{a.taux_robuste != null ? `${frNum(a.taux_robuste, 1)} % (${a.n_robuste})` : '—'}</td>
+                  <td>{a.taux_robuste != null ? `${frNum(a.taux_robuste, 1)} % (${a.n_robuste})` : '—'}{a.centrale ? ` · centrale d'achat (${a.centrale})` : ''}</td>
                   <td>{a.procedure || '—'}</td><td>{a.cpv.join(', ') || '—'}</td><td>{frNum(a.montant_eur / 1e6, 1)} M€</td>
                 </tr>
               ))}

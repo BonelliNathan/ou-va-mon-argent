@@ -110,7 +110,7 @@ export type Sujet = 'aide' | 'marches';
 
 export type Acheteur = {
   id: string; nom: string | null; n: number; connus: number; unique: number; taux: number; montant_eur: number;
-  part_spmc: number | null; taux_robuste?: number | null; n_robuste?: number | null; taux_hors_spmc: number | null; procedure: string | null; cpv: string[];
+  part_spmc: number | null; taux_robuste?: number | null; centrale?: string | null; n_robuste?: number | null; taux_hors_spmc: number | null; procedure: string | null; cpv: string[];
 };
 
 export type Marches = {
