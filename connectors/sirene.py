@@ -21,15 +21,22 @@ def fetch(since: str | None = None) -> Report:
     src = NORM / "marches" / "decp_echantillon_analyse.json"
     try:
         if not src.exists():
-            return Report("sirene", False, now_iso(), error="Lancer d'abord le connecteur decp (fichier analyse manquant).", endpoint=BASE)
+            return Report("sirene", False, now_iso(), since=since, error="Lancer d'abord le connecteur decp (fichier analyse manquant).", endpoint=BASE)
         data = json.loads(src.read_text(encoding="utf-8"))
         sirets = [x["siret"] for x in data.get("top_titulaires", [])[:12]]
         out = []
+        prev_path = NORM / "marches" / "titulaires_sirene.json"
+        prev = {}
+        if since and prev_path.exists():  # --since : incrémental, on ne ré-interroge pas les SIRET déjà résolus
+            prev = {x["siret"]: x for x in json.loads(prev_path.read_text(encoding="utf-8")).get("results", []) if x.get("ok")}
         for s in sirets:
+            if s in prev:
+                out.append(prev[s])
+                continue
             siren = s[:9]
             url = BASE + "?" + urllib.parse.urlencode({"q": siren, "page": 1, "per_page": 1})
             try:
-                r = http_get_json(url, timeout=25)
+                r = http_get_json(url, timeout=25, retries=3, backoff=3)
                 hit = (r.get("results") or [None])[0]
                 out.append({
                     "siret": s, "siren": siren,
@@ -45,7 +52,7 @@ def fetch(since: str | None = None) -> Report:
         write_json(NORM / "marches" / "titulaires_sirene.json", {"meta": {"source": "API Recherche d'entreprises", "url": BASE,
                     "fetched_at": now_iso(), "fiabilite": "partiel", "note": "RBE (bénéficiaires effectifs) non ouvert librement."}, "results": out})
         ok = sum(1 for x in out if x.get("ok"))
-        return Report("sirene", ok > 0, now_iso(), files=[str(p.relative_to(ROOT))], records=ok,
+        return Report("sirene", ok > 0, now_iso(), since=since, files=[str(p.relative_to(ROOT))], records=ok,
                       endpoint=BASE, notes=f"{ok}/{len(out)} résolus", error=None if ok else "Aucun SIREN résolu (rate limit?)")
     except Exception as e:
         return Report("sirene", False, now_iso(), error=str(e), endpoint=BASE)
