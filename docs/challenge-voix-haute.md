@@ -391,3 +391,11 @@ Journal tenu pendant le travail, heure de Paris (Europe/Paris). Chaque entrée f
 **Preuve / source :** curl 200 sur URLs campagne ; médiane 2026 3109,78 € ; ratio pop Nantes/Noth ×655.
 **Risque restant :** Masse hospitalière € non dérivée ; templates `tools/index.template.*` désynchronisés de `index.html`.
 
+
+## [08:15] Nathan voix — APD exhaustive + React Simple/Détaillé
+
+**Décision prise :** (1) Enrichir APD tous receveurs OCDE + notes Ukraine mil/civ/UE + Maghreb/Afrique + Israel/Palestine (sans inventer). (2) App React+Vite+Recharts sous `app/` avec modes Simple | Détaillé. (3) Commits atomiques locaux, aucun push (Nathan créera le remote BonelliNathan plus tard).
+**Pourquoi pas l'inverse :** HTML statique insuffisant pour drill-down ; CloudAgent écarté car Nathan a exigé « créer en local » + commits atomiques.
+**Preuve / source :** DAC2A ISR → 404 NoRecordsFound ; PSE présent ; Ukraine APD DAC2A + chiffrespublics Ukraine CSV.
+**Risque restant :** Aide militaire hors APD (OCDE) ≠ même unité que DAC2A USD.
+
