@@ -1,0 +1,202 @@
+receveur_code,receveur,type,annee,mesure,mesure_code,valeur_musd
+1UN004,IFAD,organisation,2015,net,206,12.867
+1UN004,IFAD,organisation,2016,net,206,13.049
+1UN004,IFAD,organisation,2017,net,206,13.076
+1UN004,IFAD,organisation,2018,net,206,131.712
+1UN004,IFAD,organisation,2019,net,206,181.713
+1UN004,IFAD,organisation,2020,net,206,13.647
+1UN004,IFAD,organisation,2021,net,206,13.795
+1UN004,IFAD,organisation,2022,net,206,22.999
+1UN004,IFAD,organisation,2023,net,206,23.39
+1UN004,IFAD,organisation,2024,net,206,16.691
+1UN014,UNDP,organisation,2015,net,206,11.785
+1UN014,UNDP,organisation,2016,net,206,10.192
+1UN014,UNDP,organisation,2017,net,206,11.453
+1UN014,UNDP,organisation,2018,net,206,10.488
+1UN014,UNDP,organisation,2019,net,206,15.452
+1UN014,UNDP,organisation,2020,net,206,10.17
+1UN014,UNDP,organisation,2021,net,206,14.487
+1UN014,UNDP,organisation,2022,net,206,16.43
+1UN014,UNDP,organisation,2023,net,206,26.276
+1UN014,UNDP,organisation,2024,net,206,24.119
+1UN017,UNFPA,organisation,2015,net,206,0.61
+1UN017,UNFPA,organisation,2016,net,206,0.608
+1UN017,UNFPA,organisation,2017,net,206,2.311
+1UN017,UNFPA,organisation,2018,net,206,1.239
+1UN017,UNFPA,organisation,2019,net,206,1.791
+1UN017,UNFPA,organisation,2020,net,206,1.254
+1UN017,UNFPA,organisation,2021,net,206,22.522
+1UN017,UNFPA,organisation,2022,net,206,24.235
+1UN017,UNFPA,organisation,2023,net,206,23.946
+1UN017,UNFPA,organisation,2024,net,206,21.631
+1UN018,UNHCR,organisation,2015,net,206,40.353
+1UN018,UNHCR,organisation,2016,net,206,42.069
+1UN018,UNHCR,organisation,2017,net,206,39.816
+1UN018,UNHCR,organisation,2018,net,206,39.392
+1UN018,UNHCR,organisation,2019,net,206,38.792
+1UN018,UNHCR,organisation,2020,net,206,45.623
+1UN018,UNHCR,organisation,2021,net,206,74.273
+1UN018,UNHCR,organisation,2022,net,206,94.3
+1UN018,UNHCR,organisation,2023,net,206,118.478
+1UN018,UNHCR,organisation,2024,net,206,140.177
+1UN019,UNICEF,organisation,2015,net,206,11.551
+1UN019,UNICEF,organisation,2016,net,206,18.15
+1UN019,UNICEF,organisation,2017,net,206,19.617
+1UN019,UNICEF,organisation,2018,net,206,12.648
+1UN019,UNICEF,organisation,2019,net,206,13.116
+1UN019,UNICEF,organisation,2020,net,206,12.423
+1UN019,UNICEF,organisation,2021,net,206,17.148
+1UN019,UNICEF,organisation,2022,net,206,29.446
+1UN019,UNICEF,organisation,2023,net,206,27.162
+1UN019,UNICEF,organisation,2024,net,206,11.677
+1UN022,UNRWA,organisation,2015,net,206,6.656
+1UN022,UNRWA,organisation,2016,net,206,10.505
+1UN022,UNRWA,organisation,2017,net,206,7.891
+1UN022,UNRWA,organisation,2018,net,206,10.622
+1UN022,UNRWA,organisation,2019,net,206,18.642
+1UN022,UNRWA,organisation,2020,net,206,19.373
+1UN022,UNRWA,organisation,2021,net,206,15.374
+1UN022,UNRWA,organisation,2022,net,206,24.188
+1UN022,UNRWA,organisation,2023,net,206,55.147
+1UN022,UNRWA,organisation,2024,net,206,35.788
+1UN024,WFP,organisation,2015,net,206,18.968
+1UN024,WFP,organisation,2016,net,206,12.275
+1UN024,WFP,organisation,2017,net,206,8.849
+1UN024,WFP,organisation,2018,net,206,0.118
+1UN024,WFP,organisation,2019,net,206,1.231
+1UN024,WFP,organisation,2020,net,206,1.481
+1UN024,WFP,organisation,2021,net,206,15.965
+1UN024,WFP,organisation,2022,net,206,79.367
+1UN024,WFP,organisation,2023,net,206,81.153
+1UN024,WFP,organisation,2024,net,206,65.974
+1UN999,Other UN,organisation,2015,net,206,135.159
+1UN999,Other UN,organisation,2016,net,206,165.878
+1UN999,Other UN,organisation,2017,net,206,174.829
+1UN999,Other UN,organisation,2018,net,206,213.933
+1UN999,Other UN,organisation,2019,net,206,239.842
+1UN999,Other UN,organisation,2020,net,206,380.023
+1UN999,Other UN,organisation,2021,net,206,395.367
+1UN999,Other UN,organisation,2022,net,206,443.653
+1UN999,Other UN,organisation,2023,net,206,399.497
+1UN999,Other UN,organisation,2024,net,206,378.75
+4EU002,European Commission [EC],organisation,2015,net,206,1278.57
+4EU002,European Commission [EC],organisation,2016,net,206,1679.429
+4EU002,European Commission [EC],organisation,2017,net,206,1567.91
+4EU002,European Commission [EC],organisation,2018,net,206,1714.345
+4EU002,European Commission [EC],organisation,2019,net,206,1624.668
+4EU002,European Commission [EC],organisation,2020,net,206,1889.885
+4EU002,European Commission [EC],organisation,2021,net,206,2303.277
+4EU002,European Commission [EC],organisation,2022,net,206,2614.218
+4EU002,European Commission [EC],organisation,2023,net,206,2697.603
+4EU002,European Commission [EC],organisation,2024,net,206,3534.594
+4EU003,European Development Fund [EDF],organisation,2015,net,206,663.424
+4EU003,European Development Fund [EDF],organisation,2016,net,206,778.282
+4EU003,European Development Fund [EDF],organisation,2017,net,206,836.941
+4EU003,European Development Fund [EDF],organisation,2018,net,206,939.938
+4EU003,European Development Fund [EDF],organisation,2019,net,206,943.03
+4EU003,European Development Fund [EDF],organisation,2020,net,206,960.01
+4EU003,European Development Fund [EDF],organisation,2021,net,206,779.961
+4EU003,European Development Fund [EDF],organisation,2022,net,206,513.52
+4EU003,European Development Fund [EDF],organisation,2023,net,206,393.317
+4EU003,European Development Fund [EDF],organisation,2024,net,206,286.929
+5AFDB001,African Development Bank [AfDB],organisation,2015,net,206,15.796
+5AFDB001,African Development Bank [AfDB],organisation,2016,net,206,15.747
+5AFDB001,African Development Bank [AfDB],organisation,2017,net,206,16.052
+5AFDB001,African Development Bank [AfDB],organisation,2018,net,206,16.806
+5AFDB001,African Development Bank [AfDB],organisation,2019,net,206,25.479
+5AFDB001,African Development Bank [AfDB],organisation,2020,net,206,15.505
+5AFDB001,African Development Bank [AfDB],organisation,2021,net,206,61.409
+5AFDB001,African Development Bank [AfDB],organisation,2022,net,206,29.566
+5AFDB001,African Development Bank [AfDB],organisation,2023,net,206,30.401
+5AFDB001,African Development Bank [AfDB],organisation,2024,net,206,30.407
+5AFDB002,African Development Fund [AfDF],organisation,2015,net,206,188.569
+5AFDB002,African Development Fund [AfDF],organisation,2016,net,206,160.915
+5AFDB002,African Development Fund [AfDF],organisation,2017,net,206,418.642
+5AFDB002,African Development Fund [AfDF],organisation,2018,net,206,175.582
+5AFDB002,African Development Fund [AfDF],organisation,2019,net,206,137.879
+5AFDB002,African Development Fund [AfDF],organisation,2020,net,206,169.741
+5AFDB002,African Development Fund [AfDF],organisation,2021,net,206,172.649
+5AFDB002,African Development Fund [AfDF],organisation,2022,net,206,173.717
+5AFDB002,African Development Fund [AfDF],organisation,2023,net,206,235.298
+5AFDB002,African Development Fund [AfDF],organisation,2024,net,206,229.435
+5ASDB01,Asian Development Bank [AsDB],organisation,2015,net,206,15.748
+5ASDB02,AsDB Special Funds,organisation,2015,net,206,25.652
+5ASDB02,AsDB Special Funds,organisation,2016,net,206,25.572
+5ASDB02,AsDB Special Funds,organisation,2017,net,206,12.964
+5ASDB02,AsDB Special Funds,organisation,2018,net,206,13.573
+5ASDB02,AsDB Special Funds,organisation,2019,net,206,12.874
+5ASDB02,AsDB Special Funds,organisation,2020,net,206,13.105
+5ASDB02,AsDB Special Funds,organisation,2021,net,206,11.929
+5ASDB02,AsDB Special Funds,organisation,2022,net,206,10.877
+5ASDB02,AsDB Special Funds,organisation,2023,net,206,11.082
+5ASDB02,AsDB Special Funds,organisation,2024,net,206,10.965
+5IDB001,Inter-American Development Bank [IDB],organisation,2015,net,206,6.346
+5IDB001,Inter-American Development Bank [IDB],organisation,2017,net,206,4.844
+5IDB001,Inter-American Development Bank [IDB],organisation,2018,net,206,2.118
+5IDB001,Inter-American Development Bank [IDB],organisation,2019,net,206,2.14
+5IDB001,Inter-American Development Bank [IDB],organisation,2020,net,206,1.275
+5IDB001,Inter-American Development Bank [IDB],organisation,2021,net,206,0.437
+5IDB001,Inter-American Development Bank [IDB],organisation,2022,net,206,0.468
+5IDB002,IDB Special Oper. Fund,organisation,2015,net,206,1.917
+5IMF01,International Monetary Fund [IMF],organisation,2015,net,206,-263.13
+5IMF01,International Monetary Fund [IMF],organisation,2016,net,206,-335.582
+5IMF01,International Monetary Fund [IMF],organisation,2017,net,206,-326.698
+5IMF01,International Monetary Fund [IMF],organisation,2018,net,206,-364.101
+5IMF01,International Monetary Fund [IMF],organisation,2019,net,206,-343.551
+5IMF01,International Monetary Fund [IMF],organisation,2020,net,206,631.753
+5IMF01,International Monetary Fund [IMF],organisation,2021,net,206,451.874
+5IMF01,International Monetary Fund [IMF],organisation,2022,net,206,328.526
+5IMF01,International Monetary Fund [IMF],organisation,2023,net,206,92.324
+5IMF01,International Monetary Fund [IMF],organisation,2024,net,206,97.339
+5RDB999,Other Regional Banks,organisation,2015,net,206,0.541
+5RDB999,Other Regional Banks,organisation,2016,net,206,234.354
+5RDB999,Other Regional Banks,organisation,2017,net,206,110.696
+5RDB999,Other Regional Banks,organisation,2018,net,206,119.283
+5RDB999,Other Regional Banks,organisation,2019,net,206,116.507
+5RDB999,Other Regional Banks,organisation,2020,net,206,0.556
+5RDB999,Other Regional Banks,organisation,2021,net,206,0.577
+5RDB999,Other Regional Banks,organisation,2022,net,206,53.095
+5RDB999,Other Regional Banks,organisation,2023,net,206,8.094
+5RDB999,Other Regional Banks,organisation,2024,net,206,3.794
+5WB001,International Bank for Reconstruction and Development [IBRD],organisation,2015,net,206,27.105
+5WB001,International Bank for Reconstruction and Development [IBRD],organisation,2018,net,206,11.802
+5WB001,International Bank for Reconstruction and Development [IBRD],organisation,2019,net,206,61.05
+5WB001,International Bank for Reconstruction and Development [IBRD],organisation,2020,net,206,35.798
+5WB001,International Bank for Reconstruction and Development [IBRD],organisation,2021,net,206,5.548
+5WB001,International Bank for Reconstruction and Development [IBRD],organisation,2022,net,206,34.896
+5WB001,International Bank for Reconstruction and Development [IBRD],organisation,2023,net,206,56.34
+5WB002,International Development Association [IDA],organisation,2015,net,206,834.982
+5WB002,International Development Association [IDA],organisation,2016,net,206,382.511
+5WB002,International Development Association [IDA],organisation,2017,net,206,389.944
+5WB002,International Development Association [IDA],organisation,2018,net,206,1353.169
+5WB002,International Development Association [IDA],organisation,2019,net,206,387.932
+5WB002,International Development Association [IDA],organisation,2020,net,206,394.906
+5WB002,International Development Association [IDA],organisation,2021,net,206,536.852
+5WB002,International Development Association [IDA],organisation,2022,net,206,468.041
+5WB002,International Development Association [IDA],organisation,2023,net,206,981.285
+5WB002,International Development Association [IDA],organisation,2024,net,206,497.902
+5WB003,IDA-MDRI,organisation,2015,net,206,46.212
+5WB003,IDA-MDRI,organisation,2016,net,206,48.69
+5WB003,IDA-MDRI,organisation,2017,net,206,52.621
+5WB003,IDA-MDRI,organisation,2018,net,206,57.725
+5WB003,IDA-MDRI,organisation,2019,net,206,56.409
+5WB003,IDA-MDRI,organisation,2020,net,206,71.533
+5WB003,IDA-MDRI,organisation,2021,net,206,86.436
+5WB003,IDA-MDRI,organisation,2022,net,206,115.0
+5WB003,IDA-MDRI,organisation,2023,net,206,92.755
+5WB003,IDA-MDRI,organisation,2024,net,206,89.909
+5WBG002,International Finance Corporation [IFC],organisation,2021,net,206,51.771
+5WBG002,International Finance Corporation [IFC],organisation,2022,net,206,48.357
+5WBG002,International Finance Corporation [IFC],organisation,2023,net,206,52.701
+5WBG002,International Finance Corporation [IFC],organisation,2024,net,206,52.531
+5WBG003,Other World Bank (AMCs),organisation,2020,net,206,0.057
+9OTH998,Other Multilateral,organisation,2015,net,206,802.134
+9OTH998,Other Multilateral,organisation,2016,net,206,717.527
+9OTH998,Other Multilateral,organisation,2017,net,206,1320.025
+9OTH998,Other Multilateral,organisation,2018,net,206,1013.257
+9OTH998,Other Multilateral,organisation,2019,net,206,1005.209
+9OTH998,Other Multilateral,organisation,2020,net,206,673.55
+9OTH998,Other Multilateral,organisation,2021,net,206,1378.074
+9OTH998,Other Multilateral,organisation,2022,net,206,1900.565
+9OTH998,Other Multilateral,organisation,2023,net,206,1138.49
+9OTH998,Other Multilateral,organisation,2024,net,206,1158.296

@@ -1,0 +1,1833 @@
+{
+  "meta": {
+    "source": "OCDE DAC2A (SDMX)",
+    "url": "https://sdmx.oecd.org/public/rest/data/OECD.DCD.FSD,DSD_DAC2@DF_DAC2A,1.7/FRA..<mesure>.USD.V?startPeriod=2015&endPeriod=2026&format=csvfilewithlabels",
+    "fetched_at": "2026-12-03T09:36:39-05:00",
+    "fiabilite": "vérifié",
+    "unite": "M USD courants",
+    "annee": "2015-2024",
+    "n": 201,
+    "colonnes": [
+      "receveur_code",
+      "receveur",
+      "type",
+      "annee",
+      "mesure",
+      "mesure_code",
+      "valeur_musd"
+    ],
+    "note": "Contributions nettes de la France aux organisations multilatérales (Commission européenne, FED, IDA, UNRWA, HCR, PAM…).",
+    "schema": "depenses-etat/normalized@1"
+  },
+  "rows": [
+    {
+      "receveur_code": "1UN004",
+      "receveur": "IFAD",
+      "type": "organisation",
+      "annee": 2015,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 12.867
+    },
+    {
+      "receveur_code": "1UN004",
+      "receveur": "IFAD",
+      "type": "organisation",
+      "annee": 2016,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 13.049
+    },
+    {
+      "receveur_code": "1UN004",
+      "receveur": "IFAD",
+      "type": "organisation",
+      "annee": 2017,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 13.076
+    },
+    {
+      "receveur_code": "1UN004",
+      "receveur": "IFAD",
+      "type": "organisation",
+      "annee": 2018,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 131.712
+    },
+    {
+      "receveur_code": "1UN004",
+      "receveur": "IFAD",
+      "type": "organisation",
+      "annee": 2019,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 181.713
+    },
+    {
+      "receveur_code": "1UN004",
+      "receveur": "IFAD",
+      "type": "organisation",
+      "annee": 2020,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 13.647
+    },
+    {
+      "receveur_code": "1UN004",
+      "receveur": "IFAD",
+      "type": "organisation",
+      "annee": 2021,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 13.795
+    },
+    {
+      "receveur_code": "1UN004",
+      "receveur": "IFAD",
+      "type": "organisation",
+      "annee": 2022,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 22.999
+    },
+    {
+      "receveur_code": "1UN004",
+      "receveur": "IFAD",
+      "type": "organisation",
+      "annee": 2023,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 23.39
+    },
+    {
+      "receveur_code": "1UN004",
+      "receveur": "IFAD",
+      "type": "organisation",
+      "annee": 2024,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 16.691
+    },
+    {
+      "receveur_code": "1UN014",
+      "receveur": "UNDP",
+      "type": "organisation",
+      "annee": 2015,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 11.785
+    },
+    {
+      "receveur_code": "1UN014",
+      "receveur": "UNDP",
+      "type": "organisation",
+      "annee": 2016,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 10.192
+    },
+    {
+      "receveur_code": "1UN014",
+      "receveur": "UNDP",
+      "type": "organisation",
+      "annee": 2017,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 11.453
+    },
+    {
+      "receveur_code": "1UN014",
+      "receveur": "UNDP",
+      "type": "organisation",
+      "annee": 2018,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 10.488
+    },
+    {
+      "receveur_code": "1UN014",
+      "receveur": "UNDP",
+      "type": "organisation",
+      "annee": 2019,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 15.452
+    },
+    {
+      "receveur_code": "1UN014",
+      "receveur": "UNDP",
+      "type": "organisation",
+      "annee": 2020,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 10.17
+    },
+    {
+      "receveur_code": "1UN014",
+      "receveur": "UNDP",
+      "type": "organisation",
+      "annee": 2021,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 14.487
+    },
+    {
+      "receveur_code": "1UN014",
+      "receveur": "UNDP",
+      "type": "organisation",
+      "annee": 2022,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 16.43
+    },
+    {
+      "receveur_code": "1UN014",
+      "receveur": "UNDP",
+      "type": "organisation",
+      "annee": 2023,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 26.276
+    },
+    {
+      "receveur_code": "1UN014",
+      "receveur": "UNDP",
+      "type": "organisation",
+      "annee": 2024,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 24.119
+    },
+    {
+      "receveur_code": "1UN017",
+      "receveur": "UNFPA",
+      "type": "organisation",
+      "annee": 2015,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 0.61
+    },
+    {
+      "receveur_code": "1UN017",
+      "receveur": "UNFPA",
+      "type": "organisation",
+      "annee": 2016,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 0.608
+    },
+    {
+      "receveur_code": "1UN017",
+      "receveur": "UNFPA",
+      "type": "organisation",
+      "annee": 2017,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 2.311
+    },
+    {
+      "receveur_code": "1UN017",
+      "receveur": "UNFPA",
+      "type": "organisation",
+      "annee": 2018,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 1.239
+    },
+    {
+      "receveur_code": "1UN017",
+      "receveur": "UNFPA",
+      "type": "organisation",
+      "annee": 2019,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 1.791
+    },
+    {
+      "receveur_code": "1UN017",
+      "receveur": "UNFPA",
+      "type": "organisation",
+      "annee": 2020,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 1.254
+    },
+    {
+      "receveur_code": "1UN017",
+      "receveur": "UNFPA",
+      "type": "organisation",
+      "annee": 2021,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 22.522
+    },
+    {
+      "receveur_code": "1UN017",
+      "receveur": "UNFPA",
+      "type": "organisation",
+      "annee": 2022,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 24.235
+    },
+    {
+      "receveur_code": "1UN017",
+      "receveur": "UNFPA",
+      "type": "organisation",
+      "annee": 2023,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 23.946
+    },
+    {
+      "receveur_code": "1UN017",
+      "receveur": "UNFPA",
+      "type": "organisation",
+      "annee": 2024,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 21.631
+    },
+    {
+      "receveur_code": "1UN018",
+      "receveur": "UNHCR",
+      "type": "organisation",
+      "annee": 2015,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 40.353
+    },
+    {
+      "receveur_code": "1UN018",
+      "receveur": "UNHCR",
+      "type": "organisation",
+      "annee": 2016,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 42.069
+    },
+    {
+      "receveur_code": "1UN018",
+      "receveur": "UNHCR",
+      "type": "organisation",
+      "annee": 2017,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 39.816
+    },
+    {
+      "receveur_code": "1UN018",
+      "receveur": "UNHCR",
+      "type": "organisation",
+      "annee": 2018,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 39.392
+    },
+    {
+      "receveur_code": "1UN018",
+      "receveur": "UNHCR",
+      "type": "organisation",
+      "annee": 2019,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 38.792
+    },
+    {
+      "receveur_code": "1UN018",
+      "receveur": "UNHCR",
+      "type": "organisation",
+      "annee": 2020,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 45.623
+    },
+    {
+      "receveur_code": "1UN018",
+      "receveur": "UNHCR",
+      "type": "organisation",
+      "annee": 2021,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 74.273
+    },
+    {
+      "receveur_code": "1UN018",
+      "receveur": "UNHCR",
+      "type": "organisation",
+      "annee": 2022,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 94.3
+    },
+    {
+      "receveur_code": "1UN018",
+      "receveur": "UNHCR",
+      "type": "organisation",
+      "annee": 2023,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 118.478
+    },
+    {
+      "receveur_code": "1UN018",
+      "receveur": "UNHCR",
+      "type": "organisation",
+      "annee": 2024,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 140.177
+    },
+    {
+      "receveur_code": "1UN019",
+      "receveur": "UNICEF",
+      "type": "organisation",
+      "annee": 2015,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 11.551
+    },
+    {
+      "receveur_code": "1UN019",
+      "receveur": "UNICEF",
+      "type": "organisation",
+      "annee": 2016,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 18.15
+    },
+    {
+      "receveur_code": "1UN019",
+      "receveur": "UNICEF",
+      "type": "organisation",
+      "annee": 2017,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 19.617
+    },
+    {
+      "receveur_code": "1UN019",
+      "receveur": "UNICEF",
+      "type": "organisation",
+      "annee": 2018,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 12.648
+    },
+    {
+      "receveur_code": "1UN019",
+      "receveur": "UNICEF",
+      "type": "organisation",
+      "annee": 2019,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 13.116
+    },
+    {
+      "receveur_code": "1UN019",
+      "receveur": "UNICEF",
+      "type": "organisation",
+      "annee": 2020,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 12.423
+    },
+    {
+      "receveur_code": "1UN019",
+      "receveur": "UNICEF",
+      "type": "organisation",
+      "annee": 2021,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 17.148
+    },
+    {
+      "receveur_code": "1UN019",
+      "receveur": "UNICEF",
+      "type": "organisation",
+      "annee": 2022,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 29.446
+    },
+    {
+      "receveur_code": "1UN019",
+      "receveur": "UNICEF",
+      "type": "organisation",
+      "annee": 2023,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 27.162
+    },
+    {
+      "receveur_code": "1UN019",
+      "receveur": "UNICEF",
+      "type": "organisation",
+      "annee": 2024,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 11.677
+    },
+    {
+      "receveur_code": "1UN022",
+      "receveur": "UNRWA",
+      "type": "organisation",
+      "annee": 2015,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 6.656
+    },
+    {
+      "receveur_code": "1UN022",
+      "receveur": "UNRWA",
+      "type": "organisation",
+      "annee": 2016,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 10.505
+    },
+    {
+      "receveur_code": "1UN022",
+      "receveur": "UNRWA",
+      "type": "organisation",
+      "annee": 2017,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 7.891
+    },
+    {
+      "receveur_code": "1UN022",
+      "receveur": "UNRWA",
+      "type": "organisation",
+      "annee": 2018,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 10.622
+    },
+    {
+      "receveur_code": "1UN022",
+      "receveur": "UNRWA",
+      "type": "organisation",
+      "annee": 2019,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 18.642
+    },
+    {
+      "receveur_code": "1UN022",
+      "receveur": "UNRWA",
+      "type": "organisation",
+      "annee": 2020,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 19.373
+    },
+    {
+      "receveur_code": "1UN022",
+      "receveur": "UNRWA",
+      "type": "organisation",
+      "annee": 2021,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 15.374
+    },
+    {
+      "receveur_code": "1UN022",
+      "receveur": "UNRWA",
+      "type": "organisation",
+      "annee": 2022,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 24.188
+    },
+    {
+      "receveur_code": "1UN022",
+      "receveur": "UNRWA",
+      "type": "organisation",
+      "annee": 2023,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 55.147
+    },
+    {
+      "receveur_code": "1UN022",
+      "receveur": "UNRWA",
+      "type": "organisation",
+      "annee": 2024,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 35.788
+    },
+    {
+      "receveur_code": "1UN024",
+      "receveur": "WFP",
+      "type": "organisation",
+      "annee": 2015,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 18.968
+    },
+    {
+      "receveur_code": "1UN024",
+      "receveur": "WFP",
+      "type": "organisation",
+      "annee": 2016,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 12.275
+    },
+    {
+      "receveur_code": "1UN024",
+      "receveur": "WFP",
+      "type": "organisation",
+      "annee": 2017,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 8.849
+    },
+    {
+      "receveur_code": "1UN024",
+      "receveur": "WFP",
+      "type": "organisation",
+      "annee": 2018,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 0.118
+    },
+    {
+      "receveur_code": "1UN024",
+      "receveur": "WFP",
+      "type": "organisation",
+      "annee": 2019,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 1.231
+    },
+    {
+      "receveur_code": "1UN024",
+      "receveur": "WFP",
+      "type": "organisation",
+      "annee": 2020,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 1.481
+    },
+    {
+      "receveur_code": "1UN024",
+      "receveur": "WFP",
+      "type": "organisation",
+      "annee": 2021,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 15.965
+    },
+    {
+      "receveur_code": "1UN024",
+      "receveur": "WFP",
+      "type": "organisation",
+      "annee": 2022,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 79.367
+    },
+    {
+      "receveur_code": "1UN024",
+      "receveur": "WFP",
+      "type": "organisation",
+      "annee": 2023,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 81.153
+    },
+    {
+      "receveur_code": "1UN024",
+      "receveur": "WFP",
+      "type": "organisation",
+      "annee": 2024,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 65.974
+    },
+    {
+      "receveur_code": "1UN999",
+      "receveur": "Other UN",
+      "type": "organisation",
+      "annee": 2015,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 135.159
+    },
+    {
+      "receveur_code": "1UN999",
+      "receveur": "Other UN",
+      "type": "organisation",
+      "annee": 2016,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 165.878
+    },
+    {
+      "receveur_code": "1UN999",
+      "receveur": "Other UN",
+      "type": "organisation",
+      "annee": 2017,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 174.829
+    },
+    {
+      "receveur_code": "1UN999",
+      "receveur": "Other UN",
+      "type": "organisation",
+      "annee": 2018,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 213.933
+    },
+    {
+      "receveur_code": "1UN999",
+      "receveur": "Other UN",
+      "type": "organisation",
+      "annee": 2019,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 239.842
+    },
+    {
+      "receveur_code": "1UN999",
+      "receveur": "Other UN",
+      "type": "organisation",
+      "annee": 2020,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 380.023
+    },
+    {
+      "receveur_code": "1UN999",
+      "receveur": "Other UN",
+      "type": "organisation",
+      "annee": 2021,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 395.367
+    },
+    {
+      "receveur_code": "1UN999",
+      "receveur": "Other UN",
+      "type": "organisation",
+      "annee": 2022,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 443.653
+    },
+    {
+      "receveur_code": "1UN999",
+      "receveur": "Other UN",
+      "type": "organisation",
+      "annee": 2023,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 399.497
+    },
+    {
+      "receveur_code": "1UN999",
+      "receveur": "Other UN",
+      "type": "organisation",
+      "annee": 2024,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 378.75
+    },
+    {
+      "receveur_code": "4EU002",
+      "receveur": "European Commission [EC]",
+      "type": "organisation",
+      "annee": 2015,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 1278.57
+    },
+    {
+      "receveur_code": "4EU002",
+      "receveur": "European Commission [EC]",
+      "type": "organisation",
+      "annee": 2016,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 1679.429
+    },
+    {
+      "receveur_code": "4EU002",
+      "receveur": "European Commission [EC]",
+      "type": "organisation",
+      "annee": 2017,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 1567.91
+    },
+    {
+      "receveur_code": "4EU002",
+      "receveur": "European Commission [EC]",
+      "type": "organisation",
+      "annee": 2018,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 1714.345
+    },
+    {
+      "receveur_code": "4EU002",
+      "receveur": "European Commission [EC]",
+      "type": "organisation",
+      "annee": 2019,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 1624.668
+    },
+    {
+      "receveur_code": "4EU002",
+      "receveur": "European Commission [EC]",
+      "type": "organisation",
+      "annee": 2020,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 1889.885
+    },
+    {
+      "receveur_code": "4EU002",
+      "receveur": "European Commission [EC]",
+      "type": "organisation",
+      "annee": 2021,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 2303.277
+    },
+    {
+      "receveur_code": "4EU002",
+      "receveur": "European Commission [EC]",
+      "type": "organisation",
+      "annee": 2022,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 2614.218
+    },
+    {
+      "receveur_code": "4EU002",
+      "receveur": "European Commission [EC]",
+      "type": "organisation",
+      "annee": 2023,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 2697.603
+    },
+    {
+      "receveur_code": "4EU002",
+      "receveur": "European Commission [EC]",
+      "type": "organisation",
+      "annee": 2024,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 3534.594
+    },
+    {
+      "receveur_code": "4EU003",
+      "receveur": "European Development Fund [EDF]",
+      "type": "organisation",
+      "annee": 2015,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 663.424
+    },
+    {
+      "receveur_code": "4EU003",
+      "receveur": "European Development Fund [EDF]",
+      "type": "organisation",
+      "annee": 2016,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 778.282
+    },
+    {
+      "receveur_code": "4EU003",
+      "receveur": "European Development Fund [EDF]",
+      "type": "organisation",
+      "annee": 2017,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 836.941
+    },
+    {
+      "receveur_code": "4EU003",
+      "receveur": "European Development Fund [EDF]",
+      "type": "organisation",
+      "annee": 2018,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 939.938
+    },
+    {
+      "receveur_code": "4EU003",
+      "receveur": "European Development Fund [EDF]",
+      "type": "organisation",
+      "annee": 2019,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 943.03
+    },
+    {
+      "receveur_code": "4EU003",
+      "receveur": "European Development Fund [EDF]",
+      "type": "organisation",
+      "annee": 2020,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 960.01
+    },
+    {
+      "receveur_code": "4EU003",
+      "receveur": "European Development Fund [EDF]",
+      "type": "organisation",
+      "annee": 2021,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 779.961
+    },
+    {
+      "receveur_code": "4EU003",
+      "receveur": "European Development Fund [EDF]",
+      "type": "organisation",
+      "annee": 2022,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 513.52
+    },
+    {
+      "receveur_code": "4EU003",
+      "receveur": "European Development Fund [EDF]",
+      "type": "organisation",
+      "annee": 2023,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 393.317
+    },
+    {
+      "receveur_code": "4EU003",
+      "receveur": "European Development Fund [EDF]",
+      "type": "organisation",
+      "annee": 2024,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 286.929
+    },
+    {
+      "receveur_code": "5AFDB001",
+      "receveur": "African Development Bank [AfDB]",
+      "type": "organisation",
+      "annee": 2015,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 15.796
+    },
+    {
+      "receveur_code": "5AFDB001",
+      "receveur": "African Development Bank [AfDB]",
+      "type": "organisation",
+      "annee": 2016,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 15.747
+    },
+    {
+      "receveur_code": "5AFDB001",
+      "receveur": "African Development Bank [AfDB]",
+      "type": "organisation",
+      "annee": 2017,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 16.052
+    },
+    {
+      "receveur_code": "5AFDB001",
+      "receveur": "African Development Bank [AfDB]",
+      "type": "organisation",
+      "annee": 2018,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 16.806
+    },
+    {
+      "receveur_code": "5AFDB001",
+      "receveur": "African Development Bank [AfDB]",
+      "type": "organisation",
+      "annee": 2019,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 25.479
+    },
+    {
+      "receveur_code": "5AFDB001",
+      "receveur": "African Development Bank [AfDB]",
+      "type": "organisation",
+      "annee": 2020,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 15.505
+    },
+    {
+      "receveur_code": "5AFDB001",
+      "receveur": "African Development Bank [AfDB]",
+      "type": "organisation",
+      "annee": 2021,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 61.409
+    },
+    {
+      "receveur_code": "5AFDB001",
+      "receveur": "African Development Bank [AfDB]",
+      "type": "organisation",
+      "annee": 2022,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 29.566
+    },
+    {
+      "receveur_code": "5AFDB001",
+      "receveur": "African Development Bank [AfDB]",
+      "type": "organisation",
+      "annee": 2023,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 30.401
+    },
+    {
+      "receveur_code": "5AFDB001",
+      "receveur": "African Development Bank [AfDB]",
+      "type": "organisation",
+      "annee": 2024,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 30.407
+    },
+    {
+      "receveur_code": "5AFDB002",
+      "receveur": "African Development Fund [AfDF]",
+      "type": "organisation",
+      "annee": 2015,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 188.569
+    },
+    {
+      "receveur_code": "5AFDB002",
+      "receveur": "African Development Fund [AfDF]",
+      "type": "organisation",
+      "annee": 2016,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 160.915
+    },
+    {
+      "receveur_code": "5AFDB002",
+      "receveur": "African Development Fund [AfDF]",
+      "type": "organisation",
+      "annee": 2017,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 418.642
+    },
+    {
+      "receveur_code": "5AFDB002",
+      "receveur": "African Development Fund [AfDF]",
+      "type": "organisation",
+      "annee": 2018,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 175.582
+    },
+    {
+      "receveur_code": "5AFDB002",
+      "receveur": "African Development Fund [AfDF]",
+      "type": "organisation",
+      "annee": 2019,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 137.879
+    },
+    {
+      "receveur_code": "5AFDB002",
+      "receveur": "African Development Fund [AfDF]",
+      "type": "organisation",
+      "annee": 2020,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 169.741
+    },
+    {
+      "receveur_code": "5AFDB002",
+      "receveur": "African Development Fund [AfDF]",
+      "type": "organisation",
+      "annee": 2021,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 172.649
+    },
+    {
+      "receveur_code": "5AFDB002",
+      "receveur": "African Development Fund [AfDF]",
+      "type": "organisation",
+      "annee": 2022,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 173.717
+    },
+    {
+      "receveur_code": "5AFDB002",
+      "receveur": "African Development Fund [AfDF]",
+      "type": "organisation",
+      "annee": 2023,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 235.298
+    },
+    {
+      "receveur_code": "5AFDB002",
+      "receveur": "African Development Fund [AfDF]",
+      "type": "organisation",
+      "annee": 2024,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 229.435
+    },
+    {
+      "receveur_code": "5ASDB01",
+      "receveur": "Asian Development Bank [AsDB]",
+      "type": "organisation",
+      "annee": 2015,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 15.748
+    },
+    {
+      "receveur_code": "5ASDB02",
+      "receveur": "AsDB Special Funds",
+      "type": "organisation",
+      "annee": 2015,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 25.652
+    },
+    {
+      "receveur_code": "5ASDB02",
+      "receveur": "AsDB Special Funds",
+      "type": "organisation",
+      "annee": 2016,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 25.572
+    },
+    {
+      "receveur_code": "5ASDB02",
+      "receveur": "AsDB Special Funds",
+      "type": "organisation",
+      "annee": 2017,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 12.964
+    },
+    {
+      "receveur_code": "5ASDB02",
+      "receveur": "AsDB Special Funds",
+      "type": "organisation",
+      "annee": 2018,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 13.573
+    },
+    {
+      "receveur_code": "5ASDB02",
+      "receveur": "AsDB Special Funds",
+      "type": "organisation",
+      "annee": 2019,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 12.874
+    },
+    {
+      "receveur_code": "5ASDB02",
+      "receveur": "AsDB Special Funds",
+      "type": "organisation",
+      "annee": 2020,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 13.105
+    },
+    {
+      "receveur_code": "5ASDB02",
+      "receveur": "AsDB Special Funds",
+      "type": "organisation",
+      "annee": 2021,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 11.929
+    },
+    {
+      "receveur_code": "5ASDB02",
+      "receveur": "AsDB Special Funds",
+      "type": "organisation",
+      "annee": 2022,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 10.877
+    },
+    {
+      "receveur_code": "5ASDB02",
+      "receveur": "AsDB Special Funds",
+      "type": "organisation",
+      "annee": 2023,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 11.082
+    },
+    {
+      "receveur_code": "5ASDB02",
+      "receveur": "AsDB Special Funds",
+      "type": "organisation",
+      "annee": 2024,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 10.965
+    },
+    {
+      "receveur_code": "5IDB001",
+      "receveur": "Inter-American Development Bank [IDB]",
+      "type": "organisation",
+      "annee": 2015,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 6.346
+    },
+    {
+      "receveur_code": "5IDB001",
+      "receveur": "Inter-American Development Bank [IDB]",
+      "type": "organisation",
+      "annee": 2017,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 4.844
+    },
+    {
+      "receveur_code": "5IDB001",
+      "receveur": "Inter-American Development Bank [IDB]",
+      "type": "organisation",
+      "annee": 2018,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 2.118
+    },
+    {
+      "receveur_code": "5IDB001",
+      "receveur": "Inter-American Development Bank [IDB]",
+      "type": "organisation",
+      "annee": 2019,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 2.14
+    },
+    {
+      "receveur_code": "5IDB001",
+      "receveur": "Inter-American Development Bank [IDB]",
+      "type": "organisation",
+      "annee": 2020,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 1.275
+    },
+    {
+      "receveur_code": "5IDB001",
+      "receveur": "Inter-American Development Bank [IDB]",
+      "type": "organisation",
+      "annee": 2021,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 0.437
+    },
+    {
+      "receveur_code": "5IDB001",
+      "receveur": "Inter-American Development Bank [IDB]",
+      "type": "organisation",
+      "annee": 2022,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 0.468
+    },
+    {
+      "receveur_code": "5IDB002",
+      "receveur": "IDB Special Oper. Fund",
+      "type": "organisation",
+      "annee": 2015,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 1.917
+    },
+    {
+      "receveur_code": "5IMF01",
+      "receveur": "International Monetary Fund [IMF]",
+      "type": "organisation",
+      "annee": 2015,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": -263.13
+    },
+    {
+      "receveur_code": "5IMF01",
+      "receveur": "International Monetary Fund [IMF]",
+      "type": "organisation",
+      "annee": 2016,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": -335.582
+    },
+    {
+      "receveur_code": "5IMF01",
+      "receveur": "International Monetary Fund [IMF]",
+      "type": "organisation",
+      "annee": 2017,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": -326.698
+    },
+    {
+      "receveur_code": "5IMF01",
+      "receveur": "International Monetary Fund [IMF]",
+      "type": "organisation",
+      "annee": 2018,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": -364.101
+    },
+    {
+      "receveur_code": "5IMF01",
+      "receveur": "International Monetary Fund [IMF]",
+      "type": "organisation",
+      "annee": 2019,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": -343.551
+    },
+    {
+      "receveur_code": "5IMF01",
+      "receveur": "International Monetary Fund [IMF]",
+      "type": "organisation",
+      "annee": 2020,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 631.753
+    },
+    {
+      "receveur_code": "5IMF01",
+      "receveur": "International Monetary Fund [IMF]",
+      "type": "organisation",
+      "annee": 2021,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 451.874
+    },
+    {
+      "receveur_code": "5IMF01",
+      "receveur": "International Monetary Fund [IMF]",
+      "type": "organisation",
+      "annee": 2022,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 328.526
+    },
+    {
+      "receveur_code": "5IMF01",
+      "receveur": "International Monetary Fund [IMF]",
+      "type": "organisation",
+      "annee": 2023,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 92.324
+    },
+    {
+      "receveur_code": "5IMF01",
+      "receveur": "International Monetary Fund [IMF]",
+      "type": "organisation",
+      "annee": 2024,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 97.339
+    },
+    {
+      "receveur_code": "5RDB999",
+      "receveur": "Other Regional Banks",
+      "type": "organisation",
+      "annee": 2015,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 0.541
+    },
+    {
+      "receveur_code": "5RDB999",
+      "receveur": "Other Regional Banks",
+      "type": "organisation",
+      "annee": 2016,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 234.354
+    },
+    {
+      "receveur_code": "5RDB999",
+      "receveur": "Other Regional Banks",
+      "type": "organisation",
+      "annee": 2017,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 110.696
+    },
+    {
+      "receveur_code": "5RDB999",
+      "receveur": "Other Regional Banks",
+      "type": "organisation",
+      "annee": 2018,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 119.283
+    },
+    {
+      "receveur_code": "5RDB999",
+      "receveur": "Other Regional Banks",
+      "type": "organisation",
+      "annee": 2019,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 116.507
+    },
+    {
+      "receveur_code": "5RDB999",
+      "receveur": "Other Regional Banks",
+      "type": "organisation",
+      "annee": 2020,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 0.556
+    },
+    {
+      "receveur_code": "5RDB999",
+      "receveur": "Other Regional Banks",
+      "type": "organisation",
+      "annee": 2021,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 0.577
+    },
+    {
+      "receveur_code": "5RDB999",
+      "receveur": "Other Regional Banks",
+      "type": "organisation",
+      "annee": 2022,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 53.095
+    },
+    {
+      "receveur_code": "5RDB999",
+      "receveur": "Other Regional Banks",
+      "type": "organisation",
+      "annee": 2023,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 8.094
+    },
+    {
+      "receveur_code": "5RDB999",
+      "receveur": "Other Regional Banks",
+      "type": "organisation",
+      "annee": 2024,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 3.794
+    },
+    {
+      "receveur_code": "5WB001",
+      "receveur": "International Bank for Reconstruction and Development [IBRD]",
+      "type": "organisation",
+      "annee": 2015,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 27.105
+    },
+    {
+      "receveur_code": "5WB001",
+      "receveur": "International Bank for Reconstruction and Development [IBRD]",
+      "type": "organisation",
+      "annee": 2018,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 11.802
+    },
+    {
+      "receveur_code": "5WB001",
+      "receveur": "International Bank for Reconstruction and Development [IBRD]",
+      "type": "organisation",
+      "annee": 2019,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 61.05
+    },
+    {
+      "receveur_code": "5WB001",
+      "receveur": "International Bank for Reconstruction and Development [IBRD]",
+      "type": "organisation",
+      "annee": 2020,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 35.798
+    },
+    {
+      "receveur_code": "5WB001",
+      "receveur": "International Bank for Reconstruction and Development [IBRD]",
+      "type": "organisation",
+      "annee": 2021,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 5.548
+    },
+    {
+      "receveur_code": "5WB001",
+      "receveur": "International Bank for Reconstruction and Development [IBRD]",
+      "type": "organisation",
+      "annee": 2022,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 34.896
+    },
+    {
+      "receveur_code": "5WB001",
+      "receveur": "International Bank for Reconstruction and Development [IBRD]",
+      "type": "organisation",
+      "annee": 2023,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 56.34
+    },
+    {
+      "receveur_code": "5WB002",
+      "receveur": "International Development Association [IDA]",
+      "type": "organisation",
+      "annee": 2015,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 834.982
+    },
+    {
+      "receveur_code": "5WB002",
+      "receveur": "International Development Association [IDA]",
+      "type": "organisation",
+      "annee": 2016,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 382.511
+    },
+    {
+      "receveur_code": "5WB002",
+      "receveur": "International Development Association [IDA]",
+      "type": "organisation",
+      "annee": 2017,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 389.944
+    },
+    {
+      "receveur_code": "5WB002",
+      "receveur": "International Development Association [IDA]",
+      "type": "organisation",
+      "annee": 2018,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 1353.169
+    },
+    {
+      "receveur_code": "5WB002",
+      "receveur": "International Development Association [IDA]",
+      "type": "organisation",
+      "annee": 2019,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 387.932
+    },
+    {
+      "receveur_code": "5WB002",
+      "receveur": "International Development Association [IDA]",
+      "type": "organisation",
+      "annee": 2020,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 394.906
+    },
+    {
+      "receveur_code": "5WB002",
+      "receveur": "International Development Association [IDA]",
+      "type": "organisation",
+      "annee": 2021,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 536.852
+    },
+    {
+      "receveur_code": "5WB002",
+      "receveur": "International Development Association [IDA]",
+      "type": "organisation",
+      "annee": 2022,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 468.041
+    },
+    {
+      "receveur_code": "5WB002",
+      "receveur": "International Development Association [IDA]",
+      "type": "organisation",
+      "annee": 2023,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 981.285
+    },
+    {
+      "receveur_code": "5WB002",
+      "receveur": "International Development Association [IDA]",
+      "type": "organisation",
+      "annee": 2024,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 497.902
+    },
+    {
+      "receveur_code": "5WB003",
+      "receveur": "IDA-MDRI",
+      "type": "organisation",
+      "annee": 2015,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 46.212
+    },
+    {
+      "receveur_code": "5WB003",
+      "receveur": "IDA-MDRI",
+      "type": "organisation",
+      "annee": 2016,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 48.69
+    },
+    {
+      "receveur_code": "5WB003",
+      "receveur": "IDA-MDRI",
+      "type": "organisation",
+      "annee": 2017,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 52.621
+    },
+    {
+      "receveur_code": "5WB003",
+      "receveur": "IDA-MDRI",
+      "type": "organisation",
+      "annee": 2018,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 57.725
+    },
+    {
+      "receveur_code": "5WB003",
+      "receveur": "IDA-MDRI",
+      "type": "organisation",
+      "annee": 2019,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 56.409
+    },
+    {
+      "receveur_code": "5WB003",
+      "receveur": "IDA-MDRI",
+      "type": "organisation",
+      "annee": 2020,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 71.533
+    },
+    {
+      "receveur_code": "5WB003",
+      "receveur": "IDA-MDRI",
+      "type": "organisation",
+      "annee": 2021,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 86.436
+    },
+    {
+      "receveur_code": "5WB003",
+      "receveur": "IDA-MDRI",
+      "type": "organisation",
+      "annee": 2022,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 115.0
+    },
+    {
+      "receveur_code": "5WB003",
+      "receveur": "IDA-MDRI",
+      "type": "organisation",
+      "annee": 2023,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 92.755
+    },
+    {
+      "receveur_code": "5WB003",
+      "receveur": "IDA-MDRI",
+      "type": "organisation",
+      "annee": 2024,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 89.909
+    },
+    {
+      "receveur_code": "5WBG002",
+      "receveur": "International Finance Corporation [IFC]",
+      "type": "organisation",
+      "annee": 2021,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 51.771
+    },
+    {
+      "receveur_code": "5WBG002",
+      "receveur": "International Finance Corporation [IFC]",
+      "type": "organisation",
+      "annee": 2022,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 48.357
+    },
+    {
+      "receveur_code": "5WBG002",
+      "receveur": "International Finance Corporation [IFC]",
+      "type": "organisation",
+      "annee": 2023,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 52.701
+    },
+    {
+      "receveur_code": "5WBG002",
+      "receveur": "International Finance Corporation [IFC]",
+      "type": "organisation",
+      "annee": 2024,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 52.531
+    },
+    {
+      "receveur_code": "5WBG003",
+      "receveur": "Other World Bank (AMCs)",
+      "type": "organisation",
+      "annee": 2020,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 0.057
+    },
+    {
+      "receveur_code": "9OTH998",
+      "receveur": "Other Multilateral",
+      "type": "organisation",
+      "annee": 2015,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 802.134
+    },
+    {
+      "receveur_code": "9OTH998",
+      "receveur": "Other Multilateral",
+      "type": "organisation",
+      "annee": 2016,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 717.527
+    },
+    {
+      "receveur_code": "9OTH998",
+      "receveur": "Other Multilateral",
+      "type": "organisation",
+      "annee": 2017,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 1320.025
+    },
+    {
+      "receveur_code": "9OTH998",
+      "receveur": "Other Multilateral",
+      "type": "organisation",
+      "annee": 2018,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 1013.257
+    },
+    {
+      "receveur_code": "9OTH998",
+      "receveur": "Other Multilateral",
+      "type": "organisation",
+      "annee": 2019,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 1005.209
+    },
+    {
+      "receveur_code": "9OTH998",
+      "receveur": "Other Multilateral",
+      "type": "organisation",
+      "annee": 2020,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 673.55
+    },
+    {
+      "receveur_code": "9OTH998",
+      "receveur": "Other Multilateral",
+      "type": "organisation",
+      "annee": 2021,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 1378.074
+    },
+    {
+      "receveur_code": "9OTH998",
+      "receveur": "Other Multilateral",
+      "type": "organisation",
+      "annee": 2022,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 1900.565
+    },
+    {
+      "receveur_code": "9OTH998",
+      "receveur": "Other Multilateral",
+      "type": "organisation",
+      "annee": 2023,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 1138.49
+    },
+    {
+      "receveur_code": "9OTH998",
+      "receveur": "Other Multilateral",
+      "type": "organisation",
+      "annee": 2024,
+      "mesure": "net",
+      "mesure_code": "206",
+      "valeur_musd": 1158.296
+    }
+  ]
+}
