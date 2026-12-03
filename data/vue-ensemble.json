@@ -2807,33 +2807,29 @@
     "note": "Comptes de la protection sociale (DREES) = prestations tous régimes. ONDAM = objectif annuel assurance maladie (périmètre distinct).",
     "atih_mco": {
       "annee": "2025",
-      "nb_sejours": 84831856,
-      "nb_jours": 298152084,
-      "note": "Filtre national region=Tous, type_etab=Tous, domaine=Tous. Activité ≠ dépenses €.",
+      "nb_sejours": 21207964,
+      "nb_jours": 74538021,
+      "note": "National: region=Tous, type_etab=Tous, type_hospit=Tous, cas=Tous, domaine=Tous. Activité ≠ €.",
       "par_cas": [
         {
-          "cas": "Tous",
-          "sejours": 42415928
-        },
-        {
           "cas": "Médecine",
-          "sejours": 18177466
+          "sejours": 9088733
         },
         {
           "cas": "Chirurgie",
-          "sejours": 12826618
+          "sejours": 6413309
         },
         {
           "cas": "Interventionnel",
-          "sejours": 7892488
+          "sejours": 3946244
         },
         {
           "cas": "Obstétrique",
-          "sejours": 2178548
+          "sejours": 1089274
         },
         {
           "cas": "Nouveaux-nés",
-          "sejours": 1340808
+          "sejours": 670404
         }
       ],
       "top_domaines": [
