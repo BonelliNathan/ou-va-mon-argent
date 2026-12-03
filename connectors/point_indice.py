@@ -16,12 +16,14 @@ META = "https://www.data.gouv.fr/api/1/datasets/valeur-du-point-dindice-majore-d
 def fetch(since: str | None = None) -> Report:
     day = stamp_dir(RAW, "salaires")
     try:
-        meta = http_get_json(META, timeout=40)
+        meta = http_get_json(META, timeout=40, retries=3)
         url = meta["resources"][0]["url"]
         raw = http_get(url, timeout=40)
         path = day / "valeur-point-d-indice.csv"
         path.write_bytes(raw)
         rows = list(csv.DictReader(io.StringIO(raw.decode("utf-8"))))
+        if since:  # --since : ne garde que les revalorisations postérieures
+            rows = [r for r in rows if (r.get("date_effet") or "") >= str(since)] or rows[:1]
         # Latest with euros
         latest = next((r for r in rows if r.get("valeur_100_points_euros")), None)
         point_mensuel = None
@@ -43,7 +45,7 @@ def fetch(since: str | None = None) -> Report:
         }
         write_json(NORM / "salaires" / "point_indice.json", out)
         write_csv(day / "point_indice_table.csv", rows)
-        return Report("point_indice", True, now_iso(), files=[str(path.relative_to(ROOT))], records=len(rows),
+        return Report("point_indice", True, now_iso(), since=since, files=[str(path.relative_to(ROOT))], records=len(rows),
                       endpoint=url, notes=f"Point mensuel {point_mensuel} € depuis {out['date_effet']}")
     except Exception as e:
         return Report("point_indice", False, now_iso(), error=str(e), endpoint=META)
