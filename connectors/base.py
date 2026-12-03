@@ -34,17 +34,130 @@ def now_iso() -> str:
     return datetime.now().astimezone().isoformat(timespec="seconds")
 
 
-def http_get(url: str, timeout: int = 90, headers: Optional[dict] = None) -> bytes:
-    h = {"User-Agent": "depenses-etat-connectors/0.1 (+local; research; contact via repo README)"}
+CACHE = ROOT / "data" / "raw" / "_http_cache"
+DEFAULT_UA = "depenses-etat-connectors/0.2 (+local; research; contact via repo README)"
+RETRY_STATUS = {429, 500, 502, 503, 504}
+
+
+def _cache_path(url: str) -> Path:
+    import hashlib
+    return CACHE / (hashlib.sha256(url.encode("utf-8")).hexdigest()[:32] + ".bin")
+
+
+def http_get(url: str, timeout: int = 90, headers: Optional[dict] = None, retries: int = 3,
+             backoff: float = 1.5, cache_ttl: int = 0) -> bytes:
+    """GET avec retries exponentiels (429/5xx/erreurs réseau) et cache disque optionnel.
+
+    cache_ttl > 0 : réutilise une réponse de moins de cache_ttl secondes (data/raw/_http_cache/).
+    Le certificat TLS est toujours vérifié (aucun contournement).
+    """
+    cp = _cache_path(url)
+    if cache_ttl > 0 and cp.exists() and (time.time() - cp.stat().st_mtime) < cache_ttl:
+        return cp.read_bytes()
+    h = {"User-Agent": DEFAULT_UA}
     if headers:
         h.update(headers)
-    req = urllib.request.Request(url, headers=h)
-    with urllib.request.urlopen(req, timeout=timeout, context=CTX) as resp:
-        return resp.read()
+    last: Optional[Exception] = None
+    for attempt in range(retries + 1):
+        try:
+            req = urllib.request.Request(url, headers=h)
+            with urllib.request.urlopen(req, timeout=timeout, context=CTX) as resp:
+                body = resp.read()
+            if cache_ttl > 0:
+                cp.parent.mkdir(parents=True, exist_ok=True)
+                cp.write_bytes(body)
+            return body
+        except urllib.error.HTTPError as e:
+            last = e
+            if e.code not in RETRY_STATUS or attempt == retries:
+                raise
+            ra = e.headers.get("Retry-After") if e.headers else None
+            wait = float(ra) if ra and ra.isdigit() else backoff * (2 ** attempt)
+        except (urllib.error.URLError, TimeoutError, ConnectionError, ssl.SSLError) as e:
+            last = e
+            if attempt == retries:
+                raise
+            wait = backoff * (2 ** attempt)
+        time.sleep(min(wait, 30))
+    raise last  # pragma: no cover
 
 
-def http_get_json(url: str, timeout: int = 90) -> Any:
-    return json.loads(http_get(url, timeout=timeout).decode("utf-8"))
+def http_get_bytes(url: str, timeout: int = 90, **kw) -> bytes:
+    return http_get(url, timeout=timeout, **kw)
+
+
+def http_get_json(url: str, timeout: int = 90, **kw) -> Any:
+    return json.loads(http_get(url, timeout=timeout, **kw).decode("utf-8"))
+
+
+def ods_paginate(base: str, params: dict, page_size: int = 100, max_rows: int = 10_000,
+                 timeout: int = 90, cache_ttl: int = 0):
+    """Itère les résultats d'une API Opendatasoft v2.1 (limit/offset). Max 10 000 via /records."""
+    offset = 0
+    while offset < max_rows:
+        q = dict(params, limit=min(page_size, max_rows - offset), offset=offset)
+        d = http_get_json(f"{base}?{urllib.parse.urlencode(q)}", timeout=timeout, cache_ttl=cache_ttl)
+        rows = d.get("results") or []
+        yield from rows
+        if len(rows) < q["limit"]:
+            return
+        offset += len(rows)
+
+
+def datagouv_paginate(url: str, timeout: int = 60, max_pages: int = 200, cache_ttl: int = 0):
+    """Itère une API data.gouv paginée (champ next_page) — API v1 ou tabular-api (links.next)."""
+    pages = 0
+    while url and pages < max_pages:
+        d = http_get_json(url, timeout=timeout, cache_ttl=cache_ttl)
+        yield from (d.get("data") or [])
+        url = d.get("next_page") or (d.get("links") or {}).get("next")
+        pages += 1
+
+
+def since_year(since: Optional[str], default: int) -> int:
+    """'2023', '2023-05' ou '2023-05-01' → 2023 ; None → default."""
+    if not since:
+        return default
+    return int(str(since)[:4])
+
+
+STATE = ROOT / "data" / "raw" / "_state.json"
+
+
+def last_run(source: str) -> Optional[str]:
+    """Date ISO du dernier run OK d'une source (pour --since incrémental)."""
+    if not STATE.exists():
+        return None
+    return (json.loads(STATE.read_text(encoding="utf-8")).get(source) or {}).get("last_ok")
+
+
+def mark_run(source: str, ok: bool) -> None:
+    s = json.loads(STATE.read_text(encoding="utf-8")) if STATE.exists() else {}
+    e = s.setdefault(source, {})
+    e["last_try"] = now_iso()
+    if ok:
+        e["last_ok"] = now_iso()[:10]
+    STATE.parent.mkdir(parents=True, exist_ok=True)
+    STATE.write_text(json.dumps(s, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
+def write_normalized(stem: Path, rows: list[dict], *, source: str, url: str, fiabilite: str,
+                     unite: str = "", annee: Any = None, note: str = "") -> list[Path]:
+    """Schéma de sortie commun : <stem>.json = {meta, rows} et <stem>.csv = rows.
+
+    meta : source, url, fetched_at, fiabilite, unite, annee, n, colonnes, note.
+    """
+    cols: list[str] = []
+    for r in rows:
+        for k in r:
+            if k not in cols:
+                cols.append(k)
+    meta = {"source": source, "url": url, "fetched_at": now_iso(), "fiabilite": fiabilite,
+            "unite": unite, "annee": annee, "n": len(rows), "colonnes": cols, "note": note,
+            "schema": "depenses-etat/normalized@1"}
+    pj = write_json(stem.with_suffix(".json"), {"meta": meta, "rows": rows})
+    pc = write_csv(stem.with_suffix(".csv"), rows, fieldnames=cols or None)
+    return [pj, pc]
 
 
 def write_json(path: Path, obj: Any) -> Path:
