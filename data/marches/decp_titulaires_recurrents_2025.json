@@ -1,0 +1,1221 @@
+{
+  "meta": {
+    "source": "DECP decp-2022-marches-valides",
+    "url": "https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets/decp-2022-marches-valides/records",
+    "fetched_at": "2026-12-03T09:32:40-05:00",
+    "fiabilite": "vérifié",
+    "unite": "nombre / €",
+    "annee": 2025,
+    "n": 200,
+    "colonnes": [
+      "titulaire_siret",
+      "n_marches",
+      "montant_declare_eur",
+      "nom"
+    ],
+    "note": "Top 200 titulaires (1er titulaire, SIRET) par nombre de marchés. montant = valeur déclarée (max accord-cadre) : ne pas additionner comme une dépense.",
+    "schema": "depenses-etat/normalized@1"
+  },
+  "rows": [
+    {
+      "titulaire_siret": "30130960500410",
+      "n_marches": 473,
+      "montant_declare_eur": 77170319.27,
+      "nom": "SMACL ASSURANCES"
+    },
+    {
+      "titulaire_siret": "34305956400959",
+      "n_marches": 257,
+      "montant_declare_eur": 17373923402.39,
+      "nom": "SOCIETE FRANCAISE DU RADIOTELEPHONE - S.F.R"
+    },
+    {
+      "titulaire_siret": "33517109600035",
+      "n_marches": 224,
+      "montant_declare_eur": 176906932.49,
+      "nom": "RELYENS SPS"
+    },
+    {
+      "titulaire_siret": "31680701501373",
+      "n_marches": 206,
+      "montant_declare_eur": 163362550.67,
+      "nom": "SYSCO FRANCE SAS"
+    },
+    {
+      "titulaire_siret": "32354053400050",
+      "n_marches": 195,
+      "montant_declare_eur": 419834350.95,
+      "nom": ""
+    },
+    {
+      "titulaire_siret": "33371027500061",
+      "n_marches": 183,
+      "montant_declare_eur": 325098783.79,
+      "nom": "STRYKER FRANCE SA"
+    },
+    {
+      "titulaire_siret": "32993824500076",
+      "n_marches": 182,
+      "montant_declare_eur": 114384815.27,
+      "nom": "BOSTON SCIENTIFIC"
+    },
+    {
+      "titulaire_siret": "32912046300073",
+      "n_marches": 179,
+      "montant_declare_eur": 75650250.78,
+      "nom": "COOK FRANCE"
+    },
+    {
+      "titulaire_siret": "35600000000048",
+      "n_marches": 173,
+      "montant_declare_eur": 410800598.39,
+      "nom": "LA POSTE"
+    },
+    {
+      "titulaire_siret": "39336513500549",
+      "n_marches": 173,
+      "montant_declare_eur": 299678130.37,
+      "nom": "EDENRED FRANCE"
+    },
+    {
+      "titulaire_siret": "38873456800495",
+      "n_marches": 164,
+      "montant_declare_eur": 297287001.22,
+      "nom": "COMPUTACENTER FRANCE"
+    },
+    {
+      "titulaire_siret": "33156643000384",
+      "n_marches": 157,
+      "montant_declare_eur": 2576151520.07,
+      "nom": "ECONOCOM PRODUCTS & SOLUTIONS"
+    },
+    {
+      "titulaire_siret": "05650171100115",
+      "n_marches": 156,
+      "montant_declare_eur": 164594751.26,
+      "nom": "BECTON DICKINSON FRANCE"
+    },
+    {
+      "titulaire_siret": "32515803800035",
+      "n_marches": 146,
+      "montant_declare_eur": 41446440.43,
+      "nom": "LABORATOIRES PAUL HARTMANN"
+    },
+    {
+      "titulaire_siret": "34153981500017",
+      "n_marches": 145,
+      "montant_declare_eur": 30629007.96,
+      "nom": "PARIS NORD ASSURANCES SERVICES"
+    },
+    {
+      "titulaire_siret": "34503941600085",
+      "n_marches": 142,
+      "montant_declare_eur": 5459608392.29,
+      "nom": "ORANGE BUSINESS SERVICES"
+    },
+    {
+      "titulaire_siret": "39950664100501",
+      "n_marches": 135,
+      "montant_declare_eur": 208573320.46,
+      "nom": "ATALIAN PROPRETE"
+    },
+    {
+      "titulaire_siret": "34747988300030",
+      "n_marches": 132,
+      "montant_declare_eur": 156621162.36,
+      "nom": "TELEFLEX MEDICAL"
+    },
+    {
+      "titulaire_siret": "34153981500025",
+      "n_marches": 131,
+      "montant_declare_eur": 24921057.74,
+      "nom": "PARIS NORD ASSURANCES SERVICES"
+    },
+    {
+      "titulaire_siret": "35327106700087",
+      "n_marches": 128,
+      "montant_declare_eur": 28548262.37,
+      "nom": "EUROFEU SOLUTIONS"
+    },
+    {
+      "titulaire_siret": "33937998405975",
+      "n_marches": 127,
+      "montant_declare_eur": 143945295.75,
+      "nom": "SAUR"
+    },
+    {
+      "titulaire_siret": "31501335900155",
+      "n_marches": 125,
+      "montant_declare_eur": 529034444.98,
+      "nom": "GE MEDICAL SYSTEMS"
+    },
+    {
+      "titulaire_siret": "31543485200234",
+      "n_marches": 121,
+      "montant_declare_eur": 25165818.71,
+      "nom": "ENTREPRISE BONGLET"
+    },
+    {
+      "titulaire_siret": "31680701501340",
+      "n_marches": 121,
+      "montant_declare_eur": 81284722.73,
+      "nom": "SYSCO FRANCE SAS"
+    },
+    {
+      "titulaire_siret": "39804335600102",
+      "n_marches": 121,
+      "montant_declare_eur": 170964453.99,
+      "nom": "ABBOTT MEDICAL FRANCE SAS"
+    },
+    {
+      "titulaire_siret": "40149482800031",
+      "n_marches": 120,
+      "montant_declare_eur": 37034378.16,
+      "nom": "PAPETERIES PICHON"
+    },
+    {
+      "titulaire_siret": "32524175000026",
+      "n_marches": 117,
+      "montant_declare_eur": 39641803.52,
+      "nom": "VYGON"
+    },
+    {
+      "titulaire_siret": "38365393800027",
+      "n_marches": 117,
+      "montant_declare_eur": 74224069.53,
+      "nom": ""
+    },
+    {
+      "titulaire_siret": "34293810700030",
+      "n_marches": 115,
+      "montant_declare_eur": 25642121.36,
+      "nom": "TRENOIS DECAMPS"
+    },
+    {
+      "titulaire_siret": "30157314300023",
+      "n_marches": 113,
+      "montant_declare_eur": 15905360.92,
+      "nom": "SARRE ET MOSELLE"
+    },
+    {
+      "titulaire_siret": "30563503900194",
+      "n_marches": 112,
+      "montant_declare_eur": 112255512.0,
+      "nom": "BASTIDE LE CONFORT MEDICAL"
+    },
+    {
+      "titulaire_siret": "38012986648625",
+      "n_marches": 111,
+      "montant_declare_eur": 4148671841.71,
+      "nom": "ORANGE"
+    },
+    {
+      "titulaire_siret": "31752630900057",
+      "n_marches": 108,
+      "montant_declare_eur": 10179982.77,
+      "nom": "R D M VIDEO"
+    },
+    {
+      "titulaire_siret": "30930461605851",
+      "n_marches": 107,
+      "montant_declare_eur": 43371668.1,
+      "nom": "REXEL FRANCE"
+    },
+    {
+      "titulaire_siret": "39972890600039",
+      "n_marches": 105,
+      "montant_declare_eur": 16483513.89,
+      "nom": "MERIT MEDICAL FRANCE"
+    },
+    {
+      "titulaire_siret": "33044098300055",
+      "n_marches": 103,
+      "montant_declare_eur": 20459726.23,
+      "nom": "OVOL FRANCE"
+    },
+    {
+      "titulaire_siret": "06780042503681",
+      "n_marches": 100,
+      "montant_declare_eur": 61218545.64,
+      "nom": "ONET SERVICES"
+    },
+    {
+      "titulaire_siret": "30516304000119",
+      "n_marches": 100,
+      "montant_declare_eur": 19345918.52,
+      "nom": "CIRIL GROUP"
+    },
+    {
+      "titulaire_siret": "32181911200483",
+      "n_marches": 100,
+      "montant_declare_eur": 110696188.43,
+      "nom": "ESE FRANCE"
+    },
+    {
+      "titulaire_siret": "38371167801639",
+      "n_marches": 98,
+      "montant_declare_eur": 48730480.74,
+      "nom": "SCHINDLER"
+    },
+    {
+      "titulaire_siret": "38023609100134",
+      "n_marches": 97,
+      "montant_declare_eur": 12480306.31,
+      "nom": ""
+    },
+    {
+      "titulaire_siret": "32992501008262",
+      "n_marches": 95,
+      "montant_declare_eur": 23956311.12,
+      "nom": ""
+    },
+    {
+      "titulaire_siret": "39252740404670",
+      "n_marches": 95,
+      "montant_declare_eur": 25353597.17,
+      "nom": ""
+    },
+    {
+      "titulaire_siret": "32164332200035",
+      "n_marches": 94,
+      "montant_declare_eur": 79754437.93,
+      "nom": ""
+    },
+    {
+      "titulaire_siret": "32968134000173",
+      "n_marches": 92,
+      "montant_declare_eur": 38737037.84,
+      "nom": ""
+    },
+    {
+      "titulaire_siret": "31232836200081",
+      "n_marches": 90,
+      "montant_declare_eur": 20033976.38,
+      "nom": ""
+    },
+    {
+      "titulaire_siret": "39320673500598",
+      "n_marches": 90,
+      "montant_declare_eur": 14932645.24,
+      "nom": ""
+    },
+    {
+      "titulaire_siret": "38873456800222",
+      "n_marches": 88,
+      "montant_declare_eur": 296157719.88,
+      "nom": ""
+    },
+    {
+      "titulaire_siret": "34800644600234",
+      "n_marches": 87,
+      "montant_declare_eur": 340735314.68,
+      "nom": ""
+    },
+    {
+      "titulaire_siret": "32655657800069",
+      "n_marches": 86,
+      "montant_declare_eur": 120595972.55,
+      "nom": ""
+    },
+    {
+      "titulaire_siret": "30580099701000",
+      "n_marches": 85,
+      "montant_declare_eur": 71219798.33,
+      "nom": ""
+    },
+    {
+      "titulaire_siret": "30689637400320",
+      "n_marches": 85,
+      "montant_declare_eur": 78808662.16,
+      "nom": ""
+    },
+    {
+      "titulaire_siret": "38048476600031",
+      "n_marches": 85,
+      "montant_declare_eur": 230432542.48,
+      "nom": ""
+    },
+    {
+      "titulaire_siret": "38388818700028",
+      "n_marches": 85,
+      "montant_declare_eur": 18818825.19,
+      "nom": ""
+    },
+    {
+      "titulaire_siret": "34949955800089",
+      "n_marches": 83,
+      "montant_declare_eur": 33847139.11,
+      "nom": ""
+    },
+    {
+      "titulaire_siret": "38360059000038",
+      "n_marches": 83,
+      "montant_declare_eur": 19804698.23,
+      "nom": ""
+    },
+    {
+      "titulaire_siret": "32150204900166",
+      "n_marches": 82,
+      "montant_declare_eur": 55290834.93,
+      "nom": ""
+    },
+    {
+      "titulaire_siret": "32993824500050",
+      "n_marches": 82,
+      "montant_declare_eur": 126617471.4,
+      "nom": ""
+    },
+    {
+      "titulaire_siret": "34508145900330",
+      "n_marches": 82,
+      "montant_declare_eur": 45158920.11,
+      "nom": ""
+    },
+    {
+      "titulaire_siret": "30057371400080",
+      "n_marches": 81,
+      "montant_declare_eur": 102279743.3,
+      "nom": ""
+    },
+    {
+      "titulaire_siret": "31587164000662",
+      "n_marches": 81,
+      "montant_declare_eur": 123636519.1,
+      "nom": ""
+    },
+    {
+      "titulaire_siret": "34382978400010",
+      "n_marches": 81,
+      "montant_declare_eur": 20988522.68,
+      "nom": ""
+    },
+    {
+      "titulaire_siret": "39459353700043",
+      "n_marches": 81,
+      "montant_declare_eur": 52796962.19,
+      "nom": ""
+    },
+    {
+      "titulaire_siret": "30200179700042",
+      "n_marches": 80,
+      "montant_declare_eur": 16026325.33,
+      "nom": ""
+    },
+    {
+      "titulaire_siret": "38384469300887",
+      "n_marches": 79,
+      "montant_declare_eur": 9032641.15,
+      "nom": ""
+    },
+    {
+      "titulaire_siret": "30057104900018",
+      "n_marches": 77,
+      "montant_declare_eur": 30892280.6,
+      "nom": ""
+    },
+    {
+      "titulaire_siret": "33305028400038",
+      "n_marches": 77,
+      "montant_declare_eur": 254570885.38,
+      "nom": ""
+    },
+    {
+      "titulaire_siret": "34054699300684",
+      "n_marches": 77,
+      "montant_declare_eur": 40411855.53,
+      "nom": ""
+    },
+    {
+      "titulaire_siret": "38500623400160",
+      "n_marches": 77,
+      "montant_declare_eur": 39234295.59,
+      "nom": ""
+    },
+    {
+      "titulaire_siret": "30213540500124",
+      "n_marches": 76,
+      "montant_declare_eur": 13933336.75,
+      "nom": ""
+    },
+    {
+      "titulaire_siret": "32221367900036",
+      "n_marches": 74,
+      "montant_declare_eur": 35785127.73,
+      "nom": ""
+    },
+    {
+      "titulaire_siret": "33470878100029",
+      "n_marches": 74,
+      "montant_declare_eur": 21227747.99,
+      "nom": ""
+    },
+    {
+      "titulaire_siret": "37936946500271",
+      "n_marches": 74,
+      "montant_declare_eur": 97100707.78,
+      "nom": ""
+    },
+    {
+      "titulaire_siret": "31124863701208",
+      "n_marches": 73,
+      "montant_declare_eur": 20990086.15,
+      "nom": ""
+    },
+    {
+      "titulaire_siret": "33415947200458",
+      "n_marches": 72,
+      "montant_declare_eur": 54914203.93,
+      "nom": ""
+    },
+    {
+      "titulaire_siret": "39804335600086",
+      "n_marches": 72,
+      "montant_declare_eur": 118233701.91,
+      "nom": ""
+    },
+    {
+      "titulaire_siret": "40267356000023",
+      "n_marches": 72,
+      "montant_declare_eur": 49628560.3,
+      "nom": ""
+    },
+    {
+      "titulaire_siret": "32933888303413",
+      "n_marches": 71,
+      "montant_declare_eur": 76161959.54,
+      "nom": ""
+    },
+    {
+      "titulaire_siret": "06620009800086",
+      "n_marches": 70,
+      "montant_declare_eur": 47389231.95,
+      "nom": ""
+    },
+    {
+      "titulaire_siret": "30135200100053",
+      "n_marches": 69,
+      "montant_declare_eur": 52911683.1,
+      "nom": ""
+    },
+    {
+      "titulaire_siret": "31226189400033",
+      "n_marches": 69,
+      "montant_declare_eur": 15634814.51,
+      "nom": ""
+    },
+    {
+      "titulaire_siret": "31026937800157",
+      "n_marches": 67,
+      "montant_declare_eur": 25168286.44,
+      "nom": ""
+    },
+    {
+      "titulaire_siret": "32858182200033",
+      "n_marches": 67,
+      "montant_declare_eur": 51526411.33,
+      "nom": ""
+    },
+    {
+      "titulaire_siret": "35005058900240",
+      "n_marches": 66,
+      "montant_declare_eur": 314499047.08,
+      "nom": ""
+    },
+    {
+      "titulaire_siret": "38877940700013",
+      "n_marches": 66,
+      "montant_declare_eur": 26382500.81,
+      "nom": ""
+    },
+    {
+      "titulaire_siret": "39047198500270",
+      "n_marches": 65,
+      "montant_declare_eur": 654768.4,
+      "nom": ""
+    },
+    {
+      "titulaire_siret": "32933888301573",
+      "n_marches": 64,
+      "montant_declare_eur": 20161345.1,
+      "nom": ""
+    },
+    {
+      "titulaire_siret": "33893335100011",
+      "n_marches": 64,
+      "montant_declare_eur": 7572098.09,
+      "nom": ""
+    },
+    {
+      "titulaire_siret": "32711412000048",
+      "n_marches": 62,
+      "montant_declare_eur": 52279717.08,
+      "nom": ""
+    },
+    {
+      "titulaire_siret": "33160409000026",
+      "n_marches": 61,
+      "montant_declare_eur": 6878217.33,
+      "nom": ""
+    },
+    {
+      "titulaire_siret": "33760793100025",
+      "n_marches": 61,
+      "montant_declare_eur": 47122331.93,
+      "nom": ""
+    },
+    {
+      "titulaire_siret": "39014556300032",
+      "n_marches": 61,
+      "montant_declare_eur": 46211252.27,
+      "nom": ""
+    },
+    {
+      "titulaire_siret": "40416412100059",
+      "n_marches": 61,
+      "montant_declare_eur": 50289278.78,
+      "nom": ""
+    },
+    {
+      "titulaire_siret": "32799322600015",
+      "n_marches": 60,
+      "montant_declare_eur": 40510854.76,
+      "nom": ""
+    },
+    {
+      "titulaire_siret": "30269561400354",
+      "n_marches": 59,
+      "montant_declare_eur": 982894723.98,
+      "nom": ""
+    },
+    {
+      "titulaire_siret": "31780744400052",
+      "n_marches": 59,
+      "montant_declare_eur": 16171454.73,
+      "nom": ""
+    },
+    {
+      "titulaire_siret": "32933888301078",
+      "n_marches": 59,
+      "montant_declare_eur": 51314709.55,
+      "nom": ""
+    },
+    {
+      "titulaire_siret": "39922763600020",
+      "n_marches": 59,
+      "montant_declare_eur": 77352926.91,
+      "nom": ""
+    },
+    {
+      "titulaire_siret": "31085034200026",
+      "n_marches": 58,
+      "montant_declare_eur": 423910250.32,
+      "nom": ""
+    },
+    {
+      "titulaire_siret": "34039306500321",
+      "n_marches": 58,
+      "montant_declare_eur": 469024262.68,
+      "nom": ""
+    },
+    {
+      "titulaire_siret": "37876215700089",
+      "n_marches": 58,
+      "montant_declare_eur": 80866532.84,
+      "nom": ""
+    },
+    {
+      "titulaire_siret": "31102091100013",
+      "n_marches": 57,
+      "montant_declare_eur": 106376768.12,
+      "nom": ""
+    },
+    {
+      "titulaire_siret": "32410382900721",
+      "n_marches": 57,
+      "montant_declare_eur": 286797285.66,
+      "nom": ""
+    },
+    {
+      "titulaire_siret": "34515469400201",
+      "n_marches": 57,
+      "montant_declare_eur": 18152540.24,
+      "nom": ""
+    },
+    {
+      "titulaire_siret": "38319747200061",
+      "n_marches": 57,
+      "montant_declare_eur": 15764911.99,
+      "nom": ""
+    },
+    {
+      "titulaire_siret": "39508013800021",
+      "n_marches": 57,
+      "montant_declare_eur": 8565249.04,
+      "nom": ""
+    },
+    {
+      "titulaire_siret": "34758223100226",
+      "n_marches": 56,
+      "montant_declare_eur": 29472671.53,
+      "nom": ""
+    },
+    {
+      "titulaire_siret": "34901447200113",
+      "n_marches": 56,
+      "montant_declare_eur": 12440311.37,
+      "nom": ""
+    },
+    {
+      "titulaire_siret": "35088899600054",
+      "n_marches": 56,
+      "montant_declare_eur": 4070159.99,
+      "nom": ""
+    },
+    {
+      "titulaire_siret": "38370639700049",
+      "n_marches": 56,
+      "montant_declare_eur": 9762064.7,
+      "nom": ""
+    },
+    {
+      "titulaire_siret": "39297912600027",
+      "n_marches": 56,
+      "montant_declare_eur": 47066805.85,
+      "nom": ""
+    },
+    {
+      "titulaire_siret": "32520472500049",
+      "n_marches": 55,
+      "montant_declare_eur": 7094236.62,
+      "nom": ""
+    },
+    {
+      "titulaire_siret": "38752408500017",
+      "n_marches": 55,
+      "montant_declare_eur": 31737654.04,
+      "nom": ""
+    },
+    {
+      "titulaire_siret": "32610261300022",
+      "n_marches": 54,
+      "montant_declare_eur": 106246288.49,
+      "nom": ""
+    },
+    {
+      "titulaire_siret": "32933888303058",
+      "n_marches": 54,
+      "montant_declare_eur": 142007259.8,
+      "nom": ""
+    },
+    {
+      "titulaire_siret": "32989236800021",
+      "n_marches": 54,
+      "montant_declare_eur": 10037567.45,
+      "nom": ""
+    },
+    {
+      "titulaire_siret": "34795633600015",
+      "n_marches": 54,
+      "montant_declare_eur": 25651117.1,
+      "nom": ""
+    },
+    {
+      "titulaire_siret": "34806431200112",
+      "n_marches": 54,
+      "montant_declare_eur": 81300891.74,
+      "nom": ""
+    },
+    {
+      "titulaire_siret": "05680065901393",
+      "n_marches": 53,
+      "montant_declare_eur": 57080029.06,
+      "nom": ""
+    },
+    {
+      "titulaire_siret": "30476486300052",
+      "n_marches": 53,
+      "montant_declare_eur": 5716711.84,
+      "nom": ""
+    },
+    {
+      "titulaire_siret": "32346899100126",
+      "n_marches": 53,
+      "montant_declare_eur": 81995683.5,
+      "nom": ""
+    },
+    {
+      "titulaire_siret": "34056125700049",
+      "n_marches": 53,
+      "montant_declare_eur": 5025980.52,
+      "nom": ""
+    },
+    {
+      "titulaire_siret": "30460120600036",
+      "n_marches": 52,
+      "montant_declare_eur": 105110458.52,
+      "nom": ""
+    },
+    {
+      "titulaire_siret": "31321186400027",
+      "n_marches": 51,
+      "montant_declare_eur": 90570937.22,
+      "nom": ""
+    },
+    {
+      "titulaire_siret": "32264086300013",
+      "n_marches": 51,
+      "montant_declare_eur": 45907307.89,
+      "nom": ""
+    },
+    {
+      "titulaire_siret": "34893283100038",
+      "n_marches": 51,
+      "montant_declare_eur": 1513161.18,
+      "nom": ""
+    },
+    {
+      "titulaire_siret": "35066286200068",
+      "n_marches": 51,
+      "montant_declare_eur": 24085810.2,
+      "nom": ""
+    },
+    {
+      "titulaire_siret": "38500623400376",
+      "n_marches": 51,
+      "montant_declare_eur": 44783185.12,
+      "nom": ""
+    },
+    {
+      "titulaire_siret": "31528111300052",
+      "n_marches": 50,
+      "montant_declare_eur": 36624222.2,
+      "nom": ""
+    },
+    {
+      "titulaire_siret": "31778114400041",
+      "n_marches": 50,
+      "montant_declare_eur": 42450074.42,
+      "nom": ""
+    },
+    {
+      "titulaire_siret": "33996388600017",
+      "n_marches": 50,
+      "montant_declare_eur": 18167008.96,
+      "nom": ""
+    },
+    {
+      "titulaire_siret": "37914552700113",
+      "n_marches": 50,
+      "montant_declare_eur": 12054176.26,
+      "nom": ""
+    },
+    {
+      "titulaire_siret": "39929538500070",
+      "n_marches": 50,
+      "montant_declare_eur": 1553896685.83,
+      "nom": ""
+    },
+    {
+      "titulaire_siret": "31954394800131",
+      "n_marches": 49,
+      "montant_declare_eur": 9495835.32,
+      "nom": ""
+    },
+    {
+      "titulaire_siret": "32115432000014",
+      "n_marches": 49,
+      "montant_declare_eur": 9449120.33,
+      "nom": ""
+    },
+    {
+      "titulaire_siret": "33196885900024",
+      "n_marches": 49,
+      "montant_declare_eur": 16046008.73,
+      "nom": ""
+    },
+    {
+      "titulaire_siret": "39890731100045",
+      "n_marches": 49,
+      "montant_declare_eur": 30359289.0,
+      "nom": ""
+    },
+    {
+      "titulaire_siret": "18510906300023",
+      "n_marches": 48,
+      "montant_declare_eur": 36476964.6,
+      "nom": ""
+    },
+    {
+      "titulaire_siret": "34530688000203",
+      "n_marches": 48,
+      "montant_declare_eur": 42757349.08,
+      "nom": ""
+    },
+    {
+      "titulaire_siret": "37050014200051",
+      "n_marches": 48,
+      "montant_declare_eur": 39732113.95,
+      "nom": ""
+    },
+    {
+      "titulaire_siret": "39345531600470",
+      "n_marches": 48,
+      "montant_declare_eur": 8848644.38,
+      "nom": ""
+    },
+    {
+      "titulaire_siret": "40416232300020",
+      "n_marches": 48,
+      "montant_declare_eur": 77044322.59,
+      "nom": ""
+    },
+    {
+      "titulaire_siret": "30118807400035",
+      "n_marches": 47,
+      "montant_declare_eur": 62901121.54,
+      "nom": ""
+    },
+    {
+      "titulaire_siret": "30142262200029",
+      "n_marches": 47,
+      "montant_declare_eur": 37117483.57,
+      "nom": ""
+    },
+    {
+      "titulaire_siret": "32926316400025",
+      "n_marches": 47,
+      "montant_declare_eur": 34753329.29,
+      "nom": ""
+    },
+    {
+      "titulaire_siret": "34486933400112",
+      "n_marches": 47,
+      "montant_declare_eur": 52276884.74,
+      "nom": ""
+    },
+    {
+      "titulaire_siret": "35159223300016",
+      "n_marches": 47,
+      "montant_declare_eur": 14728798.95,
+      "nom": ""
+    },
+    {
+      "titulaire_siret": "38500623400137",
+      "n_marches": 47,
+      "montant_declare_eur": 146834320.89,
+      "nom": ""
+    },
+    {
+      "titulaire_siret": "30263892900109",
+      "n_marches": 46,
+      "montant_declare_eur": 56221153.01,
+      "nom": ""
+    },
+    {
+      "titulaire_siret": "34783919300021",
+      "n_marches": 46,
+      "montant_declare_eur": 10177249.51,
+      "nom": ""
+    },
+    {
+      "titulaire_siret": "37810468100051",
+      "n_marches": 46,
+      "montant_declare_eur": 139560999.98,
+      "nom": ""
+    },
+    {
+      "titulaire_siret": "37899836300154",
+      "n_marches": 46,
+      "montant_declare_eur": 26266461.96,
+      "nom": ""
+    },
+    {
+      "titulaire_siret": "02582014300045",
+      "n_marches": 45,
+      "montant_declare_eur": 183119629.75,
+      "nom": ""
+    },
+    {
+      "titulaire_siret": "30436722000023",
+      "n_marches": 45,
+      "montant_declare_eur": 8380784.97,
+      "nom": ""
+    },
+    {
+      "titulaire_siret": "32933888300500",
+      "n_marches": 45,
+      "montant_declare_eur": 41946974.73,
+      "nom": ""
+    },
+    {
+      "titulaire_siret": "32933888300666",
+      "n_marches": 45,
+      "montant_declare_eur": 21318329.27,
+      "nom": ""
+    },
+    {
+      "titulaire_siret": "33487372602318",
+      "n_marches": 45,
+      "montant_declare_eur": 31980037.87,
+      "nom": ""
+    },
+    {
+      "titulaire_siret": "35142130000036",
+      "n_marches": 45,
+      "montant_declare_eur": 5669679.87,
+      "nom": ""
+    },
+    {
+      "titulaire_siret": "35205106400041",
+      "n_marches": 45,
+      "montant_declare_eur": 13411529.02,
+      "nom": ""
+    },
+    {
+      "titulaire_siret": "38500623400418",
+      "n_marches": 45,
+      "montant_declare_eur": 21962362.58,
+      "nom": ""
+    },
+    {
+      "titulaire_siret": "39436621500041",
+      "n_marches": 45,
+      "montant_declare_eur": 157947911.42,
+      "nom": ""
+    },
+    {
+      "titulaire_siret": "31891906500157",
+      "n_marches": 44,
+      "montant_declare_eur": 102807525.52,
+      "nom": ""
+    },
+    {
+      "titulaire_siret": "31975582300196",
+      "n_marches": 44,
+      "montant_declare_eur": 49618821.47,
+      "nom": ""
+    },
+    {
+      "titulaire_siret": "32156101100016",
+      "n_marches": 44,
+      "montant_declare_eur": 18867727.15,
+      "nom": ""
+    },
+    {
+      "titulaire_siret": "32396168000044",
+      "n_marches": 44,
+      "montant_declare_eur": 173544514.23,
+      "nom": ""
+    },
+    {
+      "titulaire_siret": "32495819801428",
+      "n_marches": 44,
+      "montant_declare_eur": 21130094.28,
+      "nom": ""
+    },
+    {
+      "titulaire_siret": "33378426200037",
+      "n_marches": 44,
+      "montant_declare_eur": 177361140.82,
+      "nom": ""
+    },
+    {
+      "titulaire_siret": "38352576300041",
+      "n_marches": 44,
+      "montant_declare_eur": 20322264.0,
+      "nom": ""
+    },
+    {
+      "titulaire_siret": "38500623400285",
+      "n_marches": 44,
+      "montant_declare_eur": 55639565.87,
+      "nom": ""
+    },
+    {
+      "titulaire_siret": "39263124800359",
+      "n_marches": 44,
+      "montant_declare_eur": 124606962.65,
+      "nom": ""
+    },
+    {
+      "titulaire_siret": "40149482800023",
+      "n_marches": 44,
+      "montant_declare_eur": 11175874.79,
+      "nom": ""
+    },
+    {
+      "titulaire_siret": "30705899000028",
+      "n_marches": 43,
+      "montant_declare_eur": 84467151.07,
+      "nom": ""
+    },
+    {
+      "titulaire_siret": "33762184100093",
+      "n_marches": 43,
+      "montant_declare_eur": 11924479.6,
+      "nom": ""
+    },
+    {
+      "titulaire_siret": "34217401800354",
+      "n_marches": 43,
+      "montant_declare_eur": 24225035.0,
+      "nom": ""
+    },
+    {
+      "titulaire_siret": "38858143100045",
+      "n_marches": 43,
+      "montant_declare_eur": 30667015.67,
+      "nom": ""
+    },
+    {
+      "titulaire_siret": "38979111200037",
+      "n_marches": 43,
+      "montant_declare_eur": 15500012.97,
+      "nom": ""
+    },
+    {
+      "titulaire_siret": "39336513500358",
+      "n_marches": 43,
+      "montant_declare_eur": 40991433.0,
+      "nom": ""
+    },
+    {
+      "titulaire_siret": "39760652600028",
+      "n_marches": 43,
+      "montant_declare_eur": 35058228.32,
+      "nom": ""
+    },
+    {
+      "titulaire_siret": "40107089100320",
+      "n_marches": 43,
+      "montant_declare_eur": 57573451.53,
+      "nom": ""
+    },
+    {
+      "titulaire_siret": "30431735700172",
+      "n_marches": 42,
+      "montant_declare_eur": 31057281.39,
+      "nom": ""
+    },
+    {
+      "titulaire_siret": "30666424400036",
+      "n_marches": 42,
+      "montant_declare_eur": 18928096.04,
+      "nom": ""
+    },
+    {
+      "titulaire_siret": "31520256400193",
+      "n_marches": 42,
+      "montant_declare_eur": 102894327.51,
+      "nom": ""
+    },
+    {
+      "titulaire_siret": "31988334400115",
+      "n_marches": 42,
+      "montant_declare_eur": 6249562.59,
+      "nom": ""
+    },
+    {
+      "titulaire_siret": "33463197500102",
+      "n_marches": 42,
+      "montant_declare_eur": 9881428.0,
+      "nom": ""
+    },
+    {
+      "titulaire_siret": "33835695900027",
+      "n_marches": 42,
+      "montant_declare_eur": 16162654.0,
+      "nom": ""
+    },
+    {
+      "titulaire_siret": "37945754200015",
+      "n_marches": 42,
+      "montant_declare_eur": 13700908.73,
+      "nom": ""
+    },
+    {
+      "titulaire_siret": "37990675301294",
+      "n_marches": 42,
+      "montant_declare_eur": 5537889.78,
+      "nom": ""
+    },
+    {
+      "titulaire_siret": "38001440700023",
+      "n_marches": 42,
+      "montant_declare_eur": 2495413.4,
+      "nom": ""
+    },
+    {
+      "titulaire_siret": "38461703100057",
+      "n_marches": 42,
+      "montant_declare_eur": 8447974.55,
+      "nom": ""
+    },
+    {
+      "titulaire_siret": "39148486200019",
+      "n_marches": 42,
+      "montant_declare_eur": 18499568.69,
+      "nom": ""
+    },
+    {
+      "titulaire_siret": "39288980400010",
+      "n_marches": 42,
+      "montant_declare_eur": 2960281.11,
+      "nom": ""
+    },
+    {
+      "titulaire_siret": "39335394100015",
+      "n_marches": 42,
+      "montant_declare_eur": 15072617.32,
+      "nom": ""
+    },
+    {
+      "titulaire_siret": "39748093003464",
+      "n_marches": 42,
+      "montant_declare_eur": 1042402411.15,
+      "nom": ""
+    },
+    {
+      "titulaire_siret": "39748093003498",
+      "n_marches": 42,
+      "montant_declare_eur": 213951567.03,
+      "nom": ""
+    },
+    {
+      "titulaire_siret": "40225042700026",
+      "n_marches": 42,
+      "montant_declare_eur": 30316052.14,
+      "nom": ""
+    },
+    {
+      "titulaire_siret": "32802398100066",
+      "n_marches": 41,
+      "montant_declare_eur": 10876604.06,
+      "nom": ""
+    },
+    {
+      "titulaire_siret": "32933888304056",
+      "n_marches": 41,
+      "montant_declare_eur": 12794988.96,
+      "nom": ""
+    },
+    {
+      "titulaire_siret": "32933888304460",
+      "n_marches": 41,
+      "montant_declare_eur": 22468058.97,
+      "nom": ""
+    },
+    {
+      "titulaire_siret": "35203391400040",
+      "n_marches": 41,
+      "montant_declare_eur": 188948034.92,
+      "nom": ""
+    },
+    {
+      "titulaire_siret": "38251931200088",
+      "n_marches": 41,
+      "montant_declare_eur": 19699766.56,
+      "nom": ""
+    }
+  ]
+}

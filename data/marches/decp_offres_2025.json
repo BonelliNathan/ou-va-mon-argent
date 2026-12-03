@@ -1,0 +1,524 @@
+{
+  "meta": {
+    "source": "DECP decp-2022-marches-valides",
+    "url": "https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets/decp-2022-marches-valides/records",
+    "annee": 2025,
+    "fetched_at": "2026-12-03T09:32:40-05:00",
+    "fiabilite": "vérifié",
+    "schema": "depenses-etat/normalized@1"
+  },
+  "n_marches": 257683,
+  "n_offres_connues": 224319,
+  "n_offre_unique": 55138,
+  "taux_offre_unique_pct": 24.58,
+  "distribution": [
+    {
+      "offresrecues": "1",
+      "n": 55138
+    },
+    {
+      "offresrecues": "10",
+      "n": 2681
+    },
+    {
+      "offresrecues": "100",
+      "n": 32
+    },
+    {
+      "offresrecues": "10000",
+      "n": 1
+    },
+    {
+      "offresrecues": "101",
+      "n": 161
+    },
+    {
+      "offresrecues": "103",
+      "n": 1
+    },
+    {
+      "offresrecues": "105",
+      "n": 1
+    },
+    {
+      "offresrecues": "106",
+      "n": 8
+    },
+    {
+      "offresrecues": "107",
+      "n": 11
+    },
+    {
+      "offresrecues": "109",
+      "n": 2
+    },
+    {
+      "offresrecues": "11",
+      "n": 2095
+    },
+    {
+      "offresrecues": "115",
+      "n": 44
+    },
+    {
+      "offresrecues": "117",
+      "n": 303
+    },
+    {
+      "offresrecues": "12",
+      "n": 1751
+    },
+    {
+      "offresrecues": "120",
+      "n": 2
+    },
+    {
+      "offresrecues": "123",
+      "n": 7
+    },
+    {
+      "offresrecues": "124",
+      "n": 9
+    },
+    {
+      "offresrecues": "13",
+      "n": 1399
+    },
+    {
+      "offresrecues": "14",
+      "n": 1214
+    },
+    {
+      "offresrecues": "140",
+      "n": 1
+    },
+    {
+      "offresrecues": "143",
+      "n": 130
+    },
+    {
+      "offresrecues": "15",
+      "n": 908
+    },
+    {
+      "offresrecues": "150",
+      "n": 1
+    },
+    {
+      "offresrecues": "16",
+      "n": 894
+    },
+    {
+      "offresrecues": "167",
+      "n": 23
+    },
+    {
+      "offresrecues": "169",
+      "n": 1
+    },
+    {
+      "offresrecues": "17",
+      "n": 782
+    },
+    {
+      "offresrecues": "171",
+      "n": 1
+    },
+    {
+      "offresrecues": "175",
+      "n": 1
+    },
+    {
+      "offresrecues": "18",
+      "n": 729
+    },
+    {
+      "offresrecues": "181",
+      "n": 17
+    },
+    {
+      "offresrecues": "187",
+      "n": 1
+    },
+    {
+      "offresrecues": "19",
+      "n": 805
+    },
+    {
+      "offresrecues": "2",
+      "n": 39513
+    },
+    {
+      "offresrecues": "20",
+      "n": 685
+    },
+    {
+      "offresrecues": "21",
+      "n": 545
+    },
+    {
+      "offresrecues": "210",
+      "n": 118
+    },
+    {
+      "offresrecues": "22",
+      "n": 595
+    },
+    {
+      "offresrecues": "228",
+      "n": 14
+    },
+    {
+      "offresrecues": "23",
+      "n": 314
+    },
+    {
+      "offresrecues": "24",
+      "n": 370
+    },
+    {
+      "offresrecues": "244",
+      "n": 2
+    },
+    {
+      "offresrecues": "25",
+      "n": 441
+    },
+    {
+      "offresrecues": "250",
+      "n": 10
+    },
+    {
+      "offresrecues": "2500",
+      "n": 1
+    },
+    {
+      "offresrecues": "26",
+      "n": 313
+    },
+    {
+      "offresrecues": "27",
+      "n": 433
+    },
+    {
+      "offresrecues": "273",
+      "n": 4
+    },
+    {
+      "offresrecues": "28",
+      "n": 339
+    },
+    {
+      "offresrecues": "280000",
+      "n": 1
+    },
+    {
+      "offresrecues": "29",
+      "n": 264
+    },
+    {
+      "offresrecues": "3",
+      "n": 35864
+    },
+    {
+      "offresrecues": "30",
+      "n": 255
+    },
+    {
+      "offresrecues": "31",
+      "n": 389
+    },
+    {
+      "offresrecues": "32",
+      "n": 268
+    },
+    {
+      "offresrecues": "33",
+      "n": 346
+    },
+    {
+      "offresrecues": "34",
+      "n": 287
+    },
+    {
+      "offresrecues": "35",
+      "n": 277
+    },
+    {
+      "offresrecues": "36",
+      "n": 278
+    },
+    {
+      "offresrecues": "37",
+      "n": 145
+    },
+    {
+      "offresrecues": "38",
+      "n": 240
+    },
+    {
+      "offresrecues": "39",
+      "n": 226
+    },
+    {
+      "offresrecues": "4",
+      "n": 24066
+    },
+    {
+      "offresrecues": "40",
+      "n": 180
+    },
+    {
+      "offresrecues": "41",
+      "n": 213
+    },
+    {
+      "offresrecues": "42",
+      "n": 197
+    },
+    {
+      "offresrecues": "43",
+      "n": 206
+    },
+    {
+      "offresrecues": "44",
+      "n": 268
+    },
+    {
+      "offresrecues": "45",
+      "n": 157
+    },
+    {
+      "offresrecues": "46",
+      "n": 164
+    },
+    {
+      "offresrecues": "47",
+      "n": 194
+    },
+    {
+      "offresrecues": "48",
+      "n": 173
+    },
+    {
+      "offresrecues": "49",
+      "n": 119
+    },
+    {
+      "offresrecues": "5",
+      "n": 16625
+    },
+    {
+      "offresrecues": "50",
+      "n": 114
+    },
+    {
+      "offresrecues": "51",
+      "n": 359
+    },
+    {
+      "offresrecues": "52",
+      "n": 120
+    },
+    {
+      "offresrecues": "528",
+      "n": 150
+    },
+    {
+      "offresrecues": "53",
+      "n": 129
+    },
+    {
+      "offresrecues": "54",
+      "n": 118
+    },
+    {
+      "offresrecues": "55",
+      "n": 100
+    },
+    {
+      "offresrecues": "56",
+      "n": 116
+    },
+    {
+      "offresrecues": "57",
+      "n": 83
+    },
+    {
+      "offresrecues": "58",
+      "n": 89
+    },
+    {
+      "offresrecues": "59",
+      "n": 105
+    },
+    {
+      "offresrecues": "6",
+      "n": 10554
+    },
+    {
+      "offresrecues": "60",
+      "n": 47
+    },
+    {
+      "offresrecues": "61",
+      "n": 34
+    },
+    {
+      "offresrecues": "62",
+      "n": 66
+    },
+    {
+      "offresrecues": "63",
+      "n": 75
+    },
+    {
+      "offresrecues": "64",
+      "n": 57
+    },
+    {
+      "offresrecues": "65",
+      "n": 21
+    },
+    {
+      "offresrecues": "66",
+      "n": 60
+    },
+    {
+      "offresrecues": "67",
+      "n": 48
+    },
+    {
+      "offresrecues": "68",
+      "n": 226
+    },
+    {
+      "offresrecues": "69",
+      "n": 16
+    },
+    {
+      "offresrecues": "7",
+      "n": 7391
+    },
+    {
+      "offresrecues": "70",
+      "n": 60
+    },
+    {
+      "offresrecues": "70000",
+      "n": 1
+    },
+    {
+      "offresrecues": "71",
+      "n": 3
+    },
+    {
+      "offresrecues": "72",
+      "n": 196
+    },
+    {
+      "offresrecues": "73",
+      "n": 1
+    },
+    {
+      "offresrecues": "74",
+      "n": 23
+    },
+    {
+      "offresrecues": "744168",
+      "n": 1
+    },
+    {
+      "offresrecues": "75",
+      "n": 34
+    },
+    {
+      "offresrecues": "76",
+      "n": 26
+    },
+    {
+      "offresrecues": "77",
+      "n": 39
+    },
+    {
+      "offresrecues": "78",
+      "n": 17
+    },
+    {
+      "offresrecues": "79",
+      "n": 59
+    },
+    {
+      "offresrecues": "8",
+      "n": 5106
+    },
+    {
+      "offresrecues": "80",
+      "n": 40
+    },
+    {
+      "offresrecues": "81",
+      "n": 15
+    },
+    {
+      "offresrecues": "82",
+      "n": 1
+    },
+    {
+      "offresrecues": "83",
+      "n": 11
+    },
+    {
+      "offresrecues": "84",
+      "n": 16
+    },
+    {
+      "offresrecues": "87",
+      "n": 17
+    },
+    {
+      "offresrecues": "89",
+      "n": 12
+    },
+    {
+      "offresrecues": "9",
+      "n": 3719
+    },
+    {
+      "offresrecues": "90",
+      "n": 466
+    },
+    {
+      "offresrecues": "91",
+      "n": 17
+    },
+    {
+      "offresrecues": "92",
+      "n": 20
+    },
+    {
+      "offresrecues": "93",
+      "n": 18
+    },
+    {
+      "offresrecues": "94",
+      "n": 6
+    },
+    {
+      "offresrecues": "96",
+      "n": 38
+    },
+    {
+      "offresrecues": "97",
+      "n": 23
+    },
+    {
+      "offresrecues": "99",
+      "n": 3
+    },
+    {
+      "offresrecues": "MQ NC",
+      "n": 33364
+    }
+  ]
+}
