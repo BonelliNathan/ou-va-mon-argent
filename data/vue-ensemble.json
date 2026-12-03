@@ -2854,6 +2854,34 @@
           "sejours": 1409341
         }
       ]
+    },
+    "ghs_tarifs": {
+      "titre": "Tarifs GHS ATIH (secteur public)",
+      "fiabilite": "vérifié",
+      "annee": 2026,
+      "source": "ATIH — archive CSV ghs_web (arrêté tarifaire)",
+      "url": "https://www.atih.sante.fr/sites/default/files/content/documents/2026%20-%20ghs_web_20260101.zip",
+      "n_ghs_2026": 3708,
+      "median_eur_2026": 3109.78,
+      "mean_eur_2026": 5595.76,
+      "min_eur_2026": 97.18,
+      "max_eur_2026": 105812.99,
+      "p10_eur_2026": 434.75,
+      "p90_eur_2026": 13131.38,
+      "median_eur_2025": 3074.77,
+      "dearest": {
+        "ghs": "7860",
+        "ghm": "22Z024",
+        "libelle": "Brûlures étendues, niveau 4",
+        "tarif_eur": 105812.99
+      },
+      "cheapest": {
+        "ghs": "9633",
+        "ghm": "28Z25Z",
+        "libelle": "Autres techniques d'irradiation externe, en séances",
+        "tarif_eur": 97.18
+      },
+      "note": "Tarif national € / GHS (ex-DG). Activity ScanSanté (séjours) ≠ masse € ; jointure séjour×tarif non réalisée (coefficients géographiques, EXB/EXH, etc.)."
     }
   },
   "depenses_fiscales": {
@@ -3205,5 +3233,50 @@
         "md": 88.2
       }
     ]
+  },
+  "contraste_urbain_rural": {
+    "titre": "Nantes vs Noth (Creuse) — même grille OFGL",
+    "fiabilite": "vérifié",
+    "annee": 2024,
+    "source": "OFGL comptes individuels des communes",
+    "story": "Même grille OFGL 2024 : Nantes (328 144 hab) vs Noth en Creuse (501 hab). Personnel/hab proche (716 vs 569 €) alors que la masse personnel est ×823. Les achats/hab sont plus élevés à Noth (435 €) qu'à Nantes (310 €) — effet d'échelle / externalisation relative.",
+    "urbain": {
+      "nom": "Nantes",
+      "dep": "44",
+      "population": 328144,
+      "frais_personnel_m": 234.8,
+      "frais_personnel_eur_hab": 716.0,
+      "dep_fonctionnement_m": 452.5,
+      "dep_fonctionnement_eur_hab": 1379.0,
+      "achats_m": 101.7,
+      "achats_eur_hab": 310.0,
+      "perso_share_fonct": 51.9,
+      "achats_share_fonct": 22.5,
+      "dette_m": 322.3,
+      "dgf_m": 69.9,
+      "impots_locaux_m": 329.1
+    },
+    "rural": {
+      "nom": "Noth",
+      "dep": "23",
+      "population": 501,
+      "frais_personnel_k": 285.2,
+      "frais_personnel_eur_hab": 569,
+      "dep_fonctionnement_k": 567.8,
+      "dep_fonctionnement_eur_hab": 1133,
+      "achats_k": 217.7,
+      "achats_eur_hab": 435,
+      "perso_share_fonct": 50.2,
+      "achats_share_fonct": 38.3
+    },
+    "contrastes": {
+      "ratio_pop": 655.0,
+      "ratio_personnel_masse": 823.3,
+      "ratio_personnel_eur_hab": 1.26,
+      "ratio_achats_masse": 467.3,
+      "achats_eur_hab_urbain": 310.0,
+      "achats_eur_hab_rural": 435
+    },
+    "note": "Storytelling sample pour HTML ; pas une moyenne nationale."
   }
 }

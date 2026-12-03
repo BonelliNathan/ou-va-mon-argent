@@ -39,6 +39,7 @@ Ne pas exposer sur Internet. Sert `data/**/*.json` en lecture seule.
 | `operateurs` | PAP opérateurs | subventions | LO | OK |
 | `megalis` | data.gouv Mégalis DECP | meta + JSON annuels | LO | OK |
 | `nantes_marches` | data.nantesmetropole.fr | counts marchés | LO | OK |
+| `ghs` | ATIH campagne MCO/HAD | ZIP CSV ghs_pub | arrêté | OK |
 | `ameli` | Open Damir meta | resources list | LO | OK |
 | `loire_atlantique` | OFGL+Nantes (44) | live check | LO | OK |
 | `cic` | data.economie.gouv.fr CIC 2025 | ~35k communes | LO | OK (échantillon) |

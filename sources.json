@@ -2845,6 +2845,24 @@
       "verifie_le": "2026-12-03",
       "nature": "activité",
       "scope": "21,2 M séjours nationaux 2025 (pas des €)."
+    },
+    {
+      "id": "atih-ghs-tarifs",
+      "name": "ATIH — tarifs GHS/GHT (archives CSV campagne MCO/HAD)",
+      "url": "https://www.atih.sante.fr/campagnes-de-financement/campagne-de-financement-des-etablissements-mco-et-had-2026",
+      "categories": [
+        "sante"
+      ],
+      "api": false,
+      "format": "ZIP CSV (ghs_pub.csv)",
+      "verified": true,
+      "fiabilite": "vérifié",
+      "test": "curl 200 sur ghs_web_20260101.zip (3 déc. 2026) ; 3708 GHS ; médiane GHS-PRI 3109,78 €",
+      "figure": "Tarif unitaire national ex-DG ; médiane ~3,1 k€ (2026). Max exemple : brûlures étendues niv.4 ~105,8 k€.",
+      "licence": "Arrêté tarifaire / ATIH",
+      "feeds": "data/sante/ghs/",
+      "verifie_le": "2026-12-03",
+      "note": "logiciels.atih.sante.fr/tarifs-mco-et-had → 403 ; miroir campagne atih.sante.fr OK. Activité ScanSanté ≠ €."
     }
   ],
   "china": {

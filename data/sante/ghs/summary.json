@@ -1,0 +1,159 @@
+{
+  "extracted_at": "2026-12-03T11:54:19.807353+00:00",
+  "years": [
+    {
+      "year": 2025,
+      "effet": "2025-03-01",
+      "source_zip": "ghs_web_20250301.zip",
+      "source_url": "https://www.atih.sante.fr/sites/default/files/content/documents/2025%20-%20ghs_web_20250301_1.zip",
+      "csv_in_zip": "ghs_pub.csv",
+      "secteur": "public ex-DG",
+      "n_ghs": 3698,
+      "tarif_col": "GHS-PRI",
+      "min_eur": 97.18,
+      "max_eur": 103519.2,
+      "median_eur": 3074.7749999999996,
+      "mean_eur": 5560.48,
+      "p10_eur": 434.5,
+      "p90_eur": 13041.3,
+      "cheapest3": [
+        {
+          "ghs": "9633",
+          "ghm": "28Z25Z",
+          "libelle": "Autres techniques d'irradiation externe, en séances",
+          "tarif_eur": 97.18
+        },
+        {
+          "ghs": "5724",
+          "ghm": "15M06A",
+          "libelle": "Nouveau-nés de 2400g et âge gestationnel de 38 SA et assimilés (groupe nouveau-nés 2), sans problème significatif",
+          "tarif_eur": 99.51
+        },
+        {
+          "ghs": "5730",
+          "ghm": "15M12A",
+          "libelle": "Nouveau-nés de 1300g et âge gestationnel de 32 SA et assimilés (groupe nouveau-nés 8), sans problème significatif",
+          "tarif_eur": 136.8
+        }
+      ],
+      "dearest3": [
+        {
+          "ghs": "7860",
+          "ghm": "22Z024",
+          "libelle": "Brûlures étendues, niveau 4",
+          "tarif_eur": 103519.2
+        },
+        {
+          "ghs": "8937",
+          "ghm": "27C054",
+          "libelle": "Transplantations cardiaques, niveau 4",
+          "tarif_eur": 90034.4
+        },
+        {
+          "ghs": "8929",
+          "ghm": "27C074",
+          "libelle": "Autres transplantations, niveau 4",
+          "tarif_eur": 89666.42
+        }
+      ],
+      "samples_mid": [
+        {
+          "ghs": "22",
+          "ghm": "01C031",
+          "libelle": "Craniotomies pour traumatisme, âge supérieur à 17 ans, niveau 1",
+          "tarif_eur": 4202.1
+        },
+        {
+          "ghs": "23",
+          "ghm": "01C032",
+          "libelle": "Craniotomies pour traumatisme, âge supérieur à 17 ans, niveau 2",
+          "tarif_eur": 7461.38
+        },
+        {
+          "ghs": "24",
+          "ghm": "01C033",
+          "libelle": "Craniotomies pour traumatisme, âge supérieur à 17 ans, niveau 3",
+          "tarif_eur": 13463.87
+        }
+      ],
+      "note": "Tarifs nationaux GHS (arrêté). Pas de jointure volume ScanSanté × tarif ici → pas de masse € nationale MCO dérivée."
+    },
+    {
+      "year": 2026,
+      "effet": "2026-01-01",
+      "source_zip": "ghs_web_20260101.zip",
+      "source_url": "https://www.atih.sante.fr/sites/default/files/content/documents/2026%20-%20ghs_web_20260101.zip",
+      "csv_in_zip": "ghs_pub.csv",
+      "secteur": "public ex-DG",
+      "n_ghs": 3708,
+      "tarif_col": "GHS-PRI",
+      "min_eur": 97.18,
+      "max_eur": 105812.99,
+      "median_eur": 3109.775,
+      "mean_eur": 5595.76,
+      "p10_eur": 434.75,
+      "p90_eur": 13131.38,
+      "cheapest3": [
+        {
+          "ghs": "9633",
+          "ghm": "28Z25Z",
+          "libelle": "Autres techniques d'irradiation externe, en séances",
+          "tarif_eur": 97.18
+        },
+        {
+          "ghs": "5724",
+          "ghm": "15M06A",
+          "libelle": "Nouveau-nés de 2400g et âge gestationnel de 38 SA et assimilés (groupe nouveau-nés 2), sans problème significatif",
+          "tarif_eur": 99.51
+        },
+        {
+          "ghs": "5730",
+          "ghm": "15M12A",
+          "libelle": "Nouveau-nés de 1300g et âge gestationnel de 32 SA et assimilés (groupe nouveau-nés 8), sans problème significatif",
+          "tarif_eur": 136.8
+        }
+      ],
+      "dearest3": [
+        {
+          "ghs": "7860",
+          "ghm": "22Z024",
+          "libelle": "Brûlures étendues, niveau 4",
+          "tarif_eur": 105812.99
+        },
+        {
+          "ghs": "8933",
+          "ghm": "27C044",
+          "libelle": "Transplantations pulmonaires, niveau 4",
+          "tarif_eur": 92108.79
+        },
+        {
+          "ghs": "8937",
+          "ghm": "27C054",
+          "libelle": "Transplantations cardiaques, niveau 4",
+          "tarif_eur": 91523.35
+        }
+      ],
+      "samples_mid": [
+        {
+          "ghs": "22",
+          "ghm": "01C031",
+          "libelle": "Craniotomies pour traumatisme, âge supérieur à 17 ans, niveau 1",
+          "tarif_eur": 4203.57
+        },
+        {
+          "ghs": "23",
+          "ghm": "01C032",
+          "libelle": "Craniotomies pour traumatisme, âge supérieur à 17 ans, niveau 2",
+          "tarif_eur": 7463.99
+        },
+        {
+          "ghs": "24",
+          "ghm": "01C033",
+          "libelle": "Craniotomies pour traumatisme, âge supérieur à 17 ans, niveau 3",
+          "tarif_eur": 13468.58
+        }
+      ],
+      "note": "Tarifs nationaux GHS (arrêté). Pas de jointure volume ScanSanté × tarif ici → pas de masse € nationale MCO dérivée."
+    }
+  ]
+}

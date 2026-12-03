@@ -2005,3 +2005,11 @@ Total sources.json : **102** (+5). Ids : ofgl-communes-44, nantes-marches-2022-2
 ### Art.37
 - + Grenoble-Alpes Métropole → **26** employeurs.
 
+
+
+## Ajout clôture 2h (3 déc. 2026)
+
+- **ATIH GHS** : archives `2025 - ghs_web_20250301_1.zip` / `2026 - ghs_web_20260101.zip` téléchargées depuis les pages campagne ATIH (pas logiciels.atih 403). Extract local `data/sante/ghs/`. Médiane GHS-PRI public 2026 ≈ **3 110 €** (n=3708).
+- **Storytelling** : Nantes vs Noth (Creuse) OFGL 2024 — onglet HTML `Nantes vs Noth`.
+- Feuille de route restante : `docs/feuille-de-route-restante.md`.
+- Connecteurs KO inchangés : ugap (TLS), oecp (403).

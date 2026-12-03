@@ -375,3 +375,19 @@ Journal tenu pendant le travail, heure de Paris (Europe/Paris). Chaque entrée f
 **Preuve / source :** commits 8a256c2…8548467 ; sources 113 ; digues 47+.
 **Risque restant :** Pass 7 = échantillon Damir 1 mois + tarifs GHS ATIH + art.37 ministères (MEN/Intérieur).
 
+
+## [06:53] Pass 6 fin — 30 min finales (07:23 Bogotá)
+
+**Décision prise :** Priorité exclusive : (1) miroirs ATIH/GHS €, (2) paire narrative Nantes vs commune Creuse OFGL, (3) `docs/feuille-de-route-restante.md`, QA HTML, commit, rapport clôture 2h.
+**Pourquoi pas l'inverse :** Pas de nouveau département ni Damir Go.
+**Preuve / source :** brief final Nathan.
+**Risque restant :** Tarifs GHS souvent derrière 403 ATIH.
+
+
+## [06:55] Clôture 2h — GHS € + contraste + feuille de route
+
+**Décision prise :** (1) Miroir ATIH campagne (pas logiciels.atih) → zip GHS 2025/2026 OK, extract `GHS-PRI`. (2) Paire Nantes/Noth OFGL dans HTML. (3) `docs/feuille-de-route-restante.md` béton/CADA/backend. Pas de push.
+**Pourquoi pas l'inverse :** Jointure séjour×tarif = méthodo backend ; Damir trop lourd pour 30 min.
+**Preuve / source :** curl 200 sur URLs campagne ; médiane 2026 3109,78 € ; ratio pop Nantes/Noth ×655.
+**Risque restant :** Masse hospitalière € non dérivée ; templates `tools/index.template.*` désynchronisés de `index.html`.
+
