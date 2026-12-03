@@ -1,0 +1,38 @@
+{
+  "meta": {
+    "methode": "Lecture manuelle (outil WebFetch) de PDF publics du portail open data Mégalis Bretagne (data.megalis.bretagne.bzh). La box ne peut pas joindre cet hôte (erreur TLS « unexpected eof » : pas de contournement) ; les valeurs ci-dessous sont recopiées du texte des PDF. Aucun compte, aucun captcha.",
+    "lu_le": "2026-12-03",
+    "fiabilite": "vérifié (recopié du PDF source), non automatisé",
+    "licence": "Données publiques des collectivités (portail open data Mégalis)"
+  },
+  "releves": [
+    {"id": "stcarreuc-2026-chaise-papeterie-arvor", "acheteur": "Commune de Saint-Carreuc (22)", "date_acte": "2026-09-15",
+     "acte": "Délibération DCM2026/063 « Devis matériels et achats divers école »", "categorie": "chaise",
+     "description": "Chaise maternelle, coloris hêtre/jaune (lot de 10)", "fournisseur": "Papeterie d'Arvor", "retenu": true,
+     "prix_ht": 60.83, "prix_ttc_total_lot": 729.96, "quantite": 10, "type_prix": "devis d'achat (hors accord-cadre)",
+     "livraison": "non précisée", "eco_contribution": "non précisée",
+     "source_url": "https://data.megalis.bretagne.bzh/OpenData/212202816/Deliberation/2026/1195740/0a4867cf7dfb7f72e10ee4ce2f0c5caaf44cecf72f18854c21453374cf00fa7c.pdf",
+     "note": "Offre retenue (608,30 € HT les 10) alors que l'offre Majuscule était moins chère ; motif non indiqué dans la délibération."},
+    {"id": "stcarreuc-2026-chaise-majuscule", "acheteur": "Commune de Saint-Carreuc (22)", "date_acte": "2026-09-15",
+     "acte": "Délibération DCM2026/063 « Devis matériels et achats divers école »", "categorie": "chaise",
+     "description": "Chaise maternelle, coloris hêtre/jaune (lot de 10)", "fournisseur": "Majuscule", "retenu": false,
+     "prix_ht": 57.45, "prix_ttc_total_lot": 689.40, "quantite": 10, "type_prix": "devis d'achat (hors accord-cadre)",
+     "livraison": "non précisée", "eco_contribution": "non précisée",
+     "source_url": "https://data.megalis.bretagne.bzh/OpenData/212202816/Deliberation/2026/1195740/0a4867cf7dfb7f72e10ee4ce2f0c5caaf44cecf72f18854c21453374cf00fa7c.pdf",
+     "note": "Offre non retenue."}
+  ],
+  "paniers": [
+    {"id": "luitre-2026-12tables-30chaises", "acheteur": "Commune de Luitré-Dompierre (35)", "date_acte": "2026-07-02",
+     "acte": "Délibération 2026/071 « Pôle administratif – devis mobilier salle des mariages / conseil municipal »",
+     "panier": "12 tables pliantes (1,40 m × 60-70 cm, chants antichoc) + 30 chaises empilables à dossier résille, livraison et montage compris",
+     "offres_total_ht": {"LACOSTE": 6634.08, "MANUTAN": 6121.56, "MENON BURO": 5251.80, "OUEST BUREAU": 8274.30}, "retenu": "MENON BURO",
+     "note": "Aucun prix unitaire publié : seulement le total par fournisseur. Menon Buro retenu (plateaux de 25 mm, les autres 19 mm).",
+     "source_url": "https://data.megalis.bretagne.bzh/OpenData/200084002/Deliberation/2026/1162879/03e9eb5a31017a58e89352af6c4b68de3314c18717f759fb78a853a4faadc8a8.pdf"}
+  ],
+  "sans_prix_unitaire_lus": [
+    {"acheteur": "Commune de Lennon (29)", "acte": "DCM20260901, mobilier médiathèque", "constat": "totaux par lot seulement (DPC 16 515,88 € HT ; Paillard 8 716,38 € HT)"},
+    {"acheteur": "Ville de Niort", "acte": "délibération du conseil municipal du 09/05/2022, accord-cadre mobilier de bureau", "constat": "plafonds par lot seulement"},
+    {"acheteur": "Ville de Montmorency", "acte": "avenants 23ED16 et 24ED16 (février 2026)", "constat": "décisions de 2 pages scannées, sans bordereau annexé"},
+    {"acheteur": "Ville de Montélimar", "acte": "décision 2023.04.27 D", "constat": "BPU complémentaire visible seulement via un agrégateur tiers (Pappers, CGU illisibles : accès refusé) ; non repris"}
+  ]
+}
