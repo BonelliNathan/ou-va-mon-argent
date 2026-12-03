@@ -10,6 +10,7 @@ import json, time, urllib.parse
 from pathlib import Path
 from .base import Report, http_get_json, write_json, stamp_dir, RAW, NORM, ROOT, now_iso
 from .registry import register
+from . import sirene_bulk
 
 BASE = "https://recherche-entreprises.api.gouv.fr/search"
 
@@ -29,7 +30,12 @@ def fetch(since: str | None = None) -> Report:
         prev = {}
         if since and prev_path.exists():  # --since : incrémental, on ne ré-interroge pas les SIRET déjà résolus
             prev = {x["siret"]: x for x in json.loads(prev_path.read_text(encoding="utf-8")).get("results", []) if x.get("ok")}
+        bulk = sirene_bulk.names(sirets)  # voie en masse (Parquet local) : hors quota API
         for s in sirets:
+            b = bulk.get(s[:9])
+            if b and s not in prev:
+                out.append({"siret": s, "siren": s[:9], "nom": b["nom"], "tranche_effectif": b["eff"], "nature_juridique": b["cj"], "ok": True, "via": "sirene_bulk"})
+                continue
             if s in prev:
                 out.append(prev[s])
                 continue
@@ -47,7 +53,7 @@ def fetch(since: str | None = None) -> Report:
                 })
             except Exception as e:
                 out.append({"siret": s, "siren": siren, "ok": False, "error": str(e)})
-            time.sleep(1.1)
+            
         p = write_json(day / "titulaires_resolus.json", {"fetched_at": now_iso(), "results": out})
         write_json(NORM / "marches" / "titulaires_sirene.json", {"meta": {"source": "API Recherche d'entreprises", "url": BASE,
                     "fetched_at": now_iso(), "fiabilite": "partiel", "note": "RBE (bénéficiaires effectifs) non ouvert librement."}, "results": out})

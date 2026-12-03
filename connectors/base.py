@@ -247,3 +247,20 @@ def stamp_dir(base: Path, source: str) -> Path:
     p = base / source / day
     p.mkdir(parents=True, exist_ok=True)
     return p
+
+
+def wayback_snapshot(url: str, timestamp: str = "2025") -> Optional[dict]:
+    """Instantané Internet Archive le plus proche (API publique, sans clé). None si aucun."""
+    d = http_get_json("https://archive.org/wayback/available?" + urllib.parse.urlencode({"url": url, "timestamp": timestamp}),
+                      timeout=45, retries=2, cache_ttl=86400)
+    return (d.get("archived_snapshots") or {}).get("closest")
+
+
+def wayback_get(url: str, timestamp: str = "2025", **kw) -> tuple[bytes, str]:
+    """Contenu archivé (id_ = octets d'origine, sans bandeau Wayback). Retourne (octets, url_instantané)."""
+    snap = wayback_snapshot(url, timestamp)
+    if not snap or not snap.get("available"):
+        raise urllib.error.URLError(f"aucun instantané Wayback pour {url}")
+    ts = snap["timestamp"]
+    snap_url = f"https://web.archive.org/web/{ts}id_/{url}"
+    return http_get(snap_url, cache_ttl=30 * 86400, **kw), snap["url"]
