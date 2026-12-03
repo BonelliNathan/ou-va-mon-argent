@@ -359,3 +359,11 @@ Journal tenu pendant le travail, heure de Paris (Europe/Paris). Chaque entrée f
 **Preuve / source :** data/sante/atih_mco_hospitalisations.csv ; scansante/opendata.
 **Risque restant :** Tarifs GHS ATIH téléchargeables séparément — croisement séjour×tarif = Pass 7.
 
+
+## [06:52] Pass 6 — Ameli/ATIH bornés, fenêtre 2h quasi bouclée
+
+**Décision prise :** ATIH MCO national 2025 = **21,2 M séjours** / 74,5 M journées (filtre Tous×5). Connector `ameli` = meta Damir. Medic'AM listé, dump lourd non ingéré.
+**Pourquoi pas l'inverse :** Avaler Damir/Medic mensuels (Go) sans pipeline d'agrégat = bruit.
+**Preuve / source :** vue_sante.atih_mco ; connectors/ameli.py.
+**Risque restant :** ~30 min restent avant 07:23 Bogotá — trous ATIH€ (tarifs GHS×séjours) et Damir échantillon mensuel reportés.
+

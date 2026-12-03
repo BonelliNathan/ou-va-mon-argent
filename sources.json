@@ -2830,6 +2830,21 @@
       "verifie_le": "2026-12-03",
       "nature": "subventions",
       "scope": "SCSP+SCI+transferts ; 431 opérateurs liste 2026."
+    },
+    {
+      "id": "atih-mco-hospit",
+      "name": "ATIH — MCO Hospitalisations 5 ans",
+      "categories": [
+        "sante"
+      ],
+      "url": "https://www.data.gouv.fr/datasets/mco-hospitalisations-en-france-pour-les-5-dernieres-annees",
+      "api": true,
+      "verified": true,
+      "fiabilite": "vérifié",
+      "annee": "2025",
+      "verifie_le": "2026-12-03",
+      "nature": "activité",
+      "scope": "21,2 M séjours nationaux 2025 (pas des €)."
     }
   ],
   "china": {
