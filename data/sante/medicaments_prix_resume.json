@@ -1,0 +1,123 @@
+{
+  "meta": {
+    "source": "BDPM",
+    "fetched_at": "2026-12-03T09:40:20-05:00",
+    "fiabilite": "vérifié"
+  },
+  "n_presentations_avec_prix": 13709,
+  "prix_median_eur": 8.76,
+  "n_plus_de_1000_eur": 514,
+  "n_plus_de_10000_eur": 55,
+  "top10": [
+    {
+      "cip13": "3400930260494",
+      "cis": "66887122",
+      "medicament": "AMVUTTRA 25 mg, solution injectable en seringue préremplie",
+      "presentation": "1 seringue(s) préremplie(s) en verre de 0,5 ml avec protège-aiguille",
+      "commercialisation": "Déclaration de commercialisation",
+      "taux_remboursement": "65%",
+      "prix_eur": 66596.25,
+      "prix_avec_honoraires_eur": 66597.27,
+      "honoraires_eur": 1.02
+    },
+    {
+      "cip13": "3400930150948",
+      "cis": "69994784",
+      "medicament": "MYALEPTA 11,3 mg, poudre pour solution injectable",
+      "presentation": "30 flacons en verre de 5 mL",
+      "commercialisation": "Déclaration de commercialisation",
+      "taux_remboursement": "100%",
+      "prix_eur": 50642.4,
+      "prix_avec_honoraires_eur": 50643.42,
+      "honoraires_eur": 1.02
+    },
+    {
+      "cip13": "3400930217443",
+      "cis": "66316458",
+      "medicament": "OXLUMO 94,5 mg/0,5mL, solution injectable",
+      "presentation": "1 flacon(s) en verre de 0,5 ml",
+      "commercialisation": "Déclaration de commercialisation",
+      "taux_remboursement": "65%",
+      "prix_eur": 46930.69,
+      "prix_avec_honoraires_eur": 46931.71,
+      "honoraires_eur": 1.02
+    },
+    {
+      "cip13": "3400930031162",
+      "cis": "69258437",
+      "medicament": "STRENSIQ 100 mg/ml, solution injectable",
+      "presentation": "12 flacon(s) en verre de 0,8 ml",
+      "commercialisation": "Déclaration de commercialisation",
+      "taux_remboursement": "65%",
+      "prix_eur": 39339.93,
+      "prix_avec_honoraires_eur": 39340.95,
+      "honoraires_eur": 1.02
+    },
+    {
+      "cip13": "3400930216316",
+      "cis": "68318874",
+      "medicament": "GIVLAARI 189 mg/mL, solution injectable",
+      "presentation": "1 flacon(s) en verre de 1 mL",
+      "commercialisation": "Déclaration de commercialisation",
+      "taux_remboursement": "65%",
+      "prix_eur": 36103.89,
+      "prix_avec_honoraires_eur": 36104.91,
+      "honoraires_eur": 1.02
+    },
+    {
+      "cip13": "3400930294628",
+      "cis": "62501139",
+      "medicament": "FABHALTA 200 mg, gélule",
+      "presentation": "plaquette(s) PVC polyéthylène PVDC aluminium de 56 gélule(s)",
+      "commercialisation": "Déclaration de commercialisation",
+      "taux_remboursement": "65 %",
+      "prix_eur": 26097.1,
+      "prix_avec_honoraires_eur": 26098.1,
+      "honoraires_eur": 1.02
+    },
+    {
+      "cip13": "3400930243671",
+      "cis": "67568483",
+      "medicament": "ASPAVELI 1080 mg, solution pour perfusion",
+      "presentation": "8 flacon(s) en verre de 20 ml",
+      "commercialisation": "Déclaration de commercialisation",
+      "taux_remboursement": "65%",
+      "prix_eur": 25501.46,
+      "prix_avec_honoraires_eur": 25502.48,
+      "honoraires_eur": 1.02
+    },
+    {
+      "cip13": "3400930162781",
+      "cis": "67974594",
+      "medicament": "MYALEPTA 5,8 mg, poudre pour solution injectable",
+      "presentation": "30 flacons en verre de 3 mL",
+      "commercialisation": "Déclaration de commercialisation",
+      "taux_remboursement": "100%",
+      "prix_eur": 25387.96,
+      "prix_avec_honoraires_eur": 25388.98,
+      "honoraires_eur": 1.02
+    },
+    {
+      "cip13": "3400930264959",
+      "cis": "61952616",
+      "medicament": "LIVMARLI 9,5 mg/mL, solution buvable",
+      "presentation": "1 flacon(s) polytéréphtalate (PET) jaune(brun) avec fermeture de sécurité enfant de 30 mL + 1 seringue pour administration orale de 0,5 mL + 1 seringue pour adm",
+      "commercialisation": "Déclaration de commercialisation",
+      "taux_remboursement": "65%",
+      "prix_eur": 24456.38,
+      "prix_avec_honoraires_eur": 24457.4,
+      "honoraires_eur": 1.02
+    },
+    {
+      "cip13": "3400930326886",
+      "cis": "61673367",
+      "medicament": "EZMEKLY 2 mg, gélules",
+      "presentation": "1 flacon(s) polyéthylène haute densité (PEHD) avec fermeture de sécurité enfant de 84 gélule(s)",
+      "commercialisation": "Déclaration de commercialisation",
+      "taux_remboursement": "65 %",
+      "prix_eur": 21517.3,
+      "prix_avec_honoraires_eur": 21518.3,
+      "honoraires_eur": 1.02
+    }
+  ]
+}
