@@ -36,10 +36,17 @@
 - **H-R2 (marché de niche)** : logiciels (CPV 48 : 95 % d'offre unique), informatique (30 : 96 %), matériel médical (33 : 61 %) : l'ECA et l'étude TED de la Cour & Lykke (CBS) classent la santé et les consommables médicaux parmi les secteurs les plus exposés. Effet réel mais **ne suffit pas** à expliquer 72 %.
 - **H-R3 (concentration)** : 5 titulaires = 37 % des offres uniques (253 titulaires au total) → concentration modérée, cohérente avec des accords-cadres mono-attributaires.
 
+## 2bis. Test de l'indicateur robuste (marchés ≥ 40 000 €, hors sans-concurrence, hors « subséquent »)
+Connecteur `decp_offre_unique_robuste` (`data/marches/decp_offre_unique_robuste_2025.json`) — 166 571 marchés retenus, taux national **19,7 %** :
+- **Marseille : 70,3 % → 19,9 % (206 marchés)** : H-M1 **confirmée** — dès qu'on retire les micro-achats et les marchés sans concurrence, Marseille est au niveau national (19,7 %). Le chiffre de 70 % décrit une pratique de micro-achats, pas un déficit de concurrence sur les gros marchés.
+- **Resah : 72,4 % → 64,2 % (1 659 marchés)** : H-R1 **seulement partiellement confirmée** : le filtre « subséquent » ne capte pas les lignes de Resah (leurs objets ne portent pas ce mot). L'écart avec les 2-3 offres de l'avis d'attribution reste à expliquer ligne à ligne (rapprochement par `idaccordcadre`).
+- Paris pour comparaison : 26,9 % → 15,6 %.
+- Acheteurs à 100 % même après filtre (Versailles 81/81, Petit-Bourg 62/62…) : cohérent avec une **valeur par défaut « 1 »** dans le logiciel de saisie ; *hypothèse non démontrée*.
+
 ## 3. Conséquence pour le site
 Ne pas présenter le taux d'offre unique d'une **centrale d'achat** (Resah, UGAP…) comme un indicateur de concurrence : il faut le calculer **au niveau de la consultation** (avis d'attribution) et non des marchés subséquents. Pour les communes, le taux est surtout un indicateur de **micro-achats**. Un indicateur plus robuste : taux d'offre unique sur les marchés **≥ 40 000 € hors marchés subséquents et hors SPMC**.
 
 ## 4. Ce qui reste à faire
-1. Calculer ce taux robuste pour tous les acheteurs (filtre montant ≥ 40 k€, exclusion des objets « subséquent » et des lignes d'une centrale d'achat).
+1. ~~Calculer ce taux robuste pour tous les acheteurs~~ : fait (1 981 acheteurs ≥ 20 marchés) ; reste à exclure explicitement les centrales d'achat.
 2. Rapprocher DECP ↔ TED sur les avis eForms (nombre d'offres par lot) : voir `data/marches/ted_offres_fra_2025.json`.
 3. CADA : justificatifs des 257 marchés sans mise en concurrence de Marseille 2025.
