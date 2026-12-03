@@ -10,3 +10,4 @@ data/raw/decp/decp-20*.json
 # Cache HTTP des connecteurs et état des runs (locaux)
 data/raw/_http_cache/
 data/raw/_state.json
+data/raw/_pdf_cache/
