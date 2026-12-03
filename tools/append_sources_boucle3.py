@@ -19,6 +19,13 @@ def S(**kw):
 
 
 NEW = [
+    S(id="velizy-bpu-delib", name="Ville de Vélizy-Villacoublay — délibérations avec BPU révisé (mobilier, marché 2020-38)", categories=["achats"],
+      url="https://www.velizy-villacoublay.fr/uploads/media/default/0001/17/f271b6b2ef105306c70b7f4f61c34fafd61ecff4.pdf",
+      scope="3 délibérations (2023-02-15/39 et /40, 2024-02-07/10) annexant les prix unitaires HT révisés : chaise 24,50 € (2021) → 31,52 € (2024), +28,66 %. Pilote de scraping `bpu_pilote`.",
+      api=False, format="PDF public", test="200 ; robots.txt sans restriction ; 25 lignes de prix extraites, cohérence testée.",
+      figure="Chaise 24,50 → 30,16 → 31,52 € HT (+28,7 %) ; chaise de restauration 41,53 → 47,73 €.", feeds="data/prix_unitaires/bpu_mobilier_velizy.json",
+      licence="Mentions légales : usage personnel/associatif/professionnel, source citée, pas de diffusion commerciale", fiabilite="vérifié (lu dans le PDF)",
+      scope_limits="une commune, un titulaire ; prix de bordereau, pas prix payés"),
     S(id="boamp-ods", name="BOAMP — avis de résultat MAPA et FNS (API ODS, /exports)", categories=["achats"], url="https://boamp-datadila.opendatasoft.com/explore/dataset/boamp/",
       scope="Avis de résultat sous les seuils européens (2025 : 9 391). Nombre d'offres : MAPA (champ structuré) et FNS (texte libre, 33 % des avis). Connecteur `boamp_offres`.",
       format="JSON (ODS v2.1, export)", test="200. Offre unique 2025 : 16,8 % (6 064 lots avec nombre d'offres).", feeds="data/marches/boamp_offres_2025.json",

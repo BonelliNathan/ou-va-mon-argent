@@ -71,6 +71,7 @@ CHECKS: dict[str, tuple[str, Callable[[bytes], str | None], bool]] = {
     "sirene_bulk": ("https://www.data.gouv.fr/api/1/datasets/base-sirene-des-entreprises-et-de-leurs-etablissements-siren-siret/", _json_has("resources"), True),
     "decp_offre_unique_robuste": (f"{ODS_DEC}/decp-2022-marches-valides/records?limit=1&select=acheteur_id,offresrecues,montant,procedure,objet&where=offresrecues%3D%271%27", _json_has("results"), True),
     "boamp_offres": ("https://boamp-datadila.opendatasoft.com/api/explore/v2.1/catalog/datasets/boamp/records?limit=1&select=idweb,famille&where=famille%3D%27MAPA%27", _json_has("results"), True),
+    "bpu_pilote": ("https://www.velizy-villacoublay.fr/robots.txt", _min_bytes(20), True),
     "ted_offres": ("POST:https://api.ted.europa.eu/v3/notices/search", _json_has("notices", "totalNoticeCount"), True),
     # Sources historiquement KO : vérifiées pour mémoire, n'échouent pas le check global.
     "ugap": ("https://www.ugap.fr/", _min_bytes(1000), False),

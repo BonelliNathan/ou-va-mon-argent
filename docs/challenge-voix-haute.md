@@ -483,3 +483,20 @@ Journal tenu pendant le travail, heure de Paris (Europe/Paris). Chaque entrée f
 **Décision prise :** indicateur robuste (≥ 40 k€, hors sans-concurrence, hors subséquents) + recoupement TED + avis BOAMP.
 **Preuve :** Marseille 70,3 → 19,9 % (≈ national 19,7 %) : micro-achats des mairies de secteur (médiane 1 208 €, 973 titulaires) ; Resah 72,4 % DECP vs 32,6 % TED ; avis BOAMP de l'accord-cadre APOLLO : 2 offres reçues alors que les lignes DECP des subséquents disent 1. `docs/offre-unique-marseille-resah.md`.
 **Risque restant :** Resah reste à 64 % en robuste (lignes non étiquetées « subséquent ») ; Versailles/Petit-Bourg 100 % = probable valeur par défaut, non démontré ; motifs réels : CADA.
+
+## [10:35–11:00] Boucle 5 — Resah par idaccordcadre, BOAMP, pilote de prix unitaires
+
+**Question : « le 72 % de Resah est-il un artefact des marchés subséquents ? »**
+**Décision prise :** rapprochement ligne à ligne par `idaccordcadre` ; indicateur robuste B (hors lignes avec `idaccordcadre`, centrales d'achat marquées et exclues du classement).
+**Preuve :** Resah 2025 : 96,6 % d'offre unique avec `idaccordcadre` (1 316/1 362) contre 36,0 % sans (325/904) ; 32,7 % en variante B contre 32,6 % dans TED (46 avis). National 19,7 % → 18,8 %.
+**Risque restant :** un subséquent à offre unique peut refléter un vrai manque de concurrence dans l'accord-cadre ; seuls 7 accords-cadres sur 128 sont retrouvés comme lignes DECP.
+
+**Question : « que dit BOAMP sous les seuils européens ? »**
+**Décision prise :** connecteur `boamp_offres` (un `/exports`), MAPA structuré + FNS en texte libre.
+**Preuve :** 9 391 avis 2025, 33 % avec nombre d'offres, offre unique 16,8 % (6 064 lots) ; motifs d'attribution directe cités dans une cinquantaine d'avis seulement.
+**Risque restant :** FNS = regex sur texte libre ; procédure non renseignée ; couverture partielle.
+
+**Question : « des prix unitaires hors médicaments sont-ils accessibles proprement ? »**
+**Décision prise :** scraping encadré (dernier recours) de délibérations publiques annexant le BPU révisé, pas de DCE (BPU vides).
+**Preuve :** Vélizy : chaise 24,50 → 31,52 € HT (+28,66 % en trois ans), tests de cohérence ; Niort : aucun prix unitaire ; Montélimar : extrait non vérifié, écarté.
+**Risque restant :** une commune, un titulaire, prix de bordereau (pas prix payés) ; comparatif multi-acheteurs = CADA.

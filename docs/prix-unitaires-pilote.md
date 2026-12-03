@@ -32,4 +32,4 @@ Contrôles : prix révisé = prix initial × (1 + taux annoncé) à ±0,2 point 
 - Ce sont des **prix de bordereau** (accord-cadre à bons de commande), pas des prix payés : les remises catalogue et les quantités commandées ne sont pas connues.
 - **Une commune, un titulaire par lot** : pas de comparatif entre acheteurs à ce stade. Les deux « Chaise » ne sont pas décrites (hauteur, matière) : ne pas comparer à des chaises d'autres marchés sans la fiche produit.
 - Constat utile : les avenants montrent qu'un prix « fixé » au bordereau a augmenté de 28,7 % en trois ans (clause de sauvegarde déplafonnée, matières premières) — information absente de DECP.
-- Pour un comparatif entre acheteurs : demander les BPU par **CADA** (acte d'engagement du titulaire retenu) ou surveiller d'autres délibérations d'avenant ; la recherche ciblée « avenant BPU + prix unitaires » a donné ici 1 commune exploitable sur ~6 testées.
+- Pour un comparatif entre acheteurs : demander les BPU par **CADA** (acte d'engagement du titulaire retenu) ou surveiller d'autres délibérations d'avenant ; la recherche ciblée « avenant BPU + prix unitaires » a donné ici 1 commune exploitable sur 7 testées.

@@ -2029,6 +2029,7 @@ Connecteurs : `python3 -m connectors check` (tests en direct), `--since AAAA|AAA
 
 | Source | Connecteur | Fiabilité | Chiffre clé |
 |---|---|---|---|
+| [Ville de Vélizy-Villacoublay — délibérations avec BPU révisé (mobilier, marché 2020-38)](https://www.velizy-villacoublay.fr/uploads/media/default/0001/17/f271b6b2ef105306c70b7f4f61c34fafd61ecff4.pdf) | data/prix_unitaires/bpu_mobilier_velizy.json | vérifié (lu dans le PDF) | Chaise 24,50 → 30,16 → 31,52 € HT (+28,7 %) ; chaise de restauration 41,53 → 47,73 €. |
 | [BOAMP — avis de résultat MAPA et FNS (API ODS, /exports)](https://boamp-datadila.opendatasoft.com/explore/dataset/boamp/) | data/marches/boamp_offres_2025.json | vérifié | Avis de résultat sous les seuils européens (2025 : 9 391). Nombre d'offres : MAPA (champ structuré) et FNS (texte libre, 33 % des avis). Connecteur `boamp_offres`. |
 | [TED — API de recherche v3 (avis d'attribution eForms)](https://api.ted.europa.eu/v3/notices/search) | data/marches/ted_offres_fra_2025.json | vérifié | GIP Resah : 32,6 % d'offre unique (46 avis TED) contre 72,4 % dans DECP. |
 | [SIRENE — StockUniteLegale (Parquet, data.gouv.fr)](https://www.data.gouv.fr/datasets/base-sirene-des-entreprises-et-de-leurs-etablissements-siren-siret/) | data/marches/noms_siren_bulk.json | vérifié | Fichier stock mensuel (722 Mo) lu en local avec DuckDB : noms des acheteurs sans appel API. Connecteur `sirene_bulk`. |

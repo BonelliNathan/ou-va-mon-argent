@@ -14,3 +14,4 @@ data/raw/_pdf_cache/
 .venv*
 data/raw/_bulk/
 data/raw/_hourly_calls.json
+data/raw/_scrape_cache/
