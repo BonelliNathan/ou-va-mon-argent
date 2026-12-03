@@ -72,5 +72,10 @@
     "max_workers": 1,
     "max_per_hour": 2000,
     "note": "API Sirene : 30 req/min (clé gratuite via compte portail-api.insee.fr → action Nathan). Requêtes multicritères q=siret:(a OR b …) jusqu'à 1000 valeurs + pagination curseur"
+  },
+  "www.velizy-villacoublay.fr": {
+    "min_interval_s": 3.0,
+    "max_workers": 1,
+    "note": "pilote de scraping (dernier recours) : robots.txt sans restriction, mentions légales : usage personnel/associatif/professionnel, source citée, pas de diffusion commerciale ; débit lent ; cache disque."
   }
 }
