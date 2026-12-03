@@ -1,0 +1,135 @@
+{
+  "meta": {
+    "titre": "OECP — recensement économique de la commande publique, contrats initiaux 2019–2022",
+    "extrait_le": "2026-12-03T10:20:36-05:00",
+    "fiabilite": "vérifié (PDF lu)",
+    "source": "https://www.economie.gouv.fr/files/files/directions_services/daj/marches_publics/oecp/recensement/Chiffres-recensement2022.pdf",
+    "acces": "economie.gouv.fr est derrière un défi Cloudflare (403 pour les scripts) ; PDF récupéré via l'instantané Internet Archive du 04/07/2025 (http://web.archive.org/web/20250704120549/https://www.economie.gouv.fr/files/files/directions_services/daj/marches_publics/oecp/recensement/Chiffres-recensement2022.pdf), sans contournement.",
+    "perimetre": "Contrats ≥ 90 000 € HT obligatoires (recensement) ; montants ≥ 25 000 € HT sauf collectivités ; retraitements statistiques OECP.",
+    "unite": "M€ / nombre"
+  },
+  "contrats_initiaux": {
+    "2019": {
+      "etat_hospitalier": {
+        "n": 27878,
+        "meur": 34170
+      },
+      "collectivites": {
+        "n": 110075,
+        "meur": 38843
+      },
+      "autres": {
+        "n": 32811,
+        "meur": 37803
+      },
+      "total": {
+        "n": 170764,
+        "meur": 110816
+      }
+    },
+    "2020": {
+      "etat_hospitalier": {
+        "n": 24139,
+        "meur": 35276
+      },
+      "collectivites": {
+        "n": 115865,
+        "meur": 41611
+      },
+      "autres": {
+        "n": 29056,
+        "meur": 34512
+      },
+      "total": {
+        "n": 169060,
+        "meur": 111399
+      }
+    },
+    "2021": {
+      "etat_hospitalier": {
+        "n": 20988,
+        "meur": 48673
+      },
+      "collectivites": {
+        "n": 126110,
+        "meur": 47808
+      },
+      "autres": {
+        "n": 38668,
+        "meur": 55312
+      },
+      "total": {
+        "n": 185766,
+        "meur": 151793
+      }
+    },
+    "2022": {
+      "etat_hospitalier": {
+        "n": 17615,
+        "meur": 43160
+      },
+      "collectivites": {
+        "n": 179932,
+        "meur": 66064
+      },
+      "autres": {
+        "n": 38082,
+        "meur": 51043
+      },
+      "total": {
+        "n": 235629,
+        "meur": 160267
+      }
+    }
+  },
+  "part_pme_pct": {
+    "2019": {
+      "nombre": 62.0,
+      "montant": 32.3
+    },
+    "2020": {
+      "nombre": 57.8,
+      "montant": 29.6
+    },
+    "2021": {
+      "nombre": 59.0,
+      "montant": 24.5
+    },
+    "2022": {
+      "nombre": 60.8,
+      "montant": 29.5
+    }
+  },
+  "part_pme_2022_par_acheteur_pct": {
+    "etat_hospitalier": {
+      "nombre": 52,
+      "montant": 20
+    },
+    "collectivites": {
+      "nombre": 65,
+      "montant": 39
+    },
+    "autres": {
+      "nombre": 49,
+      "montant": 26
+    }
+  },
+  "par_nature_2022_pct": {
+    "fournitures": {
+      "nombre": 25,
+      "montant": 29
+    },
+    "travaux": {
+      "nombre": 35,
+      "montant": 27
+    },
+    "services": {
+      "nombre": 40,
+      "montant": 44
+    }
+  },
+  "limites": [
+    "Les 2023 et 2024 ne sont pas dans cet instantané (le PDF 2023 n'est pas archivé).",
+    "Ces montants sont des valeurs de contrats, pas des dépenses annuelles."
+  ]
+}
