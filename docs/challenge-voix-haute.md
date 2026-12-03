@@ -447,3 +447,26 @@ Journal tenu pendant le travail, heure de Paris (Europe/Paris). Chaque entrée f
 **Question : « la facilité européenne pour la paix (FEP) : combien paie la France et est-ce de l'Ukraine ? »**
 **Décision prise :** lire la note du Sénat PLF 2026 (PDF primaire parlementaire) plutôt qu'une synthèse web.
 **Preuve :** pdftotext → « 104,1 millions d'euros » (programme 105, stable 2025/2026) ; volet non létal ; létal porté par le ministère des Armées ; plafond FEP 5,7 → 17 Md€.
+
+## [09:50–10:00] Boucle 3b — Ukraine via l'UE, correction France↔UE, séries APD, offre unique
+
+**Question : « combien de la contribution française au budget UE part vers l'Ukraine ? »**
+**Décision prise :** lire les PDF officiels (Jaune PLF 2027, Sénat n°736 et n°12) plutôt que des synthèses web ; séparer coûts budgétaires, garanties (risque) et prêts ; ne rien additionner.
+**Pourquoi pas l'inverse :** appliquer 17 % au PSR-UE total serait une invention : aucun document ne ventile le PSR par destination (amendement d'appel Sénat I-2982).
+**Preuve :** Facilité Ukraine dons 2,9 Md€ (1,1 Md€ déjà constatés fin 2025) ; intérêts AMF+ 97,1 M€ (2024) / 93,1 M€ (2025) ; garantie AMF exceptionnelle 638,7 M€ effectifs (plafond légal 1 006 M€) ; exposition maximale 8,7 Md€ (clé 17 %) ; FEP MEAE 104,1 M€ ; ERA = pas de dépense directe. Fichier `data/international/ukraine_via_ue.json`.
+**Risque restant :** part Armées de la FEP non publiée ; quote-part du prêt de 90 Md€ = estimation d'un site tiers (étiquetée comme telle).
+
+**Question : « mes chiffres France↔UE 2024 (source secondaire) sont-ils bons ? »**
+**Décision prise :** relire le tableau d'exécution du Jaune PLF 2027 et corriger.
+**Preuve :** PSR 2024 = 22 276 M€ (TVA 4 357 + RNB 16 312 + plastique 1 607) ; 2025 = 22 962 M€ ; LFI 2026 28 440 ; PLF 2027 30 906 ; solde net 2025 −9,5 Md€ (comptable) / −6,4 (Commission). Mon détail 2024 (RNB 16,6 / TVA 4,3 / douane 1,9 / plastique 1,5) était légèrement faux ; solde 2024 corrigé −7,9 → −7,8 (déduit : −9,5 + 1,7).
+**Risque restant :** la Cour des comptes (PSR 2025) lue seulement par extrait (TLS EOF sur le PDF) ; fichier Commission en 429.
+
+**Question : « série APD Maghreb/Afrique 2015–2024 ? »**
+**Décision prise :** calcul local sur DAC2A (déjà extrait), identité net = dons + prêts + remboursements (négatifs) vérifiée.
+**Preuve :** Maghreb 310 → 530 M USD, cumul net 4,6 Md ; Afrique (agrégat F) 2,13 → 3,34 Md, pic 2020 (4,27 Md), cumul 31,6 Md. `data/international/apd_series_maghreb_afrique.*`.
+**Risque restant :** USD courants ; l'agrégat F > somme des 41 pays (non ventilé + régional).
+
+**Question : « pourquoi des acheteurs ont ≥ 50 % d'offre unique ? »**
+**Décision prise :** décomposer par procédure, CPV et plateforme (connecteur `decp_pourquoi_unique`).
+**Preuve :** national 24,6 % (20,5 % hors procédure sans concurrence, qui fait 89,5 %) ; seulement 5 des 40 acheteurs à fort taux sont expliqués par cette procédure ; hypothèse « accords-cadres multi-titulaires comptés plusieurs fois » testée et écartée (24,58 → 24,48 %) ; 32,6 % d'offres manquantes côté DGFiP.
+**Risque restant :** le motif réel n'est pas dans DECP (CADA / rapports de présentation).
