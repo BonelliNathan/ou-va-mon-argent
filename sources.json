@@ -2669,6 +2669,41 @@
       "nature": "doctrine",
       "verifie_le": "2026-12-03",
       "fiabilite": "vérifié"
+    },
+    {
+      "id": "dgccrf-oecp-170md-2023",
+      "name": "DGCCRF — mention recensement OECP marchés publics 2023 (~170 Md€)",
+      "categories": [
+        "marches"
+      ],
+      "url": "https://www.economie.gouv.fr/dgccrf/les-fiches-pratiques/la-commande-publique-une-veille-pour-favoriser-la-loyaute-de-la-concurrence-entre-les-entreprises",
+      "scope": "Montant global marchés publics 2023 cité ; détail PDF OECP non récupéré (403).",
+      "api": false,
+      "format": "HTML",
+      "verified": false,
+      "unverified_reason": "PDF OECP non téléchargé (403 economie.gouv.fr)",
+      "montant": 170000000000.0,
+      "annee": "2023",
+      "nature": "marchés",
+      "verifie_le": "2026-12-03",
+      "fiabilite": "partiel"
+    },
+    {
+      "id": "megalis-decp",
+      "name": "Mégalis Bretagne — DECP profil acheteur (JSON annuels)",
+      "categories": [
+        "marches"
+      ],
+      "url": "https://www.data.gouv.fr/datasets/donnees-essentielles-du-profil-acheteur-megalis-bretagne-schema-arretes-2022",
+      "scope": "8726 marchés 2024 ; surtout 22/29/35/56 ; 31 codés 44.",
+      "api": true,
+      "format": "JSON",
+      "licence": "Licence Ouverte",
+      "verified": true,
+      "annee": "2024",
+      "nature": "marchés",
+      "verifie_le": "2026-12-03",
+      "fiabilite": "vérifié"
     }
   ],
   "china": {

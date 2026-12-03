@@ -1,0 +1,923 @@
+{
+  "source": "https://static.data.gouv.fr/resources/donnees-essentielles-du-profil-acheteur-megalis-bretagne-schema-arretes-2022/20261203-000431/decp-2024.json",
+  "n_flat": 8726,
+  "n_44": 51,
+  "top_tit_44": [
+    [
+      "?",
+      51
+    ]
+  ],
+  "top_amt_44": [
+    {
+      "t": "?",
+      "m€": 2.55
+    }
+  ],
+  "sample_44": [
+    {
+      "id": "2024T00008",
+      "acheteur": {
+        "id": "21560125300010"
+      },
+      "nature": "Marché",
+      "objet": "RÉHABILITATION RESTAURANT SCOLAIRE - MARCHÉ DE TRAVAUX - Plafonds Suspendus",
+      "codeCPV": "45421146",
+      "techniques": {
+        "technique": [
+          "Sans objet"
+        ]
+      },
+      "modalitesExecution": {
+        "modaliteExecution": [
+          "Sans objet"
+        ]
+      },
+      "marcheInnovant": false,
+      "ccag": "Pas de CCAG",
+      "offresRecues": 29,
+      "attributionAvance": false,
+      "tauxAvance": 0.0,
+      "typeGroupementOperateurs": "Pas de groupement",
+      "sousTraitanceDeclaree": false,
+      "lieuExecution": {
+        "code": "56",
+        "typeCode": "Code département"
+      },
+      "dureeMois": 8,
+      "dateNotification": "2024-01-05",
+      "datePublicationDonnees": "2024-02-29",
+      "montant": 44163.0,
+      "typesPrix": {
+        "typePrix": []
+      },
+      "formePrix": "Forfaitaire",
+      "titulaires": [
+        {
+          "titulaire": {
+            "typeIdentifiant": "SIRET",
+            "id": "37788491100019"
+          }
+        }
+      ],
+      "considerationsSociales": {
+        "considerationSociale": [
+          "Pas de considération sociale"
+        ]
+      },
+      "considerationsEnvironnementales": {
+        "considerationEnvironnementale": [
+          "Pas de considération environnementale"
+        ]
+      }
+    },
+    {
+      "id": "2024F00001",
+      "acheteur": {
+        "id": "21350037400011"
+      },
+      "nature": "Marché",
+      "objet": "Acquisition de deux véhicules utilitaires électriques neufs pour la commune de Bréal-sous-Montfort",
+      "codeCPV": "34144700",
+      "techniques": {
+        "technique": [
+          "Sans objet"
+        ]
+      },
+      "modalitesExecution": {
+        "modaliteExecution": [
+          "Sans objet"
+        ]
+      },
+      "marcheInnovant": false,
+      "ccag": "Pas de CCAG",
+      "offresRecues": 2,
+      "attributionAvance": false,
+      "tauxAvance": 0.0,
+      "typeGroupementOperateurs": "Pas de groupement",
+      "sousTraitanceDeclaree": false,
+      "lieuExecution": {
+        "code": "35",
+        "typeCode": "Code département"
+      },
+      "dureeMois": 12,
+      "dateNotification": "2024-01-12",
+      "datePublicationDonnees": "2024-02-29",
+      "montant": 44450.39,
+      "typesPrix": {
+        "typePrix": []
+      },
+      "formePrix": "Forfaitaire",
+      "titulaires": [
+        {
+          "titulaire": {
+            "typeIdentifiant": "SIRET",
+            "id": "30247504101735"
+          }
+        }
+      ],
+      "considerationsSociales": {
+        "considerationSociale": [
+          "Pas de considération sociale"
+        ]
+      },
+      "considerationsEnvironnementales": {
+        "considerationEnvironnementale": [
+          "Pas de considération environnementale"
+        ]
+      }
+    },
+    {
+      "id": "2024F00004",
+      "acheteur": {
+        "id": "24350013900189"
+      },
+      "nature": "Marché",
+      "objet": "MARCHE SUBSEQUENT N° 9 (D'UNE DUREE DE 4 MOIS) A L'ACCORD-CADRE FOURNITURE DE CARBURANTS POUR UNE DUREE D'1 AN RENOUVELABLE 3 FOIS POUR 1 AN  - Lot n° 1 : Carburants en vrac",
+      "codeCPV": "09134200",
+      "techniques": {
+        "technique": [
+          "Sans objet"
+        ]
+      },
+      "modalitesExecution": {
+        "modaliteExecution": [
+          "Sans objet"
+        ]
+      },
+      "marcheInnovant": false,
+      "ccag": "Fournitures courantes et services",
+      "offresRecues": 2,
+      "attributionAvance": false,
+      "tauxAvance": 0.0,
+      "typeGroupementOperateurs": "Pas de groupement",
+      "sousTraitanceDeclaree": false,
+      "lieuExecution": {
+        "code": "35",
+        "typeCode": "Code département"
+      },
+      "dureeMois": 4,
+      "dateNotification": "2024-02-07",
+      "datePublicationDonnees": "2024-02-29",
+      "montant": 44849.49,
+      "typesPrix": {
+        "typePrix": []
+      },
+      "formePrix": "Forfaitaire",
+      "titulaires": [
+        {
+          "titulaire": {
+            "typeIdentifiant": "SIRET",
+            "id": "85680240000098"
+          }
+        }
+      ],
+      "considerationsSociales": {
+        "considerationSociale": [
+          "Pas de considération sociale"
+        ]
+      },
+      "considerationsEnvironnementales": {
+        "considerationEnvironnementale": [
+          "Pas de considération environnementale"
+        ]
+      }
+    },
+    {
+      "id": "2024S00001",
+      "acheteur": {
+        "id": "24561441700054"
+      },
+      "nature": "Marché",
+      "objet": "Assistance au transfert de la compétence assainissement collectif",
+      "codeCPV": "90400000",
+      "techniques": {
+        "technique": [
+          "Sans objet"
+        ]
+      },
+      "modalitesExecution": {
+        "modaliteExecution": [
+          "Sans objet"
+        ]
+      },
+      "marcheInnovant": false,
+      "ccag": "Prestations intellectuelles",
+      "offresRecues": 3,
+      "attributionAvance": false,
+      "tauxAvance": 0.0,
+      "typeGroupementOperateurs": "Pas de groupement",
+      "sousTraitanceDeclaree": false,
+      "lieuExecution": {
+        "code": "56",
+        "typeCode": "Code département"
+      },
+      "dureeMois": 18,
+      "dateNotification": "2024-02-13",
+      "datePublicationDonnees": "2024-02-29",
+      "montant": 44700.0,
+      "typesPrix": {
+        "typePrix": []
+      },
+      "formePrix": "Forfaitaire",
+      "titulaires": [
+        {
+          "titulaire": {
+            "typeIdentifiant": "SIRET",
+            "id": "38168152700085"
+          }
+        }
+      ],
+      "considerationsSociales": {
+        "considerationSociale": [
+          "Pas de considération sociale"
+        ]
+      },
+      "considerationsEnvironnementales": {
+        "considerationEnvironnementale": [
+          "Pas de considération environnementale"
+        ]
+      }
+    },
+    {
+      "id": "2024S00001",
+      "acheteur": {
+        "id": "21220067900018"
+      },
+      "nature": "Marché",
+      "objet": "Etude Plan Guide en vue de la revitalisation du centre bourg de Grâces",
+      "codeCPV": "79314000",
+      "techniques": {
+        "technique": [
+          "Sans objet"
+        ]
+      },
+      "modalitesExecution": {
+        "modaliteExecution": [
+          "Sans objet"
+        ]
+      },
+      "marcheInnovant": false,
+      "ccag": "Pas de CCAG",
+      "offresRecues": 11,
+      "attributionAvance": false,
+      "tauxAvance": 0.0,
+      "typeGroupementOperateurs": "Pas de groupement",
+      "sousTraitanceDeclaree": false,
+      "lieuExecution": {
+        "code": "22",
+        "typeCode": "Code département"
+      },
+      "dureeMois": 11,
+      "dateNotification": "2024-02-22",
+      "datePublicationDonnees": "2024-02-29",
+      "montant": 44925.0,
+      "typesPrix": {
+        "typePrix": []
+      },
+      "formePrix": "Forfaitaire",
+      "titulaires": [
+        {
+          "titulaire": {
+            "typeIdentifiant": "SIRET",
+            "id": "81849765300027"
+          }
+        }
+      ],
+      "considerationsSociales": {
+        "considerationSociale": [
+          "Pas de considération sociale"
+        ]
+      },
+      "considerationsEnvironnementales": {
+        "considerationEnvironnementale": [
+          "Pas de considération environnementale"
+        ]
+      }
+    },
+    {
+      "id": "2024T00014",
+      "acheteur": {
+        "id": "27220001500027"
+      },
+      "nature": "Marché",
+      "objet": "SAINT-CAST-LE-GUILDO - Extension et réhabilitation des locaux de l'association 4 Vaulx les Mouettes - Relance des lots 9 et 10 - Revêtements de sol - Faïence",
+      "codeCPV": "45432130",
+      "techniques": {
+        "technique": [
+          "Sans objet"
+        ]
+      },
+      "modalitesExecution": {
+        "modaliteExecution": [
+          "Sans objet"
+        ]
+      },
+      "marcheInnovant": false,
+      "ccag": "Travaux",
+      "offresRecues": 4,
+      "attributionAvance": false,
+      "tauxAvance": 0.0,
+      "typeGroupementOperateurs": "Pas de groupement",
+      "sousTraitanceDeclaree": false,
+      "lieuExecution": {
+        "code": "22",
+        "typeCode": "Code département"
+      },
+      "dureeMois": 12,
+      "dateNotification": "2024-02-21",
+      "datePublicationDonnees": "2024-02-29",
+      "montant": 42907.0,
+      "typesPrix": {
+        "typePrix": []
+      },
+      "formePrix": "Forfaitaire",
+      "titulaires": [
+        {
+          "titulaire": {
+            "typeIdentifiant": "SIRET",
+            "id": "49410463100010"
+          }
+        }
+      ],
+      "considerationsSociales": {
+        "considerationSociale": [
+          "Pas de considération sociale"
+        ]
+      },
+      "considerationsEnvironnementales": {
+        "considerationEnvironnementale": [
+          "Pas de considération environnementale"
+        ]
+      },
+      "modifications": [
+        {
+          "modification": {
+            "id": 1,
+            "dateNotificationModification": "2024-09-16",
+            "datePublicationDonneesModification": "2025-06-03",
+            "montant": 44259.0,
+            "titulaires": [
+              {
+                "titulaire": {
+                  "typeIdentifiant": "SIRET",
+                  "id": "49410463100010"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "2024T00051",
+      "acheteur": {
+        "id": "21350238800019"
+      },
+      "nature": "Marché",
+      "objet": "Logement de fonction Lesseps - Travaux de désamiantage et de couverture bac acier",
+      "codeCPV": "45262660",
+      "techniques": {
+        "technique": [
+          "Sans objet"
+        ]
+      },
+      "modalitesExecution": {
+        "modaliteExecution": [
+          "Sans objet"
+        ]
+      },
+      "marcheInnovant": false,
+      "ccag": "Travaux",
+      "offresRecues": 1,
+      "attributionAvance": false,
+      "tauxAvance": 0.0,
+      "typeGroupementOperateurs": "Pas de groupement",
+      "sousTraitanceDeclaree": false,
+      "lieuExecution": {
+        "code": "35",
+        "typeCode": "Code département"
+      },
+      "dureeMois": 4,
+      "dateNotification": "2024-02-22",
+      "datePublicationDonnees": "2024-02-29",
+      "montant": 44765.2,
+      "typesPrix": {
+        "typePrix": []
+      },
+      "formePrix": "Forfaitaire",
+      "titulaires": [
+        {
+          "titulaire": {
+            "typeIdentifiant": "SIRET",
+            "id": "53855614300021"
+          }
+        }
+      ],
+      "considerationsSociales": {
+        "considerationSociale": [
+          "Pas de considération sociale"
+        ]
+      },
+      "considerationsEnvironnementales": {
+        "considerationEnvironnementale": [
+          "Pas de considération environnementale"
+        ]
+      }
+    },
+    {
+      "id": "2024S00006",
+      "acheteur": {
+        "id": "20006592800018"
+      },
+      "nature": "Marché",
+      "objet": "maîtrise d’œuvre relative à la création d’une aire de gens du voyage pouvant accueillir jusqu’à 10 familles sur un terrain situé dans la zone de Kergadic à Perros-Guirec.",
+      "codeCPV": "71000000",
+      "techniques": {
+        "technique": [
+          "Sans objet"
+        ]
+      },
+      "modalitesExecution": {
+        "modaliteExecution": [
+          "Sans objet"
+        ]
+      },
+      "marcheInnovant": false,
+      "ccag": "Pas de CCAG",
+      "offresRecues": 1,
+      "attributionAvance": false,
+      "tauxAvance": 0.0,
+      "typeGroupementOperateurs": "Pas de groupement",
+      "sousTraitanceDeclaree": false,
+      "lieuExecution": {
+        "code": "22",
+        "typeCode": "Code département"
+      },
+      "dureeMois": 24,
+      "dateNotification": "2024-02-01",
+      "datePublicationDonnees": "2024-02-29",
+      "montant": 44050.0,
+      "typesPrix": {
+        "typePrix": []
+      },
+      "formePrix": "Forfaitaire",
+      "titulaires": [
+        {
+          "titulaire": {
+            "typeIdentifiant": "SIRET",
+            "id": "91835025700013"
+          }
+        }
+      ],
+      "considerationsSociales": {
+        "considerationSociale": [
+          "Pas de considération sociale"
+        ]
+      },
+      "considerationsEnvironnementales": {
+        "considerationEnvironnementale": [
+          "Pas de considération environnementale"
+        ]
+      }
+    },
+    {
+      "id": "2024S00002",
+      "acheteur": {
+        "id": "79820357600029"
+      },
+      "nature": "Marché",
+      "objet": "La consultation a pour objet la passation d’un marché public afin de réaliser une prestation de construction et de mise à jour de modèles mathématiques au profit de la SPL Eau du Bassin Rennais. ",
+      "codeCPV": "72322000",
+      "techniques": {
+        "technique": [
+          "Sans objet"
+        ]
+      },
+      "modalitesExecution": {
+        "modaliteExecution": [
+          "Sans objet"
+        ]
+      },
+      "marcheInnovant": false,
+      "ccag": "Maitrise d'œuvre",
+      "offresRecues": 5,
+      "attributionAvance": false,
+      "tauxAvance": 0.0,
+      "typeGroupementOperateurs": "Pas de groupement",
+      "sousTraitanceDeclaree": false,
+      "lieuExecution": {
+        "code": "35",
+        "typeCode": "Code département"
+      },
+      "dureeMois": 8,
+      "dateNotification": "2024-02-26",
+      "datePublicationDonnees": "2024-02-29",
+      "montant": 44550.0,
+      "typesPrix": {
+        "typePrix": []
+      },
+      "formePrix": "Forfaitaire",
+      "titulaires": [
+        {
+          "titulaire": {
+            "typeIdentifiant": "SIRET",
+            "id": "70920158600118"
+          }
+        }
+      ],
+      "considerationsSociales": {
+        "considerationSociale": [
+          "Pas de considération sociale"
+        ]
+      },
+      "considerationsEnvironnementales": {
+        "considerationEnvironnementale": [
+          "Pas de considération environnementale"
+        ]
+      }
+    },
+    {
+      "id": "2024T00015",
+      "acheteur": {
+        "id": "21350068900251"
+      },
+      "nature": "Marché",
+      "objet": "Déconstruction et reconstruction du complexe sportif du Prieuré à Châteaubourg - Doublages et cloisons",
+      "codeCPV": "45421152",
+      "techniques": {
+        "technique": [
+          "Sans objet"
+        ]
+      },
+      "modalitesExecution": {
+        "modaliteExecution": [
+          "Sans objet"
+        ]
+      },
+      "marcheInnovant": false,
+      "ccag": "Travaux",
+      "offresRecues": 60,
+      "attributionAvance": false,
+      "tauxAvance": 0.0,
+      "typeGroupementOperateurs": "Pas de groupement",
+      "sousTraitanceDeclaree": false,
+      "procedure": "Procédure adaptée",
+      "lieuExecution": {
+        "code": "35",
+        "typeCode": "Code département"
+      },
+      "dureeMois": 21,
+      "dateNotification": "2024-02-14",
+      "datePublicationDonnees": "2024-05-16",
+      "montant": 40799.0,
+      "typesPrix": {
+        "typePrix": [
+          "Définitif révisable"
+        ]
+      },
+      "formePrix": "Forfaitaire",
+      "titulaires": [
+        {
+          "titulaire": {
+            "typeIdentifiant": "SIRET",
+            "id": "41912865700030"
+          }
+        }
+      ],
+      "considerationsSociales": {
+        "considerationSociale": [
+          "Pas de considération sociale"
+        ]
+      },
+      "considerationsEnvironnementales": {
+        "considerationEnvironnementale": [
+          "Clause environnementale"
+        ]
+      },
+      "modifications": [
+        {
+          "modification": {
+            "id": 1,
+            "dateNotificationModification": "2025-09-26",
+            "datePublicationDonneesModification": "2025-09-27",
+            "montant": 43674.01,
+            "titulaires": [
+              {
+                "titulaire": {
+                  "typeIdentifiant": "SIRET",
+                  "id": "41912865700030"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "modification": {
+            "id": 2,
+            "dateNotificationModification": "2025-11-04",
+            "datePublicationDonneesModification": "2025-11-11",
+            "montant": 44478.76,
+            "titulaires": [
+              {
+                "titulaire": {
+                  "typeIdentifiant": "SIRET",
+                  "id": "41912865700030"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "sample": [
+    {
+      "id": "00003",
+      "acheteur": {
+        "id": "25351449100047"
+      },
+      "nature": "Marché",
+      "objet": "Mise en œuvre d'une plateforme régionale administration électronique - Mise en oeuvre d'un service d'informations publiques en ligne",
+      "codeCPV": "34514700",
+      "techniques": {
+        "technique": [
+          "Sans objet"
+        ]
+      },
+      "modalitesExecution": {
+        "modaliteExecution": [
+          "Sans objet"
+        ]
+      },
+      "marcheInnovant": false,
+      "ccag": "Travaux",
+      "offresRecues": 1,
+      "attributionAvance": false,
+      "tauxAvance": 0.0,
+      "typeGroupementOperateurs": "Conjoint",
+      "sousTraitanceDeclaree": false,
+      "procedure": "Appel d'offres ouvert",
+      "lieuExecution": {
+        "code": "35",
+        "typeCode": "Code département"
+      },
+      "dureeMois": 1,
+      "dateNotification": "2024-03-29",
+      "datePublicationDonnees": "2024-07-26",
+      "montant": 91063.0,
+      "typesPrix": {
+        "typePrix": [
+          "Définitif ferme"
+        ]
+      },
+      "formePrix": "Forfaitaire",
+      "origineUE": 1.0,
+      "origineFrance": 0.0,
+      "titulaires": [
+        {
+          "titulaire": {
+            "typeIdentifiant": "SIRET",
+            "id": "37890194600574"
+          }
+        }
+      ],
+      "considerationsSociales": {
+        "considerationSociale": [
+          "Pas de considération sociale"
+        ]
+      },
+      "considerationsEnvironnementales": {
+        "considerationEnvironnementale": [
+          "Pas de considération environnementale"
+        ]
+      }
+    },
+    {
+      "id": "2020F00063",
+      "acheteur": {
+        "id": "21290232400012"
+      },
+      "nature": "Marché",
+      "objet": "Fourniture et livraison de pneumatiques pour tous les véhicules, engins spéciaux et motoculture du parc véhicules de la Ville de Quimper",
+      "codeCPV": "34352100",
+      "techniques": {
+        "technique": [
+          "Sans objet"
+        ]
+      },
+      "modalitesExecution": {
+        "modaliteExecution": [
+          "Sans objet"
+        ]
+      },
+      "marcheInnovant": false,
+      "ccag": "Fournitures courantes et services",
+      "offresRecues": 4,
+      "attributionAvance": false,
+      "tauxAvance": 0.0,
+      "typeGroupementOperateurs": "Pas de groupement",
+      "sousTraitanceDeclaree": false,
+      "procedure": "Appel d'offres ouvert",
+      "lieuExecution": {
+        "code": "29",
+        "typeCode": "Code département"
+      },
+      "dureeMois": 48,
+      "dateNotification": "2024-12-23",
+      "datePublicationDonnees": "2024-07-26",
+      "typesPrix": {
+        "typePrix": []
+      },
+      "titulaires": [
+        {
+          "titulaire": {
+            "typeIdentifiant": "SIRET",
+            "id": "39447903400164"
+          }
+        }
+      ],
+      "considerationsSociales": {
+        "considerationSociale": [
+          "Pas de considération sociale"
+        ]
+      },
+      "considerationsEnvironnementales": {
+        "considerationEnvironnementale": [
+          "Pas de considération environnementale"
+        ]
+      }
+    },
+    {
+      "id": "2023T00020",
+      "acheteur": {
+        "id": "21560161800014"
+      },
+      "nature": "Marché",
+      "objet": "La rénovation et extension d’un bâtiment communal en maison d’assistantes maternelles. - Bâtiment en R+ combles comprenant un espace accueil, un bureau pour recevoir les parents, un - espace de stockage pour les poussettes, une pièce de vie principale, une ",
+      "codeCPV": "45421141",
+      "techniques": {
+        "technique": [
+          "Sans objet"
+        ]
+      },
+      "modalitesExecution": {
+        "modaliteExecution": [
+          "Sans objet"
+        ]
+      },
+      "marcheInnovant": false,
+      "ccag": "Pas de CCAG",
+      "offresRecues": 34,
+      "attributionAvance": false,
+      "tauxAvance": 0.0,
+      "typeGroupementOperateurs": "Pas de groupement",
+      "sousTraitanceDeclaree": false,
+      "lieuExecution": {
+        "code": "56",
+        "typeCode": "Code département"
+      },
+      "dureeMois": 12,
+      "dateNotification": "2024-04-04",
+      "datePublicationDonnees": "2024-07-26",
+      "montant": 52678.07,
+      "typesPrix": {
+        "typePrix": []
+      },
+      "formePrix": "Forfaitaire",
+      "titulaires": [
+        {
+          "titulaire": {
+            "typeIdentifiant": "SIRET",
+            "id": "51440202300022"
+          }
+        }
+      ],
+      "considerationsSociales": {
+        "considerationSociale": [
+          "Pas de considération sociale"
+        ]
+      },
+      "considerationsEnvironnementales": {
+        "considerationEnvironnementale": [
+          "Pas de considération environnementale"
+        ]
+      }
+    },
+    {
+      "id": "2023T00013",
+      "acheteur": {
+        "id": "21350281800247"
+      },
+      "nature": "Marché",
+      "objet": "La présente consultation porte sur la réalisation des travaux d’aménagements publics du secteur de la Gaîté Sud. - Voiries, revêtements, signalisation et mobilier urbain",
+      "codeCPV": "45233140",
+      "techniques": {
+        "technique": [
+          "Sans objet"
+        ]
+      },
+      "modalitesExecution": {
+        "modaliteExecution": [
+          "Sans objet"
+        ]
+      },
+      "marcheInnovant": false,
+      "ccag": "Travaux",
+      "offresRecues": 4,
+      "attributionAvance": false,
+      "tauxAvance": 0.0,
+      "typeGroupementOperateurs": "Pas de groupement",
+      "sousTraitanceDeclaree": false,
+      "procedure": "Procédure adaptée",
+      "lieuExecution": {
+        "code": "35",
+        "typeCode": "Code département"
+      },
+      "dureeMois": 72,
+      "dateNotification": "2024-05-26",
+      "datePublicationDonnees": "2024-05-26",
+      "montant": 714862.0,
+      "typesPrix": {
+        "typePrix": [
+          "Définitif révisable"
+        ]
+      },
+      "formePrix": "Forfaitaire",
+      "titulaires": [
+        {
+          "titulaire": {
+            "typeIdentifiant": "SIRET",
+            "id": "43360419600314"
+          }
+        }
+      ],
+      "considerationsSociales": {
+        "considerationSociale": [
+          "Pas de considération sociale"
+        ]
+      },
+      "considerationsEnvironnementales": {
+        "considerationEnvironnementale": [
+          "Critère environnemental"
+        ]
+      }
+    },
+    {
+      "id": "2023S00005",
+      "acheteur": {
+        "id": "21350266900012"
+      },
+      "nature": "Marché",
+      "objet": "La Ville de Saint-Erblon procède à une consultation en vue de souscrire les contrats d'assurances qui constituent l'ensemble du marché divisé en 5 lots. - Flotte automobile et risques annexes",
+      "codeCPV": "66514110",
+      "techniques": {
+        "technique": [
+          "Sans objet"
+        ]
+      },
+      "modalitesExecution": {
+        "modaliteExecution": [
+          "Sans objet"
+        ]
+      },
+      "marcheInnovant": false,
+      "ccag": "Pas de CCAG",
+      "offresRecues": 9,
+      "attributionAvance": false,
+      "tauxAvance": 0.0,
+      "typeGroupementOperateurs": "Pas de groupement",
+      "sousTraitanceDeclaree": false,
+      "lieuExecution": {
+        "code": "35",
+        "typeCode": "Code département"
+      },
+      "dureeMois": 48,
+      "dateNotification": "2024-01-01",
+      "datePublicationDonnees": "2024-02-29",
+      "montant": 4893.0,
+      "typesPrix": {
+        "typePrix": []
+      },
+      "formePrix": "Forfaitaire",
+      "titulaires": [
+        {
+          "titulaire": {
+            "typeIdentifiant": "SIRET",
+            "id": "38384469300887"
+          }
+        }
+      ],
+      "considerationsSociales": {
+        "considerationSociale": [
+          "Pas de considération sociale"
+        ]
+      },
+      "considerationsEnvironnementales": {
+        "considerationEnvironnementale": [
+          "Pas de considération environnementale"
+        ]
+      }
+    }
+  ]
+}

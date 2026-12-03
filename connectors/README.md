@@ -34,6 +34,7 @@ Ne pas exposer sur Internet. Sert `data/**/*.json` en lecture seule.
 | `paris_subventions` | opendata.paris.fr | Régulier | LO | OK |
 | `ccomptes` | ccomptes.fr | TLS/PDF | — | **KO** souvent |
 | `ugap` | ugap.fr | Pas d'API ; TLS KO ; CADA occultation prix unitaires | — | **KO** |
+| `megalis` | data.gouv Mégalis DECP | meta + JSON annuels | LO | OK |
 | `nantes_marches` | data.nantesmetropole.fr | counts marchés | LO | OK |
 | `loire_atlantique` | OFGL+Nantes (44) | live check | LO | OK |
 | `cic` | data.economie.gouv.fr CIC 2025 | ~35k communes | LO | OK (échantillon) |

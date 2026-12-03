@@ -2296,6 +2296,85 @@
       "cada": "Avis 201803461 (Chorus dump défavorable) ; conseil 20221455 + avis 20231923/202400320 (prix unitaires occultés) ; avis 20226583 (mandats communicables pièce à pièce sous occultation).",
       "doc": "docs/cada-chorus-et-prix-unitaires.md"
     },
-    "note": "Aucun jeu open data national de mandats/grand livre/factures ligne à ligne trouvé (sonde data.gouv + Nantes/Bordeaux/Strasbourg/Rennes/Paris/Toulouse, 3 déc. 2026)."
+    "note": "Aucun jeu open data national de mandats/grand livre/factures ligne à ligne trouvé (sonde data.gouv + Nantes/Bordeaux/Strasbourg/Rennes/Paris/Toulouse, 3 déc. 2026).",
+    "nantes_concentration": {
+      "n": 1690,
+      "sum_md": 1.443,
+      "sum_hors_geants_md": 1.055,
+      "top5_share_hors_geants_pct": 17.2,
+      "hhi_hors_geants": 0.0129,
+      "top_titulaires": [
+        {
+          "titulaire": "SERVICE REGIONAL NETTOYAGE SERENET",
+          "m€": 81.33,
+          "n": 8
+        },
+        {
+          "titulaire": "NANTES METROPOLE GESTION SERVICES",
+          "m€": 33.87,
+          "n": 1
+        },
+        {
+          "titulaire": "AMH - ATELIER MENUISERIE HEULINOIS",
+          "m€": 22.93,
+          "n": 16
+        },
+        {
+          "titulaire": "SDEL NANTES",
+          "m€": 21.97,
+          "n": 7
+        },
+        {
+          "titulaire": "EDF GAZ DE BORDEAUX TOTALENERGIES ELECTRICITE GAZ FRANCE ENGIE",
+          "m€": 21.67,
+          "n": 1
+        },
+        {
+          "titulaire": "LUCATHERMY",
+          "m€": 19.43,
+          "n": 23
+        },
+        {
+          "titulaire": "LEO LAGRANGE OUEST",
+          "m€": 19.03,
+          "n": 5
+        },
+        {
+          "titulaire": "SPORTINGSOLS",
+          "m€": 16.96,
+          "n": 13
+        }
+      ],
+      "geants": [
+        {
+          "titulaire": "CHEZINE LOIRE ENERGIES D AVENIR CLEA",
+          "siret": "90798259900025",
+          "montant": 200000000.0,
+          "year": "2023",
+          "objet": "DSP EXPLOITATION ET EXTENSION DU RESEAU DE CHALEUR URBAIN BELLEVUE - CHANTENAY  LOT UNIQUE"
+        },
+        {
+          "titulaire": "AGCE CONCER COORD ANIMA SOCIO-EDUCATIVE",
+          "siret": "33335252400024",
+          "montant": 97377936.0,
+          "year": "2024",
+          "objet": "Délégation de service public - accueils de loisirs et séjour de vacances"
+        },
+        {
+          "titulaire": "LEO LAGRANGE OUEST",
+          "siret": "41068325400115",
+          "montant": 90000000.0,
+          "year": "2024",
+          "objet": "Accueil et animation périscolaires des écoles publiques de la Ville de Nantes"
+        }
+      ],
+      "caution": "Les montants DECP/open data sont souvent le plafond d'accord-cadre, pas le dépensé réel."
+    },
+    "megalis_bretagne_ref": {
+      "n_marches_2024": 8726,
+      "single_bid_pct": 17.0,
+      "n_44": 31,
+      "note": "Profil Mégalis = surtout Bretagne ; 44 marginal (31). Single-bid utile comme référence régionale."
+    }
   }
 }

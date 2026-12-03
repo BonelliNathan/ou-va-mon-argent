@@ -1,17 +1,17 @@
 {
   "reports": [
     {
-      "source": "nantes_marches",
+      "source": "megalis",
       "ok": true,
-      "fetched_at": "2026-12-03T06:35:18-05:00",
+      "fetched_at": "2026-12-03T06:37:36-05:00",
       "since": null,
       "files": [
-        "data/raw/nantes_marches/2026-12-03/counts.json"
+        "data/raw/megalis/2026-12-03/dataset_meta.json"
       ],
-      "records": 1690,
+      "records": 8,
       "error": null,
-      "notes": "Comptes par millésime; dumps détaillés dans data/departements/44/nantes/",
-      "endpoint": "https://data.nantesmetropole.fr/api/explore/v2.1/catalog/datasets"
+      "notes": "JSON annuels 7–12 Mo sur data.gouv. Sample slim: data/raw/megalis_sample/.",
+      "endpoint": "https://www.data.gouv.fr/api/1/datasets/donnees-essentielles-du-profil-acheteur-megalis-bretagne-schema-arretes-2022/"
     }
   ]
 }

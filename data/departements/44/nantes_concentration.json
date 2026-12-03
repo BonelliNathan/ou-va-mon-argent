@@ -1,0 +1,260 @@
+{
+  "meta": {
+    "n": 1690,
+    "n_montant": 1690,
+    "sum_montant_md": 1.443,
+    "sum_hors_geants_50m_md": 1.055
+  },
+  "caution": "Les montants DECP/open data sont souvent le plafond d'accord-cadre, pas le dépensé réel.",
+  "marches_geants_gt_50m": [
+    {
+      "titulaire": "CHEZINE LOIRE ENERGIES D AVENIR CLEA",
+      "siret": "90798259900025",
+      "montant": 200000000.0,
+      "year": "2023",
+      "objet": "DSP EXPLOITATION ET EXTENSION DU RESEAU DE CHALEUR URBAIN BELLEVUE - CHANTENAY  LOT UNIQUE"
+    },
+    {
+      "titulaire": "AGCE CONCER COORD ANIMA SOCIO-EDUCATIVE",
+      "siret": "33335252400024",
+      "montant": 97377936.0,
+      "year": "2024",
+      "objet": "Délégation de service public - accueils de loisirs et séjour de vacances"
+    },
+    {
+      "titulaire": "LEO LAGRANGE OUEST",
+      "siret": "41068325400115",
+      "montant": 90000000.0,
+      "year": "2024",
+      "objet": "Accueil et animation périscolaires des écoles publiques de la Ville de Nantes"
+    }
+  ],
+  "top15_montant_brut": [
+    {
+      "titulaire": "CHEZINE LOIRE ENERGIES D AVENIR CLEA",
+      "m€": 200.0,
+      "n": 1
+    },
+    {
+      "titulaire": "LEO LAGRANGE OUEST",
+      "m€": 109.03,
+      "n": 6
+    },
+    {
+      "titulaire": "AGCE CONCER COORD ANIMA SOCIO-EDUCATIVE",
+      "m€": 97.38,
+      "n": 1
+    },
+    {
+      "titulaire": "SERVICE REGIONAL NETTOYAGE SERENET",
+      "m€": 81.33,
+      "n": 8
+    },
+    {
+      "titulaire": "NANTES METROPOLE GESTION SERVICES",
+      "m€": 33.87,
+      "n": 1
+    },
+    {
+      "titulaire": "AMH - ATELIER MENUISERIE HEULINOIS",
+      "m€": 22.93,
+      "n": 16
+    },
+    {
+      "titulaire": "SDEL NANTES",
+      "m€": 21.97,
+      "n": 7
+    },
+    {
+      "titulaire": "EDF GAZ DE BORDEAUX TOTALENERGIES ELECTRICITE GAZ FRANCE ENGIE",
+      "m€": 21.67,
+      "n": 1
+    },
+    {
+      "titulaire": "LUCATHERMY",
+      "m€": 19.43,
+      "n": 23
+    },
+    {
+      "titulaire": "SPORTINGSOLS",
+      "m€": 16.96,
+      "n": 13
+    },
+    {
+      "titulaire": "O B M CONSTRUCTION FORMA 6 EDEIS AGENCE DE NANTES ENGIE ENERGIE SERVICES COFE…",
+      "m€": 14.78,
+      "n": 3
+    },
+    {
+      "titulaire": "ODIMA GROUPE ONEPOINT",
+      "m€": 13.95,
+      "n": 4
+    },
+    {
+      "titulaire": "EL 2D ERECCA",
+      "m€": 11.28,
+      "n": 8
+    },
+    {
+      "titulaire": "JUIGNET ARMAND",
+      "m€": 10.95,
+      "n": 4
+    },
+    {
+      "titulaire": "DEMCOH",
+      "m€": 10.85,
+      "n": 4
+    }
+  ],
+  "top15_montant_hors_geants": [
+    {
+      "titulaire": "SERVICE REGIONAL NETTOYAGE SERENET",
+      "m€": 81.33,
+      "n": 8
+    },
+    {
+      "titulaire": "NANTES METROPOLE GESTION SERVICES",
+      "m€": 33.87,
+      "n": 1
+    },
+    {
+      "titulaire": "AMH - ATELIER MENUISERIE HEULINOIS",
+      "m€": 22.93,
+      "n": 16
+    },
+    {
+      "titulaire": "SDEL NANTES",
+      "m€": 21.97,
+      "n": 7
+    },
+    {
+      "titulaire": "EDF GAZ DE BORDEAUX TOTALENERGIES ELECTRICITE GAZ FRANCE ENGIE",
+      "m€": 21.67,
+      "n": 1
+    },
+    {
+      "titulaire": "LUCATHERMY",
+      "m€": 19.43,
+      "n": 23
+    },
+    {
+      "titulaire": "LEO LAGRANGE OUEST",
+      "m€": 19.03,
+      "n": 5
+    },
+    {
+      "titulaire": "SPORTINGSOLS",
+      "m€": 16.96,
+      "n": 13
+    },
+    {
+      "titulaire": "O B M CONSTRUCTION FORMA 6 EDEIS AGENCE DE NANTES ENGIE ENERGIE SERVICES COFE…",
+      "m€": 14.78,
+      "n": 3
+    },
+    {
+      "titulaire": "ODIMA GROUPE ONEPOINT",
+      "m€": 13.95,
+      "n": 4
+    },
+    {
+      "titulaire": "EL 2D ERECCA",
+      "m€": 11.28,
+      "n": 8
+    },
+    {
+      "titulaire": "JUIGNET ARMAND",
+      "m€": 10.95,
+      "n": 4
+    },
+    {
+      "titulaire": "DEMCOH",
+      "m€": 10.85,
+      "n": 4
+    },
+    {
+      "titulaire": "SAS JAULIN PAYSAGES",
+      "m€": 10.76,
+      "n": 2
+    },
+    {
+      "titulaire": "LEFEVRE CENTRE OUEST",
+      "m€": 10.12,
+      "n": 8
+    }
+  ],
+  "top15_nombre": [
+    {
+      "titulaire": "EL 2D",
+      "n": 28,
+      "m€": 4.62
+    },
+    {
+      "titulaire": "VOLUME ET COULEURS",
+      "n": 23,
+      "m€": 0.65
+    },
+    {
+      "titulaire": "LUCATHERMY",
+      "n": 23,
+      "m€": 19.43
+    },
+    {
+      "titulaire": "IMPRIGRAPH",
+      "n": 20,
+      "m€": 0.02
+    },
+    {
+      "titulaire": "VAL PG",
+      "n": 19,
+      "m€": 0.03
+    },
+    {
+      "titulaire": "AMH - ATELIER MENUISERIE HEULINOIS",
+      "n": 16,
+      "m€": 22.93
+    },
+    {
+      "titulaire": "QUADRINOV AGENCEMENT",
+      "n": 15,
+      "m€": 6.21
+    },
+    {
+      "titulaire": "SPORTINGSOLS",
+      "n": 13,
+      "m€": 16.96
+    },
+    {
+      "titulaire": "ABITAT SERVICES",
+      "n": 11,
+      "m€": 0.41
+    },
+    {
+      "titulaire": "CLERSOL NANT NET",
+      "n": 10,
+      "m€": 0.54
+    },
+    {
+      "titulaire": "OUEST HORIZON",
+      "n": 10,
+      "m€": 0.4
+    },
+    {
+      "titulaire": "AXIMA CONCEPT",
+      "n": 10,
+      "m€": 3.27
+    },
+    {
+      "titulaire": "CHEZINE BATIMENT",
+      "n": 10,
+      "m€": 1.98
+    },
+    {
+      "titulaire": "BRETAGNE DEMENAGEMENTS ENTREPRISES AVIZO LA MOBILITE DES ENTREPRISES",
+      "n": 9,
+      "m€": 0.05
+    }
+  ],
+  "top5_share_hors_geants_pct": 17.2,
+  "hhi_hors_geants": 0.0129
+}

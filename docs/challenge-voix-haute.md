@@ -225,3 +225,25 @@ Journal tenu pendant le travail, heure de Paris (Europe/Paris). Chaque entrée f
 **Preuve / source :** OFGL count live ; connector nantes_marches OK 1690.
 **Risque restant :** Refaire 38 ou 67 en Pass 5 si besoin de volume communal.
 
+
+## [14:55] Pass 4 — concentration Nantes : plafonds DSP vs dépensé
+
+**Décision prise :** Séparer marchés ≥ 50 M€ (DSP chaleur CLEA 200 M€, périscolaire Léo Lagrange 90 M€, Acca 97 M€) ; HHI hors géants 0,013 ; top 5 = 17,2 % des montants.
+**Pourquoi pas l'inverse :** Sommer les plafonds d'accords-cadres/DSP comme du « cash sorti » surestime massivement.
+**Preuve / source :** data/departements/44/nantes_concentration.json ; onglet Loire-Atlantique.
+**Risque restant :** Même hors géants, montant notifié ≠ facturé Chorus.
+
+## [15:05] Pass 4 — Mégalis Bretagne comme connecteur annexe
+
+**Décision prise :** Connector `megalis` (meta data.gouv OK) ; DECP 2024 = 8726 marchés, single-bid ~calculé ; dept 44 seulement 31 lignes (hors cœur de cible).
+**Pourquoi pas l'inverse :** Ne pas remplacer Nantes par Mégalis pour le 44 ; Mégalis sert de référence Bretagne / single-bid.
+**Preuve / source :** data/departements/44/megalis_compare.json ; data/raw/megalis_sample/.
+**Risque restant :** API opendata.megalis TLS EOF (comme UGAP) — s'appuyer sur static.data.gouv.fr.
+
+## [15:10] Pass 4 — OECP PDF toujours derrière 403
+
+**Décision prise :** Documenter chiffre secondaire DGCCRF (marchés publics 2023 > 170 Md€, recensement OECP/DAJ oct. 2024) comme *partiel* ; pas de PDF récupéré (403).
+**Pourquoi pas l'inverse :** Inventer le détail OECP sans PDF.
+**Preuve / source :** https://www.economie.gouv.fr/dgccrf/... commande publique (mention 170 Md€) ; portail DAJ 403.
+**Risque restant :** Téléchargement manuel utilisateur possible hors box.
+

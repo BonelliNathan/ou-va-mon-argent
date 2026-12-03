@@ -1,0 +1,378 @@
+{
+  "megalis_2024": {
+    "n_marches": 8726,
+    "n_44": 31,
+    "single_bid_pct": 17.0,
+    "top_deps": [
+      [
+        "35",
+        2837
+      ],
+      [
+        "56",
+        2118
+      ],
+      [
+        "29",
+        2111
+      ],
+      [
+        "22",
+        1603
+      ],
+      [
+        "44",
+        31
+      ],
+      [
+        null,
+        19
+      ]
+    ],
+    "note": "Profil Mégalis = surtout Bretagne ; 44 marginal (31). Single-bid utile comme référence régionale.",
+    "source_url": "https://static.data.gouv.fr/resources/donnees-essentielles-du-profil-acheteur-megalis-bretagne-schema-arretes-2022/20261203-000431/decp-2024.json"
+  },
+  "lignes_44": [
+    {
+      "id": "2024T00001",
+      "objet": "Le projet consiste en la création d'un SKATEPARK EN BETON COULE EN PLACE.\n\nLe skatepark et les aménagements paysagers se",
+      "montant": 0.0,
+      "offresRecues": 4,
+      "procedure": "Appel d'offres ouvert",
+      "formePrix": "Unitaire",
+      "siret": "79104589100037",
+      "titulaire": "ERR:HTTP Error 429: Too Many Requests",
+      "acheteur_siret": "21440057400015"
+    },
+    {
+      "id": "2024S00001",
+      "objet": "Tonte et entretien de deux terrains de football engazonnés de la commune de Plessé - Location de robots de tonte",
+      "montant": 30800.0,
+      "offresRecues": 4,
+      "procedure": "Procédure adaptée",
+      "formePrix": "Forfaitaire",
+      "siret": "83407334800023",
+      "titulaire": "EFFIVERT",
+      "acheteur_siret": "21440128300012"
+    },
+    {
+      "id": "2024S00002",
+      "objet": "Tonte et entretien de deux terrains de football engazonnés de la commune de Plessé - Entretien de 2 terrains de football",
+      "montant": 60640.0,
+      "offresRecues": 4,
+      "procedure": "Procédure adaptée",
+      "formePrix": "Forfaitaire",
+      "siret": "83407334800023",
+      "titulaire": "EFFIVERT",
+      "acheteur_siret": "21440128300012"
+    },
+    {
+      "id": "2024T00001",
+      "objet": "Travaux de requalification de voirie en entrée d'agglomération, avec aménagement de  liaison douce, Route de Redon (RD77",
+      "montant": 0.0,
+      "offresRecues": 2,
+      "procedure": "Procédure adaptée",
+      "formePrix": "Unitaire",
+      "siret": "34369137400031",
+      "titulaire": "CHARIER TP (CHARIER ROUTES & TRAVAUX URBAINS MONTOIR DE BRETAGNE)",
+      "acheteur_siret": "21440067300015"
+    },
+    {
+      "id": "2024F00003",
+      "objet": "Location longue durée d'un tractopelle avec option d'achat",
+      "montant": 110583.94,
+      "offresRecues": 7,
+      "procedure": "Procédure adaptée",
+      "formePrix": "Forfaitaire",
+      "siret": "80926449200012",
+      "titulaire": "SARL ARENA (SARL ARENA)",
+      "acheteur_siret": "21440128300012"
+    },
+    {
+      "id": "2024F00002",
+      "objet": "Acquisition d’un tracteur 4 roues motrices d’occasion pour les services techniques municipaux, destiné à porter une épar",
+      "montant": 98000.0,
+      "offresRecues": 2,
+      "procedure": "Procédure adaptée",
+      "formePrix": "Forfaitaire",
+      "siret": "80529317200013",
+      "titulaire": "BPM AGRI ATLANTIQUE (BPM AGRI)",
+      "acheteur_siret": "21440067300015"
+    },
+    {
+      "id": "2024S00045",
+      "objet": "Etude géotechnique pour la réalisation d'un programme d'aménagements hydrauliques sur le territoire de la Communauté de ",
+      "montant": 32998.0,
+      "offresRecues": 13,
+      "procedure": "Procédure adaptée",
+      "formePrix": "Mixte",
+      "siret": "82082937200029",
+      "titulaire": "VINIRE (GEOTECHNIQUE SAS)",
+      "acheteur_siret": "25440124300012"
+    },
+    {
+      "id": "2024S00050",
+      "objet": "Entretien de la végétation sur le barrage de la Forge à Moisdon-la-Rivière\r\nAccord-cadre à bons de commande mono-attribu",
+      "montant": 0.0,
+      "offresRecues": 1,
+      "procedure": "Procédure adaptée",
+      "formePrix": "Unitaire",
+      "siret": "47961299600054",
+      "titulaire": "RAYNAL PIERRE-JEAN (VEGETELEC)",
+      "acheteur_siret": "25440124300012"
+    },
+    {
+      "id": "2024T00010",
+      "objet": "Construction écologique et participative d’un\nespace santé :\n- La démolition d'une maison d'habitation\n- La construction",
+      "montant": 25485.69,
+      "offresRecues": 29,
+      "procedure": "Procédure adaptée",
+      "formePrix": "Forfaitaire",
+      "siret": "34842228800053",
+      "titulaire": "TNS",
+      "acheteur_siret": "21440128300012"
+    },
+    {
+      "id": "2024T00011",
+      "objet": "Construction écologique et participative d’un\nespace santé :\n- La démolition d'une maison d'habitation\n- La construction",
+      "montant": 75000.0,
+      "offresRecues": 29,
+      "procedure": "Procédure adaptée",
+      "formePrix": "Forfaitaire",
+      "siret": "34369137400031",
+      "titulaire": "CHARIER TP (CHARIER ROUTES & TRAVAUX URBAINS MONTOIR DE BRETAGNE)",
+      "acheteur_siret": "21440128300012"
+    },
+    {
+      "id": "2024T00012",
+      "objet": "Construction écologique et participative d’un\nespace santé :\n- La démolition d'une maison d'habitation\n- La construction",
+      "montant": 275460.0,
+      "offresRecues": 29,
+      "procedure": "Procédure adaptée",
+      "formePrix": "Forfaitaire",
+      "siret": "44298178300024",
+      "titulaire": "ATLANTIQUE BATIMENT TRAVAUX PUBLICS (A.B.T.P)",
+      "acheteur_siret": "21440128300012"
+    },
+    {
+      "id": "2024T00013",
+      "objet": "Construction écologique et participative d’un\nespace santé :\n- La démolition d'une maison d'habitation\n- La construction",
+      "montant": 224909.96,
+      "offresRecues": 29,
+      "procedure": "Procédure adaptée",
+      "formePrix": "Forfaitaire",
+      "siret": "43149525800011",
+      "titulaire": "MILLET",
+      "acheteur_siret": "21440128300012"
+    },
+    {
+      "id": "2024T00014",
+      "objet": "Construction écologique et participative d’un\nespace santé :\n- La démolition d'une maison d'habitation\n- La construction",
+      "montant": 80892.34,
+      "offresRecues": 29,
+      "procedure": "Procédure adaptée",
+      "formePrix": "Forfaitaire",
+      "siret": "38538641200014",
+      "titulaire": "LE LOREC COUVERTURE (LE LOREC-GUESNEAU)",
+      "acheteur_siret": "21440128300012"
+    },
+    {
+      "id": "2024T00015",
+      "objet": "Construction écologique et participative d’un\nespace santé :\n- La démolition d'une maison d'habitation\n- La construction",
+      "montant": 154644.4,
+      "offresRecues": 29,
+      "procedure": "Procédure adaptée",
+      "formePrix": "Forfaitaire",
+      "siret": "33788464700039",
+      "titulaire": "ATLANTIQUE  OUVERTURES (ATLANTIQUE OUVERTURES)",
+      "acheteur_siret": "21440128300012"
+    },
+    {
+      "id": "2024T00016",
+      "objet": "Construction écologique et participative d’un\nespace santé :\n- La démolition d'une maison d'habitation\n- La construction",
+      "montant": 165301.43,
+      "offresRecues": 29,
+      "procedure": "Procédure adaptée",
+      "formePrix": "Forfaitaire",
+      "siret": "39490746300035",
+      "titulaire": "ARTBAT SYSTEM (ARTBAT SYSTEM)",
+      "acheteur_siret": "21440128300012"
+    },
+    {
+      "id": "2024T00017",
+      "objet": "Construction écologique et participative d’un\nespace santé :\n- La démolition d'une maison d'habitation\n- La construction",
+      "montant": 163525.75,
+      "offresRecues": 29,
+      "procedure": "Procédure adaptée",
+      "formePrix": "Forfaitaire",
+      "siret": "47861536200025",
+      "titulaire": "ATELIER ISAC",
+      "acheteur_siret": "21440128300012"
+    },
+    {
+      "id": "2024T00018",
+      "objet": "Construction écologique et participative d’un\nespace santé :\n- La démolition d'une maison d'habitation\n- La construction",
+      "montant": 88467.9,
+      "offresRecues": 29,
+      "procedure": "Procédure adaptée",
+      "formePrix": "Forfaitaire",
+      "siret": "50790236900028",
+      "titulaire": "ESTUAIRE ELECTRICITE",
+      "acheteur_siret": "21440128300012"
+    },
+    {
+      "id": "2024T00019",
+      "objet": "Construction écologique et participative d’un\nespace santé :\n- La démolition d'une maison d'habitation\n- La construction",
+      "montant": 69950.0,
+      "offresRecues": 29,
+      "procedure": "Procédure adaptée",
+      "formePrix": "Forfaitaire",
+      "siret": "3448693344333z",
+      "titulaire": null,
+      "acheteur_siret": "21440128300012"
+    },
+    {
+      "id": "2024T00020",
+      "objet": "Construction écologique et participative d’un\nespace santé :\n- La démolition d'une maison d'habitation\n- La construction",
+      "montant": 25043.21,
+      "offresRecues": 29,
+      "procedure": "Procédure adaptée",
+      "formePrix": "Forfaitaire",
+      "siret": "30563510400014",
+      "titulaire": "ERR:HTTP Error 429: Too Many Requests",
+      "acheteur_siret": "21440128300012"
+    },
+    {
+      "id": "2024T00021",
+      "objet": "Construction écologique et participative d’un\nespace santé :\n- La démolition d'une maison d'habitation\n- La construction",
+      "montant": 25500.0,
+      "offresRecues": 29,
+      "procedure": "Procédure adaptée",
+      "formePrix": "Forfaitaire",
+      "siret": "72202474200172",
+      "titulaire": "TK ELEVATOR FRANCE (TK ELEVATOR FRANCE)",
+      "acheteur_siret": "21440128300012"
+    },
+    {
+      "id": "2024T00022",
+      "objet": "Consultation pour le lot 5 \"ÉCHAFAUDAGE COMMUN\" dans le cadre du marché de construction de la maison de santé de Plessé ",
+      "montant": 40260.0,
+      "offresRecues": 3,
+      "procedure": "Marché passé sans publicité ni mise en concurrence préalable",
+      "formePrix": "Forfaitaire",
+      "siret": "40003590300022",
+      "titulaire": "ALTRAD ARNHOLDT",
+      "acheteur_siret": "21440128300012"
+    },
+    {
+      "id": "2024T00023",
+      "objet": "Consultation pour le lot 12 \"PLOMBERIE CHAUFFAGE VENTILATION CLIMATISATION\" dans le cadre du marché de construction de l",
+      "montant": 91250.0,
+      "offresRecues": 1,
+      "procedure": "Marché passé sans publicité ni mise en concurrence préalable",
+      "formePrix": "Forfaitaire",
+      "siret": "41302869700014",
+      "titulaire": "GUERIN ET FILS (NORD CHAUFFAGE)",
+      "acheteur_siret": "21440128300012"
+    },
+    {
+      "id": "2024T00024",
+      "objet": "Programme d'Aménagement de la Voirie Communale - Année 2024",
+      "montant": 80430.95,
+      "offresRecues": 3,
+      "procedure": "Procédure adaptée",
+      "formePrix": "Forfaitaire",
+      "siret": "78818429900014",
+      "titulaire": "SAS LANDAIS ANDRE",
+      "acheteur_siret": "21440128300012"
+    },
+    {
+      "id": "2024T00003",
+      "objet": "Travaux de restauration de la Chapelle St Georges de Penfao, inscrite Monuments Historiques - Maçonnerie - Pierre de tai",
+      "montant": 210076.45,
+      "offresRecues": 3,
+      "procedure": "Procédure adaptée",
+      "formePrix": "Forfaitaire",
+      "siret": "83761517800022",
+      "titulaire": "LEFEVRE CENTRE OUEST",
+      "acheteur_siret": "21440067300015"
+    },
+    {
+      "id": "2024T00004",
+      "objet": "Travaux de restauration de la Chapelle St Georges de Penfao, inscrite Monuments Historiques - Charpente",
+      "montant": 114080.21,
+      "offresRecues": 2,
+      "procedure": "Procédure adaptée",
+      "formePrix": "Forfaitaire",
+      "siret": "32621613232621",
+      "titulaire": null,
+      "acheteur_siret": "21440067300015"
+    },
+    {
+      "id": "2024T00005",
+      "objet": "Travaux de restauration de la Chapelle St Georges de Penfao, inscrite Monuments Historiques - Couverture",
+      "montant": 107365.74,
+      "offresRecues": 3,
+      "procedure": "Procédure adaptée",
+      "formePrix": "Forfaitaire",
+      "siret": "30938222400017",
+      "titulaire": "ENTREPRISE HERIAU",
+      "acheteur_siret": "21440067300015"
+    },
+    {
+      "id": "2024T00006",
+      "objet": "Travaux de restauration de la Chapelle St Georges de Penfao, inscrite Monuments Historiques - Vitraux",
+      "montant": 17350.67,
+      "offresRecues": 1,
+      "procedure": "Procédure adaptée",
+      "formePrix": "Forfaitaire",
+      "siret": "50969872600031",
+      "titulaire": "EMELINE MARMET (CHAUDERLOT) (LA VITRAILLERIE)",
+      "acheteur_siret": "21440067300015"
+    },
+    {
+      "id": "2024T00007",
+      "objet": "Travaux de restauration de la Chapelle St Georges de Penfao, inscrite Monuments Historiques - Menuiserie bois, ferrages ",
+      "montant": 37188.39,
+      "offresRecues": 1,
+      "procedure": "Procédure adaptée",
+      "formePrix": "Forfaitaire",
+      "siret": "31715729500021",
+      "titulaire": "JEAN-BAPTISTE CHAPUIS",
+      "acheteur_siret": "21440067300015"
+    },
+    {
+      "id": "2024T00008",
+      "objet": "Travaux de restauration de la Chapelle St Georges de Penfao, inscrite Monuments Historiques - Cloche",
+      "montant": 2790.0,
+      "offresRecues": 3,
+      "procedure": "Procédure adaptée",
+      "formePrix": "Forfaitaire",
+      "siret": "51107590500022",
+      "titulaire": "ART CAMP",
+      "acheteur_siret": "21440067300015"
+    },
+    {
+      "id": "2024T00009",
+      "objet": "Travaux d’aménagement du parvis de la mairie (VRD, paysage)",
+      "montant": 0.0,
+      "offresRecues": 3,
+      "procedure": "Procédure adaptée",
+      "formePrix": "Unitaire",
+      "siret": "75347104400029",
+      "titulaire": "ERR:HTTP Error 429: Too Many Requests",
+      "acheteur_siret": "21440067300015"
+    },
+    {
+      "id": "2024T00004",
+      "objet": "Travaux de rénovation de la maison Petitjean à Plessé - CHARPENTE BOIS",
+      "montant": 26435.76,
+      "offresRecues": 1,
+      "procedure": "Procédure adaptée",
+      "formePrix": "Forfaitaire",
+      "siret": "43149525800011",
+      "titulaire": "MILLET",
+      "acheteur_siret": "21440128300012"
+    }
+  ]
+}

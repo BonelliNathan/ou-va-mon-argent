@@ -1955,3 +1955,9 @@ curl -sSG "https://data.ofgl.fr/api/explore/v2.1/catalog/datasets/ofgl-base-comm
 ### Sources ajoutées Pass 4
 
 Total sources.json : **102** (+5). Ids : ofgl-communes-44, nantes-marches-2022-2025, cada-201803461-chorus, cada-20221455-prix-unitaires, cada-20226583-mandats.
+
+### Complément Pass 4 (suite)
+- Concentration Nantes : top5 hors géants ≥50 M€ = **17,2 %** ; HHI 0,013 ; géants = DSP/accords (CLEA 200 M€, etc.).
+- Connector **megalis** OK ; DECP 2024 Mégalis 8726 marchés, **single-bid 17 %** ; 31 lignes dept 44 seulement.
+- sources.json : **104** entrées.
+- Screenshots : `screenshots/dept44.png` etc.

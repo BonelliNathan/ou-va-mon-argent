@@ -1,0 +1,55 @@
+{
+  "id": "65f18014e9923e9e71f5f258",
+  "title": "Données essentielles du profil acheteur Mégalis Bretagne - schéma arrêtés 2022",
+  "page": "https://www.data.gouv.fr/datasets/donnees-essentielles-du-profil-acheteur-megalis-bretagne-schema-arretes-2022",
+  "resources": [
+    {
+      "title": "decp-2026.json",
+      "format": "json",
+      "url": "https://static.data.gouv.fr/resources/donnees-essentielles-du-profil-acheteur-megalis-bretagne-schema-arretes-2022/20261203-070402/decp-2026.json",
+      "filesize": 8644057
+    },
+    {
+      "title": "Schéma de données dans l'arrêté relatif aux données essentielles des marchés publics",
+      "format": "pdf",
+      "url": "https://static.data.gouv.fr/resources/donnees-essentielles-du-profil-acheteur-megalis-bretagne-schema-arretes-2022/20251002-145048/joe-20231228-0300-0022.pdf",
+      "filesize": 196321
+    },
+    {
+      "title": "decp-2022.json",
+      "format": "json",
+      "url": "https://static.data.gouv.fr/resources/donnees-essentielles-du-profil-acheteur-megalis-bretagne-schema-arretes-2022/20261203-020346/decp-2022.json",
+      "filesize": 9301304
+    },
+    {
+      "title": "decp-2020.json",
+      "format": "json",
+      "url": "https://static.data.gouv.fr/resources/donnees-essentielles-du-profil-acheteur-megalis-bretagne-schema-arretes-2022/20260209-030621/decp-2020.json",
+      "filesize": 6959049
+    },
+    {
+      "title": "decp-2021.json",
+      "format": "json",
+      "url": "https://static.data.gouv.fr/resources/donnees-essentielles-du-profil-acheteur-megalis-bretagne-schema-arretes-2022/20261203-030318/decp-2021.json",
+      "filesize": 8979807
+    },
+    {
+      "title": "decp-2024.json",
+      "format": "json",
+      "url": "https://static.data.gouv.fr/resources/donnees-essentielles-du-profil-acheteur-megalis-bretagne-schema-arretes-2022/20261203-000431/decp-2024.json",
+      "filesize": 10709607
+    },
+    {
+      "title": "decp-2023.json",
+      "format": "json",
+      "url": "https://static.data.gouv.fr/resources/donnees-essentielles-du-profil-acheteur-megalis-bretagne-schema-arretes-2022/20261203-040357/decp-2023.json",
+      "filesize": 9869869
+    },
+    {
+      "title": "decp-2025.json",
+      "format": "json",
+      "url": "https://static.data.gouv.fr/resources/donnees-essentielles-du-profil-acheteur-megalis-bretagne-schema-arretes-2022/20261203-010434/decp-2025.json",
+      "filesize": 11760499
+    }
+  ]
+}
