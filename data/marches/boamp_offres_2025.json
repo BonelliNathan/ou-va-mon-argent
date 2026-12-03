@@ -1,0 +1,570 @@
+{
+  "meta": {
+    "source": "BOAMP (boamp-datadila.opendatasoft.com, dataset boamp)",
+    "annee": 2025,
+    "fetched_at": "2026-12-03T10:34:13-05:00",
+    "fiabilite": "vérifié (avis lus via API ODS) ; FNS = lecture de texte libre, couverture partielle",
+    "perimetre": "avis de résultat MAPA et FNS (sous les seuils européens) ; JOUE : voir ted_offres",
+    "avis_lus": 9391,
+    "taux_offre_unique_pct": 16.8,
+    "lots_avec_nombre": 6064
+  },
+  "par_famille": {
+    "FNS": {
+      "avis": 8299,
+      "avis_avec_nombre": 2769,
+      "lots": 5702,
+      "lots_offre_unique": 941,
+      "couverture_pct": 33.4,
+      "taux_offre_unique_pct": 16.5
+    },
+    "MAPA": {
+      "avis": 1092,
+      "avis_avec_nombre": 362,
+      "lots": 362,
+      "lots_offre_unique": 75,
+      "couverture_pct": 33.2,
+      "taux_offre_unique_pct": 20.7
+    }
+  },
+  "par_procedure": [
+    {
+      "famille": "FNS",
+      "procedure": "/",
+      "lots": 5702,
+      "taux_pct": 16.5
+    },
+    {
+      "famille": "MAPA",
+      "procedure": "PROCEDURE_ADAPTE/",
+      "lots": 362,
+      "taux_pct": 20.7
+    }
+  ],
+  "acheteurs_20_lots_et_plus": [
+    {
+      "acheteur": "Ville de Toulon",
+      "lots": 22,
+      "offre_unique": 13,
+      "taux_pct": 59.1
+    },
+    {
+      "acheteur": "Communauté de Communes Côte Ouest Centre Manche",
+      "lots": 21,
+      "offre_unique": 12,
+      "taux_pct": 57.1
+    },
+    {
+      "acheteur": "Région Occitanie",
+      "lots": 27,
+      "offre_unique": 15,
+      "taux_pct": 55.6
+    },
+    {
+      "acheteur": "Ville de Sevran",
+      "lots": 21,
+      "offre_unique": 9,
+      "taux_pct": 42.9
+    },
+    {
+      "acheteur": "Eau De Paris",
+      "lots": 35,
+      "offre_unique": 13,
+      "taux_pct": 37.1
+    },
+    {
+      "acheteur": "Cnfpt - Direction de l'achat public",
+      "lots": 27,
+      "offre_unique": 9,
+      "taux_pct": 33.3
+    },
+    {
+      "acheteur": "Communauté d'agglomération Rochefort Océan",
+      "lots": 22,
+      "offre_unique": 7,
+      "taux_pct": 31.8
+    },
+    {
+      "acheteur": "Conseil départemental du Gard",
+      "lots": 83,
+      "offre_unique": 26,
+      "taux_pct": 31.3
+    },
+    {
+      "acheteur": "Brest métropole",
+      "lots": 29,
+      "offre_unique": 9,
+      "taux_pct": 31.0
+    },
+    {
+      "acheteur": "Conseil Départemental du Cher",
+      "lots": 51,
+      "offre_unique": 15,
+      "taux_pct": 29.4
+    },
+    {
+      "acheteur": "Communauté de Communes du Massif du Sancy",
+      "lots": 23,
+      "offre_unique": 6,
+      "taux_pct": 26.1
+    },
+    {
+      "acheteur": "Mairie de Carvin",
+      "lots": 33,
+      "offre_unique": 8,
+      "taux_pct": 24.2
+    },
+    {
+      "acheteur": "Ville de Canet-en-Roussillon",
+      "lots": 58,
+      "offre_unique": 14,
+      "taux_pct": 24.1
+    },
+    {
+      "acheteur": "Département de la Seine-Maritime - Dce1",
+      "lots": 83,
+      "offre_unique": 20,
+      "taux_pct": 24.1
+    },
+    {
+      "acheteur": "Ville De Limoges",
+      "lots": 55,
+      "offre_unique": 13,
+      "taux_pct": 23.6
+    },
+    {
+      "acheteur": "Ville d'Avignon",
+      "lots": 26,
+      "offre_unique": 6,
+      "taux_pct": 23.1
+    },
+    {
+      "acheteur": "Communauté d'agglomération du Boulonnais",
+      "lots": 31,
+      "offre_unique": 7,
+      "taux_pct": 22.6
+    },
+    {
+      "acheteur": "Ville du Mans",
+      "lots": 84,
+      "offre_unique": 19,
+      "taux_pct": 22.6
+    },
+    {
+      "acheteur": "Centre Hospitalier de Lens",
+      "lots": 23,
+      "offre_unique": 5,
+      "taux_pct": 21.7
+    },
+    {
+      "acheteur": "Chac Alès-Cévennes",
+      "lots": 52,
+      "offre_unique": 11,
+      "taux_pct": 21.2
+    },
+    {
+      "acheteur": "Ville Amiens",
+      "lots": 34,
+      "offre_unique": 7,
+      "taux_pct": 20.6
+    },
+    {
+      "acheteur": "Commune de Port de Bouc",
+      "lots": 25,
+      "offre_unique": 5,
+      "taux_pct": 20.0
+    },
+    {
+      "acheteur": "Mairie d'Aix-en-Provence",
+      "lots": 20,
+      "offre_unique": 4,
+      "taux_pct": 20.0
+    },
+    {
+      "acheteur": "Oph 65",
+      "lots": 20,
+      "offre_unique": 4,
+      "taux_pct": 20.0
+    },
+    {
+      "acheteur": "Commune d'Eybens",
+      "lots": 21,
+      "offre_unique": 4,
+      "taux_pct": 19.0
+    },
+    {
+      "acheteur": "Département des Hautes-Alpes",
+      "lots": 27,
+      "offre_unique": 5,
+      "taux_pct": 18.5
+    },
+    {
+      "acheteur": "Eppdcsi - Universcience Etablissement public à caractère industriel et commercial créé par décret interministériel du 3 décembre 2009",
+      "lots": 33,
+      "offre_unique": 6,
+      "taux_pct": 18.2
+    },
+    {
+      "acheteur": "Le Mans Métropole",
+      "lots": 39,
+      "offre_unique": 7,
+      "taux_pct": 17.9
+    },
+    {
+      "acheteur": "Ville de Rochefort",
+      "lots": 34,
+      "offre_unique": 6,
+      "taux_pct": 17.6
+    },
+    {
+      "acheteur": "Département de la Haute-Savoie",
+      "lots": 46,
+      "offre_unique": 8,
+      "taux_pct": 17.4
+    },
+    {
+      "acheteur": "Département des Hautes Pyrénées",
+      "lots": 36,
+      "offre_unique": 6,
+      "taux_pct": 16.7
+    },
+    {
+      "acheteur": "Département de la Sarthe",
+      "lots": 32,
+      "offre_unique": 5,
+      "taux_pct": 15.6
+    },
+    {
+      "acheteur": "Département de la Savoie",
+      "lots": 26,
+      "offre_unique": 4,
+      "taux_pct": 15.4
+    },
+    {
+      "acheteur": "Communauté d'Agglomération Béziers Méditerranée",
+      "lots": 35,
+      "offre_unique": 5,
+      "taux_pct": 14.3
+    },
+    {
+      "acheteur": "Saint-Nazaire Agglomération -  la Carene",
+      "lots": 21,
+      "offre_unique": 3,
+      "taux_pct": 14.3
+    },
+    {
+      "acheteur": "Grand Annecy",
+      "lots": 28,
+      "offre_unique": 4,
+      "taux_pct": 14.3
+    },
+    {
+      "acheteur": "Département de la Haute-Loire",
+      "lots": 85,
+      "offre_unique": 12,
+      "taux_pct": 14.1
+    },
+    {
+      "acheteur": "Commune de Saint-Denis",
+      "lots": 44,
+      "offre_unique": 6,
+      "taux_pct": 13.6
+    },
+    {
+      "acheteur": "Communaute De Communes Du Pays De Lafrancaise",
+      "lots": 22,
+      "offre_unique": 3,
+      "taux_pct": 13.6
+    },
+    {
+      "acheteur": "Région Grand Est",
+      "lots": 30,
+      "offre_unique": 4,
+      "taux_pct": 13.3
+    },
+    {
+      "acheteur": "Sdec Energie",
+      "lots": 24,
+      "offre_unique": 3,
+      "taux_pct": 12.5
+    },
+    {
+      "acheteur": "Ville De Saint Nazaire",
+      "lots": 48,
+      "offre_unique": 6,
+      "taux_pct": 12.5
+    },
+    {
+      "acheteur": "Communauté  d'Agglomération de Cergy-Pontoise",
+      "lots": 41,
+      "offre_unique": 5,
+      "taux_pct": 12.2
+    },
+    {
+      "acheteur": "Service Départemental d'Incendie et de Secours de Lot-et-Garonne",
+      "lots": 41,
+      "offre_unique": 5,
+      "taux_pct": 12.2
+    },
+    {
+      "acheteur": "Ville Liévin",
+      "lots": 26,
+      "offre_unique": 3,
+      "taux_pct": 11.5
+    },
+    {
+      "acheteur": "Syndicat Mixte Ports de Normandie",
+      "lots": 35,
+      "offre_unique": 4,
+      "taux_pct": 11.4
+    },
+    {
+      "acheteur": "Département de l'Ardèche",
+      "lots": 35,
+      "offre_unique": 4,
+      "taux_pct": 11.4
+    },
+    {
+      "acheteur": "Ca Aurillac Agglomeration",
+      "lots": 27,
+      "offre_unique": 3,
+      "taux_pct": 11.1
+    },
+    {
+      "acheteur": "Collectivite Territoriale De Guyane",
+      "lots": 36,
+      "offre_unique": 4,
+      "taux_pct": 11.1
+    },
+    {
+      "acheteur": "Département de la Manche",
+      "lots": 93,
+      "offre_unique": 10,
+      "taux_pct": 10.8
+    },
+    {
+      "acheteur": "Mairie de Perpignan",
+      "lots": 37,
+      "offre_unique": 4,
+      "taux_pct": 10.8
+    },
+    {
+      "acheteur": "Departement De L'Allier",
+      "lots": 28,
+      "offre_unique": 3,
+      "taux_pct": 10.7
+    },
+    {
+      "acheteur": "Ville de Grand-Couronne",
+      "lots": 28,
+      "offre_unique": 3,
+      "taux_pct": 10.7
+    },
+    {
+      "acheteur": "Ville de Lyon",
+      "lots": 83,
+      "offre_unique": 8,
+      "taux_pct": 9.6
+    },
+    {
+      "acheteur": "Département de la Dordogne",
+      "lots": 21,
+      "offre_unique": 2,
+      "taux_pct": 9.5
+    },
+    {
+      "acheteur": "Ville Des Pennes Mirabeau",
+      "lots": 34,
+      "offre_unique": 3,
+      "taux_pct": 8.8
+    },
+    {
+      "acheteur": "Ca Portes de France - Thionville",
+      "lots": 36,
+      "offre_unique": 3,
+      "taux_pct": 8.3
+    },
+    {
+      "acheteur": "Ca Caux Seine Agglo",
+      "lots": 24,
+      "offre_unique": 2,
+      "taux_pct": 8.3
+    },
+    {
+      "acheteur": "Mairie de Saint-Chamond",
+      "lots": 26,
+      "offre_unique": 2,
+      "taux_pct": 7.7
+    },
+    {
+      "acheteur": "Mairie de Villeneuve-Sur-Lot",
+      "lots": 26,
+      "offre_unique": 2,
+      "taux_pct": 7.7
+    },
+    {
+      "acheteur": "Conseil Départemental du Morbihan",
+      "lots": 27,
+      "offre_unique": 2,
+      "taux_pct": 7.4
+    },
+    {
+      "acheteur": "Conseil Départemental de la Charente",
+      "lots": 29,
+      "offre_unique": 2,
+      "taux_pct": 6.9
+    },
+    {
+      "acheteur": "Communauté Urbaine Caen La Mer",
+      "lots": 30,
+      "offre_unique": 2,
+      "taux_pct": 6.7
+    },
+    {
+      "acheteur": "Ecole nationale supérieure des officiers de sapeurs-pompiers",
+      "lots": 20,
+      "offre_unique": 1,
+      "taux_pct": 5.0
+    },
+    {
+      "acheteur": "Conseil départemental du Cantal",
+      "lots": 20,
+      "offre_unique": 1,
+      "taux_pct": 5.0
+    },
+    {
+      "acheteur": "Mairie de Gerzat",
+      "lots": 20,
+      "offre_unique": 1,
+      "taux_pct": 5.0
+    },
+    {
+      "acheteur": "Mairie de Massy",
+      "lots": 21,
+      "offre_unique": 1,
+      "taux_pct": 4.8
+    },
+    {
+      "acheteur": "Région Provence-Alpes-Côte d'Azur",
+      "lots": 22,
+      "offre_unique": 1,
+      "taux_pct": 4.5
+    },
+    {
+      "acheteur": "Spl Agate",
+      "lots": 22,
+      "offre_unique": 1,
+      "taux_pct": 4.5
+    },
+    {
+      "acheteur": "Communauté de Communes Granville Terre et Mer",
+      "lots": 22,
+      "offre_unique": 1,
+      "taux_pct": 4.5
+    },
+    {
+      "acheteur": "Collectivité européenne d'Alsace",
+      "lots": 22,
+      "offre_unique": 1,
+      "taux_pct": 4.5
+    },
+    {
+      "acheteur": "Semri",
+      "lots": 23,
+      "offre_unique": 1,
+      "taux_pct": 4.3
+    },
+    {
+      "acheteur": "Ville d'Annecy",
+      "lots": 28,
+      "offre_unique": 1,
+      "taux_pct": 3.6
+    },
+    {
+      "acheteur": "Uniformation",
+      "lots": 34,
+      "offre_unique": 1,
+      "taux_pct": 2.9
+    },
+    {
+      "acheteur": "Toulouse Métropole",
+      "lots": 37,
+      "offre_unique": 0,
+      "taux_pct": 0.0
+    },
+    {
+      "acheteur": "Ville de Villefranche-sur-Saône",
+      "lots": 20,
+      "offre_unique": 0,
+      "taux_pct": 0.0
+    },
+    {
+      "acheteur": "Conseil Departemental Du Var",
+      "lots": 40,
+      "offre_unique": 0,
+      "taux_pct": 0.0
+    }
+  ],
+  "motifs_textes_libres_top": [
+    [
+      "sans publicité ni mise en concurrence préalable - r",
+      14
+    ],
+    [
+      "sans publicité ni mise en concurrence",
+      8
+    ],
+    [
+      "sans publicité ni mise en concurrence préalable",
+      8
+    ],
+    [
+      "sans publicité ni mise en concurrence préalable dans le respect de l’article r",
+      3
+    ],
+    [
+      "sans publicité ni mise en concurrence préalable en raison de spécificités techniques conformément à l'article r2122-2 du",
+      3
+    ],
+    [
+      "sans publicité ni mise en concurrence préalables au sens de l'article r-2122-7 du code de la commande publique pour la r",
+      3
+    ],
+    [
+      "sans publicité ni mise en concurrence préalables ayant pour objet la réalisation de prestations similaires à celles qui ",
+      2
+    ],
+    [
+      "sans publicité ni mise en concurrence préalable en application des articles l",
+      2
+    ],
+    [
+      "sans publicité ni mise en concurrence opérateur économique exclusif\", \"criteresattrib\": \"énoncé dans le rc\"}, \"attributi",
+      2
+    ],
+    [
+      "sans publicité ni mise en concurrence préalables",
+      2
+    ],
+    [
+      "sans publicité ni mise en concurrence préalables conformément aux dispositions de l'article r",
+      2
+    ],
+    [
+      "sans publicité ni mise en concurrence préalable - \\nr",
+      2
+    ],
+    [
+      "article r2122-7 et celles des articles r2194-2 à r2194-9 du code de la commande publique\", \"criteresattrib\": \"valeu",
+      2
+    ],
+    [
+      "article r 2122-7 du code de la commande publique, l'acheteur se réserve la possibilité de passer un marché de travau",
+      1
+    ],
+    [
+      "sans publicité ni mise en concurrence préalable en application de l'article r2122-3 du ccp",
+      1
+    ]
+  ]
+}
