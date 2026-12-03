@@ -1,0 +1,87 @@
+{
+  "meta": {
+    "source": "DECP (acheteur UGAP, SIREN 776056467)",
+    "url": "https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets/decp-2022-marches-valides/records",
+    "fetched_at": "2026-12-03T09:34:05-05:00",
+    "fiabilite": "vérifié",
+    "unite": "nombre / €",
+    "annee": null,
+    "n": 11,
+    "colonnes": [
+      "dataset",
+      "annee",
+      "n_marches",
+      "montant_declare_eur"
+    ],
+    "note": "Marchés conclus PAR l'UGAP avec ses fournisseurs. Pas de prix catalogue. Montants = maxima d'accords-cadres.",
+    "schema": "depenses-etat/normalized@1"
+  },
+  "rows": [
+    {
+      "dataset": "decp-2022-marches-valides",
+      "annee": 2021,
+      "n_marches": 5,
+      "montant_declare_eur": 11219435.0
+    },
+    {
+      "dataset": "decp-2022-marches-valides",
+      "annee": 2022,
+      "n_marches": 2,
+      "montant_declare_eur": 102100.0
+    },
+    {
+      "dataset": "decp-2022-marches-valides",
+      "annee": 2023,
+      "n_marches": 2,
+      "montant_declare_eur": 1270.3667
+    },
+    {
+      "dataset": "decp-2022-marches-valides",
+      "annee": 2024,
+      "n_marches": 476,
+      "montant_declare_eur": 24453047251.835
+    },
+    {
+      "dataset": "decp-2022-marches-valides",
+      "annee": 2025,
+      "n_marches": 214,
+      "montant_declare_eur": 2264718134.75
+    },
+    {
+      "dataset": "decp-2022-marches-valides",
+      "annee": 2026,
+      "n_marches": 91,
+      "montant_declare_eur": 13868848720.17
+    },
+    {
+      "dataset": "decp-v3-marches-valides",
+      "annee": 2018,
+      "n_marches": 193,
+      "montant_declare_eur": 2147172453.74
+    },
+    {
+      "dataset": "decp-v3-marches-valides",
+      "annee": 2019,
+      "n_marches": 309,
+      "montant_declare_eur": 2782004455.81
+    },
+    {
+      "dataset": "decp-v3-marches-valides",
+      "annee": 2020,
+      "n_marches": 257,
+      "montant_declare_eur": 4251892129.0
+    },
+    {
+      "dataset": "decp-v3-marches-valides",
+      "annee": 2021,
+      "n_marches": 108,
+      "montant_declare_eur": 596227226.32
+    },
+    {
+      "dataset": "decp-v3-marches-valides",
+      "annee": 2022,
+      "n_marches": 1,
+      "montant_declare_eur": 1600000.0
+    }
+  ]
+}

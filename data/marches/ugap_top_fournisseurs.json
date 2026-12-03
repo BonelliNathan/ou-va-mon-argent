@@ -1,0 +1,381 @@
+{
+  "meta": {
+    "source": "DECP (acheteur UGAP)",
+    "url": "https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets/decp-2022-marches-valides/records",
+    "fetched_at": "2026-12-03T09:34:05-05:00",
+    "fiabilite": "vérifié",
+    "unite": "€ déclarés",
+    "annee": null,
+    "n": 60,
+    "colonnes": [
+      "dataset",
+      "titulaire_id",
+      "n_marches",
+      "montant_declare_eur"
+    ],
+    "note": "Top 30 titulaires par montant déclaré et par jeu.",
+    "schema": "depenses-etat/normalized@1"
+  },
+  "rows": [
+    {
+      "dataset": "decp-2022-marches-valides",
+      "titulaire_id": "31891906500157",
+      "n_marches": 9,
+      "montant_declare_eur": 2640000000.0
+    },
+    {
+      "dataset": "decp-2022-marches-valides",
+      "titulaire_id": "00658019500011",
+      "n_marches": 9,
+      "montant_declare_eur": 2460000000.0
+    },
+    {
+      "dataset": "decp-2022-marches-valides",
+      "titulaire_id": "95450607700120",
+      "n_marches": 4,
+      "montant_declare_eur": 1880000000.0
+    },
+    {
+      "dataset": "decp-2022-marches-valides",
+      "titulaire_id": "39866157900076",
+      "n_marches": 4,
+      "montant_declare_eur": 1752000000.0
+    },
+    {
+      "dataset": "decp-2022-marches-valides",
+      "titulaire_id": "83897636300013",
+      "n_marches": 4,
+      "montant_declare_eur": 1400000000.0
+    },
+    {
+      "dataset": "decp-2022-marches-valides",
+      "titulaire_id": "77565371000050",
+      "n_marches": 7,
+      "montant_declare_eur": 1362000000.0
+    },
+    {
+      "dataset": "decp-2022-marches-valides",
+      "titulaire_id": "30340959300066",
+      "n_marches": 24,
+      "montant_declare_eur": 1245600000.0
+    },
+    {
+      "dataset": "decp-2022-marches-valides",
+      "titulaire_id": "41968381800027",
+      "n_marches": 6,
+      "montant_declare_eur": 1200000000.0
+    },
+    {
+      "dataset": "decp-2022-marches-valides",
+      "titulaire_id": "30716693400033",
+      "n_marches": 2,
+      "montant_declare_eur": 1180000000.0
+    },
+    {
+      "dataset": "decp-2022-marches-valides",
+      "titulaire_id": "38873456800222",
+      "n_marches": 8,
+      "montant_declare_eur": 1159500000.0
+    },
+    {
+      "dataset": "decp-2022-marches-valides",
+      "titulaire_id": "41968381800126",
+      "n_marches": 11,
+      "montant_declare_eur": 1047000000.0
+    },
+    {
+      "dataset": "decp-2022-marches-valides",
+      "titulaire_id": "30260770000135",
+      "n_marches": 2,
+      "montant_declare_eur": 1015000000.0
+    },
+    {
+      "dataset": "decp-2022-marches-valides",
+      "titulaire_id": "42498265000014",
+      "n_marches": 6,
+      "montant_declare_eur": 944000000.0
+    },
+    {
+      "dataset": "decp-2022-marches-valides",
+      "titulaire_id": "06780042503681",
+      "n_marches": 20,
+      "montant_declare_eur": 912000000.0
+    },
+    {
+      "dataset": "decp-2022-marches-valides",
+      "titulaire_id": "38388818700028",
+      "n_marches": 10,
+      "montant_declare_eur": 824000000.0
+    },
+    {
+      "dataset": "decp-2022-marches-valides",
+      "titulaire_id": "34537566100039",
+      "n_marches": 18,
+      "montant_declare_eur": 822960000.0
+    },
+    {
+      "dataset": "decp-2022-marches-valides",
+      "titulaire_id": "44073488700167",
+      "n_marches": 1,
+      "montant_declare_eur": 800000000.0
+    },
+    {
+      "dataset": "decp-2022-marches-valides",
+      "titulaire_id": "79017204300065",
+      "n_marches": 2,
+      "montant_declare_eur": 800000000.0
+    },
+    {
+      "dataset": "decp-2022-marches-valides",
+      "titulaire_id": "70202111400112",
+      "n_marches": 14,
+      "montant_declare_eur": 793200000.0
+    },
+    {
+      "dataset": "decp-2022-marches-valides",
+      "titulaire_id": "39950664100501",
+      "n_marches": 12,
+      "montant_declare_eur": 786960000.0
+    },
+    {
+      "dataset": "decp-2022-marches-valides",
+      "titulaire_id": "07150193600042",
+      "n_marches": 3,
+      "montant_declare_eur": 760000000.0
+    },
+    {
+      "dataset": "decp-2022-marches-valides",
+      "titulaire_id": "54201695103266",
+      "n_marches": 18,
+      "montant_declare_eur": 687360000.0
+    },
+    {
+      "dataset": "decp-2022-marches-valides",
+      "titulaire_id": "33871443900027",
+      "n_marches": 9,
+      "montant_declare_eur": 646000000.0
+    },
+    {
+      "dataset": "decp-2022-marches-valides",
+      "titulaire_id": "05680065901732",
+      "n_marches": 2,
+      "montant_declare_eur": 600000000.0
+    },
+    {
+      "dataset": "decp-2022-marches-valides",
+      "titulaire_id": "77567529100444",
+      "n_marches": 4,
+      "montant_declare_eur": 553200000.0
+    },
+    {
+      "dataset": "decp-2022-marches-valides",
+      "titulaire_id": "84161930700017",
+      "n_marches": 5,
+      "montant_declare_eur": 530000000.0
+    },
+    {
+      "dataset": "decp-2022-marches-valides",
+      "titulaire_id": "30927691300030",
+      "n_marches": 1,
+      "montant_declare_eur": 500000000.0
+    },
+    {
+      "dataset": "decp-2022-marches-valides",
+      "titulaire_id": "88358970700057",
+      "n_marches": 1,
+      "montant_declare_eur": 500000000.0
+    },
+    {
+      "dataset": "decp-2022-marches-valides",
+      "titulaire_id": "33218581800025",
+      "n_marches": 5,
+      "montant_declare_eur": 484000000.0
+    },
+    {
+      "dataset": "decp-2022-marches-valides",
+      "titulaire_id": "33487550700033",
+      "n_marches": 3,
+      "montant_declare_eur": 450000000.0
+    },
+    {
+      "dataset": "decp-v3-marches-valides",
+      "titulaire_id": 42498265000014,
+      "n_marches": 23,
+      "montant_declare_eur": 769085909.0
+    },
+    {
+      "dataset": "decp-v3-marches-valides",
+      "titulaire_id": 38873456800495,
+      "n_marches": 4,
+      "montant_declare_eur": 448000000.0
+    },
+    {
+      "dataset": "decp-v3-marches-valides",
+      "titulaire_id": 41968381800183,
+      "n_marches": 4,
+      "montant_declare_eur": 388000000.0
+    },
+    {
+      "dataset": "decp-v3-marches-valides",
+      "titulaire_id": 38873456800222,
+      "n_marches": 14,
+      "montant_declare_eur": 355785909.0
+    },
+    {
+      "dataset": "decp-v3-marches-valides",
+      "titulaire_id": 31891906500157,
+      "n_marches": 3,
+      "montant_declare_eur": 348000000.0
+    },
+    {
+      "dataset": "decp-v3-marches-valides",
+      "titulaire_id": 95450607700120,
+      "n_marches": 3,
+      "montant_declare_eur": 348000000.0
+    },
+    {
+      "dataset": "decp-v3-marches-valides",
+      "titulaire_id": 6780042503681,
+      "n_marches": 16,
+      "montant_declare_eur": 309219100.0
+    },
+    {
+      "dataset": "decp-v3-marches-valides",
+      "titulaire_id": 32682006500778,
+      "n_marches": 2,
+      "montant_declare_eur": 240000000.0
+    },
+    {
+      "dataset": "decp-v3-marches-valides",
+      "titulaire_id": 40802471900572,
+      "n_marches": 1,
+      "montant_declare_eur": 200000000.0
+    },
+    {
+      "dataset": "decp-v3-marches-valides",
+      "titulaire_id": 47976684200724,
+      "n_marches": 1,
+      "montant_declare_eur": 200000000.0
+    },
+    {
+      "dataset": "decp-v3-marches-valides",
+      "titulaire_id": 70204275500109,
+      "n_marches": 1,
+      "montant_declare_eur": 200000000.0
+    },
+    {
+      "dataset": "decp-v3-marches-valides",
+      "titulaire_id": 30716693400033,
+      "n_marches": 2,
+      "montant_declare_eur": 191708800.0
+    },
+    {
+      "dataset": "decp-v3-marches-valides",
+      "titulaire_id": 41968381800027,
+      "n_marches": 1,
+      "montant_declare_eur": 181708800.0
+    },
+    {
+      "dataset": "decp-v3-marches-valides",
+      "titulaire_id": 66201806800038,
+      "n_marches": 3,
+      "montant_declare_eur": 179708800.0
+    },
+    {
+      "dataset": "decp-v3-marches-valides",
+      "titulaire_id": 33762184100903,
+      "n_marches": 3,
+      "montant_declare_eur": 171919440.0
+    },
+    {
+      "dataset": "decp-v3-marches-valides",
+      "titulaire_id": 73820526901882,
+      "n_marches": 3,
+      "montant_declare_eur": 151765740.0
+    },
+    {
+      "dataset": "decp-v3-marches-valides",
+      "titulaire_id": 43322484700056,
+      "n_marches": 1,
+      "montant_declare_eur": 150000000.0
+    },
+    {
+      "dataset": "decp-v3-marches-valides",
+      "titulaire_id": 44302124100072,
+      "n_marches": 1,
+      "montant_declare_eur": 150000000.0
+    },
+    {
+      "dataset": "decp-v3-marches-valides",
+      "titulaire_id": 43451823900034,
+      "n_marches": 2,
+      "montant_declare_eur": 132229440.0
+    },
+    {
+      "dataset": "decp-v3-marches-valides",
+      "titulaire_id": 73207531200122,
+      "n_marches": 2,
+      "montant_declare_eur": 120000000.0
+    },
+    {
+      "dataset": "decp-v3-marches-valides",
+      "titulaire_id": 32520472500023,
+      "n_marches": 5,
+      "montant_declare_eur": 115991000.0
+    },
+    {
+      "dataset": "decp-v3-marches-valides",
+      "titulaire_id": 57172266900264,
+      "n_marches": 5,
+      "montant_declare_eur": 115272160.0
+    },
+    {
+      "dataset": "decp-v3-marches-valides",
+      "titulaire_id": 31501335901161,
+      "n_marches": 16,
+      "montant_declare_eur": 110586667.0
+    },
+    {
+      "dataset": "decp-v3-marches-valides",
+      "titulaire_id": 38048476600031,
+      "n_marches": 4,
+      "montant_declare_eur": 109580000.0
+    },
+    {
+      "dataset": "decp-v3-marches-valides",
+      "titulaire_id": 34775475600026,
+      "n_marches": 3,
+      "montant_declare_eur": 109432160.0
+    },
+    {
+      "dataset": "decp-v3-marches-valides",
+      "titulaire_id": 34243932000074,
+      "n_marches": 4,
+      "montant_declare_eur": 96800000.0
+    },
+    {
+      "dataset": "decp-v3-marches-valides",
+      "titulaire_id": 41027519200012,
+      "n_marches": 5,
+      "montant_declare_eur": 94520000.0
+    },
+    {
+      "dataset": "decp-v3-marches-valides",
+      "titulaire_id": 75750102800158,
+      "n_marches": 5,
+      "montant_declare_eur": 93244867.0
+    },
+    {
+      "dataset": "decp-v3-marches-valides",
+      "titulaire_id": 60205531102533,
+      "n_marches": 3,
+      "montant_declare_eur": 92918700.0
+    },
+    {
+      "dataset": "decp-v3-marches-valides",
+      "titulaire_id": 35152822900088,
+      "n_marches": 1,
+      "montant_declare_eur": 91000000.0
+    }
+  ]
+}
