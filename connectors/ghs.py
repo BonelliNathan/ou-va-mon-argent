@@ -5,7 +5,7 @@ import json
 import zipfile
 from pathlib import Path
 
-from .base import Report, RAW, http_get_bytes, now_iso, stamp_dir
+from .base import Report, RAW, http_get_bytes, now_iso, since_year, stamp_dir
 from .registry import register
 
 URLS = {
@@ -27,13 +27,16 @@ def _parse_euro(v):
 
 
 @register("ghs")
-def fetch(since=None):
+def fetch(since: str | None = None):
     """Télécharge les ZIP GHS ATIH et extrait ghs_pub.csv (tarifs €)."""
     day = stamp_dir(RAW, "ghs")
     OUT.mkdir(parents=True, exist_ok=True)
     years = []
     try:
+        y0 = since_year(since, 2025)  # --since AAAA : millésimes >= AAAA
         for year, url in URLS.items():
+            if year < y0:
+                continue
             blob = http_get_bytes(url, timeout=90)
             zname = ZIP_NAMES[year]
             (day / zname).write_bytes(blob)
