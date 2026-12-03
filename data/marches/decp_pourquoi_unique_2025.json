@@ -1,7 +1,7 @@
 {
   "meta": {
     "source": "DECP decp-2022-marches-valides (data.economie.gouv.fr)",
-    "fetched_at": "2026-12-03T09:52:30-05:00",
+    "fetched_at": "2026-12-03T09:57:07-05:00",
     "annee": 2025,
     "fiabilite": "vérifié (calcul sur offres connues ; 'MQ NC' exclu)",
     "note": "SPMC = marché passé sans publicité ni mise en concurrence préalable. Le motif légal (urgence, exclusivité, montant < seuil) n'est pas dans DECP. Taux hors SPMC = taux sur les marchés mis en concurrence.",
@@ -54,6 +54,104 @@
       "connus": 171,
       "unique": 35,
       "taux_offre_unique_pct": 20.5
+    }
+  ],
+  "par_systeme_source": [
+    {
+      "source": "DGFIP – PES MARCHÉ",
+      "total": 102421,
+      "connus": 69057,
+      "unique": 19460,
+      "offres_manquantes_pct": 32.6,
+      "taux_offre_unique_pct": 28.2
+    },
+    {
+      "source": "AWS",
+      "total": 51685,
+      "connus": 51685,
+      "unique": 11952,
+      "offres_manquantes_pct": 0.0,
+      "taux_offre_unique_pct": 23.1
+    },
+    {
+      "source": "AIFE_PLACE",
+      "total": 27562,
+      "connus": 27562,
+      "unique": 6162,
+      "offres_manquantes_pct": 0.0,
+      "taux_offre_unique_pct": 22.4
+    },
+    {
+      "source": "ATEXO",
+      "total": 27218,
+      "connus": 27218,
+      "unique": 7312,
+      "offres_manquantes_pct": 0.0,
+      "taux_offre_unique_pct": 26.9
+    },
+    {
+      "source": "ACHAT PUBLIC",
+      "total": 12740,
+      "connus": 12740,
+      "unique": 2350,
+      "offres_manquantes_pct": 0.0,
+      "taux_offre_unique_pct": 18.4
+    },
+    {
+      "source": "DEMATIS",
+      "total": 11513,
+      "connus": 11513,
+      "unique": 2549,
+      "offres_manquantes_pct": 0.0,
+      "taux_offre_unique_pct": 22.1
+    },
+    {
+      "source": "AIFE_ATLINE",
+      "total": 9477,
+      "connus": 9477,
+      "unique": 2017,
+      "offres_manquantes_pct": 0.0,
+      "taux_offre_unique_pct": 21.3
+    },
+    {
+      "source": "MEGALIS BRETAGNE",
+      "total": 7639,
+      "connus": 7639,
+      "unique": 1650,
+      "offres_manquantes_pct": 0.0,
+      "taux_offre_unique_pct": 21.6
+    },
+    {
+      "source": "SPL-XDEMAT",
+      "total": 2279,
+      "connus": 2279,
+      "unique": 477,
+      "offres_manquantes_pct": 0.0,
+      "taux_offre_unique_pct": 20.9
+    },
+    {
+      "source": "AIFE_CERTEUROPE",
+      "total": 2136,
+      "connus": 2136,
+      "unique": 530,
+      "offres_manquantes_pct": 0.0,
+      "taux_offre_unique_pct": 24.8
+    },
+    {
+      "source": "AIFE_VILLE-DE-PARIS",
+      "total": 1414,
+      "connus": 1414,
+      "unique": 346,
+      "offres_manquantes_pct": 0.0,
+      "taux_offre_unique_pct": 24.5
+    },
+    {
+      "source": "AIFE_APCFC",
+      "total": 697,
+      "connus": 697,
+      "unique": 117,
+      "offres_manquantes_pct": 0.0,
+      "taux_offre_unique_pct": 16.8
     }
   ],
   "acheteurs_fort_taux": [
@@ -851,7 +949,7 @@
     },
     {
       "acheteur_id": "26640567900017",
-      "nom": null,
+      "nom": "CENTRE HOSPITALIER DE LA COTE BASQUE",
       "n_connus": 72,
       "n_offre_unique": 49,
       "taux_pct": 68.1,

@@ -42,6 +42,18 @@ def fetch(since: str | None = None) -> Report:
             [{"procedure": p, **v, "taux_offre_unique_pct": round(100 * v["unique"] / v["connus"], 1) if v["connus"] else None} for p, v in proc.items()],
             key=lambda r: -r["total"])
 
+        # 1bis. qualité : par système source (plateforme) — part de nombres d'offres manquants et taux d'offre unique
+        src = defaultdict(lambda: {"total": 0, "connus": 0, "unique": 0})
+        for x in _ex(select="source,offresrecues,count(*) as n", where=w, group_by="source,offresrecues"):
+            k = x["source"] or "NC"
+            src[k]["total"] += x["n"]
+            if str(x["offresrecues"]).isdigit():
+                src[k]["connus"] += x["n"]
+                src[k]["unique"] += x["n"] if x["offresrecues"] == "1" else 0
+        par_source = sorted([{"source": k, **v, "offres_manquantes_pct": round(100 * (v["total"] - v["connus"]) / v["total"], 1),
+                              "taux_offre_unique_pct": round(100 * v["unique"] / v["connus"], 1) if v["connus"] else None}
+                             for k, v in src.items() if v["total"] >= 500], key=lambda r: -r["total"])
+
         # 2. acheteurs à fort taux
         ach = [r for r in __import__("json").loads((NORM / "marches" / f"decp_acheteurs_offre_unique_{year}.json").read_text(encoding="utf-8"))["rows"]
                if r["taux_offre_unique_pct"] >= SEUIL]
@@ -91,7 +103,7 @@ def fetch(since: str | None = None) -> Report:
         p = write_json(NORM / "marches" / f"decp_pourquoi_unique_{year}.json", {
             "meta": {"source": "DECP decp-2022-marches-valides (data.economie.gouv.fr)", "fetched_at": now_iso(), "annee": year,
                      "fiabilite": "vérifié (calcul sur offres connues ; 'MQ NC' exclu)", "note": meta_note, "seuil_fort_taux_pct": SEUIL},
-            "reference_nationale": base, "par_procedure": par_procedure, "acheteurs_fort_taux": out, "cpv_divisions_taux_eleve": par_cpv[:15]})
+            "reference_nationale": base, "par_procedure": par_procedure, "par_systeme_source": par_source, "acheteurs_fort_taux": out, "cpv_divisions_taux_eleve": par_cpv[:15]})
         return Report("decp_pourquoi_unique", True, now_iso(), since=str(year), records=len(out), files=[str(p.relative_to(ROOT))], endpoint=B)
     except Exception as e:  # noqa: BLE001
         return Report("decp_pourquoi_unique", False, now_iso(), since=str(year), error=str(e), endpoint=B)
