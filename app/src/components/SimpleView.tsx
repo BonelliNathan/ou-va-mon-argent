@@ -230,18 +230,19 @@ export function SimpleView({ data }: Props) {
         )}
         <h2>{title}</h2>
         <p className="lead">
-          Survolez une barre pour une explication courte. Cliquez pour un graphique plus précis. Unités APD : millions USD
+          {narrow ? 'Touchez une barre pour une explication courte, touchez-la encore pour zoomer.' : 'Survolez une barre pour une explication courte. Cliquez pour un graphique plus précis.'} Unités APD : millions USD
           courants (OCDE). L’aide militaire Ukraine est hors APD (échelle différente).
         </p>
       </div>
       <div className="chart-wrap">
         <ResponsiveContainer width="100%" height={Math.max(300, rows.length * (narrow ? 44 : 36))}>
-          <BarChart data={rows} layout="vertical" margin={{ left: 0, right: narrow ? 8 : 24, top: 8, bottom: 8 }}>
+          <BarChart data={rows} layout="vertical" margin={{ left: 0, right: narrow ? 20 : 24, top: 8, bottom: 8 }}>
             <CartesianGrid strokeDasharray="3 3" horizontal={false} />
-            <XAxis type="number" tickFormatter={(v) => frNum(v as number, 0)} tick={{ fontSize: narrow ? 10 : 12 }} />
+            <XAxis type="number" domain={[0, "dataMax"]} tickFormatter={(v) => frNum(v as number, 0)} tick={{ fontSize: narrow ? 10 : 12 }} />
             <YAxis type="category" dataKey="label" width={narrow ? 96 : 170} interval={0} tickFormatter={(s: string) => (narrow && s.length > 16 ? s.slice(0, 15) + '…' : s)} tick={{ fontSize: narrow ? 11 : 12 }} />
             {!narrow && <Tooltip content={<CustomTip />} />}
             <Bar
+              isAnimationActive={false}
               dataKey="value"
               radius={[0, 6, 6, 0]}
               onClick={(d) => {
