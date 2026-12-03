@@ -106,7 +106,7 @@ export type Drill =
   | { kind: 'pack'; pack: 'maghreb' | 'afrique' | 'ukraine' | 'palestine' | 'ue' | 'multi' }
   | { kind: 'pays'; code: string };
 
-export type Sujet = 'aide' | 'marches';
+export type Sujet = 'aide' | 'marches' | 'prix';
 
 export type Acheteur = {
   id: string; nom: string | null; n: number; connus: number; unique: number; taux: number; montant_eur: number;
@@ -120,3 +120,15 @@ export type Marches = {
   par_systeme_source: { source: string; total: number; offres_manquantes_pct: number; taux_offre_unique_pct: number | null }[];
   acheteurs: Acheteur[];
 };
+
+export interface PrixLigne {
+  acheteur: string; categorie: 'chaise' | 'table' | 'bureau'; description: string; annee: number; prix_ht: number; prix_ttc: number;
+  ttc_origine: string; type_prix: string; titulaire: string; retenu: boolean; source_url: string; source_note: string; limites: string[];
+}
+export interface PrixUnitaires {
+  meta: { avertissement: string; pas_comparable: string[]; tva_hypothese_pct: number };
+  groupes: Record<string, { lignes: number; acheteurs: string[]; par_annee: Record<string, { n: number; acheteurs: number; min_ht: number; max_ht: number }> }>;
+  lignes: PrixLigne[];
+  paniers: { acheteur: string; panier: string; offres_total_ht: Record<string, number>; retenu: string; note: string; source_url: string }[];
+  sans_prix_unitaire_lus: { acheteur: string; acte: string; constat: string }[];
+}

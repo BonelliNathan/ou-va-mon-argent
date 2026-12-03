@@ -1,0 +1,718 @@
+{
+  "meta": {
+    "fiabilite": "vérifié (recopié ou extrait de PDF publics) ; très petit échantillon",
+    "unites": "euros, HT sauf mention",
+    "tva_hypothese_pct": 20,
+    "avertissement": "Premier comparatif, NON statistique : 2 acheteurs avec prix unitaires (Vélizy, Saint-Carreuc) et 1 panier sans prix unitaire (Luitré-Dompierre). Aucun couple de lignes n'est réellement comparable (année, nature du prix, gamme, quantités). Ne pas en tirer de classement d'acheteurs.",
+    "pas_comparable": [
+      "années différentes (aucune indexation appliquée)",
+      "bordereau d'accord-cadre vs devis d'achat ponctuel",
+      "chaise éducatif/restauration/maternelle : gammes différentes",
+      "livraison et éco-contribution non homogènes",
+      "bureau : un seul relevé (Vélizy, bureau de professeur)"
+    ]
+  },
+  "groupes": {
+    "chaise": {
+      "lignes": 10,
+      "acheteurs": [
+        "Commune de Saint-Carreuc (22)",
+        "Ville de Vélizy-Villacoublay (78)"
+      ],
+      "par_annee": {
+        "2021": {
+          "n": 2,
+          "acheteurs": 1,
+          "min_ht": 24.5,
+          "max_ht": 32.5
+        },
+        "2023": {
+          "n": 4,
+          "acheteurs": 1,
+          "min_ht": 30.16,
+          "max_ht": 47.73
+        },
+        "2024": {
+          "n": 2,
+          "acheteurs": 1,
+          "min_ht": 31.52,
+          "max_ht": 41.81
+        },
+        "2026": {
+          "n": 2,
+          "acheteurs": 1,
+          "min_ht": 57.45,
+          "max_ht": 60.83
+        }
+      },
+      "comparable": false
+    },
+    "table": {
+      "lignes": 13,
+      "acheteurs": [
+        "Ville de Vélizy-Villacoublay (78)"
+      ],
+      "par_annee": {
+        "2021": {
+          "n": 4,
+          "acheteurs": 1,
+          "min_ht": 49.5,
+          "max_ht": 74.5
+        },
+        "2023": {
+          "n": 5,
+          "acheteurs": 1,
+          "min_ht": 60.94,
+          "max_ht": 172.35
+        },
+        "2024": {
+          "n": 4,
+          "acheteurs": 1,
+          "min_ht": 63.69,
+          "max_ht": 95.85
+        }
+      },
+      "comparable": false
+    },
+    "bureau": {
+      "lignes": 3,
+      "acheteurs": [
+        "Ville de Vélizy-Villacoublay (78)"
+      ],
+      "par_annee": {
+        "2021": {
+          "n": 1,
+          "acheteurs": 1,
+          "min_ht": 230.0,
+          "max_ht": 230.0
+        },
+        "2023": {
+          "n": 1,
+          "acheteurs": 1,
+          "min_ht": 283.18,
+          "max_ht": 283.18
+        },
+        "2024": {
+          "n": 1,
+          "acheteurs": 1,
+          "min_ht": 295.92,
+          "max_ht": 295.92
+        }
+      },
+      "comparable": false
+    }
+  },
+  "lignes": [
+    {
+      "acheteur": "Ville de Vélizy-Villacoublay (78)",
+      "categorie": "table",
+      "description": "Table rectangulaire, 120x60cm",
+      "type_prix": "bordereau d'accord-cadre (BPU)",
+      "titulaire": "MOBIDECOR",
+      "livraison": "incluse (fourniture et livraison)",
+      "eco_contribution": "non précisée",
+      "quantite_ref": null,
+      "retenu": true,
+      "annee": 2021,
+      "prix_ht": 74.5,
+      "source_url": "https://www.velizy-villacoublay.fr/uploads/media/default/0001/15/8066721ffffbd3c451ed4ab0e49559f54a10b47e.pdf",
+      "source_note": "prix initial du marché 2020-38 (notifié 03/2021)",
+      "prix_ttc": 89.4,
+      "ttc_origine": "calculé (TVA 20 %)",
+      "limites": [
+        "prix de bordereau, pas un prix payé (remises catalogue et quantités commandées inconnues)",
+        "éco-contribution non précisée",
+        "descriptif réduit"
+      ]
+    },
+    {
+      "acheteur": "Ville de Vélizy-Villacoublay (78)",
+      "categorie": "table",
+      "description": "Table rectangulaire, 120x60cm",
+      "type_prix": "bordereau d'accord-cadre (BPU)",
+      "titulaire": "MOBIDECOR",
+      "livraison": "incluse (fourniture et livraison)",
+      "eco_contribution": "non précisée",
+      "quantite_ref": null,
+      "retenu": true,
+      "annee": 2023,
+      "prix_ht": 91.72,
+      "source_url": "https://www.velizy-villacoublay.fr/uploads/media/default/0001/15/8066721ffffbd3c451ed4ab0e49559f54a10b47e.pdf",
+      "source_note": "avenant 2, +23,10 %",
+      "prix_ttc": 110.06,
+      "ttc_origine": "calculé (TVA 20 %)",
+      "limites": [
+        "prix de bordereau, pas un prix payé (remises catalogue et quantités commandées inconnues)",
+        "éco-contribution non précisée",
+        "descriptif réduit"
+      ]
+    },
+    {
+      "acheteur": "Ville de Vélizy-Villacoublay (78)",
+      "categorie": "table",
+      "description": "Table rectangulaire, 120x60cm",
+      "type_prix": "bordereau d'accord-cadre (BPU)",
+      "titulaire": "MOBIDECOR",
+      "livraison": "incluse (fourniture et livraison)",
+      "eco_contribution": "non précisée",
+      "quantite_ref": null,
+      "retenu": true,
+      "annee": 2024,
+      "prix_ht": 95.85,
+      "source_url": "https://www.velizy-villacoublay.fr/uploads/media/default/0001/17/f271b6b2ef105306c70b7f4f61c34fafd61ecff4.pdf",
+      "source_note": "avenant 3, +4,5 % ; hausse totale +28,66 % annoncée",
+      "prix_ttc": 115.02,
+      "ttc_origine": "calculé (TVA 20 %)",
+      "limites": [
+        "prix de bordereau, pas un prix payé (remises catalogue et quantités commandées inconnues)",
+        "éco-contribution non précisée",
+        "descriptif réduit"
+      ]
+    },
+    {
+      "acheteur": "Ville de Vélizy-Villacoublay (78)",
+      "categorie": "table",
+      "description": "Table rectangulaire, 60x50cm",
+      "type_prix": "bordereau d'accord-cadre (BPU)",
+      "titulaire": "MOBIDECOR",
+      "livraison": "incluse (fourniture et livraison)",
+      "eco_contribution": "non précisée",
+      "quantite_ref": null,
+      "retenu": true,
+      "annee": 2021,
+      "prix_ht": 54.5,
+      "source_url": "https://www.velizy-villacoublay.fr/uploads/media/default/0001/15/8066721ffffbd3c451ed4ab0e49559f54a10b47e.pdf",
+      "source_note": "prix initial du marché 2020-38 (notifié 03/2021)",
+      "prix_ttc": 65.4,
+      "ttc_origine": "calculé (TVA 20 %)",
+      "limites": [
+        "prix de bordereau, pas un prix payé (remises catalogue et quantités commandées inconnues)",
+        "éco-contribution non précisée",
+        "descriptif réduit"
+      ]
+    },
+    {
+      "acheteur": "Ville de Vélizy-Villacoublay (78)",
+      "categorie": "table",
+      "description": "Table rectangulaire, 60x50cm",
+      "type_prix": "bordereau d'accord-cadre (BPU)",
+      "titulaire": "MOBIDECOR",
+      "livraison": "incluse (fourniture et livraison)",
+      "eco_contribution": "non précisée",
+      "quantite_ref": null,
+      "retenu": true,
+      "annee": 2023,
+      "prix_ht": 67.1,
+      "source_url": "https://www.velizy-villacoublay.fr/uploads/media/default/0001/15/8066721ffffbd3c451ed4ab0e49559f54a10b47e.pdf",
+      "source_note": "avenant 2, +23,10 %",
+      "prix_ttc": 80.52,
+      "ttc_origine": "calculé (TVA 20 %)",
+      "limites": [
+        "prix de bordereau, pas un prix payé (remises catalogue et quantités commandées inconnues)",
+        "éco-contribution non précisée",
+        "descriptif réduit"
+      ]
+    },
+    {
+      "acheteur": "Ville de Vélizy-Villacoublay (78)",
+      "categorie": "table",
+      "description": "Table rectangulaire, 60x50cm",
+      "type_prix": "bordereau d'accord-cadre (BPU)",
+      "titulaire": "MOBIDECOR",
+      "livraison": "incluse (fourniture et livraison)",
+      "eco_contribution": "non précisée",
+      "quantite_ref": null,
+      "retenu": true,
+      "annee": 2024,
+      "prix_ht": 70.12,
+      "source_url": "https://www.velizy-villacoublay.fr/uploads/media/default/0001/17/f271b6b2ef105306c70b7f4f61c34fafd61ecff4.pdf",
+      "source_note": "avenant 3, +4,5 % ; hausse totale +28,66 % annoncée",
+      "prix_ttc": 84.14,
+      "ttc_origine": "calculé (TVA 20 %)",
+      "limites": [
+        "prix de bordereau, pas un prix payé (remises catalogue et quantités commandées inconnues)",
+        "éco-contribution non précisée",
+        "descriptif réduit"
+      ]
+    },
+    {
+      "acheteur": "Ville de Vélizy-Villacoublay (78)",
+      "categorie": "chaise",
+      "description": "Chaise (réf. 1)",
+      "type_prix": "bordereau d'accord-cadre (BPU)",
+      "titulaire": "MOBIDECOR",
+      "livraison": "incluse (fourniture et livraison)",
+      "eco_contribution": "non précisée",
+      "quantite_ref": null,
+      "retenu": true,
+      "annee": 2021,
+      "prix_ht": 24.5,
+      "source_url": "https://www.velizy-villacoublay.fr/uploads/media/default/0001/15/8066721ffffbd3c451ed4ab0e49559f54a10b47e.pdf",
+      "source_note": "prix initial du marché 2020-38 (notifié 03/2021)",
+      "prix_ttc": 29.4,
+      "ttc_origine": "calculé (TVA 20 %)",
+      "limites": [
+        "prix de bordereau, pas un prix payé (remises catalogue et quantités commandées inconnues)",
+        "éco-contribution non précisée",
+        "gamme/taille non précisées"
+      ]
+    },
+    {
+      "acheteur": "Ville de Vélizy-Villacoublay (78)",
+      "categorie": "chaise",
+      "description": "Chaise (réf. 1)",
+      "type_prix": "bordereau d'accord-cadre (BPU)",
+      "titulaire": "MOBIDECOR",
+      "livraison": "incluse (fourniture et livraison)",
+      "eco_contribution": "non précisée",
+      "quantite_ref": null,
+      "retenu": true,
+      "annee": 2023,
+      "prix_ht": 30.16,
+      "source_url": "https://www.velizy-villacoublay.fr/uploads/media/default/0001/15/8066721ffffbd3c451ed4ab0e49559f54a10b47e.pdf",
+      "source_note": "avenant 2, +23,10 %",
+      "prix_ttc": 36.19,
+      "ttc_origine": "calculé (TVA 20 %)",
+      "limites": [
+        "prix de bordereau, pas un prix payé (remises catalogue et quantités commandées inconnues)",
+        "éco-contribution non précisée",
+        "gamme/taille non précisées"
+      ]
+    },
+    {
+      "acheteur": "Ville de Vélizy-Villacoublay (78)",
+      "categorie": "chaise",
+      "description": "Chaise (réf. 1)",
+      "type_prix": "bordereau d'accord-cadre (BPU)",
+      "titulaire": "MOBIDECOR",
+      "livraison": "incluse (fourniture et livraison)",
+      "eco_contribution": "non précisée",
+      "quantite_ref": null,
+      "retenu": true,
+      "annee": 2024,
+      "prix_ht": 31.52,
+      "source_url": "https://www.velizy-villacoublay.fr/uploads/media/default/0001/17/f271b6b2ef105306c70b7f4f61c34fafd61ecff4.pdf",
+      "source_note": "avenant 3, +4,5 % ; hausse totale +28,66 % annoncée",
+      "prix_ttc": 37.82,
+      "ttc_origine": "calculé (TVA 20 %)",
+      "limites": [
+        "prix de bordereau, pas un prix payé (remises catalogue et quantités commandées inconnues)",
+        "éco-contribution non précisée",
+        "gamme/taille non précisées"
+      ]
+    },
+    {
+      "acheteur": "Ville de Vélizy-Villacoublay (78)",
+      "categorie": "table",
+      "description": "Table 1 place",
+      "type_prix": "bordereau d'accord-cadre (BPU)",
+      "titulaire": "MOBIDECOR",
+      "livraison": "incluse (fourniture et livraison)",
+      "eco_contribution": "non précisée",
+      "quantite_ref": null,
+      "retenu": true,
+      "annee": 2021,
+      "prix_ht": 49.5,
+      "source_url": "https://www.velizy-villacoublay.fr/uploads/media/default/0001/15/8066721ffffbd3c451ed4ab0e49559f54a10b47e.pdf",
+      "source_note": "prix initial du marché 2020-38 (notifié 03/2021)",
+      "prix_ttc": 59.4,
+      "ttc_origine": "calculé (TVA 20 %)",
+      "limites": [
+        "prix de bordereau, pas un prix payé (remises catalogue et quantités commandées inconnues)",
+        "éco-contribution non précisée",
+        "descriptif réduit"
+      ]
+    },
+    {
+      "acheteur": "Ville de Vélizy-Villacoublay (78)",
+      "categorie": "table",
+      "description": "Table 1 place",
+      "type_prix": "bordereau d'accord-cadre (BPU)",
+      "titulaire": "MOBIDECOR",
+      "livraison": "incluse (fourniture et livraison)",
+      "eco_contribution": "non précisée",
+      "quantite_ref": null,
+      "retenu": true,
+      "annee": 2023,
+      "prix_ht": 60.94,
+      "source_url": "https://www.velizy-villacoublay.fr/uploads/media/default/0001/15/8066721ffffbd3c451ed4ab0e49559f54a10b47e.pdf",
+      "source_note": "avenant 2, +23,10 %",
+      "prix_ttc": 73.13,
+      "ttc_origine": "calculé (TVA 20 %)",
+      "limites": [
+        "prix de bordereau, pas un prix payé (remises catalogue et quantités commandées inconnues)",
+        "éco-contribution non précisée",
+        "descriptif réduit"
+      ]
+    },
+    {
+      "acheteur": "Ville de Vélizy-Villacoublay (78)",
+      "categorie": "table",
+      "description": "Table 1 place",
+      "type_prix": "bordereau d'accord-cadre (BPU)",
+      "titulaire": "MOBIDECOR",
+      "livraison": "incluse (fourniture et livraison)",
+      "eco_contribution": "non précisée",
+      "quantite_ref": null,
+      "retenu": true,
+      "annee": 2024,
+      "prix_ht": 63.69,
+      "source_url": "https://www.velizy-villacoublay.fr/uploads/media/default/0001/17/f271b6b2ef105306c70b7f4f61c34fafd61ecff4.pdf",
+      "source_note": "avenant 3, +4,5 % ; hausse totale +28,66 % annoncée",
+      "prix_ttc": 76.43,
+      "ttc_origine": "calculé (TVA 20 %)",
+      "limites": [
+        "prix de bordereau, pas un prix payé (remises catalogue et quantités commandées inconnues)",
+        "éco-contribution non précisée",
+        "descriptif réduit"
+      ]
+    },
+    {
+      "acheteur": "Ville de Vélizy-Villacoublay (78)",
+      "categorie": "table",
+      "description": "Table 2 places",
+      "type_prix": "bordereau d'accord-cadre (BPU)",
+      "titulaire": "MOBIDECOR",
+      "livraison": "incluse (fourniture et livraison)",
+      "eco_contribution": "non précisée",
+      "quantite_ref": null,
+      "retenu": true,
+      "annee": 2021,
+      "prix_ht": 55.5,
+      "source_url": "https://www.velizy-villacoublay.fr/uploads/media/default/0001/15/8066721ffffbd3c451ed4ab0e49559f54a10b47e.pdf",
+      "source_note": "prix initial du marché 2020-38 (notifié 03/2021)",
+      "prix_ttc": 66.6,
+      "ttc_origine": "calculé (TVA 20 %)",
+      "limites": [
+        "prix de bordereau, pas un prix payé (remises catalogue et quantités commandées inconnues)",
+        "éco-contribution non précisée",
+        "descriptif réduit"
+      ]
+    },
+    {
+      "acheteur": "Ville de Vélizy-Villacoublay (78)",
+      "categorie": "table",
+      "description": "Table 2 places",
+      "type_prix": "bordereau d'accord-cadre (BPU)",
+      "titulaire": "MOBIDECOR",
+      "livraison": "incluse (fourniture et livraison)",
+      "eco_contribution": "non précisée",
+      "quantite_ref": null,
+      "retenu": true,
+      "annee": 2023,
+      "prix_ht": 68.33,
+      "source_url": "https://www.velizy-villacoublay.fr/uploads/media/default/0001/15/8066721ffffbd3c451ed4ab0e49559f54a10b47e.pdf",
+      "source_note": "avenant 2, +23,10 %",
+      "prix_ttc": 82.0,
+      "ttc_origine": "calculé (TVA 20 %)",
+      "limites": [
+        "prix de bordereau, pas un prix payé (remises catalogue et quantités commandées inconnues)",
+        "éco-contribution non précisée",
+        "descriptif réduit"
+      ]
+    },
+    {
+      "acheteur": "Ville de Vélizy-Villacoublay (78)",
+      "categorie": "table",
+      "description": "Table 2 places",
+      "type_prix": "bordereau d'accord-cadre (BPU)",
+      "titulaire": "MOBIDECOR",
+      "livraison": "incluse (fourniture et livraison)",
+      "eco_contribution": "non précisée",
+      "quantite_ref": null,
+      "retenu": true,
+      "annee": 2024,
+      "prix_ht": 71.41,
+      "source_url": "https://www.velizy-villacoublay.fr/uploads/media/default/0001/17/f271b6b2ef105306c70b7f4f61c34fafd61ecff4.pdf",
+      "source_note": "avenant 3, +4,5 % ; hausse totale +28,66 % annoncée",
+      "prix_ttc": 85.69,
+      "ttc_origine": "calculé (TVA 20 %)",
+      "limites": [
+        "prix de bordereau, pas un prix payé (remises catalogue et quantités commandées inconnues)",
+        "éco-contribution non précisée",
+        "descriptif réduit"
+      ]
+    },
+    {
+      "acheteur": "Ville de Vélizy-Villacoublay (78)",
+      "categorie": "chaise",
+      "description": "Chaise (réf. 2)",
+      "type_prix": "bordereau d'accord-cadre (BPU)",
+      "titulaire": "MOBIDECOR",
+      "livraison": "incluse (fourniture et livraison)",
+      "eco_contribution": "non précisée",
+      "quantite_ref": null,
+      "retenu": true,
+      "annee": 2021,
+      "prix_ht": 32.5,
+      "source_url": "https://www.velizy-villacoublay.fr/uploads/media/default/0001/15/8066721ffffbd3c451ed4ab0e49559f54a10b47e.pdf",
+      "source_note": "prix initial du marché 2020-38 (notifié 03/2021)",
+      "prix_ttc": 39.0,
+      "ttc_origine": "calculé (TVA 20 %)",
+      "limites": [
+        "prix de bordereau, pas un prix payé (remises catalogue et quantités commandées inconnues)",
+        "éco-contribution non précisée",
+        "gamme/taille non précisées"
+      ]
+    },
+    {
+      "acheteur": "Ville de Vélizy-Villacoublay (78)",
+      "categorie": "chaise",
+      "description": "Chaise (réf. 2)",
+      "type_prix": "bordereau d'accord-cadre (BPU)",
+      "titulaire": "MOBIDECOR",
+      "livraison": "incluse (fourniture et livraison)",
+      "eco_contribution": "non précisée",
+      "quantite_ref": null,
+      "retenu": true,
+      "annee": 2023,
+      "prix_ht": 40.01,
+      "source_url": "https://www.velizy-villacoublay.fr/uploads/media/default/0001/15/8066721ffffbd3c451ed4ab0e49559f54a10b47e.pdf",
+      "source_note": "avenant 2, +23,10 %",
+      "prix_ttc": 48.01,
+      "ttc_origine": "calculé (TVA 20 %)",
+      "limites": [
+        "prix de bordereau, pas un prix payé (remises catalogue et quantités commandées inconnues)",
+        "éco-contribution non précisée",
+        "gamme/taille non précisées"
+      ]
+    },
+    {
+      "acheteur": "Ville de Vélizy-Villacoublay (78)",
+      "categorie": "chaise",
+      "description": "Chaise (réf. 2)",
+      "type_prix": "bordereau d'accord-cadre (BPU)",
+      "titulaire": "MOBIDECOR",
+      "livraison": "incluse (fourniture et livraison)",
+      "eco_contribution": "non précisée",
+      "quantite_ref": null,
+      "retenu": true,
+      "annee": 2024,
+      "prix_ht": 41.81,
+      "source_url": "https://www.velizy-villacoublay.fr/uploads/media/default/0001/17/f271b6b2ef105306c70b7f4f61c34fafd61ecff4.pdf",
+      "source_note": "avenant 3, +4,5 % ; hausse totale +28,66 % annoncée",
+      "prix_ttc": 50.17,
+      "ttc_origine": "calculé (TVA 20 %)",
+      "limites": [
+        "prix de bordereau, pas un prix payé (remises catalogue et quantités commandées inconnues)",
+        "éco-contribution non précisée",
+        "gamme/taille non précisées"
+      ]
+    },
+    {
+      "acheteur": "Ville de Vélizy-Villacoublay (78)",
+      "categorie": "bureau",
+      "description": "Bureau de professeur (mobilier éducatif)",
+      "type_prix": "bordereau d'accord-cadre (BPU)",
+      "titulaire": "MOBIDECOR",
+      "livraison": "incluse (fourniture et livraison)",
+      "eco_contribution": "non précisée",
+      "quantite_ref": null,
+      "retenu": true,
+      "annee": 2021,
+      "prix_ht": 230.0,
+      "source_url": "https://www.velizy-villacoublay.fr/uploads/media/default/0001/15/8066721ffffbd3c451ed4ab0e49559f54a10b47e.pdf",
+      "source_note": "prix initial du marché 2020-38 (notifié 03/2021)",
+      "prix_ttc": 276.0,
+      "ttc_origine": "calculé (TVA 20 %)",
+      "limites": [
+        "prix de bordereau, pas un prix payé (remises catalogue et quantités commandées inconnues)",
+        "éco-contribution non précisée",
+        "descriptif réduit"
+      ]
+    },
+    {
+      "acheteur": "Ville de Vélizy-Villacoublay (78)",
+      "categorie": "bureau",
+      "description": "Bureau de professeur (mobilier éducatif)",
+      "type_prix": "bordereau d'accord-cadre (BPU)",
+      "titulaire": "MOBIDECOR",
+      "livraison": "incluse (fourniture et livraison)",
+      "eco_contribution": "non précisée",
+      "quantite_ref": null,
+      "retenu": true,
+      "annee": 2023,
+      "prix_ht": 283.18,
+      "source_url": "https://www.velizy-villacoublay.fr/uploads/media/default/0001/15/8066721ffffbd3c451ed4ab0e49559f54a10b47e.pdf",
+      "source_note": "avenant 2, +23,10 %",
+      "prix_ttc": 339.82,
+      "ttc_origine": "calculé (TVA 20 %)",
+      "limites": [
+        "prix de bordereau, pas un prix payé (remises catalogue et quantités commandées inconnues)",
+        "éco-contribution non précisée",
+        "descriptif réduit"
+      ]
+    },
+    {
+      "acheteur": "Ville de Vélizy-Villacoublay (78)",
+      "categorie": "bureau",
+      "description": "Bureau de professeur (mobilier éducatif)",
+      "type_prix": "bordereau d'accord-cadre (BPU)",
+      "titulaire": "MOBIDECOR",
+      "livraison": "incluse (fourniture et livraison)",
+      "eco_contribution": "non précisée",
+      "quantite_ref": null,
+      "retenu": true,
+      "annee": 2024,
+      "prix_ht": 295.92,
+      "source_url": "https://www.velizy-villacoublay.fr/uploads/media/default/0001/17/f271b6b2ef105306c70b7f4f61c34fafd61ecff4.pdf",
+      "source_note": "avenant 3, +4,5 % ; hausse totale +28,66 % annoncée",
+      "prix_ttc": 355.1,
+      "ttc_origine": "calculé (TVA 20 %)",
+      "limites": [
+        "prix de bordereau, pas un prix payé (remises catalogue et quantités commandées inconnues)",
+        "éco-contribution non précisée",
+        "descriptif réduit"
+      ]
+    },
+    {
+      "acheteur": "Ville de Vélizy-Villacoublay (78)",
+      "categorie": "table",
+      "description": "Table rectangulaire de restauration, 160x180cm (lot 6 restauration)",
+      "type_prix": "bordereau d'accord-cadre (BPU)",
+      "titulaire": "DPC",
+      "livraison": "incluse (fourniture et livraison)",
+      "eco_contribution": "incluse",
+      "quantite_ref": null,
+      "retenu": true,
+      "annee": 2023,
+      "prix_ht": 172.35,
+      "source_url": "https://www.velizy-villacoublay.fr/uploads/media/default/0001/15/b50a59b6d6cdc277a51c78aad0c63cb17047f98e.pdf",
+      "source_note": "avenant 2, révision +14,9 à +15 %",
+      "prix_ttc": 206.82,
+      "ttc_origine": "calculé (TVA 20 %)",
+      "limites": [
+        "prix de bordereau, pas un prix payé (remises catalogue et quantités commandées inconnues)",
+        "descriptif réduit"
+      ]
+    },
+    {
+      "acheteur": "Ville de Vélizy-Villacoublay (78)",
+      "categorie": "chaise",
+      "description": "Chaise de restauration, hauteur adultes (lot 6 restauration)",
+      "type_prix": "bordereau d'accord-cadre (BPU)",
+      "titulaire": "DPC",
+      "livraison": "incluse (fourniture et livraison)",
+      "eco_contribution": "incluse",
+      "quantite_ref": null,
+      "retenu": true,
+      "annee": 2023,
+      "prix_ht": 47.73,
+      "source_url": "https://www.velizy-villacoublay.fr/uploads/media/default/0001/15/b50a59b6d6cdc277a51c78aad0c63cb17047f98e.pdf",
+      "source_note": "avenant 2, révision +14,9 à +15 %",
+      "prix_ttc": 57.28,
+      "ttc_origine": "calculé (TVA 20 %)",
+      "limites": [
+        "prix de bordereau, pas un prix payé (remises catalogue et quantités commandées inconnues)",
+        "descriptif réduit"
+      ]
+    },
+    {
+      "acheteur": "Ville de Vélizy-Villacoublay (78)",
+      "categorie": "chaise",
+      "description": "Chaise de restauration, hauteur enfants de maternelle (lot 6 restauration)",
+      "type_prix": "bordereau d'accord-cadre (BPU)",
+      "titulaire": "DPC",
+      "livraison": "incluse (fourniture et livraison)",
+      "eco_contribution": "incluse",
+      "quantite_ref": null,
+      "retenu": true,
+      "annee": 2023,
+      "prix_ht": 46.51,
+      "source_url": "https://www.velizy-villacoublay.fr/uploads/media/default/0001/15/b50a59b6d6cdc277a51c78aad0c63cb17047f98e.pdf",
+      "source_note": "avenant 2, révision +14,9 à +15 %",
+      "prix_ttc": 55.81,
+      "ttc_origine": "calculé (TVA 20 %)",
+      "limites": [
+        "prix de bordereau, pas un prix payé (remises catalogue et quantités commandées inconnues)",
+        "descriptif réduit"
+      ]
+    },
+    {
+      "acheteur": "Commune de Saint-Carreuc (22)",
+      "categorie": "chaise",
+      "description": "Chaise maternelle, coloris hêtre/jaune (lot de 10)",
+      "type_prix": "devis d'achat (hors accord-cadre)",
+      "titulaire": "Papeterie d'Arvor",
+      "livraison": "non précisée",
+      "eco_contribution": "non précisée",
+      "quantite_ref": 10,
+      "retenu": true,
+      "annee": 2026,
+      "prix_ht": 60.83,
+      "prix_ttc": 73.0,
+      "source_url": "https://data.megalis.bretagne.bzh/OpenData/212202816/Deliberation/2026/1195740/0a4867cf7dfb7f72e10ee4ce2f0c5caaf44cecf72f18854c21453374cf00fa7c.pdf",
+      "source_note": "Offre retenue (608,30 € HT les 10) alors que l'offre Majuscule était moins chère ; motif non indiqué dans la délibération.",
+      "ttc_origine": "source",
+      "limites": [
+        "devis d'achat ponctuel (≠ bordereau d'accord-cadre : quantités, remises et délais différents)",
+        "livraison non précisée",
+        "éco-contribution non précisée",
+        "descriptif réduit"
+      ]
+    },
+    {
+      "acheteur": "Commune de Saint-Carreuc (22)",
+      "categorie": "chaise",
+      "description": "Chaise maternelle, coloris hêtre/jaune (lot de 10)",
+      "type_prix": "devis d'achat (hors accord-cadre)",
+      "titulaire": "Majuscule",
+      "livraison": "non précisée",
+      "eco_contribution": "non précisée",
+      "quantite_ref": 10,
+      "retenu": false,
+      "annee": 2026,
+      "prix_ht": 57.45,
+      "prix_ttc": 68.94,
+      "source_url": "https://data.megalis.bretagne.bzh/OpenData/212202816/Deliberation/2026/1195740/0a4867cf7dfb7f72e10ee4ce2f0c5caaf44cecf72f18854c21453374cf00fa7c.pdf",
+      "source_note": "Offre non retenue.",
+      "ttc_origine": "source",
+      "limites": [
+        "devis d'achat ponctuel (≠ bordereau d'accord-cadre : quantités, remises et délais différents)",
+        "livraison non précisée",
+        "éco-contribution non précisée",
+        "descriptif réduit"
+      ]
+    }
+  ],
+  "paniers": [
+    {
+      "id": "luitre-2026-12tables-30chaises",
+      "acheteur": "Commune de Luitré-Dompierre (35)",
+      "date_acte": "2026-07-02",
+      "acte": "Délibération 2026/071 « Pôle administratif – devis mobilier salle des mariages / conseil municipal »",
+      "panier": "12 tables pliantes (1,40 m × 60-70 cm, chants antichoc) + 30 chaises empilables à dossier résille, livraison et montage compris",
+      "offres_total_ht": {
+        "LACOSTE": 6634.08,
+        "MANUTAN": 6121.56,
+        "MENON BURO": 5251.8,
+        "OUEST BUREAU": 8274.3
+      },
+      "retenu": "MENON BURO",
+      "note": "Aucun prix unitaire publié : seulement le total par fournisseur. Menon Buro retenu (plateaux de 25 mm, les autres 19 mm).",
+      "source_url": "https://data.megalis.bretagne.bzh/OpenData/200084002/Deliberation/2026/1162879/03e9eb5a31017a58e89352af6c4b68de3314c18717f759fb78a853a4faadc8a8.pdf"
+    }
+  ],
+  "sans_prix_unitaire_lus": [
+    {
+      "acheteur": "Commune de Lennon (29)",
+      "acte": "DCM20260901, mobilier médiathèque",
+      "constat": "totaux par lot seulement (DPC 16 515,88 € HT ; Paillard 8 716,38 € HT)"
+    },
+    {
+      "acheteur": "Ville de Niort",
+      "acte": "délibération du conseil municipal du 09/05/2022, accord-cadre mobilier de bureau",
+      "constat": "plafonds par lot seulement"
+    },
+    {
+      "acheteur": "Ville de Montmorency",
+      "acte": "avenants 23ED16 et 24ED16 (février 2026)",
+      "constat": "décisions de 2 pages scannées, sans bordereau annexé"
+    },
+    {
+      "acheteur": "Ville de Montélimar",
+      "acte": "décision 2023.04.27 D",
+      "constat": "BPU complémentaire visible seulement via un agrégateur tiers (Pappers, CGU illisibles : accès refusé) ; non repris"
+    }
+  ]
+}
