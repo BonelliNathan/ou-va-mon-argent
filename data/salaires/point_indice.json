@@ -3,7 +3,7 @@
     "source": "data.gouv valeur du point d'indice",
     "url": "https://static.data.gouv.fr/resources/valeur-du-point-dindice-majore-de-la-fonction-publique/20230630-224941/valeur-point-d-indice.csv",
     "page": "https://www.data.gouv.fr/api/1/datasets/valeur-du-point-dindice-majore-de-la-fonction-publique/",
-    "fetched_at": "2026-12-03T05:57:21-05:00",
+    "fetched_at": "2026-12-03T06:40:48-05:00",
     "fiabilite": "vérifié",
     "note": "Traitement brut mensuel = indice majoré × point mensuel. Hors primes (RIFSEEP, NBI, etc.)."
   },

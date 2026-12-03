@@ -247,3 +247,25 @@ Journal tenu pendant le travail, heure de Paris (Europe/Paris). Chaque entrée f
 **Preuve / source :** https://www.economie.gouv.fr/dgccrf/... commande publique (mention 170 Md€) ; portail DAJ 403.
 **Risque restant :** Téléchargement manuel utilisateur possible hors box.
 
+
+## [15:25] Pass 4 — Bordeaux single-bid 34,7 % vs Mégalis 17 % vs DECP 44 ~15 %
+
+**Décision prise :** Garder les trois chiffres avec caveat échantillon/portal ; ne pas fusionner en un « taux France ».
+**Pourquoi pas l'inverse :** Un seul KPI national tromperait (méthodes et champs `offresRecues` hétérogènes).
+**Preuve / source :** data/departements/44/bordeaux_compare.json (2150 marchés) ; megalis_compare.json.
+**Risque restant :** Montants Bordeaux incluent des plafonds absurdes (ex. 1000 M€) — même piège DSP/accord-cadre.
+
+## [15:30] Pass 4 — CIC 2025 vs OFGL 2024 (44)
+
+**Décision prise :** Afficher les deux : CIC personnel ~0,983 Md€ (2025, K€→Md€) vs OFGL 0,969 Md€ (2024). Écart attendu (année + méthodologie).
+**Pourquoi pas l'inverse :** Forcer une « vérité unique » sans doc méthodologique.
+**Preuve / source :** summary.json cic_2025 vs ofgl_2024.
+**Risque restant :** fperso CIC = €/hab strate ; mperso = médiane strate — ne pas confondre avec total communal.
+
+## [15:35] Pass 4 — art. 37 Loire-Atlantique non trouvé en open data
+
+**Décision prise :** Noter l'absence de jeu open data « 10 plus hautes rémunérations » Nantes/SN ; pages site institutionnel à sonder manuellement (TLS/404 sur essais auto).
+**Pourquoi pas l'inverse :** Reprendre des chiffres Rouen/MESR déjà au catalogue sans les attribuer au 44.
+**Preuve / source :** sondes data.nantesmetropole + URLs transparence.
+**Risque restant :** PDF scanné hors API possible sur intranet/site.
+

@@ -1,0 +1,102 @@
+{
+  "meta": {
+    "n": 2150,
+    "portal": "Bordeaux Métropole 2024+"
+  },
+  "single_bid_pct": 34.7,
+  "n_with_offres": 2113,
+  "top_titulaires_n": [
+    [
+      "SD SERVICES",
+      31
+    ],
+    [
+      "[{\"titulaire\": {\"id\": \"33979661700233\", \"typeIdentifiant\": \"",
+      14
+    ],
+    [
+      "[{\"titulaire\": {\"id\": \"33960966101335\", \"typeIdentifiant\": \"",
+      11
+    ],
+    [
+      "?",
+      11
+    ],
+    [
+      "EUROVIA GIRONDE",
+      9
+    ],
+    [
+      "LYCEE GENERAL ET TECHNOLOGIQUE CAMILLE JULLIAN",
+      9
+    ],
+    [
+      "MANY VIGIER",
+      9
+    ],
+    [
+      "[{\"titulaire\": {\"id\": \"39306063700054\", \"typeIdentifiant\": \"",
+      8
+    ],
+    [
+      "[{\"titulaire\": {\"id\": \"43797554300012\", \"typeIdentifiant\": \"",
+      8
+    ],
+    [
+      "christine sage coach- consultante",
+      8
+    ]
+  ],
+  "top_titulaires_m€": [
+    {
+      "t": "[{\"titulaire\": {\"id\": \"51892725600041\", \"typeIdentifiant\": \"",
+      "m€": 1000.0,
+      "n": 1
+    },
+    {
+      "t": "ENGIE",
+      "m€": 900.0,
+      "n": 2
+    },
+    {
+      "t": "STELLANTIS",
+      "m€": 490.0,
+      "n": 7
+    },
+    {
+      "t": "LBE BUSINESS",
+      "m€": 450.63,
+      "n": 3
+    },
+    {
+      "t": "ENERCOOP",
+      "m€": 450.0,
+      "n": 1
+    },
+    {
+      "t": "COLAS FRANCE",
+      "m€": 210.06,
+      "n": 2
+    },
+    {
+      "t": "RENAULT",
+      "m€": 140.0,
+      "n": 2
+    },
+    {
+      "t": "agence",
+      "m€": 75.78,
+      "n": 2
+    },
+    {
+      "t": "SOVIA",
+      "m€": 71.15,
+      "n": 3
+    },
+    {
+      "t": "[{\"titulaire\": {\"id\": \"44452352600564\", \"typeIdentifiant\": \"",
+      "m€": 70.33,
+      "n": 8
+    }
+  ]
+}

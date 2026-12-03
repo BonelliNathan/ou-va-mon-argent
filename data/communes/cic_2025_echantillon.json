@@ -2,7 +2,7 @@
   "meta": {
     "source": "DGFiP CIC 2025",
     "url": "https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets/comptes-individuels-des-communes-fichier-global-2025/records",
-    "fetched_at": "2026-12-03T06:02:23-05:00",
+    "fetched_at": "2026-12-03T06:41:03-05:00",
     "fiabilite": "vérifié",
     "note": "perso/achat/charge en K€; fperso en €/hab. Croiser avec OFGL."
   },
