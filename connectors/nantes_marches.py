@@ -19,7 +19,9 @@ def fetch(since: str | None = None) -> Report:
     try:
         counts = {}
         for year, ds in DATASETS.items():
-            d = http_get_json(f"{BASE}/{ds}/records?limit=0", timeout=60)
+            if since and year < str(since)[:4]:
+                continue  # --since : millésimes antérieurs ignorés
+            d = http_get_json(f"{BASE}/{ds}/records?limit=0", timeout=60, retries=3)
             counts[year] = d.get("total_count")
         p = write_json(day / "counts.json", counts)
         out = NORM / "departements" / "44" / "nantes_counts_live.json"
