@@ -87,6 +87,25 @@ export function SimpleView({ data }: Props) {
           drill: { kind: 'pack', pack: 'palestine' },
         },
       ];
+      if (data.multilaterales?.length) {
+        const ue = data.multilaterales.filter((m) => m.code === '4EU002' || m.code === '4EU003');
+        focus.push(
+          {
+            key: 'pack-ue',
+            label: 'Via l’Union européenne (CE + FED)',
+            value: ue.reduce((a, m) => a + (m.net_2024 || 0), 0),
+            tip: "Part de la contribution française au budget de l'UE comptée comme aide au développement (Commission européenne + Fonds européen de développement). L'UE la redistribue ensuite, dont vers l'Ukraine.",
+            drill: { kind: 'pack', pack: 'ue' },
+          },
+          {
+            key: 'pack-multi',
+            label: 'Organisations multilatérales',
+            value: data.multilaterales.reduce((a, m) => a + (m.net_2024 || 0), 0),
+            tip: 'Contributions de la France à la Banque mondiale, aux agences de l’ONU, etc. Ce ne sont pas des versements à un pays.',
+            drill: { kind: 'pack', pack: 'multi' },
+          },
+        );
+      }
       return [...focus, ...regionRows.filter((r) => !['Maghreb', 'Europe', 'Moyen-Orient'].includes(r.label))];
     }
 
@@ -114,6 +133,24 @@ export function SimpleView({ data }: Props) {
           tip: `Maghreb — net ${frNum(p.net_2024, 1)} ; humanitaire ${frNum(p.huma_2024, 1)} M USD.`,
           drill: { kind: 'pays', code: p.code },
         }));
+    }
+
+    if (drill.kind === 'pack' && drill.pack === 'multi') {
+      return (data.multilaterales || [])
+        .filter((m) => m.net_2024 != null)
+        .slice(0, 15)
+        .map((m) => ({ key: m.code, label: m.nom, value: m.net_2024 || 0, tip: `Contribution nette de la France en 2024 (OCDE DAC2A, M USD).`, drill: { kind: 'root' } }));
+    }
+
+    if (drill.kind === 'pack' && drill.pack === 'ue') {
+      const ue = (data.multilaterales || []).filter((m) => m.code === '4EU002' || m.code === '4EU003');
+      const rows: Row[] = [];
+      for (const m of ue) {
+        for (const y of ['2020', '2022', '2024']) {
+          if (m.net[y] != null) rows.push({ key: m.code + y, label: `${m.code === '4EU002' ? 'Commission' : 'FED'} ${y}`, value: m.net[y] || 0, tip: `${m.nom} — part APD de la contribution française, ${y} (M USD).`, drill: { kind: 'root' } });
+        }
+      }
+      return rows;
     }
 
     if (drill.kind === 'pack' && drill.pack === 'afrique') {
@@ -217,7 +254,11 @@ export function SimpleView({ data }: Props) {
               ? 'Afrique (agrégats)'
               : drill.pack === 'ukraine'
                 ? 'Ukraine — APD et hors APD'
-                : 'Israel / Territoires palestiniens'
+                : drill.pack === 'ue'
+                  ? 'Via l’Union européenne'
+                  : drill.pack === 'multi'
+                    ? 'Organisations multilatérales'
+                    : 'Israel / Territoires palestiniens'
           : `Pays : ${data.pays.find((p) => p.code === drill.code)?.nom || drill.code}`;
 
   return (
