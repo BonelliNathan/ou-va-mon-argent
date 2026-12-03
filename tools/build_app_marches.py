@@ -6,10 +6,14 @@ R = Path(__file__).resolve().parents[1]
 ach = json.loads((R / "data/marches/decp_acheteurs_offre_unique_2025.json").read_text(encoding="utf-8"))
 why = json.loads((R / "data/marches/decp_pourquoi_unique_2025.json").read_text(encoding="utf-8"))
 det = {a["acheteur_id"]: a for a in why["acheteurs_fort_taux"]}
+noms = {}
+np_ = R / "data/marches/noms_siren_bulk.json"
+if np_.exists():
+    noms = {k: v["nom"] for k, v in json.loads(np_.read_text(encoding="utf-8"))["noms"].items()}
 rows = []
 for r in ach["rows"]:
     d = det.get(r["acheteur_id"], {})
-    rows.append({"id": r["acheteur_id"], "nom": r.get("nom") or d.get("nom") or None, "n": r["n_marches"], "connus": r["n_offres_connues"],
+    rows.append({"id": r["acheteur_id"], "nom": r.get("nom") or d.get("nom") or noms.get(str(r["acheteur_id"])[:9]) or None, "n": r["n_marches"], "connus": r["n_offres_connues"],
                  "unique": r["n_offre_unique"], "taux": r["taux_offre_unique_pct"], "montant_eur": r["montant_declare_eur"],
                  "part_spmc": d.get("part_spmc_pct"), "taux_hors_spmc": d.get("taux_hors_spmc_pct"),
                  "procedure": d.get("procedure_dominante"), "cpv": [c["cpv_div"] for c in d.get("top_cpv_division_offre_unique", [])]})
