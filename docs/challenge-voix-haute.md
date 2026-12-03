@@ -470,3 +470,16 @@ Journal tenu pendant le travail, heure de Paris (Europe/Paris). Chaque entrée f
 **Décision prise :** décomposer par procédure, CPV et plateforme (connecteur `decp_pourquoi_unique`).
 **Preuve :** national 24,6 % (20,5 % hors procédure sans concurrence, qui fait 89,5 %) ; seulement 5 des 40 acheteurs à fort taux sont expliqués par cette procédure ; hypothèse « accords-cadres multi-titulaires comptés plusieurs fois » testée et écartée (24,58 → 24,48 %) ; 32,6 % d'offres manquantes côté DGFiP.
 **Risque restant :** le motif réel n'est pas dans DECP (CADA / rapports de présentation).
+
+## [10:00–10:35] Boucle 4 — limites d'API, TED/Wayback/SIRENE bulk, Marseille et Resah
+
+**Question : « comment aller plus loin que les limites des API sans contourner de protection ? » (priorité Nathan t159u/t160u)**
+**Décision prise :** hiérarchie bulk > agrégat serveur > incrémental > archives > clé gratuite (action Nathan) > CADA > scraping encadré ; limiteur par hôte (`connectors/ratelimit.py`, `limits.json`) ; `ods_fetch_all` (export au-delà de 1 000 lignes) ; `sirene_bulk` (Parquet) ; `wayback_get` ; `ted_offres`.
+**Pourquoi pas l'inverse :** economie.gouv.fr est derrière un défi Cloudflare et l'OCDE a un défi anti-bot : on n'insiste pas, on passe par l'archive / on reste ≤ 60 appels/h.
+**Preuve :** ODS 2 353 lignes en 2,5 s/2 appels vs 24,8 s/~24 ; 1 021 SIREN en 0,6 s ; OECP recensement 2022 (160,3 Md€) via archive ; TED : 32 783 avis FR 2025 lus. `docs/api-limites-et-exploitation.md`.
+**Risque restant :** clé INSEE et profils acheteurs = décisions de Nathan ; PDF OECP 2023 non archivé ; TED : 51 % des avis seulement ont le nombre d'offres.
+
+**Question : « Marseille 70 % et Resah 72 % d'offre unique : réel ou artefact ? »**
+**Décision prise :** indicateur robuste (≥ 40 k€, hors sans-concurrence, hors subséquents) + recoupement TED + avis BOAMP.
+**Preuve :** Marseille 70,3 → 19,9 % (≈ national 19,7 %) : micro-achats des mairies de secteur (médiane 1 208 €, 973 titulaires) ; Resah 72,4 % DECP vs 32,6 % TED ; avis BOAMP de l'accord-cadre APOLLO : 2 offres reçues alors que les lignes DECP des subséquents disent 1. `docs/offre-unique-marseille-resah.md`.
+**Risque restant :** Resah reste à 64 % en robuste (lignes non étiquetées « subséquent ») ; Versailles/Petit-Bourg 100 % = probable valeur par défaut, non démontré ; motifs réels : CADA.
