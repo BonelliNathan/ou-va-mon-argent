@@ -1,7 +1,7 @@
 {
   "meta": {
     "titre": "Aide publique au développement de la France par pays et par canal",
-    "extrait_le": "2026-12-02",
+    "extrait_le": "2026-12-03",
     "fuseau": "Europe/Paris",
     "source": "OCDE, API SDMX sans clé : DAC2A (versements par pays), DAC3A (engagements), DAC1 (canaux)",
     "api_exemple": "https://sdmx.oecd.org/public/rest/data/OECD.DCD.FSD,DSD_DAC2@DF_DAC2A,1.7/FRA..206.USD.V?startPeriod=2020&endPeriod=2024&format=csvfilewithlabels",
@@ -23,7 +23,8 @@
       "Un net négatif signifie que les remboursements de prêts dépassent les nouveaux versements.",
       "Les dons comptent des coûts dépensés en France (étudiants, réfugiés), qui ne quittent pas le pays.",
       "Wallis-et-Futuna, collectivité française, figure parmi les receveurs d'APD selon l'OCDE.",
-      "ACP et PMA sont des regroupements, exclus du classement par pays."
+      "ACP et PMA sont des regroupements, exclus du classement par pays.",
+      "Israël absent de DAC2A (pas receveur APD). Aide militaire Ukraine hors APD : voir data/aide-guerre-et-geopolitique.json."
     ]
   },
   "pays": [
@@ -178,7 +179,7 @@
       "nom": "Bangladesh",
       "nom_ocde": "Bangladesh",
       "type": "pays",
-      "region": "",
+      "region": "Asie",
       "net": {
         "2020": 26.93,
         "2021": 175.9,
@@ -324,7 +325,7 @@
       "nom": "Bénin",
       "nom_ocde": "Benin",
       "type": "pays",
-      "region": "",
+      "region": "Afrique de l'Ouest",
       "net": {
         "2020": 68.48,
         "2021": 84.69,
@@ -397,7 +398,7 @@
       "nom": "Ouzbékistan",
       "nom_ocde": "Uzbekistan",
       "type": "pays",
-      "region": "",
+      "region": "Asie",
       "net": {
         "2020": 230.83,
         "2021": 16.51,
@@ -470,7 +471,7 @@
       "nom": "Nigeria",
       "nom_ocde": "Nigeria",
       "type": "pays",
-      "region": "",
+      "region": "Afrique de l'Ouest",
       "net": {
         "2020": 169.69,
         "2021": 117.72,
@@ -543,7 +544,7 @@
       "nom": "Cambodge",
       "nom_ocde": "Cambodia",
       "type": "pays",
-      "region": "",
+      "region": "Asie",
       "net": {
         "2020": 85.82,
         "2021": 111.5,
@@ -616,7 +617,7 @@
       "nom": "Wallis-et-Futuna",
       "nom_ocde": "Wallis and Futuna",
       "type": "pays",
-      "region": "",
+      "region": "Pacifique",
       "net": {
         "2020": 105.64,
         "2021": 109.52,
@@ -835,7 +836,7 @@
       "nom": "République dominicaine",
       "nom_ocde": "Dominican Republic",
       "type": "pays",
-      "region": "",
+      "region": "Caraïbes",
       "net": {
         "2020": 264.06,
         "2021": 264.29,
@@ -981,7 +982,7 @@
       "nom": "Guinée",
       "nom_ocde": "Guinea",
       "type": "pays",
-      "region": "",
+      "region": "Afrique de l'Ouest",
       "net": {
         "2020": 59.48,
         "2021": 76.84,
@@ -1054,7 +1055,7 @@
       "nom": "Cameroun",
       "nom_ocde": "Cameroon",
       "type": "pays",
-      "region": "",
+      "region": "Afrique centrale",
       "net": {
         "2020": 158.12,
         "2021": 135.74,
@@ -1127,7 +1128,7 @@
       "nom": "Somalie",
       "nom_ocde": "Somalia",
       "type": "pays",
-      "region": "",
+      "region": "Afrique de l'Est",
       "net": {
         "2020": 448.32,
         "2021": 20.81,
@@ -1200,7 +1201,7 @@
       "nom": "Tanzanie",
       "nom_ocde": "Tanzania",
       "type": "pays",
-      "region": "",
+      "region": "Afrique de l'Est",
       "net": {
         "2020": 9.5,
         "2021": 40.19,
@@ -1492,7 +1493,7 @@
       "nom": "Viêt Nam",
       "nom_ocde": "Viet Nam",
       "type": "pays",
-      "region": "",
+      "region": "Asie",
       "net": {
         "2020": 38.6,
         "2021": 123.83,
@@ -1565,7 +1566,7 @@
       "nom": "RD Congo",
       "nom_ocde": "Democratic Republic of the Congo",
       "type": "pays",
-      "region": "",
+      "region": "Afrique centrale",
       "net": {
         "2020": 41.24,
         "2021": 35.23,
@@ -1638,7 +1639,7 @@
       "nom": "Togo",
       "nom_ocde": "Togo",
       "type": "pays",
-      "region": "",
+      "region": "Afrique de l'Ouest",
       "net": {
         "2020": 31.78,
         "2021": 43.66,
@@ -1857,7 +1858,7 @@
       "nom": "Pakistan",
       "nom_ocde": "Pakistan",
       "type": "pays",
-      "region": "",
+      "region": "Asie",
       "net": {
         "2020": 46.51,
         "2021": 45.12,
@@ -2003,7 +2004,7 @@
       "nom": "Congo",
       "nom_ocde": "Congo",
       "type": "pays",
-      "region": "",
+      "region": "Afrique centrale",
       "net": {
         "2020": 68.19,
         "2021": 48.81,
@@ -2076,7 +2077,7 @@
       "nom": "Rwanda",
       "nom_ocde": "Rwanda",
       "type": "pays",
-      "region": "",
+      "region": "Afrique de l'Est",
       "net": {
         "2020": 51.73,
         "2021": 71.46,
@@ -2222,7 +2223,7 @@
       "nom": "Angola",
       "nom_ocde": "Angola",
       "type": "pays",
-      "region": "",
+      "region": "Afrique australe",
       "net": {
         "2020": 10.84,
         "2021": 29.7,
@@ -2295,7 +2296,7 @@
       "nom": "Albanie",
       "nom_ocde": "Albania",
       "type": "pays",
-      "region": "",
+      "region": "Europe",
       "net": {
         "2020": 5.79,
         "2021": 6.49,
@@ -2368,7 +2369,7 @@
       "nom": "Éthiopie",
       "nom_ocde": "Ethiopia",
       "type": "pays",
-      "region": "",
+      "region": "Afrique de l'Est",
       "net": {
         "2020": 73.64,
         "2021": 43.92,
@@ -2441,7 +2442,7 @@
       "nom": "Ghana",
       "nom_ocde": "Ghana",
       "type": "pays",
-      "region": "",
+      "region": "Afrique de l'Ouest",
       "net": {
         "2020": 38.82,
         "2021": 44.6,
@@ -2514,7 +2515,7 @@
       "nom": "Ouganda",
       "nom_ocde": "Uganda",
       "type": "pays",
-      "region": "",
+      "region": "Afrique de l'Est",
       "net": {
         "2020": 77.66,
         "2021": 67.11,
@@ -2660,7 +2661,7 @@
       "nom": "Monténégro",
       "nom_ocde": "Montenegro",
       "type": "pays",
-      "region": "",
+      "region": "Europe",
       "net": {
         "2020": -0.26,
         "2021": 0.62,
@@ -2806,7 +2807,7 @@
       "nom": "Moldavie",
       "nom_ocde": "Moldova",
       "type": "pays",
-      "region": "",
+      "region": "Europe",
       "net": {
         "2020": 2.29,
         "2021": 3.78,
@@ -2952,7 +2953,7 @@
       "nom": "Équateur",
       "nom_ocde": "Ecuador",
       "type": "pays",
-      "region": "",
+      "region": "Amérique latine",
       "net": {
         "2020": 127.64,
         "2021": 40.39,
@@ -3025,7 +3026,7 @@
       "nom": "Centrafrique",
       "nom_ocde": "Central African Republic",
       "type": "pays",
-      "region": "",
+      "region": "Afrique centrale",
       "net": {
         "2020": 36.82,
         "2021": 30.53,
@@ -3098,7 +3099,7 @@
       "nom": "Jordanie",
       "nom_ocde": "Jordan",
       "type": "pays",
-      "region": "",
+      "region": "Moyen-Orient",
       "net": {
         "2020": 86.17,
         "2021": 62.37,
@@ -3171,7 +3172,7 @@
       "nom": "Maurice",
       "nom_ocde": "Mauritius",
       "type": "pays",
-      "region": "",
+      "region": "Océan Indien",
       "net": {
         "2020": 309.55,
         "2021": -13.73,
@@ -3244,7 +3245,7 @@
       "nom": "Géorgie",
       "nom_ocde": "Georgia",
       "type": "pays",
-      "region": "",
+      "region": "Europe",
       "net": {
         "2020": 219.7,
         "2021": 194.68,
@@ -3390,7 +3391,7 @@
       "nom": "Mauritanie",
       "nom_ocde": "Mauritania",
       "type": "pays",
-      "region": "Sahel",
+      "region": "Maghreb",
       "net": {
         "2020": 29.72,
         "2021": -11.24,
@@ -3463,7 +3464,7 @@
       "nom": "Djibouti",
       "nom_ocde": "Djibouti",
       "type": "pays",
-      "region": "",
+      "region": "Afrique de l'Est",
       "net": {
         "2020": 37.32,
         "2021": 10.04,
@@ -3536,7 +3537,7 @@
       "nom": "Bolivie",
       "nom_ocde": "Bolivia",
       "type": "pays",
-      "region": "",
+      "region": "Amérique latine",
       "net": {
         "2020": 24.51,
         "2021": 150.82,
@@ -3609,7 +3610,7 @@
       "nom": "Soudan",
       "nom_ocde": "Sudan",
       "type": "pays",
-      "region": "",
+      "region": "Afrique de l'Est",
       "net": {
         "2020": 12.66,
         "2021": 44.25,
@@ -3682,7 +3683,7 @@
       "nom": "Mongolie",
       "nom_ocde": "Mongolia",
       "type": "pays",
-      "region": "",
+      "region": "Asie",
       "net": {
         "2020": 44.87,
         "2021": 2.73,
@@ -3828,7 +3829,7 @@
       "nom": "Gabon",
       "nom_ocde": "Gabon",
       "type": "pays",
-      "region": "",
+      "region": "Afrique centrale",
       "net": {
         "2020": 34.3,
         "2021": 53.4,
@@ -3901,7 +3902,7 @@
       "nom": "Kenya",
       "nom_ocde": "Kenya",
       "type": "pays",
-      "region": "",
+      "region": "Afrique de l'Est",
       "net": {
         "2020": 161.98,
         "2021": 73.16,
@@ -4047,7 +4048,7 @@
       "nom": "Serbie",
       "nom_ocde": "Serbia",
       "type": "pays",
-      "region": "",
+      "region": "Europe",
       "net": {
         "2020": 10.72,
         "2021": 71.71,
@@ -4120,7 +4121,7 @@
       "nom": "Namibie",
       "nom_ocde": "Namibia",
       "type": "pays",
-      "region": "",
+      "region": "Afrique australe",
       "net": {
         "2020": 14.36,
         "2021": -4.28,
@@ -4193,7 +4194,7 @@
       "nom": "Iran",
       "nom_ocde": "Iran",
       "type": "pays",
-      "region": "",
+      "region": "Moyen-Orient",
       "net": {
         "2020": 13.56,
         "2021": 13.31,
@@ -4339,7 +4340,7 @@
       "nom": "Macédoine du Nord",
       "nom_ocde": "North Macedonia",
       "type": "pays",
-      "region": "",
+      "region": "Europe",
       "net": {
         "2020": 1.66,
         "2021": 1.52,
@@ -4412,7 +4413,7 @@
       "nom": "Burundi",
       "nom_ocde": "Burundi",
       "type": "pays",
-      "region": "",
+      "region": "Afrique de l'Est",
       "net": {
         "2020": 8.07,
         "2021": 8.93,
@@ -4485,7 +4486,7 @@
       "nom": "Laos",
       "nom_ocde": "Lao People’s Democratic Republic",
       "type": "pays",
-      "region": "",
+      "region": "Asie",
       "net": {
         "2020": 12.25,
         "2021": 12.85,
@@ -4558,7 +4559,7 @@
       "nom": "Cuba",
       "nom_ocde": "Cuba",
       "type": "pays",
-      "region": "",
+      "region": "Caraïbes",
       "net": {
         "2020": 21.28,
         "2021": 16.83,
@@ -4631,7 +4632,7 @@
       "nom": "Yémen",
       "nom_ocde": "Yemen",
       "type": "pays",
-      "region": "",
+      "region": "Moyen-Orient",
       "net": {
         "2020": 8.73,
         "2021": 12.56,
@@ -4704,7 +4705,7 @@
       "nom": "Birmanie",
       "nom_ocde": "Myanmar",
       "type": "pays",
-      "region": "",
+      "region": "Asie",
       "net": {
         "2020": 10.21,
         "2021": 8.15,
@@ -4777,7 +4778,7 @@
       "nom": "Venezuela",
       "nom_ocde": "Venezuela",
       "type": "pays",
-      "region": "",
+      "region": "Autre / non classé",
       "net": {
         "2020": 9.55,
         "2021": 9.68,
@@ -4850,7 +4851,7 @@
       "nom": "Mozambique",
       "nom_ocde": "Mozambique",
       "type": "pays",
-      "region": "",
+      "region": "Afrique australe",
       "net": {
         "2020": 9.42,
         "2021": 45.68,
@@ -4923,7 +4924,7 @@
       "nom": "Guinée-Bissau",
       "nom_ocde": "Guinea-Bissau",
       "type": "pays",
-      "region": "",
+      "region": "Afrique de l'Ouest",
       "net": {
         "2020": 0.95,
         "2021": 2.3,
@@ -4996,7 +4997,7 @@
       "nom": "Thaïlande",
       "nom_ocde": "Thailand",
       "type": "pays",
-      "region": "",
+      "region": "Asie",
       "net": {
         "2020": 7.97,
         "2021": 15.26,
@@ -5069,7 +5070,7 @@
       "nom": "Gambie",
       "nom_ocde": "Gambia",
       "type": "pays",
-      "region": "",
+      "region": "Afrique de l'Ouest",
       "net": {
         "2020": 1.11,
         "2021": 1.04,
@@ -5142,7 +5143,7 @@
       "nom": "Liberia",
       "nom_ocde": "Liberia",
       "type": "pays",
-      "region": "",
+      "region": "Afrique de l'Ouest",
       "net": {
         "2020": 4.54,
         "2021": 6.34,
@@ -5215,7 +5216,7 @@
       "nom": "Argentine",
       "nom_ocde": "Argentina",
       "type": "pays",
-      "region": "",
+      "region": "Amérique latine",
       "net": {
         "2020": 11.9,
         "2021": 13.45,
@@ -5288,7 +5289,7 @@
       "nom": "Soudan du Sud",
       "nom_ocde": "South Sudan",
       "type": "pays",
-      "region": "",
+      "region": "Afrique de l'Est",
       "net": {
         "2020": 5.38,
         "2021": 5.11,
@@ -5361,7 +5362,7 @@
       "nom": "Costa Rica",
       "nom_ocde": "Costa Rica",
       "type": "pays",
-      "region": "",
+      "region": "Amérique latine",
       "net": {
         "2020": 151.02,
         "2021": 5.59,
@@ -5434,7 +5435,7 @@
       "nom": "Zimbabwe",
       "nom_ocde": "Zimbabwe",
       "type": "pays",
-      "region": "",
+      "region": "Afrique australe",
       "net": {
         "2020": 4.03,
         "2021": 5.68,
@@ -5507,7 +5508,7 @@
       "nom": "Sri Lanka",
       "nom_ocde": "Sri Lanka",
       "type": "pays",
-      "region": "",
+      "region": "Asie",
       "net": {
         "2020": 1.77,
         "2021": 13.85,
@@ -5580,7 +5581,7 @@
       "nom": "Kazakhstan",
       "nom_ocde": "Kazakhstan",
       "type": "pays",
-      "region": "",
+      "region": "Asie",
       "net": {
         "2020": 3.76,
         "2021": 3.53,
@@ -5653,7 +5654,7 @@
       "nom": "Malaysia",
       "nom_ocde": "Malaysia",
       "type": "pays",
-      "region": "",
+      "region": "Autre / non classé",
       "net": {
         "2020": 5.01,
         "2021": 5.12,
@@ -5726,7 +5727,7 @@
       "nom": "Guatemala",
       "nom_ocde": "Guatemala",
       "type": "pays",
-      "region": "",
+      "region": "Amérique latine",
       "net": {
         "2020": 2.35,
         "2021": 1.87,
@@ -5799,7 +5800,7 @@
       "nom": "Kosovo",
       "nom_ocde": "Kosovo",
       "type": "pays",
-      "region": "",
+      "region": "Autre / non classé",
       "net": {
         "2020": 2.6,
         "2021": 3.68,
@@ -5872,7 +5873,7 @@
       "nom": "Honduras",
       "nom_ocde": "Honduras",
       "type": "pays",
-      "region": "",
+      "region": "Amérique latine",
       "net": {
         "2020": 2.28,
         "2021": 0.29,
@@ -5945,7 +5946,7 @@
       "nom": "Vanuatu",
       "nom_ocde": "Vanuatu",
       "type": "pays",
-      "region": "",
+      "region": "Pacifique",
       "net": {
         "2020": 3.95,
         "2021": 4.94,
@@ -6018,7 +6019,7 @@
       "nom": "Bosnie-Herzégovine",
       "nom_ocde": "Bosnia and Herzegovina",
       "type": "pays",
-      "region": "",
+      "region": "Europe",
       "net": {
         "2020": 2.25,
         "2021": 2.77,
@@ -6091,7 +6092,7 @@
       "nom": "Cap-Vert",
       "nom_ocde": "Cabo Verde",
       "type": "pays",
-      "region": "",
+      "region": "Afrique de l'Ouest",
       "net": {
         "2020": 3.98,
         "2021": 1.19,
@@ -6164,7 +6165,7 @@
       "nom": "El Salvador",
       "nom_ocde": "El Salvador",
       "type": "pays",
-      "region": "",
+      "region": "Amérique latine",
       "net": {
         "2020": 20.46,
         "2021": 27.4,
@@ -6310,7 +6311,7 @@
       "nom": "Guinée équatoriale",
       "nom_ocde": "Equatorial Guinea",
       "type": "pays",
-      "region": "",
+      "region": "Afrique centrale",
       "net": {
         "2020": 2.12,
         "2021": 2.67,
@@ -6383,7 +6384,7 @@
       "nom": "Malawi",
       "nom_ocde": "Malawi",
       "type": "pays",
-      "region": "",
+      "region": "Afrique australe",
       "net": {
         "2020": 0.26,
         "2021": 2.97,
@@ -6456,7 +6457,7 @@
       "nom": "Paraguay",
       "nom_ocde": "Paraguay",
       "type": "pays",
-      "region": "",
+      "region": "Amérique latine",
       "net": {
         "2020": 42.89,
         "2021": 30.63,
@@ -6529,7 +6530,7 @@
       "nom": "Nicaragua",
       "nom_ocde": "Nicaragua",
       "type": "pays",
-      "region": "",
+      "region": "Amérique latine",
       "net": {
         "2020": 1.01,
         "2021": 6.5,
@@ -6602,7 +6603,7 @@
       "nom": "Biélorussie",
       "nom_ocde": "Belarus",
       "type": "pays",
-      "region": "",
+      "region": "Europe",
       "net": {
         "2020": 1.67,
         "2021": 1.34,
@@ -6675,7 +6676,7 @@
       "nom": "Botswana",
       "nom_ocde": "Botswana",
       "type": "pays",
-      "region": "",
+      "region": "Afrique australe",
       "net": {
         "2020": 0.15,
         "2021": 1.52,
@@ -6748,7 +6749,7 @@
       "nom": "Kirghizistan",
       "nom_ocde": "Kyrgyzstan",
       "type": "pays",
-      "region": "",
+      "region": "Asie",
       "net": {
         "2020": 0.67,
         "2021": 1.7,
@@ -6821,7 +6822,7 @@
       "nom": "Panama",
       "nom_ocde": "Panama",
       "type": "pays",
-      "region": "",
+      "region": "Amérique latine",
       "net": {
         "2020": -7.93,
         "2021": -8.68,
@@ -6894,7 +6895,7 @@
       "nom": "Saint Lucia",
       "nom_ocde": "Saint Lucia",
       "type": "pays",
-      "region": "",
+      "region": "Autre / non classé",
       "net": {
         "2020": 0.55,
         "2021": 0.95,
@@ -6967,7 +6968,7 @@
       "nom": "Papouasie-Nouvelle-Guinée",
       "nom_ocde": "Papua New Guinea",
       "type": "pays",
-      "region": "",
+      "region": "Pacifique",
       "net": {
         "2020": 0.02,
         "2021": 0.08,
@@ -7040,7 +7041,7 @@
       "nom": "Népal",
       "nom_ocde": "Nepal",
       "type": "pays",
-      "region": "",
+      "region": "Asie",
       "net": {
         "2020": 1.57,
         "2021": 1.17,
@@ -7113,7 +7114,7 @@
       "nom": "Timor-Leste",
       "nom_ocde": "Timor-Leste",
       "type": "pays",
-      "region": "",
+      "region": "Autre / non classé",
       "net": {
         "2020": 0.29,
         "2021": 0.18,
@@ -7186,7 +7187,7 @@
       "nom": "Sierra Leone",
       "nom_ocde": "Sierra Leone",
       "type": "pays",
-      "region": "",
+      "region": "Afrique de l'Ouest",
       "net": {
         "2020": 0.15,
         "2021": 1.65,
@@ -7259,7 +7260,7 @@
       "nom": "Érythrée",
       "nom_ocde": "Eritrea",
       "type": "pays",
-      "region": "",
+      "region": "Afrique de l'Est",
       "net": {
         "2020": 0.4,
         "2021": 0.64,
@@ -7332,7 +7333,7 @@
       "nom": "Jamaica",
       "nom_ocde": "Jamaica",
       "type": "pays",
-      "region": "",
+      "region": "Caraïbes",
       "net": {
         "2020": -1.45,
         "2021": -1.93,
@@ -7405,7 +7406,7 @@
       "nom": "Fiji",
       "nom_ocde": "Fiji",
       "type": "pays",
-      "region": "",
+      "region": "Pacifique",
       "net": {
         "2020": 0.55,
         "2021": 0.64,
@@ -7478,7 +7479,7 @@
       "nom": "Turkmenistan",
       "nom_ocde": "Turkmenistan",
       "type": "pays",
-      "region": "",
+      "region": "Autre / non classé",
       "net": {
         "2020": 0.38,
         "2021": 0.43,
@@ -7551,7 +7552,7 @@
       "nom": "Tadjikistan",
       "nom_ocde": "Tajikistan",
       "type": "pays",
-      "region": "",
+      "region": "Asie",
       "net": {
         "2020": 0.12,
         "2021": 0.17,
@@ -7624,7 +7625,7 @@
       "nom": "Democratic People’s Republic of Korea",
       "nom_ocde": "Democratic People’s Republic of Korea",
       "type": "pays",
-      "region": "",
+      "region": "Autre / non classé",
       "net": {
         "2020": 0.77,
         "2021": 0.4,
@@ -7697,7 +7698,7 @@
       "nom": "Sao Tomé-et-Principe",
       "nom_ocde": "Sao Tome and Principe",
       "type": "pays",
-      "region": "",
+      "region": "Afrique centrale",
       "net": {
         "2020": 0.82,
         "2021": 0.5,
@@ -7770,7 +7771,7 @@
       "nom": "Guyana",
       "nom_ocde": "Guyana",
       "type": "pays",
-      "region": "",
+      "region": "Autre / non classé",
       "net": {
         "2020": 0.18,
         "2021": 0.76,
@@ -7843,7 +7844,7 @@
       "nom": "Eswatini",
       "nom_ocde": "Eswatini",
       "type": "pays",
-      "region": "",
+      "region": "Afrique australe",
       "net": {
         "2020": 0.25,
         "2021": 0.15,
@@ -7916,7 +7917,7 @@
       "nom": "Lesotho",
       "nom_ocde": "Lesotho",
       "type": "pays",
-      "region": "",
+      "region": "Afrique australe",
       "net": {
         "2020": 0.09,
         "2021": 0.02,
@@ -7989,7 +7990,7 @@
       "nom": "Tonga",
       "nom_ocde": "Tonga",
       "type": "pays",
-      "region": "",
+      "region": "Pacifique",
       "net": {
         "2020": 0.05,
         "2021": 0.09,
@@ -8062,7 +8063,7 @@
       "nom": "Saint Vincent and the Grenadines",
       "nom_ocde": "Saint Vincent and the Grenadines",
       "type": "pays",
-      "region": "",
+      "region": "Autre / non classé",
       "net": {
         "2020": -0.05,
         "2021": 0.17,
@@ -8135,7 +8136,7 @@
       "nom": "Bhutan",
       "nom_ocde": "Bhutan",
       "type": "pays",
-      "region": "",
+      "region": "Autre / non classé",
       "net": {
         "2020": 0.02,
         "2021": 0.04,
@@ -8208,7 +8209,7 @@
       "nom": "Grenada",
       "nom_ocde": "Grenada",
       "type": "pays",
-      "region": "",
+      "region": "Autre / non classé",
       "net": {
         "2020": 0.01,
         "2021": 0.05,
@@ -8281,7 +8282,7 @@
       "nom": "Belize",
       "nom_ocde": "Belize",
       "type": "pays",
-      "region": "",
+      "region": "Autre / non classé",
       "net": {
         "2020": 0.02,
         "2021": null,
@@ -8354,7 +8355,7 @@
       "nom": "Maldives",
       "nom_ocde": "Maldives",
       "type": "pays",
-      "region": "",
+      "region": "Autre / non classé",
       "net": {
         "2020": -0.74,
         "2021": 0.13,
@@ -8427,7 +8428,7 @@
       "nom": "Dominica",
       "nom_ocde": "Dominica",
       "type": "pays",
-      "region": "",
+      "region": "Autre / non classé",
       "net": {
         "2020": -1.6,
         "2021": -0.52,
@@ -8500,7 +8501,7 @@
       "nom": "Suriname",
       "nom_ocde": "Suriname",
       "type": "pays",
-      "region": "",
+      "region": "Autre / non classé",
       "net": {
         "2020": 0.89,
         "2021": 0.66,
@@ -8573,7 +8574,7 @@
       "nom": "Pérou",
       "nom_ocde": "Peru",
       "type": "pays",
-      "region": "",
+      "region": "Amérique latine",
       "net": {
         "2020": 62.56,
         "2021": -20.28,
@@ -8646,7 +8647,7 @@
       "nom": "Azerbaïdjan",
       "nom_ocde": "Azerbaijan",
       "type": "pays",
-      "region": "",
+      "region": "Asie",
       "net": {
         "2020": 114.92,
         "2021": 44.04,
@@ -8719,7 +8720,7 @@
       "nom": "Indonésie",
       "nom_ocde": "Indonesia",
       "type": "pays",
-      "region": "",
+      "region": "Asie",
       "net": {
         "2020": 177.03,
         "2021": 32.19,
@@ -8792,7 +8793,7 @@
       "nom": "Irak",
       "nom_ocde": "Iraq",
       "type": "pays",
-      "region": "",
+      "region": "Moyen-Orient",
       "net": {
         "2020": 24.32,
         "2021": 39.77,
@@ -8865,7 +8866,7 @@
       "nom": "Philippines",
       "nom_ocde": "Philippines",
       "type": "pays",
-      "region": "",
+      "region": "Asie",
       "net": {
         "2020": 274.68,
         "2021": 319.77,
@@ -8938,7 +8939,7 @@
       "nom": "Brésil",
       "nom_ocde": "Brazil",
       "type": "pays",
-      "region": "",
+      "region": "Amérique latine",
       "net": {
         "2020": -22.42,
         "2021": 470.28,
@@ -9011,7 +9012,7 @@
       "nom": "Afrique du Sud",
       "nom_ocde": "South Africa",
       "type": "pays",
-      "region": "",
+      "region": "Afrique australe",
       "net": {
         "2020": -13.17,
         "2021": 216.0,
@@ -9084,7 +9085,7 @@
       "nom": "Mexique",
       "nom_ocde": "Mexico",
       "type": "pays",
-      "region": "",
+      "region": "Amérique latine",
       "net": {
         "2020": 245.54,
         "2021": 352.66,
@@ -9230,7 +9231,7 @@
       "nom": "Zambie",
       "nom_ocde": "Zambia",
       "type": "pays",
-      "region": "",
+      "region": "Afrique australe",
       "net": {
         "2020": -3.05,
         "2021": 4.69,
@@ -9303,7 +9304,7 @@
       "nom": "Colombie",
       "nom_ocde": "Colombia",
       "type": "pays",
-      "region": "",
+      "region": "Amérique latine",
       "net": {
         "2020": 117.99,
         "2021": 300.03,
@@ -9376,7 +9377,7 @@
       "nom": "Solomon Islands",
       "nom_ocde": "Solomon Islands",
       "type": "pays",
-      "region": "",
+      "region": "Autre / non classé",
       "net": {
         "2020": 0.0,
         "2021": null,
@@ -9449,7 +9450,7 @@
       "nom": "Samoa",
       "nom_ocde": "Samoa",
       "type": "pays",
-      "region": "",
+      "region": "Pacifique",
       "net": {
         "2020": null,
         "2021": 0.01,
@@ -9522,7 +9523,7 @@
       "nom": "Palau",
       "nom_ocde": "Palau",
       "type": "pays",
-      "region": "",
+      "region": "Autre / non classé",
       "net": {
         "2020": null,
         "2021": null,
@@ -9595,7 +9596,7 @@
       "nom": "Antigua and Barbuda",
       "nom_ocde": "Antigua and Barbuda",
       "type": "pays",
-      "region": "",
+      "region": "Autre / non classé",
       "net": {
         "2020": 0.05,
         "2021": null,
@@ -9741,7 +9742,7 @@
       "nom": "Kiribati",
       "nom_ocde": "Kiribati",
       "type": "pays",
-      "region": "",
+      "region": "Autre / non classé",
       "net": {
         "2020": 0.0,
         "2021": null,
@@ -9814,7 +9815,7 @@
       "nom": "Marshall Islands",
       "nom_ocde": "Marshall Islands",
       "type": "pays",
-      "region": "",
+      "region": "Autre / non classé",
       "net": {
         "2020": null,
         "2021": null,
@@ -9887,7 +9888,7 @@
       "nom": "Micronesia",
       "nom_ocde": "Micronesia",
       "type": "pays",
-      "region": "",
+      "region": "Autre / non classé",
       "net": {
         "2020": null,
         "2021": null,
@@ -9960,7 +9961,7 @@
       "nom": "Montserrat",
       "nom_ocde": "Montserrat",
       "type": "pays",
-      "region": "",
+      "region": "Autre / non classé",
       "net": {
         "2020": null,
         "2021": null,
@@ -10033,7 +10034,7 @@
       "nom": "Nauru",
       "nom_ocde": "Nauru",
       "type": "pays",
-      "region": "",
+      "region": "Autre / non classé",
       "net": {
         "2020": null,
         "2021": null,
@@ -10106,7 +10107,7 @@
       "nom": "Niue",
       "nom_ocde": "Niue",
       "type": "pays",
-      "region": "",
+      "region": "Autre / non classé",
       "net": {
         "2020": null,
         "2021": null,
@@ -10179,7 +10180,7 @@
       "nom": "Tokelau",
       "nom_ocde": "Tokelau",
       "type": "pays",
-      "region": "",
+      "region": "Autre / non classé",
       "net": {
         "2020": null,
         "2021": null,
@@ -10252,7 +10253,7 @@
       "nom": "Tuvalu",
       "nom_ocde": "Tuvalu",
       "type": "pays",
-      "region": "",
+      "region": "Autre / non classé",
       "net": {
         "2020": null,
         "2021": null,
@@ -10325,7 +10326,7 @@
       "nom": "Saint Helena",
       "nom_ocde": "Saint Helena",
       "type": "pays",
-      "region": "",
+      "region": "Autre / non classé",
       "net": {
         "2020": null,
         "2021": null,
@@ -13039,5 +13040,260 @@
     "COG",
     "RWA",
     "PSE"
-  ]
+  ],
+  "packs": {
+    "maghreb": {
+      "titre": "Maghreb (Maroc, Algérie, Tunisie, Libye, Mauritanie)",
+      "codes": [
+        "MAR",
+        "DZA",
+        "TUN",
+        "LBY",
+        "MRT"
+      ],
+      "annee": "2024",
+      "unite": "M USD courants (DAC2A)",
+      "net_bilateral": 530.48,
+      "multilateral_impute": 136.0,
+      "humanitaire": 2.91,
+      "pays": [
+        {
+          "code": "MAR",
+          "nom": "Maroc",
+          "net_2024": 280.18,
+          "multi_2024": 44.48,
+          "huma_2024": 1.31
+        },
+        {
+          "code": "DZA",
+          "nom": "Algérie",
+          "net_2024": 132.61,
+          "multi_2024": 4.45,
+          "huma_2024": null
+        },
+        {
+          "code": "TUN",
+          "nom": "Tunisie",
+          "net_2024": 85.69,
+          "multi_2024": 56.04,
+          "huma_2024": null
+        },
+        {
+          "code": "MRT",
+          "nom": "Mauritanie",
+          "net_2024": 30.05,
+          "multi_2024": 21.11,
+          "huma_2024": 1.23
+        },
+        {
+          "code": "LBY",
+          "nom": "Libye",
+          "net_2024": 1.95,
+          "multi_2024": 9.92,
+          "huma_2024": 0.37
+        }
+      ],
+      "source": "OCDE DAC2A FRA",
+      "fiabilite": "vérifié"
+    },
+    "afrique": {
+      "titre": "Afrique (agrégats OCDE)",
+      "annee": "2024",
+      "unite": "M USD courants",
+      "lignes": [
+        {
+          "code": "F",
+          "nom": "Afrique",
+          "net_2024": 3338.56,
+          "brut_2024": 4652.42,
+          "multi_2024": 2221.16
+        },
+        {
+          "code": "F6",
+          "nom": "Afrique subsaharienne",
+          "net_2024": 2556.21,
+          "brut_2024": 3253.06,
+          "multi_2024": 1818.43
+        },
+        {
+          "code": "F4",
+          "nom": "Afrique du Nord",
+          "net_2024": 737.87,
+          "brut_2024": 1284.44,
+          "multi_2024": 257.2
+        }
+      ],
+      "source": "OCDE DAC2A agrégats F / F6 / F4",
+      "fiabilite": "vérifié"
+    }
+  },
+  "exhaustivite": {
+    "extrait_le": "2026-12-03T13:16:12.705264+00:00",
+    "n_pays_receveurs_dac2a": 142,
+    "n_agregats_regionaux": 10,
+    "n_organisations": 22,
+    "par_region": {
+      "Autre / non classé": 27,
+      "Asie": 20,
+      "Amérique latine": 14,
+      "Afrique de l'Ouest": 12,
+      "Afrique de l'Est": 11,
+      "Europe": 11,
+      "Afrique australe": 10,
+      "Moyen-Orient": 7,
+      "Afrique centrale": 7,
+      "Pacifique": 6,
+      "Maghreb": 5,
+      "Caraïbes": 4,
+      "Sahel": 4,
+      "Océan Indien": 3,
+      "Afrique du Nord": 1
+    },
+    "tous_codes_pays": [
+      "AFG",
+      "AGO",
+      "ALB",
+      "ARG",
+      "ARM",
+      "ATG",
+      "AZE",
+      "BDI",
+      "BEN",
+      "BFA",
+      "BGD",
+      "BIH",
+      "BLR",
+      "BLZ",
+      "BOL",
+      "BRA",
+      "BTN",
+      "BWA",
+      "CAF",
+      "CHN",
+      "CIV",
+      "CMR",
+      "COD",
+      "COG",
+      "COL",
+      "COM",
+      "CPV",
+      "CRI",
+      "CUB",
+      "DJI",
+      "DMA",
+      "DOM",
+      "DZA",
+      "ECU",
+      "EGY",
+      "ERI",
+      "ETH",
+      "FJI",
+      "FSM",
+      "GAB",
+      "GEO",
+      "GHA",
+      "GIN",
+      "GMB",
+      "GNB",
+      "GNQ",
+      "GRD",
+      "GTM",
+      "GUY",
+      "HND",
+      "HTI",
+      "IDN",
+      "IND",
+      "IRN",
+      "IRQ",
+      "JAM",
+      "JOR",
+      "KAZ",
+      "KEN",
+      "KGZ",
+      "KHM",
+      "KIR",
+      "LAO",
+      "LBN",
+      "LBR",
+      "LBY",
+      "LCA",
+      "LKA",
+      "LSO",
+      "MAR",
+      "MDA",
+      "MDG",
+      "MDV",
+      "MEX",
+      "MHL",
+      "MKD",
+      "MLI",
+      "MMR",
+      "MNE",
+      "MNG",
+      "MOZ",
+      "MRT",
+      "MSR",
+      "MUS",
+      "MWI",
+      "MYS",
+      "NAM",
+      "NER",
+      "NGA",
+      "NIC",
+      "NIU",
+      "NPL",
+      "NRU",
+      "PAK",
+      "PAN",
+      "PER",
+      "PHL",
+      "PLW",
+      "PNG",
+      "PRK",
+      "PRY",
+      "PSE",
+      "RWA",
+      "SDN",
+      "SEN",
+      "SHN",
+      "SLB",
+      "SLE",
+      "SLV",
+      "SOM",
+      "SRB",
+      "SSD",
+      "STP",
+      "SUR",
+      "SWZ",
+      "SYR",
+      "TCD",
+      "TGO",
+      "THA",
+      "TJK",
+      "TKL",
+      "TKM",
+      "TLS",
+      "TON",
+      "TUN",
+      "TUR",
+      "TUV",
+      "TZA",
+      "UGA",
+      "UKR",
+      "UZB",
+      "VCT",
+      "VEN",
+      "VNM",
+      "VUT",
+      "WLF",
+      "WSM",
+      "XKV",
+      "YEM",
+      "ZAF",
+      "ZMB",
+      "ZWE"
+    ],
+    "israel_dans_liste": false,
+    "pse_dans_liste": true
+  }
 }

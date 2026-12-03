@@ -1,0 +1,240 @@
+{
+  "meta": {
+    "titre": "Flux liés aux conflits — Ukraine, Israel/Palestine, cascade UE",
+    "extrait_le": "2026-12-03",
+    "regle": "Aucun chiffre inventé. Absence documentée explicitement."
+  },
+  "ukraine": {
+    "titre": "Ukraine — APD OCDE vs aide de guerre (hors APD)",
+    "apd_dac2a": {
+      "unite": "M USD courants",
+      "net": {
+        "2020": 16.13,
+        "2021": 25.33,
+        "2022": 498.26,
+        "2023": 108.17,
+        "2024": 101.37
+      },
+      "dons": {
+        "2020": 12.6,
+        "2021": 23.32,
+        "2022": 76.62,
+        "2023": 108.17,
+        "2024": 101.37
+      },
+      "prets_bruts": {
+        "2020": 3.54,
+        "2021": 2.01,
+        "2022": 421.64,
+        "2023": null,
+        "2024": null
+      },
+      "multilateral_impute": {
+        "2020": 202.24,
+        "2021": 164.87,
+        "2022": 1104.12,
+        "2023": 1606.04,
+        "2024": 1902.75
+      },
+      "humanitaire": {
+        "2020": 0.03,
+        "2021": 0.73,
+        "2022": 55.95,
+        "2023": 67.91,
+        "2024": 35.78
+      },
+      "note": "Le multilatéral imputé (ex. 2024 ~1903 M USD) inclut la part française d'organisations/UE imputée à l'Ukraine — ce n'est pas un virement bilatéral direct.",
+      "source": "OCDE DAC2A",
+      "fiabilite": "vérifié"
+    },
+    "hors_apd_estimations": [
+      {
+        "libelle": "Soutien militaire, selon le ministère des Armées",
+        "valeur_basse": 6.5,
+        "valeur_haute": 6.5,
+        "unite": "Md€",
+        "annee": "cumul à fin 2025",
+        "organisme": "Ministère des Armées, rapport au Parlement 2026",
+        "ce_qui_est_compte": "Cessions d'équipements prélevés sur les stocks, achats d'équipements (dont ceux financés par les intérêts des avoirs russes gelés ou par d'autres États), formations, transport et entretien des matériels, et les engagements de la France dans la Facilité européenne pour la paix, jusqu'à 2,1 milliards d'euros.",
+        "ce_qui_ne_l_est_pas": "L'aide civile, humanitaire et financière ; la part française de l'aide passée par le budget européen. Le rapport ne publie ni la méthode de valorisation ni le détail par poste.",
+        "source": "Ministère des Armées, rapport au Parlement 2026 sur les exportations d'armement, page 34",
+        "url": "https://www.defense.gouv.fr/sites/default/files/ministere-armees/Rapport%20au%20Parlement%202026%20sur%20les%20exportations%20d%E2%80%99armement%20de%20la%20France%20%2812082026%29.pdf",
+        "fiabilite": "vérifié"
+      },
+      {
+        "libelle": "Aide militaire, selon l'Institut de Kiel",
+        "valeur_basse": 6.23,
+        "valeur_haute": 6.23,
+        "unite": "Md€",
+        "annee": "cumul à fin août 2026",
+        "organisme": "Institut de Kiel, institut de recherche allemand, Ukraine Support Tracker",
+        "ce_qui_est_compte": "Armes, équipements et aide financière à but militaire attribués à l'Ukraine, valorisés d'après les annonces des gouvernements ou, à défaut, au prix d'achat neuf sur le marché.",
+        "ce_qui_ne_l_est_pas": "La contribution française à la Facilité européenne pour la paix, que l'institut compte à part ; l'aide promise mais pas encore attribuée (8,5 milliards en l'ajoutant).",
+        "source": "Institut de Kiel, Ukraine Support Tracker, 31e édition, fichier de données, feuille « Country Summary (€) », ligne France",
+        "url": "https://www.kielinstitut.de/topics/war-against-ukraine/ukraine-support-tracker/",
+        "fiabilite": "partiel"
+      },
+      {
+        "libelle": "Aide bilatérale au total, militaire et civile, selon l'Institut de Kiel",
+        "valeur_basse": 7.91,
+        "valeur_haute": 7.91,
+        "unite": "Md€",
+        "annee": "cumul à fin août 2026",
+        "organisme": "Institut de Kiel, institut de recherche allemand, Ukraine Support Tracker",
+        "ce_qui_est_compte": "Aide militaire (6,2 milliards d'euros), humanitaire (0,9 milliard) et financière (0,8 milliard : dons, prêts et garanties).",
+        "ce_qui_ne_l_est_pas": "La part française de l'aide de l'Union européenne.",
+        "source": "Institut de Kiel, Ukraine Support Tracker, 31e édition, fichier de données, feuille « Country Summary (€) », ligne France",
+        "url": "https://www.kielinstitut.de/topics/war-against-ukraine/ukraine-support-tracker/",
+        "fiabilite": "partiel"
+      },
+      {
+        "libelle": "Aide bilatérale et part de l'aide européenne attribuée à la France, selon l'Institut de Kiel",
+        "valeur_basse": 27.16,
+        "valeur_haute": 27.16,
+        "unite": "Md€",
+        "annee": "cumul à fin août 2026",
+        "organisme": "Institut de Kiel, institut de recherche allemand, Ukraine Support Tracker",
+        "ce_qui_est_compte": "L'aide bilatérale (7,9 milliards d'euros) et 19,3 milliards de part de l'aide de l'Union européenne et de la Banque européenne d'investissement, attribuée par l'institut selon le poids de la France dans le budget européen de 2020 (19,2 %). Les prêts européens y sont comptés pour leur montant entier.",
+        "ce_qui_ne_l_est_pas": "La Facilité européenne pour la paix. Ce partage de l'aide européenne entre pays est un calcul de l'institut.",
+        "source": "Institut de Kiel, Ukraine Support Tracker, 31e édition, fichier de données, feuille « Country Summary (€) », ligne France",
+        "url": "https://www.kielinstitut.de/topics/war-against-ukraine/ukraine-support-tracker/",
+        "fiabilite": "partiel"
+      }
+    ],
+    "cascade_ue": {
+      "note": "Une part des contributions françaises au budget UE / instruments UE est réorientée vers l'Ukraine. L'OCDE l'approche via le multilatéral imputé ; Kiel attribue ~19,2 % du budget UE 2020 à la France pour estimer une « part française » de l'aide UE (méthode d'institut, pas un document budgétaire FR).",
+      "kiel_part_ue_attribuee_md_eur": 19.3,
+      "kiel_bilateral_plus_part_ue_md_eur": 27.16,
+      "periode": "cumul à fin août 2026",
+      "source": "Institut de Kiel, Ukraine Support Tracker 31e éd. via chiffrespublics.fr",
+      "fiabilite": "partiel"
+    },
+    "manques": [
+      "Montant exact « Facilité pour l'Ukraine » part FR 2025 (274 M€ cité dans SOURCES — à relire dans le doc budgétaire d'origine).",
+      "Valorisation stocks Armées : méthode non publiée dans le rapport Parlement 2026."
+    ]
+  },
+  "israel_palestine": {
+    "titre": "Israel / Palestine — ce que disent (et ne disent pas) les données",
+    "israel": {
+      "apd_dac2a": null,
+      "statut": "absent",
+      "preuve": "Requête SDMX FRA.ISR.206.USD.V → HTTP 404 NoRecordsFound (3 déc. 2026). Israël n'est pas sur la liste des receveurs d'APD du CAD pour la France.",
+      "fiabilite": "vérifié (absence)",
+      "ne_pas_conclure": "Absence d'APD ≠ absence de tout flux (coopération militaire, exportations d'armement, contributions UE non ventilées pays). Ces postes hors APD ne sont pas dans DAC2A et n'ont pas été chiffrés ici faute de série open data FR pays-à-pays comparable."
+    },
+    "territoires_palestiniens": {
+      "code": "PSE",
+      "nom": "Territoires palestiniens",
+      "nom_ocde": "Palestinian Authority or West Bank and Gaza Strip",
+      "net": {
+        "2020": 65.61,
+        "2021": 69.0,
+        "2022": 72.94,
+        "2023": 70.55,
+        "2024": 75.16
+      },
+      "humanitaire": {
+        "2020": 1.57,
+        "2021": 1.74,
+        "2022": 5.66,
+        "2023": 17.24,
+        "2024": 27.68
+      },
+      "multilateral_impute": {
+        "2020": 43.77,
+        "2021": 39.2,
+        "2022": 46.3,
+        "2023": 62.45,
+        "2024": 90.97
+      },
+      "note": "Hausse humanitaire 2023–2024 visible dans DAC2A (huma 2022 5,66 → 2023 17,24 → 2024 27,68 M USD). Pas de ventilation « Gaza vs Cisjordanie » dans cette série.",
+      "source": "OCDE DAC2A",
+      "fiabilite": "vérifié"
+    }
+  },
+  "maghreb_resume": {
+    "titre": "Maghreb (Maroc, Algérie, Tunisie, Libye, Mauritanie)",
+    "codes": [
+      "MAR",
+      "DZA",
+      "TUN",
+      "LBY",
+      "MRT"
+    ],
+    "annee": "2024",
+    "unite": "M USD courants (DAC2A)",
+    "net_bilateral": 530.48,
+    "multilateral_impute": 136.0,
+    "humanitaire": 2.91,
+    "pays": [
+      {
+        "code": "MAR",
+        "nom": "Maroc",
+        "net_2024": 280.18,
+        "multi_2024": 44.48,
+        "huma_2024": 1.31
+      },
+      {
+        "code": "DZA",
+        "nom": "Algérie",
+        "net_2024": 132.61,
+        "multi_2024": 4.45,
+        "huma_2024": null
+      },
+      {
+        "code": "TUN",
+        "nom": "Tunisie",
+        "net_2024": 85.69,
+        "multi_2024": 56.04,
+        "huma_2024": null
+      },
+      {
+        "code": "MRT",
+        "nom": "Mauritanie",
+        "net_2024": 30.05,
+        "multi_2024": 21.11,
+        "huma_2024": 1.23
+      },
+      {
+        "code": "LBY",
+        "nom": "Libye",
+        "net_2024": 1.95,
+        "multi_2024": 9.92,
+        "huma_2024": 0.37
+      }
+    ],
+    "source": "OCDE DAC2A FRA",
+    "fiabilite": "vérifié"
+  },
+  "afrique_resume": {
+    "titre": "Afrique (agrégats OCDE)",
+    "annee": "2024",
+    "unite": "M USD courants",
+    "lignes": [
+      {
+        "code": "F",
+        "nom": "Afrique",
+        "net_2024": 3338.56,
+        "brut_2024": 4652.42,
+        "multi_2024": 2221.16
+      },
+      {
+        "code": "F6",
+        "nom": "Afrique subsaharienne",
+        "net_2024": 2556.21,
+        "brut_2024": 3253.06,
+        "multi_2024": 1818.43
+      },
+      {
+        "code": "F4",
+        "nom": "Afrique du Nord",
+        "net_2024": 737.87,
+        "brut_2024": 1284.44,
+        "multi_2024": 257.2
+      }
+    ],
+    "source": "OCDE DAC2A agrégats F / F6 / F4",
+    "fiabilite": "vérifié"
+  }
+}
