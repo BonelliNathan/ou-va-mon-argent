@@ -43,7 +43,18 @@ export type AideApp = {
       solde_net_comptable_md_eur: number; solde_net_methode_commission_md_eur: number; ngeu_recus_md_eur: number;
       detail_ressources_md_eur: Record<string, number>; fiabilite: Fiabilite; source: string; pourquoi_partiel: string;
     };
+    serie_psr_ue_jaune_plf_2027?: { psr_ue_execute: Record<string, number>; psr_ue_lfi: Record<string, number>; solde_net_2025: { comptable_md_eur: number; commission_hors_ngeu_md_eur: number }; source: string };
     apd_via_ue_musd: { commission_europeenne: Record<string, number>; fonds_europeen_developpement: Record<string, number>; note: string; fiabilite: Fiabilite };
+  };
+  ukraine_via_ue?: {
+    avertissement: string; lecture: string; manques: string[];
+    flux: { id: string; libelle: string; nature: string; statut: string; source: string; montant_france_md_eur?: number; montant_france_meur?: Record<string, number>; citation?: string }[];
+  };
+  series_maghreb_afrique?: {
+    meta: { annees: number[]; limites: string[]; unite: string };
+    maghreb: { total: Record<string, (number | null)[]>; pays: Record<string, { nom: string; net: (number | null)[] }> };
+    afrique: { agregats_ocde: Record<string, { net: (number | null)[] }> };
+    synthese: Record<string, number>;
   };
   fep?: {
     contribution_meae_programme_105: { '2025_meur': number; '2026_plf_meur': number; perimetre: string; amendement_2027: string };

@@ -222,8 +222,65 @@ export function DetailedView({ data }: Props) {
               </tbody>
             </table>
           </div>
+          {data.ue.serie_psr_ue_jaune_plf_2027 && (
+            <p>
+              PSR-UE exécuté : {Object.entries(data.ue.serie_psr_ue_jaune_plf_2027.psr_ue_execute).map(([y, v]) => `${y} : ${frNum(v / 1000, 1)} Md€`).join(' · ')} ;
+              LFI 2026 : {frNum(data.ue.serie_psr_ue_jaune_plf_2027.psr_ue_lfi['2026'] / 1000, 1)} Md€ ; PLF 2027 : {frNum(data.ue.serie_psr_ue_jaune_plf_2027.psr_ue_lfi['2027_plf'] / 1000, 1)} Md€.
+              Solde net 2025 : {frNum(data.ue.serie_psr_ue_jaune_plf_2027.solde_net_2025.comptable_md_eur, 1)} Md€ (comptable), {frNum(data.ue.serie_psr_ue_jaune_plf_2027.solde_net_2025.commission_hors_ngeu_md_eur, 1)} Md€ (Commission, hors NGEU).
+            </p>
+          )}
           <p className="note">{data.ue.budget_ue_2024.pourquoi_partiel}</p>
           <p className="note">{data.ue.apd_via_ue_musd.note}</p>
+        </section>
+      )}
+
+      {data.ukraine_via_ue && (
+        <section className="panel">
+          <h2>Ukraine : ce que la France paie via l’Union européenne</h2>
+          <p className="note">{data.ukraine_via_ue.avertissement}</p>
+          <div className="table-wrap">
+            <table>
+              <thead><tr><th>Dispositif</th><th>Nature</th><th>Montant France</th><th>Statut</th></tr></thead>
+              <tbody>
+                {data.ukraine_via_ue.flux.map((f) => (
+                  <tr key={f.id}>
+                    <td><a href={f.source} target="_blank" rel="noreferrer">{f.libelle}</a></td>
+                    <td>{f.nature}</td>
+                    <td>
+                      {f.montant_france_md_eur != null
+                        ? `${frNum(f.montant_france_md_eur, 1)} Md€`
+                        : f.montant_france_meur
+                          ? Object.entries(f.montant_france_meur).map(([k, v]) => `${k} : ${frNum(v, 1)} M€`).join(' · ')
+                          : 'non chiffré'}
+                    </td>
+                    <td>{f.statut}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p>{data.ukraine_via_ue.lecture}</p>
+        </section>
+      )}
+
+      {data.series_maghreb_afrique && (
+        <section className="panel">
+          <h2>Maghreb et Afrique, 2015–2024 (APD nette, M USD courants)</h2>
+          <div className="table-wrap">
+            <table>
+              <thead><tr><th>Zone</th>{data.series_maghreb_afrique.meta.annees.map((y) => <th key={y}>{y}</th>)}</tr></thead>
+              <tbody>
+                <tr><td><strong>Maghreb (5 pays)</strong></td>{data.series_maghreb_afrique.maghreb.total.net.map((v, i) => <td key={i}>{frNum(v, 0)}</td>)}</tr>
+                {Object.entries(data.series_maghreb_afrique.maghreb.pays).map(([c, p]) => (
+                  <tr key={c}><td>&nbsp;&nbsp;{p.nom}</td>{p.net.map((v, i) => <td key={i}>{frNum(v, 0)}</td>)}</tr>
+                ))}
+                {Object.entries(data.series_maghreb_afrique.afrique.agregats_ocde).map(([k, v]) => (
+                  <tr key={k}><td><strong>{k}</strong></td>{v.net.map((x, i) => <td key={i}>{frNum(x, 0)}</td>)}</tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <ul>{data.series_maghreb_afrique.meta.limites.map((l) => <li key={l}>{l}</li>)}</ul>
         </section>
       )}
 
