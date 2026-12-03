@@ -63,6 +63,11 @@ def http_get(url: str, timeout: int = 90, headers: Optional[dict] = None, retrie
             req = urllib.request.Request(url, headers=h)
             with urllib.request.urlopen(req, timeout=timeout, context=CTX) as resp:
                 body = resp.read()
+                enc = (resp.headers.get("Content-Encoding") or "").lower()
+            # Certains portails (Opendatasoft) renvoient du gzip même sans Accept-Encoding.
+            if enc == "gzip" or body[:2] == b"\x1f\x8b":
+                import gzip
+                body = gzip.decompress(body)
             if cache_ttl > 0:
                 cp.parent.mkdir(parents=True, exist_ok=True)
                 cp.write_bytes(body)
