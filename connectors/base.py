@@ -5,6 +5,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Optional
 
+from . import ratelimit as rl
+
 ROOT = Path(__file__).resolve().parents[1]
 RAW = ROOT / "data" / "raw"
 NORM = ROOT / "data"
@@ -45,10 +47,13 @@ def _cache_path(url: str) -> Path:
 
 
 def http_get(url: str, timeout: int = 90, headers: Optional[dict] = None, retries: int = 3,
-             backoff: float = 1.5, cache_ttl: int = 0) -> bytes:
+             backoff: float = 1.5, cache_ttl: int = 0, revalidate: bool = False) -> bytes:
     """GET avec retries exponentiels (429/5xx/erreurs réseau) et cache disque optionnel.
 
     cache_ttl > 0 : réutilise une réponse de moins de cache_ttl secondes (data/raw/_http_cache/).
+    revalidate=True : requête conditionnelle (If-None-Match / If-Modified-Since) sur la copie en cache ;
+    un 304 évite de retélécharger (et de consommer le quota).
+    Débit par hôte et quotas : voir connectors/ratelimit.py + limits.json.
     Le certificat TLS est toujours vérifié (aucun contournement).
     """
     cp = _cache_path(url)
@@ -57,27 +62,41 @@ def http_get(url: str, timeout: int = 90, headers: Optional[dict] = None, retrie
     h = {"User-Agent": DEFAULT_UA}
     if headers:
         h.update(headers)
+    meta_p = cp.with_suffix(".meta.json")
+    if revalidate and cp.exists() and meta_p.exists():
+        m = json.loads(meta_p.read_text(encoding="utf-8"))
+        if m.get("etag"):
+            h["If-None-Match"] = m["etag"]
+        if m.get("last_modified"):
+            h["If-Modified-Since"] = m["last_modified"]
     last: Optional[Exception] = None
     for attempt in range(retries + 1):
         try:
+            rl.wait(url)
             req = urllib.request.Request(url, headers=h)
             with urllib.request.urlopen(req, timeout=timeout, context=CTX) as resp:
                 body = resp.read()
                 enc = (resp.headers.get("Content-Encoding") or "").lower()
+                rl.observe(url, resp.headers)
+                if revalidate:
+                    meta_p.parent.mkdir(parents=True, exist_ok=True)
+                    meta_p.write_text(json.dumps({"etag": resp.headers.get("ETag"), "last_modified": resp.headers.get("Last-Modified")}), encoding="utf-8")
             # Certains portails (Opendatasoft) renvoient du gzip même sans Accept-Encoding.
             if enc == "gzip" or body[:2] == b"\x1f\x8b":
                 import gzip
                 body = gzip.decompress(body)
-            if cache_ttl > 0:
+            if cache_ttl > 0 or revalidate:
                 cp.parent.mkdir(parents=True, exist_ok=True)
                 cp.write_bytes(body)
             return body
         except urllib.error.HTTPError as e:
             last = e
+            if e.code == 304 and cp.exists():
+                return cp.read_bytes()
             if e.code not in RETRY_STATUS or attempt == retries:
                 raise
             ra = e.headers.get("Retry-After") if e.headers else None
-            wait = float(ra) if ra and ra.isdigit() else backoff * (2 ** attempt)
+            wait = rl.penalize(url, float(ra) if ra and ra.isdigit() else None) if e.code in (429, 503) else backoff * (2 ** attempt)
         except (urllib.error.URLError, TimeoutError, ConnectionError, ssl.SSLError) as e:
             last = e
             if attempt == retries:
