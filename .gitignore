@@ -11,3 +11,5 @@ data/raw/decp/decp-20*.json
 data/raw/_http_cache/
 data/raw/_state.json
 data/raw/_pdf_cache/
+.venv*
+data/raw/_bulk/
