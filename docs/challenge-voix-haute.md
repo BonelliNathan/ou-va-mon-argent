@@ -407,3 +407,11 @@ Journal tenu pendant le travail, heure de Paris (Europe/Paris). Chaque entrée f
 **Preuve / source :** `npm run build` OK ; SDMX ISR 404 ; `data/aide-guerre-et-geopolitique.json`.
 **Risque restant :** Barres Ukraine Md€×1000 = astuce visuelle (disclaimer) ; pas encore le reste du budget État dans React.
 
+
+## [08:25] Lien public mobile — tunnels bloqués par l'egress de la box
+
+**Décision prise :** App rendue responsive (tap=explication, 2e tap=zoom) ; tentative tunnels gratuits sans compte.
+**Pourquoi pas l'inverse :** Pas de compte surge/Netlify créé au nom de Nathan sans son OK ; pas de contournement de la politique réseau.
+**Preuve :** cloudflared (QUIC timeout puis http2 TLS EOF, edge résolu en 198.18.0.1) → 530 ; localtunnel enregistre l'URL mais renvoie 502/503 ; ssh localhost.run/pinggy → connexion fermée. Aucune URL publique valide.
+**Risque restant :** Nathan ne peut pas ouvrir l'app depuis son mobile tant qu'un hébergement gratuit avec son compte (ou un tunnel depuis son PC) n'est pas mis en place.
+
