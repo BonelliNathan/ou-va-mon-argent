@@ -399,3 +399,11 @@ Journal tenu pendant le travail, heure de Paris (Europe/Paris). Chaque entrée f
 **Preuve / source :** DAC2A ISR → 404 NoRecordsFound ; PSE présent ; Ukraine APD DAC2A + chiffrespublics Ukraine CSV.
 **Risque restant :** Aide militaire hors APD (OCDE) ≠ même unité que DAC2A USD.
 
+
+## [08:17] Livraison app React APD + Israel/Palestine documenté
+
+**Décision prise :** Vite+React+TS+Recharts ; modes Simple/Détaillé ; 142 pays ; Israel = absence vérifiée ; PSE + Ukraine mil/civ/UE documentés sans invention.
+**Pourquoi pas l'inverse :** Nivo/Visx écartés — Recharts plus léger à brancher pour barres drill-down.
+**Preuve / source :** `npm run build` OK ; SDMX ISR 404 ; `data/aide-guerre-et-geopolitique.json`.
+**Risque restant :** Barres Ukraine Md€×1000 = astuce visuelle (disclaimer) ; pas encore le reste du budget État dans React.
+

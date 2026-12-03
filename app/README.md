@@ -1,32 +1,19 @@
-# React + TypeScript + Vite
+# App — aides françaises à l’étranger
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+## Stack
+Vite · React 19 · TypeScript · **Recharts**
 
-Currently, two official plugins are available:
+## Modes
+- **Simple** : barres empilées par focus (Afrique, Maghreb, Ukraine, PSE) + régions ; survol = explication ; clic = zoom.
+- **Détaillé** : table filtrable des 142 pays, agrégats, Maghreb, Ukraine hors APD, Israel/Palestine, pointeurs fichiers.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+## Lancer
+```bash
+cd app
+npm install
+npm run dev
 ```
+Ouvrir http://localhost:5173
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## Données
+`public/aide-app.json` (copie de `../data/aide-app.json`). Ne pas inventer de chiffres : régénérer depuis `data/` / OCDE.

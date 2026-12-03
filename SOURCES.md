@@ -2013,3 +2013,12 @@ Total sources.json : **102** (+5). Ids : ofgl-communes-44, nantes-marches-2022-2
 - **Storytelling** : Nantes vs Noth (Creuse) OFGL 2024 — onglet HTML `Nantes vs Noth`.
 - Feuille de route restante : `docs/feuille-de-route-restante.md`.
 - Connecteurs KO inchangés : ugap (TLS), oecp (403).
+
+
+## App React aides (3 déc. 2026)
+
+- Stack : **Vite + React + TypeScript + Recharts** sous `app/`.
+- Données : `data/aide-app.json` / `app/public/aide-app.json` — **142** pays receveurs DAC2A + packs Maghreb/Afrique + notes Ukraine hors APD + Israel/Palestine.
+- **Israël** : absent de DAC2A France (SDMX `FRA.ISR` → 404 NoRecordsFound). **Territoires palestiniens (PSE)** : présents ; humanitaire en hausse 2023–2024.
+- Lancer : `cd app && npm install && npm run dev` (http://localhost:5173). Build : `npm run build`.
+- Modes UI : **Simple** (graphiques + drill-down) | **Détaillé** (tables + fiabilité + pointeurs connecteurs).
