@@ -36,6 +36,22 @@ export type AideApp = {
     };
   };
   pays: Pays[];
+  multilaterales?: { code: string; nom: string; net: Record<string, number | null>; net_2024: number | null }[];
+  ue?: {
+    budget_ue_2024: {
+      psr_ue_execute_md_eur: number; ressources_propres_totales_md_eur: number; depenses_ue_en_france_md_eur: number;
+      solde_net_comptable_md_eur: number; solde_net_methode_commission_md_eur: number; ngeu_recus_md_eur: number;
+      detail_ressources_md_eur: Record<string, number>; fiabilite: Fiabilite; source: string; pourquoi_partiel: string;
+    };
+    apd_via_ue_musd: { commission_europeenne: Record<string, number>; fonds_europeen_developpement: Record<string, number>; note: string; fiabilite: Fiabilite };
+  };
+  fep?: {
+    contribution_meae_programme_105: { '2025_meur': number; '2026_plf_meur': number; perimetre: string; amendement_2027: string };
+    plafond_fep_md_eur: { initial: number; actuel: number; source: string };
+    nature: string;
+    sources: { nom: string; url: string; citation: string }[];
+    manques: string[];
+  };
   guerre: {
     ukraine: {
       titre: string;
@@ -76,5 +92,5 @@ export type Mode = 'simple' | 'detaille';
 export type Drill =
   | { kind: 'root' }
   | { kind: 'region'; region: string }
-  | { kind: 'pack'; pack: 'maghreb' | 'afrique' | 'ukraine' | 'palestine' }
+  | { kind: 'pack'; pack: 'maghreb' | 'afrique' | 'ukraine' | 'palestine' | 'ue' | 'multi' }
   | { kind: 'pays'; code: string };
