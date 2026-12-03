@@ -1,18 +1,23 @@
-"""CLI: python -m connectors <source>|list|all [--since YYYY-MM-DD|YYYY]"""
+"""CLI: python -m connectors <source>|list|all|check [--since YYYY-MM-DD|YYYY|auto]"""
 from __future__ import annotations
 import argparse, json, sys
 
 # Import side-effects: register connectors
 from . import ofgl, decp, hatvp, sirene, point_indice, paris_subventions, ccomptes, ugap, oecp, cic, loire_atlantique, nantes_marches, megalis, protection_sociale, depenses_fiscales, operateurs, ameli, ghs  # noqa: F401
 from .registry import REGISTRY
-from .base import write_json, ROOT
+from .base import write_json, ROOT, last_run, mark_run
 
 
 def main(argv=None):
     p = argparse.ArgumentParser(prog="python -m connectors", description="Connecteurs open data → data/raw + data/")
-    p.add_argument("source", help="nom du connecteur, 'list' ou 'all'")
-    p.add_argument("--since", default=None, help="AAAA ou AAAA-MM-JJ selon le connecteur")
+    p.add_argument("source", help="nom du connecteur, 'list', 'all' ou 'check'")
+    p.add_argument("extra", nargs="*", help="pour check : sources à tester")
+    p.add_argument("--since", default=None, help="AAAA, AAAA-MM-JJ, ou 'auto' (= date du dernier run OK)")
     args = p.parse_args(argv)
+
+    if args.source == "check":
+        from .check import run
+        return run(args.extra or None)
 
     if args.source == "list":
         for name in sorted(REGISTRY):
@@ -27,7 +32,9 @@ def main(argv=None):
             print(f"ERREUR: source inconnue: {name}", file=sys.stderr)
             return 2
         print(f"→ {name} ...", flush=True)
-        rep = REGISTRY[name](since=args.since)
+        since = last_run(name) if args.since == "auto" else args.since
+        rep = REGISTRY[name](since=since)
+        mark_run(name, rep.ok)
         reports.append(rep.to_dict())
         status = "OK" if rep.ok else "KO"
         print(f"  {status} records={rep.records} error={rep.error or ''} notes={rep.notes}", flush=True)
