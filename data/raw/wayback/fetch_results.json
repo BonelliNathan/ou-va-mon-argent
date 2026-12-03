@@ -1,0 +1,12 @@
+[
+  {
+    "url": "https://web.archive.org/web/20261021173908/https://www.ugap.fr/",
+    "status": 200,
+    "len": 50000,
+    "ctype": "text/html; charset=utf-8"
+  },
+  {
+    "url": "https://web.archive.org/web/20250407173129id_/https://www.economie.gouv.fr/daj/observatoire-economique-commande-publique",
+    "error": "<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1029)>"
+  }
+]

@@ -1839,6 +1839,195 @@
       "source": "HATVP liste.csv",
       "fiabilite": "vérifié",
       "info": "Déclarations d'intérêts et de patrimoine, pas les fiches de paie."
+    },
+    "art37_inventaire": {
+      "titre": "Art. 37 — 10 plus hautes rémunérations (inventaire open data)",
+      "n_employeurs": 25,
+      "note": "Dernière année connue par employeur ; sommes = cumul des 10 plus hautes rémunérations brutes (art. 37 loi 2019-828). Opérateurs PAP : K€→€.",
+      "fiabilite": "partiel",
+      "source": "data.gouv datasets art.37 + Rouen/MESR déjà vérifiés",
+      "top": [
+        {
+          "employeur": "Ministères économiques et financiers",
+          "annee": "2024",
+          "somme_10_m€": 2.52,
+          "n_femmes": 3,
+          "n_hommes": 7,
+          "type": "collectivite",
+          "url": "https://www.data.gouv.fr/datasets/mef-somme-des-10-plus-hautes-remunerations"
+        },
+        {
+          "employeur": "Ministére de l'Economie, des finances et de la relance",
+          "annee": "2025",
+          "somme_10_m€": 2.47,
+          "n_femmes": 3,
+          "n_hommes": 7,
+          "type": "collectivite",
+          "url": "https://www.data.gouv.fr/datasets/mef-somme-des-10-plus-hautes-remunerations"
+        },
+        {
+          "employeur": "MESR (ministère)",
+          "annee": "2025",
+          "somme_10_m€": 1.97,
+          "n_femmes": 5,
+          "n_hommes": 5,
+          "type": "etat",
+          "url": "data.enseignementsup-recherche.gouv.fr"
+        },
+        {
+          "employeur": "Ville de Paris",
+          "annee": "2025",
+          "somme_10_m€": 1.83,
+          "n_femmes": 5,
+          "n_hommes": 5,
+          "type": "Autre collectivit‚ territoriale",
+          "url": "https://www.data.gouv.fr/datasets/les-10-remunerations-les-plus-elevees-des-agents-publics"
+        },
+        {
+          "employeur": "AGENCE NATIONALE POUR LA GESTION DES DECHETS RADIOACTIFS",
+          "annee": "2025",
+          "somme_10_m€": 1.62,
+          "n_femmes": null,
+          "n_hommes": null,
+          "type": "operateur_etat",
+          "url": "https://www.data.gouv.fr/datasets/plf-2027-pap-operateurs-les-10-plus-hautes-remunerations"
+        },
+        {
+          "employeur": "AGENCE REGIONALE DE SANTE DE MARTINIQUE",
+          "annee": "2025",
+          "somme_10_m€": 1.21,
+          "n_femmes": null,
+          "n_hommes": null,
+          "type": "operateur_etat",
+          "url": "https://www.data.gouv.fr/datasets/plf-2027-pap-operateurs-les-10-plus-hautes-remunerations"
+        },
+        {
+          "employeur": "Conseil départemental de l'Hérault",
+          "annee": "2025",
+          "somme_10_m€": 1.16,
+          "n_femmes": 4,
+          "n_hommes": 6,
+          "type": "collectivite",
+          "url": "https://www.data.gouv.fr/datasets/10-plus-hautes-remunerations-conseil-departemental-de-lherault"
+        },
+        {
+          "employeur": "AGENCE REGIONALE DE SANTE PAYS DE LOIRE",
+          "annee": "2025",
+          "somme_10_m€": 1.16,
+          "n_femmes": null,
+          "n_hommes": null,
+          "type": "operateur_etat",
+          "url": "https://www.data.gouv.fr/datasets/plf-2027-pap-operateurs-les-10-plus-hautes-remunerations"
+        },
+        {
+          "employeur": "Région des Pays de la Loire",
+          "annee": "2025",
+          "somme_10_m€": 1.12,
+          "n_femmes": 2,
+          "n_hommes": 8,
+          "type": "collectivite",
+          "url": "https://www.data.gouv.fr/datasets/les-10-plus-hautes-remunerations-de-la-region-des-pays-de-la-loire"
+        },
+        {
+          "employeur": "ECOLE NORMALE SUPERIEURE DE LYON",
+          "annee": "2025",
+          "somme_10_m€": 0.99,
+          "n_femmes": null,
+          "n_hommes": null,
+          "type": "operateur_etat",
+          "url": "https://www.data.gouv.fr/datasets/plf-2027-pap-operateurs-les-10-plus-hautes-remunerations"
+        },
+        {
+          "employeur": "ETABLISSEMENT PUBLIC CHARGE DE LA CONSERVATION ET DE LA RESTAURATION DE LA CATHEDRALE NOTRE-DAME DE PARIS",
+          "annee": "2025",
+          "somme_10_m€": 0.94,
+          "n_femmes": null,
+          "n_hommes": null,
+          "type": "operateur_etat",
+          "url": "https://www.data.gouv.fr/datasets/plf-2027-pap-operateurs-les-10-plus-hautes-remunerations"
+        },
+        {
+          "employeur": "Ville de Rouen",
+          "annee": "2025",
+          "somme_10_m€": 0.87,
+          "n_femmes": 3,
+          "n_hommes": 7,
+          "type": "commune",
+          "url": "https://www.rouen.fr/fr/transparence-remuneration"
+        },
+        {
+          "employeur": "ECOLE NATIONALE SUPERIEURE DE CHIMIE DE RENNES",
+          "annee": "2025",
+          "somme_10_m€": 0.85,
+          "n_femmes": null,
+          "n_hommes": null,
+          "type": "operateur_etat",
+          "url": "https://www.data.gouv.fr/datasets/plf-2027-pap-operateurs-les-10-plus-hautes-remunerations"
+        },
+        {
+          "employeur": "Conseil Départemental des Hautes-Pyrénées",
+          "annee": "2025",
+          "somme_10_m€": 0.84,
+          "n_femmes": 9,
+          "n_hommes": 1,
+          "type": "collectivite",
+          "url": "https://www.data.gouv.fr/datasets/masse-salariale-brute-annuelle-cumulee-des-10-plus-hautes-remunerations-du-conseil-departemental"
+        },
+        {
+          "employeur": "Saint-Louis Agglomération",
+          "annee": "2025",
+          "somme_10_m€": 0.78,
+          "n_femmes": 3,
+          "n_hommes": 7,
+          "type": "EPCI à fiscalité propre",
+          "url": "https://www.data.gouv.fr/datasets/sla-cumul-des-10-plus-hautes-remunerations-de-saint-louis-agglomeration"
+        },
+        {
+          "employeur": "ECOLE NATIONALE SUPERIEURE D ARCHITECTURE DE NANTES",
+          "annee": "2025",
+          "somme_10_m€": 0.76,
+          "n_femmes": null,
+          "n_hommes": null,
+          "type": "operateur_etat",
+          "url": "https://www.data.gouv.fr/datasets/plf-2027-pap-operateurs-les-10-plus-hautes-remunerations"
+        },
+        {
+          "employeur": "Communauté d'Agglomération Montargoise",
+          "annee": "2025",
+          "somme_10_m€": 0.67,
+          "n_femmes": 3,
+          "n_hommes": 7,
+          "type": "collectivite",
+          "url": "https://www.data.gouv.fr/datasets/somme-des-10-plus-hautes-remunerations-des-agents-de-lame"
+        },
+        {
+          "employeur": "THONON AGGLOMERATION",
+          "annee": "2021",
+          "somme_10_m€": 0.62,
+          "n_femmes": 5,
+          "n_hommes": 5,
+          "type": "EPCI à fiscalité propre",
+          "url": "https://www.data.gouv.fr/datasets/somme-des-10-plus-hautes-remunerations-au-sein-de-thonon-agglomeration-de-2018-a-2021"
+        },
+        {
+          "employeur": "CONSERVATOIRE NATIONAL SUPERIEUR D'ART DRAMATIQUE",
+          "annee": "2025",
+          "somme_10_m€": 0.56,
+          "n_femmes": null,
+          "n_hommes": null,
+          "type": "operateur_etat",
+          "url": "https://www.data.gouv.fr/datasets/plf-2027-pap-operateurs-les-10-plus-hautes-remunerations"
+        },
+        {
+          "employeur": "EPA VILLA ARSON",
+          "annee": "2025",
+          "somme_10_m€": 0.25,
+          "n_femmes": null,
+          "n_hommes": null,
+          "type": "operateur_etat",
+          "url": "https://www.data.gouv.fr/datasets/plf-2027-pap-operateurs-les-10-plus-hautes-remunerations"
+        }
+      ]
     }
   },
   "departement_44": {
@@ -2376,5 +2565,206 @@
       "n_44": 31,
       "note": "Profil Mégalis = surtout Bretagne ; 44 marginal (31). Single-bid utile comme référence régionale."
     }
+  },
+  "departement_23": {
+    "titre": "Contraste rural — Creuse (23)",
+    "fiabilite": "vérifié",
+    "source": "OFGL 2024",
+    "ofgl_2024": {
+      "n_communes": 255,
+      "personnel_md": 0.0566,
+      "fonctionnement_md": 0.1223,
+      "achats_md": 0.0427,
+      "personnel_eur_hab_p50": 365,
+      "personnel_eur_hab_p90": 582,
+      "top5_personnel": [
+        {
+          "nom": "Guéret",
+          "m€": 10.52,
+          "€/hab": 782,
+          "pop": 13453
+        },
+        {
+          "nom": "La Souterraine",
+          "m€": 3.59,
+          "€/hab": 695,
+          "pop": 5161
+        },
+        {
+          "nom": "Aubusson",
+          "m€": 1.91,
+          "€/hab": 587,
+          "pop": 3256
+        },
+        {
+          "nom": "Bourganeuf",
+          "m€": 1.47,
+          "€/hab": 553,
+          "pop": 2663
+        },
+        {
+          "nom": "Saint-Vaury",
+          "m€": 1.11,
+          "€/hab": 596,
+          "pop": 1864
+        }
+      ]
+    },
+    "vs_44": {
+      "personnel_md_44": 0.969,
+      "personnel_md_23": 0.0566,
+      "p50_44": 431,
+      "p50_23": 365,
+      "n_44": 207,
+      "n_23": 255
+    },
+    "note": "Aucun jeu marchés open data local trouvé pour la Creuse (data.gouv 0). Contraste : volume ×17 moins de personnel qu'en 44."
+  },
+  "crc_achats": {
+    "titre": "CRC / Cour des comptes — achats et commande publique",
+    "fiabilite": "vérifié",
+    "n_rapports": 4,
+    "rapports": [
+      {
+        "titre": "CRC Auvergne-Rhône-Alpes — Commune de Roanne (Loire)",
+        "url": "https://www.ccomptes.fr/sites/default/files/2025-04/ARAA202507.pdf",
+        "themes": [
+          "commande publique",
+          "fournitures scolaires",
+          "conflit d'intérêts"
+        ],
+        "chiffres_cles": [
+          {
+            "libelle": "Expérimentation tenue unique scolaire (rentrée 2024)",
+            "montant_m€": 0.04,
+            "montant_eur": 41593,
+            "part_pct": null,
+            "quote": "une école participe à l'expérimentation de la tenue unique pour les élèves, fournie par la commune pour un coût total de 41 593 €"
+          },
+          {
+            "libelle": "Coût de fonctionnement scolaire+périscolaire par élève (2023)",
+            "montant_m€": null,
+            "montant_eur": 2300,
+            "part_pct": null,
+            "quote": "Le coût par élève est de l'ordre de 2 300 € en 2023 (ou 1 970 € sans considérer l'accueil périscolaire)"
+          },
+          {
+            "libelle": "Coût compétence scolaire seule par élève",
+            "montant_m€": null,
+            "montant_eur": 1250,
+            "part_pct": null,
+            "quote": "Le coût par élève de la seule compétence en matière scolaire (hors périscolaire et restauration scolaire) est de 1 250 €"
+          },
+          {
+            "libelle": "Dépenses 2019-2023 prestataire AC Environnement",
+            "montant_m€": 0.21,
+            "montant_eur": 205685,
+            "part_pct": null,
+            "quote": "la commune a dépensé, sur la période 2019-2023, la somme de 205 685 € auprès d'un prestataire local… (AC Environnement)"
+          }
+        ],
+        "constats": [
+          "Marchés fournitures scolaires 2021 et 2023 : procédures bien documentées, pas d'observation CRC sur la procédure elle-même.",
+          "Conflit d'intérêts du maire sur marchés diagnostics immobiliers (attribution personnelle malgré lien privé).",
+          "La synthèse web évoquant « 90 % des commandes hors bordereau » n'a pas été retrouvée verbatim dans l'extrait PDF analysé — non reprise comme chiffre vérifié."
+        ]
+      },
+      {
+        "titre": "CRC Normandie — CHU de Rouen (cahier maîtrise des risques)",
+        "url": "https://www.ccomptes.fr/sites/default/files/2025-04/NDR2025-11.pdf",
+        "themes": [
+          "UGAP",
+          "centrales d'achat",
+          "hors marché",
+          "contrats oraux"
+        ],
+        "chiffres_cles": [
+          {
+            "libelle": "Achats UGAP CHU 2018-2022 (total)",
+            "montant_m€": 41.95,
+            "montant_eur": null,
+            "part_pct": null,
+            "quote": "UGAP … Total général … 41 949 413"
+          },
+          {
+            "libelle": "Achats UGAP CHU 2022",
+            "montant_m€": 6.21,
+            "montant_eur": null,
+            "part_pct": null,
+            "quote": "UGAP … 2022 … 6 212 634"
+          },
+          {
+            "libelle": "Achats UniHA 2018-2022",
+            "montant_m€": 470.21,
+            "montant_eur": null,
+            "part_pct": null,
+            "quote": "UniHA … 470 208 759"
+          },
+          {
+            "libelle": "Achats RESAH+UGAP (centrales) ~",
+            "montant_m€": 62.0,
+            "montant_eur": null,
+            "part_pct": null,
+            "quote": "ceux aux principales centrales d'achat (RESAH et UGAP) atteignent 62 M€"
+          }
+        ],
+        "constats": [
+          "Recommandation : réduire les achats « hors marchés » ; mettre fin aux contrats oraux transitoires (irréguliers).",
+          "Massification via UniHA dominante ; UGAP en baisse relative 2018→2022 mais encore 6,2 M€/an."
+        ]
+      },
+      {
+        "titre": "CRC La Réunion — Commune de Saint-Denis (cahier 2 RH et achats)",
+        "url": "https://www.ccomptes.fr/sites/default/files/2023-10/RER2019-184_0.pdf",
+        "themes": [
+          "achats hors marché",
+          "fractionnement",
+          "restauration scolaire"
+        ],
+        "chiffres_cles": [
+          {
+            "libelle": "Échantillon achats non référencés / total échantillon (moy. annuelle 2015-2017)",
+            "montant_m€": 1.8,
+            "montant_eur": null,
+            "part_pct": null,
+            "quote": "ces dépenses atteignent 1,8 M€ en moyenne par an entre 2015 et 2017 sur 15,8 M€ … soit 11,7 %"
+          },
+          {
+            "libelle": "Déplacements/missions/réceptions via MAPA sans référencement",
+            "montant_m€": null,
+            "montant_eur": null,
+            "part_pct": 75,
+            "quote": "0,7 M€ … au moyen d'une procédure adaptée sans référencement sur 0,9 M€ … soit plus de 75 %"
+          },
+          {
+            "libelle": "Coût temps de travail irrégulier (agents 35h)",
+            "montant_m€": 11.0,
+            "montant_eur": null,
+            "part_pct": null,
+            "quote": "Les heures non travaillées irrégulières… représentent un coût de plus de 11 M€"
+          }
+        ],
+        "constats": [
+          "Fractionnement des besoins et commandes hors marché au-delà des seuils.",
+          "Analyse aussi des marchés denrées alimentaires restauration scolaire et gardiennage."
+        ]
+      },
+      {
+        "titre": "CRC Auvergne-Rhône-Alpes — Commune de Saint-Martin-d'Uriage (Isère)",
+        "url": "https://www.ccomptes.fr/sites/default/files/2024-12/ARA202480.pdf",
+        "themes": [
+          "recensement besoins",
+          "seuils publicité",
+          "centrale d'achat départementale"
+        ],
+        "chiffres_cles": [],
+        "constats": [
+          "Pas de recensement annuel des besoins ; achats décentralisés par pôles → non-respect possible des seuils de publicité/mise en concurrence.",
+          "Pas de nomenclature des achats ; service marchés peu sollicité.",
+          "Adhésion à la centrale d'achat départementale CADI (délibération sept. 2024)."
+        ]
+      }
+    ],
+    "note": "Chiffres cités uniquement s'ils figurent dans le PDF CRC/CdC (WebFetch). Pas d'invention. PDFs ccomptes.fr TLS KO en curl local ; contenu via fetch outil."
   }
 }

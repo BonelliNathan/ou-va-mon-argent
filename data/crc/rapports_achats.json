@@ -1,0 +1,165 @@
+{
+  "generated": "2026-12-03T06:45:20",
+  "note": "Chiffres cités uniquement s'ils figurent dans le PDF CRC/CdC (WebFetch). Pas d'invention. PDFs ccomptes.fr TLS KO en curl local ; contenu via fetch outil.",
+  "rapports": [
+    {
+      "id": "ARAA202507",
+      "titre": "CRC Auvergne-Rhône-Alpes — Commune de Roanne (Loire)",
+      "exercices": "2019 et suivants",
+      "url_pdf": "https://www.ccomptes.fr/sites/default/files/2025-04/ARAA202507.pdf",
+      "fiabilite": "vérifié",
+      "theme": [
+        "commande publique",
+        "fournitures scolaires",
+        "conflit d'intérêts"
+      ],
+      "chiffres": [
+        {
+          "libelle": "Expérimentation tenue unique scolaire (rentrée 2024)",
+          "montant_eur": 41593,
+          "quote": "une école participe à l'expérimentation de la tenue unique pour les élèves, fournie par la commune pour un coût total de 41 593 €"
+        },
+        {
+          "libelle": "Coût de fonctionnement scolaire+périscolaire par élève (2023)",
+          "montant_eur": 2300,
+          "quote": "Le coût par élève est de l'ordre de 2 300 € en 2023 (ou 1 970 € sans considérer l'accueil périscolaire)"
+        },
+        {
+          "libelle": "Coût compétence scolaire seule par élève",
+          "montant_eur": 1250,
+          "quote": "Le coût par élève de la seule compétence en matière scolaire (hors périscolaire et restauration scolaire) est de 1 250 €"
+        },
+        {
+          "libelle": "Dépenses 2019-2023 prestataire AC Environnement",
+          "montant_eur": 205685,
+          "quote": "la commune a dépensé, sur la période 2019-2023, la somme de 205 685 € auprès d'un prestataire local… (AC Environnement)"
+        },
+        {
+          "libelle": "Dont commandes hors marché AC Environnement",
+          "montant_eur": 32231,
+          "quote": "Le prestataire a par ailleurs bénéficié de 32 231 € de commande « hors marché »"
+        },
+        {
+          "libelle": "Honoraires perçus par le maire (société Couleur Stratégie) de ce prestataire 2019–mi-2024",
+          "montant_eur": 70000,
+          "quote": "Il a perçu de celle-ci près de 70 000 € d'honoraires entre 2019 et mi 2024"
+        }
+      ],
+      "constats": [
+        "Marchés fournitures scolaires 2021 et 2023 : procédures bien documentées, pas d'observation CRC sur la procédure elle-même.",
+        "Conflit d'intérêts du maire sur marchés diagnostics immobiliers (attribution personnelle malgré lien privé).",
+        "La synthèse web évoquant « 90 % des commandes hors bordereau » n'a pas été retrouvée verbatim dans l'extrait PDF analysé — non reprise comme chiffre vérifié."
+      ]
+    },
+    {
+      "id": "NDR2025-11",
+      "titre": "CRC Normandie — CHU de Rouen (cahier maîtrise des risques)",
+      "exercices": "2018 à 2022",
+      "url_pdf": "https://www.ccomptes.fr/sites/default/files/2025-04/NDR2025-11.pdf",
+      "fiabilite": "vérifié",
+      "theme": [
+        "UGAP",
+        "centrales d'achat",
+        "hors marché",
+        "contrats oraux"
+      ],
+      "chiffres": [
+        {
+          "libelle": "Achats UGAP CHU 2018-2022 (total)",
+          "montant_eur": 41949413,
+          "quote": "UGAP … Total général … 41 949 413"
+        },
+        {
+          "libelle": "Achats UGAP CHU 2022",
+          "montant_eur": 6212634,
+          "quote": "UGAP … 2022 … 6 212 634"
+        },
+        {
+          "libelle": "Achats UniHA 2018-2022",
+          "montant_eur": 470208759,
+          "quote": "UniHA … 470 208 759"
+        },
+        {
+          "libelle": "Achats RESAH+UGAP (centrales) ~",
+          "montant_eur": 62000000,
+          "quote": "ceux aux principales centrales d'achat (RESAH et UGAP) atteignent 62 M€"
+        },
+        {
+          "libelle": "Achats totaux CHU 2018-2022",
+          "montant_eur": 1382677246,
+          "quote": "Total général … 1 382 677 246"
+        }
+      ],
+      "constats": [
+        "Recommandation : réduire les achats « hors marchés » ; mettre fin aux contrats oraux transitoires (irréguliers).",
+        "Massification via UniHA dominante ; UGAP en baisse relative 2018→2022 mais encore 6,2 M€/an."
+      ]
+    },
+    {
+      "id": "RER2019-184",
+      "titre": "CRC La Réunion — Commune de Saint-Denis (cahier 2 RH et achats)",
+      "exercices": "2013 et suivants (délibéré 2019)",
+      "url_pdf": "https://www.ccomptes.fr/sites/default/files/2023-10/RER2019-184_0.pdf",
+      "fiabilite": "vérifié",
+      "theme": [
+        "achats hors marché",
+        "fractionnement",
+        "restauration scolaire"
+      ],
+      "chiffres": [
+        {
+          "libelle": "Échantillon achats non référencés / total échantillon (moy. annuelle 2015-2017)",
+          "montant_eur": 1800000,
+          "quote": "ces dépenses atteignent 1,8 M€ en moyenne par an entre 2015 et 2017 sur 15,8 M€ … soit 11,7 %"
+        },
+        {
+          "libelle": "Déplacements/missions/réceptions via MAPA sans référencement",
+          "part_pct": 75,
+          "quote": "0,7 M€ … au moyen d'une procédure adaptée sans référencement sur 0,9 M€ … soit plus de 75 %"
+        },
+        {
+          "libelle": "Coût temps de travail irrégulier (agents 35h)",
+          "montant_eur": 11000000,
+          "quote": "Les heures non travaillées irrégulières… représentent un coût de plus de 11 M€"
+        }
+      ],
+      "constats": [
+        "Fractionnement des besoins et commandes hors marché au-delà des seuils.",
+        "Analyse aussi des marchés denrées alimentaires restauration scolaire et gardiennage."
+      ]
+    },
+    {
+      "id": "ARA202480",
+      "titre": "CRC Auvergne-Rhône-Alpes — Commune de Saint-Martin-d'Uriage (Isère)",
+      "exercices": "2018 et suivants",
+      "url_pdf": "https://www.ccomptes.fr/sites/default/files/2024-12/ARA202480.pdf",
+      "fiabilite": "vérifié",
+      "theme": [
+        "recensement besoins",
+        "seuils publicité",
+        "centrale d'achat départementale"
+      ],
+      "chiffres": [],
+      "constats": [
+        "Pas de recensement annuel des besoins ; achats décentralisés par pôles → non-respect possible des seuils de publicité/mise en concurrence.",
+        "Pas de nomenclature des achats ; service marchés peu sollicité.",
+        "Adhésion à la centrale d'achat départementale CADI (délibération sept. 2024)."
+      ]
+    },
+    {
+      "id": "participation-oecp-ugap-2025",
+      "titre": "Plateforme participation CdC — proposition d'enquête surcoûts UGAP/centrales (pas un rapport)",
+      "url": "https://participationcitoyenne.ccomptes.fr/processes/consultation-2025/f/79/proposals/2755",
+      "fiabilite": "partiel",
+      "theme": [
+        "UGAP",
+        "surcoûts"
+      ],
+      "chiffres": [],
+      "constats": [
+        "Demande citoyenne d'enquête CdC sur surcoûts UGAP — pas encore de rapport publié avec chiffres.",
+        "Ne pas confondre avec un constat CRC chiffré."
+      ]
+    }
+  ]
+}

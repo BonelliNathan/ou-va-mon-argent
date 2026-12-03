@@ -1,0 +1,53 @@
+{
+  "meta": {
+    "dep": "23",
+    "nom": "Creuse",
+    "generated": "2026-12-03T06:44:42",
+    "fiabilite": "vérifié",
+    "contraste": "rural vs Loire-Atlantique 44"
+  },
+  "ofgl_2024": {
+    "n_communes": 255,
+    "personnel_md": 0.0566,
+    "fonctionnement_md": 0.1223,
+    "achats_md": 0.0427,
+    "personnel_eur_hab_p50": 365,
+    "personnel_eur_hab_p90": 582,
+    "top5_personnel": [
+      {
+        "nom": "Guéret",
+        "m€": 10.52,
+        "€/hab": 782,
+        "pop": 13453
+      },
+      {
+        "nom": "La Souterraine",
+        "m€": 3.59,
+        "€/hab": 695,
+        "pop": 5161
+      },
+      {
+        "nom": "Aubusson",
+        "m€": 1.91,
+        "€/hab": 587,
+        "pop": 3256
+      },
+      {
+        "nom": "Bourganeuf",
+        "m€": 1.47,
+        "€/hab": 553,
+        "pop": 2663
+      },
+      {
+        "nom": "Saint-Vaury",
+        "m€": 1.11,
+        "€/hab": 596,
+        "pop": 1864
+      }
+    ]
+  },
+  "limites": [
+    "Peu/pas de portail marchés open data local type Nantes",
+    "DECP mensuel à sonder séparément"
+  ]
+}

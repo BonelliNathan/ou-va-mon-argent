@@ -1,0 +1,284 @@
+[
+  {
+    "q": "10 plus hautes rémunérations",
+    "org": "Région Hauts-de-France",
+    "title": "Les 10 plus hautes rémunérations de 2018 à 2025 des agents de la Région Hauts-de-France",
+    "page": "https://www.data.gouv.fr/datasets/les-10-plus-hautes-remunerations-de-2018-a-2025-des-agents-de-la-region-hauts-de-france",
+    "id": "5f220dde679b3514416dcf09",
+    "resources": [
+      {
+        "title": "Référence législative",
+        "format": "www:link-1.0-http--link",
+        "url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000038889182",
+        "filesize": null
+      },
+      {
+        "title": "Top 10 des rémunérations",
+        "format": "www:download-1.0-http--download",
+        "url": "https://sig.hautsdefrance.fr/ext/opendata/Administration_Elus/TOP_10_remuneration_2025.xlsx",
+        "filesize": null
+      },
+      {
+        "title": "Rapport annuel sur l’état de la fonction publique (édition 2025 - Ministère de la fonction publique)",
+        "format": "www:link-1.0-http--link",
+        "url": "https://www.fonction-publique.gouv.fr/toutes-les-publications/rapport-annuel-sur-letat-de-la-fonction-publique-edition-2025",
+        "filesize": null
+      }
+    ]
+  },
+  {
+    "q": "10 plus hautes rémunérations",
+    "org": "Ministères économiques et financiers",
+    "title": "MEF-Somme des 10 plus hautes rémunérations",
+    "page": "https://www.data.gouv.fr/datasets/mef-somme-des-10-plus-hautes-remunerations",
+    "id": "67884f043b74bb8c78133b70",
+    "resources": [
+      {
+        "title": "mef-somme-des-10-plus-hautes-remunerations.csv",
+        "format": "csv",
+        "url": "https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets/mef-somme-des-10-plus-hautes-remunerations/exports/csv?use_labels=true",
+        "filesize": null
+      },
+      {
+        "title": "mef-somme-des-10-plus-hautes-remunerations.json",
+        "format": "json",
+        "url": "https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets/mef-somme-des-10-plus-hautes-remunerations/exports/json",
+        "filesize": null
+      }
+    ]
+  },
+  {
+    "q": "10 plus hautes rémunérations",
+    "org": "Département de l'Hérault",
+    "title": "10 plus hautes rémunérations - Conseil départemental de l'Hérault",
+    "page": "https://www.data.gouv.fr/datasets/10-plus-hautes-remunerations-conseil-departemental-de-lherault",
+    "id": "647fcab713b54f97211c70c7",
+    "resources": [
+      {
+        "title": "10_plus_hautes_remunerations.csv",
+        "format": "csv",
+        "url": "https://www.herault-data.fr/api/explore/v2.1/catalog/datasets/10_plus_hautes_remunerations/exports/csv?use_labels=true",
+        "filesize": null
+      },
+      {
+        "title": "10_plus_hautes_remunerations.json",
+        "format": "json",
+        "url": "https://www.herault-data.fr/api/explore/v2.1/catalog/datasets/10_plus_hautes_remunerations/exports/json",
+        "filesize": null
+      }
+    ]
+  },
+  {
+    "q": "10 plus hautes rémunérations",
+    "org": "Ministères économiques et financiers",
+    "title": "PLF 2027 - PAP Opérateurs - les 10 plus hautes rémunérations",
+    "page": "https://www.data.gouv.fr/datasets/plf-2027-pap-operateurs-les-10-plus-hautes-remunerations",
+    "id": "6aff8f9f691a726ea34282ce",
+    "resources": [
+      {
+        "title": "plf-2027-pap-operateurs-les-10-plus-hautes-remunerations.csv",
+        "format": "csv",
+        "url": "https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets/plf-2027-pap-operateurs-les-10-plus-hautes-remunerations/exports/csv?use_labels=true",
+        "filesize": null
+      },
+      {
+        "title": "plf-2027-pap-operateurs-les-10-plus-hautes-remunerations.json",
+        "format": "json",
+        "url": "https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets/plf-2027-pap-operateurs-les-10-plus-hautes-remunerations/exports/json",
+        "filesize": null
+      },
+      {
+        "title": "Jaune 2027 - Operateurs.pdf",
+        "format": "pdf",
+        "url": "https://data.economie.gouv.fr/api/v2/catalog/datasets/plf-2027-pap-operateurs-les-10-plus-hautes-remunerations/attachments/jaune_2027_operateurspdf",
+        "filesize": null
+      }
+    ]
+  },
+  {
+    "q": "10 plus hautes rémunérations",
+    "org": "Agglomération Montargoise Et rives du loing",
+    "title": "Somme des 10 plus hautes rémunérations des agents de l'AME",
+    "page": "https://www.data.gouv.fr/datasets/somme-des-10-plus-hautes-remunerations-des-agents-de-lame",
+    "id": "661dc14594781a3db200c511",
+    "resources": [
+      {
+        "title": "ame_10_plus_hautes_remunerations_agents.csv",
+        "format": "csv",
+        "url": "https://data.agglo-montargoise.fr/api/explore/v2.1/catalog/datasets/ame_10_plus_hautes_remunerations_agents/exports/csv?use_labels=true",
+        "filesize": null
+      },
+      {
+        "title": "ame_10_plus_hautes_remunerations_agents.json",
+        "format": "json",
+        "url": "https://data.agglo-montargoise.fr/api/explore/v2.1/catalog/datasets/ame_10_plus_hautes_remunerations_agents/exports/json",
+        "filesize": null
+      }
+    ]
+  },
+  {
+    "q": "10 plus hautes rémunérations",
+    "org": "Saint-Louis Agglomération",
+    "title": "SLA - Cumul des 10 plus hautes rémunérations de Saint-Louis Agglomération",
+    "page": "https://www.data.gouv.fr/datasets/sla-cumul-des-10-plus-hautes-remunerations-de-saint-louis-agglomeration",
+    "id": "61b14941e8421de45f4ed79a",
+    "resources": [
+      {
+        "title": "10plushautesremunerationssla.csv",
+        "format": "csv",
+        "url": "https://saint-louis-agglo.opendatasoft.com/api/explore/v2.1/catalog/datasets/10plushautesremunerationssla/exports/csv?use_labels=true",
+        "filesize": null
+      },
+      {
+        "title": "10plushautesremunerationssla.json",
+        "format": "json",
+        "url": "https://saint-louis-agglo.opendatasoft.com/api/explore/v2.1/catalog/datasets/10plushautesremunerationssla/exports/json",
+        "filesize": null
+      }
+    ]
+  },
+  {
+    "q": "10 plus hautes rémunérations",
+    "org": "Région des Pays de la Loire",
+    "title": "Les 10 plus hautes rémunérations de la Région des Pays de la Loire",
+    "page": "https://www.data.gouv.fr/datasets/les-10-plus-hautes-remunerations-de-la-region-des-pays-de-la-loire",
+    "id": "60a5a913c46f599e3e7a1e4b",
+    "resources": [
+      {
+        "title": "close-data-10-plus-importantes-remunerations-region-pays-de-la-loire.csv",
+        "format": "csv",
+        "url": "https://data.paysdelaloire.fr/api/explore/v2.1/catalog/datasets/close-data-10-plus-importantes-remunerations-region-pays-de-la-loire/exports/csv?use_labels=true",
+        "filesize": null
+      },
+      {
+        "title": "close-data-10-plus-importantes-remunerations-region-pays-de-la-loire.json",
+        "format": "json",
+        "url": "https://data.paysdelaloire.fr/api/explore/v2.1/catalog/datasets/close-data-10-plus-importantes-remunerations-region-pays-de-la-loire/exports/json",
+        "filesize": null
+      }
+    ]
+  },
+  {
+    "q": "10 plus hautes rémunérations",
+    "org": "Département des Hautes-Pyrénées",
+    "title": "Masse salariale brute annuelle cumulée des 10 plus hautes rémunérations du Conseil Départemental",
+    "page": "https://www.data.gouv.fr/datasets/masse-salariale-brute-annuelle-cumulee-des-10-plus-hautes-remunerations-du-conseil-departemental",
+    "id": "5efd240f823ce8e5c5adc547",
+    "resources": [
+      {
+        "title": "top-10-des-remunerations.csv",
+        "format": "csv",
+        "url": "https://opendata.ha-py.fr/api/explore/v2.1/catalog/datasets/top-10-des-remunerations/exports/csv?use_labels=true",
+        "filesize": null
+      },
+      {
+        "title": "top-10-des-remunerations.json",
+        "format": "json",
+        "url": "https://opendata.ha-py.fr/api/explore/v2.1/catalog/datasets/top-10-des-remunerations/exports/json",
+        "filesize": null
+      }
+    ]
+  },
+  {
+    "q": "10 plus hautes rémunérations",
+    "org": "Thonon Agglomération",
+    "title": "Somme des 10 plus hautes rémunérations au sein de Thonon Agglomération de 2018 à 2021",
+    "page": "https://www.data.gouv.fr/datasets/somme-des-10-plus-hautes-remunerations-au-sein-de-thonon-agglomeration-de-2018-a-2021",
+    "id": "627e0915a3f8d709baf743d6",
+    "resources": [
+      {
+        "title": "tha-somme-10-plus-hautes-remunerations.csv",
+        "format": "csv",
+        "url": "https://static.data.gouv.fr/resources/somme-des-10-plus-hautes-remunerations-au-sein-de-thonon-agglomeration-de-2018-a-2021/20220513-112214/tha-somme-10-plus-hautes-remunerations.csv",
+        "filesize": 509
+      }
+    ]
+  },
+  {
+    "q": "somme des 10 rémunérations les plus élevées",
+    "org": "Commune d'Anglet",
+    "title": "Somme des 10 rémunérations les plus élevées des agents publics au sein de la Ville d'Anglet",
+    "page": "https://www.data.gouv.fr/datasets/somme-des-10-remunerations-les-plus-elevees-des-agents-publics-au-sein-de-la-ville-danglet",
+    "id": "66230b6256e2d9135036e168",
+    "resources": [
+      {
+        "title": "les-10-remunerations-les-plus-elevees-des-agents-publics.csv",
+        "format": "csv",
+        "url": "https://anglet-opendatapaysbasque.opendatasoft.com/api/explore/v2.1/catalog/datasets/les-10-remunerations-les-plus-elevees-des-agents-publics/exports/csv?use_labels=true",
+        "filesize": null
+      },
+      {
+        "title": "les-10-remunerations-les-plus-elevees-des-agents-publics.json",
+        "format": "json",
+        "url": "https://anglet-opendatapaysbasque.opendatasoft.com/api/explore/v2.1/catalog/datasets/les-10-remunerations-les-plus-elevees-des-agents-publics/exports/json",
+        "filesize": null
+      },
+      {
+        "title": "Annexe n 2 bis - Tableau déclaration 2023 DNE (collectivités ou EPCI).pdf",
+        "format": "pdf",
+        "url": "https://anglet-opendatapaysbasque.opendatasoft.com/api/v2/catalog/datasets/les-10-remunerations-les-plus-elevees-des-agents-publics/alternative_exports/annexe_n_2_bis_tableau_declaration_2023_dne_collectivites_ou_epci_pdf",
+        "filesize": null
+      },
+      {
+        "title": "Plus_hautes_rému_tabCOM_2024.csv",
+        "format": "csv",
+        "url": "https://anglet-opendatapaysbasque.opendatasoft.com/api/v2/catalog/datasets/les-10-remunerations-les-plus-elevees-des-agents-publics/attachments/plus_hautes_remu_tabcom_2024_csv",
+        "filesize": null
+      }
+    ]
+  },
+  {
+    "q": "10 rémunérations les plus élevées des agents",
+    "org": "Ville de Paris",
+    "title": "Les 10 rémunérations les plus élevées des agents publics",
+    "page": "https://www.data.gouv.fr/datasets/les-10-remunerations-les-plus-elevees-des-agents-publics",
+    "id": "606545f24f5b6765158e43bb",
+    "resources": [
+      {
+        "title": "les-10-remunerations-les-plus-elevees-des-agents-publiques.csv",
+        "format": "csv",
+        "url": "https://opendata.paris.fr/api/explore/v2.1/catalog/datasets/les-10-remunerations-les-plus-elevees-des-agents-publiques/exports/csv?use_labels=true",
+        "filesize": null
+      },
+      {
+        "title": "les-10-remunerations-les-plus-elevees-des-agents-publiques.json",
+        "format": "json",
+        "url": "https://opendata.paris.fr/api/explore/v2.1/catalog/datasets/les-10-remunerations-les-plus-elevees-des-agents-publiques/exports/json",
+        "filesize": null
+      }
+    ]
+  },
+  {
+    "q": "10 rémunérations les plus élevées des agents",
+    "org": "Commune d'Anglet",
+    "title": "Somme des 10 rémunérations les plus élevées des agents publics au sein de la Ville d'Anglet",
+    "page": "https://www.data.gouv.fr/datasets/somme-des-10-remunerations-les-plus-elevees-des-agents-publics-au-sein-de-la-ville-danglet",
+    "id": "66230b6256e2d9135036e168",
+    "resources": [
+      {
+        "title": "les-10-remunerations-les-plus-elevees-des-agents-publics.csv",
+        "format": "csv",
+        "url": "https://anglet-opendatapaysbasque.opendatasoft.com/api/explore/v2.1/catalog/datasets/les-10-remunerations-les-plus-elevees-des-agents-publics/exports/csv?use_labels=true",
+        "filesize": null
+      },
+      {
+        "title": "les-10-remunerations-les-plus-elevees-des-agents-publics.json",
+        "format": "json",
+        "url": "https://anglet-opendatapaysbasque.opendatasoft.com/api/explore/v2.1/catalog/datasets/les-10-remunerations-les-plus-elevees-des-agents-publics/exports/json",
+        "filesize": null
+      },
+      {
+        "title": "Annexe n 2 bis - Tableau déclaration 2023 DNE (collectivités ou EPCI).pdf",
+        "format": "pdf",
+        "url": "https://anglet-opendatapaysbasque.opendatasoft.com/api/v2/catalog/datasets/les-10-remunerations-les-plus-elevees-des-agents-publics/alternative_exports/annexe_n_2_bis_tableau_declaration_2023_dne_collectivites_ou_epci_pdf",
+        "filesize": null
+      },
+      {
+        "title": "Plus_hautes_rému_tabCOM_2024.csv",
+        "format": "csv",
+        "url": "https://anglet-opendatapaysbasque.opendatasoft.com/api/v2/catalog/datasets/les-10-remunerations-les-plus-elevees-des-agents-publics/attachments/plus_hautes_remu_tabcom_2024_csv",
+        "filesize": null
+      }
+    ]
+  }
+]

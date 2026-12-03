@@ -1,0 +1,980 @@
+{
+  "generated": "2026-12-03",
+  "fuseau": "America/Bogota",
+  "n": 11,
+  "sources": [
+    {
+      "id": "5f220dde679b3514416dcf09",
+      "org": "Région Hauts-de-France",
+      "title": "Les 10 plus hautes rémunérations de 2018 à 2025 des agents de la Région Hauts-de-France",
+      "page": "https://www.data.gouv.fr/datasets/les-10-plus-hautes-remunerations-de-2018-a-2025-des-agents-de-la-region-hauts-de-france",
+      "resource": {
+        "title": "Référence législative",
+        "format": "www:link-1.0-http--link",
+        "url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000038889182"
+      },
+      "parsed": null,
+      "error": "HTTP Error 403: Forbidden",
+      "fiabilite": "partiel"
+    },
+    {
+      "id": "67884f043b74bb8c78133b70",
+      "org": "Ministères économiques et financiers",
+      "title": "MEF-Somme des 10 plus hautes rémunérations",
+      "page": "https://www.data.gouv.fr/datasets/mef-somme-des-10-plus-hautes-remunerations",
+      "resource": {
+        "title": "mef-somme-des-10-plus-hautes-remunerations.csv",
+        "format": "csv",
+        "url": "https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets/mef-somme-des-10-plus-hautes-remunerations/exports/csv?use_labels=true"
+      },
+      "parsed": {
+        "n_preview": 6,
+        "columns": [
+          "SIREN",
+          "Dénomination de l'employeur",
+          "Année",
+          "Somme des 10 plus hautes rémunérations en euros",
+          "Nombre de femmes bénéficiaires",
+          "Nombre d'hommes bénéficiaires",
+          "Durée cumulée en nombre de mois",
+          "Commentaires"
+        ],
+        "preview": [
+          {
+            "SIREN": "110020013",
+            "Dénomination de l'employeur": "Ministére de l'Economie, des finances et de la relance",
+            "Année": "2025",
+            "Somme des 10 plus hautes rémunérations en euros": "2 468 687",
+            "Nombre de femmes bénéficiaires": "3",
+            "Nombre d'hommes bénéficiaires": "7",
+            "Durée cumulée en nombre de mois": "12",
+            "Commentaires": "Agents en poste en France"
+          },
+          {
+            "SIREN": "",
+            "Dénomination de l'employeur": "",
+            "Année": "2024",
+            "Somme des 10 plus hautes rémunérations en euros": "2 524 866",
+            "Nombre de femmes bénéficiaires": "3",
+            "Nombre d'hommes bénéficiaires": "7",
+            "Durée cumulée en nombre de mois": "12",
+            "Commentaires": "Agents en poste en France"
+          },
+          {
+            "SIREN": "",
+            "Dénomination de l'employeur": "",
+            "Année": "2023",
+            "Somme des 10 plus hautes rémunérations en euros": "2 409 932",
+            "Nombre de femmes bénéficiaires": "4",
+            "Nombre d'hommes bénéficiaires": "6",
+            "Durée cumulée en nombre de mois": "12",
+            "Commentaires": "Agents en poste en France"
+          },
+          {
+            "SIREN": "",
+            "Dénomination de l'employeur": "",
+            "Année": "2022",
+            "Somme des 10 plus hautes rémunérations en euros": "2 400 406",
+            "Nombre de femmes bénéficiaires": "3",
+            "Nombre d'hommes bénéficiaires": "7",
+            "Durée cumulée en nombre de mois": "12",
+            "Commentaires": "Agents en poste en France"
+          },
+          {
+            "SIREN": "",
+            "Dénomination de l'employeur": "",
+            "Année": "2021",
+            "Somme des 10 plus hautes rémunérations en euros": "2 488 151",
+            "Nombre de femmes bénéficiaires": "3",
+            "Nombre d'hommes bénéficiaires": "7",
+            "Durée cumulée en nombre de mois": "12",
+            "Commentaires": "Agents en poste en France"
+          },
+          {
+            "SIREN": "",
+            "Dénomination de l'employeur": "",
+            "Année": "2020",
+            "Somme des 10 plus hautes rémunérations en euros": "2 462 093",
+            "Nombre de femmes bénéficiaires": "3",
+            "Nombre d'hommes bénéficiaires": "7",
+            "Durée cumulée en nombre de mois": "12",
+            "Commentaires": "Agents en poste en France"
+          }
+        ]
+      },
+      "error": null,
+      "fiabilite": "vérifié",
+      "local_file": "data/salaires/art37_raw/Minist_res_conomiques_et_financiers_67884f04.csv",
+      "bytes": 578
+    },
+    {
+      "id": "647fcab713b54f97211c70c7",
+      "org": "Département de l'Hérault",
+      "title": "10 plus hautes rémunérations - Conseil départemental de l'Hérault",
+      "page": "https://www.data.gouv.fr/datasets/10-plus-hautes-remunerations-conseil-departemental-de-lherault",
+      "resource": {
+        "title": "10_plus_hautes_remunerations.csv",
+        "format": "csv",
+        "url": "https://www.herault-data.fr/api/explore/v2.1/catalog/datasets/10_plus_hautes_remunerations/exports/csv?use_labels=true"
+      },
+      "parsed": {
+        "n_preview": 5,
+        "columns": [
+          "SIRET",
+          "Dénomination de l'employeur",
+          "Année",
+          "Somme des 10 plus hautes rémunérations brutes en euros",
+          "Nombre de femmes bénéficiaires",
+          "Nombre d'hommes bénéficiaires",
+          "Durée cumulée en nombre de mois"
+        ],
+        "preview": [
+          {
+            "SIRET": "22340001100076.0",
+            "Dénomination de l'employeur": "Conseil départemental de l'Hérault",
+            "Année": "2025",
+            "Somme des 10 plus hautes rémunérations brutes en euros": "1164137.8299999998",
+            "Nombre de femmes bénéficiaires": "4.0",
+            "Nombre d'hommes bénéficiaires": "6.0",
+            "Durée cumulée en nombre de mois": "120.0"
+          },
+          {
+            "SIRET": "22340001100076.0",
+            "Dénomination de l'employeur": "Conseil départemental de l'Hérault",
+            "Année": "2024",
+            "Somme des 10 plus hautes rémunérations brutes en euros": "1178850.6",
+            "Nombre de femmes bénéficiaires": "6.0",
+            "Nombre d'hommes bénéficiaires": "4.0",
+            "Durée cumulée en nombre de mois": "120.0"
+          },
+          {
+            "SIRET": "22340001100076.0",
+            "Dénomination de l'employeur": "Conseil départemental de l'Hérault",
+            "Année": "2023",
+            "Somme des 10 plus hautes rémunérations brutes en euros": "1121126.68",
+            "Nombre de femmes bénéficiaires": "6.0",
+            "Nombre d'hommes bénéficiaires": "4.0",
+            "Durée cumulée en nombre de mois": "120.0"
+          },
+          {
+            "SIRET": "22340001100076.0",
+            "Dénomination de l'employeur": "Conseil départemental de l'Hérault",
+            "Année": "2022",
+            "Somme des 10 plus hautes rémunérations brutes en euros": "1079793.0",
+            "Nombre de femmes bénéficiaires": "6.0",
+            "Nombre d'hommes bénéficiaires": "4.0",
+            "Durée cumulée en nombre de mois": "120.0"
+          },
+          {
+            "SIRET": "22340001100076.0",
+            "Dénomination de l'employeur": "Conseil départemental de l'Hérault",
+            "Année": "2021",
+            "Somme des 10 plus hautes rémunérations brutes en euros": "973584.0",
+            "Nombre de femmes bénéficiaires": "5.0",
+            "Nombre d'hommes bénéficiaires": "5.0",
+            "Durée cumulée en nombre de mois": "120.0"
+          }
+        ]
+      },
+      "error": null,
+      "fiabilite": "vérifié",
+      "local_file": "data/salaires/art37_raw/D_partement_de_l_H_rault_647fcab7.csv",
+      "bytes": 631
+    },
+    {
+      "id": "6aff8f9f691a726ea34282ce",
+      "org": "Ministères économiques et financiers",
+      "title": "PLF 2027 - PAP Opérateurs - les 10 plus hautes rémunérations",
+      "page": "https://www.data.gouv.fr/datasets/plf-2027-pap-operateurs-les-10-plus-hautes-remunerations",
+      "resource": {
+        "title": "plf-2027-pap-operateurs-les-10-plus-hautes-remunerations.csv",
+        "format": "csv",
+        "url": "https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets/plf-2027-pap-operateurs-les-10-plus-hautes-remunerations/exports/csv?use_labels=true"
+      },
+      "parsed": {
+        "n_preview": 51,
+        "columns": [
+          "Opérateur 2027",
+          "Montant  2023 en K€",
+          "Commentaire 2023",
+          "Montant  2024 en K€",
+          "Commentaire 2024",
+          "Montant  2025 en K€",
+          "Commentaire 2025",
+          "Catégorie Opérateur",
+          "Code programme chef de file  de la catégorie opérateur 2027",
+          "Programme chef de file de la catégorie opérateur 2027",
+          "Type Mission",
+          "Code Mission",
+          "Mission",
+          "Code Ministère",
+          "Ministère"
+        ],
+        "preview": [
+          {
+            "Opérateur 2027": "AGENCE NATIONALE POUR LA GESTION DES DECHETS RADIOACTIFS",
+            "Montant  2023 en K€": "1569",
+            "Commentaire 2023": "Correspondant aux déclarations issues de la liasse fiscale. Inclut une mise à disposition.",
+            "Montant  2024 en K€": "1662",
+            "Commentaire 2024": "Correspondant aux déclarations issues de la liasse fiscale.",
+            "Montant  2025 en K€": "1616",
+            "Commentaire 2025": "Correspondant aux déclarations issues de la liasse fiscale.",
+            "Catégorie Opérateur": "ANDRA - Agence nationale pour la gestion des déchets radioactifs",
+            "Code programme chef de file  de la catégorie opérateur 2027": "174",
+            "Programme chef de file de la catégorie opérateur 2027": "Énergie, climat et après-mines",
+            "Type Mission": "BG",
+            "Code Mission": "TA",
+            "Mission": "Écologie, développement et mobilité durables",
+            "Code Ministère": "21",
+            "Ministère": "Économie, finances et souveraineté industrielle, énergétique et numérique"
+          },
+          {
+            "Opérateur 2027": "AGENCE REGIONALE DE SANTE DE MARTINIQUE",
+            "Montant  2023 en K€": "1248",
+            "Commentaire 2023": "",
+            "Montant  2024 en K€": "1288",
+            "Commentaire 2024": "",
+            "Montant  2025 en K€": "1208",
+            "Commentaire 2025": "",
+            "Catégorie Opérateur": "ARS - Agences régionales de santé",
+            "Code programme chef de file  de la catégorie opérateur 2027": "155",
+            "Programme chef de file de la catégorie opérateur 2027": "Soutien des ministères sociaux",
+            "Type Mission": "BG",
+            "Code Mission": "TB",
+            "Mission": "Travail, emploi et administration des ministères sociaux",
+            "Code Ministère": "36",
+            "Ministère": "Travail et solidarités"
+          },
+          {
+            "Opérateur 2027": "AGENCE REGIONALE DE SANTE PAYS DE LOIRE",
+            "Montant  2023 en K€": "1076",
+            "Commentaire 2023": "",
+            "Montant  2024 en K€": "1124",
+            "Commentaire 2024": "",
+            "Montant  2025 en K€": "1155",
+            "Commentaire 2025": "",
+            "Catégorie Opérateur": "ARS - Agences régionales de santé",
+            "Code programme chef de file  de la catégorie opérateur 2027": "155",
+            "Programme chef de file de la catégorie opérateur 2027": "Soutien des ministères sociaux",
+            "Type Mission": "BG",
+            "Code Mission": "TB",
+            "Mission": "Travail, emploi et administration des ministères sociaux",
+            "Code Ministère": "36",
+            "Ministère": "Travail et solidarités"
+          },
+          {
+            "Opérateur 2027": "CONSERVATOIRE NATIONAL SUPERIEUR D'ART DRAMATIQUE",
+            "Montant  2023 en K€": "539",
+            "Commentaire 2023": "",
+            "Montant  2024 en K€": "536",
+            "Commentaire 2024": "",
+            "Montant  2025 en K€": "559",
+            "Commentaire 2025": "",
+            "Catégorie Opérateur": "CNSAD - Conservatoire national supérieur d'art dramatique",
+            "Code programme chef de file  de la catégorie opérateur 2027": "361",
+            "Programme chef de file de la catégorie opérateur 2027": "Transmission des savoirs et démocratisation de la culture",
+            "Type Mission": "BG",
+            "Code Mission": "CB",
+            "Mission": "Culture",
+            "Code Ministère": "2",
+            "Ministère": "Culture"
+          },
+          {
+            "Opérateur 2027": "ECOLE NATIONALE SUPERIEURE D ARCHITECTURE DE NANTES",
+            "Montant  2023 en K€": "713",
+            "Commentaire 2023": "",
+            "Montant  2024 en K€": "716",
+            "Commentaire 2024": "",
+            "Montant  2025 en K€": "755",
+            "Commentaire 2025": "",
+            "Catégorie Opérateur": "Ecoles d'architecture - Ecoles nationales supérieures d'architecture",
+            "Code programme chef de file  de la catégorie opérateur 2027": "361",
+            "Programme chef de file de la catégorie opérateur 2027": "Transmission des savoirs et démocratisation de la culture",
+            "Type Mission": "BG",
+            "Code Mission": "CB",
+            "Mission": "Culture",
+            "Code Ministère": "2",
+            "Ministère": "Culture"
+          },
+          {
+            "Opérateur 2027": "ECOLE NATIONALE SUPERIEURE DE CHIMIE DE RENNES",
+            "Montant  2023 en K€": "811",
+            "Commentaire 2023": "",
+            "Montant  2024 en K€": "847",
+            "Commentaire 2024": "",
+            "Montant  2025 en K€": "855",
+            "Commentaire 2025": "",
+            "Catégorie Opérateur": "Ecoles et formations d'ingénieurs",
+            "Code programme chef de file  de la catégorie opérateur 2027": "150",
+            "Programme chef de file de la catégorie opérateur 2027": "Formations supérieures et recherche universitaire",
+            "Type Mission": "BG",
+            "Code Mission": "RA",
+            "Mission": "Recherche et enseignement supérieur",
+            "Code Ministère": "38",
+            "Ministère": "Enseignement supérieur, recherche et espace"
+          },
+          {
+            "Opérateur 2027": "ECOLE NATIONALE SUPERIEURE DE L'ELECTRONIQUE ET DE SES APPLICATIONS",
+            "Montant  2023 en K€": "772",
+            "Commentaire 2023": "",
+            "Montant  2024 en K€": "772",
+            "Commentaire 2024": "",
+            "Montant  2025 en K€": "0",
+            "Commentaire 2025": "",
+            "Catégorie Opérateur": "Ecoles et formations d'ingénieurs",
+            "Code programme chef de file  de la catégorie opérateur 2027": "150",
+            "Programme chef de file de la catégorie opérateur 2027": "Formations supérieures et recherche universitaire",
+            "Type Mission": "BG",
+            "Code Mission": "RA",
+            "Mission": "Recherche et enseignement supérieur",
+            "Code Ministère": "38",
+            "Ministère": "Enseignement supérieur, recherche et espace"
+          },
+          {
+            "Opérateur 2027": "ECOLE NATIONALE SUPERIEURE DES ARTS ET INDUSTRIES TEXTILES",
+            "Montant  2023 en K€": "744",
+            "Commentaire 2023": "",
+            "Montant  2024 en K€": "792",
+            "Commentaire 2024": "",
+            "Montant  2025 en K€": "0",
+            "Commentaire 2025": "",
+            "Catégorie Opérateur": "Ecoles et formations d'ingénieurs",
+            "Code programme chef de file  de la catégorie opérateur 2027": "150",
+            "Programme chef de file de la catégorie opérateur 2027": "Formations supérieures et recherche universitaire",
+            "Type Mission": "BG",
+            "Code Mission": "RA",
+            "Mission": "Recherche et enseignement supérieur",
+            "Code Ministère": "38",
+            "Ministère": "Enseignement supérieur, recherche et espace"
+          },
+          {
+            "Opérateur 2027": "ECOLE NORMALE SUPERIEURE DE LYON",
+            "Montant  2023 en K€": "951",
+            "Commentaire 2023": "",
+            "Montant  2024 en K€": "975",
+            "Commentaire 2024": "",
+            "Montant  2025 en K€": "987",
+            "Commentaire 2025": "",
+            "Catégorie Opérateur": "Autres opérateurs d'enseignement supérieur et de recherche",
+            "Code programme chef de file  de la catégorie opérateur 2027": "150",
+            "Programme chef de file de la catégorie opérateur 2027": "Formations supérieures et recherche universitaire",
+            "Type Mission": "BG",
+            "Code Mission": "RA",
+            "Mission": "Recherche et enseignement supérieur",
+            "Code Ministère": "38",
+            "Ministère": "Enseignement supérieur, recherche et espace"
+          },
+          {
+            "Opérateur 2027": "EPA VILLA ARSON",
+            "Montant  2023 en K€": "602",
+            "Commentaire 2023": "",
+            "Montant  2024 en K€": "299",
+            "Commentaire 2024": "",
+            "Montant  2025 en K€": "250",
+            "Commentaire 2025": "",
+            "Catégorie Opérateur": "Ecoles d'art en Région",
+            "Code programme chef de file  de la catégorie opérateur 2027": "361",
+            "Programme chef de file de la catégorie opérateur 2027": "Transmission des savoirs et démocratisation de la culture",
+            "Type Mission": "BG",
+            "Code Mission": "CB",
+            "Mission": "Culture",
+            "Code Ministère": "2",
+            "Ministère": "Culture"
+          },
+          {
+            "Opérateur 2027": "ETABLISSEMENT PUBLIC CHARGE DE LA CONSERVATION ET DE LA RESTAURATION DE LA CATHEDRALE NOTRE-DAME DE PARIS",
+            "Montant  2023 en K€": "952",
+            "Commentaire 2023": "",
+            "Montant  2024 en K€": "1030",
+            "Commentaire 2024": "",
+            "Montant  2025 en K€": "945",
+            "Commentaire 2025": "",
+            "Catégorie Opérateur": "EPRNDP - Etablissement public chargé de la conservation et de la restauration de la cathédrale Notre-Dame de Paris",
+            "Code programme chef de file  de la catégorie opérateur 2027": "175",
+            "Programme chef de file de la catégorie opérateur 2027": "Patrimoines",
+            "Type Mission": "BG",
+            "Code Mission": "CB",
+            "Mission": "Culture",
+            "Code Ministère": "2",
+            "Ministère": "Culture"
+          },
+          {
+            "Opérateur 2027": "INSTITUT D ETUDES POLITIQUES - LILLE",
+            "Montant  2023 en K€": "715",
+            "Commentaire 2023": "",
+            "Montant  2024 en K€": "715",
+            "Commentaire 2024": "",
+            "Montant  2025 en K€": "0",
+            "Commentaire 2025": "",
+            "Catégorie Opérateur": "Autres opérateurs d'enseignement supérieur et de recherche",
+            "Code programme chef de file  de la catégorie opérateur 2027": "150",
+            "Programme chef de file de la catégorie opérateur 2027": "Formations supérieures et recherche universitaire",
+            "Type Mission": "BG",
+            "Code Mission": "RA",
+            "Mission": "Recherche et enseignement supérieur",
+            "Code Ministère": "38",
+            "Ministère": "Enseignement supérieur, recherche et espace"
+          }
+        ]
+      },
+      "error": null,
+      "fiabilite": "vérifié",
+      "local_file": "data/salaires/art37_raw/Minist_res_conomiques_et_financiers_6aff8f9f.csv",
+      "bytes": 136281
+    },
+    {
+      "id": "661dc14594781a3db200c511",
+      "org": "Agglomération Montargoise Et rives du loing",
+      "title": "Somme des 10 plus hautes rémunérations des agents de l'AME",
+      "page": "https://www.data.gouv.fr/datasets/somme-des-10-plus-hautes-remunerations-des-agents-de-lame",
+      "resource": {
+        "title": "ame_10_plus_hautes_remunerations_agents.csv",
+        "format": "csv",
+        "url": "https://data.agglo-montargoise.fr/api/explore/v2.1/catalog/datasets/ame_10_plus_hautes_remunerations_agents/exports/csv?use_labels=true"
+      },
+      "parsed": {
+        "n_preview": 3,
+        "columns": [
+          "SIREN",
+          "Dénomination de l'employeur",
+          "Année",
+          "Somme des 10 plus hautes rémunérations brutes en €",
+          "Nombre de femmes bénéficiaires",
+          "Nombre d'hommes bénéficiaires",
+          "Durée cumulée en nombre de mois"
+        ],
+        "preview": [
+          {
+            "SIREN": "244500203",
+            "Dénomination de l'employeur": "Communauté d'Agglomération Montargoise",
+            "Année": "2023",
+            "Somme des 10 plus hautes rémunérations brutes en €": "649 600,35 €",
+            "Nombre de femmes bénéficiaires": "2",
+            "Nombre d'hommes bénéficiaires": "8",
+            "Durée cumulée en nombre de mois": "120"
+          },
+          {
+            "SIREN": "244500203",
+            "Dénomination de l'employeur": "Communauté d'Agglomération Montargoise",
+            "Année": "2024",
+            "Somme des 10 plus hautes rémunérations brutes en €": "650 695,34 €",
+            "Nombre de femmes bénéficiaires": "2",
+            "Nombre d'hommes bénéficiaires": "8",
+            "Durée cumulée en nombre de mois": "120"
+          },
+          {
+            "SIREN": "244500203",
+            "Dénomination de l'employeur": "Communauté d'Agglomération Montargoise",
+            "Année": "2025",
+            "Somme des 10 plus hautes rémunérations brutes en €": "665 672,89 €",
+            "Nombre de femmes bénéficiaires": "3",
+            "Nombre d'hommes bénéficiaires": "7",
+            "Durée cumulée en nombre de mois": "120"
+          }
+        ]
+      },
+      "error": null,
+      "fiabilite": "vérifié",
+      "local_file": "data/salaires/art37_raw/Agglom_ration_Montargoise_Et_rives_du_lo_661dc145.csv",
+      "bytes": 442
+    },
+    {
+      "id": "61b14941e8421de45f4ed79a",
+      "org": "Saint-Louis Agglomération",
+      "title": "SLA - Cumul des 10 plus hautes rémunérations de Saint-Louis Agglomération",
+      "page": "https://www.data.gouv.fr/datasets/sla-cumul-des-10-plus-hautes-remunerations-de-saint-louis-agglomeration",
+      "resource": {
+        "title": "10plushautesremunerationssla.csv",
+        "format": "csv",
+        "url": "https://saint-louis-agglo.opendatasoft.com/api/explore/v2.1/catalog/datasets/10plushautesremunerationssla/exports/csv?use_labels=true"
+      },
+      "parsed": {
+        "n_preview": 6,
+        "columns": [
+          "﻿siren",
+          "denomination_employeur",
+          "type_administration",
+          "annee",
+          "somme_10_plus_hautes_remunerations_brutes",
+          "nb_femmes_beneficiaires",
+          "nb_hommes_beneficiaires",
+          "duree_cumulee_mois",
+          "commentaires"
+        ],
+        "preview": [
+          {
+            "﻿siren": "200066058",
+            "denomination_employeur": "Saint-Louis Agglomération",
+            "type_administration": "EPCI à fiscalité propre",
+            "annee": "2025",
+            "somme_10_plus_hautes_remunerations_brutes": "776972.8",
+            "nb_femmes_beneficiaires": "3",
+            "nb_hommes_beneficiaires": "7",
+            "duree_cumulee_mois": "120",
+            "commentaires": ""
+          },
+          {
+            "﻿siren": "200066058",
+            "denomination_employeur": "Saint-Louis Agglomération",
+            "type_administration": "EPCI à fiscalité propre",
+            "annee": "2024",
+            "somme_10_plus_hautes_remunerations_brutes": "740341.7",
+            "nb_femmes_beneficiaires": "3",
+            "nb_hommes_beneficiaires": "7",
+            "duree_cumulee_mois": "120",
+            "commentaires": ""
+          },
+          {
+            "﻿siren": "200066058",
+            "denomination_employeur": "Saint-Louis Agglomération",
+            "type_administration": "EPCI à fiscalité propre",
+            "annee": "2023",
+            "somme_10_plus_hautes_remunerations_brutes": "714292.95",
+            "nb_femmes_beneficiaires": "3",
+            "nb_hommes_beneficiaires": "7",
+            "duree_cumulee_mois": "115",
+            "commentaires": ""
+          },
+          {
+            "﻿siren": "200066058",
+            "denomination_employeur": "Saint-Louis Agglomération",
+            "type_administration": "EPCI à fiscalité propre",
+            "annee": "2022",
+            "somme_10_plus_hautes_remunerations_brutes": "744295.71",
+            "nb_femmes_beneficiaires": "2",
+            "nb_hommes_beneficiaires": "8",
+            "duree_cumulee_mois": "120",
+            "commentaires": ""
+          },
+          {
+            "﻿siren": "200066058",
+            "denomination_employeur": "Saint-Louis Agglomération",
+            "type_administration": "EPCI à fiscalité propre",
+            "annee": "2021",
+            "somme_10_plus_hautes_remunerations_brutes": "749693.31",
+            "nb_femmes_beneficiaires": "2",
+            "nb_hommes_beneficiaires": "8",
+            "duree_cumulee_mois": "120",
+            "commentaires": ""
+          },
+          {
+            "﻿siren": "200066058",
+            "denomination_employeur": "Saint-Louis Agglomération",
+            "type_administration": "EPCI à fiscalité propre",
+            "annee": "2020",
+            "somme_10_plus_hautes_remunerations_brutes": "749265.15",
+            "nb_femmes_beneficiaires": "2",
+            "nb_hommes_beneficiaires": "8",
+            "duree_cumulee_mois": "120",
+            "commentaires": ""
+          }
+        ]
+      },
+      "error": null,
+      "fiabilite": "vérifié",
+      "local_file": "data/salaires/art37_raw/Saint-Louis_Agglom_ration_61b14941.csv",
+      "bytes": 710
+    },
+    {
+      "id": "60a5a913c46f599e3e7a1e4b",
+      "org": "Région des Pays de la Loire",
+      "title": "Les 10 plus hautes rémunérations de la Région des Pays de la Loire",
+      "page": "https://www.data.gouv.fr/datasets/les-10-plus-hautes-remunerations-de-la-region-des-pays-de-la-loire",
+      "resource": {
+        "title": "close-data-10-plus-importantes-remunerations-region-pays-de-la-loire.csv",
+        "format": "csv",
+        "url": "https://data.paysdelaloire.fr/api/explore/v2.1/catalog/datasets/close-data-10-plus-importantes-remunerations-region-pays-de-la-loire/exports/csv?use_labels=true"
+      },
+      "parsed": {
+        "n_preview": 8,
+        "columns": [
+          "SIREN",
+          "Année",
+          "Somme des 10 plus hautes rémunérations brutes en euros (valeur annuelle)",
+          "Nombre de femmes bénéficiaires",
+          "Nombre d'hommes bénéficiaires",
+          "Durée cumulée en nombre de mois"
+        ],
+        "preview": [
+          {
+            "SIREN": "234400034",
+            "Année": "2021",
+            "Somme des 10 plus hautes rémunérations brutes en euros (valeur annuelle)": "1183726",
+            "Nombre de femmes bénéficiaires": "1",
+            "Nombre d'hommes bénéficiaires": "9",
+            "Durée cumulée en nombre de mois": "120.0"
+          },
+          {
+            "SIREN": "234400034",
+            "Année": "2020",
+            "Somme des 10 plus hautes rémunérations brutes en euros (valeur annuelle)": "1154981",
+            "Nombre de femmes bénéficiaires": "1",
+            "Nombre d'hommes bénéficiaires": "9",
+            "Durée cumulée en nombre de mois": "120.0"
+          },
+          {
+            "SIREN": "234400034",
+            "Année": "2023",
+            "Somme des 10 plus hautes rémunérations brutes en euros (valeur annuelle)": "1130381",
+            "Nombre de femmes bénéficiaires": "2",
+            "Nombre d'hommes bénéficiaires": "8",
+            "Durée cumulée en nombre de mois": "116.3"
+          },
+          {
+            "SIREN": "234400034",
+            "Année": "2018",
+            "Somme des 10 plus hautes rémunérations brutes en euros (valeur annuelle)": "1041948",
+            "Nombre de femmes bénéficiaires": "1",
+            "Nombre d'hommes bénéficiaires": "9",
+            "Durée cumulée en nombre de mois": "114.0"
+          },
+          {
+            "SIREN": "234400034",
+            "Année": "2019",
+            "Somme des 10 plus hautes rémunérations brutes en euros (valeur annuelle)": "1086139",
+            "Nombre de femmes bénéficiaires": "1",
+            "Nombre d'hommes bénéficiaires": "9",
+            "Durée cumulée en nombre de mois": "118.0"
+          },
+          {
+            "SIREN": "234400034",
+            "Année": "2025",
+            "Somme des 10 plus hautes rémunérations brutes en euros (valeur annuelle)": "1120931",
+            "Nombre de femmes bénéficiaires": "2",
+            "Nombre d'hommes bénéficiaires": "8",
+            "Durée cumulée en nombre de mois": "120.0"
+          },
+          {
+            "SIREN": "234400034",
+            "Année": "2022",
+            "Somme des 10 plus hautes rémunérations brutes en euros (valeur annuelle)": "1107209",
+            "Nombre de femmes bénéficiaires": "1",
+            "Nombre d'hommes bénéficiaires": "9",
+            "Durée cumulée en nombre de mois": "118.2"
+          },
+          {
+            "SIREN": "234400034",
+            "Année": "2024",
+            "Somme des 10 plus hautes rémunérations brutes en euros (valeur annuelle)": "1110279",
+            "Nombre de femmes bénéficiaires": "3",
+            "Nombre d'hommes bénéficiaires": "7",
+            "Durée cumulée en nombre de mois": "120.0"
+          }
+        ]
+      },
+      "error": null,
+      "fiabilite": "vérifié",
+      "local_file": "data/salaires/art37_raw/R_gion_des_Pays_de_la_Loire_60a5a913.csv",
+      "bytes": 463
+    },
+    {
+      "id": "5efd240f823ce8e5c5adc547",
+      "org": "Département des Hautes-Pyrénées",
+      "title": "Masse salariale brute annuelle cumulée des 10 plus hautes rémunérations du Conseil Départemental",
+      "page": "https://www.data.gouv.fr/datasets/masse-salariale-brute-annuelle-cumulee-des-10-plus-hautes-remunerations-du-conseil-departemental",
+      "resource": {
+        "title": "top-10-des-remunerations.csv",
+        "format": "csv",
+        "url": "https://opendata.ha-py.fr/api/explore/v2.1/catalog/datasets/top-10-des-remunerations/exports/csv?use_labels=true"
+      },
+      "parsed": {
+        "n_preview": 8,
+        "columns": [
+          "SIREN",
+          "Dénomination employeur",
+          "Année",
+          "Somme des 10 plus hautes rémunérations brutes",
+          "Nombre de femmes bénéficiaires",
+          "Nombre d'hommes bénéficiaires",
+          "Durée cumulée en nombre de mois",
+          "Commentaires"
+        ],
+        "preview": [
+          {
+            "SIREN": "226500015",
+            "Dénomination employeur": "Conseil Départemental des Hautes-Pyrénées",
+            "Année": "2018",
+            "Somme des 10 plus hautes rémunérations brutes": "861704.07",
+            "Nombre de femmes bénéficiaires": "4",
+            "Nombre d'hommes bénéficiaires": "6",
+            "Durée cumulée en nombre de mois": "120",
+            "Commentaires": ""
+          },
+          {
+            "SIREN": "226500015",
+            "Dénomination employeur": "Conseil Départemental des Hautes-Pyrénées",
+            "Année": "2019",
+            "Somme des 10 plus hautes rémunérations brutes": "860108.03",
+            "Nombre de femmes bénéficiaires": "4",
+            "Nombre d'hommes bénéficiaires": "6",
+            "Durée cumulée en nombre de mois": "120",
+            "Commentaires": ""
+          },
+          {
+            "SIREN": "226500015",
+            "Dénomination employeur": "Conseil Départemental des Hautes-Pyrénées",
+            "Année": "2020",
+            "Somme des 10 plus hautes rémunérations brutes": "867910.03",
+            "Nombre de femmes bénéficiaires": "4",
+            "Nombre d'hommes bénéficiaires": "6",
+            "Durée cumulée en nombre de mois": "120",
+            "Commentaires": ""
+          },
+          {
+            "SIREN": "226500015",
+            "Dénomination employeur": "Conseil Départemental des Hautes-Pyrénées",
+            "Année": "2021",
+            "Somme des 10 plus hautes rémunérations brutes": "862318.04",
+            "Nombre de femmes bénéficiaires": "5",
+            "Nombre d'hommes bénéficiaires": "5",
+            "Durée cumulée en nombre de mois": "120",
+            "Commentaires": ""
+          },
+          {
+            "SIREN": "226500015",
+            "Dénomination employeur": "Conseil Départemental des Hautes-Pyrénées",
+            "Année": "2022",
+            "Somme des 10 plus hautes rémunérations brutes": "864127.45",
+            "Nombre de femmes bénéficiaires": "4",
+            "Nombre d'hommes bénéficiaires": "6",
+            "Durée cumulée en nombre de mois": "120",
+            "Commentaires": ""
+          },
+          {
+            "SIREN": "226500015",
+            "Dénomination employeur": "Conseil Départemental des Hautes-Pyrénées",
+            "Année": "2023",
+            "Somme des 10 plus hautes rémunérations brutes": "898807.57",
+            "Nombre de femmes bénéficiaires": "6",
+            "Nombre d'hommes bénéficiaires": "4",
+            "Durée cumulée en nombre de mois": "120",
+            "Commentaires": ""
+          },
+          {
+            "SIREN": "226500015",
+            "Dénomination employeur": "Conseil Départemental des Hautes-Pyrénées",
+            "Année": "2024",
+            "Somme des 10 plus hautes rémunérations brutes": "912529.97",
+            "Nombre de femmes bénéficiaires": "6",
+            "Nombre d'hommes bénéficiaires": "4",
+            "Durée cumulée en nombre de mois": "120",
+            "Commentaires": ""
+          },
+          {
+            "SIREN": "226500015",
+            "Dénomination employeur": "Conseil Départemental des Hautes-Pyrénées",
+            "Année": "2025",
+            "Somme des 10 plus hautes rémunérations brutes": "840079.88",
+            "Nombre de femmes bénéficiaires": "9",
+            "Nombre d'hommes bénéficiaires": "1",
+            "Durée cumulée en nombre de mois": "120",
+            "Commentaires": ""
+          }
+        ]
+      },
+      "error": null,
+      "fiabilite": "vérifié",
+      "local_file": "data/salaires/art37_raw/D_partement_des_Hautes-Pyr_n_es_5efd240f.csv",
+      "bytes": 841
+    },
+    {
+      "id": "627e0915a3f8d709baf743d6",
+      "org": "Thonon Agglomération",
+      "title": "Somme des 10 plus hautes rémunérations au sein de Thonon Agglomération de 2018 à 2021",
+      "page": "https://www.data.gouv.fr/datasets/somme-des-10-plus-hautes-remunerations-au-sein-de-thonon-agglomeration-de-2018-a-2021",
+      "resource": {
+        "title": "tha-somme-10-plus-hautes-remunerations.csv",
+        "format": "csv",
+        "url": "https://static.data.gouv.fr/resources/somme-des-10-plus-hautes-remunerations-au-sein-de-thonon-agglomeration-de-2018-a-2021/20220513-112214/tha-somme-10-plus-hautes-remunerations.csv"
+      },
+      "parsed": {
+        "n_preview": 4,
+        "columns": [
+          "siren",
+          "denomination_employeur",
+          "type_administration",
+          "annee",
+          "somme_10_plus_hautes_remunerations_brutes",
+          "nb_femmes_beneficiaires",
+          "nb_hommes_beneficiaires",
+          "duree_cumulee_mois",
+          "commentaires"
+        ],
+        "preview": [
+          {
+            "siren": "200067551",
+            "denomination_employeur": "THONON AGGLOMERATION",
+            "type_administration": "EPCI à fiscalité propre",
+            "annee": "2021",
+            "somme_10_plus_hautes_remunerations_brutes": "616139.57",
+            "nb_femmes_beneficiaires": "5",
+            "nb_hommes_beneficiaires": "5",
+            "duree_cumulee_mois": "120",
+            "commentaires": ""
+          },
+          {
+            "siren": "200067551",
+            "denomination_employeur": "THONON AGGLOMERATION",
+            "type_administration": "EPCI à fiscalité propre",
+            "annee": "2020",
+            "somme_10_plus_hautes_remunerations_brutes": "618902.07",
+            "nb_femmes_beneficiaires": "4",
+            "nb_hommes_beneficiaires": "6",
+            "duree_cumulee_mois": "120",
+            "commentaires": ""
+          },
+          {
+            "siren": "200067551",
+            "denomination_employeur": "THONON AGGLOMERATION",
+            "type_administration": "EPCI à fiscalité propre",
+            "annee": "2019",
+            "somme_10_plus_hautes_remunerations_brutes": "574744.32",
+            "nb_femmes_beneficiaires": "4",
+            "nb_hommes_beneficiaires": "6",
+            "duree_cumulee_mois": "120",
+            "commentaires": ""
+          },
+          {
+            "siren": "200067551",
+            "denomination_employeur": "THONON AGGLOMERATION",
+            "type_administration": "EPCI à fiscalité propre",
+            "annee": "2018",
+            "somme_10_plus_hautes_remunerations_brutes": "581044.07",
+            "nb_femmes_beneficiaires": "4",
+            "nb_hommes_beneficiaires": "6",
+            "duree_cumulee_mois": "119",
+            "commentaires": ""
+          }
+        ]
+      },
+      "error": null,
+      "fiabilite": "vérifié",
+      "local_file": "data/salaires/art37_raw/Thonon_Agglom_ration_627e0915.csv",
+      "bytes": 509
+    },
+    {
+      "id": "66230b6256e2d9135036e168",
+      "org": "Commune d'Anglet",
+      "title": "Somme des 10 rémunérations les plus élevées des agents publics au sein de la Ville d'Anglet",
+      "page": "https://www.data.gouv.fr/datasets/somme-des-10-remunerations-les-plus-elevees-des-agents-publics-au-sein-de-la-ville-danglet",
+      "resource": {
+        "title": "les-10-remunerations-les-plus-elevees-des-agents-publics.csv",
+        "format": "csv",
+        "url": "https://anglet-opendatapaysbasque.opendatasoft.com/api/explore/v2.1/catalog/datasets/les-10-remunerations-les-plus-elevees-des-agents-publics/exports/csv?use_labels=true"
+      },
+      "parsed": null,
+      "error": "HTTP Error 403: Forbidden",
+      "fiabilite": "partiel"
+    },
+    {
+      "id": "606545f24f5b6765158e43bb",
+      "org": "Ville de Paris",
+      "title": "Les 10 rémunérations les plus élevées des agents publics",
+      "page": "https://www.data.gouv.fr/datasets/les-10-remunerations-les-plus-elevees-des-agents-publics",
+      "resource": {
+        "title": "les-10-remunerations-les-plus-elevees-des-agents-publiques.csv",
+        "format": "csv",
+        "url": "https://opendata.paris.fr/api/explore/v2.1/catalog/datasets/les-10-remunerations-les-plus-elevees-des-agents-publiques/exports/csv?use_labels=true"
+      },
+      "parsed": {
+        "n_preview": 8,
+        "columns": [
+          "SIREN",
+          "Dénomination employeur",
+          "Type administration",
+          "Année",
+          "Somme 10 plus hautes rémunérations brutes",
+          "Nombre femmes bénéficiaires",
+          "Nombre hommes beneficiaires",
+          "Durée cumulée en nombre de mois"
+        ],
+        "preview": [
+          {
+            "SIREN": "217500016",
+            "Dénomination employeur": "Ville de Paris",
+            "Type administration": "Autre collectivit‚ territoriale",
+            "Année": "2018",
+            "Somme 10 plus hautes rémunérations brutes": "1692501",
+            "Nombre femmes bénéficiaires": "6",
+            "Nombre hommes beneficiaires": "4",
+            "Durée cumulée en nombre de mois": "120"
+          },
+          {
+            "SIREN": "217500016",
+            "Dénomination employeur": "Ville de Paris",
+            "Type administration": "Autre collectivit‚ territoriale",
+            "Année": "2019",
+            "Somme 10 plus hautes rémunérations brutes": "1728797",
+            "Nombre femmes bénéficiaires": "5",
+            "Nombre hommes beneficiaires": "5",
+            "Durée cumulée en nombre de mois": "120"
+          },
+          {
+            "SIREN": "217500016",
+            "Dénomination employeur": "Ville de Paris",
+            "Type administration": "Autre collectivit‚ territoriale",
+            "Année": "2020",
+            "Somme 10 plus hautes rémunérations brutes": "1591656",
+            "Nombre femmes bénéficiaires": "4",
+            "Nombre hommes beneficiaires": "6",
+            "Durée cumulée en nombre de mois": "112"
+          },
+          {
+            "SIREN": "217500016",
+            "Dénomination employeur": "Ville de Paris",
+            "Type administration": "Autre collectivit‚ territoriale",
+            "Année": "2021",
+            "Somme 10 plus hautes rémunérations brutes": "1763018",
+            "Nombre femmes bénéficiaires": "6",
+            "Nombre hommes beneficiaires": "4",
+            "Durée cumulée en nombre de mois": "120"
+          },
+          {
+            "SIREN": "217500016",
+            "Dénomination employeur": "Ville de Paris",
+            "Type administration": "Autre collectivit‚ territoriale",
+            "Année": "2022",
+            "Somme 10 plus hautes rémunérations brutes": "1738324",
+            "Nombre femmes bénéficiaires": "4",
+            "Nombre hommes beneficiaires": "6",
+            "Durée cumulée en nombre de mois": "120"
+          },
+          {
+            "SIREN": "217500016",
+            "Dénomination employeur": "Ville de Paris",
+            "Type administration": "Autre collectivit‚ territoriale",
+            "Année": "2023",
+            "Somme 10 plus hautes rémunérations brutes": "1820282",
+            "Nombre femmes bénéficiaires": "5",
+            "Nombre hommes beneficiaires": "5",
+            "Durée cumulée en nombre de mois": "120"
+          },
+          {
+            "SIREN": "217500016",
+            "Dénomination employeur": "Ville de Paris",
+            "Type administration": "Autre collectivit‚ territoriale",
+            "Année": "2024",
+            "Somme 10 plus hautes rémunérations brutes": "1859423",
+            "Nombre femmes bénéficiaires": "5",
+            "Nombre hommes beneficiaires": "5",
+            "Durée cumulée en nombre de mois": "120"
+          },
+          {
+            "SIREN": "217500016",
+            "Dénomination employeur": "Ville de Paris",
+            "Type administration": "Autre collectivit‚ territoriale",
+            "Année": "2025",
+            "Somme 10 plus hautes rémunérations brutes": "1830765",
+            "Nombre femmes bénéficiaires": "5",
+            "Nombre hommes beneficiaires": "5",
+            "Durée cumulée en nombre de mois": "117"
+          }
+        ]
+      },
+      "error": null,
+      "fiabilite": "vérifié",
+      "local_file": "data/salaires/art37_raw/Ville_de_Paris_606545f2.csv",
+      "bytes": 845
+    }
+  ]
+}

@@ -269,3 +269,48 @@ Journal tenu pendant le travail, heure de Paris (Europe/Paris). Chaque entrée f
 **Preuve / source :** sondes data.nantesmetropole + URLs transparence.
 **Risque restant :** PDF scanné hors API possible sur intranet/site.
 
+
+## [06:41] Pass 5 — reprise boucle 2h (art.37, CRC, 2e département)
+
+**Décision prise :** Enchaîner Pass 5 sans push : (1) inventaire art.37 national, (2) rapports CRC/CdC sur achats surévalués, (3) 2e département contraste, (4) miroirs UGAP/OECP, (5) dépenses ligne à ligne si trouvées.
+**Pourquoi pas l'inverse :** Pass 4 44 est solide ; le temps restant doit élargir salaires + contrôle + contraste rural/urbain.
+**Preuve / source :** consignes t155u suite.
+**Risque restant :** art.37 dispersé (sites mairie, PDF scannés) — data.gouv ne couvre qu'une fraction.
+
+
+## [06:45] Pass 5 — art.37 : 11 jeux data.gouv, 25 employeurs normalisés
+
+**Décision prise :** Consolider `data/salaires/art37_latest.json` (MEF, Paris, Hérault, PdL, opérateurs PAP, Rouen, MESR…). HDF/Anglet 403 au téléchargement.
+**Pourquoi pas l'inverse :** Ne pas scraper des PDF scannés hors licence claire ; data.gouv CSV d'abord.
+**Preuve / source :** art37_inventory.json + art37_latest.json (top MEF ~2,5 M€ cumul 10 plus hautes).
+**Risque restant :** Couverture << toutes les collectivités >80k hab. (obligation art.37) — inventaire open data partiel.
+
+## [06:45] Pass 5 — Creuse (23) contraste rural
+
+**Décision prise :** OFGL 2024 complet 255 communes ; personnel 0,057 Md€ vs 0,969 Md€ en 44 ; p50 365 €/hab vs 431.
+**Pourquoi pas l'inverse :** Bas-Rhin plus peuplé mais Creuse illustre le « désert marchés open data » (0 jeu data.gouv).
+**Preuve / source :** data/departements/23/summary.json.
+**Risque restant :** Sans portail marchés local, concentration titulaires 23 impossible hors DECP national.
+
+## [06:45] Pass 5 — CRC : 4 PDF lus, pas de « chaise 650 € »
+
+**Décision prise :** Documenter Roanne / CHU Rouen / Saint-Denis / Saint-Martin-d'Uriage avec citations ; refuser le « 90 % hors bordereau » non retrouvé verbatim.
+**Pourquoi pas l'inverse :** Inventer un surcoût unitaire contredit la règle chiffre-sans-source.
+**Preuve / source :** data/crc/rapports_achats.json ; URLs ccomptes.fr.
+**Risque restant :** TLS ccomptes KO en curl box — fetch outil OK ; pas de copie PDF binaire locale.
+
+## [06:45] Pass 5 — open spending ligne à ligne toujours vide
+
+**Décision prise :** Confirmer 0 hit data.gouv (mandats csv, openfiscaldata, factures fournisseurs). Digue renforcée.
+**Pourquoi pas l'inverse :** Ingest fantôme.
+**Preuve / source :** sondes Pass 5.
+**Risque restant :** PDF de grand livre isolé hors portail.
+
+
+## [06:46] Pass 5 — Wayback UGAP OK, OECP toujours KO
+
+**Décision prise :** Snapshot UGAP archive.org 2026-10-21 récupéré (HTML) ; pas de catalogue prix dans la page d'accueil archivée. OECP wayback TLS EOF.
+**Pourquoi pas l'inverse :** Contourner TLS live UGAP via cookies = interdit ; mirror HTML sans prix unitaires n'ajoute pas la « chaise 650 € ».
+**Preuve / source :** data/raw/wayback/ugap_snapshot.html ; fetch_results.json.
+**Risque restant :** Snapshots catalogue plus profonds peut-être sur CDX — à tenter Pass 6 si besoin.
+

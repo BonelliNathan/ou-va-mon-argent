@@ -1961,3 +1961,25 @@ Total sources.json : **102** (+5). Ids : ofgl-communes-44, nantes-marches-2022-2
 - Connector **megalis** OK ; DECP 2024 Mégalis 8726 marchés, **single-bid 17 %** ; 31 lignes dept 44 seulement.
 - sources.json : **104** entrées.
 - Screenshots : `screenshots/dept44.png` etc.
+
+
+## Journal — Pass 5 (3 décembre 2026)
+
+### Art. 37
+- Inventaire data.gouv : 11 jeux (9 OK, 2×403 HDF/Anglet). Normalisé : `data/salaires/art37_latest.json` (**25 employeurs**).
+- Top : MEF ~2,52 M€ (somme 10), Paris 1,83 M€, Hérault 1,16 M€, Pays de la Loire 1,12 M€, Rouen 0,87 M€.
+
+### Creuse (23)
+- OFGL 2024 : **255 communes**, personnel **0,057 Md€**, p50 **365 €/hab** (vs 44 : 0,969 Md€ / 431 €/hab).
+- 0 marché open data local.
+
+### CRC
+- 4 rapports PDF analysés (Roanne, CHU Rouen, Saint-Denis Réunion, Saint-Martin-d'Uriage) → `data/crc/rapports_achats.json`.
+- CHU Rouen : UGAP **41,9 M€** (2018-2022). Saint-Denis : **11,7 %** d'échantillon hors référencement. Roanne : tenue unique **41 593 €** ; conflit d'intérêts AC Environnement documenté.
+
+### UGAP/OECP mirrors
+- Wayback UGAP HTML OK ; OECP KO ; toujours pas de catalogue prix open data.
+
+### UI
+- Onglets **Creuse**, **CRC / Achats** ; table art.37 dans Salaires.
+

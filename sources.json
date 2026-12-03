@@ -2704,6 +2704,69 @@
       "nature": "marchés",
       "verifie_le": "2026-12-03",
       "fiabilite": "vérifié"
+    },
+    {
+      "id": "art37-datagouv-inventaire",
+      "name": "Inventaire art.37 — 10 plus hautes rémunérations (data.gouv)",
+      "categories": [
+        "salaires"
+      ],
+      "url": "https://www.data.gouv.fr/fr/datasets/?q=10+plus+hautes+r%C3%A9mun%C3%A9rations",
+      "api": true,
+      "verified": true,
+      "fiabilite": "partiel",
+      "annee": "2018-2025",
+      "verifie_le": "2026-12-03",
+      "nature": "rémunérations",
+      "scope": "25 employeurs normalisés ; couverture nationale incomplète."
+    },
+    {
+      "id": "ofgl-creuse-23",
+      "name": "OFGL — communes Creuse 2024",
+      "categories": [
+        "communes"
+      ],
+      "url": "https://data.ofgl.fr/",
+      "api": true,
+      "verified": true,
+      "fiabilite": "vérifié",
+      "annee": "2024",
+      "montant": 56600000.0,
+      "verifie_le": "2026-12-03",
+      "nature": "dépenses",
+      "scope": "255 communes ; personnel 0,057 Md€."
+    },
+    {
+      "id": "crc-chu-rouen-ugap",
+      "name": "CRC Normandie — CHU Rouen (achats UGAP/UniHA)",
+      "categories": [
+        "marches"
+      ],
+      "url": "https://www.ccomptes.fr/sites/default/files/2025-04/NDR2025-11.pdf",
+      "api": false,
+      "verified": true,
+      "fiabilite": "vérifié",
+      "annee": "2018-2022",
+      "montant": 41900000.0,
+      "verifie_le": "2026-12-03",
+      "nature": "marchés",
+      "scope": "UGAP 41,9 M€ cumul ; UniHA 470 M€."
+    },
+    {
+      "id": "crc-roanne-2025",
+      "name": "CRC ARA — Commune de Roanne",
+      "categories": [
+        "marches",
+        "communes"
+      ],
+      "url": "https://www.ccomptes.fr/sites/default/files/2025-04/ARAA202507.pdf",
+      "api": false,
+      "verified": true,
+      "fiabilite": "vérifié",
+      "annee": "2019-2024",
+      "verifie_le": "2026-12-03",
+      "nature": "contrôle",
+      "scope": "Fournitures scolaires ; conflit d'intérêts AC Environnement chiffré."
     }
   ],
   "china": {
