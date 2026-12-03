@@ -367,3 +367,11 @@ Journal tenu pendant le travail, heure de Paris (Europe/Paris). Chaque entrée f
 **Preuve / source :** vue_sante.atih_mco ; connectors/ameli.py.
 **Risque restant :** ~30 min restent avant 07:23 Bogotá — trous ATIH€ (tarifs GHS×séjours) et Damir échantillon mensuel reportés.
 
+
+## [06:52] Pass 6 — clôture pratique (~1h30 / 2h visés)
+
+**Décision prise :** Arrêter l'extension lourde (Damir mensuel, croisement GHS×séjours) ; livrer le rapport Pass 6. Fenêtre idéale 07:23 Bogotá non totalement consommée (~30 min) mais livrables prioritaires couverts.
+**Pourquoi pas l'inverse :** Forcer un joint tarifs×PMSI approximatif sans méthodo = faux chiffres hospitaliers €.
+**Preuve / source :** commits 8a256c2…8548467 ; sources 113 ; digues 47+.
+**Risque restant :** Pass 7 = échantillon Damir 1 mois + tarifs GHS ATIH + art.37 ministères (MEN/Intérieur).
+
