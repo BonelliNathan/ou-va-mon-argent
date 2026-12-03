@@ -69,6 +69,8 @@ CHECKS: dict[str, tuple[str, Callable[[bytes], str | None], bool]] = {
     "decp_ods": (f"{ODS_DEC}/decp-2022-marches-valides/records?limit=1", _json_has("results"), True),
     "decp_pourquoi_unique": (f"{ODS_DEC}/decp-2022-marches-valides/records?limit=1&where=offresrecues%3D%271%27", _json_has("results"), True),
     "sirene_bulk": ("https://www.data.gouv.fr/api/1/datasets/base-sirene-des-entreprises-et-de-leurs-etablissements-siren-siret/", _json_has("resources"), True),
+    "decp_offre_unique_robuste": (f"{ODS_DEC}/decp-2022-marches-valides/records?limit=1&select=acheteur_id,offresrecues,montant,procedure,objet&where=offresrecues%3D%271%27", _json_has("results"), True),
+    "ted_offres": ("POST:https://api.ted.europa.eu/v3/notices/search", _json_has("notices", "totalNoticeCount"), True),
     # Sources historiquement KO : vérifiées pour mémoire, n'échouent pas le check global.
     "ugap": ("https://www.ugap.fr/", _min_bytes(1000), False),
     "oecp": ("https://www.economie.gouv.fr/daj/observatoire-economique-commande-publique", _min_bytes(1000), False),
@@ -86,7 +88,11 @@ def run(names: list[str] | None = None) -> int:
         url, val, expected = CHECKS[n]
         t0 = time.time()
         try:
-            body = http_get(url, timeout=45, retries=1)
+            if url.startswith("POST:"):  # TED : API de recherche en POST anonyme (une seule notice demandée)
+                from . import ted_offres
+                body = json.dumps(ted_offres.search("buyer-country=FRA AND notice-type=can-standard AND publication-date>=20250106 AND publication-date<=20250110", limit=1, retries=1)).encode()
+            else:
+                body = http_get(url, timeout=45, retries=1)
             err = val(body)
         except Exception as e:  # noqa: BLE001
             err = f"{type(e).__name__}: {str(e)[:120]}"
