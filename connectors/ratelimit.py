@@ -36,9 +36,33 @@ def base_interval(host: str) -> float:
     return float(env) if env else float(cfg(host).get("min_interval_s", 0.2))
 
 
+_HOURLY = Path(__file__).resolve().parents[1] / "data" / "raw" / "_hourly_calls.json"
+
+
+def _hourly_check(h: str) -> None:
+    """Plafond horaire (max_per_hour) persistant entre exécutions : lève QuotaExceeded au lieu de se faire bloquer."""
+    cap = cfg(h).get("max_per_hour")
+    if not cap:
+        return
+    now = time.time()
+    try:
+        d = json.loads(_HOURLY.read_text(encoding="utf-8"))
+    except Exception:  # noqa: BLE001
+        d = {}
+    ts = [t for t in d.get(h, []) if now - t < 3600]
+    if len(ts) >= int(cap):
+        raise QuotaExceeded(f"{h} : plafond horaire {cap} atteint ; reprendre dans {int(3600 - (now - min(ts)))} s")
+    ts.append(now)
+    d[h] = ts
+    _HOURLY.parent.mkdir(parents=True, exist_ok=True)
+    _HOURLY.write_text(json.dumps(d), encoding="utf-8")
+
+
 def wait(url: str) -> None:
     """Bloque jusqu'à ce que l'hôte autorise la prochaine requête."""
     h = host_of(url)
+    with _LOCK:
+        _hourly_check(h)
     with _LOCK:
         iv = _INTERVAL.setdefault(h, base_interval(h))
         now = time.monotonic()
