@@ -43,6 +43,19 @@ Connecteur `decp_offre_unique_robuste` (`data/marches/decp_offre_unique_robuste_
 - Paris pour comparaison : 26,9 % → 15,6 %.
 - Acheteurs à 100 % même après filtre (Versailles 81/81, Petit-Bourg 62/62…) : cohérent avec une **valeur par défaut « 1 »** dans le logiciel de saisie ; *hypothèse non démontrée*.
 
+## 2quater. Rapprochement ligne à ligne par `idaccordcadre` (Resah 2025, 2 335 marchés)
+| Lignes | Marchés | Offres connues | Offre unique | Taux |
+|---|---|---|---|---|
+| **avec** `idaccordcadre` (marchés subséquents) | 1 371 | 1 362 | 1 316 | **96,6 %** |
+| **sans** `idaccordcadre` (accords-cadres et marchés directs) | 964 | 904 | 325 | **36,0 %** |
+| sans `idaccordcadre`, ≥ 40 k€, hors SPMC (robuste B) | 919 | 859 | 290 | **33,8 %** |
+
+- Les 6 accords-cadres les plus volumineux (informatique, téléphonie, location, dispositifs médicaux…) comptent 58 à 207 lignes chacun, à 95-100 % d'offre unique ; ce sont des **marchés subséquents attribués dans un accord-cadre déjà mis en concurrence**.
+- Le taux hors lignes subséquentes (**32,7 %** sur 844 marchés, seuil de 20 marchés) coïncide avec TED (**32,6 %**, 46 avis) : deux sources indépendantes. **H-R1 confirmée** : le 72 % de Resah est un artefact des subséquents, pas un déficit de concurrence initial.
+- Limites : l'offre unique d'un marché subséquent peut aussi refléter un vrai manque de concurrence à l'intérieur de l'accord-cadre (un seul titulaire retenu pour le lot) ; DECP ne le distingue pas. Seuls 7 des 128 accords-cadres cités sont retrouvés comme lignes DECP (offres « MQ NC »).
+
+**Centrales d'achat exclues** (liste non exhaustive, SIREN vérifiés dans SIRENE) : UGAP, Resah, UniHA (2 SIREN), CAIH, GCS Achats du Centre, CAPT, CANT, DAE. Variante B (hors `idaccordcadre`, hors centrales) : **18,8 %** au niveau national (19,7 % pour l'indicateur A) sur 140 262 marchés. Dans l'app, la case « robuste » utilise la variante B et retire les centrales du classement (elles restent dans le tableau détaillé, étiquetées).
+
 ## 2ter. Recoupement TED (avis d'attribution eForms, France 2025, `data/marches/ted_offres_fra_2025.json`)
 - TED : 32 783 avis d'attribution français ; 16 822 portent un nombre d'offres (eForms) ; **offre unique 19,3 %** (ouverte 16,9 %, négociée avec publication 11,6 %, **négociée sans publication 87,6 %**). Ordre de grandeur cohérent avec le taux robuste DECP (19,7 %) et la Commission (22 % pour la France, périmètre différent).
 - **GIP Resah : 32,6 % d'offre unique (46 avis TED) contre 72,4 % dans DECP** → au niveau des consultations, la concurrence est nettement plus forte que ne le laisse croire DECP : **soutient H-R1** (les lignes DECP des centrales d'achat mesurent autre chose que la consultation initiale).
