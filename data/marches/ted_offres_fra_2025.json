@@ -1,0 +1,525 @@
+{
+  "meta": {
+    "source": "TED API v3 (api.ted.europa.eu)",
+    "annee": 2025,
+    "requete": "buyer-country=FRA AND notice-type=can-standard AND publication-date>=20250101 AND publication-date<=20251231  (par fenêtres hebdomadaires)",
+    "fetched_at": "2026-12-03T10:26:38-05:00",
+    "fiabilite": "vérifié (avis lus via API)",
+    "perimetre": "avis d'attribution (can-standard) au-dessus des seuils UE ; nombre d'offres = BT-759 'tenders'",
+    "avis_total_annonce": 32783,
+    "avis_lus": 32783,
+    "avis_avec_nombre_offres": 16822
+  },
+  "taux_offre_unique_pct": 19.3,
+  "par_procedure": [
+    {
+      "procedure": "open",
+      "avis": 14196,
+      "taux_pct": 16.9
+    },
+    {
+      "procedure": "neg-w-call",
+      "avis": 1309,
+      "taux_pct": 11.6
+    },
+    {
+      "procedure": "neg-wo-call",
+      "avis": 595,
+      "taux_pct": 87.6
+    },
+    {
+      "procedure": "restricted",
+      "avis": 316,
+      "taux_pct": 15.2
+    },
+    {
+      "procedure": "NC",
+      "avis": 259,
+      "taux_pct": 36.3
+    },
+    {
+      "procedure": "comp-dial",
+      "avis": 79,
+      "taux_pct": 10.1
+    },
+    {
+      "procedure": "oth-single",
+      "avis": 44,
+      "taux_pct": 20.5
+    },
+    {
+      "procedure": "oth-mult",
+      "avis": 22,
+      "taux_pct": 36.4
+    },
+    {
+      "procedure": "innovation",
+      "avis": 2,
+      "taux_pct": 0.0
+    }
+  ],
+  "acheteurs_20_avis_et_plus": [
+    {
+      "acheteur": "Département des Alpes-Maritimes",
+      "avis": 147,
+      "offre_unique": 146,
+      "taux_pct": 99.3
+    },
+    {
+      "acheteur": "ASSISTANCE PUBLIQUE HÔPITAUX DE MARSEILLE",
+      "avis": 58,
+      "offre_unique": 35,
+      "taux_pct": 60.3
+    },
+    {
+      "acheteur": "Direction Générale de l’Armement / DOMN / Service des achats d'armement",
+      "avis": 21,
+      "offre_unique": 12,
+      "taux_pct": 57.1
+    },
+    {
+      "acheteur": "Département des Hautes Pyrénées",
+      "avis": 21,
+      "offre_unique": 11,
+      "taux_pct": 52.4
+    },
+    {
+      "acheteur": "Ville de Versailles",
+      "avis": 48,
+      "offre_unique": 23,
+      "taux_pct": 47.9
+    },
+    {
+      "acheteur": "CHU de Lille - ES du GHT LMFI",
+      "avis": 30,
+      "offre_unique": 14,
+      "taux_pct": 46.7
+    },
+    {
+      "acheteur": "Ville d'Arles",
+      "avis": 29,
+      "offre_unique": 13,
+      "taux_pct": 44.8
+    },
+    {
+      "acheteur": "CHU de Lille - ES du GHT HPGL",
+      "avis": 27,
+      "offre_unique": 12,
+      "taux_pct": 44.4
+    },
+    {
+      "acheteur": "Département de la Dordogne",
+      "avis": 25,
+      "offre_unique": 10,
+      "taux_pct": 40.0
+    },
+    {
+      "acheteur": "Collectivité de Corse",
+      "avis": 41,
+      "offre_unique": 16,
+      "taux_pct": 39.0
+    },
+    {
+      "acheteur": "Ville du Mans",
+      "avis": 22,
+      "offre_unique": 8,
+      "taux_pct": 36.4
+    },
+    {
+      "acheteur": "OCAPIAT",
+      "avis": 47,
+      "offre_unique": 17,
+      "taux_pct": 36.2
+    },
+    {
+      "acheteur": "Région Normandie",
+      "avis": 53,
+      "offre_unique": 18,
+      "taux_pct": 34.0
+    },
+    {
+      "acheteur": "Ville de Toulon",
+      "avis": 56,
+      "offre_unique": 19,
+      "taux_pct": 33.9
+    },
+    {
+      "acheteur": "CHU BORDEAUX",
+      "avis": 21,
+      "offre_unique": 7,
+      "taux_pct": 33.3
+    },
+    {
+      "acheteur": "Metz Métropole",
+      "avis": 76,
+      "offre_unique": 25,
+      "taux_pct": 32.9
+    },
+    {
+      "acheteur": "GIP RESAH",
+      "avis": 46,
+      "offre_unique": 15,
+      "taux_pct": 32.6
+    },
+    {
+      "acheteur": "CNFPT - Direction de l'achat public",
+      "avis": 25,
+      "offre_unique": 8,
+      "taux_pct": 32.0
+    },
+    {
+      "acheteur": "COMMUNE DU TAMPON",
+      "avis": 23,
+      "offre_unique": 7,
+      "taux_pct": 30.4
+    },
+    {
+      "acheteur": "Le Mans Métropole",
+      "avis": 73,
+      "offre_unique": 22,
+      "taux_pct": 30.1
+    },
+    {
+      "acheteur": "Département de L'Indre",
+      "avis": 81,
+      "offre_unique": 24,
+      "taux_pct": 29.6
+    },
+    {
+      "acheteur": "Mairie de Colombes",
+      "avis": 27,
+      "offre_unique": 8,
+      "taux_pct": 29.6
+    },
+    {
+      "acheteur": "Mairie de Tarbes",
+      "avis": 24,
+      "offre_unique": 7,
+      "taux_pct": 29.2
+    },
+    {
+      "acheteur": "Commune de Troyes",
+      "avis": 31,
+      "offre_unique": 9,
+      "taux_pct": 29.0
+    },
+    {
+      "acheteur": "Communauté Urbaine Caen La Mer",
+      "avis": 28,
+      "offre_unique": 8,
+      "taux_pct": 28.6
+    },
+    {
+      "acheteur": "HOPITAUX DE PROVENCE",
+      "avis": 47,
+      "offre_unique": 13,
+      "taux_pct": 27.7
+    },
+    {
+      "acheteur": "REGION NORMANDIE - DIRECTION DES BATIMENTS REGIONAUX",
+      "avis": 80,
+      "offre_unique": 22,
+      "taux_pct": 27.5
+    },
+    {
+      "acheteur": "Département de l'Ardèche",
+      "avis": 33,
+      "offre_unique": 9,
+      "taux_pct": 27.3
+    },
+    {
+      "acheteur": "Département de la Vendée",
+      "avis": 67,
+      "offre_unique": 18,
+      "taux_pct": 26.9
+    },
+    {
+      "acheteur": "Conseil départemental d'Indre et Loire",
+      "avis": 26,
+      "offre_unique": 7,
+      "taux_pct": 26.9
+    },
+    {
+      "acheteur": "Ville de Lyon",
+      "avis": 102,
+      "offre_unique": 27,
+      "taux_pct": 26.5
+    },
+    {
+      "acheteur": "Centre Hospitalier de Cayenne \"Andrée ROSEMON\"",
+      "avis": 38,
+      "offre_unique": 10,
+      "taux_pct": 26.3
+    },
+    {
+      "acheteur": "Département de la Seine-Saint-Denis",
+      "avis": 46,
+      "offre_unique": 12,
+      "taux_pct": 26.1
+    },
+    {
+      "acheteur": "Mairie de Perpignan",
+      "avis": 35,
+      "offre_unique": 9,
+      "taux_pct": 25.7
+    },
+    {
+      "acheteur": "Metropole Rouen Normandie",
+      "avis": 51,
+      "offre_unique": 13,
+      "taux_pct": 25.5
+    },
+    {
+      "acheteur": "COMMUNE D'ISTRES",
+      "avis": 24,
+      "offre_unique": 6,
+      "taux_pct": 25.0
+    },
+    {
+      "acheteur": "SRD - Energies (86)",
+      "avis": 24,
+      "offre_unique": 6,
+      "taux_pct": 25.0
+    },
+    {
+      "acheteur": "Ville d'Orléans",
+      "avis": 20,
+      "offre_unique": 5,
+      "taux_pct": 25.0
+    },
+    {
+      "acheteur": "Montpellier Méditerranée Métropole",
+      "avis": 37,
+      "offre_unique": 9,
+      "taux_pct": 24.3
+    },
+    {
+      "acheteur": "Ville de Saint Etienne",
+      "avis": 46,
+      "offre_unique": 11,
+      "taux_pct": 23.9
+    },
+    {
+      "acheteur": "Département de la Manche",
+      "avis": 42,
+      "offre_unique": 10,
+      "taux_pct": 23.8
+    },
+    {
+      "acheteur": "Centre des monuments nationaux",
+      "avis": 21,
+      "offre_unique": 5,
+      "taux_pct": 23.8
+    },
+    {
+      "acheteur": "Métropole du Grand Nancy",
+      "avis": 21,
+      "offre_unique": 5,
+      "taux_pct": 23.8
+    },
+    {
+      "acheteur": "LE HAVRE SEINE METROPOLE",
+      "avis": 38,
+      "offre_unique": 9,
+      "taux_pct": 23.7
+    },
+    {
+      "acheteur": "Union des Groupements d'Achats Publics",
+      "avis": 69,
+      "offre_unique": 16,
+      "taux_pct": 23.2
+    },
+    {
+      "acheteur": "Communauté d'agglomération du Cotentin",
+      "avis": 39,
+      "offre_unique": 9,
+      "taux_pct": 23.1
+    },
+    {
+      "acheteur": "Bureau de Recherche en Géologie Minière (BRGM)",
+      "avis": 35,
+      "offre_unique": 8,
+      "taux_pct": 22.9
+    },
+    {
+      "acheteur": "GRAND PORT MARITIME DE MARSEILLE",
+      "avis": 44,
+      "offre_unique": 10,
+      "taux_pct": 22.7
+    },
+    {
+      "acheteur": "Communauté Urbaine d'Arras",
+      "avis": 22,
+      "offre_unique": 5,
+      "taux_pct": 22.7
+    },
+    {
+      "acheteur": "Ville de Rennes",
+      "avis": 22,
+      "offre_unique": 5,
+      "taux_pct": 22.7
+    },
+    {
+      "acheteur": "VILLE DE SAINT ANDRÉ",
+      "avis": 22,
+      "offre_unique": 5,
+      "taux_pct": 22.7
+    },
+    {
+      "acheteur": "CA PAU BEARN PYRENEES",
+      "avis": 41,
+      "offre_unique": 9,
+      "taux_pct": 22.0
+    },
+    {
+      "acheteur": "Département de la Haute-Savoie",
+      "avis": 96,
+      "offre_unique": 21,
+      "taux_pct": 21.9
+    },
+    {
+      "acheteur": "Département de l'Ain",
+      "avis": 60,
+      "offre_unique": 13,
+      "taux_pct": 21.7
+    },
+    {
+      "acheteur": "Ville d'Ajaccio",
+      "avis": 23,
+      "offre_unique": 5,
+      "taux_pct": 21.7
+    },
+    {
+      "acheteur": "COMMUNAUTE D'AGGLOMERATION BEAUVAISIENNE",
+      "avis": 23,
+      "offre_unique": 5,
+      "taux_pct": 21.7
+    },
+    {
+      "acheteur": "Mairie de Cannes",
+      "avis": 60,
+      "offre_unique": 13,
+      "taux_pct": 21.7
+    },
+    {
+      "acheteur": "Conseil Départemental d'Ille et Vilaine",
+      "avis": 28,
+      "offre_unique": 6,
+      "taux_pct": 21.4
+    },
+    {
+      "acheteur": "Ville de Rouen",
+      "avis": 28,
+      "offre_unique": 6,
+      "taux_pct": 21.4
+    },
+    {
+      "acheteur": "Tisséo Ingénierie, agissant au nom et pour le compte de Tisséo Collectivités",
+      "avis": 38,
+      "offre_unique": 8,
+      "taux_pct": 21.1
+    }
+  ],
+  "motifs_attribution_directe_top": [
+    [
+      "Marché négocié passé sans publicité ni mise en concurrence selon l'article R2122-3-3 du Code de la Commande Publique",
+      124
+    ],
+    [
+      "Procédure négociée sans publicité ni mise en concurrence préalables sur le fondement de l’article 32 de la directive 201",
+      15
+    ],
+    [
+      "Avis d'attribution du marché établi en application de l'article R. 551-7 1er alinéa du Code de Justice Administrative",
+      14
+    ],
+    [
+      "Marché négocié passé sans publicité ni mise en concurrence selon l'article R2122-3.1 du Code de la Commande Publique",
+      13
+    ],
+    [
+      "La procédure de passation est : le marché sans publicité ni mise en concurrence. Elle est soumise aux dispositions des a",
+      12
+    ],
+    [
+      "La procédure de passation utilisée est : le marché sans publicité ni mise en concurrence. Elle est soumise aux dispositi",
+      11
+    ],
+    [
+      "Le marché ne peut être exécuté que par un opérateur économique particulier en raison de la protection de droits exclusif",
+      9
+    ],
+    [
+      "Avis d'attribution du marché public établi en application de l'article R. 551-7 1er alinéa du Code de Justice Administra",
+      9
+    ],
+    [
+      "Marché sans publicité ni mise en concurrence en vertu de droit d'exclusivité (art. L.2122-1 et R.2122-3-3° Ccp). La soci",
+      8
+    ],
+    [
+      "Avis d'attribution du contrat public établi en application de l'article R551-7 1er alinéa du Code de Justice Administrat",
+      8
+    ],
+    [
+      "Droits d'exclusivité.",
+      7
+    ],
+    [
+      "aucune offre ou aucune offre/demande de participation appropriée n'a été déposée en réponse à une procédure ouverte",
+      7
+    ],
+    [
+      "Aucune offre ou aucune offre/demande de participation appropriée n'a été déposée en réponse à une procédure ouverte",
+      5
+    ],
+    [
+      "Article R 2122-3 code de la commande publique",
+      5
+    ],
+    [
+      "Compte tenu des droits d’exclusivité sur la fourniture et la maintenance des produits et équipements concernés, seule la",
+      5
+    ],
+    [
+      "Marché négocié passé sans publicité ni mise en concurrence selon l'article R2122-3-3 du Code de la commande publique",
+      4
+    ],
+    [
+      "Le marché ne peut être exécuté que par un opérateur économique particulier en raison d’une absence de concurrence pour d",
+      4
+    ],
+    [
+      "Marché négocié passé sans publicité ni mise en concurrence selon l'article R2122-3.3 du Code de la Commande Publique",
+      4
+    ],
+    [
+      "Avis d'attribution du contrat public établi en application de l'article R. 551-7 1er alinéa du Code de Justice Administr",
+      4
+    ],
+    [
+      "Exclusivité",
+      4
+    ],
+    [
+      "L'accord-cadre est attribué sans publication préalable d'un avis de marché pour des raisons tenant à la protection de dr",
+      4
+    ],
+    [
+      "Accord-cadre à bons de commande avec minimum et maximum mono-attributaire de services passé en Marché passé sans publici",
+      4
+    ],
+    [
+      "Le contrat ne relève pas du champ d'application de la directive",
+      4
+    ],
+    [
+      "-",
+      3
+    ],
+    [
+      "Procédure sans publicité ni mise en concurrence préalables suivant l'Article R-2122-3 du Code de la Commande Publique",
+      3
+    ]
+  ]
+}
