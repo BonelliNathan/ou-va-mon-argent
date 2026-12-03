@@ -47,7 +47,7 @@ Connecteur `decp_offre_unique_robuste` (`data/marches/decp_offre_unique_robuste_
 - TED : 32 783 avis d'attribution français ; 16 822 portent un nombre d'offres (eForms) ; **offre unique 19,3 %** (ouverte 16,9 %, négociée avec publication 11,6 %, **négociée sans publication 87,6 %**). Ordre de grandeur cohérent avec le taux robuste DECP (19,7 %) et la Commission (22 % pour la France, périmètre différent).
 - **GIP Resah : 32,6 % d'offre unique (46 avis TED) contre 72,4 % dans DECP** → au niveau des consultations, la concurrence est nettement plus forte que ne le laisse croire DECP : **soutient H-R1** (les lignes DECP des centrales d'achat mesurent autre chose que la consultation initiale).
 - AP-HM : 60,3 % (58 avis) ; Ville de Versailles 47,9 % (48 avis) — nettement moins que les 100 % de DECP, ce qui renforce l'hypothèse d'une valeur par défaut « 1 » côté DECP pour Versailles (non démontrée).
-- Motifs d'attribution directe déclarés (texte libre, 33 783 avis → ~200 motifs lisibles) : surtout « marché négocié sans publicité… R2122-3 » (code de la commande publique), « droits exclusifs » (9 avis), recours R.551-7 CJA (avis d'attribution volontaire). Le motif est donc **dans TED/BOAMP, pas dans DECP**.
+- Motifs d'attribution directe déclarés (texte libre ; top 8 lu dans le fichier) : surtout « marché négocié sans publicité… R2122-3 » (code de la commande publique), « droits exclusifs » (9 avis), recours R.551-7 CJA (avis d'attribution volontaire). Le motif est donc **dans TED/BOAMP, pas dans DECP**.
 - Limites : TED = seuils européens uniquement (pas les micro-achats de Marseille) ; seuls ~51 % des avis ont le nombre d'offres.
 
 ## 3. Conséquence pour le site
