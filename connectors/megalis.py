@@ -1,7 +1,6 @@
 """Mégalis Bretagne — données essentielles marchés (JSON annuels data.gouv)."""
 from __future__ import annotations
-import json, urllib.request
-from .base import Report, write_json, stamp_dir, RAW, ROOT, now_iso
+from .base import Report, http_get_json, resources_since, write_json, stamp_dir, RAW, ROOT, now_iso
 from .registry import register
 
 DATASET = "https://www.data.gouv.fr/api/1/datasets/donnees-essentielles-du-profil-acheteur-megalis-bretagne-schema-arretes-2022/"
@@ -11,12 +10,10 @@ DATASET = "https://www.data.gouv.fr/api/1/datasets/donnees-essentielles-du-profi
 def fetch(since: str | None = None) -> Report:
     day = stamp_dir(RAW, "megalis")
     try:
-        req = urllib.request.Request(DATASET, headers={"User-Agent": "depenses-etat/0.4"})
-        with urllib.request.urlopen(req, timeout=90) as r:
-            meta = json.loads(r.read())
+        meta = http_get_json(DATASET, timeout=90, retries=3)
         resources = [
-            {"title": x.get("title"), "format": x.get("format"), "url": x.get("url"), "filesize": x.get("filesize")}
-            for x in (meta.get("resources") or [])
+            {"title": x.get("title"), "format": x.get("format"), "url": x.get("url"), "filesize": x.get("filesize"), "last_modified": x.get("last_modified")}
+            for x in resources_since(meta, since)
         ]
         p = write_json(day / "dataset_meta.json", {"fetched_at": now_iso(), "resources": resources, "page": meta.get("page")})
         return Report(
