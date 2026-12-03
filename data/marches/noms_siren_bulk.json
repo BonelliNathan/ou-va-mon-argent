@@ -1,0 +1,7223 @@
+{
+  "meta": {
+    "source": "Base Sirene — StockUniteLegale (parquet, data.gouv.fr)",
+    "fetched_at": "2026-12-03T10:17:22-05:00",
+    "licence": "Licence Ouverte",
+    "fiabilite": "vérifié",
+    "note": "Nom = dénomination (ou prénom+nom pour les personnes physiques)."
+  },
+  "noms": {
+    "200064038": {
+      "nom": "COMMUNE DE COURCHEVEL",
+      "cj": 7210,
+      "eff": "32",
+      "sigle": null
+    },
+    "200064434": {
+      "nom": "COMMUNE DE LES DEUX ALPES",
+      "cj": 7210,
+      "eff": "31",
+      "sigle": null
+    },
+    "200065415": {
+      "nom": "COMMUNE DE LA HAGUE",
+      "cj": 7210,
+      "eff": "32",
+      "sigle": null
+    },
+    "200065597": {
+      "nom": "CU CAEN LA MER",
+      "cj": 7343,
+      "eff": "51",
+      "sigle": null
+    },
+    "200065647": {
+      "nom": "CA PAYS DE MONTBELIARD AGGLOMERATION",
+      "cj": 7348,
+      "eff": "41",
+      "sigle": "PMA"
+    },
+    "200065886": {
+      "nom": "LOIRE FOREZ AGGLOMERATION LFA",
+      "cj": 7348,
+      "eff": "41",
+      "sigle": "CALF"
+    },
+    "200066058": {
+      "nom": "CA SAINT LOUIS AGGLOMERATION",
+      "cj": 7348,
+      "eff": "32",
+      "sigle": null
+    },
+    "200066124": {
+      "nom": "CA GAILLAC-GRAULHET",
+      "cj": 7348,
+      "eff": "41",
+      "sigle": null
+    },
+    "200066355": {
+      "nom": "CA SETE AGGLOPOLE MEDITERRANEE",
+      "cj": 7348,
+      "eff": "41",
+      "sigle": "SAM"
+    },
+    "200066389": {
+      "nom": "CA SAINT-LO AGGLO",
+      "cj": 7348,
+      "eff": "32",
+      "sigle": null
+    },
+    "200066793": {
+      "nom": "GRAND ANNECY",
+      "cj": 7348,
+      "eff": "42",
+      "sigle": null
+    },
+    "200066850": {
+      "nom": "CC DES PAYSAGES DE LA CHAMPAGNE",
+      "cj": 7346,
+      "eff": "21",
+      "sigle": "CCPC"
+    },
+    "200067205": {
+      "nom": "CA DU COTENTIN",
+      "cj": 7348,
+      "eff": "42",
+      "sigle": null
+    },
+    "200067213": {
+      "nom": "COMMUNAUTE URBAINE DU GRAND REIMS",
+      "cj": 7343,
+      "eff": "42",
+      "sigle": null
+    },
+    "200067254": {
+      "nom": "CA PAU BEARN PYRENEES",
+      "cj": 7348,
+      "eff": "42",
+      "sigle": null
+    },
+    "200067460": {
+      "nom": "CC LOUDEAC COMMUNAUTE - BRETAGNE CENTRE",
+      "cj": 7346,
+      "eff": "22",
+      "sigle": null
+    },
+    "200067551": {
+      "nom": "THONON AGGLOMERATION",
+      "cj": 7348,
+      "eff": "32",
+      "sigle": null
+    },
+    "200067635": {
+      "nom": "CA CLISSON SEVRE ET MAINE AGGLO",
+      "cj": 7348,
+      "eff": "31",
+      "sigle": null
+    },
+    "200067684": {
+      "nom": "CA EPERNAY, COTEAUX ET PLAINE DE CHAMPAGNE",
+      "cj": 7348,
+      "eff": "32",
+      "sigle": "CAECPC"
+    },
+    "200067742": {
+      "nom": "CC SERRE-PONCON",
+      "cj": 7346,
+      "eff": "22",
+      "sigle": null
+    },
+    "200067791": {
+      "nom": "CA L'AGGLO FOIX-VARILHES",
+      "cj": 7348,
+      "eff": "31",
+      "sigle": null
+    },
+    "200067874": {
+      "nom": "CA DE HAGUENAU",
+      "cj": 7348,
+      "eff": "42",
+      "sigle": null
+    },
+    "200067932": {
+      "nom": "CA GOLFE DU MORBIHAN - VANNES AGGLOMERATION",
+      "cj": 7348,
+      "eff": "41",
+      "sigle": null
+    },
+    "200067981": {
+      "nom": "CA GUINGAMP-PAIMPOL AGGLOMERATION DE L'ARMOR A L'ARGOAT",
+      "cj": 7348,
+      "eff": "41",
+      "sigle": null
+    },
+    "200068047": {
+      "nom": "CA AGGLOMERATION CREIL SUD OISE",
+      "cj": 7348,
+      "eff": "31",
+      "sigle": "ACSO"
+    },
+    "200068120": {
+      "nom": "CA QUIMPER BRETAGNE OCCIDENTALE",
+      "cj": 7348,
+      "eff": "41",
+      "sigle": "QBO"
+    },
+    "200068567": {
+      "nom": "CC LES VALS DU DAUPHINE",
+      "cj": 7346,
+      "eff": "32",
+      "sigle": "CC VD"
+    },
+    "200068641": {
+      "nom": "LE MURETAIN AGGLO",
+      "cj": 7348,
+      "eff": "42",
+      "sigle": null
+    },
+    "200068674": {
+      "nom": "GRAND LAC, COMMUNAUTE D'AGGLOMERATION",
+      "cj": 7348,
+      "eff": "32",
+      "sigle": null
+    },
+    "200068757": {
+      "nom": "CA D'EPINAL",
+      "cj": 7348,
+      "eff": "41",
+      "sigle": null
+    },
+    "200068781": {
+      "nom": "CA VALENCE ROMANS AGGLO",
+      "cj": 7348,
+      "eff": "42",
+      "sigle": null
+    },
+    "200068799": {
+      "nom": "CC INTERCOM DE LA VIRE AU NOIREAU",
+      "cj": 7346,
+      "eff": "21",
+      "sigle": null
+    },
+    "200068807": {
+      "nom": "CC DU BASSIN AUTERIVAIN HAUT-GARONNAIS",
+      "cj": 7346,
+      "eff": "22",
+      "sigle": "CCBA"
+    },
+    "200068930": {
+      "nom": "CC FUMEL VALLEE DU LOT",
+      "cj": 7346,
+      "eff": "22",
+      "sigle": null
+    },
+    "200068989": {
+      "nom": "CA DINAN AGGLOMERATION",
+      "cj": 7348,
+      "eff": "41",
+      "sigle": null
+    },
+    "200068997": {
+      "nom": "CA ARLYSERE",
+      "cj": 7348,
+      "eff": "32",
+      "sigle": null
+    },
+    "200069029": {
+      "nom": "CA DES DEUX BAIES EN MONTREUILLOIS",
+      "cj": 7348,
+      "eff": "32",
+      "sigle": null
+    },
+    "200069037": {
+      "nom": "CA DU PAYS DE SAINT-OMER",
+      "cj": 7348,
+      "eff": "41",
+      "sigle": "CAPSO"
+    },
+    "200069086": {
+      "nom": "CC LEFF ARMOR COMMUNAUTE",
+      "cj": 7346,
+      "eff": "32",
+      "sigle": null
+    },
+    "200069110": {
+      "nom": "GRAND CHAMBERY",
+      "cj": 7348,
+      "eff": "41",
+      "sigle": null
+    },
+    "200069250": {
+      "nom": "CA TROYES CHAMPAGNE METROPOLE",
+      "cj": 7348,
+      "eff": "41",
+      "sigle": null
+    },
+    "200069300": {
+      "nom": "COMMUNAUTE D'AGGLOMERATION TARBES-LOURDES-PYRENEES",
+      "cj": 7348,
+      "eff": "32",
+      "sigle": null
+    },
+    "200069391": {
+      "nom": "CA LAMBALLE TERRE ET MER",
+      "cj": 7348,
+      "eff": "41",
+      "sigle": null
+    },
+    "200069409": {
+      "nom": "CA SAINT-BRIEUC ARMOR AGGLOMERATION",
+      "cj": 7348,
+      "eff": "41",
+      "sigle": null
+    },
+    "200069532": {
+      "nom": "CA LISIEUX NORMANDIE",
+      "cj": 7348,
+      "eff": "32",
+      "sigle": null
+    },
+    "200070308": {
+      "nom": "CA MACONNAIS BEAUJOLAIS AGGLOMERATION",
+      "cj": 7348,
+      "eff": "32",
+      "sigle": null
+    },
+    "200070431": {
+      "nom": "CC SAINT-MARCELLIN VERCORS ISERE COMMUNAUTE",
+      "cj": 7346,
+      "eff": "32",
+      "sigle": null
+    },
+    "200070514": {
+      "nom": "CA DU GRAND COGNAC",
+      "cj": 7348,
+      "eff": "41",
+      "sigle": null
+    },
+    "200070530": {
+      "nom": "CC DU GRAND AUTUNOIS MORVAN",
+      "cj": 7346,
+      "eff": "32",
+      "sigle": null
+    },
+    "200070753": {
+      "nom": "CA RIOM LIMAGNE ET VOLCANS",
+      "cj": 7348,
+      "eff": "32",
+      "sigle": null
+    },
+    "200071066": {
+      "nom": "CA DE SAINT-DIE-DES-VOSGES",
+      "cj": 7348,
+      "eff": "32",
+      "sigle": null
+    },
+    "200071116": {
+      "nom": "CA ECLA  (ESPACE COMMUNAUTAIRE LONS AGGLOMERATION)",
+      "cj": 7348,
+      "eff": "31",
+      "sigle": null
+    },
+    "200071363": {
+      "nom": "CA VICHY COMMUNAUTE",
+      "cj": 7348,
+      "eff": "41",
+      "sigle": null
+    },
+    "200071454": {
+      "nom": "CA EVREUX PORTES DE NORMANDIE",
+      "cj": 7348,
+      "eff": "41",
+      "sigle": null
+    },
+    "200071827": {
+      "nom": "GRAND ANGOULEME",
+      "cj": 7348,
+      "eff": "41",
+      "sigle": null
+    },
+    "200071868": {
+      "nom": "CC DES VALLEES DU HAUT-ANJOU",
+      "cj": 7346,
+      "eff": "32",
+      "sigle": null
+    },
+    "200071892": {
+      "nom": "CA DU SAINT-QUENTINOIS",
+      "cj": 7348,
+      "eff": "41",
+      "sigle": null
+    },
+    "200072064": {
+      "nom": "CC VAL DE CHER - CONTROIS",
+      "cj": 7346,
+      "eff": "22",
+      "sigle": null
+    },
+    "200072460": {
+      "nom": "CA DE BETHUNE-BRUAY, ARTOIS-LYS ROMANE",
+      "cj": 7348,
+      "eff": "42",
+      "sigle": null
+    },
+    "200072734": {
+      "nom": "COMMUNAUTE DE COMMUNES ESTUAIRE ET SILLON",
+      "cj": 7346,
+      "eff": "32",
+      "sigle": null
+    },
+    "200073096": {
+      "nom": "CA ARCHE AGGLO",
+      "cj": 7348,
+      "eff": "32",
+      "sigle": null
+    },
+    "200075224": {
+      "nom": "EPT DE BASSIN SEINE GRANDS LACS",
+      "cj": 7355,
+      "eff": "22",
+      "sigle": "EPTB SGL"
+    },
+    "200075356": {
+      "nom": "MARTINIQUE TRANSPORT",
+      "cj": 7379,
+      "eff": "21",
+      "sigle": null
+    },
+    "200076958": {
+      "nom": "COLLECTIVITE DE CORSE",
+      "cj": 7229,
+      "eff": "51",
+      "sigle": null
+    },
+    "200077014": {
+      "nom": "CA VIENNE CONDRIEU AGGLOMERATION",
+      "cj": 7348,
+      "eff": "41",
+      "sigle": null
+    },
+    "200083228": {
+      "nom": "COMMUNE DE ANCENIS-SAINT-GEREON",
+      "cj": 7210,
+      "eff": "31",
+      "sigle": null
+    },
+    "200083525": {
+      "nom": "COMMUNE DE EVRY-COURCOURONNES",
+      "cj": 7210,
+      "eff": "51",
+      "sigle": null
+    },
+    "200084952": {
+      "nom": "LE HAVRE SEINE METROPOLE",
+      "cj": 7343,
+      "eff": "42",
+      "sigle": null
+    },
+    "301188074": {
+      "nom": "FMD",
+      "cj": 5710,
+      "eff": "12",
+      "sigle": "FMD"
+    },
+    "301309605": {
+      "nom": "SMACL ASSURANCES",
+      "cj": 6411,
+      "eff": "12",
+      "sigle": "SMACL"
+    },
+    "301352001": {
+      "nom": "SODILAN",
+      "cj": 5499,
+      "eff": "31",
+      "sigle": null
+    },
+    "301422622": {
+      "nom": "J.C. BONNEFOY",
+      "cj": 5710,
+      "eff": "22",
+      "sigle": null
+    },
+    "301573143": {
+      "nom": "SARRE ET MOSELLE",
+      "cj": 5710,
+      "eff": "03",
+      "sigle": null
+    },
+    "301898037": {
+      "nom": "MON LOGEMENT 27",
+      "cj": 5515,
+      "eff": "32",
+      "sigle": null
+    },
+    "302001797": {
+      "nom": "RIDORET MENUISERIE",
+      "cj": 5599,
+      "eff": "31",
+      "sigle": null
+    },
+    "302135405": {
+      "nom": "SAVOIRSPLUS",
+      "cj": 5560,
+      "eff": "22",
+      "sigle": null
+    },
+    "302421193": {
+      "nom": "INSTITUT NATIONAL DE L'AUDIOVISUEL",
+      "cj": 4120,
+      "eff": "41",
+      "sigle": "INA"
+    },
+    "302638929": {
+      "nom": "W L GORE ET ASSOCIES",
+      "cj": 5499,
+      "eff": "21",
+      "sigle": null
+    },
+    "302695614": {
+      "nom": "KONICA MINOLTA BUSINESS SOLUTIONS FRANCE",
+      "cj": 5710,
+      "eff": "42",
+      "sigle": null
+    },
+    "316807015": {
+      "nom": "SYSCO FRANCE SAS",
+      "cj": 5710,
+      "eff": "51",
+      "sigle": null
+    },
+    "317526309": {
+      "nom": "R D M VIDEO",
+      "cj": 5599,
+      "eff": "12",
+      "sigle": null
+    },
+    "317781144": {
+      "nom": "POLYTAN FRANCE",
+      "cj": 5710,
+      "eff": "12",
+      "sigle": null
+    },
+    "317807444": {
+      "nom": "LORENZI",
+      "cj": 5710,
+      "eff": "22",
+      "sigle": null
+    },
+    "327114120": {
+      "nom": "ANDRE VAGANAY SAS",
+      "cj": 5710,
+      "eff": "21",
+      "sigle": null
+    },
+    "327993226": {
+      "nom": "DECREMPS BTP",
+      "cj": 5710,
+      "eff": "21",
+      "sigle": null
+    },
+    "328023981": {
+      "nom": "EL 2D",
+      "cj": 5710,
+      "eff": "31",
+      "sigle": null
+    },
+    "338356959": {
+      "nom": "SOTRAVEER",
+      "cj": 5710,
+      "eff": "12",
+      "sigle": null
+    },
+    "338933351": {
+      "nom": "SYLAMED",
+      "cj": 5710,
+      "eff": "12",
+      "sigle": null
+    },
+    "339379984": {
+      "nom": "SAUR",
+      "cj": 5710,
+      "eff": "52",
+      "sigle": null
+    },
+    "344810825": {
+      "nom": "PARIS HABITAT-OPH",
+      "cj": 4140,
+      "eff": "51",
+      "sigle": null
+    },
+    "344869334": {
+      "nom": "GROUPE VINET",
+      "cj": 5710,
+      "eff": "22",
+      "sigle": null
+    },
+    "345039416": {
+      "nom": "ORANGE BUSINESS SERVICES",
+      "cj": 5599,
+      "eff": "52",
+      "sigle": null
+    },
+    "345081459": {
+      "nom": "SCE",
+      "cj": 5710,
+      "eff": "41",
+      "sigle": null
+    },
+    "345154694": {
+      "nom": "STE D'ENTRETIEN ET DE RESTAURATION DU PATRIMOINE ET DE L'ENVIRONNEMENT",
+      "cj": 5710,
+      "eff": "41",
+      "sigle": "SERPE"
+    },
+    "345306880": {
+      "nom": "SUEZ ORGANIQUE",
+      "cj": 5710,
+      "eff": "32",
+      "sigle": null
+    },
+    "346050024": {
+      "nom": "SOCIETE ANONYME D'ECONOMIE MIXTE IMMOBILIERE DE NORMANDIE",
+      "cj": 5515,
+      "eff": "21",
+      "sigle": "SEMINOR"
+    },
+    "347479883": {
+      "nom": "TELEFLEX MEDICAL",
+      "cj": 5710,
+      "eff": "21",
+      "sigle": null
+    },
+    "347498370": {
+      "nom": "NEOTOA",
+      "cj": 4140,
+      "eff": "32",
+      "sigle": "HABITAT 35"
+    },
+    "347582231": {
+      "nom": "URBANIS",
+      "cj": 5710,
+      "eff": "41",
+      "sigle": null
+    },
+    "347839193": {
+      "nom": "PROLUDIC",
+      "cj": 5710,
+      "eff": "31",
+      "sigle": null
+    },
+    "379145527": {
+      "nom": "EGIS CONSEIL",
+      "cj": 5710,
+      "eff": "32",
+      "sigle": null
+    },
+    "379369465": {
+      "nom": "AIR LIQUIDE SANTE FRANCE",
+      "cj": 5599,
+      "eff": "32",
+      "sigle": null
+    },
+    "379457542": {
+      "nom": "GOUJON BUREAU",
+      "cj": 5710,
+      "eff": "12",
+      "sigle": null
+    },
+    "379906753": {
+      "nom": "CAISSE REGIONALE D ASSURANCES MUTUELLES AGRICOLES DU GRAND EST",
+      "cj": 8250,
+      "eff": "42",
+      "sigle": "CRAMA"
+    },
+    "380014407": {
+      "nom": "IMPRIMERIE COURAND ET ASSOCIES",
+      "cj": 5710,
+      "eff": "12",
+      "sigle": "ICA"
+    },
+    "380129866": {
+      "nom": "ORANGE",
+      "cj": 5599,
+      "eff": "53",
+      "sigle": null
+    },
+    "380236091": {
+      "nom": "LABORATOIRES LOHMANN & RAUSCHER",
+      "cj": 5710,
+      "eff": "22",
+      "sigle": null
+    },
+    "389106865": {
+      "nom": "ANGERS LOIRE HABITAT",
+      "cj": 4140,
+      "eff": "31",
+      "sigle": "OPH"
+    },
+    "389244492": {
+      "nom": "OFFICE PUBLIC DE L'HABITAT OPAC DE QUIMPER CORNOUAILLE",
+      "cj": 4140,
+      "eff": "22",
+      "sigle": "OPH"
+    },
+    "389791112": {
+      "nom": "BOISSEAU BATIMENT",
+      "cj": 5710,
+      "eff": "22",
+      "sigle": null
+    },
+    "390145563": {
+      "nom": "PROTECT'HOMS",
+      "cj": 5710,
+      "eff": "22",
+      "sigle": null
+    },
+    "390199669": {
+      "nom": "AGENCE NAT GESTION DECHETS RADIOACTIFS",
+      "cj": 4120,
+      "eff": "41",
+      "sigle": "ANDRA"
+    },
+    "390289940": {
+      "nom": "OPH DE LA HAUTE-LOIRE",
+      "cj": 4140,
+      "eff": "22",
+      "sigle": null
+    },
+    "394366215": {
+      "nom": "TRAVAUX BATIMENTS ELECTRICITE SECURITE",
+      "cj": 5710,
+      "eff": "22",
+      "sigle": "TBES"
+    },
+    "394593537": {
+      "nom": "INTERSURGICAL SARL",
+      "cj": 5499,
+      "eff": "12",
+      "sigle": null
+    },
+    "395080138": {
+      "nom": "GYMNOVA",
+      "cj": 5710,
+      "eff": "21",
+      "sigle": null
+    },
+    "395301856": {
+      "nom": "FINISTERE HABITAT",
+      "cj": 4140,
+      "eff": "22",
+      "sigle": null
+    },
+    "396920084": {
+      "nom": "SA GASCONNE D'H L M",
+      "cj": 5599,
+      "eff": "12",
+      "sigle": "SAG"
+    },
+    "397480930": {
+      "nom": "BOUYGUES TELECOM",
+      "cj": 5599,
+      "eff": "52",
+      "sigle": null
+    },
+    "409898715": {
+      "nom": "DEUX FLEUVES LOIRE HABITAT - OFFICE PUBLIC DE L'HABITAT DE LA LOIRE",
+      "cj": 4140,
+      "eff": "32",
+      "sigle": "OPH DU DEPARTEMENT"
+    },
+    "432766947": {
+      "nom": "FRANCE TELEVISIONS",
+      "cj": 5599,
+      "eff": "52",
+      "sigle": null
+    },
+    "433136066": {
+      "nom": "COMUTITRES",
+      "cj": 6220,
+      "eff": "NN",
+      "sigle": null
+    },
+    "449920719": {
+      "nom": "VAL DE SEINE AMENAGEMENT",
+      "cj": 5599,
+      "eff": "12",
+      "sigle": null
+    },
+    "450655147": {
+      "nom": "REGIE DES TRANSPORTS POITEVINS",
+      "cj": 4150,
+      "eff": "32",
+      "sigle": null
+    },
+    "488875345": {
+      "nom": "ALCEANE - OPH DE LA COMMUNAUTE URBAINE LE HAVRE SEINE METROPOLE",
+      "cj": 4140,
+      "eff": "22",
+      "sigle": null
+    },
+    "488898768": {
+      "nom": "OFFICE PUBLIC DE L'HABITAT DES PYRENEES ORIENTALES",
+      "cj": 4140,
+      "eff": "31",
+      "sigle": "OPH 66"
+    },
+    "488944976": {
+      "nom": "GIE SYSTEMES D'INFORMATION ET NUMERIQUE",
+      "cj": 6220,
+      "eff": "NN",
+      "sigle": null
+    },
+    "523189553": {
+      "nom": "TERRITOIRES PUBLICS",
+      "cj": 5599,
+      "eff": "03",
+      "sigle": "SPLA"
+    },
+    "533846150": {
+      "nom": "OPERATEUR DE COMPETENCES DE LA CONSTRUCTION",
+      "cj": 9220,
+      "eff": "32",
+      "sigle": null
+    },
+    "759200751": {
+      "nom": "SEM DE CONSTRUCTION DU DPT DE L AIN",
+      "cj": 5515,
+      "eff": "41",
+      "sigle": "SEMCODA"
+    },
+    "775558489": {
+      "nom": "GRAND PORT MARITIME DE MARSEILLE",
+      "cj": 4110,
+      "eff": "42",
+      "sigle": "GPMM"
+    },
+    "775665599": {
+      "nom": "AGENCE FRANCAISE DE DEVELOPPEMENT",
+      "cj": 4120,
+      "eff": "51",
+      "sigle": "AFD"
+    },
+    "775685316": {
+      "nom": "CAISSE AUTONOME NATIONALE SECURITE SOCIALE MINES",
+      "cj": 8120,
+      "eff": "51",
+      "sigle": "CANSSM"
+    },
+    "776056467": {
+      "nom": "UNION DES GROUPEMENTS D'ACHATS PUBLICS",
+      "cj": 4110,
+      "eff": "42",
+      "sigle": "UGAP"
+    },
+    "794030213": {
+      "nom": "REGIE LIGNE D'AZUR",
+      "cj": 4150,
+      "eff": "42",
+      "sigle": "RLA"
+    },
+    "883333783": {
+      "nom": "IDELIANS  SOCIETE DE COORDINATION",
+      "cj": 5610,
+      "eff": "12",
+      "sigle": null
+    },
+    "904668712": {
+      "nom": "ARCADE-VYV PROMOTION IDF",
+      "cj": 5710,
+      "eff": "21",
+      "sigle": null
+    },
+    "304317357": {
+      "nom": "BAXTER S.A.S",
+      "cj": 5710,
+      "eff": "22",
+      "sigle": null
+    },
+    "304367220": {
+      "nom": "ENTREPRISE DE PLATRERIE LAYE",
+      "cj": 5710,
+      "eff": "21",
+      "sigle": null
+    },
+    "304601206": {
+      "nom": "MEDITERRANEE ENVIRONNEMENT",
+      "cj": 5710,
+      "eff": "21",
+      "sigle": null
+    },
+    "304764863": {
+      "nom": "WESCO",
+      "cj": 5710,
+      "eff": "22",
+      "sigle": null
+    },
+    "305080178": {
+      "nom": "ACTION SOCIALE FINANCES VACANCES",
+      "cj": 9220,
+      "eff": "21",
+      "sigle": "ASF VACANCES"
+    },
+    "305163040": {
+      "nom": "CIRIL GROUP",
+      "cj": 5710,
+      "eff": "41",
+      "sigle": null
+    },
+    "305635039": {
+      "nom": "BASTIDE LE CONFORT MEDICAL",
+      "cj": 5599,
+      "eff": "42",
+      "sigle": null
+    },
+    "310850342": {
+      "nom": "SBTPC SOGEA REUNION",
+      "cj": 5710,
+      "eff": "41",
+      "sigle": "SBTPC"
+    },
+    "310863378": {
+      "nom": "SOCIETE D'EQUIPEMENT DU DEPARTEMENT DE LA REUNION",
+      "cj": 5515,
+      "eff": "22",
+      "sigle": "SEDRE"
+    },
+    "310863592": {
+      "nom": "SOCIETE IMMOBILIERE DEPARTEMENT REUNION",
+      "cj": 5515,
+      "eff": "32",
+      "sigle": "SIDR"
+    },
+    "311020911": {
+      "nom": "BRUKER FRANCE",
+      "cj": 5710,
+      "eff": "32",
+      "sigle": null
+    },
+    "311248637": {
+      "nom": "WILLIS TOWERS WATSON FRANCE",
+      "cj": 5710,
+      "eff": "51",
+      "sigle": null
+    },
+    "312261894": {
+      "nom": "CIS BIO INTERNATIONAL",
+      "cj": 5710,
+      "eff": "32",
+      "sigle": null
+    },
+    "312328362": {
+      "nom": "LABORATOIRES COLOPLAST",
+      "cj": 5710,
+      "eff": "32",
+      "sigle": null
+    },
+    "323468991": {
+      "nom": "RAMPA TRAVAUX PUBLICS",
+      "cj": 5710,
+      "eff": "32",
+      "sigle": "RTP"
+    },
+    "323540534": {
+      "nom": "COMPAGNIE FRANCAISE INFORMATIQUE",
+      "cj": 5710,
+      "eff": "22",
+      "sigle": null
+    },
+    "323961680": {
+      "nom": "DRAGER FRANCE",
+      "cj": 5710,
+      "eff": "32",
+      "sigle": null
+    },
+    "324103829": {
+      "nom": "SPIE ICS",
+      "cj": 5710,
+      "eff": "51",
+      "sigle": null
+    },
+    "329681340": {
+      "nom": "FOUSSIER",
+      "cj": 5710,
+      "eff": "42",
+      "sigle": null
+    },
+    "329892368": {
+      "nom": "DIAC LOCATION",
+      "cj": 5599,
+      "eff": "NN",
+      "sigle": null
+    },
+    "329925010": {
+      "nom": "SYNERGIE",
+      "cj": 5800,
+      "eff": "42",
+      "sigle": null
+    },
+    "329938245": {
+      "nom": "BOSTON SCIENTIFIC",
+      "cj": 5710,
+      "eff": "32",
+      "sigle": null
+    },
+    "330432642": {
+      "nom": "OFFICE EQUIPEMENT HYDRAULIQUE CORSE",
+      "cj": 4140,
+      "eff": "31",
+      "sigle": "OEHC"
+    },
+    "330440983": {
+      "nom": "OVOL FRANCE",
+      "cj": 5710,
+      "eff": "22",
+      "sigle": null
+    },
+    "330715368": {
+      "nom": "INSTITUT FRANCAIS DE RECHERCHE POUR L EXPLOITATION DE LA MER",
+      "cj": 4140,
+      "eff": "42",
+      "sigle": "IFREMER"
+    },
+    "341498061": {
+      "nom": "OPH TROYES AUBE HABITAT",
+      "cj": 4140,
+      "eff": "32",
+      "sigle": "OPH"
+    },
+    "341539815": {
+      "nom": "PARIS NORD ASSURANCES SERVICES",
+      "cj": 5710,
+      "eff": "12",
+      "sigle": "PNAS"
+    },
+    "342007812": {
+      "nom": "SEVRE LOIRE HABITAT",
+      "cj": 4140,
+      "eff": "22",
+      "sigle": "OPH"
+    },
+    "352033914": {
+      "nom": "MC2I",
+      "cj": 5710,
+      "eff": "42",
+      "sigle": "MC2I"
+    },
+    "352051064": {
+      "nom": "DUPLIGRAFIC",
+      "cj": 5710,
+      "eff": "12",
+      "sigle": null
+    },
+    "352823611": {
+      "nom": "SOCIETE HEROUVILLAISE D'ECONOMIE MIXTE POUR L'AMENAGEMENT",
+      "cj": 5515,
+      "eff": "21",
+      "sigle": "SHEMA"
+    },
+    "353271067": {
+      "nom": "EUROFEU SOLUTIONS",
+      "cj": 5710,
+      "eff": "42",
+      "sigle": null
+    },
+    "382519312": {
+      "nom": "ARCHE MC2",
+      "cj": 5710,
+      "eff": "32",
+      "sigle": null
+    },
+    "392979126": {
+      "nom": "SPT MARITIME ET INDUSTRIEL",
+      "cj": 5710,
+      "eff": "21",
+      "sigle": null
+    },
+    "393206735": {
+      "nom": "ANTEA FRANCE",
+      "cj": 5710,
+      "eff": "41",
+      "sigle": null
+    },
+    "393353941": {
+      "nom": "ENTREPRISE CONVERSO",
+      "cj": 5710,
+      "eff": "21",
+      "sigle": null
+    },
+    "393365135": {
+      "nom": "EDENRED FRANCE",
+      "cj": 5710,
+      "eff": "42",
+      "sigle": null
+    },
+    "393448881": {
+      "nom": "OPH HABITAT DROUAIS",
+      "cj": 4120,
+      "eff": "22",
+      "sigle": "HD"
+    },
+    "393455316": {
+      "nom": "SACPA",
+      "cj": 5710,
+      "eff": "32",
+      "sigle": null
+    },
+    "404162323": {
+      "nom": "ACORUS",
+      "cj": 5710,
+      "eff": "42",
+      "sigle": null
+    },
+    "404164121": {
+      "nom": "EUROVIA PICARDIE",
+      "cj": 5710,
+      "eff": "32",
+      "sigle": null
+    },
+    "404877086": {
+      "nom": "GIRONDE HABITAT OFFICE PUBLIC DE L'HABITAT (OPH)",
+      "cj": 4140,
+      "eff": "32",
+      "sigle": null
+    },
+    "429852668": {
+      "nom": "SOCIETE DES TROIS VALLEES - STV OU S3V",
+      "cj": 5515,
+      "eff": "41",
+      "sigle": "S3V"
+    },
+    "445520398": {
+      "nom": "AVESNOISE PROMOCIL, SOCIETE ANONYME D'HABITATIONS A LOYER MODERE",
+      "cj": 5546,
+      "eff": "31",
+      "sigle": null
+    },
+    "485389811": {
+      "nom": "GRAND PORT MARITIME DE LA ROCHELLE",
+      "cj": 4110,
+      "eff": "22",
+      "sigle": null
+    },
+    "512929514": {
+      "nom": "CENTRALE D'ACHAT PUBLIC DES TERRITOIRES",
+      "cj": 9220,
+      "eff": "12",
+      "sigle": "CAP DES TERRITOIRES"
+    },
+    "530428903": {
+      "nom": "ETABLISSEMENT PUBLIC FONCIER LOCAL BEARN PYRENEES",
+      "cj": 4140,
+      "eff": "02",
+      "sigle": null
+    },
+    "751245408": {
+      "nom": "GIE GRAND OUEST",
+      "cj": 6220,
+      "eff": "NN",
+      "sigle": null
+    },
+    "751385220": {
+      "nom": "SOCIETE PUBLIQUE LOCALE AVENIR REUNION",
+      "cj": 5599,
+      "eff": "21",
+      "sigle": null
+    },
+    "751468190": {
+      "nom": "GIE SUD-OUEST",
+      "cj": 6220,
+      "eff": "NN",
+      "sigle": null
+    },
+    "751771163": {
+      "nom": "GIE NORD EST",
+      "cj": 6220,
+      "eff": "NN",
+      "sigle": null
+    },
+    "752100461": {
+      "nom": "AGATE (AMENAGEMENT ET GESTION POUR L'AVENIR DU TERRITOIRE)",
+      "cj": 5599,
+      "eff": "21",
+      "sigle": null
+    },
+    "804834711": {
+      "nom": "SOCIETE D'EXPLOITATION DES PORTS DU DETROIT (SEPD)",
+      "cj": 5599,
+      "eff": "41",
+      "sigle": null
+    },
+    "886380526": {
+      "nom": "3F NOTRE LOGIS",
+      "cj": 5599,
+      "eff": "22",
+      "sigle": null
+    },
+    "908780422": {
+      "nom": "SOCIETE D'ECONOMIE MIXTE EUROMETROPOLE DE METZ HABITAT (EN ABREGE SEM EMH)",
+      "cj": 5599,
+      "eff": "32",
+      "sigle": null
+    },
+    "066200098": {
+      "nom": "SOCIETE DE DISTRIBUTION AVICOLE",
+      "cj": 5710,
+      "eff": "NN",
+      "sigle": "SDA"
+    },
+    "067800425": {
+      "nom": "ONET SERVICES",
+      "cj": 5710,
+      "eff": "53",
+      "sigle": null
+    },
+    "086180387": {
+      "nom": "VALLOIRE HABITAT",
+      "cj": 5546,
+      "eff": "32",
+      "sigle": null
+    },
+    "319755823": {
+      "nom": "SOCIETE BRAJA VESIGNE",
+      "cj": 5599,
+      "eff": "32",
+      "sigle": null
+    },
+    "319883344": {
+      "nom": "COMPTOIR ELECTRIQUE FRANCAIS",
+      "cj": 5710,
+      "eff": "51",
+      "sigle": "CEF"
+    },
+    "321154320": {
+      "nom": "HUSSON INTERNATIONAL",
+      "cj": 5599,
+      "eff": "21",
+      "sigle": null
+    },
+    "331566430": {
+      "nom": "ECONOCOM PRODUCTS & SOLUTIONS",
+      "cj": 5710,
+      "eff": "31",
+      "sigle": null
+    },
+    "331596270": {
+      "nom": "CTRE COOP INTERNAT RECHERCHE AGRO DEV",
+      "cj": 4120,
+      "eff": "42",
+      "sigle": "CIRAD"
+    },
+    "331604090": {
+      "nom": "SOCIETE BATIMENT CORNOUAILLE",
+      "cj": 5599,
+      "eff": "21",
+      "sigle": "SEBACO"
+    },
+    "331968859": {
+      "nom": "TRAVAUX PUBLICS 66",
+      "cj": 5710,
+      "eff": "21",
+      "sigle": "TP66"
+    },
+    "347956336": {
+      "nom": "LABORATOIRES RIVADIS SAS",
+      "cj": 5710,
+      "eff": "22",
+      "sigle": "GRR"
+    },
+    "348006446": {
+      "nom": "ERNST ET YOUNG ADVISORY",
+      "cj": 5710,
+      "eff": "51",
+      "sigle": null
+    },
+    "348064312": {
+      "nom": "SERVICES TRANSPORTS EUROPEENS GRAND SUD",
+      "cj": 5499,
+      "eff": "41",
+      "sigle": null
+    },
+    "348932831": {
+      "nom": "IMPRIMERIE JEAN ALLAIS",
+      "cj": 5710,
+      "eff": "11",
+      "sigle": null
+    },
+    "349014472": {
+      "nom": "ALIZE-SFL",
+      "cj": 5710,
+      "eff": "12",
+      "sigle": null
+    },
+    "349185611": {
+      "nom": "OFFICE PUBLIC DE L'HABITAT DE LA HAUTE SAVOIE",
+      "cj": 4140,
+      "eff": "32",
+      "sigle": "OPH"
+    },
+    "384617031": {
+      "nom": "DIGITECH",
+      "cj": 5599,
+      "eff": "21",
+      "sigle": null
+    },
+    "385006234": {
+      "nom": "PRO A PRO",
+      "cj": 5710,
+      "eff": "51",
+      "sigle": null
+    },
+    "385290309": {
+      "nom": "AGENCE DE L ENVIRONNEMENT ET DE LA MAITRISE DE L ENERGIE",
+      "cj": 4110,
+      "eff": "42",
+      "sigle": "ADEME"
+    },
+    "387524085": {
+      "nom": "LES ZELLES",
+      "cj": 5710,
+      "eff": "32",
+      "sigle": null
+    },
+    "387581937": {
+      "nom": "OISE HABITAT - OFFICE PUBLIC DE L'HABITAT DES COMMUNES DE L'OISE",
+      "cj": 4140,
+      "eff": "31",
+      "sigle": "OPH"
+    },
+    "401494828": {
+      "nom": "PAPETERIES PICHON",
+      "cj": 5710,
+      "eff": "22",
+      "sigle": null
+    },
+    "402250427": {
+      "nom": "INITIATIVE POUR LE DEVELOPPEMENT DURABLE - INGENIERIE ET ORGANISATION",
+      "cj": 5710,
+      "eff": "32",
+      "sigle": "INDDIGO"
+    },
+    "402673560": {
+      "nom": "MANUTAN COLLECTIVITES",
+      "cj": 5710,
+      "eff": "22",
+      "sigle": null
+    },
+    "434059192": {
+      "nom": "OFFICE PUBLIC DE L'HABITAT D'EURE ET LOIR",
+      "cj": 4140,
+      "eff": "22",
+      "sigle": "OPH D'EURE ET LOIR"
+    },
+    "456503556": {
+      "nom": "HABILIANS, SOCIETE ANONYME D'HABITATIONS A LOYER MODERE",
+      "cj": 5699,
+      "eff": "22",
+      "sigle": null
+    },
+    "458204963": {
+      "nom": "DOMOFRANCE",
+      "cj": 5546,
+      "eff": "41",
+      "sigle": null
+    },
+    "470801168": {
+      "nom": "CDC HABITAT",
+      "cj": 5615,
+      "eff": "42",
+      "sigle": null
+    },
+    "475680815": {
+      "nom": "VILOGIA SOCIETE ANONYME D'HLM",
+      "cj": 5546,
+      "eff": "42",
+      "sigle": null
+    },
+    "510611056": {
+      "nom": "EAU DE PARIS",
+      "cj": 4150,
+      "eff": "41",
+      "sigle": null
+    },
+    "625480199": {
+      "nom": "LA MAISON POUR TOUS, SOCIETE ANONYME COOPERATIVE D'INTERET COLLECTIF D'HLM A CAPITAL VARIABLE.",
+      "cj": 5560,
+      "eff": "22",
+      "sigle": "SCIC HLM, SA A CAPIT"
+    },
+    "630802262": {
+      "nom": "SOCIETE ANONYME D'HABITATIONS A LOYER MODERE ALTEAL",
+      "cj": 5599,
+      "eff": "22",
+      "sigle": null
+    },
+    "642016703": {
+      "nom": "SOCIETE FRANCAISE DES HABITATIONS ECONOMIQUES - SOCIETE ANONYME D'HABITATIONS A LOYER MODERE",
+      "cj": 5546,
+      "eff": "31",
+      "sigle": "SFHE"
+    },
+    "660802844": {
+      "nom": "SOCIETE ANONYME D'HABITATIONS A LOYER MODERE DES CHALETS",
+      "cj": 5599,
+      "eff": "31",
+      "sigle": null
+    },
+    "662012491": {
+      "nom": "SOCIETE D'ECONOMIE MIXTE D'AMENAGEMENT ET DE GESTION DU MARCHE D'INTERET NATIONAL DE LA REGION PARISIENNE",
+      "cj": 5599,
+      "eff": "32",
+      "sigle": "RUNGIS MARCHE INTERN"
+    },
+    "662043116": {
+      "nom": "OFFICE NATIONAL DES FORETS",
+      "cj": 4110,
+      "eff": "52",
+      "sigle": "ONF"
+    },
+    "673720744": {
+      "nom": "SA D'H.L.M. FRANCE LOIRE",
+      "cj": 5546,
+      "eff": "31",
+      "sigle": null
+    },
+    "680201365": {
+      "nom": "SOC H L M UN TOIT POUR TOUS",
+      "cj": 5599,
+      "eff": "22",
+      "sigle": null
+    },
+    "782855696": {
+      "nom": "13 HABITAT",
+      "cj": 4140,
+      "eff": "41",
+      "sigle": null
+    },
+    "844752006": {
+      "nom": "OCAPIAT",
+      "cj": 9220,
+      "eff": "32",
+      "sigle": null
+    },
+    "896350022": {
+      "nom": "SOCIETE D AMENAGEMENT DES TERRITOIRES ET D EQUIPEMENT DES LANDES",
+      "cj": 5599,
+      "eff": "12",
+      "sigle": "SATEL"
+    },
+    "929939411": {
+      "nom": "COMMUNE DE SAINT-DENIS",
+      "cj": 7210,
+      "eff": "NN",
+      "sigle": null
+    },
+    "263305823": {
+      "nom": "CENTRE HOSPITALIER UNIVERSITAIRE DE BORDEAUX",
+      "cj": 7364,
+      "eff": "53",
+      "sigle": null
+    },
+    "263400111": {
+      "nom": "CENTRE HOSPITALIER DE BEZIERS",
+      "cj": 7364,
+      "eff": "51",
+      "sigle": null
+    },
+    "263400160": {
+      "nom": "CENTRE HOSPITALIER UNIVERSITAIRE DE MONTPELLIER",
+      "cj": 7364,
+      "eff": "53",
+      "sigle": "CHU"
+    },
+    "263500076": {
+      "nom": "CTRE HOSPITALIER UNIVERS PONTCHAILLOU",
+      "cj": 7364,
+      "eff": "53",
+      "sigle": "CHU"
+    },
+    "263700189": {
+      "nom": "CENTRE HOSPITALIER REGIONAL UNIVERSITAIRE DE TOURS",
+      "cj": 7364,
+      "eff": "53",
+      "sigle": "CHRU TOURS"
+    },
+    "263800302": {
+      "nom": "CENTRE HOSPITALIER UNIVERSITAIRE GRENOBLE ALPES",
+      "cj": 7364,
+      "eff": "53",
+      "sigle": null
+    },
+    "263901985": {
+      "nom": "CENTRE COMMUNAL D ACTION SOCIALE",
+      "cj": 7361,
+      "eff": "12",
+      "sigle": "CCAS"
+    },
+    "264004284": {
+      "nom": "CENTRE HOSPITALIER INTERCOMMUNAL DE MONT DE MARSAN ET DU PAYS DES SOURCES",
+      "cj": 7364,
+      "eff": "51",
+      "sigle": null
+    },
+    "264200304": {
+      "nom": "CENTRE HOSPITALIER UNIVERSITAIRE",
+      "cj": 7364,
+      "eff": "52",
+      "sigle": "CHU"
+    },
+    "264400136": {
+      "nom": "CHU NANTES",
+      "cj": 7364,
+      "eff": "53",
+      "sigle": "CHU"
+    },
+    "264500091": {
+      "nom": "CENTRE HOSPITALIER UNIVERSITAIRE D ORLEANS",
+      "cj": 7364,
+      "eff": "52",
+      "sigle": "CHUO"
+    },
+    "264900036": {
+      "nom": "CENTRE HOSPITALIER UNIVERSITAIRE D'ANGERS",
+      "cj": 7364,
+      "eff": "52",
+      "sigle": null
+    },
+    "265100057": {
+      "nom": "CENTRE HOSPITALIER UNIVERSITAIRE REIMS",
+      "cj": 7364,
+      "eff": "52",
+      "sigle": "CHU"
+    },
+    "265613372": {
+      "nom": "CENTRE HOSPITALIER BRETAGNE ATLANTIQUE",
+      "cj": 7364,
+      "eff": "51",
+      "sigle": null
+    },
+    "265906719": {
+      "nom": "CENTRE HOSPITALIER UNIVERSITAIRE DE LILLE",
+      "cj": 7364,
+      "eff": "53",
+      "sigle": "CHU"
+    },
+    "265906735": {
+      "nom": "CENTRE HOSPITALIER DE VALENCIENNES",
+      "cj": 7364,
+      "eff": "52",
+      "sigle": null
+    },
+    "266006972": {
+      "nom": "CENTRE HOSPITALIER GENERAL",
+      "cj": 7364,
+      "eff": "51",
+      "sigle": null
+    },
+    "266209253": {
+      "nom": "CENTRE HOSPITALIER D'ARRAS",
+      "cj": 7364,
+      "eff": "51",
+      "sigle": null
+    },
+    "266209329": {
+      "nom": "CENTRE HOSPITALIER DOCTEUR SCHAFFNER DE LENS",
+      "cj": 7364,
+      "eff": "51",
+      "sigle": null
+    },
+    "266307461": {
+      "nom": "CENTRE HOSPITALIER UNIVERSITAIRE",
+      "cj": 7364,
+      "eff": "52",
+      "sigle": "CHU"
+    },
+    "266405679": {
+      "nom": "CENTRE HOSPITALIER DE LA COTE BASQUE",
+      "cj": 7364,
+      "eff": "51",
+      "sigle": null
+    },
+    "266500180": {
+      "nom": "CENTRE HOSPITALIER TARBES-LOURDES",
+      "cj": 7364,
+      "eff": "51",
+      "sigle": null
+    },
+    "266700020": {
+      "nom": "MAISON DE RETRAITE STOLTZ-GRIMM",
+      "cj": 7366,
+      "eff": "21",
+      "sigle": null
+    },
+    "266700574": {
+      "nom": "LES HOPITAUX UNIVERSITAIRES DE STRASBOURG",
+      "cj": 7364,
+      "eff": "53",
+      "sigle": "HUS"
+    },
+    "266800903": {
+      "nom": "CENTRE HOSPITALIER DE COLMAR",
+      "cj": 7364,
+      "eff": "51",
+      "sigle": null
+    },
+    "266900273": {
+      "nom": "HOSPICES CIVILS DE LYON",
+      "cj": 7364,
+      "eff": "53",
+      "sigle": null
+    },
+    "267100287": {
+      "nom": "CENTRE HOSPITALIER LES CHANAUX",
+      "cj": 7364,
+      "eff": "51",
+      "sigle": null
+    },
+    "267200160": {
+      "nom": "HOPITAL LE MANS",
+      "cj": 7364,
+      "eff": "52",
+      "sigle": null
+    },
+    "267400026": {
+      "nom": "CENTRE HOSPITALIER ANNECY GENEVOIS",
+      "cj": 7364,
+      "eff": "52",
+      "sigle": "CHANGE"
+    },
+    "267500452": {
+      "nom": "ASSISTANCE PUBLIQUE HOPITAUX DE PARIS",
+      "cj": 7364,
+      "eff": "53",
+      "sigle": "AP-HP"
+    },
+    "267601680": {
+      "nom": "CENTRE HOSPITALIER UNIVERSITAIRE ROUEN",
+      "cj": 7364,
+      "eff": "53",
+      "sigle": null
+    },
+    "267601714": {
+      "nom": "GROUPE HOSPITALIER DU HAVRE",
+      "cj": 7364,
+      "eff": "52",
+      "sigle": "GHH"
+    },
+    "267900017": {
+      "nom": "CENTRE HOSPITALIER DE NIORT",
+      "cj": 7364,
+      "eff": "51",
+      "sigle": null
+    },
+    "268400165": {
+      "nom": "CENTRE HOSPITALIER D AVIGNON",
+      "cj": 7364,
+      "eff": "51",
+      "sigle": null
+    },
+    "268502424": {
+      "nom": "CHD LA ROCHE SUR YON LUCON MONTAIGU",
+      "cj": 7364,
+      "eff": "52",
+      "sigle": null
+    },
+    "268708518": {
+      "nom": "CENTRE HOSPITALIER ET UNIVERSITAIRE DE LIMOGES",
+      "cj": 7364,
+      "eff": "52",
+      "sigle": "CHU"
+    },
+    "269001293": {
+      "nom": "HOPITAL NORD FRANCHE COMTE",
+      "cj": 7364,
+      "eff": "51",
+      "sigle": null
+    },
+    "269301016": {
+      "nom": "CENTRE HOSPITALIER GENERAL DE ST DENIS",
+      "cj": 7364,
+      "eff": "51",
+      "sigle": null
+    },
+    "269500153": {
+      "nom": "HOPITAL NOVO",
+      "cj": 7364,
+      "eff": "52",
+      "sigle": null
+    },
+    "269733028": {
+      "nom": "CENTRE HOSPITALIER DE CAYENNE",
+      "cj": 7364,
+      "eff": "51",
+      "sigle": null
+    },
+    "270300023": {
+      "nom": "ALLIER HABITAT ",
+      "cj": 4140,
+      "eff": "21",
+      "sigle": null
+    },
+    "270300049": {
+      "nom": "MONTLUCON HABITAT OPH",
+      "cj": 4140,
+      "eff": "21",
+      "sigle": "OPH"
+    },
+    "271100034": {
+      "nom": "OFFICE PUBLIC DE L HABITAT DE L AUDE",
+      "cj": 4140,
+      "eff": "22",
+      "sigle": "OPH"
+    },
+    "271400020": {
+      "nom": "CAEN LA MER HABITAT",
+      "cj": 4140,
+      "eff": "31",
+      "sigle": "OPH"
+    },
+    "271600017": {
+      "nom": "OFFICE PUBLIC DE L HABITAT DE LA CHARENTE",
+      "cj": 4140,
+      "eff": "22",
+      "sigle": null
+    },
+    "271700023": {
+      "nom": "OFFICE PUBLIC HABITAT COM AGGLO LA ROCHELLE",
+      "cj": 4140,
+      "eff": "22",
+      "sigle": "OPH"
+    },
+    "271800013": {
+      "nom": "OFFICE PUBLIC HABITAT DU CHER",
+      "cj": 4140,
+      "eff": "22",
+      "sigle": "OPH"
+    },
+    "271927212": {
+      "nom": "OFFICE PUBLIC DE L HABITAT",
+      "cj": 4140,
+      "eff": "21",
+      "sigle": "OPH"
+    },
+    "272100017": {
+      "nom": "OFFICE PUBLIC DE L HABITAT DE LA COTE D OR",
+      "cj": 4140,
+      "eff": "31",
+      "sigle": "OPH"
+    },
+    "272200015": {
+      "nom": "OFFICE PUBLIC DE L'HABITAT TERRES D'ARMOR HABITAT",
+      "cj": 4140,
+      "eff": "32",
+      "sigle": "T A H"
+    },
+    "272500018": {
+      "nom": "OFFICE PUBLIC DE L'HABITAT DU DEPARTEMENT DU DOUBS",
+      "cj": 4140,
+      "eff": "22",
+      "sigle": "HABITAT 25"
+    },
+    "273100024": {
+      "nom": "OFFICE PUBLIC DE L HABITAT DE HAUTE GARONNE",
+      "cj": 4140,
+      "eff": "21",
+      "sigle": "OPH"
+    },
+    "273400010": {
+      "nom": "OFFICE PUBLIC DE L HABITAT HERAULT LOGEMENT",
+      "cj": 4140,
+      "eff": "31",
+      "sigle": "OPH"
+    },
+    "273400036": {
+      "nom": "SETE THAU HABITAT OFFICE PUBLIC DE L'HABITAT",
+      "cj": 4140,
+      "eff": "21",
+      "sigle": "OPH DE SETE"
+    },
+    "274000017": {
+      "nom": "OFFICE PUBLIC DE L HABITAT DU DEPARTEMENT DES LANDES",
+      "cj": 4140,
+      "eff": "22",
+      "sigle": "XL HABITAT"
+    },
+    "274400027": {
+      "nom": "NANTES METROPOLE HABITAT-OFFICE PUBLIC DE L'HABITAT DE LA METROPOLE NANTAISE",
+      "cj": 4140,
+      "eff": "32",
+      "sigle": "NMH"
+    },
+    "274900026": {
+      "nom": "OFFICE PUBLIC DE L'HABITAT SAUMUR HABITAT",
+      "cj": 4140,
+      "eff": "21",
+      "sigle": "OPH"
+    },
+    "274900034": {
+      "nom": "MELDOMYS",
+      "cj": 4140,
+      "eff": "31",
+      "sigle": null
+    },
+    "275000024": {
+      "nom": "MANCHE HABITAT",
+      "cj": 4140,
+      "eff": "03",
+      "sigle": "OPH"
+    },
+    "275300010": {
+      "nom": "OFFICE PUBLIC DE L HABITAT DU DEPARTEMENT DE LA MAYENNE",
+      "cj": 4140,
+      "eff": "22",
+      "sigle": "OPH"
+    },
+    "275600047": {
+      "nom": "OFFICE PUBLIC DE L'HABITAT DU MORBIHAN",
+      "cj": 4140,
+      "eff": "41",
+      "sigle": null
+    },
+    "275800019": {
+      "nom": "NIEVRE HABITAT OPH",
+      "cj": 4140,
+      "eff": "22",
+      "sigle": null
+    },
+    "277200036": {
+      "nom": "OPH DE LA COMMUNAUTE URBAINE DU MANS",
+      "cj": 4140,
+      "eff": "32",
+      "sigle": "OPH"
+    },
+    "278100011": {
+      "nom": "OFFICE PUBLIC DE L HABITAT DU TARN",
+      "cj": 4140,
+      "eff": "31",
+      "sigle": "OPH"
+    },
+    "278200019": {
+      "nom": "TARN ET GARONNE HABITAT",
+      "cj": 4140,
+      "eff": "22",
+      "sigle": "TGH"
+    },
+    "278300017": {
+      "nom": "TOULON HABITAT MEDITERRANEE",
+      "cj": 4140,
+      "eff": "32",
+      "sigle": null
+    },
+    "278500012": {
+      "nom": "OFFICE PUBLIC DE L HABITAT DE VENDEE",
+      "cj": 4140,
+      "eff": "32",
+      "sigle": "OPH"
+    },
+    "278708508": {
+      "nom": "OFFICE PUBLIC DE L HABITAT 87",
+      "cj": 4140,
+      "eff": "22",
+      "sigle": "OPH 87"
+    },
+    "278708516": {
+      "nom": "OFFICE PUBLIC DE L'HABITAT DE LIMOGES METROPOLE",
+      "cj": 4140,
+      "eff": "32",
+      "sigle": "OPHLM"
+    },
+    "278900014": {
+      "nom": "OFFICE AUXERROIS DE L'HABITAT - OPH DE LA COMMUNAUTE DE L'AUXERROIS",
+      "cj": 4140,
+      "eff": "22",
+      "sigle": "O.A.H."
+    },
+    "279000038": {
+      "nom": "TERRITOIRE HABITAT - OPH DU TERRITOIRE DE BELFORT",
+      "cj": 4140,
+      "eff": "31",
+      "sigle": "OPH"
+    },
+    "279200224": {
+      "nom": "HAUTS-DE-SEINE HABITAT - OPH",
+      "cj": 4140,
+      "eff": "31",
+      "sigle": "OPDH92"
+    },
+    "280600511": {
+      "nom": "SCE DEPARTEMENTAL INCENDIE ET SECOURS",
+      "cj": 7372,
+      "eff": "42",
+      "sigle": "SDIS"
+    },
+    "281100016": {
+      "nom": "SCE DEPARTEMENTAL INCENDIE ET SECOURS",
+      "cj": 7372,
+      "eff": "32",
+      "sigle": "SDIS"
+    },
+    "281700252": {
+      "nom": "SCE DEPARTEMENTAL INCENDIE ET SECOURS",
+      "cj": 7372,
+      "eff": "41",
+      "sigle": "SDIS"
+    },
+    "282201094": {
+      "nom": "SCE DEPARTEMENTAL INCENDIE ET SECOURS",
+      "cj": 7372,
+      "eff": "32",
+      "sigle": "SDIS"
+    },
+    "283000016": {
+      "nom": "SCE DEPARTEMENTAL INCENDIE ET SECOURS",
+      "cj": 7372,
+      "eff": "41",
+      "sigle": "SDIS"
+    },
+    "283300028": {
+      "nom": "SCE DEPARTEMENTAL INCENDIE ET SECOURS",
+      "cj": 7372,
+      "eff": "51",
+      "sigle": "SDIS"
+    },
+    "283400497": {
+      "nom": "SCE DEPARTEMENTAL INCENDIE ET SECOURS",
+      "cj": 7372,
+      "eff": "42",
+      "sigle": "SDIS"
+    },
+    "283503555": {
+      "nom": "SCE DEPARTEMENTAL INCENDIE ET SECOURS",
+      "cj": 7372,
+      "eff": "41",
+      "sigle": "SDIS"
+    },
+    "283700110": {
+      "nom": "SCE DEPARTEMENTAL INCENDIE ET SECOURS",
+      "cj": 7372,
+      "eff": "32",
+      "sigle": "SDIS"
+    },
+    "283812006": {
+      "nom": "SCE DEPARTEMENTAL INCENDIE ET SECOURS",
+      "cj": 7372,
+      "eff": "42",
+      "sigle": "SDIS"
+    },
+    "284767415": {
+      "nom": "SCE DEPARTEMENTAL INCENDIE ET SECOURS",
+      "cj": 7372,
+      "eff": "32",
+      "sigle": "SDIS"
+    },
+    "285900015": {
+      "nom": "SCE DEPARTEMENTAL INCENDIE ET SECOURS",
+      "cj": 7372,
+      "eff": "51",
+      "sigle": "SDIS"
+    },
+    "286300017": {
+      "nom": "SCE DEPARTEMENTAL INCENDIE ET SECOURS",
+      "cj": 7372,
+      "eff": "41",
+      "sigle": "SDIS"
+    },
+    "286700174": {
+      "nom": "SERVICE D'INCENDIE ET DE SECOURS DU BAS-RHIN",
+      "cj": 7372,
+      "eff": "41",
+      "sigle": "SIS"
+    },
+    "287312003": {
+      "nom": "SCE DEPARTEMENTAL INCENDIE ET SECOURS",
+      "cj": 7372,
+      "eff": "41",
+      "sigle": "SDIS"
+    },
+    "287410203": {
+      "nom": "SCE DEPARTEMENTAL INCENDIE ET SECOURS",
+      "cj": 7372,
+      "eff": "41",
+      "sigle": "SDIS"
+    },
+    "287500052": {
+      "nom": "AGENCE DES ESPACES VERTS DE LA REGION ILE-DE-FRANCE - ILE-DE-FRANCE NATURE",
+      "cj": 7379,
+      "eff": "22",
+      "sigle": null
+    },
+    "287708317": {
+      "nom": "SCE DEPARTEMENTAL INCENDIE ET SECOURS",
+      "cj": 7372,
+      "eff": "42",
+      "sigle": "SDIS"
+    },
+    "288300403": {
+      "nom": "SERVICE DEPARTEMENTAL D'INCENDIE ET DE SECOURS VAR",
+      "cj": 7372,
+      "eff": "42",
+      "sigle": "SDIS"
+    },
+    "288600224": {
+      "nom": "SCE DEPARTEMENTAL INCENDIE ET SECOURS",
+      "cj": 7372,
+      "eff": "32",
+      "sigle": "SDIS"
+    },
+    "289710014": {
+      "nom": "SCE DEPARTEMENTAL INCENDIE ET SECOURS",
+      "cj": 7372,
+      "eff": "32",
+      "sigle": "SDIS"
+    },
+    "289730020": {
+      "nom": "SCE DEPARTEMENTAL INCENDIE ET SECOURS",
+      "cj": 7372,
+      "eff": "32",
+      "sigle": "SDIS"
+    },
+    "300571049": {
+      "nom": "PETIT FORESTIER LOCATION",
+      "cj": 5710,
+      "eff": "42",
+      "sigle": null
+    },
+    "300573714": {
+      "nom": "TERUMO FRANCE SAS",
+      "cj": 5710,
+      "eff": "22",
+      "sigle": null
+    },
+    "313211864": {
+      "nom": "CAZAL",
+      "cj": 5710,
+      "eff": "32",
+      "sigle": null
+    },
+    "324958198": {
+      "nom": "TOTALENERGIES PROXI SUD OUEST",
+      "cj": 5710,
+      "eff": "32",
+      "sigle": "T-PSO"
+    },
+    "325158038": {
+      "nom": "LABORATOIRES PAUL HARTMANN",
+      "cj": 5499,
+      "eff": "01",
+      "sigle": null
+    },
+    "325204725": {
+      "nom": "DOMINIQUE DUTSCHER S.A",
+      "cj": 5710,
+      "eff": "32",
+      "sigle": null
+    },
+    "325241750": {
+      "nom": "VYGON",
+      "cj": 5710,
+      "eff": "32",
+      "sigle": null
+    },
+    "333050284": {
+      "nom": "PAPREC FRANCE",
+      "cj": 5710,
+      "eff": "41",
+      "sigle": null
+    },
+    "342119724": {
+      "nom": "L'OFFICE PUBLIC DE L'HABITAT DE LOIRE ATLANTIQUE",
+      "cj": 4140,
+      "eff": "22",
+      "sigle": "OPH"
+    },
+    "342143955": {
+      "nom": "LOGEMLOIRET",
+      "cj": 4140,
+      "eff": "31",
+      "sigle": "O.P.H."
+    },
+    "342174018": {
+      "nom": "GEOFIT",
+      "cj": 5785,
+      "eff": "41",
+      "sigle": "FIT"
+    },
+    "342938107": {
+      "nom": "TRENOIS DECAMPS",
+      "cj": 5710,
+      "eff": "41",
+      "sigle": null
+    },
+    "343059564": {
+      "nom": "SOCIETE FRANCAISE DU RADIOTELEPHONE - S.F.R",
+      "cj": 5599,
+      "eff": "52",
+      "sigle": null
+    },
+    "356000000": {
+      "nom": "LA POSTE",
+      "cj": 5510,
+      "eff": "53",
+      "sigle": null
+    },
+    "367500899": {
+      "nom": "LOGEO SEINE",
+      "cj": 5646,
+      "eff": "32",
+      "sigle": null
+    },
+    "370500142": {
+      "nom": "DIDACTIC",
+      "cj": 5710,
+      "eff": "21",
+      "sigle": null
+    },
+    "390427979": {
+      "nom": "MULHOUSE ALSACE AGGLOMERATION-HABITAT (M2A HABITAT)",
+      "cj": 4140,
+      "eff": "31",
+      "sigle": "OPH"
+    },
+    "390471985": {
+      "nom": "HENRY SCHEIN FRANCE SCA",
+      "cj": 5308,
+      "eff": "41",
+      "sigle": null
+    },
+    "391484862": {
+      "nom": "B.R.L.INGENIERIE",
+      "cj": 5599,
+      "eff": "31",
+      "sigle": "BRLI"
+    },
+    "398907311": {
+      "nom": "SERVICE ASSISTANCE MAINTENANCE LOCATION",
+      "cj": 5710,
+      "eff": "31",
+      "sigle": "SAML"
+    },
+    "399227636": {
+      "nom": "COOPERATION PHARMACEUTIQUE FRANCAISE",
+      "cj": 5710,
+      "eff": "41",
+      "sigle": null
+    },
+    "399295385": {
+      "nom": "VIATRIS SANTE",
+      "cj": 5710,
+      "eff": "41",
+      "sigle": null
+    },
+    "399506641": {
+      "nom": "ATALIAN PROPRETE",
+      "cj": 5710,
+      "eff": "53",
+      "sigle": null
+    },
+    "399728906": {
+      "nom": "MERIT MEDICAL FRANCE",
+      "cj": 5710,
+      "eff": "12",
+      "sigle": null
+    },
+    "399898345": {
+      "nom": "GRANDLYON HABITAT - OFFICE PUBLIC DE L'HABITAT",
+      "cj": 4140,
+      "eff": "41",
+      "sigle": "OPH"
+    },
+    "400121463": {
+      "nom": "TOULOUSE METROPOLE HABITAT",
+      "cj": 4140,
+      "eff": "32",
+      "sigle": "HABITAT TOULOUSE"
+    },
+    "423119395": {
+      "nom": "OFFICE PUBLIC HABITAT AISNE",
+      "cj": 4140,
+      "eff": "31",
+      "sigle": "OPAL"
+    },
+    "440909562": {
+      "nom": "ATEXO",
+      "cj": 5710,
+      "eff": "21",
+      "sigle": null
+    },
+    "452200751": {
+      "nom": "OPH RENNES METROPOLE ARCHIPEL HABITAT",
+      "cj": 4140,
+      "eff": "32",
+      "sigle": null
+    },
+    "453335069": {
+      "nom": "REGIE METROPOLITAINE D'EXPLOITATION DE PARCS DE STATIONNEMENT",
+      "cj": 4150,
+      "eff": "22",
+      "sigle": "R.M.E.P.S"
+    },
+    "494468390": {
+      "nom": "L'OFFICE 64 DE L'HABITAT",
+      "cj": 4140,
+      "eff": "31",
+      "sigle": "OPH"
+    },
+    "525920310": {
+      "nom": "SOCIETE ANONYME D HABITATION A LOYER MODERE DU DEPARTEMENT DE L OISE",
+      "cj": 5599,
+      "eff": "22",
+      "sigle": null
+    },
+    "542085907": {
+      "nom": "ECONOMAT DES ARMEES",
+      "cj": 4110,
+      "eff": "41",
+      "sigle": null
+    },
+    "545850281": {
+      "nom": "VENDEE LOGEMENT ESH",
+      "cj": 5546,
+      "eff": "21",
+      "sigle": null
+    },
+    "548800382": {
+      "nom": "SOCIETE IMMOBILIERE GRAND HAINAUT",
+      "cj": 5599,
+      "eff": "32",
+      "sigle": "SIGH"
+    },
+    "550200661": {
+      "nom": "BRL",
+      "cj": 5599,
+      "eff": "21",
+      "sigle": "BRL"
+    },
+    "550802771": {
+      "nom": "PATRIMOINE LANGUEDOCIENNE SOCIETE ANONYME D'HABITATIONS A LOYER MODERE",
+      "cj": 5599,
+      "eff": "22",
+      "sigle": null
+    },
+    "551850159": {
+      "nom": "MARCOU HABITAT, SOCIETE ANONYME COOPERATIVE D'INTERET COLLECTIF D'HABITATIONS A LOYER MODERE, SOCIETE A CAPITAL VARIABLE",
+      "cj": 5560,
+      "eff": "21",
+      "sigle": null
+    },
+    "552001406": {
+      "nom": "SOC IMMOBILIERE DES CHEMINS DE FER FRANC",
+      "cj": 5599,
+      "eff": "32",
+      "sigle": "SICF"
+    },
+    "552046484": {
+      "nom": "CDC HABITAT SOCIAL SOCIETE ANONYME D'HABITATIONS A LOYER MODERE",
+      "cj": 5699,
+      "eff": "51",
+      "sigle": null
+    },
+    "568500680": {
+      "nom": "COMPAGNIE DES TRANSPORTS STRASBOURGEOIS",
+      "cj": 5599,
+      "eff": "42",
+      "sigle": "CTS"
+    },
+    "778596502": {
+      "nom": "OPAC SAONE ET LOIRE OFFICE PUBLIC HABITAT",
+      "cj": 4120,
+      "eff": "41",
+      "sigle": "OPAC"
+    },
+    "778770198": {
+      "nom": "SOC COOP HABITATION LOYER MODERE",
+      "cj": 5460,
+      "eff": "21",
+      "sigle": null
+    },
+    "779186394": {
+      "nom": "OFFICE PUBLIC DE L'HABITAT ET DE L'IMMOBILIER SOCIAL",
+      "cj": 4140,
+      "eff": "32",
+      "sigle": "OPHIS"
+    },
+    "779859297": {
+      "nom": "DEUX FLEUVES RHONE HABITAT -OFFICE PUBLIC DE L'HABITAT DU RHONE",
+      "cj": 4140,
+      "eff": "32",
+      "sigle": "RHONE HABITAT"
+    },
+    "779987486": {
+      "nom": "UEM",
+      "cj": 5515,
+      "eff": "32",
+      "sigle": null
+    },
+    "830636858": {
+      "nom": "GIE ILE DE FRANCE",
+      "cj": 6220,
+      "eff": "NN",
+      "sigle": null
+    },
+    "890385792": {
+      "nom": "HABITAT ET METROPOLE",
+      "cj": 4140,
+      "eff": "32",
+      "sigle": null
+    },
+    "922557699": {
+      "nom": "HABITAT 77",
+      "cj": 5515,
+      "eff": "NN",
+      "sigle": null
+    },
+    "025820143": {
+      "nom": "LEZIN FROMAFRUIT",
+      "cj": 5710,
+      "eff": "21",
+      "sigle": null
+    },
+    "045550258": {
+      "nom": "SIA HABITAT",
+      "cj": 5599,
+      "eff": "41",
+      "sigle": "SIA"
+    },
+    "056501711": {
+      "nom": "BECTON DICKINSON FRANCE",
+      "cj": 5710,
+      "eff": "51",
+      "sigle": null
+    },
+    "056800659": {
+      "nom": "SNEF",
+      "cj": 5599,
+      "eff": "51",
+      "sigle": null
+    },
+    "057201139": {
+      "nom": "PODELIHA - ENTREPRISE SOCIALE POUR L'HABITAT - SOCIETE ANONYME D'HABITATIONS A LOYER MODERE",
+      "cj": 5546,
+      "eff": "32",
+      "sigle": null
+    },
+    "057506206": {
+      "nom": "SOCIETE D'HABITATIONS DES ALPES SA HLM",
+      "cj": 5546,
+      "eff": "31",
+      "sigle": null
+    },
+    "057813131": {
+      "nom": "SOCIETE DU CANAL DE PROVENCE ET D'AMENAGEMENT DE LA REGION PROVENCALE",
+      "cj": 5515,
+      "eff": "41",
+      "sigle": "SCP"
+    },
+    "058201526": {
+      "nom": "ALTER CITES",
+      "cj": 5515,
+      "eff": "11",
+      "sigle": null
+    },
+    "058201534": {
+      "nom": "LOGEMENT ET GESTION IMMOBILIERE POUR LA REGION DE L OUEST",
+      "cj": 5599,
+      "eff": "21",
+      "sigle": "LOGI-OUEST"
+    },
+    "058502329": {
+      "nom": "SOC DAUPHINOISE POUR L HABITAT",
+      "cj": 5599,
+      "eff": "32",
+      "sigle": "SDH"
+    },
+    "058811670": {
+      "nom": "ERILIA",
+      "cj": 5599,
+      "eff": "42",
+      "sigle": null
+    },
+    "060502291": {
+      "nom": "COMPAGNIE DE CHAUFFAGE INTERCOMMUNALE DE L'AGGLOMERATION GRENOBLOISE CC",
+      "cj": 5515,
+      "eff": "31",
+      "sigle": "CC"
+    },
+    "309065043": {
+      "nom": "UNIFORMATION",
+      "cj": 9220,
+      "eff": "32",
+      "sigle": null
+    },
+    "309304616": {
+      "nom": "REXEL FRANCE",
+      "cj": 5710,
+      "eff": "51",
+      "sigle": null
+    },
+    "310269378": {
+      "nom": "SPORTS ET LOISIRS",
+      "cj": 5710,
+      "eff": "22",
+      "sigle": null
+    },
+    "321502049": {
+      "nom": "VERSPIEREN",
+      "cj": 5599,
+      "eff": "42",
+      "sigle": null
+    },
+    "321561011": {
+      "nom": "CARRERE",
+      "cj": 5710,
+      "eff": "21",
+      "sigle": null
+    },
+    "321643322": {
+      "nom": "KOMPAN",
+      "cj": 5710,
+      "eff": "21",
+      "sigle": null
+    },
+    "321819112": {
+      "nom": "ESE FRANCE",
+      "cj": 5710,
+      "eff": "32",
+      "sigle": null
+    },
+    "322213679": {
+      "nom": "NOREMAT",
+      "cj": 5710,
+      "eff": "32",
+      "sigle": null
+    },
+    "322640863": {
+      "nom": "GROUPE LOISELEUR HAUTS DE FRANCE GRAND PARIS",
+      "cj": 5599,
+      "eff": "22",
+      "sigle": null
+    },
+    "328581822": {
+      "nom": "MANERGY",
+      "cj": 5710,
+      "eff": "32",
+      "sigle": "MANERGY"
+    },
+    "329120463": {
+      "nom": "COOK FRANCE",
+      "cj": 5499,
+      "eff": "21",
+      "sigle": null
+    },
+    "329263164": {
+      "nom": "PARCS ET SPORTS",
+      "cj": 5558,
+      "eff": "22",
+      "sigle": null
+    },
+    "329338883": {
+      "nom": "COLAS FRANCE",
+      "cj": 5710,
+      "eff": "53",
+      "sigle": null
+    },
+    "339963886": {
+      "nom": "TOUTENVERT",
+      "cj": 5710,
+      "eff": "21",
+      "sigle": null
+    },
+    "340393065": {
+      "nom": "PLUXEE FRANCE",
+      "cj": 5599,
+      "eff": "32",
+      "sigle": null
+    },
+    "340546993": {
+      "nom": "NEXPUBLICA FRANCE",
+      "cj": 5710,
+      "eff": "41",
+      "sigle": null
+    },
+    "340561257": {
+      "nom": "EURO DIFFUSION MEDICALE",
+      "cj": 5710,
+      "eff": "21",
+      "sigle": "EDM"
+    },
+    "350662862": {
+      "nom": "CITEMETRIE",
+      "cj": 5710,
+      "eff": "32",
+      "sigle": null
+    },
+    "350888996": {
+      "nom": "ORONA SUD-OUEST",
+      "cj": 5710,
+      "eff": "22",
+      "sigle": null
+    },
+    "351243076": {
+      "nom": "TOURS METROPOLE HABITAT (OPH)",
+      "cj": 4140,
+      "eff": "32",
+      "sigle": null
+    },
+    "351401500": {
+      "nom": "HABITAT 08 - OFFICE PUBLIC DE L'HABITAT DES ARDENNES",
+      "cj": 4140,
+      "eff": "32",
+      "sigle": "OPH"
+    },
+    "351421300": {
+      "nom": "ARPEGE",
+      "cj": 5710,
+      "eff": "32",
+      "sigle": null
+    },
+    "351592233": {
+      "nom": "HALBOUT S.A.",
+      "cj": 5710,
+      "eff": "21",
+      "sigle": null
+    },
+    "351808977": {
+      "nom": "ACM HABITAT (OFFICE PUBLIC DE L'HABITAT DE MONTPELLIER MEDITERRANEE METROPOLE)",
+      "cj": 4140,
+      "eff": "32",
+      "sigle": "ACM HABITAT"
+    },
+    "380484766": {
+      "nom": "ROCHE DIAGNOSTICS FRANCE",
+      "cj": 5710,
+      "eff": "41",
+      "sigle": null
+    },
+    "381016468": {
+      "nom": "OFFICE PUBLIC DE L'HABITAT DES HAUTES-PYRENEES",
+      "cj": 4140,
+      "eff": "22",
+      "sigle": "OPH 65"
+    },
+    "392139317": {
+      "nom": "MOSELIS OPH MOSELLE",
+      "cj": 4140,
+      "eff": "31",
+      "sigle": "MOSELIS"
+    },
+    "392527404": {
+      "nom": "EUROMASTER FRANCE",
+      "cj": 5710,
+      "eff": "51",
+      "sigle": null
+    },
+    "392631248": {
+      "nom": "LINDE FRANCE",
+      "cj": 5599,
+      "eff": "41",
+      "sigle": null
+    },
+    "392889804": {
+      "nom": "SEGARP",
+      "cj": 5710,
+      "eff": "11",
+      "sigle": null
+    },
+    "403040850": {
+      "nom": "SARTHE HABITAT",
+      "cj": 4140,
+      "eff": "32",
+      "sigle": null
+    },
+    "403202179": {
+      "nom": "CONSERVATOIRE D ESPACES NATURELS DES HAUTS DE FRANCE",
+      "cj": 9220,
+      "eff": "22",
+      "sigle": "CEN HDF"
+    },
+    "403891997": {
+      "nom": "OPH DE LA HAUTE-MARNE",
+      "cj": 4140,
+      "eff": "21",
+      "sigle": "HAMARIS"
+    },
+    "404132292": {
+      "nom": "ETAB PUBLIC AMENAGEMENT EUROMEDITERRANEE",
+      "cj": 4110,
+      "eff": "21",
+      "sigle": "EPAEM"
+    },
+    "428822852": {
+      "nom": "ETABLISSEMENT FRANCAIS DU SANG",
+      "cj": 7389,
+      "eff": "52",
+      "sigle": "EFS"
+    },
+    "442128369": {
+      "nom": "OFFICE PUBLIC DE L HABITAT  SILENE",
+      "cj": 4140,
+      "eff": "31",
+      "sigle": "OPH SILENE"
+    },
+    "482414216": {
+      "nom": "LE VOYAGE A NANTES",
+      "cj": 5599,
+      "eff": "32",
+      "sigle": null
+    },
+    "495176158": {
+      "nom": "OFFICE PUBLIC DE L'HABITAT DE L'ORNE",
+      "cj": 4140,
+      "eff": "22",
+      "sigle": null
+    },
+    "497714071": {
+      "nom": "ETABLISSEMENT PUBLIC D'AMENAGEMENT DE ST ETIENNE",
+      "cj": 4140,
+      "eff": "12",
+      "sigle": "EPASE"
+    },
+    "528848153": {
+      "nom": "ALTER PUBLIC",
+      "cj": 5599,
+      "eff": "12",
+      "sigle": null
+    },
+    "684801293": {
+      "nom": "TOURAINE LOGEMENT E.S.H.",
+      "cj": 5599,
+      "eff": "22",
+      "sigle": null
+    },
+    "690802053": {
+      "nom": "PROMOLOGIS-SA D HABITATION LOYER MODERE",
+      "cj": 5599,
+      "eff": "32",
+      "sigle": null
+    },
+    "692041585": {
+      "nom": "ETABLISSEMENT PUBLIC DE LA REUNION DES MUSEES NATIONAUX ET DU GRAND PALAIS DES CHAMPS-ELYSEES",
+      "cj": 4110,
+      "eff": "42",
+      "sigle": "RMN"
+    },
+    "735520033": {
+      "nom": "NOV'HABITAT",
+      "cj": 5546,
+      "eff": "22",
+      "sigle": "RIC"
+    },
+    "780503918": {
+      "nom": "OFFICE PUBLIC DE L 'HABITAT - OPAC DE L'OISE",
+      "cj": 4140,
+      "eff": "41",
+      "sigle": "OPH - OPAC DE L'OISE"
+    },
+    "780705703": {
+      "nom": "INOLYA",
+      "cj": 4140,
+      "eff": "32",
+      "sigle": null
+    },
+    "781107446": {
+      "nom": "OFFICE PUBLIC DE L HABITAT DU DEPARTEMENT DE SEINE-MARITIME",
+      "cj": 4140,
+      "eff": "41",
+      "sigle": "OPH 76"
+    },
+    "781598248": {
+      "nom": "VAL TOURAINE HABITAT",
+      "cj": 4140,
+      "eff": "32",
+      "sigle": "OPH"
+    },
+    "824228142": {
+      "nom": "AGENCE NATIONALE POUR LA FORMATION PROFESSIONNELLE DES ADULTES",
+      "cj": 4120,
+      "eff": "52",
+      "sigle": "AFPA"
+    },
+    "824541148": {
+      "nom": "ACTION LOGEMENT SERVICES",
+      "cj": 5710,
+      "eff": "51",
+      "sigle": null
+    },
+    "892141086": {
+      "nom": "ESTORIA, SOCIETE DE COORDINATION",
+      "cj": 5610,
+      "eff": "01",
+      "sigle": null
+    },
+    "892410689": {
+      "nom": "ORELIA - OPERATEUR DE REHABILITATION ET D'EDIFICATION DE LOGEMENTS ET DE SOLUTIONS IMMOBILIERES POUR L'AGGLOMERATION MON",
+      "cj": 5515,
+      "eff": "12",
+      "sigle": null
+    },
+    "892452731": {
+      "nom": "LES RESIDENCES DE L'ORLEANAIS",
+      "cj": 5599,
+      "eff": "22",
+      "sigle": null
+    },
+    "924435951": {
+      "nom": "CENTRALE D'ACHAT DU NUMERIQUE ET DES TELECOMS",
+      "cj": 9220,
+      "eff": "02",
+      "sigle": "CANUT"
+    },
+    "305800997": {
+      "nom": "DYNEFF S.A.S.",
+      "cj": 5710,
+      "eff": "32",
+      "sigle": null
+    },
+    "305918732": {
+      "nom": "NEOLIA",
+      "cj": 5546,
+      "eff": "32",
+      "sigle": null
+    },
+    "306664244": {
+      "nom": "CAP MONDE CONCEPT LOISIRS",
+      "cj": 5710,
+      "eff": "21",
+      "sigle": "CMCL"
+    },
+    "306896374": {
+      "nom": "ETANDEX",
+      "cj": 5710,
+      "eff": "41",
+      "sigle": null
+    },
+    "307058990": {
+      "nom": "BIOTRONIK FRANCE",
+      "cj": 5710,
+      "eff": "22",
+      "sigle": null
+    },
+    "318919065": {
+      "nom": "MAN TRUCK & BUS FRANCE",
+      "cj": 5710,
+      "eff": "41",
+      "sigle": null
+    },
+    "319543948": {
+      "nom": "NESTLE HEALTH SCIENCE FRANCE",
+      "cj": 5710,
+      "eff": "32",
+      "sigle": "NHS FRANCE"
+    },
+    "333710275": {
+      "nom": "STRYKER FRANCE SA",
+      "cj": 5710,
+      "eff": "41",
+      "sigle": null
+    },
+    "333784262": {
+      "nom": "E.S.I. FRANCE",
+      "cj": 5710,
+      "eff": "22",
+      "sigle": "ESI"
+    },
+    "334159472": {
+      "nom": "ANSAMBLE",
+      "cj": 5710,
+      "eff": "51",
+      "sigle": null
+    },
+    "334631975": {
+      "nom": "TEAM OUEST",
+      "cj": 5710,
+      "eff": "32",
+      "sigle": null
+    },
+    "334654035": {
+      "nom": "MAISONS & CITES SOCIETE ANONYME D'HLM",
+      "cj": 5546,
+      "eff": "41",
+      "sigle": "M & C"
+    },
+    "334708781": {
+      "nom": "SPORTINGSOLS",
+      "cj": 5710,
+      "eff": "21",
+      "sigle": null
+    },
+    "349338111": {
+      "nom": "OFFICE PUBLIC DE L'HABITAT DE LOIR ET CHER",
+      "cj": 4140,
+      "eff": "22",
+      "sigle": "O.P.H."
+    },
+    "349499558": {
+      "nom": "YVELIN SAS",
+      "cj": 5710,
+      "eff": "21",
+      "sigle": null
+    },
+    "350050589": {
+      "nom": "SEPUR",
+      "cj": 5710,
+      "eff": "51",
+      "sigle": null
+    },
+    "350090619": {
+      "nom": "BREST METROPOLE HABITAT",
+      "cj": 4140,
+      "eff": "32",
+      "sigle": "OPH"
+    },
+    "383197472": {
+      "nom": "MOLNLYCKE HEALTH CARE",
+      "cj": 5710,
+      "eff": "22",
+      "sigle": null
+    },
+    "383525763": {
+      "nom": "GREEN STYLE",
+      "cj": 5710,
+      "eff": "22",
+      "sigle": null
+    },
+    "383600590": {
+      "nom": "ASEPT INMED",
+      "cj": 5710,
+      "eff": "22",
+      "sigle": null
+    },
+    "383653938": {
+      "nom": "DENIS PAPIN COLLECTIVITES",
+      "cj": 5710,
+      "eff": "21",
+      "sigle": "DPC COLLECTIVITES"
+    },
+    "383706397": {
+      "nom": "FRANS BONHOMME",
+      "cj": 5710,
+      "eff": "51",
+      "sigle": null
+    },
+    "383711678": {
+      "nom": "SCHINDLER",
+      "cj": 5599,
+      "eff": "51",
+      "sigle": null
+    },
+    "383844693": {
+      "nom": "CAISSE REGIONALE D'ASSURANCES MUTUELLES AGRICOLES BRETAGNE PAYS DE LA LOIRE",
+      "cj": 8250,
+      "eff": "51",
+      "sigle": null
+    },
+    "383888187": {
+      "nom": "EUROPE SERVICE",
+      "cj": 5710,
+      "eff": "12",
+      "sigle": null
+    },
+    "401070891": {
+      "nom": "EIFFAGE ENERGIE SYSTEMES - AQUITAINE",
+      "cj": 5710,
+      "eff": "41",
+      "sigle": "EES - AQ"
+    },
+    "401376173": {
+      "nom": "EST METROPOLE HABITAT",
+      "cj": 4140,
+      "eff": "32",
+      "sigle": null
+    },
+    "434863676": {
+      "nom": "OFFICE PUBLIC DE L'HABITAT DE LA MEUSE",
+      "cj": 4140,
+      "eff": "22",
+      "sigle": "OPH DE LA MEUSE"
+    },
+    "479904732": {
+      "nom": "OFFICE PUBLIC DE L'HABITAT DU VAR",
+      "cj": 4140,
+      "eff": "32",
+      "sigle": "O.P.H. DU VAR"
+    },
+    "519013171": {
+      "nom": "BRETAGNE OUEST ACCESSION",
+      "cj": 5599,
+      "eff": "01",
+      "sigle": null
+    },
+    "582056149": {
+      "nom": "BRGM",
+      "cj": 4110,
+      "eff": "42",
+      "sigle": "BRGM"
+    },
+    "582056511": {
+      "nom": "CONCES FRANC CONST EXPL TUNNEL MONT BLANC",
+      "cj": 5515,
+      "eff": "32",
+      "sigle": "ATMB"
+    },
+    "582142816": {
+      "nom": "SEQENS SOCIETE ANONYME D'HABITATIONS A LOYER MODERE",
+      "cj": 5546,
+      "eff": "42",
+      "sigle": null
+    },
+    "585980022": {
+      "nom": "CLESENCE",
+      "cj": 5599,
+      "eff": "41",
+      "sigle": null
+    },
+    "590500567": {
+      "nom": "QUEVILLY HABITAT SOCIETE ANONYME D'HABITATION A LOYER MODERE",
+      "cj": 5546,
+      "eff": "31",
+      "sigle": null
+    },
+    "598201325": {
+      "nom": "EVOLEA",
+      "cj": 5560,
+      "eff": "22",
+      "sigle": null
+    },
+    "599200136": {
+      "nom": "SEMBREIZH",
+      "cj": 5515,
+      "eff": "21",
+      "sigle": null
+    },
+    "609200258": {
+      "nom": "SA D'HLM BSB - LES FOYERS",
+      "cj": 5546,
+      "eff": "22",
+      "sigle": "PAS DE SIGLE"
+    },
+    "612050591": {
+      "nom": "ERIGERE",
+      "cj": 5599,
+      "eff": "32",
+      "sigle": null
+    },
+    "784621435": {
+      "nom": "U C A N S S",
+      "cj": 8110,
+      "eff": "31",
+      "sigle": "UCANSS"
+    },
+    "860200310": {
+      "nom": "ASSEMBLIA",
+      "cj": 5515,
+      "eff": "22",
+      "sigle": null
+    },
+    "868801523": {
+      "nom": "HARMONIE HABITAT",
+      "cj": 5546,
+      "eff": "21",
+      "sigle": null
+    },
+    "899614804": {
+      "nom": "GRAND PORT FLUVIO-MARITIME DE L'AXE SEINE",
+      "cj": 4110,
+      "eff": "42",
+      "sigle": null
+    },
+    "900511338": {
+      "nom": "AU FIL DES DEUX FLEUVES ; SOCIETE ANONYME DE COORDINATION",
+      "cj": 5699,
+      "eff": "02",
+      "sigle": null
+    },
+    "938271392": {
+      "nom": "UNIVERSITE DE TOULOUSE",
+      "cj": 7383,
+      "eff": "NN",
+      "sigle": null
+    },
+    "218903870": {
+      "nom": "COMMUNE DE SENS",
+      "cj": 7210,
+      "eff": "41",
+      "sigle": null
+    },
+    "219103777": {
+      "nom": "COMMUNE DE MASSY",
+      "cj": 7210,
+      "eff": "42",
+      "sigle": null
+    },
+    "219104213": {
+      "nom": "COMMUNE DE MONTGERON",
+      "cj": 7210,
+      "eff": "41",
+      "sigle": null
+    },
+    "219105210": {
+      "nom": "COMMUNE DE RIS ORANGIS",
+      "cj": 7210,
+      "eff": "41",
+      "sigle": null
+    },
+    "219106929": {
+      "nom": "COMMUNE DES ULIS",
+      "cj": 7210,
+      "eff": "41",
+      "sigle": null
+    },
+    "219200045": {
+      "nom": "COMMUNE D ASNIERES SUR SEINE",
+      "cj": 7210,
+      "eff": "51",
+      "sigle": null
+    },
+    "219200094": {
+      "nom": "COMMUNE DE BOIS COLOMBES",
+      "cj": 7210,
+      "eff": "41",
+      "sigle": null
+    },
+    "219200250": {
+      "nom": "COMMUNE DE COLOMBES",
+      "cj": 7210,
+      "eff": "51",
+      "sigle": null
+    },
+    "219200268": {
+      "nom": "COMMUNE DE COURBEVOIE",
+      "cj": 7210,
+      "eff": "51",
+      "sigle": null
+    },
+    "219200441": {
+      "nom": "COMMUNE DE LEVALLOIS PERRET",
+      "cj": 7210,
+      "eff": "51",
+      "sigle": null
+    },
+    "219200516": {
+      "nom": "COMMUNE DE NEUILLY SUR SEINE",
+      "cj": 7210,
+      "eff": "42",
+      "sigle": null
+    },
+    "219200623": {
+      "nom": "COMMUNE DE PUTEAUX",
+      "cj": 7210,
+      "eff": "51",
+      "sigle": null
+    },
+    "219200730": {
+      "nom": "COMMUNE DE SURESNES",
+      "cj": 7210,
+      "eff": "42",
+      "sigle": null
+    },
+    "219200789": {
+      "nom": "COMMUNE DE VILLENEUVE LA GARENNE",
+      "cj": 7210,
+      "eff": "42",
+      "sigle": null
+    },
+    "219300050": {
+      "nom": "COMMUNE D'AULNAY SOUS BOIS",
+      "cj": 7210,
+      "eff": "51",
+      "sigle": null
+    },
+    "219300290": {
+      "nom": "COMMUNE DE DRANCY",
+      "cj": 7210,
+      "eff": "51",
+      "sigle": null
+    },
+    "219300514": {
+      "nom": "COMMUNE DE NOISY LE GRAND",
+      "cj": 7210,
+      "eff": "51",
+      "sigle": null
+    },
+    "219300712": {
+      "nom": "COMMUNE DE SEVRAN",
+      "cj": 7210,
+      "eff": "42",
+      "sigle": null
+    },
+    "219400041": {
+      "nom": "COMMUNE DE BOISSY SAINT LEGER",
+      "cj": 7210,
+      "eff": "41",
+      "sigle": null
+    },
+    "219400215": {
+      "nom": "COMMUNE DE CHEVILLY LARUE",
+      "cj": 7210,
+      "eff": "41",
+      "sigle": null
+    },
+    "219400280": {
+      "nom": "COMMUNE DE CRETEIL",
+      "cj": 7210,
+      "eff": "51",
+      "sigle": null
+    },
+    "219400686": {
+      "nom": "COMMUNE DE SAINT MAUR DES FOSSES",
+      "cj": 7210,
+      "eff": "42",
+      "sigle": null
+    },
+    "219400744": {
+      "nom": "COMMUNE DE VALENTON",
+      "cj": 7210,
+      "eff": "41",
+      "sigle": null
+    },
+    "219400777": {
+      "nom": "COMMUNE DE VILLENEUVE LE ROI",
+      "cj": 7210,
+      "eff": "41",
+      "sigle": null
+    },
+    "219400793": {
+      "nom": "COMMUNE DE VILLIERS SUR MARNE",
+      "cj": 7210,
+      "eff": "42",
+      "sigle": null
+    },
+    "219400801": {
+      "nom": "COMMUNE DE VINCENNES",
+      "cj": 7210,
+      "eff": "41",
+      "sigle": null
+    },
+    "219500188": {
+      "nom": "COMMUNE D ARGENTEUIL",
+      "cj": 7210,
+      "eff": "51",
+      "sigle": null
+    },
+    "219500634": {
+      "nom": "COMMUNE DE BEZONS",
+      "cj": 7210,
+      "eff": "42",
+      "sigle": null
+    },
+    "219501277": {
+      "nom": "COMMUNE DE CERGY",
+      "cj": 7210,
+      "eff": "51",
+      "sigle": null
+    },
+    "219502689": {
+      "nom": "COMMUNE DE GARGES-LES-GONESSE",
+      "cj": 7210,
+      "eff": "42",
+      "sigle": null
+    },
+    "219503067": {
+      "nom": "COMMUNE DE HERBLAY-SUR-SEINE",
+      "cj": 7210,
+      "eff": "41",
+      "sigle": null
+    },
+    "219504875": {
+      "nom": "COMMUNE DE PERSAN",
+      "cj": 7210,
+      "eff": "32",
+      "sigle": null
+    },
+    "219505856": {
+      "nom": "COMMUNE DE SARCELLES",
+      "cj": 7210,
+      "eff": "51",
+      "sigle": null
+    },
+    "219505989": {
+      "nom": "COMMUNE DE SOISY-SOUS-MONTMORENCY",
+      "cj": 7210,
+      "eff": "32",
+      "sigle": null
+    },
+    "219506805": {
+      "nom": "COMMUNE DE VILLIERS LE BEL",
+      "cj": 7210,
+      "eff": "42",
+      "sigle": null
+    },
+    "219711033": {
+      "nom": "COMMUNE DE BAIE-MAHAULT",
+      "cj": 7210,
+      "eff": "42",
+      "sigle": null
+    },
+    "219711132": {
+      "nom": "COMMUNE DU GOSIER",
+      "cj": 7210,
+      "eff": "41",
+      "sigle": null
+    },
+    "219711181": {
+      "nom": "COMMUNE DE PETIT-BOURG",
+      "cj": 7210,
+      "eff": "41",
+      "sigle": null
+    },
+    "219711231": {
+      "nom": "COLLECTIVITE DE SAINT BARTHELEMY",
+      "cj": 7225,
+      "eff": "NN",
+      "sigle": null
+    },
+    "219711272": {
+      "nom": "COLLECTIVITE DE SAINT MARTIN",
+      "cj": 7225,
+      "eff": "NN",
+      "sigle": null
+    },
+    "219722097": {
+      "nom": "COMMUNE DE FORT-DE-FRANCE",
+      "cj": 7210,
+      "eff": "51",
+      "sigle": null
+    },
+    "219722139": {
+      "nom": "COMMUNE DU LAMENTIN",
+      "cj": 7210,
+      "eff": "42",
+      "sigle": null
+    },
+    "219722246": {
+      "nom": "COMMUNE DE SAINT-JOSEPH",
+      "cj": 7210,
+      "eff": "32",
+      "sigle": null
+    },
+    "219733029": {
+      "nom": "COMMUNE DE CAYENNE",
+      "cj": 7210,
+      "eff": "51",
+      "sigle": null
+    },
+    "219733078": {
+      "nom": "COMMUNE DE MATOURY",
+      "cj": 7210,
+      "eff": "41",
+      "sigle": null
+    },
+    "219733110": {
+      "nom": "COMMUNE DE SAINT-LAURENT-DU-MARONI",
+      "cj": 7210,
+      "eff": "42",
+      "sigle": null
+    },
+    "219740032": {
+      "nom": "COMMUNE DE ENTRE-DEUX",
+      "cj": 7210,
+      "eff": "32",
+      "sigle": null
+    },
+    "219740057": {
+      "nom": "COMMUNE DE PETITE-ILE",
+      "cj": 7210,
+      "eff": "32",
+      "sigle": null
+    },
+    "219740081": {
+      "nom": "COMMUNE DE LA POSSESSION",
+      "cj": 7210,
+      "eff": "42",
+      "sigle": null
+    },
+    "219740099": {
+      "nom": "COMMUNE DE SAINT ANDRE",
+      "cj": 7210,
+      "eff": "51",
+      "sigle": null
+    },
+    "219740115": {
+      "nom": "COMMUNE DE SAINT DENIS",
+      "cj": 7210,
+      "eff": "51",
+      "sigle": null
+    },
+    "219740123": {
+      "nom": "COMMUNE DE SAINT JOSEPH",
+      "cj": 7210,
+      "eff": "42",
+      "sigle": null
+    },
+    "219740156": {
+      "nom": "COMMUNE DE SAINT PAUL",
+      "cj": 7210,
+      "eff": "51",
+      "sigle": null
+    },
+    "219740164": {
+      "nom": "COMMUNE DE SAINT PIERRE",
+      "cj": 7210,
+      "eff": "51",
+      "sigle": null
+    },
+    "219740214": {
+      "nom": "COMMUNE DE SALAZIE",
+      "cj": 7210,
+      "eff": "31",
+      "sigle": null
+    },
+    "219740222": {
+      "nom": "COMMUNE DU TAMPON",
+      "cj": 7210,
+      "eff": "51",
+      "sigle": null
+    },
+    "220100010": {
+      "nom": "DEPARTEMENT DE L AIN",
+      "cj": 7220,
+      "eff": "51",
+      "sigle": null
+    },
+    "220200026": {
+      "nom": "DEPARTEMENT DE L AISNE",
+      "cj": 7220,
+      "eff": "51",
+      "sigle": null
+    },
+    "220300016": {
+      "nom": "DEPARTEMENT DE L ALLIER",
+      "cj": 7220,
+      "eff": "42",
+      "sigle": null
+    },
+    "220400014": {
+      "nom": "DEPARTEMENT DES ALPES DE HAUTE PROVENCE",
+      "cj": 7220,
+      "eff": "42",
+      "sigle": null
+    },
+    "220500011": {
+      "nom": "DEPARTEMENT DES HAUTES ALPES",
+      "cj": 7220,
+      "eff": "42",
+      "sigle": null
+    },
+    "220700017": {
+      "nom": "DEPARTEMENT DE L ARDECHE",
+      "cj": 7220,
+      "eff": "51",
+      "sigle": null
+    },
+    "220900013": {
+      "nom": "DEPARTEMENT DE L ARIEGE",
+      "cj": 7220,
+      "eff": "42",
+      "sigle": null
+    },
+    "221000052": {
+      "nom": "DEPARTEMENT DE L AUBE",
+      "cj": 7220,
+      "eff": "42",
+      "sigle": null
+    },
+    "221100019": {
+      "nom": "DEPARTEMENT DE L AUDE",
+      "cj": 7220,
+      "eff": "51",
+      "sigle": null
+    },
+    "221200017": {
+      "nom": "DEPARTEMENT DE L AVEYRON",
+      "cj": 7220,
+      "eff": "42",
+      "sigle": null
+    },
+    "221300015": {
+      "nom": "DEPARTEMENT DES BOUCHES DU RHONE",
+      "cj": 7220,
+      "eff": "52",
+      "sigle": null
+    },
+    "221401185": {
+      "nom": "DEPARTEMENT DU CALVADOS",
+      "cj": 7220,
+      "eff": "51",
+      "sigle": null
+    },
+    "221500010": {
+      "nom": "DEPARTEMENT DU CANTAL",
+      "cj": 7220,
+      "eff": "42",
+      "sigle": null
+    },
+    "221600018": {
+      "nom": "DEPARTEMENT DE LA CHARENTE",
+      "cj": 7220,
+      "eff": "51",
+      "sigle": null
+    },
+    "221700016": {
+      "nom": "DEPARTEMENT DE LA CHARENTE-MARITIME",
+      "cj": 7220,
+      "eff": "51",
+      "sigle": null
+    },
+    "221800014": {
+      "nom": "DEPARTEMENT DU CHER",
+      "cj": 7220,
+      "eff": "42",
+      "sigle": null
+    },
+    "221927205": {
+      "nom": "DEPARTEMENT DE LA CORREZE",
+      "cj": 7220,
+      "eff": "42",
+      "sigle": null
+    },
+    "222100018": {
+      "nom": "DEPARTEMENT DE COTE D OR",
+      "cj": 7220,
+      "eff": "51",
+      "sigle": null
+    },
+    "222309627": {
+      "nom": "DEPARTEMENT DE LA CREUSE",
+      "cj": 7220,
+      "eff": "42",
+      "sigle": null
+    },
+    "222400012": {
+      "nom": "DEPARTEMENT DE LA DORDOGNE",
+      "cj": 7220,
+      "eff": "51",
+      "sigle": null
+    },
+    "222500019": {
+      "nom": "DEPARTEMENT DU DOUBS",
+      "cj": 7220,
+      "eff": "51",
+      "sigle": null
+    },
+    "222600017": {
+      "nom": "DEPARTEMENT DE LA DROME",
+      "cj": 7220,
+      "eff": "51",
+      "sigle": null
+    },
+    "222702292": {
+      "nom": "DEPARTEMENT DE L EURE",
+      "cj": 7220,
+      "eff": "51",
+      "sigle": null
+    },
+    "222800013": {
+      "nom": "DEPARTEMENT DE L'EURE ET LOIR",
+      "cj": 7220,
+      "eff": "51",
+      "sigle": null
+    },
+    "222900011": {
+      "nom": "DEPARTEMENT DU FINISTERE",
+      "cj": 7220,
+      "eff": "51",
+      "sigle": null
+    },
+    "223000019": {
+      "nom": "DEPARTEMENT DU GARD",
+      "cj": 7220,
+      "eff": "51",
+      "sigle": null
+    },
+    "223100017": {
+      "nom": "DEPARTEMENT DE LA HAUTE GARONNE",
+      "cj": 7220,
+      "eff": "52",
+      "sigle": null
+    },
+    "223300013": {
+      "nom": "DEPARTEMENT DE LA GIRONDE",
+      "cj": 7220,
+      "eff": "52",
+      "sigle": null
+    },
+    "223400011": {
+      "nom": "DEPARTEMENT DE L HERAULT",
+      "cj": 7220,
+      "eff": "52",
+      "sigle": null
+    },
+    "223500018": {
+      "nom": "DEPARTEMENT D ILLE ET VILAINE",
+      "cj": 7220,
+      "eff": "51",
+      "sigle": null
+    },
+    "223600016": {
+      "nom": "DEPARTEMENT DE L'INDRE",
+      "cj": 7220,
+      "eff": "42",
+      "sigle": null
+    },
+    "223700014": {
+      "nom": "DEPARTEMENT DE L'INDRE ET LOIRE",
+      "cj": 7220,
+      "eff": "51",
+      "sigle": null
+    },
+    "223800012": {
+      "nom": "DEPARTEMENT DE L ISERE",
+      "cj": 7220,
+      "eff": "52",
+      "sigle": null
+    },
+    "224000018": {
+      "nom": "DEPARTEMENT DES LANDES",
+      "cj": 7220,
+      "eff": "51",
+      "sigle": null
+    },
+    "224100016": {
+      "nom": "DEPARTEMENT DU LOIR ET CHER",
+      "cj": 7220,
+      "eff": "42",
+      "sigle": null
+    },
+    "224200014": {
+      "nom": "DEPARTEMENT DE LA LOIRE",
+      "cj": 7220,
+      "eff": "51",
+      "sigle": null
+    },
+    "224300012": {
+      "nom": "DEPARTEMENT DE LA HAUTE LOIRE",
+      "cj": 7220,
+      "eff": "42",
+      "sigle": null
+    },
+    "224400028": {
+      "nom": "DEPARTEMENT DE LA LOIRE-ATLANTIQUE",
+      "cj": 7220,
+      "eff": "52",
+      "sigle": null
+    },
+    "224500017": {
+      "nom": "DEPARTEMENT DU LOIRET",
+      "cj": 7220,
+      "eff": "51",
+      "sigle": null
+    },
+    "224600015": {
+      "nom": "DEPARTEMENT DU LOT",
+      "cj": 7220,
+      "eff": "42",
+      "sigle": null
+    },
+    "224700013": {
+      "nom": "DEPARTEMENT DU LOT ET GARONNE",
+      "cj": 7220,
+      "eff": "42",
+      "sigle": null
+    },
+    "224800011": {
+      "nom": "DEPARTEMENT DE LA LOZERE",
+      "cj": 7220,
+      "eff": "41",
+      "sigle": null
+    },
+    "224900019": {
+      "nom": "DEPARTEMENT DE MAINE ET LOIRE",
+      "cj": 7220,
+      "eff": "51",
+      "sigle": null
+    },
+    "225005024": {
+      "nom": "DEPARTEMENT DE LA MANCHE",
+      "cj": 7220,
+      "eff": "51",
+      "sigle": null
+    },
+    "225100015": {
+      "nom": "DEPARTEMENT DE LA MARNE",
+      "cj": 7220,
+      "eff": "51",
+      "sigle": null
+    },
+    "225200013": {
+      "nom": "DEPARTEMENT DE LA HAUTE-MARNE",
+      "cj": 7220,
+      "eff": "42",
+      "sigle": null
+    },
+    "225300011": {
+      "nom": "DEPARTEMENT DE LA MAYENNE",
+      "cj": 7220,
+      "eff": "42",
+      "sigle": null
+    },
+    "225500016": {
+      "nom": "DEPARTEMENT DE LA MEUSE",
+      "cj": 7220,
+      "eff": "42",
+      "sigle": null
+    },
+    "225600014": {
+      "nom": "DEPARTEMENT DU MORBIHAN",
+      "cj": 7220,
+      "eff": "51",
+      "sigle": null
+    },
+    "225700012": {
+      "nom": "DEPARTEMENT DE LA MOSELLE",
+      "cj": 7220,
+      "eff": "51",
+      "sigle": null
+    },
+    "225800010": {
+      "nom": "DEPARTEMENT DE LA NIEVRE",
+      "cj": 7220,
+      "eff": "42",
+      "sigle": null
+    },
+    "225900018": {
+      "nom": "DEPARTEMENT DU NORD",
+      "cj": 7220,
+      "eff": "53",
+      "sigle": null
+    },
+    "226000016": {
+      "nom": "DEPARTEMENT DE L'OISE",
+      "cj": 7220,
+      "eff": "51",
+      "sigle": null
+    },
+    "226100014": {
+      "nom": "DEPARTEMENT DE L'ORNE",
+      "cj": 7220,
+      "eff": "42",
+      "sigle": null
+    },
+    "226400018": {
+      "nom": "DEPARTEMENT DES PYRENEES ATLANTIQUES",
+      "cj": 7220,
+      "eff": "51",
+      "sigle": null
+    },
+    "226500015": {
+      "nom": "DEPARTEMENT DES HAUTES PYRENEES",
+      "cj": 7220,
+      "eff": "42",
+      "sigle": null
+    },
+    "226600013": {
+      "nom": "DEPARTEMENT DES PYRENEES-ORIENTALES",
+      "cj": 7220,
+      "eff": "51",
+      "sigle": null
+    },
+    "226900017": {
+      "nom": "DEPARTEMENT DU RHONE",
+      "cj": 7220,
+      "eff": "51",
+      "sigle": null
+    },
+    "227000015": {
+      "nom": "DEPARTEMENT DE HAUTE SAONE",
+      "cj": 7220,
+      "eff": "42",
+      "sigle": null
+    },
+    "227100013": {
+      "nom": "DEPARTEMENT DE SAONE ET LOIRE",
+      "cj": 7220,
+      "eff": "51",
+      "sigle": null
+    },
+    "227200029": {
+      "nom": "DEPARTEMENT DE LA SARTHE",
+      "cj": 7220,
+      "eff": "51",
+      "sigle": null
+    },
+    "227300019": {
+      "nom": "DEPARTEMENT DE LA SAVOIE",
+      "cj": 7220,
+      "eff": "51",
+      "sigle": null
+    },
+    "227400017": {
+      "nom": "DEPARTEMENT DE LA HAUTE SAVOIE",
+      "cj": 7220,
+      "eff": "51",
+      "sigle": null
+    },
+    "227605409": {
+      "nom": "DEPARTEMENT DE LA SEINE MARITIME",
+      "cj": 7220,
+      "eff": "52",
+      "sigle": null
+    },
+    "227700010": {
+      "nom": "DEPARTEMENT DE SEINE ET MARNE",
+      "cj": 7220,
+      "eff": "52",
+      "sigle": null
+    },
+    "227806460": {
+      "nom": "DEPARTEMENT DES YVELINES",
+      "cj": 7220,
+      "eff": "51",
+      "sigle": null
+    },
+    "228000014": {
+      "nom": "DEPARTEMENT DE LA SOMME",
+      "cj": 7220,
+      "eff": "51",
+      "sigle": null
+    },
+    "228200010": {
+      "nom": "DEPARTEMENT DU TARN ET GARONNE",
+      "cj": 7220,
+      "eff": "42",
+      "sigle": null
+    },
+    "228300018": {
+      "nom": "DEPARTEMENT DU VAR",
+      "cj": 7220,
+      "eff": "52",
+      "sigle": null
+    },
+    "228500013": {
+      "nom": "DEPARTEMENT DE VENDEE",
+      "cj": 7220,
+      "eff": "51",
+      "sigle": null
+    },
+    "228600011": {
+      "nom": "DEPARTEMENT DE LA VIENNE",
+      "cj": 7220,
+      "eff": "42",
+      "sigle": null
+    },
+    "228708517": {
+      "nom": "DEPARTEMENT DE LA HAUTE VIENNE",
+      "cj": 7220,
+      "eff": "51",
+      "sigle": null
+    },
+    "228800017": {
+      "nom": "DEPARTEMENT DES VOSGES",
+      "cj": 7220,
+      "eff": "51",
+      "sigle": null
+    },
+    "228900015": {
+      "nom": "DEPARTEMENT DE L'YONNE",
+      "cj": 7220,
+      "eff": "42",
+      "sigle": null
+    },
+    "229102280": {
+      "nom": "DEPARTEMENT DE L' ESSONNE",
+      "cj": 7220,
+      "eff": "51",
+      "sigle": null
+    },
+    "229200506": {
+      "nom": "DEPARTEMENT DES HAUTS-DE-SEINE",
+      "cj": 7220,
+      "eff": "52",
+      "sigle": null
+    },
+    "229300082": {
+      "nom": "DEPARTEMENT DE LA SEINE SAINT DENIS",
+      "cj": 7220,
+      "eff": "52",
+      "sigle": null
+    },
+    "229400288": {
+      "nom": "DEPARTEMENT DU VAL DE MARNE",
+      "cj": 7220,
+      "eff": "52",
+      "sigle": null
+    },
+    "229501275": {
+      "nom": "DEPARTEMENT DU VAL D OISE",
+      "cj": 7220,
+      "eff": "51",
+      "sigle": null
+    },
+    "229710017": {
+      "nom": "DEPARTEMENT DE LA GUADELOUPE",
+      "cj": 7220,
+      "eff": "51",
+      "sigle": null
+    },
+    "229850003": {
+      "nom": "DEPARTEMENT-REGION DE MAYOTTE",
+      "cj": 7229,
+      "eff": "51",
+      "sigle": null
+    },
+    "233500016": {
+      "nom": "REGION BRETAGNE",
+      "cj": 7230,
+      "eff": "51",
+      "sigle": null
+    },
+    "234500023": {
+      "nom": "REGION CENTRE-VAL DE LOIRE",
+      "cj": 7230,
+      "eff": "51",
+      "sigle": null
+    },
+    "237500079": {
+      "nom": "REGION ILE DE FRANCE",
+      "cj": 7230,
+      "eff": "53",
+      "sigle": null
+    },
+    "240100883": {
+      "nom": "CTE DE COMMUNES DE LA PLAINE DE L'AIN",
+      "cj": 7346,
+      "eff": "22",
+      "sigle": null
+    },
+    "240900399": {
+      "nom": "SYNDICAT MIXTE D'ETUDE, DE COLLECTE ET DE TRAITEMENT DES DECHETS MENAGERS ET ASSIMILES DU PLANTAUREL (SMECTOM DU PLANTAU",
+      "cj": 7354,
+      "eff": "32",
+      "sigle": null
+    },
+    "171300007": {
+      "nom": "PREFECTURE DE REGION PROVENCE-ALPES-COTE D'AZUR",
+      "cj": 7171,
+      "eff": "32",
+      "sigle": null
+    },
+    "173100009": {
+      "nom": "PREFECTURE DE REGION OCCITANIE",
+      "cj": 7171,
+      "eff": "22",
+      "sigle": null
+    },
+    "173101205": {
+      "nom": "DIRECTION INTERREGIONALE DES SERVICES PENITENTIAIRES TOULOUSE - SUD",
+      "cj": 7171,
+      "eff": "51",
+      "sigle": "DISP"
+    },
+    "173300005": {
+      "nom": "PREFECTURE DE REGION NOUVELLE-AQUITAINE",
+      "cj": 7171,
+      "eff": "01",
+      "sigle": null
+    },
+    "174500009": {
+      "nom": "PREFECTURE DE REGION CENTRE-VAL DE LOIRE",
+      "cj": 7171,
+      "eff": "22",
+      "sigle": null
+    },
+    "175900018": {
+      "nom": "PREFECTURE DE DEPARTEMENT NORD",
+      "cj": 7172,
+      "eff": "41",
+      "sigle": null
+    },
+    "176700003": {
+      "nom": "PREFECTURE DE REGION GRAND EST",
+      "cj": 7171,
+      "eff": "02",
+      "sigle": null
+    },
+    "176701209": {
+      "nom": "DIRECTION INTERREGIONALE DES SERVICES PENITENTIAIRES STRASBOURG - GRAND-EST",
+      "cj": 7171,
+      "eff": "51",
+      "sigle": "DISP"
+    },
+    "176900009": {
+      "nom": "PREFECTURE DE REGION AUVERGNE-RHONE-ALPES",
+      "cj": 7171,
+      "eff": "41",
+      "sigle": null
+    },
+    "176901205": {
+      "nom": "DIRECTION INTERREGIONALE DES SERVICES PENITENTIAIRES LYON - CENTRE-EST",
+      "cj": 7171,
+      "eff": "51",
+      "sigle": "DISP"
+    },
+    "177501517": {
+      "nom": "PREFECTURE DE POLICE DE PARIS",
+      "cj": 7179,
+      "eff": "53",
+      "sigle": null
+    },
+    "180014045": {
+      "nom": "CENTRE NATIONAL DE LA FONCTION PUBLIQUE TERRITORIALE",
+      "cj": 7389,
+      "eff": "51",
+      "sigle": "CNFPT"
+    },
+    "180020026": {
+      "nom": "CAISSE DES DEPOTS ET CONSIGNATIONS",
+      "cj": 7490,
+      "eff": "52",
+      "sigle": "CDC"
+    },
+    "180035032": {
+      "nom": "CAISSE NATIONALE D'ASSURANCE VIEILLESSE",
+      "cj": 7389,
+      "eff": "51",
+      "sigle": "CNAV"
+    },
+    "180046013": {
+      "nom": "CENTRE DES MONUMENTS NATIONAUX",
+      "cj": 7389,
+      "eff": "42",
+      "sigle": "CMN"
+    },
+    "180046021": {
+      "nom": "CENTRE NATIONAL D'ART ET DE CULTURE GEORGES POMPIDOU",
+      "cj": 7389,
+      "eff": "42",
+      "sigle": null
+    },
+    "180046252": {
+      "nom": "BIBLIOTHEQUE NATIONALE DE FRANCE",
+      "cj": 7389,
+      "eff": "51",
+      "sigle": "BNF"
+    },
+    "180046260": {
+      "nom": "ETABLISSEMENT PUBLIC DU CHATEAU DU MUSEE ET DU DOMAINE NATIONAL DE VERSAILLES",
+      "cj": 7389,
+      "eff": "42",
+      "sigle": null
+    },
+    "180067019": {
+      "nom": "INSTITUT NATIONAL DE L'INFORMATION GEOGRAPHIQUE ET FORESTIERE",
+      "cj": 7389,
+      "eff": "42",
+      "sigle": "IGN"
+    },
+    "180089013": {
+      "nom": "CENTRE NATIONAL DE LA RECHERCHE SCIENTIFIQUE",
+      "cj": 7389,
+      "eff": "53",
+      "sigle": "CNRS"
+    },
+    "180092082": {
+      "nom": "OPERATEUR DU PATRIMOINE ET DES PROJETS IMMOBILIERS DE LA CULTURE",
+      "cj": 7389,
+      "eff": "22",
+      "sigle": "OPPIC"
+    },
+    "180092447": {
+      "nom": "ETABLISSEMENT PUBLIC DU MUSEE D'ORSAY ET DU MUSEE DE L'ORANGERIE - VALERY GISCARD D'ESTAING",
+      "cj": 7389,
+      "eff": "41",
+      "sigle": null
+    },
+    "180092538": {
+      "nom": "AGENCE NATIONALE POUR LA GARANTIE DES DROITS DES MINEURS",
+      "cj": 7389,
+      "eff": "32",
+      "sigle": "ANGDM"
+    },
+    "182010033": {
+      "nom": "CHAMBRE DE COMMERCE ET D'INDUSTRIE AJACCIO SARTENE",
+      "cj": 7381,
+      "eff": "NN",
+      "sigle": null
+    },
+    "183100072": {
+      "nom": "CENTRE REGIONAL OEUVRES UNIV SCOLAIRES",
+      "cj": 7385,
+      "eff": "41",
+      "sigle": "CROUS"
+    },
+    "183300086": {
+      "nom": "CENTRE REGIONAL OEUVRES UNIV SCOLAIRES",
+      "cj": 7385,
+      "eff": "41",
+      "sigle": "CROUS"
+    },
+    "183400084": {
+      "nom": "CENTRE REGIONAL OEUVRES UNIV SCOLAIRES",
+      "cj": 7385,
+      "eff": "41",
+      "sigle": "CROUS"
+    },
+    "185109063": {
+      "nom": "GROUPEMENT D'INTERET PUBLIC FORMATION CONTINUE ET INSERTION PROFESSIONNELLE",
+      "cj": 7410,
+      "eff": "21",
+      "sigle": null
+    },
+    "188300016": {
+      "nom": "CHAMBRE DE COMMERCE ET D'INDUSTRIE TERRITORIALE DU VAR",
+      "cj": 7381,
+      "eff": "22",
+      "sigle": "CCITV"
+    },
+    "191414085": {
+      "nom": "UNIVERSITE DE CAEN NORMANDIE",
+      "cj": 7383,
+      "eff": "51",
+      "sigle": null
+    },
+    "193317666": {
+      "nom": "UNIVERSITE BORDEAUX MONTAIGNE BORDEAUX III",
+      "cj": 7383,
+      "eff": "42",
+      "sigle": null
+    },
+    "193509379": {
+      "nom": "UNIVERSITE RENNES  II  HAUTE BRETAGNE",
+      "cj": 7383,
+      "eff": "42",
+      "sigle": null
+    },
+    "193708005": {
+      "nom": "UNIVERSITE DE TOURS",
+      "cj": 7383,
+      "eff": "51",
+      "sigle": null
+    },
+    "196012231": {
+      "nom": "UNIVERSITE DE TECHNOLOGIE DE COMPIEGNE",
+      "cj": 7383,
+      "eff": "41",
+      "sigle": "UTC"
+    },
+    "196244016": {
+      "nom": "UNIVERSITE D ARTOIS",
+      "cj": 7383,
+      "eff": "42",
+      "sigle": null
+    },
+    "196917744": {
+      "nom": "UNIVERSITE CLAUDE BERNARD LYON 1",
+      "cj": 7383,
+      "eff": "52",
+      "sigle": null
+    },
+    "197534720": {
+      "nom": "ECOLE NATIONALE SUPERIEURE D'ARTS ET METIERS (ENSAM)",
+      "cj": 7383,
+      "eff": "42",
+      "sigle": "ENSAM"
+    },
+    "197619042": {
+      "nom": "UNIVERSITE DE ROUEN-NORMANDIE",
+      "cj": 7383,
+      "eff": "51",
+      "sigle": null
+    },
+    "198013443": {
+      "nom": "UNIVERSITE AMIENS PICARDIE JULES VERNE",
+      "cj": 7383,
+      "eff": "51",
+      "sigle": null
+    },
+    "198706699": {
+      "nom": "UNIVERSITE DE LIMOGES",
+      "cj": 7383,
+      "eff": "51",
+      "sigle": null
+    },
+    "199318270": {
+      "nom": "UNIVERSITE DE PARIS VIII.PARIS VINCENNES",
+      "cj": 7383,
+      "eff": "51",
+      "sigle": null
+    },
+    "200000172": {
+      "nom": "COMMUNAUTE DE COMMUNES FAUCIGNY GLIERES",
+      "cj": 7346,
+      "eff": "32",
+      "sigle": null
+    },
+    "200006096": {
+      "nom": "PORTS DE NORMANDIE",
+      "cj": 7355,
+      "eff": "22",
+      "sigle": null
+    },
+    "200006682": {
+      "nom": "BEAUNE COTE ET SUD-COMMUNAUTE BEAUNE-CHAGNY-NOLAY",
+      "cj": 7348,
+      "eff": "41",
+      "sigle": null
+    },
+    "200008811": {
+      "nom": "COMMUNE DE KOUNGOU",
+      "cj": 7210,
+      "eff": "41",
+      "sigle": null
+    },
+    "200008837": {
+      "nom": "COMMUNE DE MAMOUDZOU",
+      "cj": 7210,
+      "eff": "51",
+      "sigle": null
+    },
+    "200010700": {
+      "nom": "CA CAUX SEINE AGGLO",
+      "cj": 7348,
+      "eff": "41",
+      "sigle": null
+    },
+    "200011203": {
+      "nom": "CTRE HOSPITALIER INTERCOMMUNAL AGGLOMERATION DE NEVERS",
+      "cj": 7364,
+      "eff": "51",
+      "sigle": null
+    },
+    "200011773": {
+      "nom": "ANNEMASSE-LES VOIRONS-AGGLOMERATION",
+      "cj": 7348,
+      "eff": "41",
+      "sigle": "ANNEMASSE AGGLO"
+    },
+    "200018166": {
+      "nom": "COMMUNAUTE DE COMMUNES LE GRESIVAUDAN",
+      "cj": 7346,
+      "eff": "41",
+      "sigle": "CCPG"
+    },
+    "200018653": {
+      "nom": "COMMUNAUTE D'AGGLOMERATION CAP EXCELLENCE",
+      "cj": 7348,
+      "eff": "32",
+      "sigle": null
+    },
+    "200022986": {
+      "nom": "COMMUNAUTE DE COMMUNES DU GRAND PIC SAINT LOUP",
+      "cj": 7346,
+      "eff": "31",
+      "sigle": null
+    },
+    "200023059": {
+      "nom": "CENTRE HOSPITALIER REGIONAL ET UNIVERSITAIRE DE BREST",
+      "cj": 7364,
+      "eff": "52",
+      "sigle": "CHRU"
+    },
+    "200023372": {
+      "nom": "COMMUNAUTE DE COMMUNES DE LA VALLEE DE CHAMONIX MONT BLANC",
+      "cj": 7346,
+      "eff": "32",
+      "sigle": null
+    },
+    "200023414": {
+      "nom": "METROPOLE ROUEN NORMANDIE",
+      "cj": 7344,
+      "eff": "51",
+      "sigle": null
+    },
+    "200027159": {
+      "nom": "COMMUNE DE DUNKERQUE",
+      "cj": 7210,
+      "eff": "51",
+      "sigle": null
+    },
+    "200027183": {
+      "nom": "PERPIGNAN MEDITERRANEE METROPOLE COMMUNAUTE URBAINE",
+      "cj": 7343,
+      "eff": "41",
+      "sigle": null
+    },
+    "200029445": {
+      "nom": "CENTRE HOSPITALIER INTERCOMMUNAL EMILE DURKHEIM",
+      "cj": 7364,
+      "eff": "42",
+      "sigle": null
+    },
+    "200030013": {
+      "nom": "CENTRE HOSPITALIER UNIVERSITAIRE DE LA REUNION",
+      "cj": 7364,
+      "eff": "52",
+      "sigle": null
+    },
+    "200030195": {
+      "nom": "METROPOLE NICE COTE D AZUR",
+      "cj": 7344,
+      "eff": "51",
+      "sigle": null
+    },
+    "200030674": {
+      "nom": "COMMUNAUTE D'AGGLOMERATION VAL DE GARONNE AGGLOMERATION",
+      "cj": 7348,
+      "eff": "32",
+      "sigle": null
+    },
+    "200030708": {
+      "nom": "GROUPE EPHESE",
+      "cj": 7366,
+      "eff": "41",
+      "sigle": null
+    },
+    "200033181": {
+      "nom": "COMMUNAUTE D AGGLOMERATION CHARTRES METROPOLE",
+      "cj": 7348,
+      "eff": "41",
+      "sigle": null
+    },
+    "200033207": {
+      "nom": "COMMUNAUTE DE COMMUNES VIERZON SOLOGNE BERRY",
+      "cj": 7346,
+      "eff": "NN",
+      "sigle": null
+    },
+    "200033579": {
+      "nom": "COMMUNAUTE URBAINE D'ARRAS",
+      "cj": 7343,
+      "eff": "32",
+      "sigle": null
+    },
+    "200034692": {
+      "nom": "COMMUNAUTE D'AGGLOMERATION DU GARD RHODANIEN",
+      "cj": 7348,
+      "eff": "41",
+      "sigle": null
+    },
+    "200035715": {
+      "nom": "CARCASSONNE AGGLO",
+      "cj": 7348,
+      "eff": "41",
+      "sigle": null
+    },
+    "200035731": {
+      "nom": "ROANNAIS AGGLOMERATION",
+      "cj": 7348,
+      "eff": "41",
+      "sigle": null
+    },
+    "200036077": {
+      "nom": "COMMUNAUTE DE COMMUNES DU GOLFE DE SAINT-TROPEZ",
+      "cj": 7346,
+      "eff": "31",
+      "sigle": null
+    },
+    "200036465": {
+      "nom": "CC COMMUNAUTE DE COMMUNES DE THANN-CERNAY",
+      "cj": 7346,
+      "eff": "22",
+      "sigle": null
+    },
+    "200039022": {
+      "nom": "COMMUNAUTE D'AGGLOMERATION VITRE COMMUNAUTE",
+      "cj": 7348,
+      "eff": "32",
+      "sigle": null
+    },
+    "200039204": {
+      "nom": "CC DE LACQ-ORTHEZ",
+      "cj": 7346,
+      "eff": "41",
+      "sigle": "CCLO"
+    },
+    "200039782": {
+      "nom": "CENTRE HOSPITALIER VERDUN SAINT MIHIEL",
+      "cj": 7364,
+      "eff": "42",
+      "sigle": null
+    },
+    "200039865": {
+      "nom": "EURO-METROPOLE DE METZ",
+      "cj": 7344,
+      "eff": "42",
+      "sigle": null
+    },
+    "200039915": {
+      "nom": "COMMUNAUTE D'AGGLOMERATION CANNES PAYS DE LERINS",
+      "cj": 7348,
+      "eff": "42",
+      "sigle": "CAPL"
+    },
+    "200039949": {
+      "nom": "CC RIVES DE MOSELLE",
+      "cj": 7346,
+      "eff": "22",
+      "sigle": null
+    },
+    "200040277": {
+      "nom": "CA AGGLO DU PAYS DE DREUX",
+      "cj": 7348,
+      "eff": "41",
+      "sigle": "CA"
+    },
+    "200040459": {
+      "nom": "CA MONTELIMAR-AGGLOMERATION",
+      "cj": 7348,
+      "eff": "41",
+      "sigle": null
+    },
+    "200040566": {
+      "nom": "COMMUNAUTE DE L'OUEST RHODANIEN",
+      "cj": 7348,
+      "eff": "31",
+      "sigle": "COR"
+    },
+    "200040715": {
+      "nom": "METROPOLE GRENOBLE-ALPES-METROPOLE (METRO)",
+      "cj": 7344,
+      "eff": "51",
+      "sigle": "METRO"
+    },
+    "200040947": {
+      "nom": "COMMUNAUTE D'AGGLOMERATION COEUR DE FLANDRE",
+      "cj": 7348,
+      "eff": "32",
+      "sigle": "CACF"
+    },
+    "200040954": {
+      "nom": "COMMUNAUTE DE COMMUNES DES HAUTS DE FLANDRE",
+      "cj": 7346,
+      "eff": "31",
+      "sigle": "CC HF"
+    },
+    "200041317": {
+      "nom": "CA DU NIORTAIS",
+      "cj": 7348,
+      "eff": "41",
+      "sigle": null
+    },
+    "200041630": {
+      "nom": "ARDENNE METROPOLE",
+      "cj": 7348,
+      "eff": "41",
+      "sigle": null
+    },
+    "200041960": {
+      "nom": "CC PEVELE-CAREMBAULT",
+      "cj": 7346,
+      "eff": "32",
+      "sigle": null
+    },
+    "200042166": {
+      "nom": "CENTRE HOSPITALIER REGIONAL UNIVERSITAIRE DE NANCY",
+      "cj": 7364,
+      "eff": "53",
+      "sigle": "CHRU"
+    },
+    "200042174": {
+      "nom": "LORIENT AGGLOMERATION",
+      "cj": 7348,
+      "eff": "41",
+      "sigle": null
+    },
+    "200042497": {
+      "nom": "CC DOMBES SAONE VALLEE",
+      "cj": 7346,
+      "eff": "21",
+      "sigle": null
+    },
+    "200042653": {
+      "nom": "COMMUNAUTE DE COMMUNES  SUD-HERAULT",
+      "cj": 7346,
+      "eff": "22",
+      "sigle": null
+    },
+    "200042935": {
+      "nom": "HAUT - BUGEY AGGLOMERATION",
+      "cj": 7348,
+      "eff": "32",
+      "sigle": null
+    },
+    "200043123": {
+      "nom": "AURAY QUIBERON TERRE ATLANTIQUE",
+      "cj": 7346,
+      "eff": "32",
+      "sigle": null
+    },
+    "200043396": {
+      "nom": "CA MAUBEUGE VAL DE SAMBRE",
+      "cj": 7348,
+      "eff": "32",
+      "sigle": "CAMVS"
+    },
+    "200043602": {
+      "nom": "CC DES ALBERES, DE LA COTE VERMEILLE ET DE L'ILLIBERIS",
+      "cj": 7346,
+      "eff": "41",
+      "sigle": "CCACVI"
+    },
+    "200044618": {
+      "nom": "DOUAISIS AGGLO",
+      "cj": 7348,
+      "eff": "32",
+      "sigle": "CAD"
+    },
+    "200046977": {
+      "nom": "METROPOLE DE LYON",
+      "cj": 7229,
+      "eff": "53",
+      "sigle": null
+    },
+    "200048551": {
+      "nom": "CC DU PAYS DE CRAON",
+      "cj": 7346,
+      "eff": "22",
+      "sigle": null
+    },
+    "200049104": {
+      "nom": "EAUX DE VIENNE - SIVEER",
+      "cj": 7354,
+      "eff": "32",
+      "sigle": null
+    },
+    "200050425": {
+      "nom": "SYNDICAT DEPARTEMENTAL D'ENERGIE 35",
+      "cj": 7354,
+      "eff": "21",
+      "sigle": null
+    },
+    "200051878": {
+      "nom": "SYNDICAT MIXTE POUR LA COLLECTE ET LE TRAITEMENT DES ORDURES MENAGERES DE MOLSHEIM ET ENVIRONS",
+      "cj": 7354,
+      "eff": "21",
+      "sigle": "SMICTOMME"
+    },
+    "200052264": {
+      "nom": "REGION GRAND EST",
+      "cj": 7230,
+      "eff": "52",
+      "sigle": null
+    },
+    "200053098": {
+      "nom": "CENTRE HOSPITALIER AGEN-NERAC",
+      "cj": 7364,
+      "eff": "51",
+      "sigle": null
+    },
+    "200053403": {
+      "nom": "REGION NORMANDIE",
+      "cj": 7230,
+      "eff": "52",
+      "sigle": null
+    },
+    "200053593": {
+      "nom": "COMMUNE DE CHEMILLE-EN-ANJOU",
+      "cj": 7210,
+      "eff": "32",
+      "sigle": null
+    },
+    "200053726": {
+      "nom": "REGION BOURGOGNE-FRANCHE-COMTE",
+      "cj": 7230,
+      "eff": "51",
+      "sigle": null
+    },
+    "200053742": {
+      "nom": "REGION HAUTS-DE-FRANCE",
+      "cj": 7230,
+      "eff": "52",
+      "sigle": null
+    },
+    "200053759": {
+      "nom": "REGION NOUVELLE-AQUITAINE",
+      "cj": 7230,
+      "eff": "52",
+      "sigle": null
+    },
+    "200053791": {
+      "nom": "REGION OCCITANIE",
+      "cj": 7230,
+      "eff": "52",
+      "sigle": null
+    },
+    "200054138": {
+      "nom": "COMMUNE DE FAVERGES-SEYTHENEX",
+      "cj": 7210,
+      "eff": "31",
+      "sigle": null
+    },
+    "200054336": {
+      "nom": "COMMUNE DE MAUGES-SUR-LOIRE",
+      "cj": 7210,
+      "eff": "32",
+      "sigle": null
+    },
+    "200054781": {
+      "nom": "METROPOLE DU GRAND PARIS",
+      "cj": 7344,
+      "eff": "32",
+      "sigle": "MGP"
+    },
+    "200054807": {
+      "nom": "METROPOLE D'AIX-MARSEILLE-PROVENCE",
+      "cj": 7344,
+      "eff": "52",
+      "sigle": "AMP"
+    },
+    "200055358": {
+      "nom": "CENTRE HOSPITALIER UNIVERSITAIRE DE POITIERS",
+      "cj": 7364,
+      "eff": "53",
+      "sigle": null
+    },
+    "200055507": {
+      "nom": "COLLECTIVITE TERRITORIALE DE MARTINIQUE",
+      "cj": 7229,
+      "eff": "51",
+      "sigle": null
+    },
+    "200055655": {
+      "nom": "COMMUNAUTE D'AGGLOMERATION ROISSY PAYS DE FRANCE",
+      "cj": 7348,
+      "eff": "41",
+      "sigle": "CARPF"
+    },
+    "200055887": {
+      "nom": "MAYENNE COMMUNAUTE",
+      "cj": 7346,
+      "eff": "32",
+      "sigle": null
+    },
+    "200056844": {
+      "nom": "COMMUNE DE CHERBOURG-EN-COTENTIN",
+      "cj": 7210,
+      "eff": "51",
+      "sigle": null
+    },
+    "200057859": {
+      "nom": "CA COEUR D'ESSONNE AGGLOMERATION",
+      "cj": 7348,
+      "eff": "41",
+      "sigle": null
+    },
+    "200057867": {
+      "nom": "PLAINE COMMUNE",
+      "cj": 7345,
+      "eff": "51",
+      "sigle": null
+    },
+    "200058014": {
+      "nom": "GRAND-ORLY SEINE BIEVRE",
+      "cj": 7345,
+      "eff": "42",
+      "sigle": null
+    },
+    "200058782": {
+      "nom": "SAINT QUENTIN EN YVELINES",
+      "cj": 7348,
+      "eff": "41",
+      "sigle": null
+    },
+    "200059228": {
+      "nom": "CA GRAND PARIS SUD SEINE ESSONNE SENART",
+      "cj": 7348,
+      "eff": "42",
+      "sigle": null
+    },
+    "200061463": {
+      "nom": "COMMUNE DE BINIC-ETABLES-SUR-MER",
+      "cj": 7210,
+      "eff": "22",
+      "sigle": null
+    },
+    "200063402": {
+      "nom": "COMMUNE D'ANNECY",
+      "cj": 7210,
+      "eff": "51",
+      "sigle": null
+    },
+    "200085579": {
+      "nom": "COMMUNE DE CARENTAN-LES-MARAIS",
+      "cj": 7210,
+      "eff": "31",
+      "sigle": null
+    },
+    "200085751": {
+      "nom": "ENTRE BIEVRE ET RHONE",
+      "cj": 7346,
+      "eff": "32",
+      "sigle": null
+    },
+    "200089456": {
+      "nom": "COMMUNAUTE D'AGGLOMERATION SEINE EURE",
+      "cj": 7348,
+      "eff": "41",
+      "sigle": "CASE"
+    },
+    "200093201": {
+      "nom": "METROPOLE EUROPEENNE DE LILLE",
+      "cj": 7344,
+      "eff": "51",
+      "sigle": "MEL"
+    },
+    "200093466": {
+      "nom": "LES EAUX DE MAYOTTE",
+      "cj": 7354,
+      "eff": "12",
+      "sigle": "LES EAUX DE MAYOTTE"
+    },
+    "200094332": {
+      "nom": "COLLECTIVITE EUROPEENNE D'ALSACE",
+      "cj": 7220,
+      "eff": "52",
+      "sigle": null
+    },
+    "200096386": {
+      "nom": "SYTRAL MOBILITES",
+      "cj": 7379,
+      "eff": "32",
+      "sigle": null
+    },
+    "200096956": {
+      "nom": "AGGLOMERATION D'AGEN",
+      "cj": 7348,
+      "eff": "42",
+      "sigle": null
+    },
+    "210100533": {
+      "nom": "COMMUNE DE BOURG EN BRESSE",
+      "cj": 7210,
+      "eff": "42",
+      "sigle": null
+    },
+    "210101432": {
+      "nom": "COMMUNE DE DIVONNE-LES-BAINS",
+      "cj": 7210,
+      "eff": "31",
+      "sigle": null
+    },
+    "210102836": {
+      "nom": "COMMUNE D OYONNAX",
+      "cj": 7210,
+      "eff": "41",
+      "sigle": null
+    },
+    "210206660": {
+      "nom": "COMMUNE DE SAINT QUENTIN",
+      "cj": 7210,
+      "eff": "42",
+      "sigle": null
+    },
+    "210301859": {
+      "nom": "COMMUNE DE MONTLUCON",
+      "cj": 7210,
+      "eff": "41",
+      "sigle": null
+    },
+    "210303103": {
+      "nom": "COMMUNE DE VICHY",
+      "cj": 7210,
+      "eff": "41",
+      "sigle": null
+    },
+    "210303210": {
+      "nom": "COMMUNE D YZEURE",
+      "cj": 7210,
+      "eff": "32",
+      "sigle": null
+    },
+    "210600276": {
+      "nom": "COMMUNE DE CAGNES SUR MER",
+      "cj": 7210,
+      "eff": "41",
+      "sigle": null
+    },
+    "210600292": {
+      "nom": "COMMUNE DE CANNES",
+      "cj": 7210,
+      "eff": "51",
+      "sigle": null
+    },
+    "210600797": {
+      "nom": "COMMUNE DE MANDELIEU LA NAPOULE",
+      "cj": 7210,
+      "eff": "41",
+      "sigle": null
+    },
+    "210600839": {
+      "nom": "COMMUNE DE MENTON",
+      "cj": 7210,
+      "eff": "42",
+      "sigle": null
+    },
+    "210600888": {
+      "nom": "COMMUNE DE NICE",
+      "cj": 7210,
+      "eff": "52",
+      "sigle": null
+    },
+    "210601043": {
+      "nom": "COMMUNE DE ROQUEBRUNE CAP MARTIN",
+      "cj": 7210,
+      "eff": "32",
+      "sigle": null
+    },
+    "210601522": {
+      "nom": "COMMUNE DE VALBONNE",
+      "cj": 7210,
+      "eff": "41",
+      "sigle": null
+    },
+    "210601571": {
+      "nom": "COMMUNE DE VENCE",
+      "cj": 7210,
+      "eff": "32",
+      "sigle": null
+    },
+    "210700191": {
+      "nom": "COMMUNE D AUBENAS",
+      "cj": 7210,
+      "eff": "32",
+      "sigle": null
+    },
+    "210800967": {
+      "nom": "COMMUNE DE CHARLEVILLE-MEZIERES",
+      "cj": 7210,
+      "eff": "42",
+      "sigle": null
+    },
+    "210902250": {
+      "nom": "COMMUNE DE PAMIERS",
+      "cj": 7210,
+      "eff": "32",
+      "sigle": null
+    },
+    "211003744": {
+      "nom": "COMMUNE DE TROYES",
+      "cj": 7210,
+      "eff": "42",
+      "sigle": null
+    },
+    "211100698": {
+      "nom": "COMMUNE DE CARCASSONNE",
+      "cj": 7210,
+      "eff": "42",
+      "sigle": null
+    },
+    "211102025": {
+      "nom": "COMMUNE DE LEUCATE",
+      "cj": 7210,
+      "eff": "32",
+      "sigle": null
+    },
+    "211102629": {
+      "nom": "COMMUNE DE NARBONNE",
+      "cj": 7210,
+      "eff": "42",
+      "sigle": null
+    },
+    "211202023": {
+      "nom": "COMMUNE DE RODEZ",
+      "cj": 7210,
+      "eff": "41",
+      "sigle": null
+    },
+    "211300041": {
+      "nom": "COMMUNE D ARLES",
+      "cj": 7210,
+      "eff": "42",
+      "sigle": null
+    },
+    "211300058": {
+      "nom": "COMMUNE D AUBAGNE",
+      "cj": 7210,
+      "eff": "42",
+      "sigle": null
+    },
+    "211300199": {
+      "nom": "COMMUNE DE CABRIES",
+      "cj": 7210,
+      "eff": "32",
+      "sigle": null
+    },
+    "211300280": {
+      "nom": "COMMUNE DE LA CIOTAT",
+      "cj": 7210,
+      "eff": "42",
+      "sigle": null
+    },
+    "211300397": {
+      "nom": "COMMUNE DE FOS SUR MER",
+      "cj": 7210,
+      "eff": "41",
+      "sigle": null
+    },
+    "211300470": {
+      "nom": "COMMUNE D ISTRES",
+      "cj": 7210,
+      "eff": "42",
+      "sigle": null
+    },
+    "211300512": {
+      "nom": "COMMUNE DE LANCON PROVENCE",
+      "cj": 7210,
+      "eff": "31",
+      "sigle": null
+    },
+    "211300546": {
+      "nom": "COMMUNE DE MARIGNANE",
+      "cj": 7210,
+      "eff": "41",
+      "sigle": null
+    },
+    "211300553": {
+      "nom": "COMMUNE DE MARSEILLE",
+      "cj": 7210,
+      "eff": "53",
+      "sigle": null
+    },
+    "211300710": {
+      "nom": "COMMUNE LES PENNES MIRABEAU",
+      "cj": 7210,
+      "eff": "41",
+      "sigle": null
+    },
+    "211300876": {
+      "nom": "COMMUNE DE ROUSSET",
+      "cj": 7210,
+      "eff": "32",
+      "sigle": null
+    },
+    "211301031": {
+      "nom": "COMMUNE DE SALON DE PROVENCE",
+      "cj": 7210,
+      "eff": "42",
+      "sigle": null
+    },
+    "211301080": {
+      "nom": "COMMUNE DE TARASCON",
+      "cj": 7210,
+      "eff": "32",
+      "sigle": null
+    },
+    "211400478": {
+      "nom": "COMMUNE DE BAYEUX",
+      "cj": 7210,
+      "eff": "32",
+      "sigle": null
+    },
+    "211401187": {
+      "nom": "COMMUNE DE CAEN",
+      "cj": 7210,
+      "eff": "42",
+      "sigle": null
+    },
+    "211403332": {
+      "nom": "COMMUNE DE HONFLEUR",
+      "cj": 7210,
+      "eff": "32",
+      "sigle": null
+    },
+    "211403662": {
+      "nom": "COMMUNE DE LISIEUX",
+      "cj": 7210,
+      "eff": "32",
+      "sigle": null
+    },
+    "211404884": {
+      "nom": "COMMUNE DE OUISTREHAM",
+      "cj": 7210,
+      "eff": "22",
+      "sigle": null
+    },
+    "211600150": {
+      "nom": "COMMUNE D ANGOULEME",
+      "cj": 7210,
+      "eff": "42",
+      "sigle": null
+    },
+    "211702998": {
+      "nom": "COMMUNE DE ROCHEFORT",
+      "cj": 7210,
+      "eff": "41",
+      "sigle": null
+    },
+    "211802798": {
+      "nom": "COMMUNE DE VIERZON",
+      "cj": 7210,
+      "eff": "41",
+      "sigle": null
+    },
+    "211903109": {
+      "nom": "COMMUNE DE BRIVE LA GAILLARDE",
+      "cj": 7210,
+      "eff": "42",
+      "sigle": null
+    },
+    "212000046": {
+      "nom": "COMMUNE D AJACCIO",
+      "cj": 7210,
+      "eff": "51",
+      "sigle": null
+    },
+    "212000335": {
+      "nom": "COMMUNE DE BASTIA",
+      "cj": 7210,
+      "eff": "42",
+      "sigle": null
+    },
+    "212000962": {
+      "nom": "COMMUNE DE CORTE",
+      "cj": 7210,
+      "eff": "22",
+      "sigle": null
+    },
+    "212100549": {
+      "nom": "COMMUNE DE BEAUNE",
+      "cj": 7210,
+      "eff": "32",
+      "sigle": null
+    },
+    "212102313": {
+      "nom": "COMMUNE DE DIJON",
+      "cj": 7210,
+      "eff": "51",
+      "sigle": null
+    },
+    "212201131": {
+      "nom": "COMMUNE DE LANNION",
+      "cj": 7210,
+      "eff": "41",
+      "sigle": null
+    },
+    "212201685": {
+      "nom": "COMMUNE DE PERROS GUIREC",
+      "cj": 7210,
+      "eff": "31",
+      "sigle": null
+    },
+    "212202782": {
+      "nom": "COMMUNE DE SAINT BRIEUC",
+      "cj": 7210,
+      "eff": "42",
+      "sigle": null
+    },
+    "212400378": {
+      "nom": "COMMUNE DE BERGERAC",
+      "cj": 7210,
+      "eff": "41",
+      "sigle": null
+    },
+    "212601983": {
+      "nom": "COMMUNE DE MONTELIMAR",
+      "cj": 7210,
+      "eff": "41",
+      "sigle": null
+    },
+    "212603245": {
+      "nom": "COMMUNE DE SAINT PAUL TROIS CHATEAUX",
+      "cj": 7210,
+      "eff": "32",
+      "sigle": null
+    },
+    "212603625": {
+      "nom": "COMMUNE DE VALENCE",
+      "cj": 7210,
+      "eff": "42",
+      "sigle": null
+    },
+    "212703755": {
+      "nom": "COMMUNE DE LOUVIERS",
+      "cj": 7210,
+      "eff": "41",
+      "sigle": null
+    },
+    "212801344": {
+      "nom": "COMMUNE DE DREUX",
+      "cj": 7210,
+      "eff": "41",
+      "sigle": null
+    },
+    "212900195": {
+      "nom": "COMMUNE DE BREST",
+      "cj": 7210,
+      "eff": "41",
+      "sigle": null
+    },
+    "212900260": {
+      "nom": "COMMUNE DE CHATEAULIN",
+      "cj": 7210,
+      "eff": "22",
+      "sigle": null
+    },
+    "212900393": {
+      "nom": "COMMUNE DE CONCARNEAU",
+      "cj": 7210,
+      "eff": "32",
+      "sigle": null
+    },
+    "212901516": {
+      "nom": "COMMUNE DE MORLAIX",
+      "cj": 7210,
+      "eff": "32",
+      "sigle": null
+    },
+    "212902126": {
+      "nom": "COMMUNE DE PLOUZANE",
+      "cj": 7210,
+      "eff": "31",
+      "sigle": null
+    },
+    "212902324": {
+      "nom": "COMMUNE DE QUIMPER",
+      "cj": 7210,
+      "eff": "42",
+      "sigle": null
+    },
+    "213000326": {
+      "nom": "COMMUNE DE BEAUCAIRE",
+      "cj": 7210,
+      "eff": "32",
+      "sigle": null
+    },
+    "213001332": {
+      "nom": "COMMUNE DE LE GRAU-DU-ROI",
+      "cj": 7210,
+      "eff": "32",
+      "sigle": null
+    },
+    "213001894": {
+      "nom": "COMMUNE DE NIMES",
+      "cj": 7210,
+      "eff": "51",
+      "sigle": null
+    },
+    "213100696": {
+      "nom": "COMMUNE DE BLAGNAC",
+      "cj": 7210,
+      "eff": "42",
+      "sigle": null
+    },
+    "213101496": {
+      "nom": "COMMUNE DE COLOMIERS",
+      "cj": 7210,
+      "eff": "42",
+      "sigle": null
+    },
+    "213105554": {
+      "nom": "COMMUNE DE TOULOUSE",
+      "cj": 7210,
+      "eff": "53",
+      "sigle": null
+    },
+    "213300098": {
+      "nom": "COMMUNE D'ARCACHON",
+      "cj": 7210,
+      "eff": "32",
+      "sigle": null
+    },
+    "213300635": {
+      "nom": "COMMUNE DE BORDEAUX",
+      "cj": 7210,
+      "eff": "52",
+      "sigle": null
+    },
+    "213301625": {
+      "nom": "COMMUNE D'EYSINES",
+      "cj": 7210,
+      "eff": "41",
+      "sigle": null
+    },
+    "213302433": {
+      "nom": "COMMUNE DE LIBOURNE",
+      "cj": 7210,
+      "eff": "41",
+      "sigle": null
+    },
+    "213302813": {
+      "nom": "COMMUNE DE MERIGNAC",
+      "cj": 7210,
+      "eff": "42",
+      "sigle": null
+    },
+    "213303183": {
+      "nom": "COMMUNE DE PESSAC",
+      "cj": 7210,
+      "eff": "42",
+      "sigle": null
+    },
+    "213304496": {
+      "nom": "COMMUNE DE SAINT MEDARD EN JALLES",
+      "cj": 7210,
+      "eff": "41",
+      "sigle": null
+    },
+    "213305220": {
+      "nom": "COMMUNE DE TALENCE",
+      "cj": 7210,
+      "eff": "41",
+      "sigle": null
+    },
+    "213305501": {
+      "nom": "COMMUNE DE VILLENAVE D'ORNON",
+      "cj": 7210,
+      "eff": "41",
+      "sigle": null
+    },
+    "213400039": {
+      "nom": "COMMUNE D AGDE",
+      "cj": 7210,
+      "eff": "42",
+      "sigle": null
+    },
+    "213400328": {
+      "nom": "COMMUNE DE BEZIERS",
+      "cj": 7210,
+      "eff": "51",
+      "sigle": null
+    },
+    "213401540": {
+      "nom": "COMMUNE DE MAUGUIO",
+      "cj": 7210,
+      "eff": "41",
+      "sigle": null
+    },
+    "213401722": {
+      "nom": "COMMUNE DE MONTPELLIER",
+      "cj": 7210,
+      "eff": "52",
+      "sigle": null
+    },
+    "213403017": {
+      "nom": "COMMUNE DE SETE",
+      "cj": 7210,
+      "eff": "42",
+      "sigle": null
+    },
+    "213500937": {
+      "nom": "COMMUNE DE DINARD",
+      "cj": 7210,
+      "eff": "32",
+      "sigle": null
+    },
+    "213501521": {
+      "nom": "COMMUNE DE LIFFRE",
+      "cj": 7210,
+      "eff": "22",
+      "sigle": null
+    },
+    "213502388": {
+      "nom": "COMMUNE DE RENNES",
+      "cj": 7210,
+      "eff": "51",
+      "sigle": null
+    },
+    "213502818": {
+      "nom": "COMMUNE DE SAINT JACQUES DE LA LANDE",
+      "cj": 7210,
+      "eff": "32",
+      "sigle": null
+    },
+    "213502883": {
+      "nom": "COMMUNE DE SAINT MALO",
+      "cj": 7210,
+      "eff": "42",
+      "sigle": null
+    },
+    "213600448": {
+      "nom": "COMMUNE DE CHATEAUROUX",
+      "cj": 7210,
+      "eff": "41",
+      "sigle": null
+    },
+    "213700503": {
+      "nom": "COMMUNE DE CHAMBRAY LES TOURS",
+      "cj": 7210,
+      "eff": "32",
+      "sigle": null
+    },
+    "213702616": {
+      "nom": "COMMUNE DE TOURS",
+      "cj": 7210,
+      "eff": "51",
+      "sigle": null
+    },
+    "213801517": {
+      "nom": "COMMUNE D ECHIROLLES",
+      "cj": 7210,
+      "eff": "42",
+      "sigle": null
+    },
+    "213801855": {
+      "nom": "COMMUNE DE GRENOBLE",
+      "cj": 7210,
+      "eff": "51",
+      "sigle": null
+    },
+    "213801913": {
+      "nom": "COMMUNE D HUEZ",
+      "cj": 7210,
+      "eff": "22",
+      "sigle": null
+    },
+    "213803828": {
+      "nom": "COMMUNE DE SAINT EGREVE",
+      "cj": 7210,
+      "eff": "41",
+      "sigle": null
+    },
+    "213805161": {
+      "nom": "COMMUNE DE LA TRONCHE",
+      "cj": 7210,
+      "eff": "22",
+      "sigle": null
+    },
+    "213805278": {
+      "nom": "COMMUNE DE VAUJANY",
+      "cj": 7210,
+      "eff": "22",
+      "sigle": null
+    },
+    "213805443": {
+      "nom": "COMMUNE DE VIENNE",
+      "cj": 7210,
+      "eff": "41",
+      "sigle": null
+    },
+    "213903008": {
+      "nom": "COMMUNE DE LONS-LE-SAUNIER",
+      "cj": 7210,
+      "eff": "32",
+      "sigle": null
+    },
+    "214000465": {
+      "nom": "COMMUNE DE BISCARROSSE",
+      "cj": 7210,
+      "eff": "32",
+      "sigle": null
+    },
+    "214201873": {
+      "nom": "COMMUNE DE ROANNE",
+      "cj": 7210,
+      "eff": "41",
+      "sigle": null
+    },
+    "214202186": {
+      "nom": "COMMUNE DE SAINT ETIENNE",
+      "cj": 7210,
+      "eff": "51",
+      "sigle": null
+    },
+    "214202798": {
+      "nom": "COMMUNE DE SAINT JUST SAINT RAMBERT",
+      "cj": 7210,
+      "eff": "32",
+      "sigle": null
+    },
+    "214400269": {
+      "nom": "COMMUNE DE CARQUEFOU",
+      "cj": 7210,
+      "eff": "41",
+      "sigle": null
+    },
+    "214400475": {
+      "nom": "COMMUNE DE COUERON",
+      "cj": 7210,
+      "eff": "41",
+      "sigle": null
+    },
+    "214400699": {
+      "nom": "COMMUNE DE GUERANDE",
+      "cj": 7210,
+      "eff": "32",
+      "sigle": null
+    },
+    "214401093": {
+      "nom": "COMMUNE DE NANTES",
+      "cj": 7210,
+      "eff": "52",
+      "sigle": null
+    },
+    "214401143": {
+      "nom": "COMMUNE D'ORVAULT",
+      "cj": 7210,
+      "eff": "41",
+      "sigle": null
+    },
+    "214401325": {
+      "nom": "COMMUNE DE PORNICHET",
+      "cj": 7210,
+      "eff": "32",
+      "sigle": null
+    },
+    "214401432": {
+      "nom": "COMMUNE DE REZE",
+      "cj": 7210,
+      "eff": "42",
+      "sigle": null
+    },
+    "214401622": {
+      "nom": "COMMUNE DE SAINT-HERBLAIN",
+      "cj": 7210,
+      "eff": "42",
+      "sigle": null
+    },
+    "214401846": {
+      "nom": "COMMUNE DE SAINT-NAZAIRE",
+      "cj": 7210,
+      "eff": "42",
+      "sigle": null
+    },
+    "214401903": {
+      "nom": "COMMUNE DE SAINT-SEBASTIEN-SUR-LOIRE",
+      "cj": 7210,
+      "eff": "41",
+      "sigle": null
+    },
+    "214402018": {
+      "nom": "COMMUNE DE SUCE-SUR-ERDRE",
+      "cj": 7210,
+      "eff": "22",
+      "sigle": null
+    },
+    "214502346": {
+      "nom": "COMMUNE D'ORLEANS",
+      "cj": 7210,
+      "eff": "51",
+      "sigle": null
+    },
+    "214700015": {
+      "nom": "COMMUNE D AGEN",
+      "cj": 7210,
+      "eff": "31",
+      "sigle": null
+    },
+    "214703233": {
+      "nom": "COMMUNE DE VILLENEUVE SUR LOT",
+      "cj": 7210,
+      "eff": "41",
+      "sigle": null
+    },
+    "214900078": {
+      "nom": "COMMUNE D'ANGERS",
+      "cj": 7210,
+      "eff": "51",
+      "sigle": null
+    },
+    "215104217": {
+      "nom": "COMMUNE DE REIMS",
+      "cj": 7210,
+      "eff": "51",
+      "sigle": null
+    },
+    "215300963": {
+      "nom": "COMMUNE D'ERNEE",
+      "cj": 7210,
+      "eff": "22",
+      "sigle": null
+    },
+    "215301300": {
+      "nom": "COMMUNE DE LAVAL",
+      "cj": 7210,
+      "eff": "42",
+      "sigle": null
+    },
+    "215301474": {
+      "nom": "COMMUNE DE MAYENNE",
+      "cj": 7210,
+      "eff": "21",
+      "sigle": null
+    },
+    "215405473": {
+      "nom": "COMMUNE DE VANDOEUVRE LES NANCY",
+      "cj": 7210,
+      "eff": "41",
+      "sigle": null
+    },
+    "215601212": {
+      "nom": "COMMUNE DE LORIENT",
+      "cj": 7210,
+      "eff": "42",
+      "sigle": null
+    },
+    "215602608": {
+      "nom": "COMMUNE DE VANNES",
+      "cj": 7210,
+      "eff": "42",
+      "sigle": null
+    },
+    "215702275": {
+      "nom": "COMMUNE DE FORBACH",
+      "cj": 7210,
+      "eff": "32",
+      "sigle": null
+    },
+    "215704636": {
+      "nom": "COMMUNE DE METZ",
+      "cj": 7210,
+      "eff": "51",
+      "sigle": null
+    },
+    "215706722": {
+      "nom": "COMMUNE DE THIONVILLE",
+      "cj": 7210,
+      "eff": "42",
+      "sigle": null
+    },
+    "215707514": {
+      "nom": "COMMUNE DE WOIPPY",
+      "cj": 7210,
+      "eff": "32",
+      "sigle": null
+    },
+    "215800624": {
+      "nom": "COMMUNE DE CHATEAU CHINON VILLE",
+      "cj": 7210,
+      "eff": "12",
+      "sigle": null
+    },
+    "215801945": {
+      "nom": "COMMUNE DE NEVERS",
+      "cj": 7210,
+      "eff": "41",
+      "sigle": null
+    },
+    "215900283": {
+      "nom": "COMMUNE D'AUBY",
+      "cj": 7210,
+      "eff": "31",
+      "sigle": null
+    },
+    "215901539": {
+      "nom": "COMMUNE DE CONDE SUR L ESCAUT",
+      "cj": 7210,
+      "eff": "32",
+      "sigle": null
+    },
+    "215901786": {
+      "nom": "COMMUNE DE DOUAI",
+      "cj": 7210,
+      "eff": "42",
+      "sigle": null
+    },
+    "215902719": {
+      "nom": "COMMUNE DE GRANDE SYNTHE",
+      "cj": 7210,
+      "eff": "42",
+      "sigle": null
+    },
+    "215902735": {
+      "nom": "COMMUNE DE GRAVELINES",
+      "cj": 7210,
+      "eff": "41",
+      "sigle": null
+    },
+    "215902958": {
+      "nom": "COMMUNE D'HAZEBROUCK",
+      "cj": 7210,
+      "eff": "32",
+      "sigle": null
+    },
+    "215903287": {
+      "nom": "COMMUNE DE LAMBERSART",
+      "cj": 7210,
+      "eff": "41",
+      "sigle": null
+    },
+    "215903782": {
+      "nom": "COMMUNE DE MARCQ EN BAROEUL",
+      "cj": 7210,
+      "eff": "41",
+      "sigle": null
+    },
+    "215903865": {
+      "nom": "COMMUNE DE MARQUETTE LEZ LILLE",
+      "cj": 7210,
+      "eff": "32",
+      "sigle": null
+    },
+    "215905605": {
+      "nom": "COMMUNE DE SECLIN",
+      "cj": 7210,
+      "eff": "32",
+      "sigle": null
+    },
+    "215906066": {
+      "nom": "COMMUNE DE VALENCIENNES",
+      "cj": 7210,
+      "eff": "42",
+      "sigle": null
+    },
+    "216004101": {
+      "nom": "COMMUNE DE MONTATAIRE",
+      "cj": 7210,
+      "eff": "41",
+      "sigle": null
+    },
+    "216006031": {
+      "nom": "COMMUNE DE SENLIS",
+      "cj": 7210,
+      "eff": "32",
+      "sigle": null
+    },
+    "216201087": {
+      "nom": "COMMUNE DE BERCK",
+      "cj": 7210,
+      "eff": "32",
+      "sigle": null
+    },
+    "216201608": {
+      "nom": "COMMUNE DE BOULOGNE SUR MER",
+      "cj": 7210,
+      "eff": "42",
+      "sigle": null
+    },
+    "216201780": {
+      "nom": "COMMUNE DE BRUAY LA BUISSIERE",
+      "cj": 7210,
+      "eff": "41",
+      "sigle": null
+    },
+    "216202150": {
+      "nom": "COMMUNE DE CARVIN",
+      "cj": 7210,
+      "eff": "32",
+      "sigle": null
+    },
+    "216204271": {
+      "nom": "COMMUNE DE HENIN BEAUMONT",
+      "cj": 7210,
+      "eff": "41",
+      "sigle": null
+    },
+    "216205104": {
+      "nom": "COMMUNE DE LIEVIN",
+      "cj": 7210,
+      "eff": "41",
+      "sigle": null
+    },
+    "216207654": {
+      "nom": "COMMUNE DE SAINT OMER",
+      "cj": 7210,
+      "eff": "32",
+      "sigle": null
+    },
+    "216209106": {
+      "nom": "COMMUNE DE BETHUNE",
+      "cj": 7210,
+      "eff": "41",
+      "sigle": null
+    },
+    "216301242": {
+      "nom": "COMMUNE DE COURNON D AUVERGNE",
+      "cj": 7210,
+      "eff": "41",
+      "sigle": null
+    },
+    "216303008": {
+      "nom": "COMMUNE DE RIOM",
+      "cj": 7210,
+      "eff": "32",
+      "sigle": null
+    },
+    "216400242": {
+      "nom": "COMMUNE D ANGLET",
+      "cj": 7210,
+      "eff": "41",
+      "sigle": null
+    },
+    "216401026": {
+      "nom": "COMMUNE DE BAYONNE",
+      "cj": 7210,
+      "eff": "42",
+      "sigle": null
+    },
+    "216401224": {
+      "nom": "COMMUNE DE BIARRITZ",
+      "cj": 7210,
+      "eff": "41",
+      "sigle": null
+    },
+    "216403485": {
+      "nom": "COMMUNE DE LONS",
+      "cj": 7210,
+      "eff": "32",
+      "sigle": null
+    },
+    "216404459": {
+      "nom": "COMMUNE DE PAU",
+      "cj": 7210,
+      "eff": "42",
+      "sigle": null
+    },
+    "216502864": {
+      "nom": "COMMUNE DE LOURDES",
+      "cj": 7210,
+      "eff": "32",
+      "sigle": null
+    },
+    "216504407": {
+      "nom": "COMMUNE DE TARBES",
+      "cj": 7210,
+      "eff": "42",
+      "sigle": null
+    },
+    "216600379": {
+      "nom": "COMMUNE DE CANET EN ROUSSILLON",
+      "cj": 7210,
+      "eff": "32",
+      "sigle": null
+    },
+    "216601369": {
+      "nom": "COMMUNE DE PERPIGNAN",
+      "cj": 7210,
+      "eff": "51",
+      "sigle": null
+    },
+    "216601716": {
+      "nom": "COMMUNE DE SAINT-CYPRIEN",
+      "cj": 7210,
+      "eff": "32",
+      "sigle": null
+    },
+    "216601724": {
+      "nom": "COMMUNE DE SAINT-ESTEVE",
+      "cj": 7210,
+      "eff": "31",
+      "sigle": null
+    },
+    "216701805": {
+      "nom": "COMMUNE DE HAGUENAU",
+      "cj": 7210,
+      "eff": "22",
+      "sigle": null
+    },
+    "216704478": {
+      "nom": "COMMUNE DE SCHILTIGHEIM",
+      "cj": 7210,
+      "eff": "41",
+      "sigle": null
+    },
+    "216800664": {
+      "nom": "COMMUNE DE COLMAR",
+      "cj": 7210,
+      "eff": "42",
+      "sigle": null
+    },
+    "216802249": {
+      "nom": "COMMUNE DE MULHOUSE",
+      "cj": 7210,
+      "eff": "51",
+      "sigle": null
+    },
+    "216803767": {
+      "nom": "COMMUNE DE WITTENHEIM",
+      "cj": 7210,
+      "eff": "32",
+      "sigle": null
+    },
+    "216900340": {
+      "nom": "COMMUNE DE CALUIRE ET CUIRE",
+      "cj": 7210,
+      "eff": "42",
+      "sigle": null
+    },
+    "216902643": {
+      "nom": "COMMUNE DE VILLEFRANCHE SUR SAONE",
+      "cj": 7210,
+      "eff": "41",
+      "sigle": null
+    },
+    "216902668": {
+      "nom": "COMMUNE DE VILLEURBANNE",
+      "cj": 7210,
+      "eff": "51",
+      "sigle": null
+    },
+    "216902825": {
+      "nom": "COMMUNE DE MEYZIEU",
+      "cj": 7210,
+      "eff": "41",
+      "sigle": null
+    },
+    "216902908": {
+      "nom": "COMMUNE DE SAINT PRIEST",
+      "cj": 7210,
+      "eff": "42",
+      "sigle": null
+    },
+    "217005503": {
+      "nom": "COMMUNE DE VESOUL",
+      "cj": 7210,
+      "eff": "32",
+      "sigle": null
+    },
+    "217101534": {
+      "nom": "COMMUNE DU CREUSOT",
+      "cj": 7210,
+      "eff": "32",
+      "sigle": null
+    },
+    "217102706": {
+      "nom": "COMMUNE DE MACON",
+      "cj": 7210,
+      "eff": "42",
+      "sigle": null
+    },
+    "217201813": {
+      "nom": "COMMUNE DU MANS",
+      "cj": 7210,
+      "eff": "51",
+      "sigle": null
+    },
+    "217300110": {
+      "nom": "COMMUNE D ALBERTVILLE",
+      "cj": 7210,
+      "eff": "41",
+      "sigle": null
+    },
+    "217300151": {
+      "nom": "COMMUNE DES ALLUES",
+      "cj": 7210,
+      "eff": "22",
+      "sigle": null
+    },
+    "217303031": {
+      "nom": "COMMUNE D UGINE",
+      "cj": 7210,
+      "eff": "22",
+      "sigle": null
+    },
+    "217400084": {
+      "nom": "COMMUNE D AMBILLY",
+      "cj": 7210,
+      "eff": "22",
+      "sigle": null
+    },
+    "217400563": {
+      "nom": "COMMUNE DE CHAMONIX MONT BLANC",
+      "cj": 7210,
+      "eff": "32",
+      "sigle": null
+    },
+    "217400803": {
+      "nom": "COMMUNE DE LA CLUSAZ",
+      "cj": 7210,
+      "eff": "22",
+      "sigle": null
+    },
+    "217401736": {
+      "nom": "COMMUNE DE MEGEVE",
+      "cj": 7210,
+      "eff": "32",
+      "sigle": null
+    },
+    "217402080": {
+      "nom": "COMMUNE DE PASSY",
+      "cj": 7210,
+      "eff": "32",
+      "sigle": null
+    },
+    "217402429": {
+      "nom": "COMMUNE DE SAINT JORIOZ",
+      "cj": 7210,
+      "eff": "22",
+      "sigle": null
+    },
+    "217402817": {
+      "nom": "COMMUNE DE THONON LES BAINS",
+      "cj": 7210,
+      "eff": "41",
+      "sigle": null
+    },
+    "217500016": {
+      "nom": "VILLE DE PARIS",
+      "cj": 7229,
+      "eff": "53",
+      "sigle": null
+    },
+    "217602598": {
+      "nom": "COMMUNE DE FECAMP",
+      "cj": 7210,
+      "eff": "41",
+      "sigle": null
+    },
+    "217603513": {
+      "nom": "COMMUNE DE LE HAVRE",
+      "cj": 7210,
+      "eff": "51",
+      "sigle": null
+    },
+    "217603844": {
+      "nom": "COMMUNE DE LILLEBONNE",
+      "cj": 7210,
+      "eff": "32",
+      "sigle": null
+    },
+    "217604479": {
+      "nom": "COMMUNE DE MONTIVILLIERS",
+      "cj": 7210,
+      "eff": "32",
+      "sigle": null
+    },
+    "217605401": {
+      "nom": "COMMUNE DE ROUEN",
+      "cj": 7210,
+      "eff": "51",
+      "sigle": null
+    },
+    "217700582": {
+      "nom": "COMMUNE DE BUSSY-SAINT-GEORGES",
+      "cj": 7210,
+      "eff": "41",
+      "sigle": null
+    },
+    "217701085": {
+      "nom": "COMMUNE DE CHELLES",
+      "cj": 7210,
+      "eff": "42",
+      "sigle": null
+    },
+    "217701119": {
+      "nom": "COMMUNE DE CHESSY",
+      "cj": 7210,
+      "eff": "31",
+      "sigle": null
+    },
+    "217702844": {
+      "nom": "COMMUNE MEAUX",
+      "cj": 7210,
+      "eff": "51",
+      "sigle": null
+    },
+    "217702885": {
+      "nom": "COMMUNE MELUN",
+      "cj": 7210,
+      "eff": "42",
+      "sigle": null
+    },
+    "217703735": {
+      "nom": "COMMUNE PONTAULT COMBAULT",
+      "cj": 7210,
+      "eff": "42",
+      "sigle": null
+    },
+    "217803113": {
+      "nom": "COMMUNE DE HOUILLES",
+      "cj": 7210,
+      "eff": "41",
+      "sigle": null
+    },
+    "217804236": {
+      "nom": "COMMUNE DE MONTIGNY LE BRETONNEUX",
+      "cj": 7210,
+      "eff": "42",
+      "sigle": null
+    },
+    "217805175": {
+      "nom": "COMMUNE DE RAMBOUILLET",
+      "cj": 7210,
+      "eff": "41",
+      "sigle": null
+    },
+    "217805860": {
+      "nom": "COMMUNE DE SARTROUVILLE",
+      "cj": 7210,
+      "eff": "42",
+      "sigle": null
+    },
+    "217806462": {
+      "nom": "COMMUNE DE VERSAILLES",
+      "cj": 7210,
+      "eff": "51",
+      "sigle": null
+    },
+    "217901917": {
+      "nom": "COMMUNE DE NIORT",
+      "cj": 7210,
+      "eff": "42",
+      "sigle": null
+    },
+    "218000198": {
+      "nom": "COMMUNE D'AMIENS",
+      "cj": 7210,
+      "eff": "42",
+      "sigle": null
+    },
+    "218100659": {
+      "nom": "COMMUNE DE CASTRES",
+      "cj": 7210,
+      "eff": "42",
+      "sigle": null
+    },
+    "218201127": {
+      "nom": "COMMUNE DE MOISSAC",
+      "cj": 7210,
+      "eff": "32",
+      "sigle": null
+    },
+    "218201218": {
+      "nom": "COMMUNE DE MONTAUBAN",
+      "cj": 7210,
+      "eff": "42",
+      "sigle": null
+    },
+    "218300234": {
+      "nom": "COMMUNE DE BRIGNOLES",
+      "cj": 7210,
+      "eff": "32",
+      "sigle": null
+    },
+    "218300366": {
+      "nom": "COMMUNE DE CAVALAIRE SUR MER",
+      "cj": 7210,
+      "eff": "31",
+      "sigle": null
+    },
+    "218300614": {
+      "nom": "COMMUNE DE FREJUS",
+      "cj": 7210,
+      "eff": "42",
+      "sigle": null
+    },
+    "218300622": {
+      "nom": "COMMUNE DE LA GARDE",
+      "cj": 7210,
+      "eff": "41",
+      "sigle": null
+    },
+    "218300689": {
+      "nom": "COMMUNE DE GRIMAUD",
+      "cj": 7210,
+      "eff": "31",
+      "sigle": null
+    },
+    "218300697": {
+      "nom": "COMMUNE D HYERES",
+      "cj": 7210,
+      "eff": "42",
+      "sigle": null
+    },
+    "218301075": {
+      "nom": "COMMUNE DE ROQUEBRUNE SUR ARGENS",
+      "cj": 7210,
+      "eff": "41",
+      "sigle": null
+    },
+    "218301158": {
+      "nom": "COMMUNE DE SAINTE MAXIME",
+      "cj": 7210,
+      "eff": "32",
+      "sigle": null
+    },
+    "218301182": {
+      "nom": "COMMUNE DE SAINT RAPHAEL",
+      "cj": 7210,
+      "eff": "42",
+      "sigle": null
+    },
+    "218301190": {
+      "nom": "COMMUNE DE SAINT TROPEZ",
+      "cj": 7210,
+      "eff": "32",
+      "sigle": null
+    },
+    "218301232": {
+      "nom": "COMMUNE DE SANARY SUR MER",
+      "cj": 7210,
+      "eff": "32",
+      "sigle": null
+    },
+    "218301265": {
+      "nom": "COMMUNE DE LA SEYNE SUR MER",
+      "cj": 7210,
+      "eff": "42",
+      "sigle": null
+    },
+    "218301299": {
+      "nom": "COMMUNE DE SIX FOURS LES PLAGES",
+      "cj": 7210,
+      "eff": "41",
+      "sigle": null
+    },
+    "218301372": {
+      "nom": "COMMUNE DE TOULON",
+      "cj": 7210,
+      "eff": "51",
+      "sigle": null
+    },
+    "218400075": {
+      "nom": "COMMUNE D AVIGNON",
+      "cj": 7210,
+      "eff": "51",
+      "sigle": null
+    },
+    "218501096": {
+      "nom": "COMMUNE DES HERBIERS",
+      "cj": 7210,
+      "eff": "32",
+      "sigle": null
+    },
+    "218501914": {
+      "nom": "COMMUNE DE LA ROCHE-SUR-YON",
+      "cj": 7210,
+      "eff": "42",
+      "sigle": null
+    },
+    "218711406": {
+      "nom": "COMMUNE DE PANAZOL",
+      "cj": 7210,
+      "eff": "32",
+      "sigle": null
+    },
+    "241100593": {
+      "nom": "LE GRAND NARBONNE COMMUNAUTE D AGGLOMERATION",
+      "cj": 7348,
+      "eff": "41",
+      "sigle": null
+    },
+    "241400555": {
+      "nom": "COMMUNAUTE DE COMMUNES BAYEUX INTERCOM",
+      "cj": 7346,
+      "eff": "32",
+      "sigle": null
+    },
+    "241800507": {
+      "nom": "COMMUNAUTE AGGLOMERATION BOURGES PLUS",
+      "cj": 7348,
+      "eff": "41",
+      "sigle": null
+    },
+    "242010056": {
+      "nom": "COMMUNAUTE D AGGLOMERATION DU PAYS AJACCIEN",
+      "cj": 7348,
+      "eff": "41",
+      "sigle": "CAPA"
+    },
+    "242100410": {
+      "nom": "DIJON METROPOLE",
+      "cj": 7344,
+      "eff": "42",
+      "sigle": null
+    },
+    "242500361": {
+      "nom": "CU GRAND BESANCON METROPOLE",
+      "cj": 7343,
+      "eff": "42",
+      "sigle": "CUGBM"
+    },
+    "242600252": {
+      "nom": "CC DU VAL DE DROME EN BIOVALLEE",
+      "cj": 7346,
+      "eff": "32",
+      "sigle": "CCVD"
+    },
+    "242900314": {
+      "nom": "BREST METROPOLE",
+      "cj": 7344,
+      "eff": "51",
+      "sigle": null
+    },
+    "242900660": {
+      "nom": "COMMUNAUTE COMMUNES PAYS FOUESNANTAIS",
+      "cj": 7346,
+      "eff": "22",
+      "sigle": null
+    },
+    "242900694": {
+      "nom": "CA QUIMPERLE COMMUNAUTE",
+      "cj": 7348,
+      "eff": "32",
+      "sigle": "QUIMPERLE COMMUNAUTE"
+    },
+    "242900769": {
+      "nom": "CONCARNEAU CORNOUAILLE AGGLOMERATION",
+      "cj": 7348,
+      "eff": "32",
+      "sigle": null
+    },
+    "242900835": {
+      "nom": "COMMUNAUTE D'AGGLOMERATION DE MORLAIX COMMUNAUTE",
+      "cj": 7348,
+      "eff": "32",
+      "sigle": null
+    },
+    "243000643": {
+      "nom": "COMMUNAUTE AGGLO NIMES METROPOLE",
+      "cj": 7348,
+      "eff": "32",
+      "sigle": null
+    },
+    "243100518": {
+      "nom": "TOULOUSE METROPOLE",
+      "cj": 7344,
+      "eff": "52",
+      "sigle": null
+    },
+    "243100633": {
+      "nom": "COMMUNAUTE D'AGGLOMERATION DU SICOVAL",
+      "cj": 7348,
+      "eff": "42",
+      "sigle": null
+    },
+    "243300316": {
+      "nom": "BORDEAUX METROPOLE",
+      "cj": 7344,
+      "eff": "52",
+      "sigle": "CUB"
+    },
+    "243400017": {
+      "nom": "MONTPELLIER MEDITERRANEE METROPOLE",
+      "cj": 7344,
+      "eff": "51",
+      "sigle": null
+    },
+    "243400769": {
+      "nom": "COMMUNAUTE D AGGLOMERATION BEZIERS MEDITERRANEE",
+      "cj": 7348,
+      "eff": "41",
+      "sigle": "CABM"
+    },
+    "243400819": {
+      "nom": "COMMUNAUTE D AGGLOMERATION HERAULT MEDITERRANEE",
+      "cj": 7348,
+      "eff": "41",
+      "sigle": null
+    },
+    "243500139": {
+      "nom": "RENNES METROPOLE",
+      "cj": 7344,
+      "eff": "51",
+      "sigle": null
+    },
+    "243600327": {
+      "nom": "CHATEAUROUX METROPOLE",
+      "cj": 7348,
+      "eff": "41",
+      "sigle": null
+    },
+    "243700754": {
+      "nom": "TOURS METROPOLE VAL DE LOIRE",
+      "cj": 7344,
+      "eff": "42",
+      "sigle": "TMVL"
+    },
+    "244000659": {
+      "nom": "COMMUNAUTE DE COMMUNES DU SEIGNANX",
+      "cj": 7346,
+      "eff": "21",
+      "sigle": null
+    },
+    "244000675": {
+      "nom": "COMMUNAUTE D AGGLOMERATION DU GRAND DAX",
+      "cj": 7348,
+      "eff": "32",
+      "sigle": null
+    },
+    "244000808": {
+      "nom": "MONT DE MARSAN AGGLOMERATION",
+      "cj": 7348,
+      "eff": "41",
+      "sigle": null
+    },
+    "244000865": {
+      "nom": "COMMUNAUTE DE COMMUNES MAREMNE ADOUR COTE SUD",
+      "cj": 7346,
+      "eff": "31",
+      "sigle": "MACS"
+    },
+    "244200770": {
+      "nom": "SAINT-ETIENNE METROPOLE",
+      "cj": 7344,
+      "eff": "42",
+      "sigle": "SEM"
+    },
+    "244400404": {
+      "nom": "METROPOLE NANTES METROPOLE",
+      "cj": 7344,
+      "eff": "51",
+      "sigle": null
+    },
+    "244400552": {
+      "nom": "COMMUNAUTE DE COMMUNES DU PAYS D'ANCENIS",
+      "cj": 7346,
+      "eff": "22",
+      "sigle": "COMPA"
+    },
+    "244400610": {
+      "nom": "COMMUNAUTE D'AGGLOMERATION DE LA PRESQU'ILE DE GUERANDE ATLANTIQUE",
+      "cj": 7348,
+      "eff": "32",
+      "sigle": "CAP ATLANTIQUE"
+    },
+    "244400644": {
+      "nom": "COMMUNAUTE D'AGGLO DE LA REGION NAZAIRIENNE ET DE L'ESTUAIRE",
+      "cj": 7348,
+      "eff": "41",
+      "sigle": "CARENE"
+    },
+    "244500211": {
+      "nom": "COMMUNAUTE DES COMMUNES GIENNOISES",
+      "cj": 7346,
+      "eff": "31",
+      "sigle": null
+    },
+    "244500468": {
+      "nom": "ORLEANS METROPOLE",
+      "cj": 7344,
+      "eff": "42",
+      "sigle": null
+    },
+    "244900015": {
+      "nom": "COMMUNAUTE URBAINE ANGERS LOIRE METROPOLE",
+      "cj": 7343,
+      "eff": "42",
+      "sigle": null
+    },
+    "244900882": {
+      "nom": "CC BAUGEOIS VALLEE",
+      "cj": 7346,
+      "eff": "22",
+      "sigle": null
+    },
+    "245300223": {
+      "nom": "COMMUNAUTE DE COMMUNES DU PAYS DE MESLAY GREZ",
+      "cj": 7346,
+      "eff": "22",
+      "sigle": null
+    },
+    "245400676": {
+      "nom": "METROPOLE DU GRAND NANCY",
+      "cj": 7344,
+      "eff": "42",
+      "sigle": null
+    },
+    "245700372": {
+      "nom": "COMMUNAUTE AGGLO FORBACH PORTE FRANCE",
+      "cj": 7348,
+      "eff": "22",
+      "sigle": null
+    },
+    "245701362": {
+      "nom": "COMMUNAUTE AGGLO PORTES DE FRANCE",
+      "cj": 7348,
+      "eff": "32",
+      "sigle": null
+    },
+    "245804406": {
+      "nom": "COMMUNAUTE D AGGLOMERATION DE NEVERS",
+      "cj": 7348,
+      "eff": "32",
+      "sigle": null
+    },
+    "245900428": {
+      "nom": "COMMUNAUTE URBAINE DE DUNKERQUE",
+      "cj": 7343,
+      "eff": "42",
+      "sigle": null
+    },
+    "246100663": {
+      "nom": "COMMUNAUTE URBAINE D'ALENCON",
+      "cj": 7343,
+      "eff": "41",
+      "sigle": null
+    },
+    "246200364": {
+      "nom": "COMMUNAUTE D'AGGLOMERATION DE LENS-LIEVIN",
+      "cj": 7348,
+      "eff": "32",
+      "sigle": null
+    },
+    "246200638": {
+      "nom": "SIVOM COMMUNAUTE DU BETHUNOIS",
+      "cj": 7345,
+      "eff": "41",
+      "sigle": null
+    },
+    "246500482": {
+      "nom": "COMMUNAUTE DE COMMUNES DE HAUTE BIGORRE",
+      "cj": 7346,
+      "eff": "31",
+      "sigle": null
+    },
+    "246600282": {
+      "nom": "COMMUNAUTE DE COMMUNES SUD ROUSSILLON",
+      "cj": 7346,
+      "eff": "22",
+      "sigle": null
+    },
+    "246701064": {
+      "nom": "COMMUNAUTE DE COMMUNES DE LA REGION DE MOLSHEIM MUTZIG",
+      "cj": 7346,
+      "eff": "21",
+      "sigle": null
+    },
+    "246800726": {
+      "nom": "COLMAR AGGLOMERATION",
+      "cj": 7348,
+      "eff": "22",
+      "sigle": null
+    },
+    "246900575": {
+      "nom": "COMMUNAUTE DE COMMUNES DE L'EST LYONNAIS",
+      "cj": 7346,
+      "eff": "12",
+      "sigle": "CCEL"
+    },
+    "246900757": {
+      "nom": "COMMUNAUTE COMMUNES VALLEE DU GARON",
+      "cj": 7346,
+      "eff": "12",
+      "sigle": "CCVG"
+    },
+    "247000011": {
+      "nom": "COMMUNAUTE D AGGLOMERATION DE VESOUL",
+      "cj": 7348,
+      "eff": "22",
+      "sigle": null
+    },
+    "247100290": {
+      "nom": "CU LE CREUSOT MONTCEAU-LES-MINES",
+      "cj": 7343,
+      "eff": "32",
+      "sigle": "CUCM"
+    },
+    "247100589": {
+      "nom": "CA LE GRAND CHALON",
+      "cj": 7348,
+      "eff": "41",
+      "sigle": null
+    },
+    "247200132": {
+      "nom": "LE MANS METROPOLE COMMUNAUTE URBAINE",
+      "cj": 7343,
+      "eff": "42",
+      "sigle": null
+    },
+    "247200447": {
+      "nom": "COMMUNAUTE DE COMMUNES OREE DE BERCE BELINOIS",
+      "cj": 7346,
+      "eff": "22",
+      "sigle": null
+    },
+    "247400013": {
+      "nom": "SYNDICAT MIXTE DU LAC D ANNECY",
+      "cj": 7354,
+      "eff": "22",
+      "sigle": "SILA"
+    },
+    "247400682": {
+      "nom": "HAUT-CHABLAIS INTERCO",
+      "cj": 7346,
+      "eff": "21",
+      "sigle": "HCI"
+    },
+    "247400724": {
+      "nom": "COMMUNAUTE DE COMMUNES DU PAYS ROCHOIS",
+      "cj": 7346,
+      "eff": "22",
+      "sigle": null
+    },
+    "247700594": {
+      "nom": "CA DE MARNE ET GONDOIRE",
+      "cj": 7348,
+      "eff": "32",
+      "sigle": null
+    },
+    "248000499": {
+      "nom": "COMMUNAUTE COMMUNES DU VAL DE SOMME",
+      "cj": 7346,
+      "eff": "21",
+      "sigle": null
+    },
+    "248000531": {
+      "nom": "COMMUNAUTE AGGLO AMIENS METROPOLE",
+      "cj": 7348,
+      "eff": "51",
+      "sigle": null
+    },
+    "248100430": {
+      "nom": "COMMUNAUTE D'AGGLOMERATION DE CASTRES-MAZAMET",
+      "cj": 7348,
+      "eff": "32",
+      "sigle": "CACM"
+    },
+    "248200016": {
+      "nom": "COMMUNAUTE DE COMMUNES DES DEUX RIVES",
+      "cj": 7346,
+      "eff": "31",
+      "sigle": null
+    },
+    "248300543": {
+      "nom": "METROPOLE TOULON-PROVENCE-MEDITERRANEE",
+      "cj": 7344,
+      "eff": "51",
+      "sigle": null
+    },
+    "248400053": {
+      "nom": "COMMUNAUTE D'AGGLOMERATION VENTOUX COMTAT VENAISSIN",
+      "cj": 7348,
+      "eff": "32",
+      "sigle": "COVE"
+    },
+    "248400251": {
+      "nom": "COMMUNAUTE D'AGGLOMERATION DU GRAND AVIGNON",
+      "cj": 7348,
+      "eff": "41",
+      "sigle": "COGA"
+    },
+    "248500191": {
+      "nom": "COMMUNAUTE DE COMMUNES DE L ILE DE NOIRMOUTIER",
+      "cj": 7346,
+      "eff": "21",
+      "sigle": null
+    },
+    "248500340": {
+      "nom": "COMMUNAUTE DE COMMUNES DU PAYS DE CHANTONNAY",
+      "cj": 7346,
+      "eff": "21",
+      "sigle": null
+    },
+    "248500621": {
+      "nom": "COMMUNAUTE DE COMMUNES DU PAYS DES HERBIERS",
+      "cj": 7346,
+      "eff": "22",
+      "sigle": null
+    },
+    "248719312": {
+      "nom": "CU LIMOGES METROPOLE",
+      "cj": 7343,
+      "eff": "42",
+      "sigle": null
+    },
+    "249100553": {
+      "nom": "COMMUNAUTE COMMUNES ENTRE JUINE RENARDE",
+      "cj": 7346,
+      "eff": "32",
+      "sigle": null
+    },
+    "249500109": {
+      "nom": "COMMUNAUTE D'AGGLO DE CERGY-PONTOISE",
+      "cj": 7348,
+      "eff": "41",
+      "sigle": null
+    },
+    "249720061": {
+      "nom": "COMMUNAUTE D AGGLOMERATION DU CENTRE DE LA MARTINIQUE",
+      "cj": 7348,
+      "eff": "32",
+      "sigle": "CACEM"
+    },
+    "249730045": {
+      "nom": "CA DU CENTRE LITTORAL",
+      "cj": 7348,
+      "eff": "31",
+      "sigle": "CACL"
+    },
+    "249740101": {
+      "nom": "COMMUNAUTE AGGLO TERRITOIRE COTE OUEST",
+      "cj": 7348,
+      "eff": "32",
+      "sigle": "TCO"
+    },
+    "249740119": {
+      "nom": "COMMUNAUTE INTERCOMMUNALE NORD REUNION",
+      "cj": 7348,
+      "eff": "32",
+      "sigle": "CINOR"
+    },
+    "250601879": {
+      "nom": "SM D'INGENIERIE POUR LES COLLECTIVITES ET TERRITOIRES INNOVANTS DES ALPES-MEDITERRANEE",
+      "cj": 7355,
+      "eff": "21",
+      "sigle": "SICTIAM"
+    },
+    "250700374": {
+      "nom": "SYNDICAT DE DEVELOPPEMENT, D'EQUIPEMENT ET D'AMENAGEMENT",
+      "cj": 7355,
+      "eff": "11",
+      "sigle": "SDEA"
+    },
+    "251701819": {
+      "nom": "EAU 17",
+      "cj": 7354,
+      "eff": "32",
+      "sigle": null
+    },
+    "251701827": {
+      "nom": "SYNDICAT DEPARTEMENTAL DE LA VOIRIE DES COLLECTIVITES DU DEPARTEMENT DE LA CHARENTE-MARITIME",
+      "cj": 7355,
+      "eff": "21",
+      "sigle": null
+    },
+    "251701900": {
+      "nom": "SYNDICAT MIXTE CYCLAD",
+      "cj": 7354,
+      "eff": "22",
+      "sigle": "SMICTOM"
+    },
+    "252203161": {
+      "nom": "SYNDICAT MIXTE DE TRAITEMENT DE TRI DE RECYCLAGE D'ELIMINATION DES DECHETS OUEST D'ARMOR",
+      "cj": 7354,
+      "eff": "21",
+      "sigle": "SMITRED"
+    },
+    "252508288": {
+      "nom": "SYNDICAT MIXTE D'ENERGIES DU DOUBS",
+      "cj": 7354,
+      "eff": "12",
+      "sigle": "SYDED"
+    },
+    "252901145": {
+      "nom": "SYNDICAT DEPARTEMENTAL D ENERGIE ET D EQUIPEMENT DU FINISTERE",
+      "cj": 7354,
+      "eff": "21",
+      "sigle": "SDEF"
+    },
+    "252901871": {
+      "nom": "VALCOR VALORISATION CORNOUAILLE",
+      "cj": 7354,
+      "eff": "11",
+      "sigle": null
+    },
+    "253100986": {
+      "nom": "TISSEO COLLECTIVITES SMTCAT",
+      "cj": 7354,
+      "eff": "22",
+      "sigle": null
+    },
+    "253303473": {
+      "nom": "SYNDICAT DEPARTEMENTAL ENERGIES ET ENVIRONNEMENT DE LA GIRONDE",
+      "cj": 7354,
+      "eff": "21",
+      "sigle": "SDEEG"
+    },
+    "253306435": {
+      "nom": "SYND INTERCOM DU BASSIN D'ARCACHON",
+      "cj": 7354,
+      "eff": "21",
+      "sigle": "SIBA"
+    },
+    "253306617": {
+      "nom": "SYNDICAT MIXTE INTERCOMMUNAL DE COLLECTE ET DE VALORISATION DES DECHETS MENAGERS DU LIBOURNAIS HAUTE GIRONDE",
+      "cj": 7354,
+      "eff": "32",
+      "sigle": "SMICVAL"
+    },
+    "253502629": {
+      "nom": "COLLECTIVITE EAU DU BASSIN RENNAIS",
+      "cj": 7354,
+      "eff": "21",
+      "sigle": "CEBR"
+    },
+    "253804025": {
+      "nom": "TERRITOIRE D'ENERGIE ISERE (TE38)",
+      "cj": 7355,
+      "eff": "12",
+      "sigle": "TE38"
+    },
+    "253805105": {
+      "nom": "SYND MIXTE BASSINS HYDRAULIQUES ISERE",
+      "cj": 7355,
+      "eff": "12",
+      "sigle": null
+    },
+    "253901094": {
+      "nom": "SM D'ENERGIES EQUIPEMENTS ET COMMUNICATION DU JURA",
+      "cj": 7355,
+      "eff": "21",
+      "sigle": "SIDEC"
+    },
+    "254001399": {
+      "nom": "SYNDICAT MIXTE  DEPARTEMENTAL D'EQUIPEMENT DES COMMUNES DES LANDES",
+      "cj": 7355,
+      "eff": "32",
+      "sigle": "SYDEC"
+    },
+    "254200546": {
+      "nom": "SIEL TERRITOIRE D'ENERGIE LOIRE - (SIEL TE LOIRE)",
+      "cj": 7355,
+      "eff": "22",
+      "sigle": "SIEL"
+    },
+    "254702491": {
+      "nom": "EAU47",
+      "cj": 7354,
+      "eff": "22",
+      "sigle": null
+    },
+    "255601106": {
+      "nom": "SYNDICAT DEPARTEMENTAL D ENERGIES DU MORBIHAN",
+      "cj": 7354,
+      "eff": "21",
+      "sigle": "SDEM"
+    },
+    "255704900": {
+      "nom": "SYDEME",
+      "cj": 7354,
+      "eff": "22",
+      "sigle": null
+    },
+    "256302670": {
+      "nom": "VALTOM SYNDICAT POUR LA VALORISATION ET LE TRAITEMENT DES DECHETS MENAGERS ET ASSIMILES DU PUY-DE-DOME ET DE HTE-LOIRE",
+      "cj": 7354,
+      "eff": "12",
+      "sigle": "VALTOM"
+    },
+    "256801119": {
+      "nom": "SI FORESTIER AGGLOMERATION MULHOUSIENNE",
+      "cj": 7353,
+      "eff": "01",
+      "sigle": "SIFAM"
+    },
+    "257400085": {
+      "nom": "SYNDICAT DES ENERGIES ET DE L AMENAGEMENT NUMERIQUE DE LA HAUTE SAVOIE",
+      "cj": 7355,
+      "eff": "22",
+      "sigle": "SYANE"
+    },
+    "257500017": {
+      "nom": "SYNDICAT DES EAUX D ILE DE FRANCE",
+      "cj": 7354,
+      "eff": "22",
+      "sigle": "SEDIF"
+    },
+    "257500041": {
+      "nom": "SYNDICAT INTERCOMMUNAL DE LA PERIPHERIE DE PARIS POUR LES ENERGIES ET LES RESEAUX DE COMMUNICATION",
+      "cj": 7355,
+      "eff": "22",
+      "sigle": "SIPPEREC"
+    },
+    "257550004": {
+      "nom": "SYNDICAT INTERDEPARTEMENTAL POUR L ASSAINISSEMENT DE L AGGLOMERATION PARISIENNE",
+      "cj": 7351,
+      "eff": "42",
+      "sigle": "SIAAP"
+    },
+    "258302744": {
+      "nom": "TERRITOIRE D'ENERGIE VAR - SYMIELEC",
+      "cj": 7354,
+      "eff": "12",
+      "sigle": null
+    },
+    "258500222": {
+      "nom": "VENDEE EAU",
+      "cj": 7354,
+      "eff": "22",
+      "sigle": null
+    },
+    "260600705": {
+      "nom": "CENTRE HOSPITALIER REGIONAL",
+      "cj": 7364,
+      "eff": "52",
+      "sigle": null
+    },
+    "261300081": {
+      "nom": "CENTRE HOSPITALIER REGIONAL DE MARSEILLE",
+      "cj": 7364,
+      "eff": "53",
+      "sigle": null
+    },
+    "261400931": {
+      "nom": "CENTRE HOSPITALIER UNIVERSITAIRE DE CAEN NORMANDIE",
+      "cj": 7364,
+      "eff": "52",
+      "sigle": "CHU"
+    },
+    "261700025": {
+      "nom": "GROUPE HOSPITALIER SAINTES-SAINT-JEAN-D'ANGELY",
+      "cj": 7364,
+      "eff": "51",
+      "sigle": null
+    },
+    "262100076": {
+      "nom": "CENTRE HOSPITALIER UNIVERSITAIRE DE DIJON",
+      "cj": 7364,
+      "eff": "52",
+      "sigle": null
+    },
+    "262200090": {
+      "nom": "CENTRE HOSPITALIER DE SAINT-BRIEUC, PAIMPOL ET TREGUIER",
+      "cj": 7364,
+      "eff": "52",
+      "sigle": null
+    },
+    "262501760": {
+      "nom": "CHU BESANCON",
+      "cj": 7364,
+      "eff": "52",
+      "sigle": "CHU"
+    },
+    "262600133": {
+      "nom": "CENTRE HOSPITALIER VALENCE",
+      "cj": 7364,
+      "eff": "51",
+      "sigle": null
+    },
+    "262708746": {
+      "nom": "CENTRE HOSPITALIER INTERCOMMUNAL EURE-SEINE",
+      "cj": 7364,
+      "eff": "51",
+      "sigle": null
+    },
+    "262800048": {
+      "nom": "CENTRE HOSPITALIER DE CHARTRES",
+      "cj": 7364,
+      "eff": "51",
+      "sigle": null
+    },
+    "110000015": {
+      "nom": "ASSEMBLEE NATIONALE",
+      "cj": 7111,
+      "eff": "51",
+      "sigle": null
+    },
+    "110010014": {
+      "nom": "MINISTERE DE LA JUSTICE",
+      "cj": 7113,
+      "eff": "51",
+      "sigle": null
+    },
+    "110014016": {
+      "nom": "MINISTERE DE L'INTERIEUR ",
+      "cj": 7113,
+      "eff": "51",
+      "sigle": null
+    },
+    "110070018": {
+      "nom": "MINISTERE DE L'AGRICULTURE, DE L'AGRO-ALIMENTAIRE ET DE LA SOUVERAINETE ALIMENTAIRE",
+      "cj": 7113,
+      "eff": "32",
+      "sigle": null
+    },
+    "120001037": {
+      "nom": "DIRECTION DES SERVICES ADMINISTRATIFS ET FINANCIERS",
+      "cj": 7120,
+      "eff": "41",
+      "sigle": "DSAF"
+    },
+    "120010038": {
+      "nom": "DIR ADMINISTRATION GENER ET EQUIPEMENT",
+      "cj": 7120,
+      "eff": "NN",
+      "sigle": null
+    },
+    "120012018": {
+      "nom": "DIRECTION GENERALE DE L'ADMINISTRATION PENITENTIAIRE",
+      "cj": 7120,
+      "eff": "22",
+      "sigle": null
+    },
+    "120014048": {
+      "nom": "DIRECTION DE L'EVALUATION DE LA PERFORMANCE ET DES AFFAIRES FINANCIERES ET IMMOBILIERES",
+      "cj": 7120,
+      "eff": "32",
+      "sigle": "DPAFI"
+    },
+    "120064019": {
+      "nom": "DIRECTION GENERALE DE L'AVIATION CIVILE",
+      "cj": 7120,
+      "eff": "41",
+      "sigle": "DGAC"
+    },
+    "130001696": {
+      "nom": "DIRECTION INTERDEPARTEMENTALE DES ROUTES NORD-OUEST",
+      "cj": 7172,
+      "eff": "41",
+      "sigle": "DIR"
+    },
+    "130001704": {
+      "nom": "DIRECTION INTERDEPARTEMENTALE DES ROUTES OUEST",
+      "cj": 7172,
+      "eff": "41",
+      "sigle": "DIR"
+    },
+    "130001738": {
+      "nom": "DIRECTION INTERDEPARTEMENTALE DES ROUTES CENTRE-EST",
+      "cj": 7172,
+      "eff": "41",
+      "sigle": "DIR"
+    },
+    "130001803": {
+      "nom": "AUTORITE DE SURETE NUCLEAIRE ET DE RADIOPROTECTION",
+      "cj": 7112,
+      "eff": "31",
+      "sigle": "ASNR"
+    },
+    "130002074": {
+      "nom": "SERVICE COMMUN DES LABORATOIRES DU MINISTERE DE L'ECONOMIE, DES FINANCES ET DE L'INDUSTRIE",
+      "cj": 7160,
+      "eff": "32",
+      "sigle": "SCL"
+    },
+    "130002223": {
+      "nom": "GROUPEMENT COOPERATION SANITAIRE - UNION DES HOPITAUX POUR LES ACHATS",
+      "cj": 7470,
+      "eff": "22",
+      "sigle": "GCS UNI.H.A."
+    },
+    "130004278": {
+      "nom": "INSTITUT SUPERIEUR DE L'AERONAUTIQUE ET DE L'ESPACE",
+      "cj": 7383,
+      "eff": "42",
+      "sigle": "ISAE"
+    },
+    "130005010": {
+      "nom": "RESEAU DES ACHETEURS HOSPITALIERS",
+      "cj": 7410,
+      "eff": "22",
+      "sigle": "RESAH"
+    },
+    "130005093": {
+      "nom": "SECRETARIAT GENERAL DU MINISTERE DE LA JUSTICE",
+      "cj": 7120,
+      "eff": "32",
+      "sigle": "SG"
+    },
+    "130005457": {
+      "nom": "UNIVERSITE DE STRASBOURG",
+      "cj": 7383,
+      "eff": "52",
+      "sigle": null
+    },
+    "130006364": {
+      "nom": "ETABLISSEMENT NATIONAL DES PRODUITS DE L AGRICULTURE ET DE LA MER FRANCEAGRIMER",
+      "cj": 7389,
+      "eff": "42",
+      "sigle": "FRANCEAGRIMER"
+    },
+    "130006372": {
+      "nom": "AGENCE DE SERVICES ET DE PAIEMENT",
+      "cj": 7389,
+      "eff": "53",
+      "sigle": "ASP"
+    },
+    "130006802": {
+      "nom": "SECRETARIAT GENERAL DES MINISTERES CHARGES DES AFFAIRES SOCIALES",
+      "cj": 7120,
+      "eff": "31",
+      "sigle": "SG"
+    },
+    "130010457": {
+      "nom": "DIRECTION REGIONALE DE L'ENVIRONNEMENT DE L'AMENAGEMENT ET DU LOGEMENT NOUVELLE-AQUITAINE",
+      "cj": 7171,
+      "eff": "41",
+      "sigle": "DREAL"
+    },
+    "130012354": {
+      "nom": "DIRECTION REGIONALE ET INTERDEPARTEMENTALE DE L'EQUIPEMENT ET DE L'AMENAGEMENT ILE-DE-FRANCE",
+      "cj": 7171,
+      "eff": "NN",
+      "sigle": "DRIEA"
+    },
+    "130013345": {
+      "nom": "SECRETARIAT GENERAL DES MINISTERES ECONOMIQUES ET FINANCIERS",
+      "cj": 7120,
+      "eff": "42",
+      "sigle": "SG"
+    },
+    "130013428": {
+      "nom": "INSTITUT FRANCAIS DES SCIENCES ET TECHNOLOGIES DES TRANSPORTS DE L'AMENAGEMENT ET DES RESEAUX",
+      "cj": 7389,
+      "eff": "NN",
+      "sigle": null
+    },
+    "130015506": {
+      "nom": "UNIVERSITE DE LORRAINE",
+      "cj": 7383,
+      "eff": "52",
+      "sigle": null
+    },
+    "130016272": {
+      "nom": "GROUPEMENT DE COOPERATION SANITAIRE ACHATS DU CENTRE",
+      "cj": 7470,
+      "eff": "NN",
+      "sigle": "GCS"
+    },
+    "130017791": {
+      "nom": "VOIES NAVIGABLES DE FRANCE",
+      "cj": 7389,
+      "eff": "51",
+      "sigle": "VNF"
+    },
+    "130018310": {
+      "nom": "CENTRE D'ETUDES ET D'EXPERTISE SUR LES RISQUES L'ENVIRONNEMENT LA MOBILITE ET L'AMENAGEMENT",
+      "cj": 7389,
+      "eff": "51",
+      "sigle": "CEREMA"
+    },
+    "130018351": {
+      "nom": "UNIVERSITE DE BORDEAUX",
+      "cj": 7383,
+      "eff": "52",
+      "sigle": null
+    },
+    "130020324": {
+      "nom": "SECRETARIAT GENERAL POUR L'ADMINISTRATION DU MINISTERE DE L'INTERIEUR SUD-OUEST",
+      "cj": 7179,
+      "eff": "42",
+      "sigle": "SGAMI"
+    },
+    "130020332": {
+      "nom": "SECRETARIAT GENERAL POUR L'ADMINISTRATION DU MINISTERE DE L'INTERIEUR SUD-EST",
+      "cj": 7179,
+      "eff": "51",
+      "sigle": "SGAMI"
+    },
+    "130020340": {
+      "nom": "SECRETARIAT GENERAL POUR L'ADMINISTRATION DU MINISTERE DE L'INTERIEUR EST",
+      "cj": 7179,
+      "eff": "51",
+      "sigle": "SGAMI"
+    },
+    "130020357": {
+      "nom": "SECRETARIAT GENERAL POUR L'ADMINISTRATION DU MINISTERE DE L'INTERIEUR SUD",
+      "cj": 7179,
+      "eff": "51",
+      "sigle": "SGAMI"
+    },
+    "130020365": {
+      "nom": "SECRETARIAT GENERAL POUR L'ADMINISTRATION DU MINISTERE DE L'INTERIEUR OUEST",
+      "cj": 7179,
+      "eff": "51",
+      "sigle": "SGAMI"
+    },
+    "130020373": {
+      "nom": "SECRETARIAT GENERAL POUR L'ADMINISTRATION DU MINISTERE DE L'INTERIEUR PARIS",
+      "cj": 7179,
+      "eff": "NN",
+      "sigle": "SGAMI"
+    },
+    "130020878": {
+      "nom": "CHAMBRE DE METIERS ET DE L'ARTISANAT DE REGION PROVENCE-ALPES-COTE D'AZUR",
+      "cj": 7381,
+      "eff": "42",
+      "sigle": "CMAR"
+    },
+    "130021322": {
+      "nom": "COMMUNAUTE D'UNIVERSITES ET ETABLISSEMENTS DE TOULOUSE",
+      "cj": 7383,
+      "eff": "32",
+      "sigle": "COMUE"
+    },
+    "130021397": {
+      "nom": "UNIVERSITE GRENOBLE ALPES",
+      "cj": 7383,
+      "eff": "NN",
+      "sigle": null
+    },
+    "130022205": {
+      "nom": "DIRECTION DES ACHATS DE L'ETAT",
+      "cj": 7120,
+      "eff": "22",
+      "sigle": null
+    },
+    "130022718": {
+      "nom": "CHAMBRE DE COMMERCE ET D'INDUSTRIE DE REGION HAUTS-DE-FRANCE",
+      "cj": 7381,
+      "eff": "42",
+      "sigle": "CCIR"
+    },
+    "130023385": {
+      "nom": "SORBONNE UNIVERSITE",
+      "cj": 7383,
+      "eff": "52",
+      "sigle": null
+    },
+    "130025919": {
+      "nom": "OFFICE FRANCAIS DE LA BIODIVERSITE",
+      "cj": 7389,
+      "eff": "51",
+      "sigle": "OFB"
+    },
+    "130025976": {
+      "nom": "CY CERGY PARIS UNIVERSITE",
+      "cj": 7383,
+      "eff": "51",
+      "sigle": null
+    },
+    "130026024": {
+      "nom": "UNIVERSITE PARIS-SACLAY",
+      "cj": 7383,
+      "eff": "52",
+      "sigle": null
+    },
+    "130027923": {
+      "nom": "CHAMBRE DE METIERS ET DE L'ARTISANAT DE REGION NOUVELLE AQUITAINE",
+      "cj": 7381,
+      "eff": "42",
+      "sigle": "CMAR"
+    },
+    "130027931": {
+      "nom": "CHAMBRE DE METIERS ET DE L'ARTISANAT DE REGION OCCITANIE",
+      "cj": 7381,
+      "eff": "42",
+      "sigle": "CMAR"
+    },
+    "130028061": {
+      "nom": "UNIVERSITE CLERMONT AUVERGNE",
+      "cj": 7383,
+      "eff": "51",
+      "sigle": "UCA"
+    },
+    "130029515": {
+      "nom": "RECTORAT DE REGION ACADEMIQUE AUVERGNE-RHONE-ALPES",
+      "cj": 7179,
+      "eff": "31",
+      "sigle": null
+    },
+    "130029556": {
+      "nom": "RECTORAT DE REGION ACADEMIQUE NOUVELLE AQUITAINE",
+      "cj": 7179,
+      "eff": "22",
+      "sigle": null
+    },
+    "130029747": {
+      "nom": "NANTES UNIVERSITE",
+      "cj": 7383,
+      "eff": "51",
+      "sigle": null
+    },
+    "130029754": {
+      "nom": "UNIVERSITE DE LILLE",
+      "cj": 7383,
+      "eff": "52",
+      "sigle": null
+    },
+    "130029796": {
+      "nom": "UNIVERSITE DE MONTPELLIER",
+      "cj": 7383,
+      "eff": "52",
+      "sigle": null
+    },
+    "314684960": {
+      "nom": "STE D'ECONOMIE MIXTE DES TRANSPORTS EN COMMUN DE L'AGGLOMERATION NANTAISE SEMITAN",
+      "cj": 5515,
+      "eff": "51",
+      "sigle": "SEMITAN"
+    },
+    "315013359": {
+      "nom": "GE MEDICAL SYSTEMS",
+      "cj": 5306,
+      "eff": "51",
+      "sigle": null
+    },
+    "315202564": {
+      "nom": "ZIMMER BIOMET FRANCE",
+      "cj": 5710,
+      "eff": "31",
+      "sigle": null
+    },
+    "315281113": {
+      "nom": "SOC D'IMPORTATION LECLERC",
+      "cj": 5660,
+      "eff": "32",
+      "sigle": "SIPLEC"
+    },
+    "315434852": {
+      "nom": "ENTREPRISE BONGLET",
+      "cj": 5710,
+      "eff": "41",
+      "sigle": null
+    },
+    "315667410": {
+      "nom": "OFFICE PUBLIC DE L'HABITAT DE LA SOMME",
+      "cj": 4140,
+      "eff": "32",
+      "sigle": "OPH DE LA SOMME"
+    },
+    "315871640": {
+      "nom": "IDEX ENERGIES",
+      "cj": 5710,
+      "eff": "51",
+      "sigle": null
+    },
+    "326102613": {
+      "nom": "LA LOUISIANE",
+      "cj": 5699,
+      "eff": "22",
+      "sigle": null
+    },
+    "326556578": {
+      "nom": "THERMO ELECTRON SAS",
+      "cj": 5710,
+      "eff": "32",
+      "sigle": null
+    },
+    "334873726": {
+      "nom": "PROXISERVE",
+      "cj": 5710,
+      "eff": "51",
+      "sigle": null
+    },
+    "335171096": {
+      "nom": "RELYENS SPS",
+      "cj": 5599,
+      "eff": "01",
+      "sigle": null
+    },
+    "337607931": {
+      "nom": "SA MENUISERIE METTEY",
+      "cj": 5710,
+      "eff": "12",
+      "sigle": null
+    },
+    "337621841": {
+      "nom": "RICOH FRANCE",
+      "cj": 5710,
+      "eff": "42",
+      "sigle": null
+    },
+    "343829784": {
+      "nom": "BLACHERE ILLUMINATION",
+      "cj": 5710,
+      "eff": "22",
+      "sigle": null
+    },
+    "344077672": {
+      "nom": "PAS DE CALAIS HABITAT",
+      "cj": 4140,
+      "eff": "41",
+      "sigle": "OPH"
+    },
+    "344397070": {
+      "nom": "OFFICE PUBLIC DE L'HABITAT DE L'INDRE",
+      "cj": 4140,
+      "eff": "12",
+      "sigle": "OPHAC DE L'INDRE"
+    },
+    "378072144": {
+      "nom": "OFFICE PUBLIC DE L'HABITAT DU NORD",
+      "cj": 4140,
+      "eff": "41",
+      "sigle": "OPH DU NORD"
+    },
+    "378104681": {
+      "nom": "SOCIETE DE TRANSPORT D'ENFANTS PARIS ILE DE FRANCE",
+      "cj": 5499,
+      "eff": "31",
+      "sigle": "TEPIF"
+    },
+    "378762157": {
+      "nom": "ALPHA SERVICES",
+      "cj": 5710,
+      "eff": "21",
+      "sigle": null
+    },
+    "378998363": {
+      "nom": "SOINS MODERNES DES ARBRES",
+      "cj": 5710,
+      "eff": "32",
+      "sigle": "SMDA"
+    },
+    "388581431": {
+      "nom": "ASTECH",
+      "cj": 5710,
+      "eff": "12",
+      "sigle": null
+    },
+    "388734568": {
+      "nom": "COMPUTACENTER FRANCE",
+      "cj": 5710,
+      "eff": "51",
+      "sigle": null
+    },
+    "388779407": {
+      "nom": "EIFFAGE ENERGIE SYSTEMES - VAL DE LOIRE",
+      "cj": 5710,
+      "eff": "41",
+      "sigle": "EES - VL"
+    },
+    "397606526": {
+      "nom": "CURAGES DRAGAGES ET SYSTEMES",
+      "cj": 5710,
+      "eff": "21",
+      "sigle": "CDES"
+    },
+    "397758459": {
+      "nom": "OFFICE PUBLIC DE L'HABITAT DE GRAND POITIERS",
+      "cj": 4140,
+      "eff": "12",
+      "sigle": "OPH DE GRAND POITIER"
+    },
+    "398043356": {
+      "nom": "ABBOTT MEDICAL FRANCE SAS",
+      "cj": 5710,
+      "eff": "32",
+      "sigle": null
+    },
+    "413782509": {
+      "nom": "LILLE METROPOLE HABITAT OPH DE LA METROPOLE EUROPEENNE DE LILLE",
+      "cj": 4140,
+      "eff": "41",
+      "sigle": "LMH"
+    },
+    "439684903": {
+      "nom": "SYNCHROTRON SOLEIL",
+      "cj": 6599,
+      "eff": "32",
+      "sigle": null
+    },
+    "450889225": {
+      "nom": "SOREGIES",
+      "cj": 5615,
+      "eff": "32",
+      "sigle": "SOREGIES"
+    },
+    "451542385": {
+      "nom": "ALLIADE SYSTEMES D'INFORMATION",
+      "cj": 6220,
+      "eff": "12",
+      "sigle": null
+    },
+    "492713912": {
+      "nom": "COTE D'AZUR HABITAT",
+      "cj": 4140,
+      "eff": "32",
+      "sigle": null
+    },
+    "493017826": {
+      "nom": "LOGE.GBM",
+      "cj": 5599,
+      "eff": "22",
+      "sigle": "SAIEMB L"
+    },
+    "523239309": {
+      "nom": "SPLM",
+      "cj": 5599,
+      "eff": "02",
+      "sigle": "SPLM"
+    },
+    "537419376": {
+      "nom": "SOCIETE D'ECONOMIE MIXTE DE CONSTRUCTION ET DE RENOVATION DES 4 VALLEES EN ABREGE SEM 4V",
+      "cj": 5515,
+      "eff": "21",
+      "sigle": null
+    },
+    "777997214": {
+      "nom": "IDEIS - IMMOBILIERE DE DEVELOPPEMENT ECONOMIQUE ET D'INNOVATION SOCIALE",
+      "cj": 5560,
+      "eff": "12",
+      "sigle": "IDEIS"
+    },
+    "789515160": {
+      "nom": "REGIE DES TRANSPORTS URBAINS DE L'AGGLOMERATION CLERMONTOISE",
+      "cj": 4140,
+      "eff": "41",
+      "sigle": "T2C"
+    },
+    "882650864": {
+      "nom": "HABITAT PERPIGNAN MEDITERRANEE, SOCIETE ANONYME D'HABITATIONS A LOYER MODERE",
+      "cj": 5546,
+      "eff": "22",
+      "sigle": null
+    },
+    "902718998": {
+      "nom": "SOCIETE D'ECONOMIE MIXTE REIMS HABITAT",
+      "cj": 5515,
+      "eff": "22",
+      "sigle": null
+    },
+    "945651149": {
+      "nom": "DOMIAL",
+      "cj": 5546,
+      "eff": "31",
+      "sigle": null
+    },
+    "945753531": {
+      "nom": "SOCIETE MULHOUSIENNE DES CITES OUVRIERES",
+      "cj": 5546,
+      "eff": "21",
+      "sigle": "SOMCO"
+    }
+  }
+}
