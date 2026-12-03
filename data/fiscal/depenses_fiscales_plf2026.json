@@ -1,0 +1,189 @@
+{
+  "meta": {
+    "generated": "2026-12-03T06:48:26",
+    "fiabilite": "vérifié",
+    "source": "PLF 2026 Budget vert (inclut l'ensemble des dépenses fiscales, 88,3 Md€)",
+    "url": "https://www.data.gouv.fr/datasets/plf-2026-budget-vert",
+    "annee": "PLF 2026 (prévision)",
+    "note": "Remplace le trou « arrêté à PLF 2023 » : jaune/VM 2024 CSV existait mais colonnes cassées ; Budget vert 2026 exploitable."
+  },
+  "total_md": 88.2,
+  "n_dispositifs_chiffres": 346,
+  "top20": [
+    {
+      "code": "200302",
+      "libelle": "Crédit d'impôt en faveur de la recherche",
+      "impot": "Impôt sur le revenu et impôt sur les sociétés",
+      "mission": "Recherche et enseignement supérieur",
+      "montant_md": 8.04,
+      "cotation_verte": "Neutre"
+    },
+    {
+      "code": "110246",
+      "libelle": "Crédit d'impôt au titre de l'emploi d'un salarié à domicile",
+      "impot": "Impôt sur le revenu",
+      "mission": "Travail, emploi et administration des ministères sociaux",
+      "montant_md": 7.21,
+      "cotation_verte": "Neutre"
+    },
+    {
+      "code": "120401",
+      "libelle": "Abattement de 10 % sur le montant des pensions (y compris les pensions alimentaires) et des retraites",
+      "impot": "Impôt sur le revenu",
+      "mission": "Solidarité, insertion et égalité des chances",
+      "montant_md": 4.67,
+      "cotation_verte": "Neutre"
+    },
+    {
+      "code": "520110",
+      "libelle": "Exonération partielle, sous certaines conditions, de droits de mutation à titre gratuit lors de la transmission d'entreprises exploitées sous la forme individuelle ou détenues sous forme sociale",
+      "impot": "Droits d'enregistrement et de timbre",
+      "mission": "Économie",
+      "montant_md": 4.0,
+      "cotation_verte": "Neutre"
+    },
+    {
+      "code": "120108",
+      "libelle": "Exonération des sommes versées au titre de la participation, de l'intéressement, de l'abondement ou d'un partage de plus-value, aux plans d'épargne salariale et aux plans d'épargne retraite d'entreprise collectifs ou obligatoires",
+      "impot": "Impôt sur le revenu",
+      "mission": "Engagements financiers de l'État",
+      "montant_md": 2.89,
+      "cotation_verte": "Neutre"
+    },
+    {
+      "code": "730213",
+      "libelle": "Taux de 10 % pour les travaux d’amélioration, de transformation, d’aménagement et d’entretien, autres que les travaux de rénovation énergétiques soumis au taux de 5,5 % en application de l’article 278-0 bis A, portant sur les logements achevés depuis plus de deux ans",
+      "impot": "Taxe sur la valeur ajoutée",
+      "mission": "Cohésion des territoires",
+      "montant_md": 2.46,
+      "cotation_verte": "Neutre"
+    },
+    {
+      "code": "730221",
+      "libelle": "Taux de 10% pour la restauration commerciale (consommation sur place et vente à emporter en vue d'une consommation immédiate)",
+      "impot": "Taxe sur la valeur ajoutée",
+      "mission": "Économie",
+      "montant_md": 2.27,
+      "cotation_verte": "Neutre"
+    },
+    {
+      "code": "120146",
+      "libelle": "Exonération de l’impôt sur le revenu, sous certaines conditions et limites, des rémunérations versées à raison des heures supplémentaires et complémentaires réalisées à compter du 1er janvier 2019",
+      "impot": "Impôt sur le revenu",
+      "mission": "Travail, emploi et administration des ministères sociaux",
+      "montant_md": 2.25,
+      "cotation_verte": "Neutre"
+    },
+    {
+      "code": "110201",
+      "libelle": "Réduction d'impôt au titre des dons",
+      "impot": "Impôt sur le revenu",
+      "mission": "Sport, jeunesse et vie associative",
+      "montant_md": 2.2,
+      "cotation_verte": "Neutre"
+    },
+    {
+      "code": "110203",
+      "libelle": "Crédit d'impôt pour frais de garde des enfants âgés de moins de 6 ans",
+      "impot": "Impôt sur le revenu",
+      "mission": "Solidarité, insertion et égalité des chances",
+      "montant_md": 1.8,
+      "cotation_verte": "Neutre"
+    },
+    {
+      "code": "210309",
+      "libelle": "Réduction d'impôt au titre des dons faits par les entreprises à des oeuvres ou organismes d'intérêt général",
+      "impot": "Impôt sur le revenu et impôt sur les sociétés",
+      "mission": "Sport, jeunesse et vie associative",
+      "montant_md": 1.73,
+      "cotation_verte": "Neutre"
+    },
+    {
+      "code": "800229",
+      "libelle": "Tarif réduit (remboursement) pour les gazoles, les fiouls lourds et les gaz de pétrole liquéfiés utilisés pour les travaux agricoles et forestiers",
+      "impot": "Accise sur les énergies",
+      "mission": "Agriculture, alimentation, forêt et affaires rurales",
+      "montant_md": 1.69,
+      "cotation_verte": "Défavorable"
+    },
+    {
+      "code": "120202",
+      "libelle": "Exonération des prestations familiales et de l'allocation aux adultes handicapés",
+      "impot": "Impôt sur le revenu",
+      "mission": "Solidarité, insertion et égalité des chances",
+      "montant_md": 1.56,
+      "cotation_verte": "Neutre"
+    },
+    {
+      "code": "130201",
+      "libelle": "Déduction des dépenses de réparations et d'amélioration",
+      "impot": "Impôt sur le revenu",
+      "mission": "Cohésion des territoires",
+      "montant_md": 1.53,
+      "cotation_verte": "Neutre"
+    },
+    {
+      "code": "800401",
+      "libelle": "Réduction du champ de l'accise sur les produits énergétiques à usage carburants, dans les collectivités régies par l'article 73 de la Constitution, aux seuls essences et gazoles et faculté pour ces collectivités de minorer les tarifs",
+      "impot": "Accise sur les énergies",
+      "mission": "Outre-mer",
+      "montant_md": 1.47,
+      "cotation_verte": "Défavorable"
+    },
+    {
+      "code": "940102",
+      "libelle": "Exonération pour les véhicules dont la source d’énergie est exclusivement l'électricité, l'hydrogène ou une combinaison des deux",
+      "impot": "Autres droits",
+      "mission": "Écologie, développement et mobilité durables",
+      "montant_md": 1.4,
+      "cotation_verte": "Mixte"
+    },
+    {
+      "code": "710103",
+      "libelle": "Niveau des taux en Guadeloupe, en Martinique et à La Réunion (8,5 % pour le taux normal et 2,1 % pour le taux réduit)",
+      "impot": "Taxe sur la valeur ajoutée",
+      "mission": "Outre-mer",
+      "montant_md": 1.3,
+      "cotation_verte": "Neutre"
+    },
+    {
+      "code": "210326",
+      "libelle": "Taxation au taux de 10% des revenus issus de certains actifs de propriété industrielle",
+      "impot": "Impôt sur le revenu et impôt sur les sociétés",
+      "mission": "Économie",
+      "montant_md": 1.26,
+      "cotation_verte": "Neutre"
+    },
+    {
+      "code": "800221",
+      "libelle": "Tarif réduit (remboursement) pour les gazoles utilisés comme carburant par les véhicules routiers de transport de marchandises d'au moins 7,5 tonnes",
+      "impot": "Accise sur les énergies",
+      "mission": "Écologie, développement et mobilité durables",
+      "montant_md": 1.18,
+      "cotation_verte": "Défavorable"
+    },
+    {
+      "code": "110261",
+      "libelle": "Réductions d'impôt sur le revenu en faveur de l'investissement locatif intermédiaire (dispositifs Duflot et Pinel)",
+      "impot": "Impôt sur le revenu",
+      "mission": "Cohésion des territoires",
+      "montant_md": 1.08,
+      "cotation_verte": "Neutre"
+    }
+  ],
+  "par_impot_md": {
+    "Impôt sur le revenu": 41.3,
+    "Impôt sur le revenu et impôt sur les sociétés": 14.4,
+    "Taxe sur la valeur ajoutée": 12.3,
+    "Accise sur les énergies": 7.5,
+    "Droits d'enregistrement et de timbre": 4.5,
+    "Impôt sur les sociétés": 3.7,
+    "Autres droits": 2.7,
+    "Impôts locaux": 1.5,
+    "Autres impôts directs": 0.2
+  },
+  "plf2024_vm_csv": {
+    "url": "https://www.data.gouv.fr/datasets/plf-2024-vm-tome-2-depenses-fiscales",
+    "status": "colonnes mal nommées (empty*) — non utilisé pour les totaux"
+  }
+}

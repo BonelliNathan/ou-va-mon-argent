@@ -1983,3 +1983,25 @@ Total sources.json : **102** (+5). Ids : ofgl-communes-44, nantes-marches-2022-2
 ### UI
 - Onglets **Creuse**, **CRC / Achats** ; table art.37 dans Salaires.
 
+
+## Journal — Pass 6 (3 décembre 2026, fin fenêtre ~2h)
+
+### Santé / Sécurité sociale
+- DREES comptes protection sociale 2024 : prestations **933 Md€** ; Santé 339 ; Vieillesse 427 ; RGSS 583.
+- ONDAM 2026 rectifié **273,3 Md€** (sous-objectifs ville 117,4 / hôpital 112,6).
+- Connectors : `protection_sociale`, meta Open Damir.
+
+### Dépenses fiscales
+- **PLF 2026 Budget vert** : **88,2 Md€** (remplace le trou arrêté à PLF 2023).
+- Connector `depenses_fiscales`.
+
+### Opérateurs
+- Liste jaune PLF 2026 : **431** ; PAP 2027 subventions CSV ; top Universités / ASP / CNRS / France Travail.
+- Connector `operateurs`.
+
+### Simulateur
+- Stub inline index.html (IR barème simplifié + CSG 9,7% + TVA proxy 10% net → répartition postes).
+
+### Art.37
+- + Grenoble-Alpes Métropole → **26** employeurs.
+

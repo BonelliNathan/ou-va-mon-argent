@@ -1,0 +1,243 @@
+{
+  "protection_sociale": {
+    "id": "6226330d43207324363e0c4c",
+    "title": "Les comptes de la protection sociale",
+    "page": "https://www.data.gouv.fr/datasets/les-comptes-de-la-protection-sociale",
+    "resources": [
+      {
+        "title": "305_les-comptes-de-la-protection-sociale.csv",
+        "format": "csv",
+        "url": "https://data.drees.solidarites-sante.gouv.fr/api/explore/v2.1/catalog/datasets/305_les-comptes-de-la-protection-sociale/exports/csv?use_labels=true",
+        "filesize": null
+      },
+      {
+        "title": "305_les-comptes-de-la-protection-sociale.json",
+        "format": "json",
+        "url": "https://data.drees.solidarites-sante.gouv.fr/api/explore/v2.1/catalog/datasets/305_les-comptes-de-la-protection-sociale/exports/json",
+        "filesize": null
+      },
+      {
+        "title": "Tableaux et graphiques des comptes de la protection sociale - Édition 2024.xlsx",
+        "format": "vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "url": "https://data.drees.solidarites-sante.gouv.fr/api/v2/catalog/datasets/305_les-comptes-de-la-protection-sociale/attachments/tableaux_et_graphiques_des_comptes_de_la_protection_sociale_edition_2024_xlsx",
+        "filesize": null
+      },
+      {
+        "title": "comptes_de_la_protection_sociale_ancienne_base_2014.csv",
+        "format": "csv",
+        "url": "https://data.drees.solidarites-sante.gouv.fr/api/v2/catalog/datasets/305_les-comptes-de-la-protection-sociale/attachments/comptes_de_la_protection_sociale_ancienne_base_2014_csv",
+        "filesize": null
+      },
+      {
+        "title": "La protection sociale en France de 1959 à 2023.xlsx",
+        "format": "vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "url": "https://data.drees.solidarites-sante.gouv.fr/api/v2/catalog/datasets/305_les-comptes-de-la-protection-sociale/attachments/la_protection_sociale_en_france_de_1959_a_2023_xlsx",
+        "filesize": null
+      },
+      {
+        "title": "La protection sociale en France de 1959 à 2024.xlsx",
+        "format": "vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "url": "https://data.drees.solidarites-sante.gouv.fr/api/v2/catalog/datasets/305_les-comptes-de-la-protection-sociale/attachments/la_protection_sociale_en_france_de_1959_a_2024_xlsx",
+        "filesize": null
+      },
+      {
+        "title": "La protection sociale en France de 1959 à 2024.xlsx",
+        "format": "vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "url": "https://data.drees.solidarites-sante.gouv.fr/api/v2/catalog/datasets/305_les-comptes-de-la-protection-sociale/attachments/la_protection_sociale_en_france_de_1959_a_2024xlsx",
+        "filesize": null
+      },
+      {
+        "title": "La protection sociale en France de 1959 à 2024.xlsx",
+        "format": "vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "url": "https://data.drees.solidarites-sante.gouv.fr/api/v2/catalog/datasets/305_les-comptes-de-la-protection-sociale/attachments/la_protection_sociale_en_france_de_1959_a_2024xlsx0",
+        "filesize": null
+      },
+      {
+        "title": "La protection sociale en France de 1959 à 2024.xlsx",
+        "format": "vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "url": "https://data.drees.solidarites-sante.gouv.fr/api/v2/catalog/datasets/305_les-comptes-de-la-protection-sociale/attachments/la_protection_sociale_en_france_de_1959_a_2024xlsx1",
+        "filesize": null
+      }
+    ]
+  },
+  "depenses_fiscales_2024": {
+    "id": "655d451f3950fa796da6435b",
+    "title": "PLF 2024 VM tome 2_Dépenses fiscales",
+    "page": "https://www.data.gouv.fr/datasets/plf-2024-vm-tome-2-depenses-fiscales",
+    "resources": [
+      {
+        "title": "plf-2024-vm-tome-2_depenses-fiscales.csv",
+        "format": "csv",
+        "url": "https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets/plf-2024-vm-tome-2_depenses-fiscales/exports/csv?use_labels=true",
+        "filesize": null
+      },
+      {
+        "title": "plf-2024-vm-tome-2_depenses-fiscales.json",
+        "format": "json",
+        "url": "https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets/plf-2024-vm-tome-2_depenses-fiscales/exports/json",
+        "filesize": null
+      }
+    ]
+  },
+  "budget_vert_2026": {
+    "id": "6916717fd1613a14a77b95df",
+    "title": "PLF 2026 - Budget vert",
+    "page": "https://www.data.gouv.fr/datasets/plf-2026-budget-vert",
+    "resources": [
+      {
+        "title": "plf-2026-budget-vert.csv",
+        "format": "csv",
+        "url": "https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets/plf-2026-budget-vert/exports/csv?use_labels=true",
+        "filesize": null
+      },
+      {
+        "title": "plf-2026-budget-vert.json",
+        "format": "json",
+        "url": "https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets/plf-2026-budget-vert/exports/json",
+        "filesize": null
+      }
+    ]
+  },
+  "operateurs_liste_2026": {
+    "id": "69665c766034b48d897c47be",
+    "title": "Projet de loi de finances pour 2026 (PLF 2026), jaune opérateurs de l'Etat, liste des opérateurs et catégories",
+    "page": "https://www.data.gouv.fr/datasets/projet-de-loi-de-finances-pour-2026-plf-2026-jaune-operateurs-de-letat-liste-des-operateurs-et-categories",
+    "resources": [
+      {
+        "title": "plf2026-jauneoperateurs.csv",
+        "format": "csv",
+        "url": "https://static.data.gouv.fr/resources/projet-de-loi-de-finances-pour-2026-plf-2026-jaune-operateurs-de-letat-liste-des-operateurs-et-categories/20260113-145343/plf2026-jauneoperateurs.csv",
+        "filesize": 70826
+      }
+    ]
+  },
+  "operateurs_subv_2027": {
+    "id": "6aff9028691a726ea34282d4",
+    "title": "PLF 2027 - PAP Opérateurs - Subventions LFI N-1 et PLF N",
+    "page": "https://www.data.gouv.fr/datasets/plf-2027-pap-operateurs-subventions-lfi-n-1-et-plf-n",
+    "resources": [
+      {
+        "title": "plf-2027-pap-operateurs-subventions-lfi-n-1-et-plf-n.csv",
+        "format": "csv",
+        "url": "https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets/plf-2027-pap-operateurs-subventions-lfi-n-1-et-plf-n/exports/csv?use_labels=true",
+        "filesize": null
+      },
+      {
+        "title": "plf-2027-pap-operateurs-subventions-lfi-n-1-et-plf-n.json",
+        "format": "json",
+        "url": "https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets/plf-2027-pap-operateurs-subventions-lfi-n-1-et-plf-n/exports/json",
+        "filesize": null
+      },
+      {
+        "title": "Jaune 2027 - Operateurs.pdf",
+        "format": "pdf",
+        "url": "https://data.economie.gouv.fr/api/v2/catalog/datasets/plf-2027-pap-operateurs-subventions-lfi-n-1-et-plf-n/attachments/jaune_2027_operateurspdf",
+        "filesize": null
+      }
+    ]
+  },
+  "operateurs_detail_2027": {
+    "id": "6aff9065691a726ea34282d7",
+    "title": "PLF 2027 - PAP Opérateurs - Détails des subventions par opérateur",
+    "page": "https://www.data.gouv.fr/datasets/plf-2027-pap-operateurs-details-des-subventions-par-operateur",
+    "resources": [
+      {
+        "title": "plf-2027-pap-operateurs-details-des-subventions-par-operateur.csv",
+        "format": "csv",
+        "url": "https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets/plf-2027-pap-operateurs-details-des-subventions-par-operateur/exports/csv?use_labels=true",
+        "filesize": null
+      },
+      {
+        "title": "plf-2027-pap-operateurs-details-des-subventions-par-operateur.json",
+        "format": "json",
+        "url": "https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets/plf-2027-pap-operateurs-details-des-subventions-par-operateur/exports/json",
+        "filesize": null
+      },
+      {
+        "title": "Jaune 2027 - Operateurs.pdf",
+        "format": "pdf",
+        "url": "https://data.economie.gouv.fr/api/v2/catalog/datasets/plf-2027-pap-operateurs-details-des-subventions-par-operateur/attachments/jaune_2027_operateurspdf",
+        "filesize": null
+      }
+    ]
+  },
+  "open_damir": {
+    "id": "54de1e8fc751df388646738b",
+    "title": "Open Damir : base complète sur les dépenses d'assurance maladie interrégimes",
+    "page": "https://www.data.gouv.fr/datasets/open-damir-base-complete-sur-les-depenses-dassurance-maladie-interregimes",
+    "resources": [
+      {
+        "title": "Open DAMIR 2025",
+        "format": "csv",
+        "url": "https://open-data-assurance-maladie.ameli.fr/depenses/download.php?Dir_Rep=Open_DAMIR&Annee=2025",
+        "filesize": null
+      },
+      {
+        "title": "Descriptif OpenDamir",
+        "format": "xls",
+        "url": "https://www.assurance-maladie.ameli.fr/content/descriptif-des-variables-de-la-serie-open-damir-base-complete",
+        "filesize": null
+      },
+      {
+        "title": "Open DAMIR 2024",
+        "format": "csv",
+        "url": "https://open-data-assurance-maladie.ameli.fr/depenses/download.php?Dir_Rep=Open_DAMIR&Annee=2024",
+        "filesize": null
+      },
+      {
+        "title": "Open DAMIR 2023",
+        "format": "csv",
+        "url": "https://open-data-assurance-maladie.ameli.fr/depenses/download.php?Dir_Rep=Open_DAMIR&Annee=2023",
+        "filesize": null
+      },
+      {
+        "title": "Open DAMIR 2022",
+        "format": "csv",
+        "url": "https://open-data-assurance-maladie.ameli.fr/depenses/download.php?Dir_Rep=Open_DAMIR&Annee=2022",
+        "filesize": null
+      },
+      {
+        "title": "Open DAMIR 2021",
+        "format": "csv",
+        "url": "https://open-data-assurance-maladie.ameli.fr/depenses/download.php?Dir_Rep=Open_DAMIR&Annee=2021",
+        "filesize": null
+      },
+      {
+        "title": "Open DAMIR 2020",
+        "format": "csv",
+        "url": "https://open-data-assurance-maladie.ameli.fr/depenses/download.php?Dir_Rep=Open_DAMIR&Annee=2020",
+        "filesize": null
+      },
+      {
+        "title": "Open DAMIR 2019",
+        "format": "csv",
+        "url": "https://open-data-assurance-maladie.ameli.fr/depenses/download.php?Dir_Rep=Open_DAMIR&Annee=2019",
+        "filesize": null
+      },
+      {
+        "title": "Open DAMIR 2018",
+        "format": "csv",
+        "url": "https://open-data-assurance-maladie.ameli.fr/depenses/download.php?Dir_Rep=Open_DAMIR&Annee=2018",
+        "filesize": null
+      },
+      {
+        "title": "Open DAMIR 2017",
+        "format": "csv",
+        "url": "https://open-data-assurance-maladie.ameli.fr/depenses/download.php?Dir_Rep=Open_DAMIR&Annee=2017",
+        "filesize": null
+      },
+      {
+        "title": "Open DAMIR 2016",
+        "format": "csv",
+        "url": "https://open-data-assurance-maladie.ameli.fr/depenses/download.php?Dir_Rep=Open_DAMIR&Annee=2016",
+        "filesize": null
+      },
+      {
+        "title": "Open DAMIR 2015",
+        "format": "csv",
+        "url": "https://open-data-assurance-maladie.ameli.fr/depenses/download.php?Dir_Rep=Open_DAMIR&Annee=2015",
+        "filesize": null
+      }
+    ]
+  }
+}

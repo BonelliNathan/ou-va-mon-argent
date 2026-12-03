@@ -2767,6 +2767,69 @@
       "verifie_le": "2026-12-03",
       "nature": "contrôle",
       "scope": "Fournitures scolaires ; conflit d'intérêts AC Environnement chiffré."
+    },
+    {
+      "id": "drees-protection-sociale",
+      "name": "DREES — Comptes de la protection sociale",
+      "categories": [
+        "sante"
+      ],
+      "url": "https://www.data.gouv.fr/datasets/les-comptes-de-la-protection-sociale",
+      "api": true,
+      "verified": true,
+      "fiabilite": "vérifié",
+      "annee": "2024",
+      "montant": 933200000000.0,
+      "verifie_le": "2026-12-03",
+      "nature": "prestations",
+      "scope": "Prestations tous régimes 933 Md€."
+    },
+    {
+      "id": "plfss-ondam-2026",
+      "name": "PLFSS 2027 art.2 — ONDAM 2026 rectifié",
+      "categories": [
+        "sante"
+      ],
+      "url": "https://www.assemblee-nationale.fr/dyn/opendata/PRJLANR5L17B3211.pdf",
+      "api": false,
+      "verified": true,
+      "fiabilite": "vérifié",
+      "annee": "2026",
+      "montant": 273300000000.0,
+      "verifie_le": "2026-12-03",
+      "nature": "objectif",
+      "scope": "ONDAM 273,3 Md€ sous-objectifs."
+    },
+    {
+      "id": "plf2026-budget-vert-df",
+      "name": "PLF 2026 Budget vert — dépenses fiscales",
+      "categories": [
+        "fiscal"
+      ],
+      "url": "https://www.data.gouv.fr/datasets/plf-2026-budget-vert",
+      "api": true,
+      "verified": true,
+      "fiabilite": "vérifié",
+      "annee": "2026",
+      "montant": 88200000000.0,
+      "verifie_le": "2026-12-03",
+      "nature": "dépenses fiscales",
+      "scope": "88,2 Md€ ; CIR 8,04 ; emploi domicile 7,21."
+    },
+    {
+      "id": "plf2027-operateurs-subventions",
+      "name": "PLF 2027 PAP — subventions opérateurs",
+      "categories": [
+        "operateurs"
+      ],
+      "url": "https://www.data.gouv.fr/datasets/plf-2027-pap-operateurs-subventions-lfi-n-1-et-plf-n",
+      "api": true,
+      "verified": true,
+      "fiabilite": "vérifié",
+      "annee": "2027",
+      "verifie_le": "2026-12-03",
+      "nature": "subventions",
+      "scope": "SCSP+SCI+transferts ; 431 opérateurs liste 2026."
     }
   ],
   "china": {

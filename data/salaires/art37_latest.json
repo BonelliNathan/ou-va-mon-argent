@@ -1,6 +1,6 @@
 {
   "generated": "2026-12-03T06:43:22",
-  "n_employeurs": 25,
+  "n_employeurs": 26,
   "note": "Dernière année connue par employeur ; sommes = cumul des 10 plus hautes rémunérations brutes (art. 37 loi 2019-828). Opérateurs PAP : K€→€.",
   "employeurs": [
     {
@@ -116,6 +116,14 @@
       "dataset_title": "Les 10 plus hautes rémunérations de la Région des Pays de la Loire",
       "fiabilite": "vérifié",
       "local_file": "data/salaires/art37_raw/R_gion_des_Pays_de_la_Loire_60a5a913.csv"
+    },
+    {
+      "employeur": "Grenoble-Alpes Métropole",
+      "annee": "2024",
+      "somme_10_brut_eur": 1043116.2,
+      "source_url": "https://www.data.gouv.fr/datasets/dix-plus-hautes-remunerations-4",
+      "fiabilite": "vérifié",
+      "dataset_title": "Dix plus hautes rémunérations de Grenoble-Alpes Métropole"
     },
     {
       "employeur": "ECOLE NORMALE SUPERIEURE DE LYON",

@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "generated": "2026-12-03T06:48:26",
+    "fiabilite": "vérifié",
+    "source": "DREES — Comptes de la protection sociale (data.gouv)",
+    "url": "https://www.data.gouv.fr/datasets/les-comptes-de-la-protection-sociale",
+    "unite": "M€ (millions d'euros)",
+    "annee": "2024"
+  },
+  "prestations_totales_md": 933.2,
+  "regime_general_ss_md": 582.8,
+  "hopitaux_publics_intervention_md": 92.3,
+  "par_risque_md": {
+    "VIEILLESSE-SURVIE": 426.7,
+    "SANTÉ": 339.4,
+    "FAMILLE": 65.5,
+    "EMPLOI": 51.3,
+    "PAUVRETÉ-EXCLUSION SOCIALE": 34.2,
+    "LOGEMENT": 16.1
+  },
+  "ondam": {
+    "annee": "2026 (rectifié PLFSS 2027 art.2)",
+    "total_md": 273.3,
+    "sous_objectifs_md": {
+      "Soins de ville": 117.4,
+      "Établissements de santé": 112.6,
+      "Établissements et services personnes âgées": 18.2,
+      "Établissements et services personnes handicapées": 16.0,
+      "FIR et soutien à l'investissement": 6.0,
+      "Autres prises en charge": 3.3
+    },
+    "source": "https://www.assemblee-nationale.fr/dyn/opendata/PRJLANR5L17B3211.pdf",
+    "fiabilite": "vérifié",
+    "note": "ONDAM rectifié 2026 dans PLFSS 2027 (art.2). Objectif initial LFSS 2026 était 274,4 Md€ avant rectification à 273,3."
+  },
+  "open_damir": {
+    "url": "https://www.data.gouv.fr/datasets/open-damir-base-complete-sur-les-depenses-dassurance-maladie-interregimes",
+    "note": "CSV mensuels lourds (années 2009-2025) — connector pointe la meta, pas de dump intégral dans le dépôt.",
+    "fiabilite": "vérifié"
+  }
+}

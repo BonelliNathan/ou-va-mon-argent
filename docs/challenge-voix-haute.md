@@ -314,3 +314,40 @@ Journal tenu pendant le travail, heure de Paris (Europe/Paris). Chaque entrée f
 **Preuve / source :** data/raw/wayback/ugap_snapshot.html ; fetch_results.json.
 **Risque restant :** Snapshots catalogue plus profonds peut-être sur CDX — à tenter Pass 6 si besoin.
 
+
+## [06:47] Pass 6 — SS/hôpital, opérateurs, niches, simulateur
+
+**Décision prise :** Utiliser le temps restant (~07:23 Bogotá) sur les trous produit : PLFSS/ATIH/CNAM, opérateurs État, dépenses fiscales post-2023, stub simulateur cotisant→dépenses, +1 CRC/+1 art.37 si facile.
+**Pourquoi pas l'inverse :** Deep-dives 44/23 et art.37/CRC déjà solides ; la vision « où va mon argent » manque SS + fiscal + simulateur.
+**Preuve / source :** brief Pass 6.
+**Risque restant :** PLFSS/jaunes souvent PDF lourds ; viser CSV/open data téléchargeables.
+
+
+## [06:50] Pass 6 — SS/hôpital branchée (DREES + ONDAM)
+
+**Décision prise :** Connector `protection_sociale` + `data/sante/vue_sante.json` : prestations 2024 **933 Md€**, Santé **339**, Vieillesse **427** ; ONDAM 2026 rectifié **273,3 Md€** (PLFSS 2027). Open Damir = meta only (fichiers mensuels trop lourds).
+**Pourquoi pas l'inverse :** Damir brut saturait le dépôt sans valeur UI immédiate.
+**Preuve / source :** DREES CSV ; AN PRJLANR5L17B3211.pdf art.2.
+**Risque restant :** ATIH scan-santé non connecté (temps) ; Damir à échantillonner en Pass 7.
+
+## [06:50] Pass 6 — niches fiscales : trou PLF 2023 comblé via Budget vert 2026
+
+**Décision prise :** Total DF **88,2 Md€** PLF 2026 (483 dispositifs) ; top CIR 8,04 / emploi domicile 7,21 / abattement pensions 4,67. CSV VM 2024 colonnes cassées → non utilisé pour totaux.
+**Pourquoi pas l'inverse :** Rester bloqué sur PLF 2023 alors qu'un CSV 2026 exploitable existe.
+**Preuve / source :** data/fiscal/depenses_fiscales_plf2026.json ; connector `depenses_fiscales`.
+**Risque restant :** Prévisions « nc » / « ε » exclus des sommes.
+
+## [06:50] Pass 6 — opérateurs État + simulateur stub
+
+**Décision prise :** 431 opérateurs (liste 2026) ; top CSV PAP 2027 : Universités 13,2 Md€, ASP 6,3, CNRS 3,2, France Travail 3,2. Simulateur IR/CSG/TVA → répartition illustrative (disclaimer rouge).
+**Pourquoi pas l'inverse :** Simulateur sans disclaimer = faux avis d'imposition.
+**Preuve / source :** data/operateurs/vue_operateurs.json ; onglet Simulateur.
+**Risque restant :** Agrégation « Universités et assimilés » = catégorie, pas un SIREN unique.
+
+## [06:50] Pass 6 — art.37 +1 Grenoble Métropole
+
+**Décision prise :** Ajouter Grenoble-Alpes Métropole 2024 = **1,043 M€** (somme 10). Intérieur CSV illisible (header pivot).
+**Pourquoi pas l'inverse :** Forcer un parse Intérieur sans schéma clair.
+**Preuve / source :** art37_latest.json (26 employeurs).
+**Risque restant :** Couverture art.37 toujours partielle vs obligation légale.
+

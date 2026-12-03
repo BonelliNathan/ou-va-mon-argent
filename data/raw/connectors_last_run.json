@@ -1,17 +1,17 @@
 {
   "reports": [
     {
-      "source": "cic",
+      "source": "operateurs",
       "ok": true,
-      "fetched_at": "2026-12-03T06:41:03-05:00",
+      "fetched_at": "2026-12-03T06:49:16-05:00",
       "since": null,
       "files": [
-        "data/communes/cic_2025_echantillon.json"
+        "data/raw/operateurs/2026-12-03/subventions.json"
       ],
-      "records": 9,
+      "records": 289,
       "error": null,
-      "notes": "Échantillon grandes villes CIC 2025.",
-      "endpoint": "https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets/comptes-individuels-des-communes-fichier-global-2025/records"
+      "notes": "Voir data/operateurs/vue_operateurs.json",
+      "endpoint": "https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets/plf-2027-pap-operateurs-subventions-lfi-n-1-et-plf-n/records"
     }
   ]
 }

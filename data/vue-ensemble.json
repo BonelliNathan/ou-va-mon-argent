@@ -1842,7 +1842,7 @@
     },
     "art37_inventaire": {
       "titre": "Art. 37 — 10 plus hautes rémunérations (inventaire open data)",
-      "n_employeurs": 25,
+      "n_employeurs": 26,
       "note": "Dernière année connue par employeur ; sommes = cumul des 10 plus hautes rémunérations brutes (art. 37 loi 2019-828). Opérateurs PAP : K€→€.",
       "fiabilite": "partiel",
       "source": "data.gouv datasets art.37 + Rouen/MESR déjà vérifiés",
@@ -1853,7 +1853,6 @@
           "somme_10_m€": 2.52,
           "n_femmes": 3,
           "n_hommes": 7,
-          "type": "collectivite",
           "url": "https://www.data.gouv.fr/datasets/mef-somme-des-10-plus-hautes-remunerations"
         },
         {
@@ -1862,7 +1861,6 @@
           "somme_10_m€": 2.47,
           "n_femmes": 3,
           "n_hommes": 7,
-          "type": "collectivite",
           "url": "https://www.data.gouv.fr/datasets/mef-somme-des-10-plus-hautes-remunerations"
         },
         {
@@ -1871,7 +1869,6 @@
           "somme_10_m€": 1.97,
           "n_femmes": 5,
           "n_hommes": 5,
-          "type": "etat",
           "url": "data.enseignementsup-recherche.gouv.fr"
         },
         {
@@ -1880,7 +1877,6 @@
           "somme_10_m€": 1.83,
           "n_femmes": 5,
           "n_hommes": 5,
-          "type": "Autre collectivit‚ territoriale",
           "url": "https://www.data.gouv.fr/datasets/les-10-remunerations-les-plus-elevees-des-agents-publics"
         },
         {
@@ -1889,7 +1885,6 @@
           "somme_10_m€": 1.62,
           "n_femmes": null,
           "n_hommes": null,
-          "type": "operateur_etat",
           "url": "https://www.data.gouv.fr/datasets/plf-2027-pap-operateurs-les-10-plus-hautes-remunerations"
         },
         {
@@ -1898,7 +1893,6 @@
           "somme_10_m€": 1.21,
           "n_femmes": null,
           "n_hommes": null,
-          "type": "operateur_etat",
           "url": "https://www.data.gouv.fr/datasets/plf-2027-pap-operateurs-les-10-plus-hautes-remunerations"
         },
         {
@@ -1907,7 +1901,6 @@
           "somme_10_m€": 1.16,
           "n_femmes": 4,
           "n_hommes": 6,
-          "type": "collectivite",
           "url": "https://www.data.gouv.fr/datasets/10-plus-hautes-remunerations-conseil-departemental-de-lherault"
         },
         {
@@ -1916,7 +1909,6 @@
           "somme_10_m€": 1.16,
           "n_femmes": null,
           "n_hommes": null,
-          "type": "operateur_etat",
           "url": "https://www.data.gouv.fr/datasets/plf-2027-pap-operateurs-les-10-plus-hautes-remunerations"
         },
         {
@@ -1925,8 +1917,15 @@
           "somme_10_m€": 1.12,
           "n_femmes": 2,
           "n_hommes": 8,
-          "type": "collectivite",
           "url": "https://www.data.gouv.fr/datasets/les-10-plus-hautes-remunerations-de-la-region-des-pays-de-la-loire"
+        },
+        {
+          "employeur": "Grenoble-Alpes Métropole",
+          "annee": "2024",
+          "somme_10_m€": 1.04,
+          "n_femmes": null,
+          "n_hommes": null,
+          "url": "https://www.data.gouv.fr/datasets/dix-plus-hautes-remunerations-4"
         },
         {
           "employeur": "ECOLE NORMALE SUPERIEURE DE LYON",
@@ -1934,7 +1933,6 @@
           "somme_10_m€": 0.99,
           "n_femmes": null,
           "n_hommes": null,
-          "type": "operateur_etat",
           "url": "https://www.data.gouv.fr/datasets/plf-2027-pap-operateurs-les-10-plus-hautes-remunerations"
         },
         {
@@ -1943,7 +1941,6 @@
           "somme_10_m€": 0.94,
           "n_femmes": null,
           "n_hommes": null,
-          "type": "operateur_etat",
           "url": "https://www.data.gouv.fr/datasets/plf-2027-pap-operateurs-les-10-plus-hautes-remunerations"
         },
         {
@@ -1952,7 +1949,6 @@
           "somme_10_m€": 0.87,
           "n_femmes": 3,
           "n_hommes": 7,
-          "type": "commune",
           "url": "https://www.rouen.fr/fr/transparence-remuneration"
         },
         {
@@ -1961,7 +1957,6 @@
           "somme_10_m€": 0.85,
           "n_femmes": null,
           "n_hommes": null,
-          "type": "operateur_etat",
           "url": "https://www.data.gouv.fr/datasets/plf-2027-pap-operateurs-les-10-plus-hautes-remunerations"
         },
         {
@@ -1970,7 +1965,6 @@
           "somme_10_m€": 0.84,
           "n_femmes": 9,
           "n_hommes": 1,
-          "type": "collectivite",
           "url": "https://www.data.gouv.fr/datasets/masse-salariale-brute-annuelle-cumulee-des-10-plus-hautes-remunerations-du-conseil-departemental"
         },
         {
@@ -1979,7 +1973,6 @@
           "somme_10_m€": 0.78,
           "n_femmes": 3,
           "n_hommes": 7,
-          "type": "EPCI à fiscalité propre",
           "url": "https://www.data.gouv.fr/datasets/sla-cumul-des-10-plus-hautes-remunerations-de-saint-louis-agglomeration"
         },
         {
@@ -1988,7 +1981,6 @@
           "somme_10_m€": 0.76,
           "n_femmes": null,
           "n_hommes": null,
-          "type": "operateur_etat",
           "url": "https://www.data.gouv.fr/datasets/plf-2027-pap-operateurs-les-10-plus-hautes-remunerations"
         },
         {
@@ -1997,7 +1989,6 @@
           "somme_10_m€": 0.67,
           "n_femmes": 3,
           "n_hommes": 7,
-          "type": "collectivite",
           "url": "https://www.data.gouv.fr/datasets/somme-des-10-plus-hautes-remunerations-des-agents-de-lame"
         },
         {
@@ -2006,7 +1997,6 @@
           "somme_10_m€": 0.62,
           "n_femmes": 5,
           "n_hommes": 5,
-          "type": "EPCI à fiscalité propre",
           "url": "https://www.data.gouv.fr/datasets/somme-des-10-plus-hautes-remunerations-au-sein-de-thonon-agglomeration-de-2018-a-2021"
         },
         {
@@ -2015,7 +2005,6 @@
           "somme_10_m€": 0.56,
           "n_femmes": null,
           "n_hommes": null,
-          "type": "operateur_etat",
           "url": "https://www.data.gouv.fr/datasets/plf-2027-pap-operateurs-les-10-plus-hautes-remunerations"
         },
         {
@@ -2024,7 +2013,6 @@
           "somme_10_m€": 0.25,
           "n_femmes": null,
           "n_hommes": null,
-          "type": "operateur_etat",
           "url": "https://www.data.gouv.fr/datasets/plf-2027-pap-operateurs-les-10-plus-hautes-remunerations"
         }
       ]
@@ -2766,5 +2754,406 @@
       }
     ],
     "note": "Chiffres cités uniquement s'ils figurent dans le PDF CRC/CdC (WebFetch). Pas d'invention. PDFs ccomptes.fr TLS KO en curl local ; contenu via fetch outil."
+  },
+  "sante": {
+    "titre": "Sécurité sociale & santé",
+    "fiabilite": "vérifié",
+    "annee_comptes": "2024",
+    "prestations_totales_md": 933.2,
+    "regime_general_ss_md": 582.8,
+    "hopitaux_publics_md": 92.3,
+    "par_risque": [
+      {
+        "nom": "Vieillesse-Survie",
+        "md": 426.7
+      },
+      {
+        "nom": "Santé",
+        "md": 339.4
+      },
+      {
+        "nom": "Famille",
+        "md": 65.5
+      },
+      {
+        "nom": "Emploi",
+        "md": 51.3
+      },
+      {
+        "nom": "Pauvreté-Exclusion Sociale",
+        "md": 34.2
+      },
+      {
+        "nom": "Logement",
+        "md": 16.1
+      }
+    ],
+    "ondam": {
+      "annee": "2026 (rectifié PLFSS 2027 art.2)",
+      "total_md": 273.3,
+      "sous_objectifs_md": {
+        "Soins de ville": 117.4,
+        "Établissements de santé": 112.6,
+        "Établissements et services personnes âgées": 18.2,
+        "Établissements et services personnes handicapées": 16.0,
+        "FIR et soutien à l'investissement": 6.0,
+        "Autres prises en charge": 3.3
+      },
+      "source": "https://www.assemblee-nationale.fr/dyn/opendata/PRJLANR5L17B3211.pdf",
+      "fiabilite": "vérifié",
+      "note": "ONDAM rectifié 2026 dans PLFSS 2027 (art.2). Objectif initial LFSS 2026 était 274,4 Md€ avant rectification à 273,3."
+    },
+    "source": "DREES — Comptes de la protection sociale (data.gouv)",
+    "note": "Comptes de la protection sociale (DREES) = prestations tous régimes. ONDAM = objectif annuel assurance maladie (périmètre distinct)."
+  },
+  "depenses_fiscales": {
+    "titre": "Dépenses fiscales (niches)",
+    "fiabilite": "vérifié",
+    "annee": "PLF 2026",
+    "total_md": 88.2,
+    "n": 346,
+    "top": [
+      {
+        "code": "200302",
+        "libelle": "Crédit d'impôt en faveur de la recherche",
+        "impot": "Impôt sur le revenu et impôt sur les sociétés",
+        "mission": "Recherche et enseignement supérieur",
+        "montant_md": 8.04,
+        "cotation_verte": "Neutre"
+      },
+      {
+        "code": "110246",
+        "libelle": "Crédit d'impôt au titre de l'emploi d'un salarié à domicile",
+        "impot": "Impôt sur le revenu",
+        "mission": "Travail, emploi et administration des ministères sociaux",
+        "montant_md": 7.21,
+        "cotation_verte": "Neutre"
+      },
+      {
+        "code": "120401",
+        "libelle": "Abattement de 10 % sur le montant des pensions (y compris les pensions alimentaires) et des retraites",
+        "impot": "Impôt sur le revenu",
+        "mission": "Solidarité, insertion et égalité des chances",
+        "montant_md": 4.67,
+        "cotation_verte": "Neutre"
+      },
+      {
+        "code": "520110",
+        "libelle": "Exonération partielle, sous certaines conditions, de droits de mutation à titre gratuit lors de la transmission d'entreprises exploitées sous la forme individuelle ou détenues sous forme sociale",
+        "impot": "Droits d'enregistrement et de timbre",
+        "mission": "Économie",
+        "montant_md": 4.0,
+        "cotation_verte": "Neutre"
+      },
+      {
+        "code": "120108",
+        "libelle": "Exonération des sommes versées au titre de la participation, de l'intéressement, de l'abondement ou d'un partage de plus-value, aux plans d'épargne salariale et aux plans d'épargne retraite d'entreprise collectifs ou obligatoires",
+        "impot": "Impôt sur le revenu",
+        "mission": "Engagements financiers de l'État",
+        "montant_md": 2.89,
+        "cotation_verte": "Neutre"
+      },
+      {
+        "code": "730213",
+        "libelle": "Taux de 10 % pour les travaux d’amélioration, de transformation, d’aménagement et d’entretien, autres que les travaux de rénovation énergétiques soumis au taux de 5,5 % en application de l’article 278-0 bis A, portant sur les logements achevés depuis plus de deux ans",
+        "impot": "Taxe sur la valeur ajoutée",
+        "mission": "Cohésion des territoires",
+        "montant_md": 2.46,
+        "cotation_verte": "Neutre"
+      },
+      {
+        "code": "730221",
+        "libelle": "Taux de 10% pour la restauration commerciale (consommation sur place et vente à emporter en vue d'une consommation immédiate)",
+        "impot": "Taxe sur la valeur ajoutée",
+        "mission": "Économie",
+        "montant_md": 2.27,
+        "cotation_verte": "Neutre"
+      },
+      {
+        "code": "120146",
+        "libelle": "Exonération de l’impôt sur le revenu, sous certaines conditions et limites, des rémunérations versées à raison des heures supplémentaires et complémentaires réalisées à compter du 1er janvier 2019",
+        "impot": "Impôt sur le revenu",
+        "mission": "Travail, emploi et administration des ministères sociaux",
+        "montant_md": 2.25,
+        "cotation_verte": "Neutre"
+      },
+      {
+        "code": "110201",
+        "libelle": "Réduction d'impôt au titre des dons",
+        "impot": "Impôt sur le revenu",
+        "mission": "Sport, jeunesse et vie associative",
+        "montant_md": 2.2,
+        "cotation_verte": "Neutre"
+      },
+      {
+        "code": "110203",
+        "libelle": "Crédit d'impôt pour frais de garde des enfants âgés de moins de 6 ans",
+        "impot": "Impôt sur le revenu",
+        "mission": "Solidarité, insertion et égalité des chances",
+        "montant_md": 1.8,
+        "cotation_verte": "Neutre"
+      },
+      {
+        "code": "210309",
+        "libelle": "Réduction d'impôt au titre des dons faits par les entreprises à des oeuvres ou organismes d'intérêt général",
+        "impot": "Impôt sur le revenu et impôt sur les sociétés",
+        "mission": "Sport, jeunesse et vie associative",
+        "montant_md": 1.73,
+        "cotation_verte": "Neutre"
+      },
+      {
+        "code": "800229",
+        "libelle": "Tarif réduit (remboursement) pour les gazoles, les fiouls lourds et les gaz de pétrole liquéfiés utilisés pour les travaux agricoles et forestiers",
+        "impot": "Accise sur les énergies",
+        "mission": "Agriculture, alimentation, forêt et affaires rurales",
+        "montant_md": 1.69,
+        "cotation_verte": "Défavorable"
+      }
+    ],
+    "par_impot": [
+      {
+        "impot": "Impôt sur le revenu",
+        "md": 41.3
+      },
+      {
+        "impot": "Impôt sur le revenu et impôt sur les sociétés",
+        "md": 14.4
+      },
+      {
+        "impot": "Taxe sur la valeur ajoutée",
+        "md": 12.3
+      },
+      {
+        "impot": "Accise sur les énergies",
+        "md": 7.5
+      },
+      {
+        "impot": "Droits d'enregistrement et de timbre",
+        "md": 4.5
+      },
+      {
+        "impot": "Impôt sur les sociétés",
+        "md": 3.7
+      },
+      {
+        "impot": "Autres droits",
+        "md": 2.7
+      },
+      {
+        "impot": "Impôts locaux",
+        "md": 1.5
+      }
+    ],
+    "source": "PLF 2026 Budget vert (inclut l'ensemble des dépenses fiscales, 88,3 Md€)",
+    "note": "Remplace le trou « arrêté à PLF 2023 » : jaune/VM 2024 CSV existait mais colonnes cassées ; Budget vert 2026 exploitable."
+  },
+  "operateurs": {
+    "titre": "Opérateurs de l'État",
+    "fiabilite": "vérifié",
+    "n_liste_2026": 431,
+    "total_scsp_md": 33.1,
+    "total_financements_csv_md": 50.63,
+    "top": [
+      {
+        "operateur": "Universités et assimilés",
+        "scsp_md": 12.89,
+        "sci_md": 0.323,
+        "transferts_md": 0.002,
+        "total_md": 13.216,
+        "missions": [
+          "Agriculture et alimentation",
+          "Outre-mer"
+        ]
+      },
+      {
+        "operateur": "ASP - Agence de services et de paiement",
+        "scsp_md": 0.199,
+        "sci_md": 0.067,
+        "transferts_md": 6.008,
+        "total_md": 6.274,
+        "missions": [
+          "Agriculture et alimentation",
+          "Développement agricole et rural"
+        ]
+      },
+      {
+        "operateur": "CNRS - Centre national de la recherche scientifique",
+        "scsp_md": 3.129,
+        "sci_md": 0.002,
+        "transferts_md": 0.074,
+        "total_md": 3.204,
+        "missions": [
+          "Justice",
+          "Outre-mer"
+        ]
+      },
+      {
+        "operateur": "France Travail",
+        "scsp_md": 0.952,
+        "sci_md": 0.0,
+        "transferts_md": 2.248,
+        "total_md": 3.201,
+        "missions": [
+          "Travail, emploi et administration des ministères sociaux"
+        ]
+      },
+      {
+        "operateur": "ANR - Agence nationale de la recherche",
+        "scsp_md": 0.04,
+        "sci_md": 0.0,
+        "transferts_md": 2.244,
+        "total_md": 2.284,
+        "missions": [
+          "Investir pour la France de 2030",
+          "Recherche et enseignement supérieur"
+        ]
+      },
+      {
+        "operateur": "CEA - Commissariat à l'énergie atomique et aux énergies alternatives",
+        "scsp_md": 1.962,
+        "sci_md": 0.0,
+        "transferts_md": 0.213,
+        "total_md": 2.174,
+        "missions": [
+          "Défense",
+          "Recherche et enseignement supérieur"
+        ]
+      },
+      {
+        "operateur": "CNES - Centre national d'études spatiales",
+        "scsp_md": 0.777,
+        "sci_md": 0.091,
+        "transferts_md": 1.029,
+        "total_md": 1.897,
+        "missions": [
+          "Recherche et enseignement supérieur"
+        ]
+      },
+      {
+        "operateur": "ADEME - Agence de l'environnement et de la maîtrise de l'énergie",
+        "scsp_md": 0.975,
+        "sci_md": 0.0,
+        "transferts_md": 0.421,
+        "total_md": 1.397,
+        "missions": [
+          "Agriculture et alimentation",
+          "Investir pour la France de 2030"
+        ]
+      },
+      {
+        "operateur": "ANAH - Agence nationale de l'habitat",
+        "scsp_md": 0.149,
+        "sci_md": 0.026,
+        "transferts_md": 1.057,
+        "total_md": 1.233,
+        "missions": [
+          "Cohésion des territoires"
+        ]
+      },
+      {
+        "operateur": "Ecoles et formations d'ingénieurs",
+        "scsp_md": 0.96,
+        "sci_md": 0.015,
+        "transferts_md": 0.0,
+        "total_md": 0.975,
+        "missions": [
+          "Recherche et enseignement supérieur",
+          "Écologie, développement et mobilité durables"
+        ]
+      },
+      {
+        "operateur": "Autres opérateurs d'enseignement supérieur et de recherche",
+        "scsp_md": 0.935,
+        "sci_md": 0.032,
+        "transferts_md": 0.001,
+        "total_md": 0.968,
+        "missions": [
+          "Culture",
+          "Recherche et enseignement supérieur"
+        ]
+      },
+      {
+        "operateur": "INRAE - Institut national pour la recherche en agriculture, alimentation et environnement",
+        "scsp_md": 0.908,
+        "sci_md": 0.0,
+        "transferts_md": 0.002,
+        "total_md": 0.911,
+        "missions": [
+          "Agriculture et alimentation",
+          "Recherche et enseignement supérieur"
+        ]
+      }
+    ],
+    "note": "PDF jaune 2026: 431 opérateurs, ~73,3 Md€ financements publics. Totaux CSV = SCSP+SCI+transferts PAP 2027.",
+    "source": "PLF 2027 PAP Opérateurs (API data.economie) + liste jaune PLF 2026"
+  },
+  "simulateur": {
+    "titre": "Simulateur — ordre de grandeur",
+    "disclaimer": "Ordre de grandeur seulement — ce n'est PAS un avis d'imposition ni une liquidation URSSAF. Taux IR/CSG/TVA simplifiés ; répartition illustrative vers grands postes de dépense publique.",
+    "fiabilite": "partiel",
+    "hypotheses": {
+      "csg_crds_approx_taux": 0.097,
+      "tva_part_consommation": 0.1,
+      "ir_bareme_simplifie": [
+        {
+          "upto": 11294,
+          "taux": 0
+        },
+        {
+          "upto": 28797,
+          "taux": 0.11
+        },
+        {
+          "upto": 82341,
+          "taux": 0.3
+        },
+        {
+          "upto": 177106,
+          "taux": 0.41
+        },
+        {
+          "upto": 1000000000000.0,
+          "taux": 0.45
+        }
+      ],
+      "note_ir": "Barème IR 2024 tranches simplifiées sur revenu imposable ≈ 90% du brut (abattement forfaitaire grossier)."
+    },
+    "posts": [
+      {
+        "id": "ss_sante",
+        "label": "Sécurité sociale — risque Santé (prestations 2024)",
+        "md": 339.4
+      },
+      {
+        "id": "ss_vieillesse",
+        "label": "Sécurité sociale — Vieillesse-survie",
+        "md": 426.7
+      },
+      {
+        "id": "ondam",
+        "label": "ONDAM 2026 (assurance maladie, objectif)",
+        "md": 273.3
+      },
+      {
+        "id": "education",
+        "label": "Budget État — Enseignement scolaire (LFI 2026)",
+        "md": 89.62
+      },
+      {
+        "id": "defense",
+        "label": "Budget État — Défense",
+        "md": 66.48
+      },
+      {
+        "id": "dette",
+        "label": "Budget État — Engagements financiers / dette",
+        "md": 60.34
+      },
+      {
+        "id": "niches",
+        "label": "Dépenses fiscales (manque à gagner PLF 2026)",
+        "md": 88.2
+      }
+    ]
   }
 }

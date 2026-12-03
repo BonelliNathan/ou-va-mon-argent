@@ -34,6 +34,9 @@ Ne pas exposer sur Internet. Sert `data/**/*.json` en lecture seule.
 | `paris_subventions` | opendata.paris.fr | Régulier | LO | OK |
 | `ccomptes` | ccomptes.fr | TLS/PDF | — | **KO** souvent |
 | `ugap` | ugap.fr | Pas d'API ; TLS KO ; CADA occultation prix unitaires | — | **KO** |
+| `protection_sociale` | DREES comptes PS | CSV prestations | LO | OK |
+| `depenses_fiscales` | PLF Budget vert | DF ~88 Md€ | LO | OK |
+| `operateurs` | PAP opérateurs | subventions | LO | OK |
 | `megalis` | data.gouv Mégalis DECP | meta + JSON annuels | LO | OK |
 | `nantes_marches` | data.nantesmetropole.fr | counts marchés | LO | OK |
 | `loire_atlantique` | OFGL+Nantes (44) | live check | LO | OK |
