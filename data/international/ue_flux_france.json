@@ -1,0 +1,157 @@
+{
+  "meta": {
+    "titre": "Flux France ↔ Union européenne et cascade vers l'aide extérieure",
+    "extrait_le": "2026-12-03T09:37:38-05:00",
+    "regle": "Chiffres officiels quand l'URL primaire a été lue ; sinon 'partiel' avec la source secondaire qui cite le document officiel."
+  },
+  "budget_ue_2024": {
+    "psr_ue_execute_md_eur": 22.276,
+    "ressources_propres_totales_md_eur": 24.3,
+    "depenses_ue_en_france_md_eur": 16.456,
+    "solde_net_comptable_md_eur": -7.9,
+    "solde_net_methode_commission_md_eur": -5.0,
+    "ngeu_recus_md_eur": 8.9,
+    "detail_ressources_md_eur": {
+      "RNB": 16.6,
+      "TVA": 4.3,
+      "droits_de_douane_nets": 1.9,
+      "plastique": 1.5
+    },
+    "fiabilite": "partiel",
+    "source": "Annexe « Relations financières avec l'UE » (jaune PLF 2026, direction du budget) et fichier « EU spending and revenue » (Commission, DG BUDG), cités par La Note (lanote.net) et le rapport du Sénat sur le PLF 2026",
+    "url_primaire": "https://commission.europa.eu/strategy-and-policy/eu-budget/long-term-eu-budget/2021-2027/spending-and-revenue_en",
+    "pourquoi_partiel": "Commission : HTTP 429 depuis la box ; budget.gouv.fr : 403. Chiffres non relus dans le fichier primaire."
+  },
+  "psr_ue_2026_vote_eur": {
+    "montant": 28439880549,
+    "fiabilite": "non vérifié",
+    "source": "Loi n° 2026-103, art. 143 (montant repris de la recherche web, Légifrance non relu)"
+  },
+  "apd_via_ue_musd": {
+    "commission_europeenne": {
+      "2015": 1278.57,
+      "2016": 1679.429,
+      "2017": 1567.91,
+      "2018": 1714.345,
+      "2019": 1624.668,
+      "2020": 1889.885,
+      "2021": 2303.277,
+      "2022": 2614.218,
+      "2023": 2697.603,
+      "2024": 3534.594
+    },
+    "fonds_europeen_developpement": {
+      "2015": 663.424,
+      "2016": 778.282,
+      "2017": 836.941,
+      "2018": 939.938,
+      "2019": 943.03,
+      "2020": 960.01,
+      "2021": 779.961,
+      "2022": 513.52,
+      "2023": 393.317,
+      "2024": 286.929
+    },
+    "fiabilite": "vérifié",
+    "source": "OCDE DAC2A, receveurs 4EU002 / 4EU003 (part APD de la contribution française)",
+    "note": "La part APD de la contribution française au budget UE + FED. L'UE redistribue ensuite (dont Ukraine : l'OCDE l'impute via le multilatéral imputé Ukraine, 1 903 M USD en 2024)."
+  },
+  "onu_et_autres_musd": {
+    "UNRWA": {
+      "2015": 6.656,
+      "2016": 10.505,
+      "2017": 7.891,
+      "2018": 10.622,
+      "2019": 18.642,
+      "2020": 19.373,
+      "2021": 15.374,
+      "2022": 24.188,
+      "2023": 55.147,
+      "2024": 35.788
+    },
+    "UNHCR": {
+      "2015": 40.353,
+      "2016": 42.069,
+      "2017": 39.816,
+      "2018": 39.392,
+      "2019": 38.792,
+      "2020": 45.623,
+      "2021": 74.273,
+      "2022": 94.3,
+      "2023": 118.478,
+      "2024": 140.177
+    },
+    "WFP": {
+      "2015": 18.968,
+      "2016": 12.275,
+      "2017": 8.849,
+      "2018": 0.118,
+      "2019": 1.231,
+      "2020": 1.481,
+      "2021": 15.965,
+      "2022": 79.367,
+      "2023": 81.153,
+      "2024": 65.974
+    },
+    "UNICEF": {
+      "2015": 11.551,
+      "2016": 18.15,
+      "2017": 19.617,
+      "2018": 12.648,
+      "2019": 13.116,
+      "2020": 12.423,
+      "2021": 17.148,
+      "2022": 29.446,
+      "2023": 27.162,
+      "2024": 11.677
+    },
+    "UNDP": {
+      "2015": 11.785,
+      "2016": 10.192,
+      "2017": 11.453,
+      "2018": 10.488,
+      "2019": 15.452,
+      "2020": 10.17,
+      "2021": 14.487,
+      "2022": 16.43,
+      "2023": 26.276,
+      "2024": 24.119
+    },
+    "International Development Association [IDA]": {
+      "2015": 834.982,
+      "2016": 382.511,
+      "2017": 389.944,
+      "2018": 1353.169,
+      "2019": 387.932,
+      "2020": 394.906,
+      "2021": 536.852,
+      "2022": 468.041,
+      "2023": 981.285,
+      "2024": 497.902
+    },
+    "African Development Fund [AfDF]": {
+      "2015": 188.569,
+      "2016": 160.915,
+      "2017": 418.642,
+      "2018": 175.582,
+      "2019": 137.879,
+      "2020": 169.741,
+      "2021": 172.649,
+      "2022": 173.717,
+      "2023": 235.298,
+      "2024": 229.435
+    },
+    "International Monetary Fund [IMF]": {
+      "2015": -263.13,
+      "2016": -335.582,
+      "2017": -326.698,
+      "2018": -364.101,
+      "2019": -343.551,
+      "2020": 631.753,
+      "2021": 451.874,
+      "2022": 328.526,
+      "2023": 92.324,
+      "2024": 97.339
+    }
+  }
+}
