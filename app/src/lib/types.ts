@@ -105,3 +105,18 @@ export type Drill =
   | { kind: 'region'; region: string }
   | { kind: 'pack'; pack: 'maghreb' | 'afrique' | 'ukraine' | 'palestine' | 'ue' | 'multi' }
   | { kind: 'pays'; code: string };
+
+export type Sujet = 'aide' | 'marches';
+
+export type Acheteur = {
+  id: string; nom: string | null; n: number; connus: number; unique: number; taux: number; montant_eur: number;
+  part_spmc: number | null; taux_hors_spmc: number | null; procedure: string | null; cpv: string[];
+};
+
+export type Marches = {
+  meta: { annee: number; source: string; fiabilite: string; note: string; avertissement: string };
+  reference: { taux_national_pct: number; taux_national_hors_spmc_pct: number; part_spmc_pct: number };
+  par_procedure: { procedure: string; total: number; taux_offre_unique_pct: number | null }[];
+  par_systeme_source: { source: string; total: number; offres_manquantes_pct: number; taux_offre_unique_pct: number | null }[];
+  acheteurs: Acheteur[];
+};
