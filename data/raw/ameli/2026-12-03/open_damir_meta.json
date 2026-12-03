@@ -1,0 +1,114 @@
+{
+  "fetched_at": "2026-12-03T06:52:26-05:00",
+  "page": "https://www.data.gouv.fr/datasets/open-damir-base-complete-sur-les-depenses-dassurance-maladie-interregimes",
+  "resources": [
+    {
+      "title": "Open DAMIR 2025",
+      "format": "csv",
+      "url": "https://open-data-assurance-maladie.ameli.fr/depenses/download.php?Dir_Rep=Open_DAMIR&Annee=2025",
+      "filesize": null
+    },
+    {
+      "title": "Descriptif OpenDamir",
+      "format": "xls",
+      "url": "https://www.assurance-maladie.ameli.fr/content/descriptif-des-variables-de-la-serie-open-damir-base-complete",
+      "filesize": null
+    },
+    {
+      "title": "Open DAMIR 2024",
+      "format": "csv",
+      "url": "https://open-data-assurance-maladie.ameli.fr/depenses/download.php?Dir_Rep=Open_DAMIR&Annee=2024",
+      "filesize": null
+    },
+    {
+      "title": "Open DAMIR 2023",
+      "format": "csv",
+      "url": "https://open-data-assurance-maladie.ameli.fr/depenses/download.php?Dir_Rep=Open_DAMIR&Annee=2023",
+      "filesize": null
+    },
+    {
+      "title": "Open DAMIR 2022",
+      "format": "csv",
+      "url": "https://open-data-assurance-maladie.ameli.fr/depenses/download.php?Dir_Rep=Open_DAMIR&Annee=2022",
+      "filesize": null
+    },
+    {
+      "title": "Open DAMIR 2021",
+      "format": "csv",
+      "url": "https://open-data-assurance-maladie.ameli.fr/depenses/download.php?Dir_Rep=Open_DAMIR&Annee=2021",
+      "filesize": null
+    },
+    {
+      "title": "Open DAMIR 2020",
+      "format": "csv",
+      "url": "https://open-data-assurance-maladie.ameli.fr/depenses/download.php?Dir_Rep=Open_DAMIR&Annee=2020",
+      "filesize": null
+    },
+    {
+      "title": "Open DAMIR 2019",
+      "format": "csv",
+      "url": "https://open-data-assurance-maladie.ameli.fr/depenses/download.php?Dir_Rep=Open_DAMIR&Annee=2019",
+      "filesize": null
+    },
+    {
+      "title": "Open DAMIR 2018",
+      "format": "csv",
+      "url": "https://open-data-assurance-maladie.ameli.fr/depenses/download.php?Dir_Rep=Open_DAMIR&Annee=2018",
+      "filesize": null
+    },
+    {
+      "title": "Open DAMIR 2017",
+      "format": "csv",
+      "url": "https://open-data-assurance-maladie.ameli.fr/depenses/download.php?Dir_Rep=Open_DAMIR&Annee=2017",
+      "filesize": null
+    },
+    {
+      "title": "Open DAMIR 2016",
+      "format": "csv",
+      "url": "https://open-data-assurance-maladie.ameli.fr/depenses/download.php?Dir_Rep=Open_DAMIR&Annee=2016",
+      "filesize": null
+    },
+    {
+      "title": "Open DAMIR 2015",
+      "format": "csv",
+      "url": "https://open-data-assurance-maladie.ameli.fr/depenses/download.php?Dir_Rep=Open_DAMIR&Annee=2015",
+      "filesize": null
+    },
+    {
+      "title": "Open DAMIR 2014",
+      "format": "csv",
+      "url": "https://open-data-assurance-maladie.ameli.fr/depenses/download.php?Dir_Rep=Open_DAMIR&Annee=2014",
+      "filesize": null
+    },
+    {
+      "title": "Open DAMIR 2013",
+      "format": "csv",
+      "url": "https://open-data-assurance-maladie.ameli.fr/depenses/download.php?Dir_Rep=Open_DAMIR&Annee=2013",
+      "filesize": null
+    },
+    {
+      "title": "Open DAMIR 2012",
+      "format": "csv",
+      "url": "https://open-data-assurance-maladie.ameli.fr/depenses/download.php?Dir_Rep=Open_DAMIR&Annee=2012",
+      "filesize": null
+    },
+    {
+      "title": "Open DAMIR 2011",
+      "format": "csv",
+      "url": "https://open-data-assurance-maladie.ameli.fr/depenses/download.php?Dir_Rep=Open_DAMIR&Annee=2011",
+      "filesize": null
+    },
+    {
+      "title": "Open DAMIR 2010",
+      "format": "csv",
+      "url": "https://open-data-assurance-maladie.ameli.fr/depenses/download.php?Dir_Rep=Open_DAMIR&Annee=2010",
+      "filesize": null
+    },
+    {
+      "title": "Open DAMIR 2009",
+      "format": "csv",
+      "url": "https://open-data-assurance-maladie.ameli.fr/depenses/download.php?Dir_Rep=Open_DAMIR&Annee=2009",
+      "filesize": null
+    }
+  ]
+}

@@ -1,17 +1,17 @@
 {
   "reports": [
     {
-      "source": "operateurs",
+      "source": "ameli",
       "ok": true,
-      "fetched_at": "2026-12-03T06:49:16-05:00",
+      "fetched_at": "2026-12-03T06:52:26-05:00",
       "since": null,
       "files": [
-        "data/raw/operateurs/2026-12-03/subventions.json"
+        "data/raw/ameli/2026-12-03/open_damir_meta.json"
       ],
-      "records": 289,
+      "records": 18,
       "error": null,
-      "notes": "Voir data/operateurs/vue_operateurs.json",
-      "endpoint": "https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets/plf-2027-pap-operateurs-subventions-lfi-n-1-et-plf-n/records"
+      "notes": "Meta Open Damir. Fichiers mensuels trop lourds pour le depot; voir data/sante/.",
+      "endpoint": "https://www.data.gouv.fr/api/1/datasets/open-damir-base-complete-sur-les-depenses-dassurance-maladie-interregimes/"
     }
   ]
 }
