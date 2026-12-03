@@ -21,8 +21,12 @@ def fetch(since: str | None = None) -> Report:
     errors = []
     for url in CANDIDATES:
         try:
-            raw = http_get(url, timeout=30)
-            return Report("ccomptes", True, now_iso(), since=since, records=1, endpoint=url,
+            raw = http_get(url, timeout=30, retries=2)
+            n = 1
+            if "data.gouv.fr/api" in url and since:  # --since : jeux de la Cour modifiés depuis la date
+                import json
+                n = sum(1 for d in json.loads(raw).get("data", []) if (d.get("last_modified") or "") >= str(since))
+            return Report("ccomptes", True, now_iso(), since=since, records=n, endpoint=url,
                           notes=f"Réponse {len(raw)} octets. Pas d'ingestion complète des rapports (PDF). Filtrer manuellement CRC/achats.")
         except Exception as e:
             errors.append(f"{url}: {e}")
