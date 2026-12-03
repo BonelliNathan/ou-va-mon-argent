@@ -11,6 +11,7 @@ import {
 } from 'recharts';
 import type { AideApp, Drill } from '../lib/types';
 import { frNum } from '../lib/format';
+import { useNarrow } from '../hooks/useNarrow';
 
 const COLORS = ['#2f5d8a', '#c8693c', '#4f8a5b', '#8a6bb0', '#3d8c95', '#b0566f', '#7d7a3a', '#5b6d9e'];
 
@@ -33,6 +34,9 @@ function CustomTip({ active, payload }: { active?: boolean; payload?: { payload:
 
 export function SimpleView({ data }: Props) {
   const [drill, setDrill] = useState<Drill>({ kind: 'root' });
+  const [sel, setSel] = useState<string | null>(null);
+  const narrow = useNarrow();
+  const go = (d: Drill) => { setSel(null); setDrill(d); };
 
   const rows: Row[] = useMemo(() => {
     if (drill.kind === 'root') {
@@ -220,7 +224,7 @@ export function SimpleView({ data }: Props) {
     <section className="panel">
       <div className="breadcrumb">
         {drill.kind !== 'root' && (
-          <button type="button" className="linkish" onClick={() => setDrill({ kind: 'root' })}>
+          <button type="button" className="linkish" onClick={() => go({ kind: 'root' })}>
             ← Vue d’ensemble
           </button>
         )}
@@ -231,18 +235,21 @@ export function SimpleView({ data }: Props) {
         </p>
       </div>
       <div className="chart-wrap">
-        <ResponsiveContainer width="100%" height={Math.max(320, rows.length * 36)}>
-          <BarChart data={rows} layout="vertical" margin={{ left: 16, right: 24, top: 8, bottom: 8 }}>
+        <ResponsiveContainer width="100%" height={Math.max(300, rows.length * (narrow ? 44 : 36))}>
+          <BarChart data={rows} layout="vertical" margin={{ left: 0, right: narrow ? 8 : 24, top: 8, bottom: 8 }}>
             <CartesianGrid strokeDasharray="3 3" horizontal={false} />
-            <XAxis type="number" tickFormatter={(v) => frNum(v as number, 0)} />
-            <YAxis type="category" dataKey="label" width={170} tick={{ fontSize: 12 }} />
-            <Tooltip content={<CustomTip />} />
+            <XAxis type="number" tickFormatter={(v) => frNum(v as number, 0)} tick={{ fontSize: narrow ? 10 : 12 }} />
+            <YAxis type="category" dataKey="label" width={narrow ? 96 : 170} interval={0} tickFormatter={(s: string) => (narrow && s.length > 16 ? s.slice(0, 15) + '…' : s)} tick={{ fontSize: narrow ? 11 : 12 }} />
+            {!narrow && <Tooltip content={<CustomTip />} />}
             <Bar
               dataKey="value"
               radius={[0, 6, 6, 0]}
               onClick={(d) => {
                 const row = (d as unknown as { payload?: Row }).payload;
-                if (row?.drill) setDrill(row.drill);
+                if (!row) return;
+                // Au doigt : 1er tap = explication, 2e tap (ou bouton) = zoom
+                if (narrow && sel !== row.key) { setSel(row.key); return; }
+                go(row.drill);
               }}
               cursor="pointer"
             >
@@ -253,6 +260,18 @@ export function SimpleView({ data }: Props) {
           </BarChart>
         </ResponsiveContainer>
       </div>
+      {(() => {
+        const cur = rows.find((r) => r.key === sel) || (narrow ? null : null);
+        if (!cur) return narrow && rows.length ? <p className="note">Touchez une barre : explication ici. Touchez-la encore (ou « Zoomer ») pour le détail.</p> : null;
+        return (
+          <div className="explain" role="status">
+            <strong>{cur.label}</strong>
+            <div>{frNum(cur.value, 1)} (2024)</div>
+            <p>{cur.tip}</p>
+            <button type="button" className="zoom" onClick={() => go(cur.drill)}>Zoomer ›</button>
+          </div>
+        );
+      })()}
       {drill.kind === 'pack' && drill.pack === 'ukraine' && (
         <p className="note warn">
           Attention : les barres « Md€ » hors APD sont converties ×1000 pour le dessin seulement — ce ne sont pas des M
