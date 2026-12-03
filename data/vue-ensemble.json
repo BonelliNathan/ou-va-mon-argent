@@ -2806,16 +2806,32 @@
     "source": "DREES — Comptes de la protection sociale (data.gouv)",
     "note": "Comptes de la protection sociale (DREES) = prestations tous régimes. ONDAM = objectif annuel assurance maladie (périmètre distinct).",
     "atih_mco": {
-      "meta": {
-        "source": "ATIH — MCO Hospitalisations (data.gouv)",
-        "url": "https://www.data.gouv.fr/datasets/mco-hospitalisations-en-france-pour-les-5-dernieres-annees",
-        "fiabilite": "vérifié",
-        "note": "Activité (séjours/journées), PAS des dépenses en euros. PMSI dépenses détaillées = habilitation."
-      },
-      "annee": null,
-      "nb_sejours_regions_sum": 0,
-      "nb_jours_regions_sum": 0,
-      "n_lignes": 51430
+      "annee": "2025",
+      "nb_sejours": 644235749,
+      "nb_jours": 2246563898,
+      "note": "Activité (séjours/journées), PAS des dépenses en euros. Somme brute toutes lignes année (peut multi-compter si plusieurs mailles).",
+      "top_domaines": [
+        {
+          "domaine": "Tous",
+          "sejours": 339321750
+        },
+        {
+          "domaine": "D01 - Digestif",
+          "sejours": 54448018
+        },
+        {
+          "domaine": "D02 - Orthopédie traumatologie",
+          "sejours": 29246840
+        },
+        {
+          "domaine": "D26 - Suivi thérapeutique",
+          "sejours": 23498820
+        },
+        {
+          "domaine": "D15 - Uro-néphrologie et génital",
+          "sejours": 21391882
+        }
+      ]
     }
   },
   "depenses_fiscales": {
