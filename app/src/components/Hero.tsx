@@ -229,9 +229,8 @@ function HeroMetrics({ sujet, aide, marches, prix, sim, argent, onGoArgent }: Pr
     return (
       <Metrics title={`Ticket : marchés ${marches.meta.annee}`} sub="Part des marchés à offre unique">
         <MetricPrimary label="Marchés à offre unique" value={r.taux_national_pct} decimals={1} unit="%" hint={`National ${marches.meta.annee}, à nombre d’offres connu`} />
-        <Metric label="Hors marchés sans concurrence" value={r.taux_national_hors_spmc_pct} decimals={1} unit="%" />
-        {r.taux_robuste_national_pct != null && <Metric label="Indicateur robuste" value={r.taux_robuste_national_pct} decimals={1} unit="%" hint="≥ 40 000 €, hors accords-cadres et centrales" />}
-        <Metric label="Acheteurs analysés" value={marches.acheteurs.length} hint="Avec au moins 50 marchés à nombre d’offres connu" />
+        <Metric label="Sans les achats non mis en concurrence" value={r.taux_national_hors_spmc_pct} decimals={1} unit="%" hint="Procédures « sans publicité ni mise en concurrence » retirées" />
+        {r.taux_robuste_national_pct != null && <Metric label="Gros marchés seulement" value={r.taux_robuste_national_pct} decimals={1} unit="%" hint="40 000 € et plus, hors accords-cadres et centrales d’achat" />}
       </Metrics>
     );
   }

@@ -53,7 +53,7 @@ function Simple({ data }: { data: Marches }) {
     >
       <div className="ui-filters">
         <div style={{ flex: '2 1 320px', minWidth: 0 }}>
-          <Switch checked={robuste} onChange={setRobuste} title="Indicateur robuste">
+          <Switch checked={robuste} onChange={setRobuste} title="Gros marchés seulement (indicateur robuste)">
             Marchés ≥ 40 000 €, hors sans-concurrence et marchés subséquents d’accords-cadres ; centrales d’achat exclues
             {data.reference.taux_robuste_national_pct != null && <> (national {frNum(data.reference.taux_robuste_national_pct, 1)} %)</>}.
           </Switch>
