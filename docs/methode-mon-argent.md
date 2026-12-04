@@ -34,10 +34,22 @@ enfants, parent isolé).
 
 ### Ce qui n'est pas estimé
 
-- **TVA** : il n'existe pas de base officielle simple qui relie un revenu à la TVA payée par un foyer. La TVA n'est
-  pas estimée ; l'interface le dit.
+- **TVA** : pas d'estimation, décision revue le 4 décembre 2026. La seule base officielle trouvée est le « taux
+  d'effort » de TVA par décile de niveau de vie (TVA payée / revenu disponible) : 12,5 % pour le 1er décile, 9,5 % à
+  7,5 % du 2e au 9e, 4,7 % pour le 10e (rapport particulier du CPO, B. Boutchenik, 2015, modèle Ines sur l'enquête
+  Budget de famille 2011, législation 2014 ; repris par la Cour des comptes en 2022). Pourquoi on ne l'utilise pas :
+  (1) il faut le revenu disponible et le décile de niveau de vie du foyer, que le simulateur ne connaît pas (il part de
+  l'impôt ou du salaire brut) ; (2) les données de consommation datent de 2011 ; (3) un taux moyen par décile
+  cache de très grands écarts entre foyers (loyer, épargne, panier). Afficher un montant donnerait une fausse
+  précision. Sources : https://www.ccomptes.fr/sites/default/files/EzPublish/20151216-rapport-Boutchenik-effets-redistributifs-de-la-TVA-.pdf ,
+  https://www.ccomptes.fr/fr/documents/63327 (consultées le 4 décembre 2026).
 - **CSG et CRDS** sur le salaire : calculées et affichées à part, car elles vont à la Sécurité sociale et à la Cades,
-  pas au budget général de l'État. Elles ne sont pas réparties.
+  pas au budget général de l'État. Elles ne sont pas réparties par branche. La clé officielle la plus récente trouvée
+  (rapport à la Commission des comptes de la Sécurité sociale, tableau des taux d'affectation, années 2023 à 2025
+  prévisionnelle : sur les revenus d'activité, 9,2 points = maladie 4,25, autonomie 2,08, Unédic 1,47, famille 0,95,
+  Cades 0,45) ne couvre pas 2026, année où le FSV est fusionné dans la branche vieillesse et où la LFSS 2026 change
+  la CSG sur le capital. À reprendre quand le rapport CCSS donnant les taux 2026 sera publié. Source :
+  https://www.vie-publique.fr/files/rapport/pdf/299158.pdf (consultée le 4 décembre 2026).
 - Autres revenus du foyer, réductions et crédits d'impôt, impôt sur la fortune immobilière, impôts locaux.
 
 ## 2. La répartition : une convention de prorata
@@ -72,7 +84,10 @@ Parts principales (crédits 2026) :
 - **Convention** : en France, aucun impôt n'est affecté à une dépense précise (principe d'universalité budgétaire).
   La répartition montre « si ton impôt était réparti comme l'ensemble du budget ».
 - **Périmètre** : le budget général de l'État ne couvre ni la Sécurité sociale ni les collectivités locales.
-- **Voté, pas exécuté** : ce sont des crédits votés en loi de finances, pas des dépenses constatées.
+- **Voté, pas exécuté** : ce sont des crédits votés en loi de finances, pas des dépenses constatées. En mode
+  Détaillé, un tableau « Voté ou dépensé ? » montre l'écart sur la dernière année close, 2025 : crédits de la LFI 2025
+  et dépenses constatées par mission (PLRG 2025, annexe 1). Hors remboursements et dégrèvements : 434,1 Md€ votés,
+  436,7 Md€ dépensés (+0,6 %). Ce tableau ne change pas le calcul de ta part.
 - **« Ta part » sur les autres onglets** :
   - *Aide à l'étranger* : ta part de la mission budgétaire « Aide publique au développement ». L'APD au sens de
     l'OCDE (qui inclut des prêts et la part française du budget de l'UE) est plus large que cette mission.
@@ -95,5 +110,6 @@ Voir `data/simulateur/SOURCES.md` (fichiers téléchargés le 4 décembre 2026, 
 | Barème, décote, plafonnement | Brochure pratique IR 2026, https://www.impots.gouv.fr/www2/fichiers/documentation/brochure/ir_2026/pdf_som/21-calcul_impot_369a382.pdf ; CGI art. 197, https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000053542636/2026-12-01 |
 | Déduction de 10 % | https://www.service-public.gouv.fr/particuliers/vosdroits/F1989 |
 | Cotisations salariales, CSG/CRDS | https://www.service-public.gouv.fr/particuliers/vosdroits/F2302 |
+| Exécution 2025 (voté / dépensé) | PLRG 2025, annexe 1, https://data.economie.gouv.fr/explore/dataset/projet-de-loi-relatif-aux-resultats-de-la-gestion-et-portant-approbation-des-comptes-de-lannee-plrg-2025/ |
 | Population | INSEE, https://www.insee.fr/fr/statistiques/5225246 |
 | Taux de change | BCE, https://data.ecb.europa.eu/data/datasets/EXR/EXR.A.USD.EUR.SP00.A |
