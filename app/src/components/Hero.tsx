@@ -165,7 +165,7 @@ function MaPart({ sujet, sim, argent }: Props) {
   return (
     <form className="ui-hero__part" onSubmit={valider} aria-label="Calculer ma part">
       <div className="ui-hero__part-row">
-        <Montant label="Combien paies-tu d’impôt sur le revenu (€ par an) ?" value={brouillon} onChange={setBrouillon} placeholder="ex. 2 340" dataAttr="data-hero-impot" />
+        <Montant label="Combien paies-tu d’impôt sur le revenu (€ par an) ?" value={brouillon} onChange={setBrouillon} placeholder="ex. 2 340" dataAttr="data-hero-impot" />
         <button type="submit" className="ui-btn ui-btn--primary" data-hero-calculer>Calculer ma part</button>
       </div>
       <p className="ui-hero__part-out" role="status" aria-live="polite" data-hero-annonce>{annonce}</p>
@@ -230,7 +230,7 @@ function HeroMetrics({ sujet, aide, marches, prix, sim, argent, onGoArgent }: Pr
       <Metrics title={`Ticket : marchés ${marches.meta.annee}`} sub="Part des marchés à offre unique">
         <MetricPrimary label="Marchés à offre unique" value={r.taux_national_pct} decimals={1} unit="%" hint={`National ${marches.meta.annee}, à nombre d’offres connu`} />
         <Metric label="Sans les achats non mis en concurrence" value={r.taux_national_hors_spmc_pct} decimals={1} unit="%" hint="Procédures « sans publicité ni mise en concurrence » retirées" />
-        {r.taux_robuste_national_pct != null && <Metric label="Gros marchés seulement" value={r.taux_robuste_national_pct} decimals={1} unit="%" hint="40 000 € et plus, hors accords-cadres et centrales d’achat" />}
+        {r.taux_robuste_national_pct != null && <Metric label="Gros marchés seulement" value={r.taux_robuste_national_pct} decimals={1} unit="%" hint="40 000 € et plus, hors accords-cadres et centrales d’achat" />}
       </Metrics>
     );
   }

@@ -52,9 +52,9 @@ function Simple({ data }: { data: Marches }) {
       desc={<>Moyenne nationale : <strong>{frNum(ref, 1)} %</strong>{robuste ? ' (indicateur robuste)' : ' des marchés à nombre d’offres connu'}. En rouge : acheteurs à 50 % ou plus.</>}
     >
       <div className="ui-filters">
-        <div style={{ flex: '2 1 320px', minWidth: 0 }}>
+        <div style={{ flex: '2 1 320px', minWidth: 0 }}>
           <Switch checked={robuste} onChange={setRobuste} title="Gros marchés seulement (indicateur robuste)">
-            Marchés ≥ 40 000 €, hors sans-concurrence et marchés subséquents d’accords-cadres ; centrales d’achat exclues
+            Marchés ≥ 40 000 €, hors sans-concurrence et marchés subséquents d’accords-cadres ; centrales d’achat exclues
             {data.reference.taux_robuste_national_pct != null && <> (national {frNum(data.reference.taux_robuste_national_pct, 1)} %)</>}.
           </Switch>
         </div>
@@ -168,7 +168,7 @@ function Detailed({ data }: { data: Marches }) {
         />
         <div className="ui-table-wrap ui-table-wrap--tall ui-hide-mobile" tabIndex={0}>
           <table className="ui-table"><caption className="sr-only">Offre unique par acheteur</caption>
-            <thead><tr><th scope="col" className="wide">Acheteur</th><th scope="col" className="num">Marchés</th><th scope="col" className="num">Offre unique</th><th scope="col" className="num">Taux</th><th scope="col" className="num">Sans <Terme t="SPMC">SPMC</Terme></th><th scope="col" className="num">Gros marchés (≥ 40 000 €)</th><th scope="col" className="mid">Procédure dominante</th><th scope="col"><abbr title="Code du vocabulaire commun des marchés : le type de produit ou de service">CPV</abbr></th><th scope="col" className="num">Montant déclaré</th></tr></thead>
+            <thead><tr><th scope="col" className="wide">Acheteur</th><th scope="col" className="num">Marchés</th><th scope="col" className="num">Offre unique</th><th scope="col" className="num">Taux</th><th scope="col" className="num">Sans <Terme t="SPMC">SPMC</Terme></th><th scope="col" className="num">Gros marchés (≥ 40 000 €)</th><th scope="col" className="mid">Procédure dominante</th><th scope="col"><abbr title="Code du vocabulaire commun des marchés : le type de produit ou de service">CPV</abbr></th><th scope="col" className="num">Montant déclaré</th></tr></thead>
             <tbody>
               {rows.map((a) => (
                 <tr key={a.id}>

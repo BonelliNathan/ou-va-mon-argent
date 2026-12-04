@@ -1,11 +1,22 @@
+/** Espace fine insécable (U+202F) : séparateur des milliers, comme le recommande l'Imprimerie nationale. */
+export const ESPACE_FINE = '\u202f';
+
+/** Seule fonction de formatage des nombres du site : « 1 714 », « 15 074,5 », « −3,4 ».
+ *  Milliers groupés dès 4 chiffres avec une espace fine insécable, virgule décimale, signe moins typographique.
+ *  Écrite à la main pour donner le même résultat partout (Chrome ne groupe pas toujours les nombres à 4 chiffres). */
 export function frNum(n: number | null | undefined, d = 0): string {
   if (n == null || Number.isNaN(n)) return '—';
-  return n.toLocaleString('fr-FR', { maximumFractionDigits: d, minimumFractionDigits: d });
+  if (!Number.isFinite(n)) return n > 0 ? '∞' : '−∞';
+  const neg = n < 0;
+  const [ent, dec] = Math.abs(n).toFixed(d).split('.');
+  const groupe = ent.replace(/\B(?=(\d{3})+(?!\d))/g, ESPACE_FINE);
+  const zero = /^0+$/.test(ent + (dec ?? ''));
+  return `${neg && !zero ? '−' : ''}${groupe}${dec ? ',' + dec : ''}`;
 }
 
 /** Nombre de parts du quotient familial : « 3 parts », « 2,5 parts » (décimale seulement si nécessaire). */
 export function frParts(n: number): string {
-  return n.toLocaleString('fr-FR', { maximumFractionDigits: 1, minimumFractionDigits: 0 });
+  return frNum(n, Number.isInteger(n) ? 0 : 1);
 }
 
 const PETITS = new Set(['de', 'du', 'des', 'la', 'le', 'les', 'et', 'en', 'au', 'aux', 'sur', 'sous', "d'", "l'"]);

@@ -14,7 +14,7 @@ const MODES_SAISIE = [
   { value: 'salaire' as const, label: 'J’indique mon salaire' },
 ];
 const eur = (n: number, d = 0) => `${frNum(n, d)} €`;
-const MSG_ERREUR = 'Montant non reconnu : écris un nombre en euros, sans lettres, par exemple 2 340.';
+const MSG_ERREUR = 'Montant non reconnu : écris un nombre en euros, sans lettres, par exemple 2 340.';
 
 /** Champ de montant : aide reliée par aria-describedby, erreur explicite si la saisie n'est pas un nombre. */
 export function Montant({ label, value, onChange, placeholder, hint, big, dataAttr }: { label: string; value: string; onChange: (v: string) => void; placeholder: string; hint?: string; big?: boolean; dataAttr?: string }) {
@@ -69,7 +69,7 @@ export function SimForm({ argent }: { argent: MonArgent }) {
       })()}
       {s.mode === 'impot' ? (
         <div className="ui-sim__row">
-          <Montant label="Mon impôt sur le revenu de l’année (€)" big value={s.impot} onChange={(v) => set({ impot: v })} placeholder="ex. 2 340"
+          <Montant label="Mon impôt sur le revenu de l’année (€)" big value={s.impot} onChange={(v) => set({ impot: v })} placeholder="ex. 2 340"
             hint="Le montant « impôt sur le revenu net » de ton avis d’impôt." dataAttr="data-sim-impot" />
         </div>
       ) : (
@@ -88,10 +88,10 @@ export function SimForm({ argent }: { argent: MonArgent }) {
             </Field>
           </div>
           <div className="ui-sim__row">
-            <Montant label={s.situation === 'couple' ? 'Salaire brut annuel, toi (€)' : 'Salaire brut annuel (€)'} value={s.brut1} onChange={(v) => set({ brut1: v })} placeholder="ex. 36 000"
+            <Montant label={s.situation === 'couple' ? 'Salaire brut annuel, toi (€)' : 'Salaire brut annuel (€)'} value={s.brut1} onChange={(v) => set({ brut1: v })} placeholder="ex. 36 000"
               hint="Brut annuel, avant cotisations (bulletin de paie de décembre, cumul annuel)." dataAttr="data-sim-brut" />
             {s.situation === 'couple' && (
-              <Montant label="Salaire brut annuel, conjoint (€)" value={s.brut2} onChange={(v) => set({ brut2: v })} placeholder="ex. 30 000" />
+              <Montant label="Salaire brut annuel, conjoint (€)" value={s.brut2} onChange={(v) => set({ brut2: v })} placeholder="ex. 30 000" />
             )}
           </div>
           {s.situation === 'seul' && s.enfants > 0 && (

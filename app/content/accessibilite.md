@@ -8,7 +8,7 @@ Cette déclaration s’applique à toutes les pages du site.
 
 ## Ce qui a été vérifié
 
-Tests réalisés le 4 décembre 2026, sur toutes les pages, en thème clair et en thème sombre, sur mobile (390 px) et ordinateur (1 280 px) :
+Tests réalisés le 4 décembre 2026, sur toutes les pages, en thème clair et en thème sombre, sur mobile (390 px) et ordinateur (1 280 px) :
 
 - **Test automatique** axe-core (règles WCAG 2.0, 2.1 et 2.2, niveaux A et AA) : aucune erreur.
 - **Clavier** : toutes les fonctions sont utilisables au clavier ; le lien « Aller au contenu » et le sommaire du mode détaillé fonctionnent ; le focus est visible et n’est pas caché par l’en-tête.
@@ -26,7 +26,7 @@ Tests réalisés le 4 décembre 2026, sur toutes les pages, en thème clair et e
 
 ## Environnement de test
 
-Chrome (dernière version) avec Playwright et axe-core ; tailles d’écran 320, 390, 640 et 1 280 px.
+Chrome (dernière version) avec Playwright et axe-core ; tailles d’écran 320, 390, 640 et 1 280 px.
 
 ## Retour d’information et contact
 
