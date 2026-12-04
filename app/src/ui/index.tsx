@@ -19,6 +19,11 @@ export function Reveal({ children, className, style, as = "div" }: { children: R
 }
 
 /* ---------- Card ---------- */
+/** Typographie française : espace insécable avant « ? ! : ; » et après « ». */
+export function insecables(t: string): string {
+  return t.replace(/ ([?!:;»])/g, '\u00a0$1').replace(/« /g, '«\u00a0');
+}
+
 type CardProps = { kicker?: string; title?: ReactNode; desc?: ReactNode; actions?: ReactNode; children?: ReactNode; id?: string; className?: string; delay?: number };
 export function Card({ kicker, title, desc, actions, children, id, className, delay = 0 }: CardProps) {
   void delay;
@@ -28,7 +33,7 @@ export function Card({ kicker, title, desc, actions, children, id, className, de
         <header className="ui-card__head">
           <div>
             {kicker && <div className="ui-card__kicker">{kicker}</div>}
-            {title && <h2 className="ui-card__title">{title}</h2>}
+            {title && <h2 className="ui-card__title">{typeof title === 'string' ? insecables(title) : title}</h2>}
             {desc && <p className="ui-card__desc">{desc}</p>}
           </div>
           {actions}
@@ -80,7 +85,7 @@ export function Metric({ label, value, unit, decimals = 0, hint, delay = 0, disp
 }
 /** Montant qui roule chiffre par chiffre quand il change (NumberFlow, coupé sous prefers-reduced-motion). */
 export function Num({ value, decimals = 0 }: { value: number; decimals?: number }) {
-  return <NumberFlow value={value} locales="fr-FR" format={{ minimumFractionDigits: decimals, maximumFractionDigits: decimals }} className="tnum" />;
+  return <NumberFlow value={value} locales="fr-FR" format={{ minimumFractionDigits: decimals, maximumFractionDigits: decimals, useGrouping: 'always' }} className="tnum" />;
 }
 
 /** Total du ticket : libellé au-dessus, gros montant en Archivo Narrow, précision dessous. Les autres lignes deviennent des « dont ». */
@@ -211,7 +216,7 @@ export function Field({ label, children, grow, hint, error, id }: { label: strin
   return (
     <div className={cx('ui-field', grow && 'ui-field--grow')}>
       <label className="ui-field__wrap">
-        <span className="ui-field__label">{label.replace(/ ([?!:;»])/g, '\u00a0$1')}</span>
+        <span className="ui-field__label">{insecables(label)}</span>
         {children}
       </label>
       {hint}
@@ -302,7 +307,13 @@ export function Terme({ t, children }: { t: CleTerme; children?: ReactNode }) {
   return (
     <span className={cx('ui-terme', ferme && 'is-ferme')} onMouseLeave={() => setFerme(false)}>
       <abbr tabIndex={0} aria-describedby={id} onBlur={() => setFerme(false)} onClick={() => setFerme(false)}
-        onKeyDown={(e) => { if (e.key === 'Escape') setFerme(true); }}>{children ?? t}</abbr>
+        onKeyDown={(e) => { if (e.key === 'Escape') setFerme(true); }}
+        onFocus={(e) => {
+          // Sur mobile la bulle s'affiche en bas de l'écran : si le terme est trop bas, on le remonte pour qu'elle ne le cache pas.
+          if (window.innerWidth > 600) return;
+          const r = e.currentTarget.getBoundingClientRect();
+          if (r.bottom > window.innerHeight - 140) e.currentTarget.scrollIntoView({ block: 'center' });
+        }}>{children ?? t}</abbr>
       <span role="tooltip" id={id} className="ui-terme__def">{TERMES[t]}</span>
     </span>
   );
