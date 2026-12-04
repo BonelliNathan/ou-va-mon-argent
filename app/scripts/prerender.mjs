@@ -34,6 +34,9 @@ try {
       de.removeAttribute('data-theme');
       de.removeAttribute('style');
       document.querySelector('meta[name="theme-color"]')?.setAttribute('content', '#f3f2ee');
+      // Préchargements ajoutés à l'exécution (vue à graphique chargée à la demande) : retirés. main.tsx la demande
+      // dès le démarrage ; en indice statique, elle ralentirait le premier affichage (et pointerait vers le serveur local).
+      for (const l of document.querySelectorAll('link[rel="modulepreload"][as="script"]')) l.remove();
       // Éléments à shadow DOM (compteurs NumberFlow) : on garde leur valeur en texte.
       for (const el of document.querySelectorAll('*')) {
         if (el.shadowRoot) { const s = document.createElement('span'); s.textContent = el.getAttribute('aria-label') || el.shadowRoot.textContent.trim(); el.replaceWith(s); }
@@ -76,8 +79,11 @@ const abs = (p) => SITE_URL + p;
 const write = (rel, content) => { const f = path.join(dist, rel); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, content); };
 const fichierDe = (r) => (r === NOT_FOUND ? '404.html' : path.join(r.path.slice(1), 'index.html'));
 
+// Feuille de style intégrée dans chaque page (environ 10 Ko compressés) : pas de requête qui bloque le premier affichage.
+const enLigne = (html) => html.replace(/<link rel="stylesheet"[^>]*href="([^"]+\.css)"[^>]*>/, (_m, href) =>
+  `<style>${fs.readFileSync(path.join(dist, href.slice(BASE_PATH.length))).toString().replace(/<\/style/gi, '<\\/style')}</style>`);
 for (const { r, html, md } of pages) {
-  write(fichierDe(r), html);
+  write(fichierDe(r), enLigne(html));
   if (r !== NOT_FOUND) write(path.join(r.path.slice(1), 'index.md'), `<!-- ${abs(r.path)} -->\n${md}\n\nSource : ${abs(r.canonical ?? r.path)}\n`);
 }
 // Fichiers CSV de la page Données (copiés depuis data/).

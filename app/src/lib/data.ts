@@ -21,14 +21,15 @@ export function loadJson<T>(file: string): Promise<T> {
   return p as Promise<T>;
 }
 
-export function useJson<T>(file: string) {
+/** Charge un fichier JSON de public/. `actif` à false : rien n'est téléchargé (page qui n'en a pas besoin). */
+export function useJson<T>(file: string, actif = true) {
   const [data, setData] = useState<T | null>(() => (cache.get(file) as T) ?? null);
   const [error, setError] = useState<string | null>(null);
   useEffect(() => {
-    if (data) return;
+    if (data || !actif) return;
     let off = false;
     loadJson<T>(file).then((j) => { if (!off) setData(j); }).catch((e: Error) => { if (!off) setError(e.message); });
     return () => { off = true; };
-  }, [file, data]);
+  }, [file, data, actif]);
   return { data, error, loading: !data && !error };
 }

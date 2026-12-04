@@ -1,9 +1,6 @@
-import { useEffect, useRef, useState } from 'react';
+import { Suspense, useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
-import { SimpleView } from './components/SimpleView';
-import { DetailedView } from './components/DetailedView';
-import { MarchesView } from './components/MarchesView';
-import { PrixUnitairesView } from './components/PrixUnitairesView';
+import { DetailedView, MarchesView, PrixUnitairesView, SimpleView } from './vues';
 import { Hero } from './components/Hero';
 import { MonArgentView } from './components/MonArgent';
 import { ContentPage } from './components/ContentPage';
@@ -148,10 +145,12 @@ function useRoute() {
 export default function App() {
   const { route, mainRef } = useRoute();
   useHead(route);
-  const { data, error, loading } = useAide();
-  const { data: marches, error: errM } = useMarches();
-  const { data: prix, error: errP } = usePrixUnitaires();
-  const { data: sim, error: errS } = useSimulateur();
+  // Seules les données de la page affichée sont téléchargées (offre-unique.json pèse près de 300 Ko).
+  const besoin = route.data;
+  const { data, error, loading } = useAide(besoin.includes('aide-app.json'));
+  const { data: marches, error: errM } = useMarches(besoin.includes('offre-unique.json'));
+  const { data: prix, error: errP } = usePrixUnitaires(besoin.includes('prix-unitaires.json'));
+  const { data: sim, error: errS } = useSimulateur(besoin.includes('simulateur.json'));
   const argent = useMonArgent();
   const mode = route.mode;
   const estSujet = SUJETS_DONNEES.includes(route.page);
@@ -213,10 +212,12 @@ export default function App() {
               {sujet === 'prix' && errP && <p className="ui-card ui-error">Impossible de charger prix-unitaires.json ({errP}).</p>}
               <AnimatePresence mode="wait" initial={false}>
                 <motion.div key={`${sujet}-${mode}`} {...swap}>
+                  <Suspense fallback={<div className="ui-skeleton" style={{ height: 420 }} aria-label="Chargement de la vue" />}>
                   {sujet === 'argent' && sim && <MonArgentView sim={sim} argent={argent} mode={mode} />}
                   {sujet === 'prix' && prix && <PrixUnitairesView data={prix} mode={mode} />}
                   {sujet === 'marches' && marches && <MarchesView data={marches} mode={mode} />}
                   {sujet === 'aide' && data && (mode === 'simple' ? <SimpleView data={data} /> : <DetailedView data={data} />)}
+                  </Suspense>
                 </motion.div>
               </AnimatePresence>
             </div>
