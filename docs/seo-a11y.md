@@ -36,8 +36,8 @@ Vérifier : `cd app && npm run build && curl -s http://127.0.0.1:4173/marches/ |
 
 ## 2. Accessibilité : état RGAA 4.1.2 (principaux critères)
 
-**Statut : partiellement conforme, non audité officiellement.** Tests faits : axe-core (WCAG 2 A/AA) sur 24 vues en
-thème clair et 24 en sombre, 0 violation ; navigation clavier scriptée ; absence de débordement de 320 à 1440 px (40 vues).
+**Statut : partiellement conforme, non audité officiellement.** Tests faits : axe-core (WCAG 2 A/AA) sur 16 vues en
+thème clair et 16 en sombre, 0 violation ; navigation clavier scriptée ; absence de débordement de 320 à 1440 px (40 vues).
 Non fait : test avec lecteur d'écran (NVDA, VoiceOver), audit humain, relecture de la page Facile à lire par des personnes concernées.
 
 | Critère RGAA | Sujet | État | Comment |

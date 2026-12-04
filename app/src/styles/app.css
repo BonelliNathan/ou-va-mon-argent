@@ -95,6 +95,7 @@ main:focus { outline: none; box-shadow: none; }
   .ui-header__row .app-nav { grid-column: 1 / -1; }
   .ui-header__row .app-sim-link { grid-column: 1 / -1; grid-row: 3; }
   .ui-brand > span { font-size: var(--fs-xs); }
+  .ui-brand > svg { display: none; } /* le logo laisse la place au nom, sinon il touche Simple/Détaillé */
 }
 
 /* Hero : mini-formulaire « Calculer ma part » sous la phrase en clair (remplit la ligne « Ta part » du ticket). */
