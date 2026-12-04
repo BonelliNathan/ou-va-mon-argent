@@ -3,7 +3,7 @@
 import { useEffect, useId, useState } from 'react';
 import type { Mode } from '../lib/types';
 import { frNum, frParts } from '../lib/format';
-import { court, repartir, totalNet, type Simulateur } from '../lib/budget';
+import { court, HORS_CHAMP, repartir, totalNet, type Simulateur } from '../lib/budget';
 import { BAREME_2026 } from '../lib/impot';
 import { lireMontant, type MonArgent } from '../hooks/useMonArgent';
 import { Button, Callout, Card, Field, TableWrap, Tabs } from '../ui';
@@ -205,8 +205,37 @@ export function MonArgentView({ sim, argent, mode }: { sim: Simulateur; argent: 
         </TableWrap>
       </Card>
       <DetailCalcul argent={argent} />
+      <VoteDepense sim={sim} />
       <Methode sim={sim} />
     </div>
+  );
+}
+
+/** Voté ou dépensé ? Dernière année close (2025) : crédits votés en LFI et dépenses constatées (PLRG 2025). */
+function VoteDepense({ sim }: { sim: Simulateur }) {
+  const e = sim.execution_2025;
+  if (!e) return null;
+  const lignes = e.missions.filter((m) => m.nom !== HORS_CHAMP);
+  const tv = lignes.reduce((a, m) => a + m.vote, 0);
+  const td = lignes.reduce((a, m) => a + m.depense, 0);
+  const ecart = (v: number, d: number) => (v > 0 ? `${d >= v ? '+' : '−'}${frNum(Math.abs((d / v - 1) * 100), 1)} %` : 'non voté');
+  return (
+    <Card kicker="Voté ou dépensé ?" title="En 2025, l’État a-t-il dépensé ce qui était voté ?"
+      desc={`Le budget voté est une prévision. En 2025, hors remboursements d’impôts, ${frNum(tv / 1e9, 1)} Md€ étaient votés et ${frNum(td / 1e9, 1)} Md€ ont été dépensés (${ecart(tv, td)}). Les chiffres de 2026 ne seront connus qu’au printemps 2027.`}>
+      <TableWrap label="Crédits votés et dépenses constatées en 2025, par mission" tall>
+        <table className="ui-table"><caption className="sr-only">Budget général de l’État 2025 : voté en loi de finances initiale et dépensé, par mission</caption>
+          <thead><tr><th scope="col" className="wide">Mission (nom officiel)</th><th scope="col" className="num">Écart</th><th scope="col" className="num">Dépensé 2025 (Md€)</th><th scope="col" className="num">Voté 2025 (Md€)</th></tr></thead>
+          <tbody>
+            {lignes.map((m) => (
+              <tr key={m.nom}><td>{m.nom}</td><td className="num tnum"><strong>{ecart(m.vote, m.depense)}</strong></td><td className="num tnum">{frNum(m.depense / 1e9, 2)}</td><td className="num tnum">{frNum(m.vote / 1e9, 2)}</td></tr>
+            ))}
+          </tbody>
+        </table>
+      </TableWrap>
+      <p className="ui-card__desc" style={{ marginTop: 'var(--sp-3)' }}>
+        Source : <a href={e.source_url}>{e.source}</a>. Votés : crédits de la loi de finances initiale 2025. Dépensés : dépenses constatées en fin d’année (après lois rectificatives, reports et annulations). Ce tableau ne change pas le calcul de ta part, qui suit le budget voté pour 2026.
+      </p>
+    </Card>
   );
 }
 
