@@ -12,11 +12,10 @@ export function wrapLabel(s: string, max: number, lines = 2): string[] {
     else { out.push(cur); cur = w; }
   }
   if (cur) out.push(cur);
-  const res = out.slice(0, lines).map((l) => (l.length > max ? l.slice(0, max - 1) + '…' : l));
-  if (out.length > lines) {
-    const last = res[lines - 1];
-    res[lines - 1] = (last.length >= max ? last.slice(0, max - 1) : last) + '…';
-  }
+  if (out.length <= lines) return out.map((l) => (l.length > max + 3 ? l.slice(0, max + 2) + '…' : l));
+  const res = out.slice(0, lines);
+  const last = res[lines - 1];
+  res[lines - 1] = (last.length > max ? last.slice(0, max) : last).replace(/[\s,;:·-]+$/, '') + '…';
   return res;
 }
 

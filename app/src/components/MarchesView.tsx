@@ -74,7 +74,7 @@ function Simple({ data }: { data: Marches }) {
           <BarChart key={`${min}-${robuste}`} data={rowsLbl} layout="vertical" margin={{ left: 0, right: narrow ? 44 : 56, top: 4, bottom: 4 }} barCategoryGap={8}>
             <CartesianGrid horizontal={false} stroke={theme.grid} />
             <XAxis type="number" domain={[0, 100]} tickFormatter={(v) => `${v} %`} {...axisProps(theme)} ticks={narrow ? [0, 50, 100] : [0, 25, 50, 75, 100]} />
-            <YAxis type="category" dataKey={(a: Acheteur) => label(a)} width={narrow ? 120 : 260} interval={0} axisLine={false} tickLine={false} tick={(p: object) => <WrapTick {...p} max={narrow ? 17 : 36} theme={theme} />} />
+            <YAxis type="category" dataKey={(a: Acheteur) => label(a)} width={narrow ? 132 : 260} interval={0} axisLine={false} tickLine={false} tick={(p: object) => <WrapTick {...p} max={narrow ? 19 : 36} theme={theme} />} />
             <Tooltip content={<Tip />} cursor={{ fill: theme.grid, opacity: 0.6 }} wrapperStyle={{ outline: 'none', zIndex: 40 }} />
             <ReferenceLine x={ref} stroke={theme.accent} strokeDasharray="5 4" strokeWidth={1.5} />
             <Bar dataKey="taux" radius={[0, 6, 6, 0]} isAnimationActive={theme.animate} animationDuration={theme.duration} animationEasing="ease-out">

@@ -273,7 +273,7 @@ export function SimpleView({ data }: Props) {
   const rowH = narrow ? 46 : 40;
   const labelRoom = rows.some((r) => (r.short || '').length > 5);
   const height = Math.max(260, rows.length * rowH + 40);
-  const yWidth = narrow ? 112 : 200;
+  const yWidth = narrow ? 124 : 200;
   const colorOf = (r: Row, i: number) => {
     if (drill.kind === 'root') return r.key.startsWith('pack-') ? theme.series[i % theme.series.length] : theme.brand;
     if (r.tip.startsWith('HORS APD')) return theme.accent;
@@ -320,7 +320,7 @@ export function SimpleView({ data }: Props) {
           <BarChart key={JSON.stringify(drill)} data={rows} layout="vertical" margin={{ left: 0, right: (narrow ? 44 : 56) + (labelRoom ? 14 : 0), top: 4, bottom: 4 }} barCategoryGap={narrow ? 10 : 9}>
             <CartesianGrid horizontal={false} stroke={theme.grid} />
             <XAxis type="number" domain={[0, 'dataMax']} tickFormatter={(v) => frNum(v as number, 0)} {...axisProps(theme)} tickCount={narrow ? 3 : 5} />
-            <YAxis type="category" dataKey="label" width={yWidth} interval={0} axisLine={false} tickLine={false} tick={(p: object) => <WrapTick {...p} max={narrow ? 15 : 26} theme={theme} />} />
+            <YAxis type="category" dataKey="label" width={yWidth} interval={0} axisLine={false} tickLine={false} tick={(p: object) => <WrapTick {...p} max={narrow ? 18 : 26} theme={theme} />} />
             {!narrow && <Tooltip content={<CustomTip />} cursor={{ fill: theme.grid, opacity: 0.6 }} wrapperStyle={{ outline: 'none', zIndex: 40 }} />}
             <Bar
               isAnimationActive={theme.animate}
