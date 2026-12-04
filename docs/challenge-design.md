@@ -214,3 +214,29 @@ Aide (6 colonnes) toujours à défilement horizontal sur mobile ; navigation par
 
 **Reste** : à 768 px, l'en-tête est sur 3 lignes (déjà le cas avant la boucle 7) ; audit contraste sombre manuel des
 graphes (axe ne teste pas le SVG) ; séries du Détaillé Aide sur mobile.
+
+## Anti « AI slop » : refonte identité « ticket de caisse » (4 déc. 2026)
+
+**Recherche** : 24 sources (voir `docs/anti-ai-slop.md`). Constat : le site évitait la 1ʳᵉ vague (violet, Inter seul) mais
+cochait nettement la **2ᵉ vague** (crème `#f6f4ee` + Fraunces + corail + mot en italique bleu + pastille) et le kit
+« 4 cartes KPI à bande latérale ».
+
+**Challenge à voix haute (boucle 1)** : la première version du ticket avait un bord dentelé quasi invisible (masque CSS) et
+le titre gardait sa 2ᵉ moitié en bleu → encore le marqueur « accent coloré ». Corrigé : pseudo-élément avec contour
+(technique testée dans `/workspace/slop-tooth`), titre entièrement en encre.
+
+**Boucle 2** : sur mobile, deux filets se suivaient sous l'en-tête (filet double de l'en-tête + filet haut de la ligne de
+métadonnées) et la ligne de métadonnées passait sur deux lignes avec une virgule mal placée. Corrigé : un seul filet
+(celui de l'en-tête), métadonnées en une phrase.
+
+**Boucle 3** : le point d'interrogation de « Combien coûte une chaise d'école ? » se retrouvait seul sur une ligne à
+1280 px → espace insécable avant « ? ». Fourchettes Prix encore en petites boîtes → lignes pointillées de ticket.
+Sommaire du Détaillé en pilules → onglets soulignés. Tirets cadratins et points médians des titres → deux-points/virgules.
+
+**Vérifications** : `check:visual` 30/30 ; a11y clair 0 ; a11y sombre 0 ; tests Python 17/17 ; clavier OK ; reduced-motion :
+aucune animation en cours (vérifié par `document.getAnimations()`).
+
+**Captures** : `screenshots/design/pour-nathan/slop-avant-*.png` (état 35aa6dc) et `slop-apres-*.png` (12 vues chacun).
+
+**Reste** : badges de fiabilité encore arrondis-pastille (léger) ; avertissement jaune « Échantillon minuscule » garde son
+fond teinté ; audit manuel du contraste des graphes en sombre.

@@ -8,9 +8,39 @@
 
 1. **Lisibilité d'abord.** Un chiffre public se lit sans effort : chiffres tabulaires, unités explicites, longueur de ligne ≤ 68 caractères.
 2. **Rien ne déborde.** Aucun défilement horizontal de la page, aucun texte coupé sans raison, aucun graphe hors cadre. Vérifié par `npm run check:visual` (30 vues).
-3. **La couleur porte un sens.** Bleu = série principale / action ; corail = mise en évidence (au-dessus d'un seuil, hors APD, ligne de référence) ; bleu pâle = contexte. Pas de couleur décorative dans un graphe.
-4. **Sobre mais vivant.** Animations d'apparition, de bascule et de survol, toujours désactivées sous `prefers-reduced-motion`.
+3. **La couleur porte un sens.** Bleu d'encre = série principale / action ; rouge tampon = mise en évidence (au-dessus d'un seuil, hors APD, ligne de référence) ; bleu pâle = contexte. Pas de couleur décorative dans un graphe.
+4. **Sobre mais vivant.** Une animation signature (le ticket qui s'imprime), transitions de bascule et de survol ; pas de fondu au scroll sur chaque bloc, toujours désactivées sous `prefers-reduced-motion`.
 5. **Aucun chiffre inventé.** Les valeurs affichées viennent des JSON de `app/public/`.
+
+## Identité « ticket de caisse » (déc. 2026, anti « AI slop »)
+
+Direction retenue après recherche (voir `docs/anti-ai-slop.md`, maquettes `docs/identite/`). Le nom du projet pose une
+question de reçu : *combien, pour quoi, à qui ?* Le ticket de caisse est l'objet quotidien qui y répond.
+
+- **Hero en deux colonnes** : à gauche, ligne de métadonnées (sujet, année, source) en casse normale puis titre en Archivo
+  Narrow, **d'une seule voix** (pas de mot en italique ou d'une autre couleur) ; à droite, le **ticket** (`.ui-ticket`) :
+  en-tête centré, lignes « libellé …… montant » avec pointillés de conduite, **bord inférieur dentelé** (`::after`).
+  Sous 900 px, le ticket passe sous le titre.
+- **En-tête** : opaque, **filet double** en bas (registre). Onglets de sujet soulignés en rouge tampon ; sélecteur
+  Simple/Détaillé rectangulaire façon tampon ; sommaire du Détaillé en onglets soulignés.
+- **Logo** : ticket dentelé avec ligne de total rouge (`Brand.tsx`, `favicon.svg`).
+- **Cartes** : filet noir de 3 px en haut, pas d'ombre, pas de bande latérale colorée.
+- **Mouvement** : une seule animation signature, le ticket « s'imprime » de haut en bas (clip-path, 0,7 s) ; lignes en fondu
+  léger. Plus d'apparition au scroll. Tout est neutralisé sous `prefers-reduced-motion`.
+- **Thème sombre « papier carbone »** : charbon neutre `#161614`, encre claire, mêmes rôles de couleur.
+
+### Règles anti « AI slop » (obligatoires pour tout agent)
+Skill de référence côté bot : **`design-anti-ai-slop`**. Recherche et sources : `docs/anti-ai-slop.md`.
+- [ ] Pas de dégradé violet/indigo, pas de halo ou blob flou, pas de verre dépoli, pas de texte en dégradé.
+- [ ] Ne pas retomber dans la **2ᵉ vague** : crème + serif contrasté + terracotta, mot du titre en italique serif.
+- [ ] Pas de pastille (pill) ni de sur-titre en CAPITALES ESPACÉES au-dessus d'un titre ; métadonnées en casse normale, séparées par des virgules (pas de « · »).
+- [ ] Pas de rangée de cartes KPI égales : utiliser le **ticket** (liste de lignes) ; pas de bande colorée de 3–4 px sur le bord d'une carte.
+- [ ] Angles francs ; pas d'onglets ni de navigation en pilule ; pas d'ombre douce sous chaque bloc.
+- [ ] Icônes : seulement si elles aident (pas de Lucide décoratif dans les onglets) ; aucun emoji.
+- [ ] Mouvement : une animation signature liée au sujet, pas de fondu + glissement sur chaque section.
+- [ ] Texte : pas de tiret cadratin dans les titres (deux-points ou virgule) ; pas de mots creux (seamless, unlock…).
+- [ ] Ne pas imiter l'État : pas de Marianne, pas de bleu-France `#000091`, pas de rouge Marianne `#e1000f`.
+- [ ] Avant de livrer : captures 390 + 1280, clair + sombre, relues à l'œil contre cette liste ; **avant/après** si refonte.
 
 ## 1. Fichiers
 
@@ -31,30 +61,33 @@ Ordre d'import (dans `main.tsx`) : `tokens` → `base` → `components` → `app
 ### Couleurs
 | Token | Valeur | Usage |
 |---|---|---|
-| `--c-paper` / `--c-paper-2` | `#f6f4ee` / `#efece3` | fond de page / bandes, pied de page |
-| `--c-surface` / `--c-surface-2` | `#ffffff` / `#fbfaf6` | cartes / encarts |
-| `--c-ink` | `#14182b` | texte principal (≈ 16:1) |
-| `--c-ink-2` | `#3c4258` | texte secondaire |
-| `--c-muted` | `#5d6378` | légendes, métadonnées (≥ 5,5:1, AA) |
-| `--c-line` / `--c-line-strong` | `#e2ded2` / `#cbc6b6` | bordures |
-| `--c-brand`, `--c-brand-ink`, `--c-brand-soft` | `#2b3fd6`, `#1d2ba3`, `#e8ebfd` | marque, liens, état actif |
-| `--c-accent`, `--c-accent-ink`, `--c-accent-soft` | `#e2552d`, `#a8361a`, `#fde9e1` | mise en évidence |
+| `--c-paper` / `--c-paper-2` | `#f3f2ee` / `#e9e7e1` | fond de page (papier de ticket, gris neutre) / bandes, pied de page |
+| `--c-surface` / `--c-surface-2` | `#fbfaf8` / `#f6f5f1` | ticket, tableaux / encarts |
+| `--c-ink` | `#1a1a17` | encre, texte principal (15,6:1) |
+| `--c-ink-2` | `#45453f` | texte secondaire |
+| `--c-muted` | `#5c5c55` | légendes, métadonnées (6:1, AA) |
+| `--c-line` / `--c-line-strong` | `#d6d4cc` / `#b9b7ae` | filets fins / pointillés de conduite |
+| `--c-rule` | `#1a1a17` | filets forts (registre, en-tête de ticket, haut de carte) |
+| `--c-brand`, `--c-brand-ink`, `--c-brand-soft` | `#1e3f8f`, `#1a3578`, `#e3e7f3` | bleu d'encre (≠ bleu-France `#000091`), liens, état actif |
+| `--c-accent`, `--c-accent-ink`, `--c-accent-soft` | `#b8321e`, `#9c2a18`, `#f6e3de` | rouge tampon (≠ rouge Marianne) : mise en évidence, soulignement d'onglet actif |
 | `--c-ok*`, `--c-warn*`, `--c-danger*`, `--c-info*` | — | badges de fiabilité, alertes |
 | `--chart-1` … `--chart-8` | — | séries de graphes, dans cet ordre |
 | `--chart-muted` | `#b9bfd3` | séries de contexte |
 | `--chart-grid`, `--chart-axis` | — | grille et axes |
 
 ### Typographie
-- **Titres** : `--font-display` = Fraunces Variable (serif éditorial, italique bleu pour l'accent).
-- **Corps et interface** : `--font-body` = Inter Variable. **Code** : `--font-mono`.
+- **Titres et chiffres clés** : `--font-display` = Archivo Narrow (grotesque condensée, 500/600/700).
+- **Corps et interface** : `--font-body` = Atkinson Hyperlegible Next (variable, conçue pour la lisibilité).
+- **Lignes de ticket et chiffres de tableau** : `--font-mono` = Courier Prime.
+- Toutes libres (OFL), via fontsource. **Inter et Fraunces retirés** (marqueurs « AI slop », voir `docs/anti-ai-slop.md`).
 - Échelle fluide (360 → 1440 px) : `--fs-xs` 12 · `--fs-sm` 14 · `--fs-base` 16 · `--fs-md` 17→19 · `--fs-lg` 20→24 · `--fs-xl` 24→34 · `--fs-2xl` 32→56 · `--fs-metric`.
 - Interlignes : `--lh-tight` 1,12 (titres), `--lh-snug` 1,3, `--lh-body` 1,55.
 - Chiffres : `font-variant-numeric: tabular-nums` (classe `.tnum`, métriques, tableaux).
 
 ### Espacement, rayons, ombres, mouvement
 - Espacement base 4 px : `--sp-1` 4 … `--sp-16` 64. Marge latérale de page : `--gutter` (fluide). Conteneur : `--container` 1180 px.
-- Rayons : `--r-sm` 6 · `--r-md` 10 · `--r-lg` 16 (cartes) · `--r-xl` 24 · `--r-pill` 999 (onglets, boutons, badges).
-- Ombres teintées encre : `--sh-1` (carte), `--sh-2` (survol), `--sh-3` (flottant : tooltip, panneau), `--sh-focus` (anneau de focus à double cercle).
+- Rayons : `--r-sm` 0 · `--r-md` 2 · `--r-lg` 2 · `--r-xl` 4 · `--r-pill` 2. **Angles francs** : pas de pilule, pas de « tout arrondi ».
+- Ombres : `--sh-1` = aucune (les filets font le travail), `--sh-2` (survol), `--sh-3` (flottant : tooltip, panneau), `--sh-focus` (anneau de focus à double cercle).
 - Mouvement : `--dur-1` 120 ms (hover) · `--dur-2` 220 ms (onglets) · `--dur-3` 420 ms (apparitions) · `--dur-4` 900 ms (graphes, compteurs). Courbes `--ease-out`, `--ease-in-out`.
 - Densité : `:root` = confortable ; `[data-density='compact']` (mode Détaillé) réduit `--density-pad`, `--density-gap`, `--row-pad-y`, `--table-fs`.
 
@@ -63,7 +96,7 @@ Ordre d'import (dans `main.tsx`) : `tokens` → `base` → `components` → `app
 | Composant | Classe / composant React | Règles |
 |---|---|---|
 | **Card** | `<Card kicker title desc actions id>` / `.ui-card` | Un bloc = une carte. `kicker` en petites capitales (« ZOOM », « CLASSEMENT · 2025 »). Apparition au scroll (`whileInView`, une fois). |
-| **Metric** | `<Metric label value unit decimals hint color>` | Chiffre clé en Fraunces avec compteur animé (`CountUp`), barre colorée à gauche, unité en petit. Grille 4 colonnes → 2 sur mobile. Unité **toujours** affichée. |
+| **Metric** | `<Metric label value unit decimals hint color>` | Ligne de ticket : libellé, pointillés de conduite, montant en Courier Prime avec compteur animé (`CountUp`), unité en petit, précision dessous. `Metrics` = le ticket (titre, sous-titre, bord dentelé). Unité **toujours** affichée. |
 | **Chart** | `<ChartFrame height label legend>` | Toujours enveloppé ; hauteur calculée (nb de barres × hauteur de ligne + 40). Couleurs via `useChartTheme()`. Libellés d'axe avec `WrapTick`, valeurs en bout de barre avec `EndLabel`. |
 | **Tabs** | `<Tabs items value onChange label role>` | Pastille animée (`layoutId`). `role="tablist"` pour la navigation de sujets, `role="group"` + `aria-pressed` pour Simple/Détaillé. |
 | **Table** | `.ui-table` dans `.ui-table-wrap` (`--tall`) | En-tête collant, zébrage, survol bleu doux, colonnes numériques alignées à droite (`.num` ou `data-num-from="N"`). Défilement horizontal **dans** le conteneur, avec ombre de bord. |
@@ -74,7 +107,7 @@ Ordre d'import (dans `main.tsx`) : `tokens` → `base` → `components` → `app
 | **Callout** | `<Callout tone>` | `info` ou `warn`, icône lucide + texte. Pour les avertissements méthodologiques. |
 | **RowCards** | `<RowCards items label tall pageSize>` / `.ui-rowcards` | Sous 640 px, remplace un tableau large (Marchés, Prix, **tableau pays du Détaillé Aide**) : une carte par ligne, titre + chiffre clé à droite, champs en 2 colonnes. Le tableau (`.ui-table-wrap.ui-hide-mobile`) reste sur desktop. **Pas de défilement imbriqué** : 20 cartes puis bouton « Afficher plus (N restantes) » (lots de 40). |
 | **EmptyState** | `<EmptyState title action>` / `.ui-empty` | Filtre à 0 résultat : icône, titre (« Aucun pays ne correspond »), conseil, bouton « Effacer les filtres ». Masquer le tableau / les cartes vides à côté. `role="status"`. |
-| **Plages par année** | `.ui-ranges` | Prix : une ligne par année — année, fourchette en Fraunces, méta (nb de lignes, acheteurs). Préférer à une rangée de pastilles. |
+| **Plages par année** | `.ui-ranges` | Prix : une ligne par année — année, fourchette en Courier Prime, méta (nb de lignes, acheteurs). Lignes séparées par un filet pointillé (plus de boîtes). |
 | **Barres clavier** | `FocusableBarShape` (prop `shape` de `<Bar>`) | Chaque barre focusable au Tab, Entrée/Espace = clic, `aria-label` descriptif, anneau bleu `:focus-visible`. Le conteneur du graphe est `role="group"` (pas `img`). |
 | **Sheet** | `<Sheet open onClose label>` | Panneau bas d'écran (mobile) : explication d'une barre touchée sans quitter le graphe des yeux. |
 | **Sommaire** | `.ui-toc-bar` + `.ui-toc` | Mode Détaillé : collant sous l'en-tête, fondu à droite, section visible surlignée. |

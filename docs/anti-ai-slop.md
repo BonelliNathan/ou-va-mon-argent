@@ -187,4 +187,94 @@ bleu-France `#000091` ni de rouge Marianne `#e1000f` du DSFR), garder Simple/Dé
 8. Thème sombre : « papier carbone » (fond charbon, encre claire), mêmes rôles de couleur.
 
 ## 6. Avant / après
-_(complété en fin de phase 2)_
+
+Avant = état 35aa6dc (boucle 7). Après = refonte « ticket de caisse ». Serveur frais, 2 s d'attente, mêmes 12 vues.
+
+### Aide, Simple, 1280
+- Avant : `/workspace/depenses-etat/screenshots/design/pour-nathan/slop-avant-aide-simple-1280.png`
+- Après : `/workspace/depenses-etat/screenshots/design/pour-nathan/slop-apres-aide-simple-1280.png`
+- **Marqueur slop corrigé** : Halos flous bleu/rose, pastille en capitales, 2ᵉ moitié du titre en italique bleu, 4 cartes KPI à bande bleue, onglets en pilule, logo « pièce ».
+- **Ce qui a changé** : Hero en deux colonnes : métadonnées en une phrase, titre d'une seule voix en Archivo Narrow ; les 4 KPI deviennent un **ticket** (lignes pointillées, bord dentelé) ; onglets soulignés en rouge tampon ; logo ticket.
+- **Pourquoi c'est plus identitaire** : Le ticket est l'objet même de la question « où va mon argent » : la signature vient du sujet, pas d'un effet à la mode.
+
+### Aide, Simple, 390
+- Avant : `/workspace/depenses-etat/screenshots/design/pour-nathan/slop-avant-aide-simple-390.png`
+- Après : `/workspace/depenses-etat/screenshots/design/pour-nathan/slop-apres-aide-simple-390.png`
+- **Marqueur slop corrigé** : Même cumul de marqueurs sur mobile ; 4 cartes en grille 2×2.
+- **Ce qui a changé** : Métadonnées sur une ligne, titre en trois lignes lisibles, ticket sous le titre avec bord dentelé.
+- **Pourquoi c'est plus identitaire** : Garde la signature sur petit écran sans empiler des boîtes.
+
+### Aide, Détaillé, 1280
+- Avant : `/workspace/depenses-etat/screenshots/design/pour-nathan/slop-avant-aide-detaille-1280.png`
+- Après : `/workspace/depenses-etat/screenshots/design/pour-nathan/slop-apres-aide-detaille-1280.png`
+- **Marqueur slop corrigé** : Sommaire en pilules, titre de carte « Table pays — APD nette 2024 » (tiret cadratin), carte arrondie + ombre.
+- **Ce qui a changé** : Sommaire en onglets soulignés, « Table pays : APD nette 2024 », carte à filet noir en haut.
+- **Pourquoi c'est plus identitaire** : Langage de registre/ticket cohérent dans le mode Détaillé.
+
+### Aide, Détaillé, 390
+- Avant : `/workspace/depenses-etat/screenshots/design/pour-nathan/slop-avant-aide-detaille-390.png`
+- Après : `/workspace/depenses-etat/screenshots/design/pour-nathan/slop-apres-aide-detaille-390.png`
+- **Marqueur slop corrigé** : Pilules du sommaire, pastille au-dessus du titre.
+- **Ce qui a changé** : Sommaire souligné, métadonnées en casse normale.
+- **Pourquoi c'est plus identitaire** : Moins de « chrome » de template, plus de place pour les données.
+
+### Marchés, Simple, 1280
+- Avant : `/workspace/depenses-etat/screenshots/design/pour-nathan/slop-avant-marches-simple-1280.png`
+- Après : `/workspace/depenses-etat/screenshots/design/pour-nathan/slop-apres-marches-simple-1280.png`
+- **Marqueur slop corrigé** : 4 cartes KPI égales, halo, italique coloré.
+- **Ce qui a changé** : Ticket « Commande publique 2025 » à droite du titre ; barres à bouts carrés.
+- **Pourquoi c'est plus identitaire** : Les taux se lisent comme les lignes d'un reçu, avec leur précision dessous.
+
+### Marchés, Simple, 390
+- Avant : `/workspace/depenses-etat/screenshots/design/pour-nathan/slop-avant-marches-simple-390.png`
+- Après : `/workspace/depenses-etat/screenshots/design/pour-nathan/slop-apres-marches-simple-390.png`
+- **Marqueur slop corrigé** : Cartes KPI 2×2 avec bande latérale.
+- **Ce qui a changé** : Ticket pleine largeur, lignes libellé …… valeur.
+- **Pourquoi c'est plus identitaire** : Une seule forme reconnaissable pour tous les chiffres clés.
+
+### Marchés, Détaillé, 1280
+- Avant : `/workspace/depenses-etat/screenshots/design/pour-nathan/slop-avant-marches-detaille-1280.png`
+- Après : `/workspace/depenses-etat/screenshots/design/pour-nathan/slop-apres-marches-detaille-1280.png`
+- **Marqueur slop corrigé** : Sur-titre « Données · 2025 », cartes arrondies.
+- **Ce qui a changé** : Sur-titre « Données, 2025 » en mono, filet noir en haut de carte.
+- **Pourquoi c'est plus identitaire** : Typographie de ticket pour les métadonnées, sans capitales espacées.
+
+### Marchés, Détaillé, 390
+- Avant : `/workspace/depenses-etat/screenshots/design/pour-nathan/slop-avant-marches-detaille-390.png`
+- Après : `/workspace/depenses-etat/screenshots/design/pour-nathan/slop-apres-marches-detaille-390.png`
+- **Marqueur slop corrigé** : Idem mobile.
+- **Ce qui a changé** : Idem mobile, cartes par ligne conservées.
+- **Pourquoi c'est plus identitaire** : Cohérence avec la direction sans perdre le travail mobile de la boucle 7.
+
+### Prix, Simple, 1280
+- Avant : `/workspace/depenses-etat/screenshots/design/pour-nathan/slop-avant-prix-simple-1280.png`
+- Après : `/workspace/depenses-etat/screenshots/design/pour-nathan/slop-apres-prix-simple-1280.png`
+- **Marqueur slop corrigé** : 4 KPI en cartes, « ? » du titre en italique bleu, fourchettes en petites boîtes.
+- **Ce qui a changé** : Ticket « Prix unitaires », titre d'une voix, fourchettes par année en lignes pointillées.
+- **Pourquoi c'est plus identitaire** : Les prix unitaires sont littéralement des lignes de ticket.
+
+### Prix, Simple, 390
+- Avant : `/workspace/depenses-etat/screenshots/design/pour-nathan/slop-avant-prix-simple-390.png`
+- Après : `/workspace/depenses-etat/screenshots/design/pour-nathan/slop-apres-prix-simple-390.png`
+- **Marqueur slop corrigé** : Idem mobile.
+- **Ce qui a changé** : Ticket sous le titre, bord dentelé visible.
+- **Pourquoi c'est plus identitaire** : Signature conservée sur mobile.
+
+### Prix, Détaillé, 1280
+- Avant : `/workspace/depenses-etat/screenshots/design/pour-nathan/slop-avant-prix-detaille-1280.png`
+- Après : `/workspace/depenses-etat/screenshots/design/pour-nathan/slop-apres-prix-detaille-1280.png`
+- **Marqueur slop corrigé** : Onglets de catégorie en pilule, pastille au-dessus du titre.
+- **Ce qui a changé** : Onglets de catégorie soulignés, métadonnées en casse normale.
+- **Pourquoi c'est plus identitaire** : Même vocabulaire graphique que la navigation principale.
+
+### Prix, Détaillé, 390
+- Avant : `/workspace/depenses-etat/screenshots/design/pour-nathan/slop-avant-prix-detaille-390.png`
+- Après : `/workspace/depenses-etat/screenshots/design/pour-nathan/slop-apres-prix-detaille-390.png`
+- **Marqueur slop corrigé** : Pilules, cartes dans la carte, pastille.
+- **Ce qui a changé** : Onglets soulignés, fourchettes en lignes de ticket.
+- **Pourquoi c'est plus identitaire** : Moins de boîtes imbriquées (marqueur « cartes dans les cartes »).
+
+### Bilan contre la checklist
+- Corrigés : 2ᵉ vague crème/serif/corail (papier neutre, Archivo Narrow, rouge tampon), italique coloré du titre et du logo, pastille au-dessus du titre, halos, 4 cartes KPI + bande latérale, Inter, cartes arrondies + ombre, pilules (onglets, sommaire), Lucide dans les onglets, en-tête flouté, apparitions au scroll, tirets cadratins et points médians des titres.
+- Signature ajoutée (piège « rien mis à la place ») : ticket avec pointillés de conduite et bord dentelé, filet double de registre, logo ticket.
+- Restent, mineurs : badges de fiabilité légèrement arrondis ; avertissement jaune teinté ; animation de bascule sujet/mode (0,22 s) conservée.
