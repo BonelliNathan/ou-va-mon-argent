@@ -1,14 +1,14 @@
 import { useMemo, useState } from 'react';
 import { Bar, BarChart, CartesianGrid, Cell, LabelList, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import type { Acheteur, Marches, Mode } from '../lib/types';
-import { frNum } from '../lib/format';
+import { casseTitre, frNum } from '../lib/format';
 import { useNarrow } from '../hooks/useNarrow';
 import { Search } from 'lucide-react';
 import { Badge, Callout, Card, ChartFrame, Field, Switch, fiabTone } from '../ui';
 import { useChartTheme } from '../ui/theme';
 import { axisProps, WrapTick } from '../ui/charts';
 
-const label = (a: Acheteur) => a.nom || `SIRET ${a.id}`;
+const label = (a: Acheteur) => (a.nom ? casseTitre(a.nom) : `SIRET ${a.id}`);
 
 function Tip({ active, payload }: { active?: boolean; payload?: { payload: Acheteur }[] }) {
   if (!active || !payload?.[0]) return null;
@@ -129,7 +129,7 @@ function Detailed({ data }: { data: Marches }) {
                   <td className="num">{a.connus}</td><td className="num">{a.unique}</td><td className="num"><strong>{frNum(a.taux, 1)} %</strong></td>
                   <td className="num">{a.taux_hors_spmc != null ? `${frNum(a.taux_hors_spmc, 1)} %` : '—'}</td>
                   <td className="num">{a.taux_robuste != null ? `${frNum(a.taux_robuste, 1)} % (${a.n_robuste})` : '—'}</td>
-                  <td>{a.procedure || '—'}</td><td>{a.cpv.join(', ') || '—'}</td><td className="num">{frNum(a.montant_eur / 1e6, 1)} M€</td>
+                  <td>{a.procedure || '—'}</td><td className="nowrap">{a.cpv.join(', ') || '—'}</td><td className="num">{frNum(a.montant_eur / 1e6, 1)} M€</td>
                 </tr>
               ))}
             </tbody>

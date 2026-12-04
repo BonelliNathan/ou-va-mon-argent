@@ -248,7 +248,7 @@ export function SimpleView({ data }: Props) {
 
   const title =
     drill.kind === 'root'
-      ? 'Où va l’aide française ? (vue simple 2024)'
+      ? 'Par canal et par région'
       : drill.kind === 'region'
         ? `Région : ${drill.region}`
         : drill.kind === 'pack'
