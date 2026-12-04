@@ -119,7 +119,7 @@ Ordre d'import (dans `main.tsx`) : `tokens` → `base` → `components` → `app
 
 **Vue dans l'adresse** : `#sujet` ou `#sujet/detaille` (ex. `#aide/detaille`), écrite avec `history.replaceState`. Sans sujet connu, l'accueil est « Aide à l'étranger » (les trois onglets de sujet : Aide, Marchés, Prix).
 Le simulateur « Mon argent » n'est **pas** un onglet et pas la page d'accueil (demande de Nathan, déc. 2026) : un bouton
-plein « Où va mon argent&nbsp;? » (`.app-sim-link`, même style que le bouton principal, souligné en rouge tampon quand on y
+plein « Où va mon argent ? » (`.app-sim-link`, même style que le bouton principal, souligné en rouge tampon quand on y
 est) est placé juste après les onglets de sujet, dans l'en-tête ; sur mobile, il passe à droite de la ligne des sujets.
 
 ## 4. Règles responsive

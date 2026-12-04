@@ -34,7 +34,7 @@ Aucun outil ni réseau nécessaire : double-cliquer sur `index.html` (les donné
 
 ## Simulateur « Mon argent »
 
-Le bouton **« Où va mon argent&nbsp;? »** de l'en-tête mène au simulateur (`#argent`), qui permet de saisir son impôt sur le revenu, ou son salaire brut avec sa
+Le bouton **« Où va mon argent ? »** de l'en-tête mène au simulateur (`#argent`), qui permet de saisir son impôt sur le revenu, ou son salaire brut avec sa
 situation, et répartit ce montant entre les missions du budget général de l'État 2026 (état B de la LFI 2026, hors
 remboursements et dégrèvements). C'est une convention de prorata, expliquée dans
 **[docs/methode-mon-argent.md](docs/methode-mon-argent.md)**. Calcul dans le navigateur, rien n'est envoyé.
