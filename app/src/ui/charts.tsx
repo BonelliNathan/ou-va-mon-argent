@@ -1,0 +1,43 @@
+// Briques Recharts du design system : ticks qui passent à la ligne, props d'axes communes.
+import type { ChartTheme } from './theme';
+
+/** Découpe un libellé en lignes de `max` caractères (≤ `lines` lignes, ellipse sinon). */
+export function wrapLabel(s: string, max: number, lines = 2): string[] {
+  const words = s.split(/\s+/);
+  const out: string[] = [];
+  let cur = '';
+  for (const w of words) {
+    if (!cur) cur = w;
+    else if ((cur + ' ' + w).length <= max) cur += ' ' + w;
+    else { out.push(cur); cur = w; }
+  }
+  if (cur) out.push(cur);
+  const res = out.slice(0, lines).map((l) => (l.length > max ? l.slice(0, max - 1) + '…' : l));
+  if (out.length > lines) {
+    const last = res[lines - 1];
+    res[lines - 1] = (last.length >= max ? last.slice(0, max - 1) : last) + '…';
+  }
+  return res;
+}
+
+type TickProps = { x?: number | string; y?: number | string; payload?: { value: string }; max: number; theme: ChartTheme; lines?: number };
+/** Tick d'axe Y catégoriel : texte aligné à droite, sur 1 à 2 lignes. */
+export function WrapTick({ x = 0, y = 0, payload, max, theme, lines = 2 }: TickProps) {
+  const parts = wrapLabel(String(payload?.value ?? ''), max, lines);
+  const lh = theme.fontSize + 2;
+  const y0 = Number(y) - ((parts.length - 1) * lh) / 2;
+  return (
+    <text x={Number(x) - 6} y={y0} textAnchor="end" fill={theme.axis} fontSize={theme.fontSize} dominantBaseline="central">
+      <title>{payload?.value}</title>
+      {parts.map((p, i) => (
+        <tspan key={i} x={Number(x) - 6} dy={i === 0 ? 0 : lh}>{p}</tspan>
+      ))}
+    </text>
+  );
+}
+
+export const axisProps = (t: ChartTheme) => ({
+  tick: { fill: t.axis, fontSize: t.fontSize },
+  axisLine: false,
+  tickLine: false,
+});
