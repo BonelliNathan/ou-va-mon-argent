@@ -118,11 +118,11 @@ export default function App() {
             <p style={{ marginTop: 'var(--sp-3)' }}>Suivre l’argent public, chiffre par chiffre, source par source.</p>
           </div>
           <div>
-            <h4>Sources</h4>
+            <h2 className="ui-footer__title">Sources</h2>
             <p>OCDE DAC2A (aide au développement, M USD courants), DECP (données essentielles de la commande publique), pièces de marchés publiées par les acheteurs.</p>
           </div>
           <div>
-            <h4>Principe</h4>
+            <h2 className="ui-footer__title">Principe</h2>
             <p>Aucun chiffre inventé : chaque donnée vient d’un fichier du projet, avec sa fiabilité et ses limites.</p>
             <p><a href="https://github.com/BonelliNathan/ou-va-mon-argent" target="_blank" rel="noreferrer">Code source et méthode sur GitHub</a></p>
           </div>

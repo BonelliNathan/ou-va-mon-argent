@@ -163,6 +163,15 @@
 .ui-explain { border: 1px solid var(--c-line); border-left: 4px solid var(--c-brand); border-radius: var(--r-md); padding: var(--sp-4); background: var(--c-surface-2); }
 .ui-explain p { margin: var(--sp-2) 0 var(--sp-3); color: var(--c-ink-2); font-size: var(--fs-sm); }
 
+/* ---------- Sheet (mobile) ---------- */
+.ui-sheet { position: fixed; left: var(--sp-2); right: var(--sp-2); bottom: calc(var(--sp-2) + env(safe-area-inset-bottom)); z-index: var(--z-tooltip); background: var(--c-ink); color: #fff; border-radius: var(--r-lg); padding: var(--sp-4) var(--sp-4) var(--sp-4); box-shadow: var(--sh-3); max-height: 60vh; overflow: auto; }
+.ui-sheet strong { display: block; padding-right: 44px; font-size: var(--fs-base); }
+.ui-sheet .ui-sheet__value { font-family: var(--font-display); font-size: var(--fs-lg); font-weight: 600; margin-top: var(--sp-1); }
+.ui-sheet p { margin: var(--sp-2) 0 var(--sp-3); color: rgba(255,255,255,0.82); font-size: var(--fs-sm); }
+.ui-sheet__close { position: absolute; top: var(--sp-2); right: var(--sp-2); width: 44px; height: 44px; display: grid; place-items: center; border: 0; background: transparent; color: #fff; border-radius: var(--r-pill); cursor: pointer; }
+.ui-sheet__close svg { width: 20px; height: 20px; }
+.ui-sheet .ui-btn--primary { background: #fff; color: var(--c-ink); }
+
 /* ---------- Sommaire (mode détaillé) ---------- */
 .ui-toc { display: flex; gap: var(--sp-2); overflow-x: auto; padding-bottom: var(--sp-1); scrollbar-width: thin; }
 .ui-toc a { flex: none; font-size: var(--fs-sm); padding: var(--sp-1) var(--sp-3); border-radius: var(--r-pill); border: 1px solid var(--c-line); background: var(--c-surface); color: var(--c-ink-2); text-decoration: none; transition: border-color var(--dur-1), color var(--dur-1); }
@@ -181,7 +190,7 @@ section[id] { scroll-margin-top: calc(var(--header-h, 72px) + 64px); }
 /* ---------- Footer ---------- */
 .ui-footer { margin-top: auto; padding-block: var(--sp-10) var(--sp-8); border-top: 1px solid var(--c-line); background: var(--c-paper-2); color: var(--c-ink-2); font-size: var(--fs-sm); }
 .ui-footer__grid { display: grid; gap: var(--sp-6); grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); }
-.ui-footer h4 { font-size: var(--fs-sm); margin-bottom: var(--sp-2); }
+.ui-footer__title { font-family: var(--font-body); font-size: var(--fs-sm); font-weight: var(--fw-semibold); letter-spacing: 0; margin-bottom: var(--sp-2); }
 .ui-footer p + p { margin-top: var(--sp-2); }
 
 /* ---------- États ---------- */
