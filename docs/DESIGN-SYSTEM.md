@@ -9,7 +9,7 @@
 1. **Lisibilité d'abord.** Un chiffre public se lit sans effort : chiffres tabulaires, unités explicites, longueur de ligne ≤ 68 caractères.
 2. **Rien ne déborde.** Aucun défilement horizontal de la page, aucun texte coupé sans raison, aucun graphe hors cadre. Vérifié par `npm run check:visual` (30 vues).
 3. **La couleur porte un sens.** Bleu d'encre = série principale / action ; rouge tampon = mise en évidence (au-dessus d'un seuil, hors APD, ligne de référence) ; bleu pâle = contexte. Pas de couleur décorative dans un graphe.
-4. **Sobre mais vivant.** Une animation signature (le ticket qui s'imprime), transitions de bascule et de survol ; pas de fondu au scroll sur chaque bloc, toujours désactivées sous `prefers-reduced-motion`.
+4. **Sobre mais vivant.** Une ouverture de page en cascade (du haut vers le bas, < 600 ms), le ticket qui s'imprime, transitions de bascule et de survol ; pas de fondu au scroll, tout en CSS, toujours désactivé sous `prefers-reduced-motion`.
 5. **Aucun chiffre inventé.** Les valeurs affichées viennent des JSON de `app/public/`.
 
 ## Identité « ticket de caisse » (déc. 2026, anti « AI slop »)
@@ -25,8 +25,9 @@ question de reçu : *combien, pour quoi, à qui ?* Le ticket de caisse est l'obj
   Simple/Détaillé rectangulaire façon tampon ; sommaire du Détaillé en onglets soulignés.
 - **Logo** : ticket dentelé avec ligne de total rouge (`Brand.tsx`, `favicon.svg`).
 - **Cartes** : filet noir de 3 px en haut, pas d'ombre, pas de bande latérale colorée.
-- **Mouvement** : une seule animation signature, le ticket « s'imprime » de haut en bas (clip-path, 0,7 s) ; lignes en fondu
-  léger. Plus d'apparition au scroll. Tout est neutralisé sous `prefers-reduced-motion`.
+- **Mouvement** : CSS seul, aucune bibliothèque. Ouverture de page en cascade (blocs du haut vers le bas, fondu + 10 px,
+  le titre glisse sans jamais être transparent) ; le ticket « s'imprime » de haut en bas (clip-path, 0,6 s).
+  Plus d'apparition au scroll. Tout est neutralisé sous `prefers-reduced-motion`.
 - **Thème sombre « papier carbone »** : charbon neutre `#161614`, encre claire, mêmes rôles de couleur.
 
 ### Règles anti « AI slop » (obligatoires pour tout agent)
@@ -112,7 +113,7 @@ Ordre d'import (dans `main.tsx`) : `tokens` → `base` → `components` → `app
 | **Sheet** | `<Sheet open onClose label>` | Panneau bas d'écran (mobile) : explication d'une barre touchée sans quitter le graphe des yeux. |
 | **Sommaire** | `.ui-toc-bar` + `.ui-toc` | Mode Détaillé : collant sous l'en-tête, fondu à droite, section visible surlignée. |
 | **Montant principal** | `<MetricPrimary label value unit decimals hint>` / `.ui-metric--primary` | Première ligne du ticket : libellé au-dessus, **gros montant** en Archivo Narrow (animé par NumberFlow), unité en petit, précision dessous, filet double en dessous. Les lignes suivantes deviennent des « dont ». Un seul par ticket. |
-| **Annotation** | `<Annote>` | Soulignement tracé à la main (Rough Notation) en rouge tampon sur le chiffre clé de la phrase « en clair ». **Une seule par page.** Statique sous `prefers-reduced-motion` ; redessinée au changement de thème. |
+| **Annotation** | `<Annote>` | Soulignement « à la main » en rouge tampon sur le chiffre clé de la phrase « en clair ». **Une seule par page.** Trait SVG en image de fond du texte (`.ui-annote`, `box-decoration-break: clone`) : présent dès le HTML pré-rendu, suit le retour à la ligne et le zoom ; tracé de gauche à droite (0,52 s), statique sous `prefers-reduced-motion` ; couleur claire / sombre par variable. |
 | **Sources du hero** | `.ui-hero__src` | Ligne discrète sous la phrase « en clair » : « Sources : …, Fiabilité : … », puis « Copier le lien de cette vue » (bouton lien, confirmation en `aria-live`). |
 | **Libellé de champ** | `<Field label>` / `.ui-field__label` | En casse normale, 14 px, gris foncé : une question se lit mieux qu'en petites capitales. Espace insécable ajoutée avant « ? ! : ; ». |
 | **Encart « sur 100 € »** | `.ui-part` | Trois lignes à barre (qui dépense), la ligne de l'État en rouge tampon, puis une liste simple (à quoi). Arrondis au plus fort reste pour que la somme fasse 100 €. Sur mobile, la barre passe sous le libellé. |
@@ -145,14 +146,18 @@ Points de contrôle testés : **360, 390, 768, 1280, 1440 px**.
 
 | Moment | Animation | Durée |
 |---|---|---|
-| Chargement du hero | titre mot par mot (fondu + flou), chiffres en compteur | 0,6 s / 1,1 s |
-| Changement de sujet / mode | fondu + glissement vertical (`AnimatePresence mode="wait"`), pastille d'onglet en ressort | 0,22 s par phase (≈ 0,45 s au total, sortie puis entrée) |
-| Cartes | apparition au scroll (une fois) | 0,5 s |
+| Ouverture de page | cascade du haut vers le bas : fondu + glissement de 10 px, délais 0 à 340 ms ; le titre (LCP) glisse sans fondu ; souligné tracé à 380 ms | 0,26 s par bloc, tout fini avant ~600 ms |
+| Ticket du hero | s'imprime de haut en bas (clip-path) | 0,6 s |
+| Changement de sujet / mode | fondu + glissement court de la nouvelle vue (`.ui-swap`) | 0,22 s |
 | Graphes | croissance des barres (Recharts, `isAnimationActive={theme.animate}`) | `--dur-4` |
 | Survol / appui | couleur, ombre, `scale(.97)` | `--dur-1` |
-| Panneau mobile | montée en ressort depuis le bas | ressort 380/36 |
+| Panneau mobile | montée depuis le bas (`.ui-sheet`, rendu dans `<body>`) | 0,26 s |
 
-`prefers-reduced-motion: reduce` → toutes les durées CSS à 0, `useReducedMotion()` désactive les animations JS et Recharts.
+Règles : CSS seul (`components.css`, « Ouverture de page ») ; `animation-fill-mode: backwards` (aucun `transform` résiduel, qui
+piégerait les éléments `position: fixed`) ; le HTML pré-rendu s'anime sans JavaScript et finit visible ; au démarrage de React,
+`--deja` (main.tsx) fait reprendre les animations des éléments recréés au même point au lieu de les rejouer.
+
+`prefers-reduced-motion: reduce` → toutes les durées CSS à 0, animations d'ouverture coupées ; `useReduit()` (`ui/mouvement.ts`) coupe l'animation des barres Recharts.
 
 ## 6. Accessibilité
 

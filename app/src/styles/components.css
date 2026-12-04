@@ -52,7 +52,21 @@ a.ui-tab { text-decoration: none; }
 .ui-linkbtn { padding: 0; border: 0; background: none; font: inherit; color: var(--c-brand); text-decoration: underline; text-underline-offset: 2px; cursor: pointer; min-height: 24px; }
 .ui-linkbtn:hover { color: var(--c-ink); }
 .ui-linkbtn--ticket { font-family: var(--font-mono); font-size: 1.125rem; font-weight: 700; }
-.ui-annote { position: relative; white-space: nowrap; color: var(--c-ink); font-weight: var(--fw-semibold); }
+.ui-annote {
+  /* Souligné « à la main » : un trait SVG en image de fond, ancré au texte (suit le retour à la ligne et le zoom).
+     box-decoration-break: clone redessine le trait sous chaque ligne. Couleur = --c-accent (clair / sombre). */
+  --annote-trait: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 12' preserveAspectRatio='none'%3E%3Cpath d='M2 7.5 C 30 4.8, 62 9.6, 100 6.6 S 168 4.6, 198 6.2' fill='none' stroke='%23b8321e' stroke-width='2.2' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+  color: var(--c-ink); font-weight: var(--fw-semibold);
+  padding-bottom: 0.14em;
+  background: var(--annote-trait) no-repeat 0 100% / 100% 0.42em;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+}
+:root[data-theme='dark'] .ui-annote { --annote-trait: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 12' preserveAspectRatio='none'%3E%3Cpath d='M2 7.5 C 30 4.8, 62 9.6, 100 6.6 S 168 4.6, 198 6.2' fill='none' stroke='%23ff8a70' stroke-width='2.2' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E"); }
+@media (prefers-reduced-motion: no-preference) {
+  /* Tracé de gauche à droite, une fois, après l'arrivée du texte. */
+  .ui-annote { animation: annote-trace 520ms var(--ease-out) backwards; animation-delay: calc(380ms + var(--deja, 0ms)); }
+}
+@keyframes annote-trace { from { background-size: 0 0.42em; } }
 
 /* ---------- Simulateur (formulaire du hero « Mon argent ») ---------- */
 .ui-sim { margin-top: var(--sp-6); display: flex; flex-direction: column; gap: var(--sp-4); max-width: 560px; padding-top: var(--sp-5); border-top: 3px solid var(--c-rule); }
@@ -451,3 +465,45 @@ main { padding-bottom: var(--sp-16); }
 .ui-prose h2[tabindex='-1']:focus, .ui-prose h1[tabindex='-1']:focus { outline: none; }
 .ui-prose h2 { scroll-margin-top: 7rem; }
 .ui-prose .ui-fiches { padding-left: 0; }
+
+/* ---------- Ouverture de page (CSS seul) ----------
+   Les blocs apparaissent du haut vers le bas : fondu + léger glissement, délais courts, tout est fini avant ~600 ms.
+   - Le titre (élément le plus grand, LCP) n'est jamais transparent : il glisse seulement.
+   - Transformations et opacité seulement : aucun décalage de mise en page (CLS).
+   - HTML pré-rendu : les animations partent sans JavaScript et finissent visibles.
+   - --deja (posé par main.tsx au démarrage de React) : les éléments recréés par React reprennent l'animation
+     là où elle en est, sans la rejouer.
+   - Coupé sous prefers-reduced-motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .ui-hero__text > *, .ui-hero__metrics, main .ui-card, .ui-prose > * {
+    /* backwards : aucun effet une fois fini (pas de transform résiduel, qui piégerait les éléments position: fixed). */
+    animation: ouverture 260ms var(--ease-out) backwards;
+    animation-delay: calc(var(--d, 0ms) + var(--deja, 0ms));
+  }
+  .ui-hero__text > :nth-child(2) { --d: 30ms; }
+  .ui-hero__text > :nth-child(3) { --d: 80ms; }
+  .ui-hero__text > :nth-child(4) { --d: 130ms; }
+  .ui-hero__text > :nth-child(n + 5) { --d: 170ms; }
+  .ui-hero__metrics { --d: 120ms; }
+  main .ui-card { --d: 230ms; }
+  main .ui-card ~ .ui-card { --d: 300ms; }
+  main .ui-card ~ .ui-card ~ .ui-card { --d: 340ms; }
+  .ui-prose > :nth-child(2) { --d: 30ms; }
+  .ui-prose > :nth-child(3) { --d: 80ms; }
+  .ui-prose > :nth-child(4) { --d: 130ms; }
+  .ui-prose > :nth-child(5) { --d: 180ms; }
+  .ui-prose > :nth-child(n + 6) { --d: 230ms; }
+  /* Le titre : glissement seul (visible dès la première image). */
+  .ui-hero__text > h1, .ui-prose > h1 { animation-name: ouverture-titre; }
+  /* Le ticket « sort de la caisse » (découpe du haut vers le bas). */
+  .ui-ticket { animation: ticket-sort 600ms cubic-bezier(0.3, 0.7, 0.2, 1) backwards; animation-delay: calc(120ms + var(--deja, 0ms)); }
+  /* Navigation dans l'application : la nouvelle vue arrive en fondu court, sans cascade. */
+  .ui-swap, .ui-swap * { --deja: -10s; }
+  .ui-swap { animation: ouverture 220ms var(--ease-out) backwards; }
+  .ui-sheet { animation: sheet-monte 260ms var(--ease-out) backwards; }
+}
+@keyframes ouverture { from { opacity: 0; transform: translateY(10px); } }
+@keyframes ouverture-titre { from { transform: translateY(8px); } }
+@keyframes ticket-sort { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 -12px 0); } }
+@keyframes sheet-monte { from { transform: translateY(110%); } }
+@media print { .ui-annote, .ui-ticket, .ui-hero__text > *, .ui-hero__metrics, main .ui-card, .ui-prose > * { animation: none !important; } }

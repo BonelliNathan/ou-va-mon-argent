@@ -1,10 +1,9 @@
 import { useState, type FormEvent, type ReactNode } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import type { AideApp, Marches, Mode, PrixUnitaires, Sujet } from '../lib/types';
 import { frNum, frParts } from '../lib/format';
 import { court, MISSION_APD, MISSION_ECOLE, partDe, repartir, usdVersEurParHabitant, type Simulateur } from '../lib/budget';
 import type { MonArgent } from '../hooks/useMonArgent';
-import { Annote, EASE_OUT, Metric, MetricPrimary, Metrics, Terme } from '../ui';
+import { Annote, Metric, MetricPrimary, Metrics, Terme } from '../ui';
 import { Montant, SimForm } from './MonArgent';
 import { lireMontant } from '../hooks/useMonArgent';
 
@@ -45,15 +44,13 @@ function Sources({ children, fiab }: { children: ReactNode; fiab: string }) {
 
 export function Hero(p: Props) {
   const { sujet, mode } = p;
-  const reduce = useReducedMotion();
   const c = COPY[sujet];
-  const fade = reduce
-    ? {}
-    : { initial: { opacity: 0, y: 14 }, animate: { opacity: 1, y: 0 }, exit: { opacity: 0, y: -8 }, transition: { duration: 0.45, ease: EASE_OUT } };
+  // Changement de sujet dans l'application : fondu CSS (.ui-swap) ; pas au premier affichage (ouverture en cascade).
+  const [premier] = useState(sujet);
+  const fondu = sujet !== premier ? ' ui-swap' : '';
   const simple = mode === 'simple';
   return (
-    <AnimatePresence mode="wait" initial={false}>
-      <motion.div key={sujet} {...fade} className={`ui-hero__grid${simple || sujet === 'argent' ? '' : ' ui-hero__grid--solo'}`}>
+      <div key={sujet} className={`ui-hero__grid${simple || sujet === 'argent' ? '' : ' ui-hero__grid--solo'}${fondu}`}>
         <div className="ui-hero__text">
           <p className="ui-hero__meta">{c.meta}</p>
           <h1>{nbsp(c.title)}</h1>
@@ -68,8 +65,7 @@ export function Hero(p: Props) {
             <HeroMetrics {...p} />
           </div>
         )}
-      </motion.div>
-    </AnimatePresence>
+      </div>
   );
 }
 

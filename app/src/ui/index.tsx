@@ -1,16 +1,12 @@
 // Composants du design system « Où va mon argent ». Voir docs/DESIGN-SYSTEM.md.
-import { AnimatePresence, animate, motion, useInView, useMotionValue, useReducedMotion, useTransform } from 'motion/react';
-import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
+import { useId, useState, type ReactNode } from 'react';
 import { AlertTriangle, Info, SearchX, X } from 'lucide-react';
 import NumberFlow from '@number-flow/react';
-import { annotate } from 'rough-notation';
+import { createPortal } from 'react-dom';
 import { frNum } from '../lib/format';
 import { TERMES, type Terme as CleTerme } from '../lib/termes';
 
 const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(' ');
-
-/* ---------- Mouvement ---------- */
-export const EASE_OUT = [0.22, 1, 0.36, 1] as const;
 
 /** Conteneur simple (l'ancienne apparition « fondu + glissement au scroll » est supprimée : marqueur de mouvement générique). */
 export function Reveal({ children, className, style, as = "div" }: { children: ReactNode; delay?: number; className?: string; style?: React.CSSProperties; as?: "div" | "section" | "li" }) {
@@ -44,33 +40,17 @@ export function Card({ kicker, title, desc, actions, children, id, className, de
   );
 }
 
-/* ---------- Metric (compteur animé) ---------- */
+/* ---------- Metric ---------- */
+/** Montant fixe, affiché tel quel dès le HTML pré-rendu (plus de compteur qui part de 0 : pas de saut au chargement). */
 export function CountUp({ value, decimals = 0 }: { value: number; decimals?: number }) {
-  const ref = useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref, { once: true });
-  const reduce = useReducedMotion();
-  const mv = useMotionValue(reduce ? value : 0);
-  const txt = useTransform(mv, (v) => frNum(v, decimals));
-  useEffect(() => {
-    if (!inView) return;
-    if (reduce) { mv.set(value); return; }
-    const c = animate(mv, value, { duration: 1.1, ease: EASE_OUT });
-    return () => c.stop();
-  }, [inView, value, reduce, mv]);
-  return <motion.span ref={ref} className="tnum">{txt}</motion.span>;
+  return <span className="tnum">{frNum(value, decimals)}</span>;
 }
 
 type MetricProps = { label: string; value?: number | null; unit?: string; decimals?: number; hint?: ReactNode; color?: string; delay?: number; display?: ReactNode; flow?: boolean };
 /** Ligne de ticket : libellé ……… montant (pointillés de conduite), précision en dessous. */
-export function Metric({ label, value, unit, decimals = 0, hint, delay = 0, display, flow }: MetricProps) {
-  const reduce = useReducedMotion();
+export function Metric({ label, value, unit, decimals = 0, hint, display, flow }: MetricProps) {
   return (
-    <motion.div
-      className="ui-metric"
-      initial={reduce ? false : { opacity: 0 }}
-      animate={{ opacity: 1 }}
-      transition={{ duration: 0.25, delay: reduce ? 0 : 0.15 + delay }}
-    >
+    <div className="ui-metric">
       <div className="ui-metric__row">
         <span className="ui-metric__label">{label}</span>
         <span className="ui-metric__dots" aria-hidden="true" />
@@ -80,7 +60,7 @@ export function Metric({ label, value, unit, decimals = 0, hint, delay = 0, disp
         </span>
       </div>
       {hint && <div className="ui-metric__hint">{hint}</div>}
-    </motion.div>
+    </div>
   );
 }
 /** Montant qui roule chiffre par chiffre quand il change (NumberFlow, coupé sous prefers-reduced-motion). */
@@ -103,43 +83,26 @@ export function MetricPrimary({ label, value, decimals = 0, unit, hint, children
   );
 }
 
-/** Annotation tracée à la main (Rough Notation), en rouge tampon. Une seule par page. Statique sous prefers-reduced-motion. */
-export function Annote({ children, type = 'underline' }: { children: ReactNode; type?: 'underline' | 'circle' | 'box' }) {
-  const ref = useRef<HTMLSpanElement>(null);
-  const reduce = useReducedMotion();
-  const [theme, setTheme] = useState(() => document.documentElement.getAttribute('data-theme') || 'light');
-  useEffect(() => {
-    const mo = new MutationObserver(() => setTheme(document.documentElement.getAttribute('data-theme') || 'light'));
-    mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
-    return () => mo.disconnect();
-  }, []);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const color = getComputedStyle(document.documentElement).getPropertyValue('--c-accent').trim() || 'currentColor';
-    const a = annotate(el, { type, color, strokeWidth: 2, padding: type === 'underline' ? 1 : 4, iterations: 1, multiline: true, animate: !reduce, animationDuration: 650 });
-    const t = window.setTimeout(() => a.show(), reduce ? 0 : 700);
-    return () => { window.clearTimeout(t); a.remove(); };
-  }, [reduce, type, theme, children]);
-  return <span ref={ref} className="ui-annote">{children}</span>;
+/**
+ * Souligné « à la main », en rouge tampon. Une seule par page. Dessiné en CSS (image SVG en fond du texte) :
+ * présent dès le HTML pré-rendu, ancré au texte, suit le retour à la ligne et le zoom. Tracé animé coupé
+ * sous prefers-reduced-motion. Voir .ui-annote dans components.css.
+ */
+export function Annote({ children }: { children: ReactNode }) {
+  return <span className="ui-annote">{children}</span>;
 }
 
 /** Le ticket : en-tête centré, lignes, bord inférieur dentelé (découpe du ticket). */
 export function Metrics({ children, title = 'Ticket', sub }: { children: ReactNode; title?: string; sub?: string }) {
-  const reduce = useReducedMotion();
+  // Le ticket « sort de la caisse » à l'ouverture : animation CSS (.ui-ticket), coupée sous prefers-reduced-motion.
   return (
-    <motion.div
-      className="ui-ticket"
-      initial={reduce ? false : { clipPath: 'inset(0 0 100% 0)' }}
-      animate={{ clipPath: 'inset(0 0 -12px 0)' }}
-      transition={{ duration: 0.7, ease: [0.3, 0.7, 0.2, 1] }}
-    >
+    <div className="ui-ticket">
       <div className="ui-ticket__head">
         <div className="ui-ticket__title">{title}</div>
         {sub && <div className="ui-ticket__sub">{sub}</div>}
       </div>
       <div className="ui-metrics">{children}</div>
-    </motion.div>
+    </div>
   );
 }
 
@@ -179,8 +142,6 @@ type TabItem<T extends string> = { value: T; label: string; short?: string; icon
  * à placer dans une `<nav>`. Sans `hrefOf`, ce sont des boutons `aria-pressed` dans un `role="group"`.
  */
 export function Tabs<T extends string>({ items, value, onChange, label, variant, dataAttr, hrefOf }: { items: TabItem<T>[]; value: T; onChange?: (v: T) => void; label: string; variant?: 'brand'; role?: 'group'; dataAttr?: string; hrefOf?: (v: T) => string }) {
-  const id = useId();
-  const reduce = useReducedMotion();
   return (
     <div className={cx('ui-tabs', variant === 'brand' && 'ui-tabs--brand')} role={hrefOf ? undefined : 'group'} aria-label={hrefOf ? undefined : label}>
       {items.map((it) => {
@@ -188,7 +149,7 @@ export function Tabs<T extends string>({ items, value, onChange, label, variant,
         const extra = dataAttr ? { [dataAttr]: it.value } : {};
         const inner = (
           <>
-            {on && <motion.span layoutId={`pill-${id}`} className="ui-tab__pill" transition={reduce ? { duration: 0 } : { type: 'spring', stiffness: 420, damping: 34 }} />}
+            {on && <span className="ui-tab__pill" />}
             <span className="ui-tab__label">{it.icon}{it.short ? <><span className="ui-tab__long">{it.label}</span><span className="ui-tab__short" aria-hidden="true">{it.short}</span></> : it.label}</span>
           </>
         );
@@ -266,24 +227,19 @@ export function Callout({ tone = 'info', children }: { tone?: 'info' | 'warn'; c
 /* ---------- Sheet (panneau bas, mobile) ---------- */
 /** Panneau fixé en bas de l'écran : explication d'un élément touché sans quitter le graphe des yeux. */
 export function Sheet({ open, onClose, children, label }: { open: boolean; onClose: () => void; children: ReactNode; label: string }) {
-  const reduce = useReducedMotion();
-  return (
-    <AnimatePresence>
-      {open && (
-        <motion.div
+  // Entrée par le bas en CSS (.ui-sheet), coupée sous prefers-reduced-motion. Rendu dans <body> (portail) :
+  // toujours fixé à l'écran, quel que soit le conteneur.
+  if (!open) return null;
+  return createPortal(
+        <div
           className="ui-sheet"
           role="dialog"
           aria-label={label}
-          initial={reduce ? false : { y: '110%' }}
-          animate={{ y: 0 }}
-          exit={reduce ? { opacity: 0 } : { y: '110%' }}
-          transition={{ type: 'spring', stiffness: 380, damping: 36 }}
         >
           <button type="button" className="ui-sheet__close" onClick={onClose} aria-label="Fermer l’explication"><X aria-hidden /></button>
           {children}
-        </motion.div>
-      )}
-    </AnimatePresence>
+        </div>,
+    document.body,
   );
 }
 

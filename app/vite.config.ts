@@ -34,11 +34,10 @@ export default defineConfig({
   build: {
     rolldownOptions: {
       output: {
-        // Découpe : React et motion dans des fichiers séparés, mieux mis en cache. Recharts n'a pas de groupe :
+        // Découpe : React dans un fichier séparé, mieux mis en cache. Recharts n'a pas de groupe :
         // il reste dans le fichier des vues à graphique, chargé à la demande (src/vues.tsx), pas sur chaque page.
         codeSplitting: {
           groups: [
-            { name: 'motion', test: /node_modules[\\/](motion|framer-motion|motion-dom|motion-utils)/ },
             { name: 'react', test: /node_modules[\\/](react|react-dom|scheduler)[\\/]/ },
           ],
         },

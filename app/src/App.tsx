@@ -1,5 +1,4 @@
 import { Suspense, useEffect, useRef, useState } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { DetailedView, MarchesView, PrixUnitairesView, SimpleView } from './vues';
 import { Hero } from './components/Hero';
 import { MonArgentView } from './components/MonArgent';
@@ -10,7 +9,7 @@ import { BrandMark } from './components/Brand';
 import { useAide } from './hooks/useAide';
 import { useMarches } from './hooks/useMarches';
 import { usePrixUnitaires } from './hooks/usePrixUnitaires';
-import { EASE_OUT, Tabs } from './ui';
+import { Tabs } from './ui';
 import type { Mode, Sujet } from './lib/types';
 import { useThemeMode } from './ui/theme-mode';
 import { ThemeToggle } from './ui/ThemeToggle';
@@ -142,6 +141,14 @@ function useRoute() {
   return { route: findRoute(path), mainRef };
 }
 
+/** true dès que la clé a changé au moins une fois depuis le premier affichage (navigation interne). */
+function useNavigue(cle: string): boolean {
+  const [premiere] = useState(cle);
+  const [navigue, setNavigue] = useState(false);
+  if (!navigue && cle !== premiere) setNavigue(true);
+  return navigue;
+}
+
 export default function App() {
   const { route, mainRef } = useRoute();
   useHead(route);
@@ -159,11 +166,9 @@ export default function App() {
   const headerRef = useRef<HTMLElement>(null);
   useHeaderHeight(headerRef);
   const { mode: themeMode, toggle: toggleTheme } = useThemeMode();
-  const reduce = useReducedMotion();
-
-  const swap = reduce
-    ? {}
-    : { initial: { opacity: 0, y: 10 }, animate: { opacity: 1, y: 0 }, exit: { opacity: 0, y: -6 }, transition: { duration: 0.22, ease: EASE_OUT } };
+  // Changement de vue (navigation dans l'application) : fondu CSS court (.ui-swap). Pas au premier affichage,
+  // qui a sa propre ouverture en cascade (voir « Ouverture de page » dans components.css).
+  const navigue = useNavigue(`${sujet}-${mode}`);
 
   return (
     <>
@@ -210,16 +215,14 @@ export default function App() {
               {sujet === 'marches' && errM && <p className="ui-card ui-error">Impossible de charger offre-unique.json ({errM}).</p>}
               {sujet === 'argent' && errS && <p className="ui-card ui-error">Impossible de charger simulateur.json ({errS}).</p>}
               {sujet === 'prix' && errP && <p className="ui-card ui-error">Impossible de charger prix-unitaires.json ({errP}).</p>}
-              <AnimatePresence mode="wait" initial={false}>
-                <motion.div key={`${sujet}-${mode}`} {...swap}>
+              <div key={`${sujet}-${mode}`} className={navigue ? 'ui-swap' : undefined}>
                   <Suspense fallback={<div className="ui-skeleton" style={{ height: 420 }} aria-label="Chargement de la vue" />}>
                   {sujet === 'argent' && sim && <MonArgentView sim={sim} argent={argent} mode={mode} />}
                   {sujet === 'prix' && prix && <PrixUnitairesView data={prix} mode={mode} />}
                   {sujet === 'marches' && marches && <MarchesView data={marches} mode={mode} />}
                   {sujet === 'aide' && data && (mode === 'simple' ? <SimpleView data={data} /> : <DetailedView data={data} />)}
                   </Suspense>
-                </motion.div>
-              </AnimatePresence>
+              </div>
             </div>
           </>
         ) : (
