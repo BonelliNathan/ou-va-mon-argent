@@ -322,6 +322,90 @@
    }
   ]
  },
+ "depense_publique": {
+  "annee": 2025,
+  "titre": "Dépenses des administrations publiques en 2025, consolidées, par sous-secteur et par fonction (COFOG)",
+  "source": "Insee, comptes nationaux annuels 2025 (base 2020), tableau 3.307",
+  "source_url": "https://www.insee.fr/fr/statistiques/8988847?sommaire=8988934",
+  "fichier_url": "https://www.insee.fr/fr/statistiques/fichier/8988847/T_3307_fr.xlsx",
+  "unite": "milliards d’euros",
+  "total_md": 1714.112,
+  "secteurs": [
+   {
+    "code": "S13111",
+    "nom": "État",
+    "md": 479.44
+   },
+   {
+    "code": "S13112",
+    "nom": "Organismes liés à l’État (opérateurs)",
+    "md": 124.035
+   },
+   {
+    "code": "S1313",
+    "nom": "Collectivités locales",
+    "md": 327.853
+   },
+   {
+    "code": "S1314",
+    "nom": "Sécurité sociale",
+    "md": 782.784
+   }
+  ],
+  "fonctions": [
+   {
+    "code": "GF01",
+    "nom": "Services généraux des administrations publiques",
+    "md": 187.978
+   },
+   {
+    "code": "GF02",
+    "nom": "Défense",
+    "md": 56.659
+   },
+   {
+    "code": "GF03",
+    "nom": "Ordre et sécurité publics",
+    "md": 53.124
+   },
+   {
+    "code": "GF04",
+    "nom": "Affaires économiques",
+    "md": 168.806
+   },
+   {
+    "code": "GF05",
+    "nom": "Protection de l'environnement",
+    "md": 29.409
+   },
+   {
+    "code": "GF06",
+    "nom": "Logements et équipements collectifs",
+    "md": 42.368
+   },
+   {
+    "code": "GF07",
+    "nom": "Santé",
+    "md": 267.609
+   },
+   {
+    "code": "GF08",
+    "nom": "Loisirs, culture et culte",
+    "md": 43.577
+   },
+   {
+    "code": "GF09",
+    "nom": "Enseignement",
+    "md": 149.583
+   },
+   {
+    "code": "GF10",
+    "nom": "Protection sociale",
+    "md": 714.999
+   }
+  ],
+  "dette_md": 65.076
+ },
  "change": {
   "usd_pour_1_eur": {
    "2020": 1.1421961089494,

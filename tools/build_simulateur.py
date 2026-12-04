@@ -113,6 +113,24 @@ def main():
             d['depense'] += float(r['Depenses_constatees'].replace(',', '.') or 0)
     exe_m = sorted(({'nom': d['nom'], 'vote': round(d['vote']), 'depense': round(d['depense'])} for d in exe.values()), key=lambda m: -m['depense'])
 
+    # Insee, comptes nationaux 2025, tableau 3.307 : dépenses publiques consolidées par sous-secteur et par fonction (COFOG)
+    import openpyxl
+    ws = openpyxl.load_workbook(RAW / 'T_3307_fr.xlsx', read_only=True, data_only=True)['T_3307']
+    lignes = list(ws.iter_rows(values_only=True))
+    entete = [str(c) for c in lignes[3]]
+    annee = max(c for c in entete if c.isdigit())
+    col = entete.index(annee)
+    val = {(r[0], r[2]): float(r[col] or 0) for r in lignes[5:] if r[0] and r[2]}
+    fonctions = [{'code': r[2], 'nom': r[3].split(' - ', 1)[1].strip(), 'md': val[('S13', r[2])]}
+                 for r in lignes[5:] if r[0] == 'S13' and r[2] and len(r[2]) == 4]
+    total = val[('S13', '_Z')]
+    secteurs = [{'code': c, 'nom': n, 'md': val[(c, '_Z')]} for c, n in [
+        ('S13111', 'État'), ('S13112', 'Organismes liés à l’État (opérateurs)'),
+        ('S1313', 'Collectivités locales'), ('S1314', 'Sécurité sociale')]]
+    assert abs(sum(x['md'] for x in secteurs) - total) < 0.01, 'sous-secteurs ≠ total'
+    assert abs(sum(x['md'] for x in fonctions) - total) < 0.01, 'fonctions ≠ total'
+    dette = val[('S13', 'GF0107')]
+
     data = {
         'meta': {
             'extrait_le': '2026-12-04',
@@ -139,6 +157,18 @@ def main():
             'fichier_url': 'https://data.economie.gouv.fr/api/v2/catalog/datasets/projet-de-loi-relatif-aux-resultats-de-la-gestion-et-portant-approbation-des-comptes-de-lannee-plrg-2025/attachments/annexe1_etat_cp_2025csv',
             'unite': 'euros',
             'missions': exe_m,
+        },
+        'depense_publique': {
+            'annee': int(annee),
+            'titre': f'Dépenses des administrations publiques en {annee}, consolidées, par sous-secteur et par fonction (COFOG)',
+            'source': 'Insee, comptes nationaux annuels 2025 (base 2020), tableau 3.307',
+            'source_url': 'https://www.insee.fr/fr/statistiques/8988847?sommaire=8988934',
+            'fichier_url': 'https://www.insee.fr/fr/statistiques/fichier/8988847/T_3307_fr.xlsx',
+            'unite': 'milliards d’euros',
+            'total_md': total,
+            'secteurs': secteurs,
+            'fonctions': fonctions,
+            'dette_md': dette,
         },
         'change': {
             'usd_pour_1_eur': fx, 'serie': 'EXR.A.USD.EUR.SP00.A (moyenne annuelle)',
