@@ -5,59 +5,57 @@
    ===================================================================== */
 :root {
   /* ---- Couleurs : base ---- */
-  --c-paper: #f6f4ee;          /* fond de page, papier chaud */
-  --c-paper-2: #efece3;        /* bandes, zébrage */
-  --c-surface: #ffffff;        /* cartes */
-  --c-surface-2: #fbfaf6;      /* encarts dans une carte */
-  --c-ink: #14182b;            /* texte principal (contraste 16:1 sur paper) */
-  --c-ink-2: #3c4258;          /* texte secondaire (9:1) */
-  --c-muted: #5d6378;          /* légendes, métadonnées (5.6:1 — AA) */
-  --c-line: #e2ded2;           /* bordures */
-  --c-on-solid: #ffffff;       /* texte sur fond plein encre/bleu (onglet actif, bouton primaire, tooltip) */
-  --c-solid: #14182b;          /* fond plein inversé (tooltip, panneau mobile) */
-  --c-tab-active: #14182b;     /* pastille de l'onglet de sujet actif */
-  --c-on-tab-active: #ffffff;
-  --c-knob: #ffffff;           /* pastille de l'interrupteur */
+  --c-paper: #f3f2ee;          /* fond de page : papier de ticket, gris neutre (pas crème) */
+  --c-paper-2: #e9e7e1;        /* bandes, zébrage */
+  --c-surface: #fbfaf8;        /* tickets, tableaux */
+  --c-surface-2: #f6f5f1;      /* encarts */
+  --c-ink: #1a1a17;            /* encre (15.6:1 sur paper) */
+  --c-ink-2: #45453f;          /* texte secondaire (8.6:1) */
+  --c-muted: #5c5c55;          /* légendes, métadonnées (6:1 — AA) */
+  --c-line: #d6d4cc;           /* filets fins */
+  --c-rule: #1a1a17;           /* filets forts (registre, en-tête de ticket) */
+  --c-on-solid: #f3f2ee;       /* texte sur fond plein encre (tooltip, panneau mobile) */
+  --c-solid: #1a1a17;          /* fond plein inversé (tooltip, panneau mobile) */
+  --c-tab-active: #1a1a17;
+  --c-on-tab-active: #f3f2ee;
+  --c-knob: #fbfaf8;           /* pastille de l'interrupteur */
   --c-on-brand: #ffffff;       /* texte sur pastille bleue (Simple/Détaillé actif) */
-  --c-on-solid-2: rgba(255, 255, 255, 0.82);
-  --c-on-solid-3: rgba(255, 255, 255, 0.62);
-  --c-line-strong: #cbc6b6;
+  --c-on-solid-2: rgba(243, 242, 238, 0.82);
+  --c-on-solid-3: rgba(243, 242, 238, 0.64);
+  --c-line-strong: #b9b7ae;    /* pointillés de conduite */
 
   /* ---- Couleurs : marque ---- */
-  --c-brand: #2b3fd6;          /* bleu « Marianne » saturé : liens, actif, focus */
-  --c-brand-ink: #1d2ba3;      /* bleu foncé, texte sur fond clair (8:1) */
-  --c-brand-soft: #e8ebfd;     /* fond d'état actif */
-  --c-accent: #e2552d;         /* corail : alerte, ligne de référence, « au-dessus de la moyenne » */
-  --c-accent-ink: #a8361a;     /* corail lisible en texte (5.3:1) */
-  --c-accent-soft: #fde9e1;
+  --c-brand: #1e3f8f;          /* bleu d'encre (pas le bleu-France #000091) : liens, actif, série principale */
+  --c-brand-ink: #1a3578;      /* bleu foncé, texte sur fond clair (9:1) */
+  --c-brand-soft: #e3e7f3;     /* fond d'état actif */
+  --c-accent: #b8321e;         /* rouge tampon : mise en évidence, au-dessus d'un seuil, hors périmètre */
+  --c-accent-ink: #9c2a18;     /* rouge lisible en texte (6.8:1) */
+  --c-accent-soft: #f6e3de;
 
   /* ---- Couleurs : sémantique ---- */
-  --c-ok: #1d7a52;      --c-ok-soft: #e1f2e9;
-  --c-warn: #8f5a00;    --c-warn-soft: #fbf0d9;
-  --c-danger: #b42318;  --c-danger-soft: #fde8e6;
-  --c-info: #1d2ba3;    --c-info-soft: #e8ebfd;
+  --c-ok: #1f6b4a;      --c-ok-soft: #e0efe7;
+  --c-warn: #8a5a00;    --c-warn-soft: #f7edd6;
+  --c-danger: #9c2a18;  --c-danger-soft: #f6e3de;
+  --c-info: #1a3578;    --c-info-soft: #e3e7f3;
 
   /* ---- Couleurs : graphiques (ordre = priorité d'usage) ---- */
-  --chart-1: #2b3fd6;   /* série principale */
-  --chart-2: #e2552d;   /* mise en évidence / référence */
-  --chart-3: #1f9e89;
-  --chart-4: #f2a541;
-  --chart-5: #7b5cd6;
-  --chart-6: #3e8ed0;
-  --chart-7: #c2457a;
+  --chart-1: #1e3f8f;   /* série principale */
+  --chart-2: #b8321e;   /* mise en évidence / référence */
+  --chart-3: #2f7d6d;
+  --chart-4: #c98a1b;
+  --chart-5: #5b5f97;
+  --chart-6: #4f7fa8;
+  --chart-7: #9a4f6e;
   --chart-8: #6b7a3c;
   --chart-muted: #b9bfd3;      /* séries de contexte (régions, « autres ») */
-  --chart-grid: #e7e3d8;
-  --chart-axis: #5d6378;
+  --chart-grid: #dedcd4;
+  --chart-axis: #5c5c55;
 
-  /* ---- Fond décoratif du hero ---- */
-  --c-hero-a: #2b3fd6;
-  --c-hero-b: #e2552d;
 
   /* ---- Typographie ---- */
-  --font-display: 'Fraunces Variable', 'Iowan Old Style', Georgia, serif;
-  --font-body: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  --font-display: 'Archivo Narrow', 'Arial Narrow', 'Roboto Condensed', sans-serif; /* titres, chiffres clés : grotesque condensée */
+  --font-body: 'Atkinson Hyperlegible Next Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; /* texte courant, interface */
+  --font-mono: 'Courier Prime', 'Courier New', ui-monospace, monospace;  /* lignes de ticket, chiffres de tableau */
   /* échelle fluide (360 → 1440 px) */
   --fs-xs: 0.75rem;                                  /* 12 */
   --fs-sm: 0.875rem;                                 /* 14 */
@@ -81,10 +79,10 @@
   --container: 1180px;
 
   /* ---- Rayons ---- */
-  --r-sm: 6px; --r-md: 10px; --r-lg: 16px; --r-xl: 24px; --r-pill: 999px;
+  --r-sm: 0px; --r-md: 2px; --r-lg: 2px; --r-xl: 4px; --r-pill: 2px;   /* angles francs : ni pilule ni « tout arrondi » */
 
   /* ---- Ombres (teintées encre, jamais noir pur) ---- */
-  --sh-1: 0 1px 2px rgba(20, 24, 43, 0.06), 0 1px 1px rgba(20, 24, 43, 0.04);
+  --sh-1: none;                /* pas d'ombre douce sous les cartes : les filets font le travail */
   --sh-2: 0 4px 14px -4px rgba(20, 24, 43, 0.12), 0 2px 4px rgba(20, 24, 43, 0.05);
   --sh-3: 0 18px 40px -12px rgba(20, 24, 43, 0.22), 0 4px 10px rgba(20, 24, 43, 0.06);
   --sh-focus: 0 0 0 3px var(--c-surface), 0 0 0 5px var(--c-brand);
@@ -130,40 +128,42 @@
    ===================================================================== */
 :root[data-theme='dark'] {
   color-scheme: dark;
-  --c-paper: #0f1220;
-  --c-paper-2: #151929;
-  --c-surface: #171b2c;
-  --c-surface-2: #1c2136;
-  --c-ink: #f1efe8;
-  --c-ink-2: #c9ccda;
-  --c-muted: #9aa0b8;
-  --c-line: #2a3047;
-  --c-on-solid: #f1efe8;
-  --c-solid: #2a3150;
-  --c-tab-active: #e6e4dc;
-  --c-knob: #f1efe8;
-  --c-on-brand: #0f1220;
-  --c-on-tab-active: #0f1220;
-  --c-on-solid-2: rgba(15, 18, 32, 0.82);
-  --c-on-solid-3: rgba(15, 18, 32, 0.62);
-  --c-line-strong: #3a415c;
-  --c-brand: #7c8cff;
-  --c-brand-ink: #aab4ff;
-  --c-brand-soft: #232a52;
-  --c-accent: #ff7a55;
-  --c-accent-ink: #ff9a7d;
-  --c-accent-soft: #3d231d;
-  --c-ok: #5fd39b;      --c-ok-soft: #163528;
+  /* « Papier carbone » : charbon neutre, encre claire ; mêmes rôles (bleu = principal, rouge tampon = mise en évidence). */
+  --c-paper: #161614;
+  --c-paper-2: #1d1d1a;
+  --c-surface: #1c1c19;
+  --c-surface-2: #222220;
+  --c-ink: #ecebe6;
+  --c-ink-2: #c9c7bf;
+  --c-muted: #a3a199;
+  --c-line: #34342f;
+  --c-rule: #ecebe6;
+  --c-on-solid: #161614;
+  --c-solid: #ecebe6;
+  --c-tab-active: #ecebe6;
+  --c-knob: #161614;
+  --c-on-brand: #0f1626;
+  --c-on-tab-active: #161614;
+  --c-on-solid-2: rgba(22, 22, 20, 0.82);
+  --c-on-solid-3: rgba(22, 22, 20, 0.62);
+  --c-line-strong: #4a4a44;
+  --c-brand: #8fb0ff;
+  --c-brand-ink: #a9c1ff;
+  --c-brand-soft: #1f2a47;
+  --c-accent: #ff8a70;
+  --c-accent-ink: #ffa38e;
+  --c-accent-soft: #3d221c;
+  --c-ok: #7fd1a8;      --c-ok-soft: #16301f;
   --c-warn: #f0b454;    --c-warn-soft: #3a2d14;
-  --c-danger: #ff8a80;  --c-danger-soft: #3d1c1a;
-  --c-info: #aab4ff;    --c-info-soft: #232a52;
-  --chart-1: #7c8cff; --chart-2: #ff7a55; --chart-3: #3fc7ae; --chart-4: #f5b85a;
-  --chart-5: #a48bf0; --chart-6: #62aee6; --chart-7: #e06a9b; --chart-8: #9fb063;
-  --chart-muted: #4a5275;
-  --chart-grid: #262c42;
-  --chart-axis: #9aa0b8;
-  --sh-1: 0 1px 2px rgba(0, 0, 0, 0.4);
-  --sh-2: 0 4px 14px -4px rgba(0, 0, 0, 0.55);
-  --sh-3: 0 18px 40px -12px rgba(0, 0, 0, 0.7);
-  --sh-focus: 0 0 0 3px var(--c-surface), 0 0 0 5px var(--c-brand);
+  --c-danger: #ff9a86;  --c-danger-soft: #3d1c1a;
+  --c-info: #a9c1ff;    --c-info-soft: #1f2a47;
+  --chart-1: #8fb0ff; --chart-2: #ff8a70; --chart-3: #5fc2ad; --chart-4: #f0b454;
+  --chart-5: #a6a9e0; --chart-6: #86b3d6; --chart-7: #d98aa8; --chart-8: #a9b878;
+  --chart-muted: #4d4d47;
+  --chart-grid: #2c2c28;
+  --chart-axis: #a3a199;
+  --sh-1: none;
+  --sh-2: 0 2px 0 rgba(0, 0, 0, 0.4);
+  --sh-3: 0 12px 28px -10px rgba(0, 0, 0, 0.7);
+  --sh-focus: 0 0 0 3px var(--c-paper), 0 0 0 5px var(--c-brand);
 }
