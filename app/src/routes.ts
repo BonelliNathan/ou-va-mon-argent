@@ -1,5 +1,5 @@
 // Table des pages : chemin, vue, titre, description, indexation. Fichier sans import (lu aussi par scripts/prerender.mjs).
-export type Page = 'aide' | 'marches' | 'prix' | 'argent' | 'methode' | 'questions' | 'donnees' | 'accessibilite' | 'facile' | 'introuvable';
+export type Page = 'accueil' | 'aide' | 'marches' | 'prix' | 'argent' | 'methode' | 'questions' | 'donnees' | 'accessibilite' | 'facile' | 'introuvable';
 export type RouteDef = {
   path: string;
   page: Page;
@@ -15,10 +15,10 @@ export type RouteDef = {
 const SITE = 'Où va mon argent';
 
 export const ROUTES: RouteDef[] = [
-  { path: '/', page: 'aide', mode: 'simple', data: ['aide-app.json', 'simulateur.json'],
-    title: `Aide publique au développement de la France : où va l’argent ? · ${SITE}`,
-    description: 'Combien la France verse d’aide publique au développement, à quels pays et par quels canaux, d’après l’OCDE (2024). Chiffres sourcés, en clair.' },
-  { path: '/aide/', page: 'aide', mode: 'simple', canonical: '/', data: ['aide-app.json', 'simulateur.json'],
+  { path: '/', page: 'accueil', mode: 'simple', data: ['simulateur.json'],
+    title: `Où va mon argent ? L’argent public français expliqué, chiffre par chiffre · ${SITE}`,
+    description: 'Combien dépensent l’État, la Sécurité sociale et les collectivités, où va ton impôt, l’aide à l’étranger, les marchés publics : des chiffres officiels, sourcés et expliqués simplement.' },
+  { path: '/aide/', page: 'aide', mode: 'simple', data: ['aide-app.json', 'simulateur.json'],
     title: `Aide publique au développement de la France : où va l’argent ? · ${SITE}`,
     description: 'Combien la France verse d’aide publique au développement, à quels pays et par quels canaux, d’après l’OCDE (2024). Chiffres sourcés, en clair.' },
   { path: '/aide/detaille/', page: 'aide', mode: 'detaille', data: ['aide-app.json', 'simulateur.json'],
@@ -67,7 +67,6 @@ export const NOT_FOUND: RouteDef = {
 /** Chemin de la vue d'un sujet dans un mode donné. */
 export function pathOf(page: Page, mode: 'simple' | 'detaille' = 'simple'): string {
   const slug: Partial<Record<Page, string>> = { aide: 'aide', marches: 'marches', prix: 'prix', argent: 'mon-argent' };
-  if (page === 'aide' && mode === 'simple') return '/';
   const s = slug[page];
   if (s) return mode === 'detaille' ? `/${s}/detaille/` : `/${s}/`;
   return ROUTES.find((r) => r.page === page)?.path ?? '/';

@@ -110,3 +110,14 @@ main:focus { outline: none; box-shadow: none; }
 .ui-hero .ui-metric { padding: var(--sp-2) 0; }
 .ui-hero .ui-metric--primary { padding: var(--sp-2) 0 var(--sp-3); }
 .ui-hero .ui-ticket__head { padding-bottom: var(--sp-2); }
+
+/* ---------- Page d'accueil ---------- */
+.ui-accueil__hero h1 { max-width: none; }
+.ui-accueil__cta { display: flex; flex-wrap: wrap; gap: var(--sp-3); margin-top: var(--sp-5); }
+.ui-accueil__chiffres, .ui-accueil__rubriques { list-style: none; padding: 0; margin: var(--sp-4) 0 0; }
+.ui-accueil__valeur { font-family: var(--font-display); font-size: clamp(2rem, 1.5rem + 2vw, 2.75rem); font-weight: 700; line-height: 1.1; color: var(--c-ink); }
+.ui-accueil__chiffres p + p { margin-top: var(--sp-2); color: var(--c-ink-2); }
+.ui-accueil__rubrique h3 { margin: 0; font-size: var(--fs-lg, 1.25rem); }
+.ui-accueil__rubrique h3 a { color: var(--c-ink); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.ui-accueil__rubrique p { margin-top: var(--sp-2); color: var(--c-ink-2); }
+#rubriques { scroll-margin-top: calc(var(--header-h, 4rem) + var(--sp-4)); }

@@ -41,41 +41,49 @@ async function setMode(page, m) {
   await page.waitForLoadState('networkidle');
 }
 
+const mesureOverflow = () => {
+  const vw = document.documentElement.clientWidth;
+  const doc = Math.max(document.documentElement.scrollWidth, document.body.scrollWidth);
+  const bad = [];
+  // éléments qui dépassent le viewport, sauf s'ils sont dans un conteneur à scroll horizontal volontaire
+  const inScroller = (el) => {
+    for (let p = el.parentElement; p; p = p.parentElement) {
+      const cs = getComputedStyle(p);
+      if ((cs.overflowX === 'auto' || cs.overflowX === 'scroll' || cs.overflowX === 'hidden' || cs.overflowX === 'clip') && p !== document.body && p !== document.documentElement) return true;
+    }
+    return false;
+};
+for (const el of document.querySelectorAll('body *')) {
+  const rc = el.getBoundingClientRect();
+  if (rc.width === 0 || rc.height === 0) continue;
+  if ((rc.right > vw + 1 || rc.left < -1) && !inScroller(el)) {
+    const cs = getComputedStyle(el);
+    if (cs.position === 'fixed' && cs.visibility === 'hidden') continue;
+    bad.push(`${el.tagName.toLowerCase()}${el.className && typeof el.className === 'string' ? '.' + el.className.split(' ').slice(0, 2).join('.') : ''} [${Math.round(rc.left)}→${Math.round(rc.right)}]`);
+  }
+}
+// textes tronqués non voulus : éléments avec scrollWidth > clientWidth et overflow visible
+return { vw, doc, overflow: doc > vw + 1, bad: bad.slice(0, 8), nbad: bad.length };
+};
+
 const browser = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox'] });
 const report = [];
 for (const w of WIDTHS) {
   const ctx = await browser.newContext({ viewport: { width: w, height: 900 }, deviceScaleFactor: 1, reducedMotion: 'reduce' });
   const page = await ctx.newPage();
   await page.goto(url, { waitUntil: 'networkidle' });
+  { // page d'accueil ( / ), mesurée avant de naviguer vers les sujets
+    await page.waitForTimeout(500);
+    const r = await page.evaluate(mesureOverflow);
+    report.push({ tag: `${w}-accueil`, ...r });
+    if (!noShots) await page.screenshot({ path: path.join(out, `${w}-accueil.png`), fullPage: true });
+  }
   for (const s of SUJETS) {
     for (const m of MODES) {
       await setSujet(page, s);
       await setMode(page, m);
       await page.waitForTimeout(500);
-      const r = await page.evaluate(() => {
-        const vw = document.documentElement.clientWidth;
-        const doc = Math.max(document.documentElement.scrollWidth, document.body.scrollWidth);
-        const bad = [];
-        // éléments qui dépassent le viewport, sauf s'ils sont dans un conteneur à scroll horizontal volontaire
-        const inScroller = (el) => {
-          for (let p = el.parentElement; p; p = p.parentElement) {
-            const cs = getComputedStyle(p);
-            if ((cs.overflowX === 'auto' || cs.overflowX === 'scroll' || cs.overflowX === 'hidden' || cs.overflowX === 'clip') && p !== document.body && p !== document.documentElement) return true;
-          }
-          return false;
-        };
-        for (const el of document.querySelectorAll('body *')) {
-          const rc = el.getBoundingClientRect();
-          if (rc.width === 0 || rc.height === 0) continue;
-          if ((rc.right > vw + 1 || rc.left < -1) && !inScroller(el)) {
-            const cs = getComputedStyle(el);
-            if (cs.position === 'fixed' && cs.visibility === 'hidden') continue;
-            bad.push(`${el.tagName.toLowerCase()}${el.className && typeof el.className === 'string' ? '.' + el.className.split(' ').slice(0, 2).join('.') : ''} [${Math.round(rc.left)}→${Math.round(rc.right)}]`);
-          }
-        }
-        // textes tronqués non voulus : éléments avec scrollWidth > clientWidth et overflow visible
-        return { vw, doc, overflow: doc > vw + 1, bad: bad.slice(0, 8), nbad: bad.length };
-      });
+      const r = await page.evaluate(mesureOverflow);
       const tag = `${w}-${s}-${m === 'Simple' ? 'simple' : 'detaille'}`;
       report.push({ tag, ...r });
       if (!noShots) {

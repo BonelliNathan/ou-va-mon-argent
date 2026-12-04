@@ -3,6 +3,7 @@ import { DetailedView, MarchesView, PrixUnitairesView, SimpleView } from './vues
 import { Hero } from './components/Hero';
 import { MonArgentView } from './components/MonArgent';
 import { ContentPage } from './components/ContentPage';
+import { Accueil } from './components/Accueil';
 import { useSimulateur } from './hooks/useSimulateur';
 import { useMonArgent } from './hooks/useMonArgent';
 import { BrandMark } from './components/Brand';
@@ -226,7 +227,7 @@ export default function App() {
             </div>
           </>
         ) : (
-          <ContentPage page={route.page} />
+          route.page === 'accueil' ? <Accueil sim={sim} /> : <ContentPage page={route.page} />
         )}
       </main>
 

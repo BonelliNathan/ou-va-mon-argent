@@ -20,7 +20,7 @@ Il n’existe pas de source officielle simple qui relie un revenu à la TVA pay�
 
 ## Combien la France donne-t-elle à l’étranger ?
 
-En 2024, la France a versé environ **15,1 milliards de dollars** d’aide publique au développement (versements nets, OCDE), soit environ **202 € par habitant**. Environ 8,4 milliards passent directement par des pays en développement et 6,7 milliards par des organisations multilatérales. Voir [l’aide à l’étranger](/) et [le détail par pays](/aide/detaille/).
+En 2024, la France a versé environ **15,1 milliards de dollars** d’aide publique au développement (versements nets, OCDE), soit environ **202 € par habitant**. Environ 8,4 milliards passent directement par des pays en développement et 6,7 milliards par des organisations multilatérales. Voir [l’aide à l’étranger](/aide/) et [le détail par pays](/aide/detaille/).
 
 ## L’aide au développement quitte-t-elle vraiment la France ?
 

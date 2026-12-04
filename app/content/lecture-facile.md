@@ -41,7 +41,7 @@ Cette aide s’appelle **l’aide au développement**.
 
 En 2024, cette aide fait environ **200 euros par habitant** en France.
 
-Voir la page [Aide à l’étranger](/).
+Voir la page [Aide à l’étranger](/aide/).
 
 ## Les achats de l’État et des villes
 
