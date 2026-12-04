@@ -42,8 +42,9 @@ function sommaire(html: string): string {
   if (items.length < 4) return html;
   out += '<p class="ui-toplink"><a href="#haut">Retour en haut</a></p>';
   const nav = `<nav class="ui-sommaire" aria-labelledby="sommaire-titre"><p class="ui-sommaire__titre" id="sommaire-titre">Sommaire</p><ol>${items.map((i) => `<li><a href="#${i.id}">${i.t.replace(/<[^>]+>/g, '').replace(/ ([?!:;»])/g, '\u00a0$1')}</a></li>`).join('')}</ol></nav>`;
-  // Après le titre et le paragraphe d'introduction.
-  return out.replace(/(<\/h1>\s*(?:<p>[\s\S]*?<\/p>\s*)?)/, `$1${nav}`);
+  // Après le titre et toute l'introduction (encadré, paragraphes) : juste avant la première section.
+  const i = out.indexOf('<h2 id=');
+  return i < 0 ? out : out.slice(0, i) + nav + out.slice(i);
 }
 
 /** Version mobile d'un tableau : une fiche par ligne, en liste de définitions (dl/dt/dd), lisible ligne à ligne. */

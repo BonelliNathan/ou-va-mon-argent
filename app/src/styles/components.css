@@ -450,3 +450,4 @@ main { padding-bottom: var(--sp-16); }
 .ui-toplink { margin-top: var(--sp-4); font-size: var(--fs-sm); }
 .ui-prose h2[tabindex='-1']:focus, .ui-prose h1[tabindex='-1']:focus { outline: none; }
 .ui-prose h2 { scroll-margin-top: 7rem; }
+.ui-prose .ui-fiches { padding-left: 0; }
