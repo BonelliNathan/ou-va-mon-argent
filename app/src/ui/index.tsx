@@ -1,7 +1,9 @@
 // Composants du design system « Où va mon argent ». Voir docs/DESIGN-SYSTEM.md.
 import { AnimatePresence, animate, motion, useInView, useMotionValue, useReducedMotion, useTransform } from 'motion/react';
-import { useEffect, useId, useRef, type ReactNode } from 'react';
+import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import { AlertTriangle, Info, SearchX, X } from 'lucide-react';
+import NumberFlow from '@number-flow/react';
+import { annotate } from 'rough-notation';
 import { frNum } from '../lib/format';
 
 const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(' ');
@@ -52,9 +54,9 @@ export function CountUp({ value, decimals = 0 }: { value: number; decimals?: num
   return <motion.span ref={ref} className="tnum">{txt}</motion.span>;
 }
 
-type MetricProps = { label: string; value: number | null | undefined; unit?: string; decimals?: number; hint?: ReactNode; color?: string; delay?: number };
+type MetricProps = { label: string; value?: number | null; unit?: string; decimals?: number; hint?: ReactNode; color?: string; delay?: number; display?: ReactNode; flow?: boolean };
 /** Ligne de ticket : libellé ……… montant (pointillés de conduite), précision en dessous. */
-export function Metric({ label, value, unit, decimals = 0, hint, delay = 0 }: MetricProps) {
+export function Metric({ label, value, unit, decimals = 0, hint, delay = 0, display, flow }: MetricProps) {
   const reduce = useReducedMotion();
   return (
     <motion.div
@@ -67,7 +69,7 @@ export function Metric({ label, value, unit, decimals = 0, hint, delay = 0 }: Me
         <span className="ui-metric__label">{label}</span>
         <span className="ui-metric__dots" aria-hidden="true" />
         <span className="ui-metric__value">
-          {value == null ? '—' : <CountUp value={value} decimals={decimals} />}
+          {display ?? (value == null ? '—' : flow ? <Num value={value} decimals={decimals} /> : <CountUp value={value} decimals={decimals} />)}
           {unit && <span className="ui-metric__unit">{unit}</span>}
         </span>
       </div>
@@ -75,6 +77,46 @@ export function Metric({ label, value, unit, decimals = 0, hint, delay = 0 }: Me
     </motion.div>
   );
 }
+/** Montant qui roule chiffre par chiffre quand il change (NumberFlow, coupé sous prefers-reduced-motion). */
+export function Num({ value, decimals = 0 }: { value: number; decimals?: number }) {
+  return <NumberFlow value={value} locales="fr-FR" format={{ minimumFractionDigits: decimals, maximumFractionDigits: decimals }} className="tnum" />;
+}
+
+/** Total du ticket : libellé au-dessus, gros montant en Archivo Narrow, précision dessous. Les autres lignes deviennent des « dont ». */
+export function MetricPrimary({ label, value, decimals = 0, unit, hint, children }: { label: string; value?: number | null; decimals?: number; unit?: string; hint?: ReactNode; children?: ReactNode }) {
+  return (
+    <div className="ui-metric ui-metric--primary">
+      <div className="ui-metric__label">{label}</div>
+      <div className="ui-metric__big">
+        {children ?? (value == null ? '—' : <Num value={value} decimals={decimals} />)}
+        {unit && <span className="ui-metric__unit">{unit}</span>}
+      </div>
+      {hint && <div className="ui-metric__hint">{hint}</div>}
+    </div>
+  );
+}
+
+/** Annotation tracée à la main (Rough Notation), en rouge tampon. Une seule par page. Statique sous prefers-reduced-motion. */
+export function Annote({ children, type = 'underline' }: { children: ReactNode; type?: 'underline' | 'circle' | 'box' }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const reduce = useReducedMotion();
+  const [theme, setTheme] = useState(() => document.documentElement.getAttribute('data-theme') || 'light');
+  useEffect(() => {
+    const mo = new MutationObserver(() => setTheme(document.documentElement.getAttribute('data-theme') || 'light'));
+    mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+    return () => mo.disconnect();
+  }, []);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const color = getComputedStyle(document.documentElement).getPropertyValue('--c-accent').trim() || 'currentColor';
+    const a = annotate(el, { type, color, strokeWidth: 2, padding: type === 'underline' ? 1 : 4, iterations: 1, multiline: true, animate: !reduce, animationDuration: 650 });
+    const t = window.setTimeout(() => a.show(), reduce ? 0 : 700);
+    return () => { window.clearTimeout(t); a.remove(); };
+  }, [reduce, type, theme, children]);
+  return <span ref={ref} className="ui-annote">{children}</span>;
+}
+
 /** Le ticket : en-tête centré, lignes, bord inférieur dentelé (découpe du ticket). */
 export function Metrics({ children, title = 'Ticket', sub }: { children: ReactNode; title?: string; sub?: string }) {
   const reduce = useReducedMotion();
@@ -107,7 +149,7 @@ export function ChartFrame({ height, children, label, legend }: { height: number
 }
 
 /* ---------- Tabs / segmented ---------- */
-type TabItem<T extends string> = { value: T; label: string; icon?: ReactNode };
+type TabItem<T extends string> = { value: T; label: string; short?: string; icon?: ReactNode };
 export function Tabs<T extends string>({ items, value, onChange, label, variant, role = 'tablist', dataAttr }: { items: TabItem<T>[]; value: T; onChange: (v: T) => void; label: string; variant?: 'brand'; role?: 'tablist' | 'group'; dataAttr?: string }) {
   const id = useId();
   const reduce = useReducedMotion();
@@ -120,7 +162,7 @@ export function Tabs<T extends string>({ items, value, onChange, label, variant,
         return (
           <button key={it.value} type="button" className="ui-tab" onClick={() => onChange(it.value)} {...a11y} {...extra}>
             {on && <motion.span layoutId={`pill-${id}`} className="ui-tab__pill" transition={reduce ? { duration: 0 } : { type: 'spring', stiffness: 420, damping: 34 }} />}
-            <span className="ui-tab__label">{it.icon}{it.label}</span>
+            <span className="ui-tab__label">{it.icon}{it.short ? <><span className="ui-tab__long">{it.label}</span><span className="ui-tab__short" aria-hidden="true">{it.short}</span></> : it.label}</span>
           </button>
         );
       })}

@@ -24,6 +24,11 @@
 .ui-tab[aria-selected='true'], .ui-tab[aria-pressed='true'] { color: var(--c-ink); }
 .ui-tab__pill { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--c-accent); z-index: 0; }
 .ui-tab__label { position: relative; z-index: 1; display: inline-flex; align-items: center; gap: var(--sp-2); }
+.ui-tab__short { display: none; }
+@media (max-width: 420px) {
+  .ui-tab__short { display: inline; }
+  .ui-tab__long { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
 .ui-tab svg { width: 16px; height: 16px; flex: none; }
 /* Sélecteur de mode : deux cases rectangulaires accolées, façon tampon */
 .ui-tabs--brand { gap: 0; border: 1.5px solid var(--c-rule); background: var(--c-surface); }
@@ -38,8 +43,46 @@
 .ui-hero__grid--solo { grid-template-columns: minmax(0, 1fr); }
 .ui-hero__text { min-width: 0; }
 .ui-hero__meta { font-size: var(--fs-sm); font-weight: var(--fw-semibold); color: var(--c-ink-2); }
-.ui-hero h1 { margin-top: var(--sp-5); max-width: 20ch; font-size: clamp(2.75rem, 1.6rem + 4.6vw, 5.5rem); line-height: 0.98; font-weight: 700; }
-.ui-hero__lead { margin-top: var(--sp-5); font-size: var(--fs-md); color: var(--c-ink-2); max-width: 58ch; }
+.ui-hero h1 { margin-top: var(--sp-4); max-width: 18ch; font-size: clamp(2.5rem, 1.6rem + 3vw, 4rem); line-height: 1; font-weight: 700; text-wrap: balance; }
+.ui-hero__lead { margin-top: var(--sp-4); font-size: var(--fs-md); color: var(--c-ink); max-width: 52ch; }
+.ui-hero__src { margin-top: var(--sp-4); font-size: var(--fs-xs); color: var(--c-muted); max-width: 70ch; line-height: var(--lh-snug); }
+.ui-hero__src a { color: var(--c-ink-2); }
+.ui-hero__copied { margin-left: var(--sp-2); color: var(--c-ok, var(--c-ink-2)); font-weight: var(--fw-semibold); }
+.ui-linkbtn { padding: 0; border: 0; background: none; font: inherit; color: var(--c-brand); text-decoration: underline; text-underline-offset: 2px; cursor: pointer; min-height: 24px; }
+.ui-linkbtn:hover { color: var(--c-ink); }
+.ui-linkbtn--ticket { font-family: var(--font-mono); font-size: 1.125rem; font-weight: 700; }
+.ui-annote { position: relative; white-space: nowrap; color: var(--c-ink); font-weight: var(--fw-semibold); }
+
+/* ---------- Simulateur (formulaire du hero « Mon argent ») ---------- */
+.ui-sim { margin-top: var(--sp-6); display: flex; flex-direction: column; gap: var(--sp-4); max-width: 560px; padding-top: var(--sp-5); border-top: 3px solid var(--c-rule); }
+.ui-sim .ui-tabs--brand { align-self: flex-start; max-width: 100%; }
+.ui-sim .ui-tabs--brand .ui-tab { text-transform: none; letter-spacing: 0; padding: 0 var(--sp-3); }
+.ui-sim__row { display: flex; flex-wrap: wrap; gap: var(--sp-4); }
+.ui-sim__hint { display: block; margin-top: var(--sp-1); font-size: var(--fs-sm); color: var(--c-ink-2); line-height: var(--lh-snug); }
+.ui-input--big { min-height: 56px; font-family: var(--font-mono); font-size: 1.5rem; font-weight: 700; }
+.ui-sim__privacy { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-4); font-size: var(--fs-sm); color: var(--c-ink-2); }
+.ui-sim__privacy > span:first-child { flex-basis: 100%; }
+.ui-check { display: inline-flex; align-items: center; gap: var(--sp-2); min-height: 32px; font-size: var(--fs-sm); color: var(--c-ink); cursor: pointer; }
+.ui-check input { width: 18px; height: 18px; accent-color: var(--c-brand); margin: 0; }
+
+/* ---------- Barres « mission par mission » ---------- */
+.ui-parts { list-style: none; margin: 0; padding: 0; }
+.ui-parts__row { display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr) 6.5rem 4rem; align-items: center; gap: var(--sp-3); padding: var(--sp-2) 0; border-bottom: 1px dashed var(--c-line); }
+.ui-parts__row:last-child { border-bottom: 0; }
+.ui-parts__name { font-size: var(--fs-sm); color: var(--c-ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ui-parts__bar { height: 12px; background: var(--c-surface-2); }
+.ui-parts__bar > span { display: block; height: 100%; background: var(--c-brand); transition: width var(--dur-3, 400ms) var(--ease-out); }
+.ui-parts__row:first-child .ui-parts__bar > span { background: var(--c-accent); }
+.ui-parts__val { text-align: right; font-family: var(--font-mono); font-weight: 700; }
+.ui-parts__pct { text-align: right; font-size: var(--fs-xs); color: var(--c-muted); }
+@media (max-width: 640px) {
+  .ui-parts__row { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: 'name val' 'bar pct'; row-gap: var(--sp-1); }
+  .ui-parts__name { grid-area: name; white-space: normal; }
+  .ui-parts__val { grid-area: val; }
+  .ui-parts__bar { grid-area: bar; }
+  .ui-parts__pct { grid-area: pct; }
+}
+@media (prefers-reduced-motion: reduce) { .ui-parts__bar > span { transition: none; } }
 .ui-hero__metrics { min-width: 0; padding-top: var(--sp-2); }
 .ui-hero--compact { padding-block: var(--sp-5) var(--sp-4); }
 .ui-hero--compact h1 { font-size: clamp(2rem, 1.4rem + 2.4vw, 3.25rem); max-width: none; margin-top: var(--sp-3); }
@@ -82,6 +125,13 @@
 .ui-metric__dots { flex: 1 1 1.5rem; min-width: 1.25rem; border-bottom: 2px dotted var(--c-line-strong); transform: translateY(-0.3em); }
 .ui-metric__value { font-family: var(--font-mono); font-size: 1.375rem; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--c-ink); }
 .ui-metric__unit { font-size: var(--fs-xs); font-weight: 400; color: var(--c-muted); margin-left: 0.35em; }
+.ui-metric--primary { padding: var(--sp-3) 0 var(--sp-4); border-bottom: 3px double var(--c-rule); }
+.ui-metric--primary .ui-metric__label { font-family: var(--font-body); font-size: var(--fs-sm); color: var(--c-ink-2); }
+.ui-metric__big { margin-top: var(--sp-1); font-family: var(--font-display); font-size: clamp(2.75rem, 2rem + 2.4vw, 3.5rem); font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; color: var(--c-ink); }
+.ui-metric__big .ui-metric__unit { font-family: var(--font-display); font-size: 0.5em; font-weight: 600; color: var(--c-ink-2); }
+.ui-metric__a { font-size: 0.5em; font-weight: 600; color: var(--c-ink-2); }
+.ui-metric--primary .ui-metric__hint { margin-top: var(--sp-2); font-size: var(--fs-sm); color: var(--c-ink-2); }
+.ui-metric__text { font-family: var(--font-mono); font-size: 1rem; font-weight: 700; }
 .ui-metric__hint { margin-top: 2px; font-family: var(--font-body); font-size: var(--fs-xs); color: var(--c-muted); line-height: var(--lh-snug); }
 
 /* ---------- Card ---------- */
