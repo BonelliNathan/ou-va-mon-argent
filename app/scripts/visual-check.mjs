@@ -21,7 +21,7 @@ const out = process.argv[3] || 'shots';
 const noShots = process.argv.includes('--no-shots');
 fs.mkdirSync(out, { recursive: true });
 const WIDTHS = [360, 390, 768, 1280, 1440];
-const SUJETS = ['aide', 'marches', 'prix'];
+const SUJETS = ['argent', 'aide', 'marches', 'prix'];
 const MODES = ['Simple', 'Détaillé'];
 
 async function setSujet(page, s) {
