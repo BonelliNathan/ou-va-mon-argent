@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { Globe2, Gavel, Armchair, LayoutGrid, TableProperties } from 'lucide-react';
 import { SimpleView } from './components/SimpleView';
@@ -23,15 +23,36 @@ const MODES: { value: Mode; label: string; icon: React.ReactNode }[] = [
   { value: 'detaille', label: 'Détaillé', icon: <TableProperties aria-hidden /> },
 ];
 
-function useScrolled() {
-  const [s, setS] = useState(false);
+/** Hauteur réelle de l'en-tête collant, exposée en --header-h (ancres, sommaire collant). */
+function useHeaderHeight(ref: React.RefObject<HTMLElement | null>) {
   useEffect(() => {
-    const on = () => setS(window.scrollY > 8);
+    const el = ref.current;
+    if (!el) return;
+    const ro = new ResizeObserver(() => document.documentElement.style.setProperty('--header-h', `${el.offsetHeight}px`));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [ref]);
+}
+
+/** État du défilement : `scrolled` (ombre de l'en-tête) et `down` (on descend loin : replier la nav mobile). */
+function useScrollState() {
+  const [st, setSt] = useState({ scrolled: false, down: false });
+  useEffect(() => {
+    let last = window.scrollY;
+    const on = () => {
+      const y = window.scrollY;
+      const down = y > 320 && y > last + 2 ? true : y < last - 2 || y <= 320 ? false : undefined;
+      last = y;
+      setSt((p) => {
+        const n = { scrolled: y > 8, down: down ?? p.down };
+        return n.scrolled === p.scrolled && n.down === p.down ? p : n;
+      });
+    };
     on();
     window.addEventListener('scroll', on, { passive: true });
     return () => window.removeEventListener('scroll', on);
   }, []);
-  return s;
+  return st;
 }
 
 export default function App() {
@@ -40,7 +61,9 @@ export default function App() {
   const { data: prix, error: errP } = usePrixUnitaires();
   const [mode, setMode] = useState<Mode>('simple');
   const [sujet, setSujet] = useState<Sujet>('aide');
-  const scrolled = useScrolled();
+  const { scrolled, down } = useScrollState();
+  const headerRef = useRef<HTMLElement>(null);
+  useHeaderHeight(headerRef);
   const reduce = useReducedMotion();
 
   const swap = reduce
@@ -50,7 +73,7 @@ export default function App() {
   return (
     <>
       <a className="sr-only" href="#contenu">Aller au contenu</a>
-      <header className="ui-header" data-scrolled={scrolled}>
+      <header ref={headerRef} className="ui-header" data-scrolled={scrolled} data-hide-nav={down}>
         <div className="ui-container ui-header__row">
           <a className="ui-brand" href="#" aria-label="Où va mon argent — accueil">
             <BrandMark />
@@ -59,20 +82,17 @@ export default function App() {
           <nav aria-label="Sujets" className="app-nav">
             <Tabs items={SUJETS} value={sujet} onChange={setSujet} label="Sujet" dataAttr="data-sujet" />
           </nav>
+          <div className="app-mode">
+            <Tabs items={MODES} value={mode} onChange={setMode} label="Mode d’affichage" role="group" variant="brand" dataAttr="data-mode-btn" />
+          </div>
         </div>
       </header>
 
       <main id="contenu" data-density={mode === 'detaille' ? 'compact' : 'comfortable'}>
-        <section className="ui-hero">
+        <section className={`ui-hero${mode === 'detaille' ? ' ui-hero--compact' : ''}`}>
           <div className="ui-hero__glow" aria-hidden="true" />
           <div className="ui-container">
             <Hero sujet={sujet} aide={data} marches={marches} prix={prix} />
-            <div className="ui-hero__controls">
-              <p className="ui-note">
-                {mode === 'simple' ? 'Mode simple : l’essentiel en un coup d’œil.' : 'Mode détaillé : toutes les lignes, sources et limites.'}
-              </p>
-              <Tabs items={MODES} value={mode} onChange={setMode} label="Mode d’affichage" role="group" variant="brand" dataAttr="data-mode-btn" />
-            </div>
           </div>
         </section>
 
