@@ -115,10 +115,11 @@ export type ChartTable = { caption: string; head: string[]; rows: (string | numb
 export function ChartFrame({ height, children, label, legend, table }: { height?: number; children: ReactNode; label: string; legend?: ReactNode; table?: ChartTable }) {
   return (
     <figure className="ui-chart" style={{ margin: 0 }}>
+      {/* Légende au-dessus du graphique (demande de Nathan). */}
+      {legend && <figcaption className="ui-chart__legend">{legend}</figcaption>}
       <div style={{ width: "100%", height }} role="group" aria-label={label}>
         {children}
       </div>
-      {legend && <figcaption className="ui-chart__legend">{legend}</figcaption>}
       {table && table.rows.length > 0 && (
         <details className="ui-disclosure ui-chart__data">
           <summary>Voir les données en tableau ({table.rows.length} ligne{table.rows.length > 1 ? 's' : ''})</summary>
