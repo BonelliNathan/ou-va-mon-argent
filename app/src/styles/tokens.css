@@ -13,6 +13,12 @@
   --c-ink-2: #3c4258;          /* texte secondaire (9:1) */
   --c-muted: #5d6378;          /* légendes, métadonnées (5.6:1 — AA) */
   --c-line: #e2ded2;           /* bordures */
+  --c-on-solid: #ffffff;       /* texte sur fond plein encre/bleu (onglet actif, bouton primaire, tooltip) */
+  --c-solid: #14182b;          /* fond plein inversé (tooltip, panneau mobile) */
+  --c-tab-active: #14182b;     /* pastille de l'onglet de sujet actif */
+  --c-on-tab-active: #ffffff;
+  --c-on-solid-2: rgba(255, 255, 255, 0.82);
+  --c-on-solid-3: rgba(255, 255, 255, 0.62);
   --c-line-strong: #cbc6b6;
 
   /* ---- Couleurs : marque ---- */
@@ -113,4 +119,47 @@
 
 @media (prefers-reduced-motion: reduce) {
   :root { --dur-1: 0ms; --dur-2: 0ms; --dur-3: 0ms; --dur-4: 0ms; }
+}
+
+/* =====================================================================
+   THÈME SOMBRE (préparé, opt-in : <html data-theme="dark">).
+   Non activé par défaut, pas de bascule dans l'interface, non vérifié en capture.
+   Les composants n'utilisent que ces variables : aucun autre changement requis.
+   ===================================================================== */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --c-paper: #0f1220;
+  --c-paper-2: #151929;
+  --c-surface: #171b2c;
+  --c-surface-2: #1c2136;
+  --c-ink: #f1efe8;
+  --c-ink-2: #c9ccda;
+  --c-muted: #9aa0b8;
+  --c-line: #2a3047;
+  --c-on-solid: #f1efe8;
+  --c-solid: #2a3150;
+  --c-tab-active: #e6e4dc;
+  --c-on-tab-active: #0f1220;
+  --c-on-solid-2: rgba(15, 18, 32, 0.82);
+  --c-on-solid-3: rgba(15, 18, 32, 0.62);
+  --c-line-strong: #3a415c;
+  --c-brand: #7c8cff;
+  --c-brand-ink: #aab4ff;
+  --c-brand-soft: #232a52;
+  --c-accent: #ff7a55;
+  --c-accent-ink: #ff9a7d;
+  --c-accent-soft: #3d231d;
+  --c-ok: #5fd39b;      --c-ok-soft: #163528;
+  --c-warn: #f0b454;    --c-warn-soft: #3a2d14;
+  --c-danger: #ff8a80;  --c-danger-soft: #3d1c1a;
+  --c-info: #aab4ff;    --c-info-soft: #232a52;
+  --chart-1: #7c8cff; --chart-2: #ff7a55; --chart-3: #3fc7ae; --chart-4: #f5b85a;
+  --chart-5: #a48bf0; --chart-6: #62aee6; --chart-7: #e06a9b; --chart-8: #9fb063;
+  --chart-muted: #4a5275;
+  --chart-grid: #262c42;
+  --chart-axis: #9aa0b8;
+  --sh-1: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --sh-2: 0 4px 14px -4px rgba(0, 0, 0, 0.55);
+  --sh-3: 0 18px 40px -12px rgba(0, 0, 0, 0.7);
+  --sh-focus: 0 0 0 3px var(--c-surface), 0 0 0 5px var(--c-brand);
 }

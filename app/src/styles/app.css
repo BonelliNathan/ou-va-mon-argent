@@ -1,6 +1,6 @@
 /* Mise en page propre à l'app (pas de nouvelle valeur : tokens uniquement). */
 .app-nav { max-width: 100%; min-width: 0; }
-.sr-only:focus { position: fixed; left: var(--sp-4); top: var(--sp-4); width: auto; height: auto; clip: auto; padding: var(--sp-2) var(--sp-4); background: var(--c-ink); color: #fff; z-index: 100; border-radius: var(--r-md); }
+.sr-only:focus { position: fixed; left: var(--sp-4); top: var(--sp-4); width: auto; height: auto; clip: auto; padding: var(--sp-2) var(--sp-4); background: var(--c-solid); color: var(--c-on-solid); z-index: 100; border-radius: var(--r-md); }
 @media (max-width: 760px) {
   .ui-header__row { gap: var(--sp-2); }
   .app-nav { flex: 1 1 100%; }
@@ -17,7 +17,6 @@
   .app-mode { order: 2; }
   .app-nav { order: 3; display: grid; grid-template-rows: 1fr; transition: grid-template-rows var(--dur-2) var(--ease-out), opacity var(--dur-2), margin var(--dur-2); }
   .app-nav > * { overflow: hidden; min-height: 0; }
-  .ui-header[data-hide-nav='true'] .app-nav { grid-template-rows: 0fr; opacity: 0; margin-top: calc(var(--sp-2) * -1); }
   .app-mode .ui-tab { min-height: 36px; padding: 0 var(--sp-3); }
 }
 @media (max-width: 420px) {
