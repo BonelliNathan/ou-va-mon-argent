@@ -139,3 +139,44 @@ le conteneur est passé en `role="group"`. Liste de cartes défilante rendue foc
 
 **Reste** : tableau pays / séries du Détaillé Aide sur mobile (défilement horizontal dans le conteneur, colonne clé déjà
 avancée) ; thème sombre (optionnel) ; navigation par flèches entre barres (aujourd'hui Tab barre par barre).
+
+## Boucle 6 — polish « designer senior » (7h08 → 7h45)
+
+**Challenge à voix haute : qu'est-ce qui gêne encore un designer exigeant ?**
+
+1. **Sticky mobile** : en-tête collant + sommaire Détaillé. En descendant, la barre des sujets se repliait et laissait
+   un trou ; en remontant, elle restait à moitié dépliée (liseré sombre) et le sommaire se décalait.
+   La détection « on remonte » comparait deux événements de scroll successifs (seuil 2 px) : les petits pas de molette
+   ou de doigt n'étaient pas vus. Distance cumulée essayée : échec aussi.
+2. **Cartes par ligne Marchés** : défilement imbriqué (liste de 70 vh dans la page) — deux barres de défilement sur mobile.
+   Et surtout un **« ); » affiché** sous les cartes : une fermeture JSX en trop, devenue du texte littéral.
+   Ni `vite build` ni `tsc` ne le signalaient.
+3. **Filtres à 0 résultat** : tableau vide avec seulement ses en-têtes, aucun message.
+4. **Prix** : fourchettes par année en rangée de pastilles, difficiles à comparer.
+5. **Mots coupés en plein milieu** sur mobile 360 (« multilatér / ales », « contribut / ions ») : `overflow-wrap: anywhere`
+   sur `body`.
+6. **Tableau des agrégats à 360 px** : 33 px de défilement horizontal, dernière colonne et ses décimales coupées.
+   Les codes « F », « S », « E »… ne sont **pas** coupés : ce sont les codes de région OCDE complets (ALLR, DPGC, ALLMR, F, F6, F4, S, E, A, O).
+7. **Thème sombre** : non préparé ; plusieurs `#fff` codés en dur.
+
+**Corrections**
+
+1. **Repli de la nav au défilement désactivé** (solution de repli sûre) : en-tête à hauteur fixe (390 px : 121 px ;
+   360 px : 155 px, 3 lignes ; 1280 px : 67 px), sommaire collé dessous. Mesuré et capturé en descente **et** en remontée
+   à 360, 390 et 1280 : sommaire = bas de l'en-tête, aucun trou, aucun chevauchement.
+2. **Cartes** : suppression du défilement imbriqué → 20 cartes puis « Afficher plus (N restantes) ». « ); » supprimé.
+3. **`EmptyState`** (icône, titre, conseil, « Effacer les filtres ») pour le tableau pays (Aide Détaillé) et Marchés Détaillé.
+4. **Prix** : liste `.ui-ranges` (année · fourchette en Fraunces · méta).
+5. **`overflow-wrap: break-word`** : les mots ordinaires ne sont plus coupés ; les mots longs (URL, SIRET) ne débordent pas.
+6. **Agrégats** : `data-cols="3"` — en-têtes sur 2 lignes, marges réduites. 390 px : tient (326/326). 360 px : reste
+   9 px de défilement dans le conteneur, mais toutes les valeurs et décimales sont visibles.
+7. **Thème sombre préparé** : `:root[data-theme='dark']` ; tokens `--c-solid`, `--c-on-solid`, `--c-on-solid-2/3`,
+   `--c-tab-active`. En sombre, l'onglet sujet actif était illisible (pastille sombre) → pastille crème. **Pas de bascule UI.**
+
+**Vérifications** : `check:visual` 30/30 sans débordement ; a11y (axe, 12 vues) 0 violation ; tests Python 3/3.
+
+**Captures** : `screenshots/design/boucle6/` ; sélection `screenshots/design/pour-nathan/b6-*.png`.
+
+**Reste volontairement non fait** : bascule de thème sombre (et audit contraste sombre complet) ; transitions
+sujet/mode inchangées (0,35 s) ; 9 px de défilement horizontal du tableau des agrégats à 360 px ; tableau pays Détaillé
+Aide (6 colonnes) toujours à défilement horizontal sur mobile ; navigation par flèches entre barres.
