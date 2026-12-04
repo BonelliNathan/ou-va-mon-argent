@@ -28,31 +28,28 @@ function useHeaderHeight(ref: React.RefObject<HTMLElement | null>) {
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    const ro = new ResizeObserver(() => document.documentElement.style.setProperty('--header-h', `${el.offsetHeight}px`));
+    const set = () => document.documentElement.style.setProperty('--header-h', `${el.getBoundingClientRect().height}px`);
+    const ro = new ResizeObserver(set);
     ro.observe(el);
-    return () => ro.disconnect();
+    // La barre des sujets se replie par une transition CSS (grid-template-rows) : on suit la hauteur pendant l'animation.
+    el.addEventListener('transitionend', set);
+    el.addEventListener('transitionrun', set);
+    return () => { ro.disconnect(); el.removeEventListener('transitionend', set); el.removeEventListener('transitionrun', set); };
   }, [ref]);
 }
 
-/** État du défilement : `scrolled` (ombre de l'en-tête) et `down` (on descend loin : replier la nav mobile). */
+/** État du défilement : `scrolled` (ombre de l'en-tête).
+ *  Boucle 6 : le repli de la nav des sujets au défilement sur mobile est désactivé (hauteur d'en-tête fixe,
+ *  sommaire collé dessous, aucune collision en descente comme en remontée). */
 function useScrollState() {
-  const [st, setSt] = useState({ scrolled: false, down: false });
+  const [scrolled, setScrolled] = useState(false);
   useEffect(() => {
-    let last = window.scrollY;
-    const on = () => {
-      const y = window.scrollY;
-      const down = y > 320 && y > last + 2 ? true : y < last - 2 || y <= 320 ? false : undefined;
-      last = y;
-      setSt((p) => {
-        const n = { scrolled: y > 8, down: down ?? p.down };
-        return n.scrolled === p.scrolled && n.down === p.down ? p : n;
-      });
-    };
+    const on = () => setScrolled(window.scrollY > 8);
     on();
     window.addEventListener('scroll', on, { passive: true });
     return () => window.removeEventListener('scroll', on);
   }, []);
-  return st;
+  return scrolled;
 }
 
 export default function App() {
@@ -61,7 +58,7 @@ export default function App() {
   const { data: prix, error: errP } = usePrixUnitaires();
   const [mode, setMode] = useState<Mode>('simple');
   const [sujet, setSujet] = useState<Sujet>('aide');
-  const { scrolled, down } = useScrollState();
+  const scrolled = useScrollState();
   const headerRef = useRef<HTMLElement>(null);
   useHeaderHeight(headerRef);
   const reduce = useReducedMotion();
@@ -73,7 +70,7 @@ export default function App() {
   return (
     <>
       <a className="sr-only" href="#contenu">Aller au contenu</a>
-      <header ref={headerRef} className="ui-header" data-scrolled={scrolled} data-hide-nav={down}>
+      <header ref={headerRef} className="ui-header" data-scrolled={scrolled}>
         <div className="ui-container ui-header__row">
           <a className="ui-brand" href="#" aria-label="Où va mon argent — accueil">
             <BrandMark />
