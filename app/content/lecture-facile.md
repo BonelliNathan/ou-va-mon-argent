@@ -1,4 +1,4 @@
-# Où va l’argent public ? En facile à lire
+# Où va l’argent public ? En facile à lire
 
 Ce texte est écrit en **facile à lire et à comprendre**.
 

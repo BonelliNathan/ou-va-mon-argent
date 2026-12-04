@@ -211,7 +211,7 @@ export function Field({ label, children, grow, hint, error, id }: { label: strin
   return (
     <div className={cx('ui-field', grow && 'ui-field--grow')}>
       <label className="ui-field__wrap">
-        <span className="ui-field__label">{label}</span>
+        <span className="ui-field__label">{label.replace(/ ([?!:;»])/g, '\u00a0$1')}</span>
         {children}
       </label>
       {hint}
