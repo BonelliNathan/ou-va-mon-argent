@@ -308,6 +308,7 @@ export function SimpleView({ data }: Props) {
       <ChartFrame
         height={height}
         label={`Graphique en barres : ${title}`}
+        table={{ caption: `${title} (données du graphique)`, head: ['Élément', 'Valeur'], rows: rows.map((r) => [r.label, r.shown ?? frNum(r.value, 0)]) }}
         legend={
           drill.kind === 'root' ? (
             <>

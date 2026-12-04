@@ -67,6 +67,7 @@ function Simple({ data }: { data: Marches }) {
       <ChartFrame
         height={height}
         label="Graphique : taux d’offre unique par acheteur"
+        table={{ caption: `Taux d’offre unique par acheteur, ${data.meta.annee}`, head: ['Acheteur', 'Marchés à nombre d’offres connu', 'Offre unique'], rows: rowsLbl.map((a) => [label(a), frNum(a.connus, 0), a.tauxPct]) }}
         legend={<>
           <span><i style={{ background: theme.accent }} />≥ 50 % d’offre unique</span>
           <span><i style={{ background: theme.brand }} />&lt; 50 %</span>
@@ -166,8 +167,8 @@ function Detailed({ data }: { data: Marches }) {
           }))}
         />
         <div className="ui-table-wrap ui-table-wrap--tall ui-hide-mobile" tabIndex={0}>
-          <table className="ui-table">
-            <thead><tr><th className="wide">Acheteur</th><th className="num">Marchés</th><th className="num">Offre unique</th><th className="num">Taux</th><th className="num">Hors SPMC</th><th className="num">Robuste (≥ 40 k€)</th><th className="mid">Procédure dominante</th><th>CPV</th><th className="num">Montant déclaré</th></tr></thead>
+          <table className="ui-table"><caption className="sr-only">Offre unique par acheteur</caption>
+            <thead><tr><th scope="col" className="wide">Acheteur</th><th scope="col" className="num">Marchés</th><th scope="col" className="num">Offre unique</th><th scope="col" className="num">Taux</th><th scope="col" className="num">Hors SPMC</th><th scope="col" className="num">Robuste (≥ 40 k€)</th><th scope="col" className="mid">Procédure dominante</th><th scope="col">CPV</th><th scope="col" className="num">Montant déclaré</th></tr></thead>
             <tbody>
               {rows.map((a) => (
                 <tr key={a.id}>
@@ -191,12 +192,12 @@ function Detailed({ data }: { data: Marches }) {
         <p className="ui-note">Montant déclaré : somme des montants publiés, souvent des plafonds d’accords-cadres.</p>
       </Card>
       <Card title="Par procédure">
-        <div className="ui-table-wrap" tabIndex={0}><table className="ui-table" data-num-from="2"><thead><tr><th>Procédure</th><th>Marchés</th><th>Offre unique</th></tr></thead><tbody>
+        <div className="ui-table-wrap" tabIndex={0}><table className="ui-table" data-num-from="2"><caption className="sr-only">Offre unique par procédure</caption><thead><tr><th scope="col">Procédure</th><th scope="col">Marchés</th><th scope="col">Offre unique</th></tr></thead><tbody>
           {data.par_procedure.map((p) => <tr key={p.procedure}><td>{p.procedure}</td><td>{frNum(p.total)}</td><td>{frNum(p.taux_offre_unique_pct, 1)} %</td></tr>)}
         </tbody></table></div>
       </Card>
       <Card title="Qualité par système de publication">
-        <div className="ui-table-wrap" tabIndex={0}><table className="ui-table" data-num-from="2"><thead><tr><th>Source</th><th>Marchés</th><th>Offres manquantes</th><th>Offre unique</th></tr></thead><tbody>
+        <div className="ui-table-wrap" tabIndex={0}><table className="ui-table" data-num-from="2"><caption className="sr-only">Qualité des données par système de publication</caption><thead><tr><th scope="col">Source</th><th scope="col">Marchés</th><th scope="col">Offres manquantes</th><th scope="col">Offre unique</th></tr></thead><tbody>
           {data.par_systeme_source.map((p) => <tr key={p.source}><td>{p.source}</td><td>{frNum(p.total)}</td><td>{frNum(p.offres_manquantes_pct, 1)} %</td><td>{frNum(p.taux_offre_unique_pct, 1)} %</td></tr>)}
         </tbody></table></div>
         <p className="ui-note">Détail et hypothèses : <code>docs/offre-unique-pourquoi.md</code>.</p>

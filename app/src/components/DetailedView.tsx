@@ -83,15 +83,15 @@ export function DetailedView({ data }: Props) {
           <span className="ui-count" aria-live="polite">{rows.length} lignes</span>
         </div>
         {rows.length > 0 && (<><div className="ui-table-wrap ui-table-wrap--tall ui-hide-mobile" tabIndex={0}>
-          <table className="ui-table ui-table--keyed">
+          <table className="ui-table ui-table--keyed"><caption className="sr-only">Aide publique au développement nette 2024 par pays receveur</caption>
             <thead>
               <tr>
-                <th className="mid">Pays</th>
-                <th className="num-key">Net 2024</th>
-                <th>Région</th>
-                <th>Dons</th>
-                <th>Multi. imputé</th>
-                <th>Humanitaire</th>
+                <th scope="col" className="mid">Pays</th>
+                <th scope="col" className="num-key">Net 2024</th>
+                <th scope="col">Région</th>
+                <th scope="col">Dons</th>
+                <th scope="col">Multi. imputé</th>
+                <th scope="col">Humanitaire</th>
               </tr>
             </thead>
             <tbody>
@@ -135,12 +135,12 @@ export function DetailedView({ data }: Props) {
 
       <Card id="agregats" title={<>Agrégats régionaux OCDE</>}>
         <div className="ui-table-wrap" tabIndex={0}>
-        <table className="ui-table" data-num-from="2" data-cols="3">
+        <table className="ui-table" data-num-from="2" data-cols="3"><caption className="sr-only">Agrégats régionaux OCDE</caption>
           <thead>
             <tr>
-              <th>Agrégat</th>
-              <th>Net 2024</th>
-              <th>Multi. imputé</th>
+              <th scope="col">Agrégat</th>
+              <th scope="col">Net 2024</th>
+              <th scope="col">Multi. imputé</th>
             </tr>
           </thead>
           <tbody>
@@ -168,13 +168,13 @@ export function DetailedView({ data }: Props) {
           {frNum(data.packs.maghreb.multilateral_impute, 2)}.
         </p>
         <div className="ui-table-wrap" tabIndex={0}>
-        <table className="ui-table" data-num-from="2">
+        <table className="ui-table" data-num-from="2"><caption className="sr-only">Maghreb : aide par pays</caption>
           <thead>
             <tr>
-              <th>Pays</th>
-              <th>Net</th>
-              <th>Multi</th>
-              <th>Huma</th>
+              <th scope="col">Pays</th>
+              <th scope="col">Net</th>
+              <th scope="col">Multi</th>
+              <th scope="col">Huma</th>
             </tr>
           </thead>
           <tbody>
@@ -262,7 +262,7 @@ export function DetailedView({ data }: Props) {
             <span className="ui-badge ui-badge--warn">{data.ue.budget_ue_2024.fiabilite}</span>
           </p>
           <div className="ui-table-wrap ui-table-wrap--tall" tabIndex={0}>
-            <table className="ui-table ui-table--kv">
+            <table className="ui-table ui-table--kv"><caption className="sr-only">France et Union européenne en 2024</caption>
               <tbody>
                 <tr><td>Prélèvement sur recettes UE (exécuté)</td><td>{frNum(data.ue.budget_ue_2024.psr_ue_execute_md_eur, 1)} Md€</td></tr>
                 <tr><td>Ressources propres totales versées</td><td>{frNum(data.ue.budget_ue_2024.ressources_propres_totales_md_eur, 1)} Md€</td></tr>
@@ -292,8 +292,8 @@ export function DetailedView({ data }: Props) {
         <Card id="ukraine-ue" title={<>Ukraine : ce que la France paie via l’Union européenne</>}>
           <p className="ui-note">{data.ukraine_via_ue.avertissement}</p>
           <div className="ui-table-wrap ui-table-wrap--tall" tabIndex={0}>
-            <table className="ui-table">
-              <thead><tr><th>Dispositif</th><th>Nature</th><th>Montant France</th><th>Statut</th></tr></thead>
+            <table className="ui-table"><caption className="sr-only">Ukraine : ce que la France paie via l’Union européenne</caption>
+              <thead><tr><th scope="col">Dispositif</th><th scope="col">Nature</th><th scope="col">Montant France</th><th scope="col">Statut</th></tr></thead>
               <tbody>
                 {data.ukraine_via_ue.flux.map((f) => (
                   <tr key={f.id}>
@@ -319,8 +319,8 @@ export function DetailedView({ data }: Props) {
       {data.series_maghreb_afrique && (
         <Card id="series" title={<>Maghreb et Afrique, 2015–2024 (APD nette, M USD courants)</>}>
           <div className="ui-table-wrap ui-table-wrap--tall" tabIndex={0}>
-            <table className="ui-table" data-num-from="2">
-              <thead><tr><th>Zone</th>{data.series_maghreb_afrique.meta.annees.map((y) => <th key={y}>{y}</th>)}</tr></thead>
+            <table className="ui-table" data-num-from="2"><caption className="sr-only">Maghreb et Afrique, 2015 à 2024</caption>
+              <thead><tr><th scope="col">Zone</th>{data.series_maghreb_afrique.meta.annees.map((y) => <th scope="col" key={y}>{y}</th>)}</tr></thead>
               <tbody>
                 <tr><td><strong>Maghreb (5 pays)</strong></td>{data.series_maghreb_afrique.maghreb.total.net.map((v, i) => <td key={i}>{frNum(v, 0)}</td>)}</tr>
                 {Object.entries(data.series_maghreb_afrique.maghreb.pays).map(([c, p]) => (
@@ -359,8 +359,8 @@ export function DetailedView({ data }: Props) {
       {data.multilaterales && (
         <Card id="multilaterales" title={<>Organisations multilatérales (APD nette, M USD)</>}>
           <div className="ui-table-wrap ui-table-wrap--tall" tabIndex={0}>
-            <table className="ui-table" data-num-from="2">
-              <thead><tr><th>Organisation</th><th>2020</th><th>2022</th><th>2024</th></tr></thead>
+            <table className="ui-table" data-num-from="2"><caption className="sr-only">Organisations multilatérales</caption>
+              <thead><tr><th scope="col">Organisation</th><th scope="col">2020</th><th scope="col">2022</th><th scope="col">2024</th></tr></thead>
               <tbody>
                 {data.multilaterales.map((m) => (
                   <tr key={m.code}>

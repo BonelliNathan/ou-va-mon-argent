@@ -44,11 +44,11 @@ function PrixTable({ rows, detail }: { rows: PrixLigne[]; detail: boolean }) {
       }))}
     />
     <div className="ui-table-wrap ui-hide-mobile" tabIndex={0} role="region" aria-label="Tableau des prix unitaires">
-      <table className="ui-table">
+      <table className="ui-table"><caption className="sr-only">Prix unitaires relevés dans les marchés publics</caption>
                   <thead>
                     <tr>
-                      <th className="num">Année</th><th className="mid">Acheteur</th><th className="wide">Désignation</th><th className="num">€ HT</th><th className="num">€ TTC</th><th className="mid">Nature du prix</th>
-                      {detail && <th className="wide">Limites</th>}
+                      <th scope="col" className="num">Année</th><th scope="col" className="mid">Acheteur</th><th scope="col" className="wide">Désignation</th><th scope="col" className="num">€ HT</th><th scope="col" className="num">€ TTC</th><th scope="col" className="mid">Nature du prix</th>
+                      {detail && <th scope="col" className="wide">Limites</th>}
                     </tr>
                   </thead>
                   <tbody>
@@ -116,6 +116,7 @@ export function PrixUnitairesView({ data, mode }: { data: PrixUnitaires; mode: M
           <ChartFrame
             height={pts.length * (narrow ? 58 : 38) + 40}
             label={`Prix unitaires HT : ${cat}`}
+            table={{ caption: `Prix unitaires HT relevés : ${cat}`, head: ['Année et désignation', 'Prix HT', 'Offre'], rows: pts.map((r) => [r.lbl ?? "", r.prixLbl ?? "", r.retenu ? 'retenue' : 'non retenue']) }}
             legend={<>
               <span><i style={{ background: theme.brand }} />Offre retenue</span>
               <span><i style={{ background: theme.muted }} />Offre non retenue</span>
