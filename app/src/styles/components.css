@@ -367,3 +367,20 @@ main { padding-bottom: var(--sp-16); }
 @media (min-width: 901px) { .ui-sim__voir { display: none; } }
 .ui-hero__metrics:focus { outline: none; }
 .ui-hero__metrics:focus-visible .ui-ticket, .ui-hero__metrics:focus .ui-ticket { box-shadow: var(--sh-focus); }
+
+/* Terme expliqué (<Terme>) : soulignement pointillé, définition en bulle au survol, au focus et au toucher. */
+.ui-terme { position: relative; display: inline; }
+.ui-terme abbr { text-decoration: underline dotted; text-underline-offset: 0.18em; cursor: help; border-radius: var(--r-sm); }
+.ui-terme abbr:focus-visible { outline: none; box-shadow: var(--sh-focus); }
+.ui-terme__def {
+  position: absolute; left: 0; top: calc(100% + 6px); z-index: 30; width: max-content; max-width: min(18rem, 80vw);
+  padding: var(--sp-2) var(--sp-3); background: var(--c-ink); color: var(--c-paper);
+  font: 400 0.875rem/1.4 var(--font-body, inherit); letter-spacing: 0; text-transform: none; white-space: normal;
+  display: none;
+}
+.ui-terme:hover .ui-terme__def, .ui-terme abbr:focus + .ui-terme__def { display: block; }
+.ui-terme.is-ferme abbr + .ui-terme__def.ui-terme__def { display: none; }
+@media print { .ui-terme__def { display: none; } }
+@media (max-width: 600px) {
+  .ui-terme__def { position: fixed; left: var(--sp-4); right: var(--sp-4); top: auto; bottom: var(--sp-4); width: auto; max-width: none; }
+}

@@ -5,6 +5,7 @@ import { AlertTriangle, Info, SearchX, X } from 'lucide-react';
 import NumberFlow from '@number-flow/react';
 import { annotate } from 'rough-notation';
 import { frNum } from '../lib/format';
+import { TERMES, type Terme as CleTerme } from '../lib/termes';
 
 const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(' ');
 
@@ -289,5 +290,20 @@ export function EmptyState({ title, children, action }: { title: string; childre
       {children && <p>{children}</p>}
       {action}
     </div>
+  );
+}
+
+/* ---------- Terme expliqué ----------
+   Sigle ou mot technique avec sa définition courte. Au survol, au focus clavier et au toucher (le terme est focusable) ;
+   Échap referme (WCAG 1.4.13). Les lecteurs d'écran lisent la définition grâce à aria-describedby. */
+export function Terme({ t, children }: { t: CleTerme; children?: ReactNode }) {
+  const id = useId();
+  const [ferme, setFerme] = useState(false);
+  return (
+    <span className={cx('ui-terme', ferme && 'is-ferme')} onMouseLeave={() => setFerme(false)}>
+      <abbr tabIndex={0} aria-describedby={id} onBlur={() => setFerme(false)} onClick={() => setFerme(false)}
+        onKeyDown={(e) => { if (e.key === 'Escape') setFerme(true); }}>{children ?? t}</abbr>
+      <span role="tooltip" id={id} className="ui-terme__def">{TERMES[t]}</span>
+    </span>
   );
 }
