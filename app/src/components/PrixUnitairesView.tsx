@@ -96,13 +96,15 @@ export function PrixUnitairesView({ data, mode }: { data: PrixUnitaires; mode: M
         }
       >
         <Callout tone="warn"><strong>Échantillon minuscule, non comparable.</strong> {data.meta.avertissement}</Callout>
-        <div className="ui-badges">
+        <ul className="ui-ranges" aria-label="Fourchette de prix par année">
           {Object.entries(g.par_annee).map(([a, v]) => (
-            <span key={a} className="ui-badge ui-badge--info ui-badge--plain">
-              {a} : {frNum(v.min_ht, 2)} – {frNum(v.max_ht, 2)} € HT · {v.n} ligne{v.n > 1 ? 's' : ''}, {v.acheteurs} acheteur{v.acheteurs > 1 ? 's' : ''}
-            </span>
+            <li key={a}>
+              <span className="yr">{a}</span>
+              <span className="rg">{frNum(v.min_ht, 2)} – {frNum(v.max_ht, 2)} € HT</span>
+              <span className="meta">{v.n} ligne{v.n > 1 ? 's' : ''} · {v.acheteurs} acheteur{v.acheteurs > 1 ? 's' : ''}</span>
+            </li>
           ))}
-        </div>
+        </ul>
         {pts.length > 0 && (
           <ChartFrame
             height={pts.length * (narrow ? 58 : 38) + 40}
