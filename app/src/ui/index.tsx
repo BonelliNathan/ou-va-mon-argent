@@ -89,7 +89,7 @@ export function Metrics({ children }: { children: ReactNode }) {
 export function ChartFrame({ height, children, label, legend }: { height: number; children: ReactNode; label: string; legend?: ReactNode }) {
   return (
     <figure className="ui-chart" style={{ margin: 0 }}>
-      <div style={{ width: '100%', height }} role="img" aria-label={label}>
+      <div style={{ width: "100%", height }} role="group" aria-label={label}>
         {children}
       </div>
       {legend && <figcaption className="ui-chart__legend">{legend}</figcaption>}

@@ -52,3 +52,45 @@ export function EndLabel({ x = 0, y = 0, width = 0, height = 0, value, fill, fon
     </text>
   );
 }
+
+export type FocusShapeProps = {
+  x?: number; y?: number; width?: number; height?: number; index?: number; fill?: string; fillOpacity?: number;
+  radius?: number | [number, number, number, number];
+  payload?: unknown;
+  onActivate: (index: number, payload: unknown) => void;
+  ariaFor: (index: number, payload: unknown) => string;
+};
+
+/**
+ * Barre de graphe atteignable au clavier : Tab pour la parcourir, Entrée / Espace pour l'activer
+ * (même effet que le clic). Anneau de focus visible uniquement au clavier (:focus-visible).
+ */
+export function FocusableBarShape(props: FocusShapeProps) {
+  const { x = 0, y = 0, width = 0, height = 0, index = 0, fill, fillOpacity, radius, payload, onActivate, ariaFor } = props;
+  const r = Array.isArray(radius) ? radius[1] : typeof radius === 'number' ? radius : 0;
+  const w = Math.max(width, 0);
+  const h = Math.max(height, 0);
+  const rr = Math.min(r, w / 2, h / 2);
+  const d = `M${x},${y} H${x + w - rr} A${rr},${rr} 0 0 1 ${x + w},${y + rr} V${y + h - rr} A${rr},${rr} 0 0 1 ${x + w - rr},${y + h} H${x} Z`;
+  return (
+    <g
+      className="ui-bar-focus"
+      tabIndex={0}
+      role="button"
+      aria-label={ariaFor(index, payload)}
+      ref={(el) => {
+        if (!el) return;
+        // Écouteur natif : le focus SVG ne passe pas toujours par la délégation d'événements de React.
+        el.onkeydown = (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            onActivate(index, payload);
+          }
+        };
+      }}
+    >
+      <path d={d} fill={fill} fillOpacity={fillOpacity} />
+      <rect className="ui-bar-focus__ring" x={x - 3} y={y - 3} width={w + 6} height={h + 6} rx={rr + 3} />
+    </g>
+  );
+}

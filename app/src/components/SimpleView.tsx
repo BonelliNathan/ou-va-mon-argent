@@ -16,7 +16,7 @@ import { useNarrow } from '../hooks/useNarrow';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { Button, Callout, Card, ChartFrame, Sheet } from '../ui';
 import { useChartTheme } from '../ui/theme';
-import { axisProps, EndLabel, WrapTick } from '../ui/charts';
+import { axisProps, EndLabel, FocusableBarShape, WrapTick, type FocusShapeProps } from '../ui/charts';
 
 
 type Props = { data: AideApp };
@@ -281,6 +281,12 @@ export function SimpleView({ data }: Props) {
   };
   const isContext = (r: Row) => drill.kind === 'root' && !r.key.startsWith('pack-');
     const cur = rows.find((r) => r.key === sel) || null;
+  /** Clic ou clavier sur une barre. Au doigt : 1er tap = explication, 2e tap (ou bouton) = zoom. */
+  const activateRow = (row: Row | undefined) => {
+    if (!row) return;
+    if (narrow && sel !== row.key) { setSel(row.key); return; }
+    go(row.drill);
+  };
 
   return (
     <Card
@@ -328,14 +334,18 @@ export function SimpleView({ data }: Props) {
               animationEasing="ease-out"
               dataKey="value"
               radius={[0, 6, 6, 0]}
-              onClick={(d) => {
-                const row = (d as unknown as { payload?: Row }).payload;
-                if (!row) return;
-                // Au doigt : 1er tap = explication, 2e tap (ou bouton) = zoom
-                if (narrow && sel !== row.key) { setSel(row.key); return; }
-                go(row.drill);
-              }}
+              onClick={(d) => activateRow((d as unknown as { payload?: Row }).payload)}
               cursor="pointer"
+              shape={(props: object) => (
+                <FocusableBarShape
+                  {...(props as FocusShapeProps)}
+                  onActivate={(_i, payload) => activateRow(payload as Row | undefined)}
+                  ariaFor={(_i, payload) => {
+                    const r = payload as Row;
+                    return `${r.label} : ${r.shown}. ${narrow ? 'Entrée pour l’explication' : 'Entrée pour zoomer'}`;
+                  }}
+                />
+              )}
             >
               {rows.map((r, i) => (
                 <Cell key={r.key} fill={colorOf(r, i)} fillOpacity={isContext(r) ? 0.35 : sel && sel !== r.key ? 0.45 : 1} />
