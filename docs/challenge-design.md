@@ -57,3 +57,40 @@ toujours regarder les PNG. Corrigé (reset limité à `img`).
 7. Le h1 apparaît d'un bloc : pour « impressionnant », une entrée mot par mot, sobre.
 8. Bundle JS 863 kB en un morceau (alerte Vite). → découper (vendor recharts / motion).
 9. Pas de vérification du focus clavier ni du contraste en capture. → à faire en boucle 3.
+
+## Boucle 2 — hiérarchie et navigation (6h35 → 6h39)
+
+**Fait.** Bascule Simple/Détaillé déplacée dans l'en-tête collant ; sur mobile la barre des sujets se replie quand on
+descend. Hero compact en Détaillé (titre réduit, chiffres en bandeau). Titre révélé mot par mot. Sommaire du Détaillé
+collant, à fondu de bord, qui surligne la section visible. Noms d'acheteurs en casse de titre (affichage seulement),
+CPV sur une ligne. Bundle découpé (react / recharts / motion).
+
+**Piège méthodologique.** Un serveur `vite preview` lancé avant un rebuild sert l'ancien build : des captures
+« identiques » ne prouvent rien. → `check:visual` construit désormais et lance son propre serveur (port 4179) ;
+toujours comparer le hash du bundle servi.
+
+**Captures** : `screenshots/design/boucle2/` (30/30 sans débordement).
+
+## Boucle 3 — interactions et accessibilité (6h39 → 6h49)
+
+**Fait.**
+- Zoom Ukraine : les étiquettes hors APD affichaient « 6 500 » (Md€ ×1000) ; elles affichent maintenant la vraie
+  valeur avec son unité (« 6,5 Md€ »). Le survol et le panneau aussi.
+- Bug trouvé en capture : « 7,9 Md€ » coupé en deux lignes (« 7,9 » / « Md€ ») par le LabelList de Recharts →
+  `EndLabel` (un seul `<text>`), appliqué aux 3 graphes, marge droite adaptée.
+- Mobile : l'explication d'une barre touchée apparaissait sous le graphe, hors écran → panneau bas d'écran (`Sheet`).
+- Pied de page : `h4` après `h1` → `h2` ; audit axe-core (`app/scripts/a11y-check.mjs`) : **0 violation** sur 12 vues.
+- Focus clavier : anneau double blanc + bleu visible (capture `boucle3/focus-clavier.png`).
+- Design system documenté : `docs/DESIGN-SYSTEM.md`, lié depuis `README.md` et `app/README.md`.
+
+**Captures** : `screenshots/design/boucle3/` (dont `zoom-ukraine-1280.png`, `zoom-ukraine-390.png`,
+`mobile-tap-panneau.png`) ; sélection pour Nathan : `screenshots/design/pour-nathan/b3-*.png`.
+Overflow 30/30.
+
+**Challenge (designer senior, à voix haute) — pour la boucle 4 :**
+1. Sur mobile Simple, le hero + 4 métriques occupent tout le premier écran : le graphe n'est pas visible sans défiler.
+2. Mode Détaillé : les chiffres clés du hero sont répétés et poussent les tableaux.
+3. Prix unitaires : graphe **et** tableau disent la même chose ; sur mobile, double longueur.
+4. Couleurs du hero : 4 métriques = 4 couleurs différentes sans sens.
+5. Les barres Recharts ne sont pas atteignables au clavier (pas de focus sur une barre).
+6. Pas de thème sombre (optionnel).
