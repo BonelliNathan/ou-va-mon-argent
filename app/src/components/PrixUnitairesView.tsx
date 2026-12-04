@@ -20,7 +20,7 @@ function Tip({ active, payload }: { active?: boolean; payload?: { payload: Pt }[
     <div className="ui-tooltip">
       <strong>{r.description}</strong>
       <div className="ui-tooltip__value">{frNum(r.prix_ht, 2)} € <small>HT</small></div>
-      <p>{r.acheteur} · {r.annee} · {r.type_prix}</p>
+      <p>{r.acheteur}, {r.annee}, {r.type_prix}</p>
       {!r.retenu && <em>Offre non retenue</em>}
     </div>
   );
@@ -75,7 +75,7 @@ export function PrixUnitairesView({ data, mode }: { data: PrixUnitaires; mode: M
   const theme = useChartTheme(narrow);
   const [cat, setCat] = useState<Cat>('chaise');
   const rows = useMemo(() => data.lignes.filter((l) => l.categorie === cat).sort((a, b) => a.annee - b.annee || a.prix_ht - b.prix_ht), [data, cat]);
-  const pts: Pt[] = useMemo(() => rows.map((r, i) => ({ ...r, k: `${i}`, lbl: `${r.annee} · ${r.description}`, prixLbl: `${frNum(r.prix_ht, 2)} €` })), [rows]);
+  const pts: Pt[] = useMemo(() => rows.map((r, i) => ({ ...r, k: `${i}`, lbl: `${r.annee}, ${r.description}`, prixLbl: `${frNum(r.prix_ht, 2)} €` })), [rows]);
   const g = data.groupes[cat];
   const detail = mode === 'detaille';
   const [sel, setSel] = useState<string | null>(null);
@@ -101,7 +101,7 @@ export function PrixUnitairesView({ data, mode }: { data: PrixUnitaires; mode: M
             <li key={a}>
               <span className="yr">{a}</span>
               <span className="rg">{frNum(v.min_ht, 2)} – {frNum(v.max_ht, 2)} € HT</span>
-              <span className="meta">{v.n} ligne{v.n > 1 ? 's' : ''} · {v.acheteurs} acheteur{v.acheteurs > 1 ? 's' : ''}</span>
+              <span className="meta">{v.n} ligne{v.n > 1 ? 's' : ''}, {v.acheteurs} acheteur{v.acheteurs > 1 ? 's' : ''}</span>
             </li>
           ))}
         </ul>
@@ -140,9 +140,9 @@ export function PrixUnitairesView({ data, mode }: { data: PrixUnitaires; mode: M
         {selRow && (
           <div className="ui-explain" role="status">
             <strong>{selRow.description}</strong>
-            <div className="tnum">{frNum(selRow.prix_ht, 2)} € HT · {frNum(selRow.prix_ttc, 2)} € TTC{selRow.ttc_origine.startsWith('calc') ? '*' : ''}</div>
+            <div className="tnum">{frNum(selRow.prix_ht, 2)} € HT, {frNum(selRow.prix_ttc, 2)} € TTC{selRow.ttc_origine.startsWith('calc') ? '*' : ''}</div>
             <p>
-              {selRow.acheteur} · {selRow.annee} · {selRow.type_prix}{!selRow.retenu && ' · offre non retenue'}.{' '}
+              {selRow.acheteur}, {selRow.annee}, {selRow.type_prix}{!selRow.retenu && ', offre non retenue'}.{' '}
               <a href={selRow.source_url} target="_blank" rel="noreferrer">Source</a>
             </p>
             <Button variant="ghost" onClick={() => setSel(null)}>Fermer</Button>
@@ -165,12 +165,12 @@ export function PrixUnitairesView({ data, mode }: { data: PrixUnitaires; mode: M
           <h3>Panier sans prix unitaire</h3>
           {data.paniers.map((p) => (
             <p key={p.acheteur} className="ui-prose">
-              <a href={p.source_url} target="_blank" rel="noreferrer">{p.acheteur}</a> — {p.panier}. Totaux HT :{' '}
-              {Object.entries(p.offres_total_ht).map(([k, v]) => `${k} ${frNum(v, 2)} €`).join(' · ')} (retenu : {p.retenu}). {p.note}
+              <a href={p.source_url} target="_blank" rel="noreferrer">{p.acheteur}</a> : {p.panier}. Totaux HT :{' '}
+              {Object.entries(p.offres_total_ht).map(([k, v]) => `${k} ${frNum(v, 2)} €`).join(', ')} (retenu : {p.retenu}). {p.note}
             </p>
           ))}
           <h3>Lus, sans prix unitaire exploitable</h3>
-          <ul className="ui-prose">{data.sans_prix_unitaire_lus.map((s) => <li key={s.acheteur}>{s.acheteur} — {s.acte} : {s.constat}</li>)}</ul>
+          <ul className="ui-prose">{data.sans_prix_unitaire_lus.map((s) => <li key={s.acheteur}>{s.acheteur} : {s.acte} : {s.constat}</li>)}</ul>
         </Card>
       )}
     </div>

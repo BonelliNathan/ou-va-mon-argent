@@ -12,14 +12,14 @@ const COPY: Record<Sujet, { eyebrow: string; meta: string; title: [string, strin
     lead: 'Versements nets de la France par zone, pays et organisation, d’après l’OCDE. Unités : millions de dollars US courants. L’aide militaire à l’Ukraine est hors APD et présentée à part.',
   },
   marches: {
-    eyebrow: 'Commande publique, offre unique',
+    eyebrow: 'Commande publique',
     meta: 'Source DECP',
     title: ['Qui achète sans ', 'vraie concurrence ?'],
     lead: 'Part des marchés publics n’ayant reçu qu’une seule offre, par acheteur, d’après les données essentielles (DECP). Un taux élevé n’est pas une preuve d’irrégularité.',
   },
   prix: {
-    eyebrow: 'Prix unitaires, premier relevé',
-    meta: 'Pièces de marchés publics',
+    eyebrow: 'Prix unitaires',
+    meta: 'Premier relevé, pièces de marchés publics',
     title: ['Combien coûte ', 'une chaise d’école ?'],
     lead: 'Prix unitaires de mobilier lus dans des pièces de marchés publics. Échantillon minuscule : chaque ligne renvoie à sa source.',
   },

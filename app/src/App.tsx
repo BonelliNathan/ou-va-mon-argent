@@ -74,7 +74,7 @@ export default function App() {
       <a className="sr-only" href="#contenu">Aller au contenu</a>
       <header ref={headerRef} className="ui-header" data-scrolled={scrolled}>
         <div className="ui-container ui-header__row">
-          <a className="ui-brand" href="#" aria-label="Où va mon argent — accueil">
+          <a className="ui-brand" href="#" aria-label="Où va mon argent, accueil">
             <BrandMark />
             <span>Où va <em>mon argent</em></span>
           </a>

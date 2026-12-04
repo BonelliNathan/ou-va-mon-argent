@@ -152,7 +152,7 @@ function Detailed({ data }: { data: Marches }) {
           items={rows.map((a) => ({
             key: a.id,
             title: label(a),
-            sub: <>{a.id}{a.centrale ? ` · centrale d’achat (${a.centrale})` : ''}</>,
+            sub: <>{a.id}{a.centrale ? `, centrale d’achat (${a.centrale})` : ''}</>,
             highlight: { label: 'offre unique', value: `${frNum(a.taux, 1)} %` },
             fields: [
               { label: 'Marchés', value: a.connus },
@@ -171,7 +171,7 @@ function Detailed({ data }: { data: Marches }) {
             <tbody>
               {rows.map((a) => (
                 <tr key={a.id}>
-                  <td>{label(a)} <span className="ui-code">{a.id}{a.centrale ? ` · centrale d’achat (${a.centrale})` : ''}</span></td>
+                  <td>{label(a)} <span className="ui-code">{a.id}{a.centrale ? `, centrale d’achat (${a.centrale})` : ''}</span></td>
                   <td className="num">{a.connus}</td><td className="num">{a.unique}</td><td className="num"><strong>{frNum(a.taux, 1)} %</strong></td>
                   <td className="num">{a.taux_hors_spmc != null ? `${frNum(a.taux_hors_spmc, 1)} %` : '—'}</td>
                   <td className="num">{a.taux_robuste != null ? `${frNum(a.taux_robuste, 1)} % (${a.n_robuste})` : '—'}</td>

@@ -81,7 +81,7 @@ export function SimpleView({ data }: Props) {
           key: 'pack-ukraine',
           label: 'Ukraine (APD nette)',
           value: data.pays.find((p) => p.code === 'UKR')?.net_2024 || 0,
-          tip: "Seule l'APD OCDE. L'aide militaire (Md€) est hors APD — voir le zoom Ukraine.",
+          tip: "Seule l'APD OCDE. L'aide militaire (Md€) est hors APD : voir le zoom Ukraine.",
           drill: { kind: 'pack', pack: 'ukraine' },
         },
         {
@@ -135,7 +135,7 @@ export function SimpleView({ data }: Props) {
           key: p.code,
           label: p.nom,
           value: p.net_2024 || 0,
-          tip: `Maghreb — net ${frNum(p.net_2024, 1)} ; humanitaire ${frNum(p.huma_2024, 1)} M USD.`,
+          tip: `Maghreb : net ${frNum(p.net_2024, 1)} ; humanitaire ${frNum(p.huma_2024, 1)} M USD.`,
           drill: { kind: 'pays', code: p.code },
         }));
     }
@@ -152,7 +152,7 @@ export function SimpleView({ data }: Props) {
       const rows: Row[] = [];
       for (const m of ue) {
         for (const y of ['2020', '2022', '2024']) {
-          if (m.net[y] != null) rows.push({ key: m.code + y, label: `${m.code === '4EU002' ? 'Commission' : 'FED'} ${y}`, value: m.net[y] || 0, tip: `${m.nom} — part APD de la contribution française, ${y} (M USD).`, drill: { kind: 'root' } });
+          if (m.net[y] != null) rows.push({ key: m.code + y, label: `${m.code === '4EU002' ? 'Commission' : 'FED'} ${y}`, value: m.net[y] || 0, tip: `${m.nom} : part APD de la contribution française, ${y} (M USD).`, drill: { kind: 'root' } });
         }
       }
       return rows;
@@ -198,7 +198,7 @@ export function SimpleView({ data }: Props) {
           value: e.unite.includes('Md') ? v * 1000 : v, // Md€ ×1000 : longueur de barre seulement (voir l'avertissement)
           shown: `${frNum(v, 2)} ${e.unite}`,
           short: e.unite.includes('Md') ? `${frNum(v, 1)} Md€` : frNum(v, 0),
-          tip: `HORS APD · ${e.organisme}. Compté : ${e.ce_qui_est_compte.slice(0, 180)}… Ne compte pas : ${e.ce_qui_ne_l_est_pas.slice(0, 120)}… Fiabilité : ${e.fiabilite}.`,
+          tip: `HORS APD, ${e.organisme}. Compté : ${e.ce_qui_est_compte.slice(0, 180)}… Ne compte pas : ${e.ce_qui_ne_l_est_pas.slice(0, 120)}… Fiabilité : ${e.fiabilite}.`,
           drill: { kind: 'pack', pack: 'ukraine' },
         });
       }
@@ -211,21 +211,21 @@ export function SimpleView({ data }: Props) {
       return [
         {
           key: 'pse-net',
-          label: 'PSE — APD nette 2024',
+          label: 'PSE : APD nette 2024',
           value: pse.net['2024'] || 0,
           tip: pse.note,
           drill: { kind: 'pays', code: 'PSE' },
         },
         {
           key: 'pse-huma',
-          label: 'PSE — humanitaire 2024',
+          label: 'PSE : humanitaire 2024',
           value: pse.humanitaire['2024'] || 0,
           tip: 'Aide humanitaire incluse dans l’APD (mesure 216).',
           drill: { kind: 'pays', code: 'PSE' },
         },
         {
           key: 'isr',
-          label: 'Israël — APD',
+          label: 'Israël : APD',
           value: 0,
           tip: `${ip.israel.preuve} ${ip.israel.ne_pas_conclure}`,
           drill: { kind: 'root' },
@@ -261,7 +261,7 @@ export function SimpleView({ data }: Props) {
             : drill.pack === 'afrique'
               ? 'Afrique (agrégats)'
               : drill.pack === 'ukraine'
-                ? 'Ukraine — APD et hors APD'
+                ? 'Ukraine : APD et hors APD'
                 : drill.pack === 'ue'
                   ? 'Via l’Union européenne'
                   : drill.pack === 'multi'

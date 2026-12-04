@@ -60,7 +60,7 @@ export function DetailedView({ data }: Props) {
           {TOC.map(([id, l]) => <a key={id} href={`#${id}`} aria-current={active === id}>{l}</a>)}
         </nav>
       </div>
-      <Card id="pays" title={<>Table pays — APD nette 2024</>}>
+      <Card id="pays" title={<>Table pays : APD nette 2024</>}>
         <p className="ui-card__desc">
           {data.pays.length} receveurs DAC2A. Unité : {data.meta.unite_pays || 'M USD courants'}. Source : {data.meta.source}
         </p>
@@ -116,7 +116,7 @@ export function DetailedView({ data }: Props) {
           items={rows.map((p) => ({
             key: p.code,
             title: p.nom,
-            sub: <>{p.code}{p.region ? ` · ${p.region}` : ''}</>,
+            sub: <>{p.code}{p.region ? `, ${p.region}` : ''}</>,
             highlight: { label: 'net 2024', value: frNum(p.net_2024, 2) },
             fields: [
               { label: 'Dons', value: frNum(p.dons_2024, 2) },
@@ -164,7 +164,7 @@ export function DetailedView({ data }: Props) {
           <span className="ui-badge">{data.packs.maghreb.source}</span>
         </p>
         <p>
-          Net bilatéral 2024 : <strong>{frNum(data.packs.maghreb.net_bilateral, 2)} M USD</strong> — multilatéral imputé{' '}
+          Net bilatéral 2024 : <strong>{frNum(data.packs.maghreb.net_bilateral, 2)} M USD</strong>, multilatéral imputé{' '}
           {frNum(data.packs.maghreb.multilateral_impute, 2)}.
         </p>
         <div className="ui-table-wrap" tabIndex={0}>
@@ -200,9 +200,9 @@ export function DetailedView({ data }: Props) {
               <strong>
                 {frNum(e.valeur_basse, 2)} {e.unite}
               </strong>{' '}
-              — {e.libelle}
+              : {e.libelle}
               <div className="ui-note">
-                {e.organisme} · {e.annee} · {e.fiabilite}
+                {e.organisme}, {e.annee}, {e.fiabilite}
               </div>
               <p>
                 <em>Compté :</em> {e.ce_qui_est_compte}
@@ -219,7 +219,7 @@ export function DetailedView({ data }: Props) {
         <h3>Cascade UE</h3>
         <p>{uk.cascade_ue.note}</p>
         <p>
-          Kiel — part UE attribuée à la FR : <strong>{frNum(uk.cascade_ue.kiel_part_ue_attribuee_md_eur, 1)} Md€</strong> ;
+          Kiel, part UE attribuée à la FR : <strong>{frNum(uk.cascade_ue.kiel_part_ue_attribuee_md_eur, 1)} Md€</strong> ;
           bilatéral + part UE : <strong>{frNum(uk.cascade_ue.kiel_bilateral_plus_part_ue_md_eur, 1)} Md€</strong> (
           {uk.cascade_ue.fiabilite}).
         </p>
@@ -248,7 +248,7 @@ export function DetailedView({ data }: Props) {
               <span className="ui-badge ui-badge--ok">{ip.territoires_palestiniens.fiabilite}</span>
             </p>
             <p>
-              Net 2024 : {frNum(ip.territoires_palestiniens.net['2024'], 2)} M USD — humanitaire{' '}
+              Net 2024 : {frNum(ip.territoires_palestiniens.net['2024'], 2)} M USD, humanitaire{' '}
               {frNum(ip.territoires_palestiniens.humanitaire['2024'], 2)}.
             </p>
             <p className="ui-note">{ip.territoires_palestiniens.note}</p>
@@ -267,8 +267,8 @@ export function DetailedView({ data }: Props) {
                 <tr><td>Prélèvement sur recettes UE (exécuté)</td><td>{frNum(data.ue.budget_ue_2024.psr_ue_execute_md_eur, 1)} Md€</td></tr>
                 <tr><td>Ressources propres totales versées</td><td>{frNum(data.ue.budget_ue_2024.ressources_propres_totales_md_eur, 1)} Md€</td></tr>
                 <tr><td>Dépenses UE en France (hors NGEU)</td><td>{frNum(data.ue.budget_ue_2024.depenses_ue_en_france_md_eur, 1)} Md€</td></tr>
-                <tr><td>Solde net — méthode comptable</td><td>{frNum(data.ue.budget_ue_2024.solde_net_comptable_md_eur, 1)} Md€</td></tr>
-                <tr><td>Solde net — méthode Commission</td><td>{frNum(data.ue.budget_ue_2024.solde_net_methode_commission_md_eur, 1)} Md€</td></tr>
+                <tr><td>Solde net, méthode comptable</td><td>{frNum(data.ue.budget_ue_2024.solde_net_comptable_md_eur, 1)} Md€</td></tr>
+                <tr><td>Solde net, méthode Commission</td><td>{frNum(data.ue.budget_ue_2024.solde_net_methode_commission_md_eur, 1)} Md€</td></tr>
                 <tr><td>NextGenerationEU reçu</td><td>{frNum(data.ue.budget_ue_2024.ngeu_recus_md_eur, 1)} Md€</td></tr>
                 {Object.entries(data.ue.budget_ue_2024.detail_ressources_md_eur).map(([k, v]) => (
                   <tr key={k}><td>dont ressource {k}</td><td>{frNum(v, 1)} Md€</td></tr>
@@ -278,7 +278,7 @@ export function DetailedView({ data }: Props) {
           </div>
           {data.ue.serie_psr_ue_jaune_plf_2027 && (
             <p>
-              PSR-UE exécuté : {Object.entries(data.ue.serie_psr_ue_jaune_plf_2027.psr_ue_execute).map(([y, v]) => `${y} : ${frNum(v / 1000, 1)} Md€`).join(' · ')} ;
+              PSR-UE exécuté : {Object.entries(data.ue.serie_psr_ue_jaune_plf_2027.psr_ue_execute).map(([y, v]) => `${y} : ${frNum(v / 1000, 1)} Md€`).join(',')} ;
               LFI 2026 : {frNum(data.ue.serie_psr_ue_jaune_plf_2027.psr_ue_lfi['2026'] / 1000, 1)} Md€ ; PLF 2027 : {frNum(data.ue.serie_psr_ue_jaune_plf_2027.psr_ue_lfi['2027_plf'] / 1000, 1)} Md€.
               Solde net 2025 : {frNum(data.ue.serie_psr_ue_jaune_plf_2027.solde_net_2025.comptable_md_eur, 1)} Md€ (comptable), {frNum(data.ue.serie_psr_ue_jaune_plf_2027.solde_net_2025.commission_hors_ngeu_md_eur, 1)} Md€ (Commission, hors NGEU).
             </p>
@@ -303,7 +303,7 @@ export function DetailedView({ data }: Props) {
                       {f.montant_france_md_eur != null
                         ? `${frNum(f.montant_france_md_eur, 1)} Md€`
                         : f.montant_france_meur
-                          ? Object.entries(f.montant_france_meur).map(([k, v]) => `${k} : ${frNum(v, 1)} M€`).join(' · ')
+                          ? Object.entries(f.montant_france_meur).map(([k, v]) => `${k} : ${frNum(v, 1)} M€`).join(',')
                           : 'non chiffré'}
                     </td>
                     <td>{f.statut}</td>
@@ -348,7 +348,7 @@ export function DetailedView({ data }: Props) {
           <p className="ui-note">{data.fep.nature}</p>
           <ul>
             {data.fep.sources.map((x) => (
-              <li key={x.url}><a href={x.url} target="_blank" rel="noreferrer">{x.nom}</a> — <em>{x.citation}</em></li>
+              <li key={x.url}><a href={x.url} target="_blank" rel="noreferrer">{x.nom}</a> : <em>{x.citation}</em></li>
             ))}
           </ul>
           <h3>Manques</h3>
@@ -380,10 +380,10 @@ export function DetailedView({ data }: Props) {
             Données UI : <code>app/public/aide-app.json</code> (généré depuis <code>data/</code>)
           </li>
           <li>
-            Complet : <code>data/aide-par-pays.json</code> · guerre : <code>data/aide-guerre-et-geopolitique.json</code> · UE/FEP : <code>data/international/</code>
+            Complet : <code>data/aide-par-pays.json</code> ; guerre : <code>data/aide-guerre-et-geopolitique.json</code> ; UE/FEP : <code>data/international/</code>
           </li>
           <li>
-            Connecteurs : <code>python3 -m connectors oecd_apd</code> · <code>decp_ods</code> · <code>check</code>. Build historique : <code>python3 tools/build_aides.py</code> (extractions <code>data/raw/dac2a_*.csv</code>)
+            Connecteurs : <code>python3 -m connectors oecd_apd</code>, <code>decp_ods</code>, <code>check</code>. Build historique : <code>python3 tools/build_aides.py</code> (extractions <code>data/raw/dac2a_*.csv</code>)
           </li>
           <li>
             Catalogue : <code>SOURCES.md</code> / <code>sources.json</code>
