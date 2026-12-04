@@ -276,7 +276,8 @@ main { padding-bottom: var(--sp-16); }
 
 /* Boucle 6 : sous 640 px, les tableaux à 3 colonnes tiennent dans la largeur (en-têtes sur 2 lignes, marges réduites). */
 @media (max-width: 640px) {
-  .ui-table[data-cols='3'] thead th { white-space: normal; }
+  .ui-table[data-cols='3'] thead th { white-space: normal; letter-spacing: 0.02em; }
+  .ui-table[data-cols='3'] thead th:not(:first-child) { white-space: normal; }
   .ui-table[data-cols='3'] th, .ui-table[data-cols='3'] td { padding-inline: var(--sp-2); }
   .ui-table[data-cols='3'] td:not(:first-child) { white-space: nowrap; }
 }
