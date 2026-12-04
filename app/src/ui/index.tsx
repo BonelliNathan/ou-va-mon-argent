@@ -9,34 +9,18 @@ const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).jo
 /* ---------- Mouvement ---------- */
 export const EASE_OUT = [0.22, 1, 0.36, 1] as const;
 
-/** Apparition au scroll (fade + translation). Neutralisée si prefers-reduced-motion. */
-export function Reveal({ children, delay = 0, className, style, as = "div" }: { children: ReactNode; delay?: number; className?: string; style?: React.CSSProperties; as?: "div" | "section" | "li" }) {
-  const reduce = useReducedMotion();
-  const C = motion[as];
-  if (reduce) return <C className={className} style={style}>{children}</C>;
-  return (
-    <C
-      className={className}
-      style={style}
-      initial={{ opacity: 0, y: 18 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '0px 0px -40px 0px' }}
-      transition={{ duration: 0.5, delay, ease: EASE_OUT }}
-    >
-      {children}
-    </C>
-  );
+/** Conteneur simple (l'ancienne apparition « fondu + glissement au scroll » est supprimée : marqueur de mouvement générique). */
+export function Reveal({ children, className, style, as = "div" }: { children: ReactNode; delay?: number; className?: string; style?: React.CSSProperties; as?: "div" | "section" | "li" }) {
+  const C = as;
+  return <C className={className} style={style}>{children}</C>;
 }
 
 /* ---------- Card ---------- */
 type CardProps = { kicker?: string; title?: ReactNode; desc?: ReactNode; actions?: ReactNode; children?: ReactNode; id?: string; className?: string; delay?: number };
 export function Card({ kicker, title, desc, actions, children, id, className, delay = 0 }: CardProps) {
-  const reduce = useReducedMotion();
-  const props = reduce
-    ? {}
-    : { initial: { opacity: 0, y: 22 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true, margin: '0px 0px -40px 0px' }, transition: { duration: 0.55, delay, ease: EASE_OUT } };
+  void delay;
   return (
-    <motion.section id={id} className={cx('ui-card', className)} {...props}>
+    <section id={id} className={cx('ui-card', className)}>
       {(title || kicker || actions) && (
         <header className="ui-card__head">
           <div>
@@ -48,7 +32,7 @@ export function Card({ kicker, title, desc, actions, children, id, className, de
         </header>
       )}
       {children}
-    </motion.section>
+    </section>
   );
 }
 
@@ -69,20 +53,45 @@ export function CountUp({ value, decimals = 0 }: { value: number; decimals?: num
 }
 
 type MetricProps = { label: string; value: number | null | undefined; unit?: string; decimals?: number; hint?: ReactNode; color?: string; delay?: number };
-export function Metric({ label, value, unit, decimals = 0, hint, color, delay = 0 }: MetricProps) {
+/** Ligne de ticket : libellé ……… montant (pointillés de conduite), précision en dessous. */
+export function Metric({ label, value, unit, decimals = 0, hint, delay = 0 }: MetricProps) {
+  const reduce = useReducedMotion();
   return (
-    <Reveal className="ui-metric" delay={delay} style={color ? ({ ['--metric-color' as string]: color } as React.CSSProperties) : undefined}>
-      <div className="ui-metric__label">{label}</div>
-      <div className="ui-metric__value">
-        {value == null ? '—' : <CountUp value={value} decimals={decimals} />}
-        {unit && <span className="ui-metric__unit">{unit}</span>}
+    <motion.div
+      className="ui-metric"
+      initial={reduce ? false : { opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: 0.25, delay: reduce ? 0 : 0.15 + delay }}
+    >
+      <div className="ui-metric__row">
+        <span className="ui-metric__label">{label}</span>
+        <span className="ui-metric__dots" aria-hidden="true" />
+        <span className="ui-metric__value">
+          {value == null ? '—' : <CountUp value={value} decimals={decimals} />}
+          {unit && <span className="ui-metric__unit">{unit}</span>}
+        </span>
       </div>
       {hint && <div className="ui-metric__hint">{hint}</div>}
-    </Reveal>
+    </motion.div>
   );
 }
-export function Metrics({ children }: { children: ReactNode }) {
-  return <div className="ui-metrics">{children}</div>;
+/** Le ticket : en-tête centré, lignes, bord inférieur dentelé (découpe du ticket). */
+export function Metrics({ children, title = 'Ticket', sub }: { children: ReactNode; title?: string; sub?: string }) {
+  const reduce = useReducedMotion();
+  return (
+    <motion.div
+      className="ui-ticket"
+      initial={reduce ? false : { clipPath: 'inset(0 0 100% 0)' }}
+      animate={{ clipPath: 'inset(0 0 -12px 0)' }}
+      transition={{ duration: 0.7, ease: [0.3, 0.7, 0.2, 1] }}
+    >
+      <div className="ui-ticket__head">
+        <div className="ui-ticket__title">{title}</div>
+        {sub && <div className="ui-ticket__sub">{sub}</div>}
+      </div>
+      <div className="ui-metrics">{children}</div>
+    </motion.div>
+  );
 }
 
 /* ---------- Chart wrapper ---------- */

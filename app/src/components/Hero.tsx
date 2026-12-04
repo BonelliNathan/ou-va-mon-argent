@@ -4,19 +4,22 @@ import { EASE_OUT, Metric, Metrics } from '../ui';
 
 type Props = { sujet: Sujet; mode: Mode; aide: AideApp | null; marches: Marches | null; prix: PrixUnitaires | null };
 
-const COPY: Record<Sujet, { eyebrow: string; title: [string, string]; lead: string }> = {
+const COPY: Record<Sujet, { eyebrow: string; meta: string; title: [string, string]; lead: string }> = {
   aide: {
-    eyebrow: 'Aide publique au développement · 2024',
+    eyebrow: 'Aide publique au développement',
+    meta: 'Année 2024, source OCDE',
     title: ['Où va l’aide française ', 'à l’étranger ?'],
     lead: 'Versements nets de la France par zone, pays et organisation, d’après l’OCDE. Unités : millions de dollars US courants. L’aide militaire à l’Ukraine est hors APD et présentée à part.',
   },
   marches: {
-    eyebrow: 'Commande publique · offre unique',
+    eyebrow: 'Commande publique, offre unique',
+    meta: 'Source DECP',
     title: ['Qui achète sans ', 'vraie concurrence ?'],
     lead: 'Part des marchés publics n’ayant reçu qu’une seule offre, par acheteur, d’après les données essentielles (DECP). Un taux élevé n’est pas une preuve d’irrégularité.',
   },
   prix: {
-    eyebrow: 'Prix unitaires · premier relevé',
+    eyebrow: 'Prix unitaires, premier relevé',
+    meta: 'Pièces de marchés publics',
     title: ['Combien coûte ', 'une chaise d’école ?'],
     lead: 'Prix unitaires de mobilier lus dans des pièces de marchés publics. Échantillon minuscule : chaque ligne renvoie à sa source.',
   },
@@ -30,13 +33,14 @@ export function Hero({ sujet, mode, aide, marches, prix }: Props) {
     : { initial: { opacity: 0, y: 14 }, animate: { opacity: 1, y: 0 }, exit: { opacity: 0, y: -8 }, transition: { duration: 0.45, ease: EASE_OUT } };
   return (
     <AnimatePresence mode="wait" initial={false}>
-      <motion.div key={sujet} {...fade}>
-        <span className="ui-eyebrow">{c.eyebrow}</span>
-        <h1 aria-label={c.title.join('')}>
-          <Words text={c.title[0]} reduce={!!reduce} />
-          <em><Words text={c.title[1]} reduce={!!reduce} offset={c.title[0].split(' ').length} /></em>
-        </h1>
-        <p className="ui-hero__lead">{c.lead}</p>
+      <motion.div key={sujet} {...fade} className={`ui-hero__grid${mode === 'simple' ? '' : ' ui-hero__grid--solo'}`}>
+        <div className="ui-hero__text">
+          <div className="ui-hero__meta"><span>{c.eyebrow}</span><span>{c.meta}</span></div>
+          <h1 aria-label={c.title.join('')}>
+            {c.title[0].trimEnd()}<br />{c.title[1]}
+          </h1>
+          <p className="ui-hero__lead">{c.lead}</p>
+        </div>
         {mode === 'simple' && (
           <div className="ui-hero__metrics">
             <HeroMetrics sujet={sujet} aide={aide} marches={marches} prix={prix} />
@@ -47,27 +51,6 @@ export function Hero({ sujet, mode, aide, marches, prix }: Props) {
   );
 }
 
-/** Titre révélé mot par mot (masqué aux lecteurs d'écran : le h1 porte aria-label). */
-function Words({ text, reduce, offset = 0 }: { text: string; reduce: boolean; offset?: number }) {
-  const words = text.split(/(?<= )/);
-  if (reduce) return <span aria-hidden="true">{text}</span>;
-  return (
-    <span aria-hidden="true">
-      {words.map((w, i) => (
-        <motion.span
-          key={i}
-          className="w"
-          initial={{ opacity: 0, y: '0.4em', filter: 'blur(6px)' }}
-          animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-          transition={{ duration: 0.6, delay: 0.05 + (offset + i) * 0.07, ease: EASE_OUT }}
-        >
-          {w}
-        </motion.span>
-      ))}
-    </span>
-  );
-}
-
 function HeroMetrics({ sujet, aide, marches, prix }: Omit<Props, 'mode'>) {
   if (sujet === 'aide' && aide) {
     const afr = aide.packs.afrique.lignes.find((l) => l.code === 'F')?.net_2024 ?? null;
@@ -75,7 +58,7 @@ function HeroMetrics({ sujet, aide, marches, prix }: Omit<Props, 'mode'>) {
     const ukr = aide.pays.find((p) => p.code === 'UKR')?.net_2024 ?? null;
     const pse = aide.pays.find((p) => p.code === 'PSE')?.net_2024 ?? null;
     return (
-      <Metrics>
+      <Metrics title="Ticket : aide 2024" sub="APD nette, millions de dollars US courants">
         <Metric label="Organisations multilatérales" value={multi} unit="M USD" hint="Banque mondiale, ONU, UE… (somme des contributions nettes)" />
         <Metric label="Afrique (agrégat OCDE)" value={afr} unit="M USD" hint="APD nette bilatérale 2024" delay={0.06} />
         <Metric label="Ukraine (APD nette)" value={ukr} unit="M USD" hint="Hors aide militaire" delay={0.12} />
@@ -86,7 +69,7 @@ function HeroMetrics({ sujet, aide, marches, prix }: Omit<Props, 'mode'>) {
   if (sujet === 'marches' && marches) {
     const r = marches.reference;
     return (
-      <Metrics>
+      <Metrics title={marches ? `Ticket : commande publique ${marches.meta.annee}` : 'Ticket : commande publique'} sub="Part des marchés à offre unique">
         <Metric label="Marchés à offre unique" value={r.taux_national_pct} decimals={1} unit="%" hint={`National ${marches.meta.annee}, à nombre d’offres connu`} />
         <Metric label="Hors marchés sans concurrence" value={r.taux_national_hors_spmc_pct} decimals={1} unit="%" hint="Sans les marchés passés sans mise en concurrence" delay={0.06} />
         {r.taux_robuste_national_pct != null && <Metric label="Indicateur robuste" value={r.taux_robuste_national_pct} decimals={1} unit="%" hint="≥ 40 000 €, hors accords-cadres et centrales" delay={0.12} />}
@@ -98,7 +81,7 @@ function HeroMetrics({ sujet, aide, marches, prix }: Omit<Props, 'mode'>) {
     const acheteurs = new Set(prix.lignes.map((l) => l.acheteur)).size;
     const chaises = prix.lignes.filter((l) => l.categorie === 'chaise').map((l) => l.prix_ht);
     return (
-      <Metrics>
+      <Metrics title="Ticket : prix unitaires" sub="Premier relevé, mobilier scolaire">
         <Metric label="Lignes de prix relevées" value={prix.lignes.length} hint="Chaque ligne cite sa pièce source" />
         <Metric label="Acheteurs" value={acheteurs} hint="Échantillon non représentatif" delay={0.06} />
         {chaises.length > 0 && <Metric label="Chaise : prix le plus bas relevé" value={Math.min(...chaises)} decimals={2} unit="€ HT" delay={0.12} />}
@@ -107,8 +90,8 @@ function HeroMetrics({ sujet, aide, marches, prix }: Omit<Props, 'mode'>) {
     );
   }
   return (
-    <div className="ui-metrics" aria-busy="true">
-      {[0, 1, 2, 3].map((i) => <div key={i} className="ui-skeleton" style={{ height: 118 }} />)}
+    <div className="ui-ticket" aria-busy="true">
+      <div className="ui-skeleton" style={{ height: 220 }} />
     </div>
   );
 }
