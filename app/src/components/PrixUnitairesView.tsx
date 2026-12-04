@@ -96,22 +96,6 @@ export function PrixUnitairesView({ data, mode }: { data: PrixUnitaires; mode: M
         }
       >
         <Callout tone="warn"><strong>Échantillon minuscule, non comparable.</strong> {data.meta.avertissement}</Callout>
-        <ul className="ui-ranges" aria-label="Fourchette de prix par année">
-          {Object.entries(g.par_annee).map(([a, v]) => (
-            <li key={a} className="ui-range">
-              <span className="ui-range__yr">{a}</span>
-              {v.min_ht === v.max_ht ? (
-                <span className="ui-range__val"><span className="ui-range__num">{frNum(v.min_ht, 2)}</span> € HT</span>
-              ) : (
-                <span className="ui-range__val">
-                  <span className="ui-range__de">de</span> <span className="ui-range__num">{frNum(v.min_ht, 2)}</span>
-                  <span className="ui-range__de"> à</span> <span className="ui-range__num">{frNum(v.max_ht, 2)}</span> € HT
-                </span>
-              )}
-              <span className="ui-range__meta">{v.n} ligne{v.n > 1 ? 's' : ''}, {v.acheteurs} acheteur{v.acheteurs > 1 ? 's' : ''}</span>
-            </li>
-          ))}
-        </ul>
         {pts.length > 0 && (
           <ChartFrame
             height={pts.length * (narrow ? 58 : 38) + 40}
@@ -145,6 +129,22 @@ export function PrixUnitairesView({ data, mode }: { data: PrixUnitaires; mode: M
             </ResponsiveContainer>
           </ChartFrame>
         )}
+        <ul className="ui-ranges" aria-label="Fourchette de prix par année">
+          {Object.entries(g.par_annee).map(([a, v]) => (
+            <li key={a} className="ui-range">
+              <span className="ui-range__yr">{a}</span>
+              {v.min_ht === v.max_ht ? (
+                <span className="ui-range__val"><span className="ui-range__num">{frNum(v.min_ht, 2)}</span> € HT</span>
+              ) : (
+                <span className="ui-range__val">
+                  <span className="ui-range__de">de</span> <span className="ui-range__num">{frNum(v.min_ht, 2)}</span>
+                  <span className="ui-range__de"> à</span> <span className="ui-range__num">{frNum(v.max_ht, 2)}</span> € HT
+                </span>
+              )}
+              <span className="ui-range__meta">{v.n} ligne{v.n > 1 ? 's' : ''}, {v.acheteurs} acheteur{v.acheteurs > 1 ? 's' : ''}</span>
+            </li>
+          ))}
+        </ul>
         {selRow && (
           <div className="ui-explain" role="status">
             <strong>{selRow.description}</strong>

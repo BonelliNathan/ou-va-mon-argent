@@ -58,13 +58,13 @@ export function Hero(p: Props) {
           <p className="ui-hero__meta">{c.meta}</p>
           <h1>{nbsp(c.title)}</h1>
           <EnClair {...p} />
-          {sujet !== 'argent' && simple && <MaPart {...p} />}
+          {(sujet === 'aide' || sujet === 'prix') && simple && <MaPart {...p} />}
           {sujet !== 'argent' && <SourcesDe {...p} />}
           {sujet === 'argent' && <SimForm argent={p.argent} />}
           {sujet === 'argent' && <SourcesDe {...p} />}
         </div>
         {(simple || sujet === 'argent') && (
-          <div className="ui-hero__metrics">
+          <div className="ui-hero__metrics" {...(sujet === 'argent' ? { id: 'ton-ticket', tabIndex: -1, role: 'region', 'aria-label': 'Ton ticket : où va ton impôt' } : {})}>
             <HeroMetrics {...p} />
           </div>
         )}
@@ -82,7 +82,7 @@ function EnClair({ sujet, aide, marches, prix, sim, argent }: Props) {
     return (
       <p className="ui-hero__lead">
         {base === 100 && argent.impot == null ? 'Sur 100 € d’impôt, ' : `Sur tes ${frNum(base, 0)} € d’impôt, `}
-        <Annote>{euros(a.montant)}</Annote> financent la mission « {court(a.nom)} » et {euros(b.montant)} la mission « {court(b.nom)} ».
+        <Annote>{euros(a.montant)}</Annote> vont à « {court(a.nom)} » et {euros(b.montant)} à « {court(b.nom)} », les deux plus gros postes du budget de l’État.
       </p>
     );
   }
@@ -227,12 +227,11 @@ function HeroMetrics({ sujet, aide, marches, prix, sim, argent, onGoArgent }: Pr
   if (sujet === 'marches' && marches) {
     const r = marches.reference;
     return (
-      <Metrics title={`Ticket : commande publique ${marches.meta.annee}`} sub="Part des marchés à offre unique">
+      <Metrics title={`Ticket : marchés ${marches.meta.annee}`} sub="Part des marchés à offre unique">
         <MetricPrimary label="Marchés à offre unique" value={r.taux_national_pct} decimals={1} unit="%" hint={`National ${marches.meta.annee}, à nombre d’offres connu`} />
         <Metric label="Hors marchés sans concurrence" value={r.taux_national_hors_spmc_pct} decimals={1} unit="%" />
         {r.taux_robuste_national_pct != null && <Metric label="Indicateur robuste" value={r.taux_robuste_national_pct} decimals={1} unit="%" hint="≥ 40 000 €, hors accords-cadres et centrales" />}
         <Metric label="Acheteurs analysés" value={marches.acheteurs.length} hint="Avec au moins 50 marchés à nombre d’offres connu" />
-        <Metric label="Ta part" display={<span className="ui-metric__text">non calculée</span>} hint="Les montants DECP sont des plafonds d’accords-cadres : ils ne s’additionnent pas." />
       </Metrics>
     );
   }
