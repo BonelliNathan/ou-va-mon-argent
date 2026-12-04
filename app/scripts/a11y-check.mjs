@@ -14,7 +14,7 @@ for (const w of [390, 1280]) {
   const p = await b.newPage({ viewport: { width: w, height: 900 }, reducedMotion: 'reduce', colorScheme: dark ? 'dark' : 'light' });
   await p.goto(url, { waitUntil: 'networkidle' });
   for (const s of ['argent', 'aide', 'marches', 'prix']) for (const m of ['simple', 'detaille']) {
-    await p.click(`[data-sujet="${s}"]`); await p.click(`[data-mode-btn="${m}"]`); await p.waitForTimeout(400);
+    await p.click(s === 'argent' ? '[data-lien-simulateur]' : `[data-sujet="${s}"]`); await p.click(`[data-mode-btn="${m}"]`); await p.waitForTimeout(400);
     await p.addScriptTag({ content: axe });
     const res = await p.evaluate(async () => (await window.axe.run(document, { runOnly: ['wcag2a', 'wcag2aa', 'best-practice'] })).violations.map((v) => ({ id: v.id, impact: v.impact, n: v.nodes.length, ex: v.nodes.slice(0, 2).map((n) => n.target.join(' ') + ' :: ' + (n.failureSummary || '').split('\n')[1]) })));
     total += res.length;

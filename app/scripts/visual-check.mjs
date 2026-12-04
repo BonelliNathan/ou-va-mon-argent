@@ -25,9 +25,11 @@ const SUJETS = ['argent', 'aide', 'marches', 'prix'];
 const MODES = ['Simple', 'Détaillé'];
 
 async function setSujet(page, s) {
-  const btn = page.locator(`[data-sujet="${s}"]`);
-  if (await btn.count()) await btn.first().click();
-  else await page.selectOption('select[aria-label="Sujet"]', s);
+  if (s === 'argent') { // le simulateur est atteint par le bouton « Où va mon argent ? » de l'en-tête
+    await page.locator('[data-lien-simulateur]').first().click();
+    return;
+  }
+  await page.locator(`[data-sujet="${s}"]`).first().click();
 }
 async function setMode(page, m) {
   const btn = page.locator(`[data-mode-btn="${m}"]`);
