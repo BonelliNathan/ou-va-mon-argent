@@ -14,7 +14,7 @@ body {
   background: var(--c-paper);
   font-feature-settings: 'cv11', 'ss01';
   -webkit-font-smoothing: antialiased;
-  overflow-wrap: anywhere;   /* aucun mot (URL, SIRET…) ne peut faire déborder */
+  overflow-wrap: break-word; /* les mots longs (URL, SIRET…) ne débordent pas, sans couper les mots ordinaires */
 }
 #root { min-height: 100vh; display: flex; flex-direction: column; }
 img { max-width: 100%; }
