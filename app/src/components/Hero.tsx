@@ -1,7 +1,7 @@
 import { useState, type ReactNode } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import type { AideApp, Marches, Mode, PrixUnitaires, Sujet } from '../lib/types';
-import { frNum } from '../lib/format';
+import { frNum, frParts } from '../lib/format';
 import { court, MISSION_APD, MISSION_ECOLE, partDe, repartir, usdVersEurParHabitant, type Simulateur } from '../lib/budget';
 import type { MonArgent } from '../hooks/useMonArgent';
 import { Annote, EASE_OUT, Metric, MetricPrimary, Metrics } from '../ui';
@@ -166,7 +166,7 @@ function HeroMetrics({ sujet, aide, marches, prix, sim, argent, onGoArgent }: Pr
           value={base}
           decimals={0}
           unit="€"
-          hint={e ? `${frNum(e.ir.parts, 1)} part${e.ir.parts > 1 ? 's' : ''}, revenu net imposable ${frNum(e.ir.revenuNetImposable, 0)} €` : impot ? undefined : 'Saisis ton impôt ou ton salaire à gauche'}
+          hint={e ? `${frParts(e.ir.parts)} part${e.ir.parts > 1 ? 's' : ''}, revenu net imposable ${frNum(e.ir.revenuNetImposable, 0)} €` : impot ? undefined : 'Saisis ton impôt ou ton salaire à gauche'}
         />
         {top.map((m) => <Metric key={m.nom} label={`dont ${court(m.nom)}`} value={m.montant} decimals={d} unit="€" flow />)}
         <Metric label={`dont les ${reste.length} autres missions`} value={reste.reduce((a, m) => a + m.montant, 0)} decimals={d} unit="€" flow />

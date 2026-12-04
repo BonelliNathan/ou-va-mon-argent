@@ -2,7 +2,7 @@
 // Tout est calculé dans le navigateur. Méthode : docs/methode-mon-argent.md.
 import { useState } from 'react';
 import type { Mode } from '../lib/types';
-import { frNum } from '../lib/format';
+import { frNum, frParts } from '../lib/format';
 import { court, repartir, totalNet, type Simulateur } from '../lib/budget';
 import { BAREME_2026 } from '../lib/impot';
 import type { MonArgent } from '../hooks/useMonArgent';
@@ -123,7 +123,7 @@ function DetailCalcul({ argent }: { argent: MonArgent }) {
     ['CSG déductible', -e.salaires.reduce((a, x) => a + x.csgDeductible, 0)],
     ['Déduction de 10 % pour frais professionnels', -e.abattements.reduce((a, x) => a + x, 0)],
     ['Revenu net imposable', ir.revenuNetImposable],
-    [`Impôt au barème (${frNum(ir.parts, 1)} parts)`, ir.impotBrut],
+    [`Impôt au barème (${frParts(ir.parts)} parts)`, ir.impotBrut],
     ...(ir.plafonne ? [['Après plafonnement du quotient familial', ir.impotApresPlafonnement] as [string, number]] : []),
     ...(ir.decote > 0 ? [['Décote', -ir.decote] as [string, number]] : []),
     ['Impôt sur le revenu estimé', ir.impot],
