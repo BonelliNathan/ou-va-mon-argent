@@ -1,10 +1,11 @@
-# Publication du site sur GitHub Pages (gratuit, dépôt public). Lancement manuel uniquement pour l'instant.
+# Publication du site sur GitHub Pages (gratuit, dépôt public), à chaque push sur main ou à la main.
 # Build Node dans app/ (vite build + pré-rendu Playwright avec le Chrome du runner), puis déploiement officiel.
 name: Publier sur GitHub Pages
 
 on:
-  # En pause : Pages n'est pas encore activé sur le dépôt (chaque push créait un run en échec).
-  # Remettre `push: branches: [main]` une fois Pages activé (Settings → Pages → Source : GitHub Actions).
+  # Pages est activé (Settings → Pages → Source : GitHub Actions).
+  push:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
