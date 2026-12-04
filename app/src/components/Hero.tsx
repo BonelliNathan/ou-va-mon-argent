@@ -1,8 +1,8 @@
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
-import type { AideApp, Marches, PrixUnitaires, Sujet } from '../lib/types';
+import type { AideApp, Marches, Mode, PrixUnitaires, Sujet } from '../lib/types';
 import { EASE_OUT, Metric, Metrics } from '../ui';
 
-type Props = { sujet: Sujet; aide: AideApp | null; marches: Marches | null; prix: PrixUnitaires | null };
+type Props = { sujet: Sujet; mode: Mode; aide: AideApp | null; marches: Marches | null; prix: PrixUnitaires | null };
 
 const COPY: Record<Sujet, { eyebrow: string; title: [string, string]; lead: string }> = {
   aide: {
@@ -22,7 +22,7 @@ const COPY: Record<Sujet, { eyebrow: string; title: [string, string]; lead: stri
   },
 };
 
-export function Hero({ sujet, aide, marches, prix }: Props) {
+export function Hero({ sujet, mode, aide, marches, prix }: Props) {
   const reduce = useReducedMotion();
   const c = COPY[sujet];
   const fade = reduce
@@ -37,9 +37,11 @@ export function Hero({ sujet, aide, marches, prix }: Props) {
           <em><Words text={c.title[1]} reduce={!!reduce} offset={c.title[0].split(' ').length} /></em>
         </h1>
         <p className="ui-hero__lead">{c.lead}</p>
-        <div className="ui-hero__metrics">
-          <HeroMetrics sujet={sujet} aide={aide} marches={marches} prix={prix} />
-        </div>
+        {mode === 'simple' && (
+          <div className="ui-hero__metrics">
+            <HeroMetrics sujet={sujet} aide={aide} marches={marches} prix={prix} />
+          </div>
+        )}
       </motion.div>
     </AnimatePresence>
   );
@@ -66,7 +68,7 @@ function Words({ text, reduce, offset = 0 }: { text: string; reduce: boolean; of
   );
 }
 
-function HeroMetrics({ sujet, aide, marches, prix }: Props) {
+function HeroMetrics({ sujet, aide, marches, prix }: Omit<Props, 'mode'>) {
   if (sujet === 'aide' && aide) {
     const afr = aide.packs.afrique.lignes.find((l) => l.code === 'F')?.net_2024 ?? null;
     const multi = aide.multilaterales?.reduce((a, m) => a + (m.net_2024 || 0), 0) ?? null;
@@ -74,10 +76,10 @@ function HeroMetrics({ sujet, aide, marches, prix }: Props) {
     const pse = aide.pays.find((p) => p.code === 'PSE')?.net_2024 ?? null;
     return (
       <Metrics>
-        <Metric label="Organisations multilatérales" value={multi} unit="M USD" hint="Banque mondiale, ONU, UE… (somme des contributions nettes)" color="var(--chart-5)" />
-        <Metric label="Afrique (agrégat OCDE)" value={afr} unit="M USD" hint="APD nette bilatérale 2024" color="var(--chart-1)" delay={0.06} />
-        <Metric label="Ukraine (APD nette)" value={ukr} unit="M USD" hint="Hors aide militaire" color="var(--chart-4)" delay={0.12} />
-        <Metric label="Territoires palestiniens" value={pse} unit="M USD" hint="Israël : aucune ligne APD" color="var(--chart-3)" delay={0.18} />
+        <Metric label="Organisations multilatérales" value={multi} unit="M USD" hint="Banque mondiale, ONU, UE… (somme des contributions nettes)" />
+        <Metric label="Afrique (agrégat OCDE)" value={afr} unit="M USD" hint="APD nette bilatérale 2024" delay={0.06} />
+        <Metric label="Ukraine (APD nette)" value={ukr} unit="M USD" hint="Hors aide militaire" delay={0.12} />
+        <Metric label="Territoires palestiniens" value={pse} unit="M USD" hint="Israël : aucune ligne APD" delay={0.18} />
       </Metrics>
     );
   }
@@ -85,10 +87,10 @@ function HeroMetrics({ sujet, aide, marches, prix }: Props) {
     const r = marches.reference;
     return (
       <Metrics>
-        <Metric label="Marchés à offre unique" value={r.taux_national_pct} decimals={1} unit="%" hint={`National ${marches.meta.annee}, à nombre d’offres connu`} color="var(--c-accent)" />
-        <Metric label="Hors marchés sans concurrence" value={r.taux_national_hors_spmc_pct} decimals={1} unit="%" hint="Sans les marchés passés sans mise en concurrence" color="var(--chart-1)" delay={0.06} />
-        {r.taux_robuste_national_pct != null && <Metric label="Indicateur robuste" value={r.taux_robuste_national_pct} decimals={1} unit="%" hint="≥ 40 000 €, hors accords-cadres et centrales" color="var(--chart-3)" delay={0.12} />}
-        <Metric label="Acheteurs analysés" value={marches.acheteurs.length} hint="Avec au moins 50 marchés à nombre d’offres connu" color="var(--chart-5)" delay={0.18} />
+        <Metric label="Marchés à offre unique" value={r.taux_national_pct} decimals={1} unit="%" hint={`National ${marches.meta.annee}, à nombre d’offres connu`} />
+        <Metric label="Hors marchés sans concurrence" value={r.taux_national_hors_spmc_pct} decimals={1} unit="%" hint="Sans les marchés passés sans mise en concurrence" delay={0.06} />
+        {r.taux_robuste_national_pct != null && <Metric label="Indicateur robuste" value={r.taux_robuste_national_pct} decimals={1} unit="%" hint="≥ 40 000 €, hors accords-cadres et centrales" delay={0.12} />}
+        <Metric label="Acheteurs analysés" value={marches.acheteurs.length} hint="Avec au moins 50 marchés à nombre d’offres connu" delay={0.18} />
       </Metrics>
     );
   }
@@ -97,10 +99,10 @@ function HeroMetrics({ sujet, aide, marches, prix }: Props) {
     const chaises = prix.lignes.filter((l) => l.categorie === 'chaise').map((l) => l.prix_ht);
     return (
       <Metrics>
-        <Metric label="Lignes de prix relevées" value={prix.lignes.length} hint="Chaque ligne cite sa pièce source" color="var(--chart-1)" />
-        <Metric label="Acheteurs" value={acheteurs} hint="Échantillon non représentatif" color="var(--chart-4)" delay={0.06} />
-        {chaises.length > 0 && <Metric label="Chaise : prix le plus bas relevé" value={Math.min(...chaises)} decimals={2} unit="€ HT" color="var(--chart-3)" delay={0.12} />}
-        {chaises.length > 0 && <Metric label="Chaise : prix le plus haut relevé" value={Math.max(...chaises)} decimals={2} unit="€ HT" color="var(--c-accent)" delay={0.18} />}
+        <Metric label="Lignes de prix relevées" value={prix.lignes.length} hint="Chaque ligne cite sa pièce source" />
+        <Metric label="Acheteurs" value={acheteurs} hint="Échantillon non représentatif" delay={0.06} />
+        {chaises.length > 0 && <Metric label="Chaise : prix le plus bas relevé" value={Math.min(...chaises)} decimals={2} unit="€ HT" delay={0.12} />}
+        {chaises.length > 0 && <Metric label="Chaise : prix le plus haut relevé" value={Math.max(...chaises)} decimals={2} unit="€ HT" delay={0.18} />}
       </Metrics>
     );
   }

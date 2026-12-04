@@ -92,7 +92,7 @@ export default function App() {
         <section className={`ui-hero${mode === 'detaille' ? ' ui-hero--compact' : ''}`}>
           <div className="ui-hero__glow" aria-hidden="true" />
           <div className="ui-container">
-            <Hero sujet={sujet} aide={data} marches={marches} prix={prix} />
+            <Hero sujet={sujet} mode={mode} aide={data} marches={marches} prix={prix} />
           </div>
         </section>
 
