@@ -243,12 +243,14 @@ main { padding-bottom: var(--sp-16); }
 .ui-table[data-num-from='2'] :is(td, th):nth-child(n+2),
 .ui-table[data-num-from='3'] :is(td, th):nth-child(n+3) { text-align: right; white-space: nowrap; }
 
-/* Plages par année (Prix) : liste lisible plutôt qu'une rangée de pastilles */
-.ui-ranges { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--sp-2); grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
-.ui-ranges li { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--sp-1) var(--sp-2); padding: var(--sp-2) 0; border: 0; border-bottom: 1px dashed var(--c-line-strong); border-radius: 0; background: transparent; font-size: var(--fs-sm); color: var(--c-ink-2); }
-.ui-ranges .yr { font-weight: var(--fw-semibold); color: var(--c-brand-ink); }
-.ui-ranges .rg { font-family: var(--font-mono); font-size: var(--fs-md); font-weight: 600; color: var(--c-ink); font-variant-numeric: tabular-nums; }
-.ui-ranges .meta { color: var(--c-muted); font-size: var(--fs-xs); }
+/* Plages par année (Prix) : une carte de données par année (cartes groupées autorisées, voir DESIGN-SYSTEM §3) */
+.ui-ranges { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--sp-3); grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); }
+.ui-range { margin: 0; display: flex; flex-direction: column; gap: var(--sp-1); padding: var(--sp-3) var(--sp-4) var(--sp-4); border: 1px solid var(--c-line); border-top: 3px solid var(--c-rule); border-radius: 0; background: var(--c-surface); min-width: 0; }
+.ui-range__yr { font-family: var(--font-display); font-size: var(--fs-lg); font-weight: 700; color: var(--c-ink); line-height: 1.1; padding-bottom: var(--sp-2); border-bottom: 1px dashed var(--c-line-strong); }
+.ui-range__val { font-size: var(--fs-sm); color: var(--c-ink-2); line-height: 1.25; }
+.ui-range__num { font-family: var(--font-display); font-size: clamp(1.5rem, 1.25rem + 0.8vw, 1.875rem); font-weight: 700; color: var(--c-ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ui-range__de { color: var(--c-muted); }
+.ui-range__meta { margin-top: auto; padding-top: var(--sp-1); font-size: var(--fs-xs); color: var(--c-muted); }
 
 /* ---------- État vide ---------- */
 .ui-empty { display: flex; flex-direction: column; align-items: center; gap: var(--sp-2); text-align: center; padding: var(--sp-8) var(--sp-4); border: 1px dashed var(--c-line-strong); border-radius: var(--r-md); color: var(--c-ink-2); background: var(--c-surface-2); }
