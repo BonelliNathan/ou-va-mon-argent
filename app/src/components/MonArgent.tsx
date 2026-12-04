@@ -217,6 +217,7 @@ export function MonArgentView({ sim, argent, mode }: { sim: Simulateur; argent: 
             <Button onClick={() => setTout((v) => !v)} aria-expanded={tout}>{tout ? 'Afficher les 10 premières' : `Afficher les ${n - 10} autres missions`}</Button>
           </div>
         </Card>
+        <ToutPublic sim={sim} />
         <Methode sim={sim} />
       </div>
     );
@@ -238,8 +239,69 @@ export function MonArgentView({ sim, argent, mode }: { sim: Simulateur; argent: 
       </Card>
       <DetailCalcul argent={argent} />
       <VoteDepense sim={sim} />
+      <ToutPublic sim={sim} />
       <Methode sim={sim} />
     </div>
+  );
+}
+
+/** Libellés simples des fonctions COFOG (le nom officiel reste dans le tableau de l'Insee). */
+const FONCTION_SIMPLE: Record<string, string> = {
+  GF10: 'retraites, chômage, famille, aides sociales',
+  GF07: 'santé (hôpital, soins remboursés)',
+  GF01: 'fonctionnement des administrations et intérêts de la dette',
+  GF04: 'économie, transports, énergie, emploi',
+  GF09: 'école et enseignement supérieur',
+};
+
+/** Arrondis à l'euro qui font exactement 100 (méthode du plus fort reste). */
+function arrondir100(v: number[]): number[] {
+  const t = v.reduce((a, x) => a + x, 0);
+  const brut = v.map((x) => (x / t) * 100);
+  const r = brut.map(Math.floor);
+  const ordre = brut.map((x, i) => [x - Math.floor(x), i] as const).sort((a, b) => b[0] - a[0]);
+  const manque = 100 - r.reduce((a, x) => a + x, 0);
+  for (let k = 0; k < manque; k++) r[ordre[k][1]] += 1;
+  return r;
+}
+
+/** Encart « L'État n'est qu'une partie » : 100 € de dépense publique, par qui et pour quoi (Insee, COFOG). */
+function ToutPublic({ sim }: { sim: Simulateur }) {
+  const d = sim.depense_publique;
+  if (!d) return null;
+  const sur100 = (md: number) => (md / d.total_md) * 100;
+  const sec = (c: string) => d.secteurs.find((x) => x.code === c)?.md ?? 0;
+  const parts = [
+    { cle: 'secu', nom: 'Sécurité sociale', md: sec('S1314'), detail: 'retraites, santé, famille' },
+    { cle: 'etat', nom: 'État et ses opérateurs', md: sec('S13111') + sec('S13112'), detail: 'le budget de ton ticket en fait partie', ici: true },
+    { cle: 'local', nom: 'Collectivités locales', md: sec('S1313'), detail: 'communes, départements, régions' },
+  ];
+  const top = [...d.fonctions].sort((a, b) => b.md - a.md).slice(0, 5);
+  const reste = d.total_md - top.reduce((a, f) => a + f.md, 0);
+  const eurosParts = arrondir100(parts.map((p) => p.md));
+  const eurosFonctions = arrondir100([...top.map((f) => f.md), reste]);
+  return (
+    <Card kicker="Vue d’ensemble" title={`L’État n’est qu’une partie : sur 100\u00a0€ de dépense publique en ${d.annee}`}
+      desc={`En ${d.annee}, l’ensemble des administrations publiques a dépensé ${frNum(d.total_md, 0)} milliards d’euros. Ton impôt sur le revenu va au budget de l’État. La CSG, les cotisations et les impôts locaux financent surtout le reste.`}>
+      <ul className="ui-part" aria-label="Qui dépense, sur 100 € de dépense publique">
+        {parts.map((p, i) => (
+          <li key={p.cle} className={`ui-part__ligne${p.ici ? ' is-ici' : ''}`}>
+            <span className="ui-part__nom">{p.nom}<small>{p.detail}</small></span>
+            <span className="ui-part__barre" aria-hidden><i style={{ width: `${sur100(p.md)}%` }} /></span>
+            <strong className="ui-part__val tnum">{eurosParts[i]} €</strong>
+          </li>
+        ))}
+      </ul>
+      <h3 className="ui-part__titre">À quoi servent ces 100 €</h3>
+      <ul className="ui-part__fonctions">
+        {top.map((f, i) => <li key={f.code}><strong className="tnum">{eurosFonctions[i]} €</strong> {FONCTION_SIMPLE[f.code] ?? f.nom.toLowerCase()}</li>)}
+        <li><strong className="tnum">{eurosFonctions[top.length]} €</strong> le reste (défense, police et justice, logement, culture, environnement)</li>
+      </ul>
+      <p className="ui-card__desc" style={{ marginTop: 'var(--sp-3)' }}>
+        Montants arrondis à l’euro (leur somme fait 100 €). Dépenses « consolidées » : l’argent versé d’une administration à une autre n’est compté qu’une fois. Comptabilité nationale : le total de l’État n’est pas exactement celui de la loi de finances utilisée par le ticket.
+        Source : <a href={d.source_url}>{d.source}</a> (classement international des dépenses par fonction, dit COFOG).
+      </p>
+    </Card>
   );
 }
 

@@ -404,3 +404,20 @@ main { padding-bottom: var(--sp-16); }
   a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 0.75em; word-break: break-all; }
 }
 .ui-sim__profils-detail { flex-basis: 100%; margin: 0; font-size: 0.875rem; color: var(--c-ink-2); }
+
+/* Encart « sur 100 € de dépense publique » (Mon argent) : trois lignes à barre, puis une liste simple. */
+.ui-part { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--sp-3); }
+.ui-part__ligne { display: grid; grid-template-columns: minmax(9rem, 14rem) 1fr auto; align-items: center; gap: var(--sp-3); }
+.ui-part__nom { display: flex; flex-direction: column; font-weight: var(--fw-semibold); }
+.ui-part__nom small { font-weight: 400; color: var(--c-ink-2); font-size: 0.875rem; }
+.ui-part__barre { height: 14px; background: var(--c-surface-2); border: 1px solid var(--c-line, var(--c-line-strong)); }
+.ui-part__barre i { display: block; height: 100%; background: var(--c-brand); }
+.ui-part__ligne.is-ici .ui-part__barre i { background: var(--c-accent); }
+.ui-part__ligne.is-ici .ui-part__nom { color: var(--c-accent-ink); }
+.ui-part__val { font-family: var(--font-mono); font-size: 1.125rem; min-width: 3.5ch; text-align: right; }
+.ui-part__titre { margin: var(--sp-5) 0 var(--sp-2); font-size: 1rem; }
+.ui-part__fonctions { margin: 0; padding-left: 1.1rem; display: grid; gap: var(--sp-1); }
+@media (max-width: 600px) {
+  .ui-part__ligne { grid-template-columns: 1fr auto; }
+  .ui-part__barre { grid-column: 1 / -1; grid-row: 2; }
+}

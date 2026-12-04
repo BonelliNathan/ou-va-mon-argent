@@ -121,6 +121,25 @@ Parts principales (crédits 2026) :
   - *Prix unitaires* : ta part de la mission « Enseignement scolaire », avec la précision que les chaises relevées
     sont achetées par des communes sur leur budget.
 
+## 3 bis. Encart « L'État n'est qu'une partie » (sur 100 € de dépense publique)
+
+Source : Insee, comptes nationaux 2025, tableau 3.307 (dépenses **consolidées** des administrations publiques : un
+transfert d'une administration à une autre n'est compté qu'une fois). Année 2025, total 1 714,1 Md€. Le script vérifie
+que la somme des sous-secteurs et la somme des 10 fonctions égalent le total.
+
+| Qui dépense (2025) | Md€ | Sur 100 € |
+|---|---|---|
+| Sécurité sociale | 782,8 | 46 € |
+| État (479,4) et ses opérateurs (124,0) | 603,5 | 35 € |
+| Collectivités locales | 327,9 | 19 € |
+
+À quoi (fonctions COFOG) : protection sociale 42 €, santé 15 €, services généraux (dont intérêts de la dette) 11 €,
+affaires économiques 10 €, enseignement 9 €, le reste 13 €. Arrondis à l'euro par la méthode du plus fort reste,
+pour que la somme fasse 100 €.
+
+Limite : c'est la comptabilité nationale, pas la loi de finances. Le total « État » (479 Md€) n'est pas comparable
+terme à terme aux 448 Md€ de crédits utilisés par le ticket (périmètre, dates d'enregistrement, consolidation).
+
 ## 4. Par habitant (onglet Aide)
 
 Aide 2024 en dollars convertie en euros au taux annuel moyen BCE de 2024, puis divisée par la population INSEE au
@@ -136,6 +155,7 @@ Voir `data/simulateur/SOURCES.md` (fichiers téléchargés le 4 décembre 2026, 
 | Barème, décote, plafonnement | Brochure pratique IR 2026, https://www.impots.gouv.fr/www2/fichiers/documentation/brochure/ir_2026/pdf_som/21-calcul_impot_369a382.pdf ; CGI art. 197, https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000053542636/2026-12-01 |
 | Déduction de 10 % | https://www.service-public.gouv.fr/particuliers/vosdroits/F1989 |
 | Cotisations salariales, CSG/CRDS | https://www.service-public.gouv.fr/particuliers/vosdroits/F2302 |
+| Dépense publique par fonction (COFOG) | Insee, tableau 3.307, https://www.insee.fr/fr/statistiques/8988847?sommaire=8988934 |
 | Exécution 2025 (voté / dépensé) | PLRG 2025, annexe 1, https://data.economie.gouv.fr/explore/dataset/projet-de-loi-relatif-aux-resultats-de-la-gestion-et-portant-approbation-des-comptes-de-lannee-plrg-2025/ |
 | Population | INSEE, https://www.insee.fr/fr/statistiques/5225246 |
 | Taux de change | BCE, https://data.ecb.europa.eu/data/datasets/EXR/EXR.A.USD.EUR.SP00.A |

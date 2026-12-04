@@ -9,6 +9,9 @@ export type Simulateur = {
   budget: { titre: string; loi: string; source_url: string; fichier_url: string; unite: string; missions: MissionCP[]; total_etat_b: number };
   population: { valeur: number; date: string; statut: string; source: string; source_url: string };
   change: { usd_pour_1_eur: Record<string, number>; serie: string; source: string; source_url: string };
+  /** Toutes les administrations publiques (Insee, COFOG, tableau 3.307), en milliards d'euros. */
+  depense_publique?: { annee: number; titre: string; source: string; source_url: string; fichier_url: string; unite: string; total_md: number;
+    secteurs: { code: string; nom: string; md: number }[]; fonctions: { code: string; nom: string; md: number }[]; dette_md: number };
   /** Exécution 2025 (PLRG 2025, annexe 1) : crédits votés en LFI 2025 et dépenses constatées, en euros. */
   execution_2025?: { titre: string; source: string; source_url: string; fichier_url: string; unite: string; missions: { nom: string; vote: number; depense: number }[] };
 };
