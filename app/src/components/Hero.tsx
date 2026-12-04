@@ -4,7 +4,7 @@ import type { AideApp, Marches, Mode, PrixUnitaires, Sujet } from '../lib/types'
 import { frNum, frParts } from '../lib/format';
 import { court, MISSION_APD, MISSION_ECOLE, partDe, repartir, usdVersEurParHabitant, type Simulateur } from '../lib/budget';
 import type { MonArgent } from '../hooks/useMonArgent';
-import { Annote, EASE_OUT, Metric, MetricPrimary, Metrics } from '../ui';
+import { Annote, EASE_OUT, Metric, MetricPrimary, Metrics, Terme } from '../ui';
 import { Montant, SimForm } from './MonArgent';
 import { lireMontant } from '../hooks/useMonArgent';
 
@@ -16,8 +16,8 @@ type Props = {
 const COPY: Record<Sujet, { meta: string; title: string }> = {
   argent: { meta: 'Simulateur, impôt sur le revenu 2026 et budget de l’État 2026', title: 'Où va mon argent ?' },
   aide: { meta: 'Aide publique au développement, 2024, source OCDE', title: 'Où va l’aide française à l’étranger ?' },
-  marches: { meta: 'Commande publique, offre unique, source DECP', title: 'Qui achète sans vraie concurrence ?' },
-  prix: { meta: 'Prix unitaires, premier relevé, pièces de marchés publics', title: 'Combien coûte une chaise d’école ?' },
+  marches: { meta: 'Achats publics, offre unique, source data.economie.gouv.fr', title: 'Qui achète sans vraie concurrence ?' },
+  prix: { meta: 'Prix à l’unité, premier relevé, documents d’achats publics', title: 'Combien coûte une chaise d’école ?' },
 };
 
 const euros = (n: number) => `${frNum(n, n < 100 ? 2 : 0)} €`;
@@ -109,7 +109,7 @@ function EnClair({ sujet, aide, marches, prix, sim, argent }: Props) {
     if (!ch.length) return null;
     return (
       <p className="ui-hero__lead">
-        Dans les pièces relevées, une chaise d’école coûte <Annote>entre {frNum(Math.min(...ch), 2)} et {frNum(Math.max(...ch), 2)} € HT</Annote> selon l’année et le modèle. Échantillon minuscule : chaque ligne renvoie à sa source.
+        Dans les documents d’achat relevés, une chaise d’école coûte <Annote>entre {frNum(Math.min(...ch), 2)} et {frNum(Math.max(...ch), 2)} € <Terme t="HT">HT</Terme></Annote> selon l’année et le modèle. Échantillon minuscule : chaque ligne renvoie à sa source.
       </p>
     );
   }
@@ -119,25 +119,25 @@ function EnClair({ sujet, aide, marches, prix, sim, argent }: Props) {
 function SourcesDe({ sujet, aide, marches, prix, sim }: Props) {
   if (sujet === 'argent') return (
     <Sources fiab="estimation, ton avis d’impôt fait foi">
-      <Lien href={sim?.budget.source_url ?? 'https://www.assemblee-nationale.fr/dyn/17/textes/l17t0227_texte-adopte-seance'}>LFI 2026, état B</Lien>,{' '}
-      <Lien href="https://www.impots.gouv.fr/www2/fichiers/documentation/brochure/ir_2026/pdf_som/21-calcul_impot_369a382.pdf">barème IR 2026 (impots.gouv)</Lien>,{' '}
+      <Lien href={sim?.budget.source_url ?? 'https://www.assemblee-nationale.fr/dyn/17/textes/l17t0227_texte-adopte-seance'}>budget voté 2026</Lien> (<Terme t="LFI">LFI</Terme>, état B),{' '}
+      <Lien href="https://www.impots.gouv.fr/www2/fichiers/documentation/brochure/ir_2026/pdf_som/21-calcul_impot_369a382.pdf">barème de l’impôt sur le revenu 2026 (impots.gouv)</Lien>,{' '}
       <Lien href="https://www.service-public.gouv.fr/particuliers/vosdroits/F2302">cotisations (service-public)</Lien>
     </Sources>
   );
   if (sujet === 'aide') return (
     <Sources fiab="vérifié">
-      <Lien href="https://sdmx.oecd.org/public/rest/data/OECD.DCD.FSD,DSD_DAC2@DF_DAC2A,1.7/FRA..206.USD.V?startPeriod=2020&endPeriod=2024&format=csvfilewithlabels">OCDE DAC2A {aide?.annee_focus ?? ''}</Lien>,{' '}
+      <Lien href="https://sdmx.oecd.org/public/rest/data/OECD.DCD.FSD,DSD_DAC2@DF_DAC2A,1.7/FRA..206.USD.V?startPeriod=2020&endPeriod=2024&format=csvfilewithlabels">aide par pays {aide?.annee_focus ?? ''}</Lien> (<Terme t="OCDE">OCDE</Terme>),{' '}
       <Lien href={sim?.change.source_url ?? 'https://data.ecb.europa.eu/data/datasets/EXR/EXR.A.USD.EUR.SP00.A'}>taux de change BCE</Lien>,{' '}
       <Lien href={sim?.population.source_url ?? 'https://www.insee.fr/fr/statistiques/5225246'}>population INSEE au 1er janvier 2026</Lien>
     </Sources>
   );
   if (sujet === 'marches') return (
     <Sources fiab={marches?.meta.fiabilite ?? 'vérifié'}>
-      <Lien href="https://data.economie.gouv.fr/explore/dataset/decp-2022-marches-valides/">DECP, data.economie.gouv.fr</Lien>
+      <Lien href="https://data.economie.gouv.fr/explore/dataset/decp-2022-marches-valides/">données des achats publics</Lien> (<Terme t="DECP">DECP</Terme>, data.economie.gouv.fr)
     </Sources>
   );
   return (
-    <Sources fiab={prix?.meta ? 'vérifié, très petit échantillon' : 'vérifié'}>pièces de marchés publiées par les acheteurs (liens dans le tableau)</Sources>
+    <Sources fiab={prix?.meta ? 'vérifié, très petit échantillon' : 'vérifié'}>documents d’achat publiés par les acheteurs (liens dans le tableau)</Sources>
   );
 }
 
@@ -215,12 +215,12 @@ function HeroMetrics({ sujet, aide, marches, prix, sim, argent, onGoArgent }: Pr
     const ukr = aide.pays.find((x) => x.code === 'UKR')?.net_2024 ?? null;
     const conv = tot != null && sim ? usdVersEurParHabitant(sim, tot, aide.annee_focus) : null;
     return (
-      <Metrics title={`Ticket : aide ${aide.annee_focus}`} sub="APD nette, millions de dollars US courants">
-        <MetricPrimary label="Total versé, tous receveurs" value={tot} unit="M USD" hint={conv ? `soit ${frNum(conv.mEur, 0)} M€ et ${frNum(conv.parHab, 0)} € par habitant (taux BCE ${aide.annee_focus} : ${frNum(conv.taux, 4)} $ pour 1 €)` : undefined} />
-        <Metric label="dont organisations multilatérales" value={multi} unit="M USD" hint="Banque mondiale, ONU, UE…" />
-        <Metric label="dont Afrique (agrégat OCDE)" value={afr} unit="M USD" />
-        <Metric label="dont Ukraine" value={ukr} unit="M USD" hint="Hors aide militaire" />
-        {sim && <TaPart label="Ta part (mission APD du budget de l’État)" montant={impot ? partDe(sim, MISSION_APD, impot) : null} onGo={onGoArgent} hint={impot ? 'L’APD OCDE compte aussi des prêts et la part française du budget de l’UE : elle dépasse cette mission.' : undefined} />}
+      <Metrics title={`Ticket : aide ${aide.annee_focus}`} sub="Aide versée par la France, en millions de dollars">
+        <MetricPrimary label="Total versé, tous receveurs" value={tot} unit="M $" hint={conv ? `soit ${frNum(conv.mEur, 0)} M€ et ${frNum(conv.parHab, 0)} € par habitant (taux BCE ${aide.annee_focus} : ${frNum(conv.taux, 4)} $ pour 1 €)` : undefined} />
+        <Metric label="dont organisations multilatérales" value={multi} unit="M $" hint="Banque mondiale, ONU, UE…" />
+        <Metric label="dont Afrique" value={afr} unit="M $" hint="Total Afrique calculé par l’OCDE" />
+        <Metric label="dont Ukraine" value={ukr} unit="M $" hint="Hors aide militaire" />
+        {sim && <TaPart label="Ta part (mission « Aide au développement » de l’État)" montant={impot ? partDe(sim, MISSION_APD, impot) : null} onGo={onGoArgent} hint={impot ? 'Le total de l’OCDE compte aussi des prêts et la part française du budget de l’UE : il dépasse cette mission.' : undefined} />}
       </Metrics>
     );
   }

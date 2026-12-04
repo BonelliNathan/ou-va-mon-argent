@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import type { AideApp } from '../lib/types';
 import { frNum } from '../lib/format';
 import { Search } from 'lucide-react';
-import { Button, Card, EmptyState, Field } from '../ui';
+import { Button, Card, EmptyState, Field, Terme } from '../ui';
 import { RowCards } from '../ui/RowCards';
 
 const TOC: [string, string][] = [
@@ -60,9 +60,9 @@ export function DetailedView({ data }: Props) {
           {TOC.map(([id, l]) => <a key={id} href={`#${id}`} aria-current={active === id}>{l}</a>)}
         </nav>
       </div>
-      <Card id="pays" title={<>Table pays : APD nette 2024</>}>
+      <Card id="pays" title={<>Table pays : aide au développement (<Terme t="APD">APD</Terme>) nette 2024</>}>
         <p className="ui-card__desc">
-          {data.pays.length} receveurs DAC2A. Unité : {data.meta.unite_pays || 'M USD courants'}. Source : {data.meta.source}
+          {data.pays.length} pays et territoires (base OCDE DAC2A). Unité : {data.meta.unite_pays || 'M USD courants'}, millions de dollars de l’année. Source : {data.meta.source}
         </p>
         <div className="ui-filters">
           <Field label="Pays" grow>
@@ -133,7 +133,7 @@ export function DetailedView({ data }: Props) {
         )}
       </Card>
 
-      <Card id="agregats" title={<>Agrégats régionaux OCDE</>}>
+      <Card id="agregats" title={<>Totaux régionaux (<Terme t="OCDE">OCDE</Terme>)</>}>
         <div className="ui-table-wrap" tabIndex={0}>
         <table className="ui-table" data-num-from="2" data-cols="3"><caption className="sr-only">Agrégats régionaux OCDE</caption>
           <thead>
@@ -279,7 +279,7 @@ export function DetailedView({ data }: Props) {
           {data.ue.serie_psr_ue_jaune_plf_2027 && (
             <p>
               PSR-UE exécuté : {Object.entries(data.ue.serie_psr_ue_jaune_plf_2027.psr_ue_execute).map(([y, v]) => `${y} : ${frNum(v / 1000, 1)} Md€`).join(',')} ;
-              LFI 2026 : {frNum(data.ue.serie_psr_ue_jaune_plf_2027.psr_ue_lfi['2026'] / 1000, 1)} Md€ ; PLF 2027 : {frNum(data.ue.serie_psr_ue_jaune_plf_2027.psr_ue_lfi['2027_plf'] / 1000, 1)} Md€.
+              <Terme t="LFI">LFI</Terme> 2026 : {frNum(data.ue.serie_psr_ue_jaune_plf_2027.psr_ue_lfi['2026'] / 1000, 1)} Md€ ; PLF 2027 : {frNum(data.ue.serie_psr_ue_jaune_plf_2027.psr_ue_lfi['2027_plf'] / 1000, 1)} Md€.
               Solde net 2025 : {frNum(data.ue.serie_psr_ue_jaune_plf_2027.solde_net_2025.comptable_md_eur, 1)} Md€ (comptable), {frNum(data.ue.serie_psr_ue_jaune_plf_2027.solde_net_2025.commission_hors_ngeu_md_eur, 1)} Md€ (Commission, hors NGEU).
             </p>
           )}

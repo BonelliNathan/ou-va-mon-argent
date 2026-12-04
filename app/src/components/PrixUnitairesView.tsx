@@ -4,7 +4,7 @@ import { ExternalLink } from 'lucide-react';
 import type { Mode, PrixLigne, PrixUnitaires } from '../lib/types';
 import { frNum } from '../lib/format';
 import { useNarrow } from '../hooks/useNarrow';
-import { Button, Callout, Card, ChartFrame, Tabs } from '../ui';
+import { Button, Callout, Card, ChartFrame, Tabs, Terme } from '../ui';
 import { useChartTheme } from '../ui/theme';
 import { axisProps, EndLabel, FocusableBarShape, WrapTick, type FocusShapeProps } from '../ui/charts';
 import { RowCards } from '../ui/RowCards';
@@ -164,7 +164,7 @@ export function PrixUnitairesView({ data, mode }: { data: PrixUnitaires; mode: M
             <PrixTable rows={rows} detail={false} />
           </details>
         )}
-        <p className="ui-note">* TTC calculé avec une TVA de {data.meta.tva_hypothese_pct} % quand la source ne le donne pas. Aucune indexation par l’inflation : les années ne sont pas comparables.</p>
+        <p className="ui-note"><Terme t="HT">HT</Terme> : sans la TVA. <Terme t="TTC">TTC</Terme> : avec la TVA. * TTC calculé avec une TVA de {data.meta.tva_hypothese_pct} % quand la source ne le donne pas. Aucune indexation par l’inflation : les années ne sont pas comparables.</p>
       </Card>
       {detail && (
         <Card title="Méthode et limites">

@@ -58,16 +58,16 @@ export function SimpleView({ data }: Props) {
           key: region,
           label: region,
           value,
-          tip: `Somme des versements nets d'APD bilatérale française aux pays de cette zone (OCDE DAC2A). Cliquez pour voir les pays.`,
+          tip: `Somme de l’aide versée directement par la France aux pays de cette zone (chiffres OCDE). Cliquez pour voir les pays.`,
           drill: { kind: 'region', region },
         }));
 
       const focus: Row[] = [
         {
           key: 'pack-afrique',
-          label: 'Afrique (agrégat OCDE)',
+          label: 'Afrique (total OCDE)',
           value: data.packs.afrique.lignes.find((l) => l.code === 'F')?.net_2024 || 0,
-          tip: 'Agrégat officiel OCDE « Afrique » (F), pas la somme manuelle des pays affichés.',
+          tip: 'Total « Afrique » calculé par l’OCDE, pas la somme des pays affichés.',
           drill: { kind: 'pack', pack: 'afrique' },
         },
         {
@@ -79,16 +79,16 @@ export function SimpleView({ data }: Props) {
         },
         {
           key: 'pack-ukraine',
-          label: 'Ukraine (APD nette)',
+          label: 'Ukraine (aide au développement)',
           value: data.pays.find((p) => p.code === 'UKR')?.net_2024 || 0,
-          tip: "Seule l'APD OCDE. L'aide militaire (Md€) est hors APD : voir le zoom Ukraine.",
+          tip: "Aide au développement seulement. L’aide militaire (en milliards d’euros) n’en fait pas partie : voir le zoom Ukraine.",
           drill: { kind: 'pack', pack: 'ukraine' },
         },
         {
           key: 'pack-pse',
           label: 'Territoires palestiniens',
           value: data.pays.find((p) => p.code === 'PSE')?.net_2024 || 0,
-          tip: 'Receveur APD PSE. Israël : aucune série APD France dans DAC2A.',
+          tip: 'Territoires palestiniens. Israël : l’OCDE ne compte aucune aide au développement de la France.',
           drill: { kind: 'pack', pack: 'palestine' },
         },
       ];
@@ -123,7 +123,7 @@ export function SimpleView({ data }: Props) {
           key: p.code,
           label: p.nom,
           value: p.net_2024 || 0,
-          tip: `APD nette 2024. Multilatéral imputé : ${frNum(p.multi_2024, 1)} M USD (part d'organisations, pas un virement direct).`,
+          tip: `Aide 2024. Part venant des organisations internationales : ${frNum(p.multi_2024, 1)} M $ (calculée par l’OCDE, pas un virement direct).`,
           drill: { kind: 'pays', code: p.code },
         }));
     }
@@ -135,7 +135,7 @@ export function SimpleView({ data }: Props) {
           key: p.code,
           label: p.nom,
           value: p.net_2024 || 0,
-          tip: `Maghreb : net ${frNum(p.net_2024, 1)} ; humanitaire ${frNum(p.huma_2024, 1)} M USD.`,
+          tip: `Maghreb : net ${frNum(p.net_2024, 1)} ; humanitaire ${frNum(p.huma_2024, 1)} M $.`,
           drill: { kind: 'pays', code: p.code },
         }));
     }
@@ -144,7 +144,7 @@ export function SimpleView({ data }: Props) {
       return (data.multilaterales || [])
         .filter((m) => m.net_2024 != null)
         .slice(0, 15)
-        .map((m) => ({ key: m.code, label: m.nom, value: m.net_2024 || 0, tip: `Contribution nette de la France en 2024 (OCDE DAC2A, M USD).`, drill: { kind: 'root' } }));
+        .map((m) => ({ key: m.code, label: m.nom, value: m.net_2024 || 0, tip: `Contribution de la France en 2024 (chiffres OCDE, M $).`, drill: { kind: 'root' } }));
     }
 
     if (drill.kind === 'pack' && drill.pack === 'ue') {
@@ -152,7 +152,7 @@ export function SimpleView({ data }: Props) {
       const rows: Row[] = [];
       for (const m of ue) {
         for (const y of ['2020', '2022', '2024']) {
-          if (m.net[y] != null) rows.push({ key: m.code + y, label: `${m.code === '4EU002' ? 'Commission' : 'FED'} ${y}`, value: m.net[y] || 0, tip: `${m.nom} : part APD de la contribution française, ${y} (M USD).`, drill: { kind: 'root' } });
+          if (m.net[y] != null) rows.push({ key: m.code + y, label: `${m.code === '4EU002' ? 'Commission' : 'FED'} ${y}`, value: m.net[y] || 0, tip: `${m.nom} : part « aide au développement » de la contribution française, ${y} (M $).`, drill: { kind: 'root' } });
         }
       }
       return rows;
@@ -165,7 +165,7 @@ export function SimpleView({ data }: Props) {
           key: l.code,
           label: l.nom,
           value: l.net_2024 || 0,
-          tip: 'Agrégat régional OCDE DAC2A.',
+          tip: 'Total régional calculé par l’OCDE.',
           drill: { kind: 'root' },
         }));
     }
@@ -175,7 +175,7 @@ export function SimpleView({ data }: Props) {
       const rowsU: Row[] = [
         {
           key: 'ukr-net',
-          label: 'APD nette bilatérale 2024',
+          label: 'Aide directe de la France, 2024',
           value: u.apd_dac2a.net['2024'] || 0,
           tip: u.apd_dac2a.note,
           drill: { kind: 'pays', code: 'UKR' },
@@ -184,7 +184,7 @@ export function SimpleView({ data }: Props) {
           key: 'ukr-multi',
           label: 'Multilatéral imputé 2024 (dont cascade UE)',
           value: u.apd_dac2a.multilateral_impute['2024'] || 0,
-          tip: 'Part française d’aide multilatérale/UE imputée à l’Ukraine par l’OCDE.',
+          tip: 'Part française de l’aide passée par l’UE et les organisations internationales, calculée par l’OCDE.',
           drill: { kind: 'pays', code: 'UKR' },
         },
       ];
@@ -198,7 +198,7 @@ export function SimpleView({ data }: Props) {
           value: e.unite.includes('Md') ? v * 1000 : v, // Md€ ×1000 : longueur de barre seulement (voir l'avertissement)
           shown: `${frNum(v, 2)} ${e.unite}`,
           short: e.unite.includes('Md') ? `${frNum(v, 1)} Md€` : frNum(v, 0),
-          tip: `HORS APD, ${e.organisme}. Compté : ${e.ce_qui_est_compte.slice(0, 180)}… Ne compte pas : ${e.ce_qui_ne_l_est_pas.slice(0, 120)}… Fiabilité : ${e.fiabilite}.`,
+          tip: `HORS AIDE AU DÉVELOPPEMENT, ${e.organisme}. Compté : ${e.ce_qui_est_compte.slice(0, 180)}… Ne compte pas : ${e.ce_qui_ne_l_est_pas.slice(0, 120)}… Fiabilité : ${e.fiabilite}.`,
           drill: { kind: 'pack', pack: 'ukraine' },
         });
       }
@@ -211,7 +211,7 @@ export function SimpleView({ data }: Props) {
       return [
         {
           key: 'pse-net',
-          label: 'PSE : APD nette 2024',
+          label: 'Territoires palestiniens, 2024',
           value: pse.net['2024'] || 0,
           tip: pse.note,
           drill: { kind: 'pays', code: 'PSE' },
@@ -220,12 +220,12 @@ export function SimpleView({ data }: Props) {
           key: 'pse-huma',
           label: 'PSE : humanitaire 2024',
           value: pse.humanitaire['2024'] || 0,
-          tip: 'Aide humanitaire incluse dans l’APD (mesure 216).',
+          tip: 'Aide humanitaire, comptée dans l’aide au développement.',
           drill: { kind: 'pays', code: 'PSE' },
         },
         {
           key: 'isr',
-          label: 'Israël : APD',
+          label: 'Israël : aide au développement',
           value: 0,
           tip: `${ip.israel.preuve} ${ip.israel.ne_pas_conclure}`,
           drill: { kind: 'root' },
@@ -242,13 +242,13 @@ export function SimpleView({ data }: Props) {
           key: y,
           label: y,
           value: v || 0,
-          tip: `Versements nets d'APD France → ${p.nom} en ${y} (M USD courants).`,
+          tip: `Aide de la France à ${p.nom} en ${y} (M $).`,
           drill: { kind: 'pays', code: p.code },
         }));
     }
     return [];
   }, [data, drill]);
-  const rows: Row[] = useMemo(() => rawRows.map((r) => ({ ...r, shown: r.shown ?? `${frNum(r.value, 1)} M USD`, short: r.short ?? frNum(r.value, 0) })), [rawRows]);
+  const rows: Row[] = useMemo(() => rawRows.map((r) => ({ ...r, shown: r.shown ?? `${frNum(r.value, 1)} M $`, short: r.short ?? frNum(r.value, 0) })), [rawRows]);
 
   const title =
     drill.kind === 'root'
@@ -261,7 +261,7 @@ export function SimpleView({ data }: Props) {
             : drill.pack === 'afrique'
               ? 'Afrique (agrégats)'
               : drill.pack === 'ukraine'
-                ? 'Ukraine : APD et hors APD'
+                ? 'Ukraine : aide au développement et autres aides'
                 : drill.pack === 'ue'
                   ? 'Via l’Union européenne'
                   : drill.pack === 'multi'
@@ -276,7 +276,7 @@ export function SimpleView({ data }: Props) {
   const yWidth = narrow ? 124 : 200;
   const colorOf = (r: Row, i: number) => {
     if (drill.kind === 'root') return r.key.startsWith('pack-') ? theme.series[i % theme.series.length] : theme.brand;
-    if (r.tip.startsWith('HORS APD')) return theme.accent;
+    if (r.tip.startsWith('HORS AIDE AU DÉVELOPPEMENT')) return theme.accent;
     return theme.series[0];
   };
   const isContext = (r: Row) => drill.kind === 'root' && !r.key.startsWith('pack-');
@@ -294,7 +294,7 @@ export function SimpleView({ data }: Props) {
       title={title}
       desc={
         <>
-          {narrow ? 'Touchez une barre pour l’expliquer, touchez-la encore pour zoomer.' : 'Survolez une barre pour l’expliquer, cliquez pour zoomer.'} Unités : millions de dollars US courants (OCDE).
+          {narrow ? 'Touchez une barre pour l’expliquer, touchez-la encore pour zoomer.' : 'Survolez une barre pour l’expliquer, cliquez pour zoomer.'} Montants en millions de dollars (M $), chiffres OCDE.
         </>
       }
       actions={
@@ -317,8 +317,8 @@ export function SimpleView({ data }: Props) {
             </>
           ) : drill.kind === 'pack' && drill.pack === 'ukraine' ? (
             <>
-              <span><i style={{ background: theme.series[0] }} />APD (M USD)</span>
-              <span><i style={{ background: theme.accent }} />Hors APD (Md€ ×1000, longueur indicative)</span>
+              <span><i style={{ background: theme.series[0] }} />Aide au développement (M $)</span>
+              <span><i style={{ background: theme.accent }} />Autres aides (milliards d’euros, longueur indicative)</span>
             </>
           ) : undefined
         }
@@ -377,7 +377,7 @@ export function SimpleView({ data }: Props) {
       </Sheet>
       {drill.kind === 'pack' && drill.pack === 'ukraine' && (
         <Callout tone="warn">
-          <strong>Échelles différentes.</strong> Les barres « Md€ » hors APD sont multipliées par 1000 pour le dessin seulement : ce ne sont pas des M USD. Lisez le survol. Fiabilité Kiel : partielle (méthode d’institut).
+          <strong>Échelles différentes.</strong> Les barres « autres aides » sont en milliards d’euros, agrandies pour le dessin : ce ne sont pas des millions de dollars. Lisez le détail de chaque barre. Fiabilité Kiel : partielle (méthode d’institut).
         </Callout>
       )}
     </Card>

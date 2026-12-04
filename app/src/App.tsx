@@ -239,7 +239,7 @@ export default function App() {
           </div>
           <div>
             <h2 className="ui-footer__title">Sources</h2>
-            <p>Loi de finances 2026 (état B), barème de l’impôt sur le revenu 2026, INSEE (population), BCE (taux de change), OCDE DAC2A (aide au développement, M USD courants), DECP (données essentielles de la commande publique), pièces de marchés publiées par les acheteurs.</p>
+            <p>Loi de finances 2026 (état B), barème de l’impôt sur le revenu 2026, INSEE (population), BCE (taux de change), OCDE (aide au développement, base DAC2A, en millions de dollars), données essentielles de la commande publique (DECP), pièces de marchés publiées par les acheteurs.</p>
           </div>
           <div>
             <h2 className="ui-footer__title">Principe</h2>

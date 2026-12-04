@@ -4,7 +4,7 @@ import type { Acheteur, Marches, Mode } from '../lib/types';
 import { casseTitre, frNum } from '../lib/format';
 import { useNarrow } from '../hooks/useNarrow';
 import { Search } from 'lucide-react';
-import { Badge, Button, Callout, Card, ChartFrame, EmptyState, Field, Switch, fiabTone } from '../ui';
+import { Badge, Button, Callout, Card, ChartFrame, EmptyState, Field, Switch, fiabTone, Terme } from '../ui';
 import { useChartTheme } from '../ui/theme';
 import { axisProps, EndLabel, FocusableBarShape, WrapTick, type FocusShapeProps } from '../ui/charts';
 import { RowCards } from '../ui/RowCards';
@@ -158,7 +158,7 @@ function Detailed({ data }: { data: Marches }) {
             fields: [
               { label: 'Marchés', value: a.connus },
               { label: 'Offre unique', value: a.unique },
-              { label: 'Hors SPMC', value: a.taux_hors_spmc != null ? `${frNum(a.taux_hors_spmc, 1)} %` : '—' },
+              { label: 'Sans achats non mis en concurrence', value: a.taux_hors_spmc != null ? `${frNum(a.taux_hors_spmc, 1)} %` : '—' },
               { label: 'Robuste (≥ 40 k€)', value: a.taux_robuste != null ? `${frNum(a.taux_robuste, 1)} % (${a.n_robuste})` : '—' },
               { label: 'Procédure dominante', value: a.procedure || '—' },
               { label: 'CPV', value: a.cpv.join(', ') || '—' },
@@ -168,7 +168,7 @@ function Detailed({ data }: { data: Marches }) {
         />
         <div className="ui-table-wrap ui-table-wrap--tall ui-hide-mobile" tabIndex={0}>
           <table className="ui-table"><caption className="sr-only">Offre unique par acheteur</caption>
-            <thead><tr><th scope="col" className="wide">Acheteur</th><th scope="col" className="num">Marchés</th><th scope="col" className="num">Offre unique</th><th scope="col" className="num">Taux</th><th scope="col" className="num">Hors SPMC</th><th scope="col" className="num">Robuste (≥ 40 k€)</th><th scope="col" className="mid">Procédure dominante</th><th scope="col">CPV</th><th scope="col" className="num">Montant déclaré</th></tr></thead>
+            <thead><tr><th scope="col" className="wide">Acheteur</th><th scope="col" className="num">Marchés</th><th scope="col" className="num">Offre unique</th><th scope="col" className="num">Taux</th><th scope="col" className="num">Sans <Terme t="SPMC">SPMC</Terme></th><th scope="col" className="num">Gros marchés (≥ 40 000 €)</th><th scope="col" className="mid">Procédure dominante</th><th scope="col"><abbr title="Code du vocabulaire commun des marchés : le type de produit ou de service">CPV</abbr></th><th scope="col" className="num">Montant déclaré</th></tr></thead>
             <tbody>
               {rows.map((a) => (
                 <tr key={a.id}>
