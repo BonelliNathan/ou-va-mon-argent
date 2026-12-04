@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import type { AideApp } from '../lib/types';
 import { frNum } from '../lib/format';
 import { Search } from 'lucide-react';
@@ -11,9 +11,29 @@ const TOC: [string, string][] = [
 
 type Props = { data: AideApp };
 
+/** Section visible (pour surligner le sommaire). */
+function useActiveSection(ids: string[]) {
+  const [active, setActive] = useState(ids[0]);
+  const key = ids.join(',');
+  useEffect(() => {
+    const els = key.split(',').map((id) => document.getElementById(id)).filter(Boolean) as HTMLElement[];
+    const io = new IntersectionObserver(
+      (entries) => {
+        const vis = entries.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+        if (vis[0]) setActive(vis[0].target.id);
+      },
+      { rootMargin: '-140px 0px -55% 0px' },
+    );
+    els.forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, [key]);
+  return active;
+}
+
 export function DetailedView({ data }: Props) {
   const [q, setQ] = useState('');
   const [region, setRegion] = useState('toutes');
+  const active = useActiveSection(TOC.map(([id]) => id));
 
   const regions = useMemo(() => {
     const s = new Set(data.pays.map((p) => p.region || 'Autre'));
@@ -34,9 +54,11 @@ export function DetailedView({ data }: Props) {
 
   return (
     <div className="ui-stack">
-      <nav className="ui-toc" aria-label="Sommaire du mode détaillé">
-        {TOC.map(([id, l]) => <a key={id} href={`#${id}`}>{l}</a>)}
-      </nav>
+      <div className="ui-toc-bar">
+        <nav className="ui-toc" aria-label="Sommaire du mode détaillé">
+          {TOC.map(([id, l]) => <a key={id} href={`#${id}`} aria-current={active === id}>{l}</a>)}
+        </nav>
+      </div>
       <Card id="pays" title={<>Table pays — APD nette 2024</>}>
         <p className="ui-card__desc">
           {data.pays.length} receveurs DAC2A. Unité : {data.meta.unite_pays || 'M USD courants'}. Source : {data.meta.source}
