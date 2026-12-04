@@ -108,7 +108,7 @@ function EnClair({ sujet, aide, marches, prix, sim, argent }: Props) {
     const t = marches.reference.taux_national_pct;
     return (
       <p className="ui-hero__lead">
-        En {marches.meta.annee}, environ <Annote>1 marché public sur {Math.round(100 / t)}</Annote> n’a reçu qu’une seule offre ({frNum(t, 1)} %). Ce n’est pas une preuve d’irrégularité.
+        En {marches.meta.annee}, environ <Annote>1 marché public sur {Math.round(100 / t)}</Annote> n’a reçu qu’une seule offre ({frNum(t, 1)}{'\u00a0'}%). Ce n’est pas une preuve d’irrégularité.
       </p>
     );
   }
@@ -117,7 +117,7 @@ function EnClair({ sujet, aide, marches, prix, sim, argent }: Props) {
     if (!ch.length) return null;
     return (
       <p className="ui-hero__lead">
-        Dans les documents d’achat relevés, une chaise d’école coûte <Annote>entre {frNum(Math.min(...ch), 2)} et {frNum(Math.max(...ch), 2)} € <Terme t="HT">HT</Terme></Annote> selon l’année et le modèle. Échantillon minuscule : chaque ligne renvoie à sa source.
+        Dans les documents d’achat relevés, une chaise d’école coûte <Annote>entre {frNum(Math.min(...ch), 2)} et {frNum(Math.max(...ch), 2)}{'\u00a0'}€ <Terme t="HT">HT</Terme></Annote> selon l’année et le modèle. Échantillon minuscule : chaque ligne renvoie à sa source.
       </p>
     );
   }
