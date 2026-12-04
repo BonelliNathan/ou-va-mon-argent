@@ -94,3 +94,22 @@ Overflow 30/30.
 4. Couleurs du hero : 4 métriques = 4 couleurs différentes sans sens.
 5. Les barres Recharts ne sont pas atteignables au clavier (pas de focus sur une barre).
 6. Pas de thème sombre (optionnel).
+
+## Boucle 4 — densité mobile et lecture des tableaux (6h49 → 6h55)
+
+**Fait.**
+- Chiffres clés du hero réservés au mode Simple (en Détaillé ils répétaient le contenu et repoussaient les tableaux).
+- Barre colorée des métriques : une seule couleur (bleu). Les 4 couleurs différentes ne codaient rien.
+- Hero et métriques plus compacts sur mobile : le graphe apparaît dans le premier écran.
+- Prix, mode Simple : le tableau (doublon du graphe) est replié dans « Voir les N lignes en tableau » ; ouvert en Détaillé.
+- Libellés d'axe mobile : axes élargis, ellipse seulement si le texte déborde vraiment, 3 lignes autorisées pour Prix.
+- **Bug trouvé en capture (mobile, Détaillé)** : le tableau pays montrait « Net 2024 » coupé (« 4 » pour 443,96).
+  → colonne « Net 2024 » déplacée juste après le nom du pays, en gras. Vérifié à 360 et 390 px.
+
+**Captures** : `screenshots/design/boucle4/` (30/30 sans débordement) ; sélection : `screenshots/design/pour-nathan/b4-*.png`.
+
+**Challenge restant (designer senior) :**
+1. Tableaux Marchés (9 colonnes) et Prix (7 colonnes) en Détaillé mobile : défilement horizontal inévitable ; proposer une vue « cartes » par ligne sous 640 px.
+2. Titre du hero : le mot en italique bleu paraît flou sur certaines captures mobiles après changement de sujet (animation de flou mot par mot) — à confirmer en capture après 2 s.
+3. Barres Recharts non atteignables au clavier.
+4. Thème sombre : non fait (optionnel).
