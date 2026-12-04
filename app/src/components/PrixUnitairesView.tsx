@@ -138,17 +138,19 @@ export function PrixUnitairesView({ data, mode }: { data: PrixUnitaires; mode: M
             </li>
           ))}
         </ul>
-        {selRow && (
-          <div className="ui-explain" role="status">
-            <strong>{selRow.description}</strong>
-            <div className="tnum">{frNum(selRow.prix_ht, 2)} € HT, {frNum(selRow.prix_ttc, 2)} € TTC{selRow.ttc_origine.startsWith('calc') ? '*' : ''}</div>
-            <p>
-              {selRow.acheteur}, {selRow.annee}, {selRow.type_prix}{!selRow.retenu && ', offre non retenue'}.{' '}
-              <a href={selRow.source_url} target="_blank" rel="noreferrer">Source</a>
-            </p>
-            <Button variant="ghost" onClick={() => setSel(null)}>Fermer</Button>
-          </div>
-        )}
+        <div className="ui-explain-slot">
+          {selRow ? (
+            <div className="ui-explain" role="status">
+              <strong>{selRow.description}</strong>
+              <div className="tnum">{frNum(selRow.prix_ht, 2)} € HT, {frNum(selRow.prix_ttc, 2)} € TTC{selRow.ttc_origine.startsWith('calc') ? '*' : ''}</div>
+              <p>
+                {selRow.acheteur}, {selRow.annee}, {selRow.type_prix}{!selRow.retenu && ', offre non retenue'}.{' '}
+                <a href={selRow.source_url} target="_blank" rel="noreferrer">Source</a>
+              </p>
+              <Button variant="ghost" onClick={(ev) => { ev.currentTarget.blur(); setSel(null); }}>Fermer</Button>
+            </div>
+          ) : <p className="ui-explain-slot__ph">Cliquez une barre pour afficher le détail du prix.</p>}
+        </div>
         {detail ? (
           <PrixTable rows={rows} detail />
         ) : (

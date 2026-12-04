@@ -63,7 +63,7 @@ export function SimForm({ argent }: { argent: MonArgent }) {
                 {pr.label}
               </button>
             ))}
-            {actif && <p className="ui-sim__profils-detail">{actif.detail}.</p>}
+            <p className="ui-sim__profils-detail">{actif ? `${actif.detail}.` : '\u00a0'}</p>
           </div>
         );
       })()}

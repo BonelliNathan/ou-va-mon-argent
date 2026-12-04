@@ -84,7 +84,8 @@ html { scroll-padding-top: calc(var(--header-h, 72px) + var(--sp-4)); }
 main:focus { outline: none; box-shadow: none; }
 .ui-field__wrap { display: flex; flex-direction: column; gap: var(--sp-1); min-width: 0; }
 .ui-field__error { color: var(--c-danger, #b8321e); font-weight: var(--fw-semibold); margin: var(--sp-1) 0 0; }
-.ui-chart { overflow: hidden; }
+/* clip : coupe le trop-plein sans créer de boîte défilante (hidden faisait défiler la légende avec l’info-bulle). */
+.ui-chart { overflow: clip; }
 /* Simulateur à 320 px : les deux choix de saisie passent sur deux lignes au lieu de déborder (WCAG 1.4.10). */
 @media (max-width: 420px) {
   .ui-sim .ui-tabs { display: flex; width: 100%; }

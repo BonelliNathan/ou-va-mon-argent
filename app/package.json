@@ -9,6 +9,7 @@
     "lint": "oxlint",
     "preview": "vite preview",
     "check:visual": "npm run build && node scripts/visual-check.mjs serve ../screenshots/design/latest",
+    "check:acoups": "npm run build && node scripts/acoups-check.mjs",
     "test": "node --test \"src/**/*.test.ts\"",
     "prerender": "node scripts/prerender.mjs"
   },

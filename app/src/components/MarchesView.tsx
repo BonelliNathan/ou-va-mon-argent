@@ -44,7 +44,7 @@ function Simple({ data }: { data: Marches }) {
     <Card
       kicker={`Classement, ${data.meta.annee}`}
       title="Quels acheteurs reçoivent le plus souvent une seule offre ?"
-      desc={<>Moyenne nationale : <strong>{frNum(ref, 1)} %</strong>{robuste ? ' (indicateur robuste)' : ' des marchés à nombre d’offres connu'}. En rouge : acheteurs à 50 % ou plus.</>}
+      desc={<span className="ui-card__desc--reserve">Moyenne nationale : <strong>{frNum(ref, 1)} %</strong>{robuste ? ' (indicateur robuste)' : ' des marchés à nombre d’offres connu'}. En rouge : acheteurs à 50 % ou plus.</span>}
     >
       <div className="ui-filters">
         <div style={{ flex: '2 1 320px', minWidth: 0 }}>
@@ -88,18 +88,20 @@ function Simple({ data }: { data: Marches }) {
           reserve="2.8em"
         />
       </ChartFrame>
-      {selRow && (
-        <div className="ui-explain" role="status">
-          <strong>{label(selRow)}</strong>
-          <div className="tnum">{frNum(selRow.taux, 1)} % d’offre unique ({selRow.unique} marchés sur {selRow.connus} à nombre d’offres connu)</div>
-          <p>
-            {selRow.taux_hors_spmc != null && <>Hors marchés sans mise en concurrence : {frNum(selRow.taux_hors_spmc, 1)} %. </>}
-            {selRow.procedure && <>Procédure dominante : {selRow.procedure}. </>}
-            {selRow.cpv.length > 0 && <>Secteurs (CPV) des offres uniques : {selRow.cpv.join(', ')}.</>}
-          </p>
-          <Button variant="ghost" onClick={() => setSel(null)}>Fermer</Button>
-        </div>
-      )}
+      <div className="ui-explain-slot">
+        {selRow ? (
+          <div className="ui-explain" role="status">
+            <strong>{label(selRow)}</strong>
+            <div className="tnum">{frNum(selRow.taux, 1)} % d’offre unique ({selRow.unique} marchés sur {selRow.connus} à nombre d’offres connu)</div>
+            <p>
+              {selRow.taux_hors_spmc != null && <>Hors marchés sans mise en concurrence : {frNum(selRow.taux_hors_spmc, 1)} %. </>}
+              {selRow.procedure && <>Procédure dominante : {selRow.procedure}. </>}
+              {selRow.cpv.length > 0 && <>Secteurs (CPV) des offres uniques : {selRow.cpv.join(', ')}.</>}
+            </p>
+            <Button variant="ghost" onClick={(ev) => { ev.currentTarget.blur(); setSel(null); }}>Fermer</Button>
+          </div>
+        ) : <p className="ui-explain-slot__ph">Cliquez une barre pour afficher le détail de l’acheteur.</p>}
+      </div>
       <Callout>{data.meta.avertissement}</Callout>
     </Card>
   );

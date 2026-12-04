@@ -83,7 +83,7 @@ function EnClair({ sujet, aide, marches, prix, sim, argent }: Props) {
     const base = argent.impot != null && argent.impot > 0 ? argent.impot : 100;
     const [a, b] = repartir(sim, base);
     return (
-      <p className="ui-hero__lead">
+      <p className="ui-hero__lead ui-hero__lead--sim">
         {argent.impot == null
           ? <>Sur 100 € d’impôt, environ <Annote>{frNum(a.montant, 0)} €</Annote> vont à {simpleNom(a.nom)} et {frNum(b.montant, 0)} € à {simpleNom(b.nom)}. Tape ton impôt ou choisis un profil pour voir ton ticket.</>
           : <>Sur tes {frNum(base, 0)} € d’impôt, <Annote>{euros(a.montant)}</Annote> vont à «{'\u00a0'}{court(a.nom)}{'\u00a0'}» et {euros(b.montant)} à «{'\u00a0'}{court(b.nom)}{'\u00a0'}», les deux plus gros postes du budget de l’État.</>}
