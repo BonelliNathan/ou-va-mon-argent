@@ -1,0 +1,26 @@
+// Audit d'accessibilité automatique (axe-core) sur les 6 vues, mobile et desktop.
+// Usage : node scripts/a11y-check.mjs  (lance son propre vite preview, comme visual-check)
+import { chromium } from 'playwright-core';
+import { spawn } from 'node:child_process';
+import fs from 'node:fs';
+const axe = fs.readFileSync(new URL('../node_modules/axe-core/axe.min.js', import.meta.url), 'utf8');
+const url = 'http://127.0.0.1:4178/';
+const server = spawn('npx', ['vite', 'preview', '--port', '4178', '--strictPort', '--host', '127.0.0.1'], { stdio: 'ignore', detached: true });
+for (let i = 0; i < 50; i++) { try { if ((await fetch(url)).ok) break; } catch { /* attente */ } await new Promise((r) => setTimeout(r, 200)); }
+const b = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox'] });
+let total = 0;
+for (const w of [390, 1280]) {
+  const p = await b.newPage({ viewport: { width: w, height: 900 }, reducedMotion: 'reduce' });
+  await p.goto(url, { waitUntil: 'networkidle' });
+  for (const s of ['aide', 'marches', 'prix']) for (const m of ['simple', 'detaille']) {
+    await p.click(`[data-sujet="${s}"]`); await p.click(`[data-mode-btn="${m}"]`); await p.waitForTimeout(400);
+    await p.addScriptTag({ content: axe });
+    const res = await p.evaluate(async () => (await window.axe.run(document, { runOnly: ['wcag2a', 'wcag2aa', 'best-practice'] })).violations.map((v) => ({ id: v.id, impact: v.impact, n: v.nodes.length, ex: v.nodes.slice(0, 2).map((n) => n.target.join(' ') + ' :: ' + (n.failureSummary || '').split('\n')[1]) })));
+    total += res.length;
+    console.log(`${w}-${s}-${m}: ${res.length ? res.map((r) => `\n   [${r.impact}] ${r.id} ×${r.n} — ${r.ex.join(' | ')}`).join('') : 'aucune violation'}`);
+  }
+}
+await b.close();
+process.kill(-server.pid);
+console.log(`\nTotal violations (types) : ${total}`);
+process.exit(total ? 1 : 0);
