@@ -1,22 +1,10 @@
 import { useMemo, useState } from 'react';
-import {
-  Bar,
-  BarChart,
-  CartesianGrid,
-  Cell,
-  LabelList,
-  ResponsiveContainer,
-  Tooltip,
-  XAxis,
-  YAxis,
-} from 'recharts';
 import type { AideApp, Drill } from '../lib/types';
 import { frNum } from '../lib/format';
 import { useNarrow } from '../hooks/useNarrow';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { Button, Callout, Card, ChartFrame, Sheet } from '../ui';
-import { useChartTheme } from '../ui/theme';
-import { axisProps, EndLabel, FocusableBarShape, WrapTick, type FocusShapeProps } from '../ui/charts';
+import { Barres, COULEURS, graduations } from '../ui/Barres';
 
 
 type Props = { data: AideApp };
@@ -24,18 +12,6 @@ type Props = { data: AideApp };
 /** `shown` : valeur réelle avec unité (survol, explication) ; `short` : étiquette en bout de barre. */
 type Row = { key: string; label: string; value: number; tip: string; drill: Drill; shown?: string; short?: string };
 
-function CustomTip({ active, payload }: { active?: boolean; payload?: { payload: Row }[] }) {
-  if (!active || !payload?.[0]) return null;
-  const p = payload[0].payload;
-  return (
-    <div className="ui-tooltip">
-      <strong>{p.label}</strong>
-      <div className="ui-tooltip__value">{p.shown}</div>
-      <p>{p.tip}</p>
-      <em>Cliquez pour zoomer</em>
-    </div>
-  );
-}
 
 export function SimpleView({ data }: Props) {
   const [drill, setDrill] = useState<Drill>({ kind: 'root' });
@@ -269,11 +245,8 @@ export function SimpleView({ data }: Props) {
                     : 'Israel / Territoires palestiniens'
           : `Pays : ${data.pays.find((p) => p.code === drill.code)?.nom || drill.code}`;
 
-  const theme = useChartTheme(narrow);
-  const rowH = narrow ? 46 : 40;
+  const theme = COULEURS;
   const labelRoom = rows.some((r) => (r.short || '').length > 5);
-  const height = Math.max(260, rows.length * rowH + 40);
-  const yWidth = narrow ? 124 : 200;
   const colorOf = (r: Row, i: number) => {
     if (drill.kind === 'root') return r.key.startsWith('pack-') ? theme.series[i % theme.series.length] : theme.brand;
     if (r.tip.startsWith('HORS AIDE AU DÉVELOPPEMENT')) return theme.accent;
@@ -306,7 +279,6 @@ export function SimpleView({ data }: Props) {
       }
     >
       <ChartFrame
-        height={height}
         label={`Graphique en barres : ${title}`}
         table={{ caption: `${title} (données du graphique)`, head: ['Élément', 'Valeur'], rows: rows.map((r) => [r.label, r.shown ?? frNum(r.value, 0)]) }}
         legend={
@@ -323,38 +295,25 @@ export function SimpleView({ data }: Props) {
           ) : undefined
         }
       >
-        <ResponsiveContainer width="100%" height="100%">
-          <BarChart key={JSON.stringify(drill)} data={rows} layout="vertical" margin={{ left: 0, right: (narrow ? 44 : 56) + (labelRoom ? 14 : 0), top: 4, bottom: 4 }} barCategoryGap={narrow ? 10 : 9}>
-            <CartesianGrid horizontal={false} stroke={theme.grid} />
-            <XAxis type="number" domain={[0, 'dataMax']} tickFormatter={(v) => frNum(v as number, 0)} {...axisProps(theme)} tickCount={narrow ? 3 : 5} />
-            <YAxis type="category" dataKey="label" width={yWidth} interval={0} axisLine={false} tickLine={false} tick={(p: object) => <WrapTick {...p} max={narrow ? 18 : 26} theme={theme} />} />
-            {!narrow && <Tooltip content={<CustomTip />} cursor={{ fill: theme.grid, opacity: 0.6 }} wrapperStyle={{ outline: 'none', zIndex: 40 }} />}
-            <Bar
-              isAnimationActive={theme.animate}
-              animationDuration={theme.duration}
-              animationEasing="ease-out"
-              dataKey="value"
-              radius={0}
-              onClick={(d) => activateRow((d as unknown as { payload?: Row }).payload)}
-              cursor="pointer"
-              shape={(props: object) => (
-                <FocusableBarShape
-                  {...(props as FocusShapeProps)}
-                  onActivate={(_i, payload) => activateRow(payload as Row | undefined)}
-                  ariaFor={(_i, payload) => {
-                    const r = payload as Row;
-                    return `${r.label} : ${r.shown}. ${narrow ? 'Entrée pour l’explication' : 'Entrée pour zoomer'}`;
-                  }}
-                />
-              )}
-            >
-              {rows.map((r, i) => (
-                <Cell key={r.key} fill={colorOf(r, i)} fillOpacity={isContext(r) ? 0.35 : sel && sel !== r.key ? 0.45 : 1} />
-              ))}
-              <LabelList dataKey="short" content={(props: object) => <EndLabel {...props} fill={theme.ink} fontSize={theme.fontSize} />} />
-            </Bar>
-          </BarChart>
-        </ResponsiveContainer>
+        <Barres
+          key={JSON.stringify(drill)}
+          barres={rows.map((r, i) => ({
+            cle: r.key,
+            libelle: r.label,
+            valeur: r.value,
+            etiquette: r.short ?? frNum(r.value, 0),
+            couleur: colorOf(r, i),
+            opacite: isContext(r) ? 0.35 : undefined,
+            aria: `${r.label} : ${r.shown}. ${narrow ? 'Entrée pour l’explication' : 'Entrée pour zoomer'}`,
+          }))}
+          graduations={graduations(Math.min(0, ...rows.map((r) => r.value)), Math.max(0, ...rows.map((r) => r.value)), narrow ? 2 : 4)}
+          format={(v) => frNum(v, 0)}
+          sel={sel}
+          onActiver={(cle) => activateRow(rows.find((r) => r.key === cle))}
+          info={narrow ? undefined : (cle) => { const p = rows.find((r) => r.key === cle); return p && <><strong>{p.label}</strong><div className="ui-tooltip__value">{p.shown}</div><p>{p.tip}</p><em>Cliquez pour zoomer</em></>; }}
+          largeurLibelle={narrow ? '7.75rem' : '12.5rem'}
+          reserve={labelRoom ? '3.4em' : '2.6em'}
+        />
       </ChartFrame>
       {!narrow && cur && (
         <div className="ui-explain" role="status">

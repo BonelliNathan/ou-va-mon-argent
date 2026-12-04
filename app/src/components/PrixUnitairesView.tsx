@@ -1,28 +1,24 @@
 import { useMemo, useState } from 'react';
-import { Bar, BarChart, CartesianGrid, Cell, LabelList, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import { ExternalLink } from 'lucide-react';
 import type { Mode, PrixLigne, PrixUnitaires } from '../lib/types';
 import { frNum } from '../lib/format';
 import { useNarrow } from '../hooks/useNarrow';
 import { Button, Callout, Card, ChartFrame, Tabs, Terme } from '../ui';
-import { useChartTheme } from '../ui/theme';
-import { axisProps, EndLabel, FocusableBarShape, WrapTick, type FocusShapeProps } from '../ui/charts';
+import { Barres, COULEURS, graduations } from '../ui/Barres';
 import { RowCards } from '../ui/RowCards';
 
 const CATS = [['chaise', 'Chaise'], ['table', 'Table'], ['bureau', 'Bureau']] as const;
 type Cat = PrixLigne['categorie'];
 type Pt = PrixLigne & { k: string; lbl: string; prixLbl?: string };
 
-function Tip({ active, payload }: { active?: boolean; payload?: { payload: Pt }[] }) {
-  if (!active || !payload?.[0]) return null;
-  const r = payload[0].payload;
+function Tip({ r }: { r: Pt }) {
   return (
-    <div className="ui-tooltip">
+    <>
       <strong>{r.description}</strong>
       <div className="ui-tooltip__value">{frNum(r.prix_ht, 2)} € <small>HT</small></div>
       <p>{r.acheteur}, {r.annee}, {r.type_prix}</p>
       {!r.retenu && <em>Offre non retenue</em>}
-    </div>
+    </>
   );
 }
 
@@ -72,7 +68,7 @@ function PrixTable({ rows, detail }: { rows: PrixLigne[]; detail: boolean }) {
 
 export function PrixUnitairesView({ data, mode }: { data: PrixUnitaires; mode: Mode }) {
   const narrow = useNarrow();
-  const theme = useChartTheme(narrow);
+  const theme = COULEURS;
   const [cat, setCat] = useState<Cat>('chaise');
   const rows = useMemo(() => data.lignes.filter((l) => l.categorie === cat).sort((a, b) => a.annee - b.annee || a.prix_ht - b.prix_ht), [data, cat]);
   const pts: Pt[] = useMemo(() => rows.map((r, i) => ({ ...r, k: `${i}`, lbl: `${r.annee}, ${r.description}`, prixLbl: `${frNum(r.prix_ht, 2)} €` })), [rows]);
@@ -98,7 +94,6 @@ export function PrixUnitairesView({ data, mode }: { data: PrixUnitaires; mode: M
         <Callout tone="warn"><strong>Échantillon minuscule, non comparable.</strong> {data.meta.avertissement}</Callout>
         {pts.length > 0 && (
           <ChartFrame
-            height={pts.length * (narrow ? 58 : 38) + 40}
             label={`Prix unitaires HT : ${cat}`}
             table={{ caption: `Prix unitaires HT relevés : ${cat}`, head: ['Année et désignation', 'Prix HT', 'Offre'], rows: pts.map((r) => [r.lbl ?? "", r.prixLbl ?? "", r.retenu ? 'retenue' : 'non retenue']) }}
             legend={<>
@@ -106,27 +101,25 @@ export function PrixUnitairesView({ data, mode }: { data: PrixUnitaires; mode: M
               <span><i style={{ background: theme.muted }} />Offre non retenue</span>
             </>}
           >
-            <ResponsiveContainer width="100%" height="100%">
-              <BarChart key={cat} data={pts} layout="vertical" margin={{ left: 0, right: narrow ? 64 : 80, top: 4, bottom: 4 }} barCategoryGap={8}>
-                <CartesianGrid horizontal={false} stroke={theme.grid} />
-                <XAxis type="number" tickFormatter={(v) => `${frNum(v as number, 0)} €`} {...axisProps(theme)} tickCount={narrow ? 3 : 5} />
-                <YAxis type="category" dataKey="lbl" width={narrow ? 124 : 280} interval={0} axisLine={false} tickLine={false} tick={(p: object) => <WrapTick {...p} max={narrow ? 18 : 40} lines={narrow ? 3 : 2} theme={theme} />} />
-                <Tooltip content={<Tip />} cursor={{ fill: theme.grid, opacity: 0.6 }} wrapperStyle={{ outline: 'none', zIndex: 40 }} />
-                <Bar dataKey="prix_ht" radius={0} isAnimationActive={theme.animate} animationDuration={theme.duration} animationEasing="ease-out"
-                  onClick={(d) => setSel((d as unknown as { payload?: Pt }).payload?.k ?? null)}
-                  shape={(props: object) => (
-                    <FocusableBarShape
-                      {...(props as FocusShapeProps)}
-                      onActivate={(_i, payload) => setSel((payload as Pt).k)}
-                      ariaFor={(_i, payload) => { const r = payload as Pt; return `${r.description}, ${r.acheteur}, ${r.annee} : ${frNum(r.prix_ht, 2)} € HT. Entrée pour le détail`; }}
-                    />
-                  )}
-                >
-                  {pts.map((r) => <Cell key={r.k} fill={r.retenu ? theme.brand : theme.muted} fillOpacity={sel && sel !== r.k ? 0.45 : 1} />)}
-                  <LabelList dataKey="prixLbl" content={(props: object) => <EndLabel {...props} fill={theme.ink} fontSize={theme.fontSize} />} />
-                </Bar>
-              </BarChart>
-            </ResponsiveContainer>
+            <Barres
+              key={cat}
+              barres={pts.map((r) => ({
+                cle: r.k,
+                libelle: r.lbl,
+                valeur: r.prix_ht,
+                etiquette: r.prixLbl ?? '',
+                couleur: r.retenu ? theme.brand : theme.muted,
+                aria: `${r.description}, ${r.acheteur}, ${r.annee} : ${frNum(r.prix_ht, 2)} € HT. Entrée pour le détail`,
+              }))}
+              graduations={graduations(0, Math.max(...pts.map((r) => r.prix_ht)), narrow ? 2 : 4)}
+              format={(v) => `${frNum(v, 0)}\u00a0€`}
+              sel={sel}
+              onActiver={setSel}
+              info={narrow ? undefined : (cle) => { const r = pts.find((x) => x.k === cle); return r && <Tip r={r} />; }}
+              largeurLibelle={narrow ? '7.75rem' : '17.5rem'}
+              lignes={narrow ? 3 : 2}
+              reserve="4.4em"
+            />
           </ChartFrame>
         )}
         <ul className="ui-ranges" aria-label="Fourchette de prix par année">

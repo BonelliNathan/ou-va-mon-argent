@@ -52,7 +52,7 @@ Skill de référence côté bot : **`design-anti-ai-slop`**. Recherche et source
 | `app/src/styles/components.css` | Styles des composants `ui-*`. |
 | `app/src/styles/app.css` | Mise en page propre à l'app (en-tête mobile, etc.). |
 | `app/src/ui/index.tsx` | Composants React : `Card`, `Metric`/`Metrics`, `CountUp`, `ChartFrame`, `Tabs`, `TableWrap`, `Field`, `Switch`, `Badge`, `Button`, `Callout`, `Reveal`, `Sheet`. |
-| `app/src/ui/theme.ts` | `useChartTheme()` : lit les tokens pour Recharts (SVG) + état `prefers-reduced-motion`. |
+| `app/src/ui/Barres.tsx` | `<Barres>` : graphe en barres horizontales fait maison (HTML + CSS, sans bibliothèque), couleurs = variables CSS (`COULEURS`). |
 | `app/src/ui/charts.tsx` | `WrapTick` (libellés d'axe sur 2 lignes), `EndLabel` (étiquette en bout de barre, jamais coupée), `axisProps`. |
 
 Ordre d'import (dans `main.tsx`) : `tokens` → `base` → `components` → `app`.
@@ -149,7 +149,7 @@ Points de contrôle testés : **360, 390, 768, 1280, 1440 px**.
 | Ouverture de page | cascade du haut vers le bas : fondu + glissement de 10 px, délais 0 à 340 ms ; le titre (LCP) glisse sans fondu ; souligné tracé à 380 ms | 0,26 s par bloc, tout fini avant ~600 ms |
 | Ticket du hero | s'imprime de haut en bas (clip-path) | 0,6 s |
 | Changement de sujet / mode | fondu + glissement court de la nouvelle vue (`.ui-swap`) | 0,22 s |
-| Graphes | croissance des barres (Recharts, `isAnimationActive={theme.animate}`) | `--dur-4` |
+| Graphes | croissance des barres (`.ui-barres__trait`, CSS) | 0,52 s |
 | Survol / appui | couleur, ombre, `scale(.97)` | `--dur-1` |
 | Panneau mobile | montée depuis le bas (`.ui-sheet`, rendu dans `<body>`) | 0,26 s |
 
@@ -157,7 +157,7 @@ Règles : CSS seul (`components.css`, « Ouverture de page ») ; `animation-fill
 piégerait les éléments `position: fixed`) ; le HTML pré-rendu s'anime sans JavaScript et finit visible ; au démarrage de React,
 `--deja` (main.tsx) fait reprendre les animations des éléments recréés au même point au lieu de les rejouer.
 
-`prefers-reduced-motion: reduce` → toutes les durées CSS à 0, animations d'ouverture coupées ; `useReduit()` (`ui/mouvement.ts`) coupe l'animation des barres Recharts.
+`prefers-reduced-motion: reduce` → toutes les durées CSS à 0, animations d'ouverture coupées ; barres sans croissance.
 
 ## 6. Accessibilité
 
@@ -207,7 +207,7 @@ Avant une capture, vérifier que le bundle servi correspond au build (`curl -s <
 - **Bascule** : bouton rond discret dans l'en-tête (`src/ui/ThemeToggle.tsx`, icônes lune/soleil lucide), à droite de Simple/Détaillé (groupe `.app-controls`). `aria-label` = action (« Passer en thème sombre »).
 - **Défaut** : préférence système (`prefers-color-scheme`), suivie en direct. **Choix mémorisé** dans `localStorage` (`ovma-theme`), prioritaire sur le système. Logique : `src/ui/theme-mode.ts`.
 - Un petit script dans `index.html` applique le thème **avant le premier rendu** (pas de flash clair).
-- Les couleurs Recharts sont relues quand `data-theme` change (`useChartTheme`, MutationObserver).
+- Les couleurs des graphes sont des variables CSS : le thème clair / sombre s'applique sans JavaScript.
 - Surfaces inversées : `--c-solid` / `--c-on-solid`, `--c-on-solid-2/3`. Onglet sujet actif : `--c-tab-active` / `--c-on-tab-active`. Pastille Simple/Détaillé active : `--c-brand` / `--c-on-brand`. Pastille d'interrupteur : `--c-knob`.
 - Règle : **aucune couleur codée en dur** (`#fff`, `rgba(255,255,255,…)`) dans les composants — toujours un token.
 - Audit : `node app/scripts/a11y-check.mjs` (clair) et `node app/scripts/a11y-check.mjs --dark` (sombre) → 0 violation attendue dans les deux.
@@ -218,3 +218,12 @@ Avant une capture, vérifier que le bundle servi correspond au build (`curl -s <
 
 **Sous 360 px** (320 px, zoom 400 %) : le bouton « Où va mon argent ? » passe sur une 3ᵉ ligne pleine largeur, sous les
 trois sujets, pour qu'aucun sujet ne soit masqué.
+
+## Graphe en barres (`<Barres>`)
+
+Remplace Recharts (−118 Kio compressés sur Aide, Marchés, Prix). Grille CSS : colonne des libellés (vrai texte,
+retour à la ligne, « … » au-delà de 2 ou 3 lignes, texte complet en `title`) et piste des barres.
+- Chaque ligne est un bouton qui couvre toute la largeur (cible large) : Tab, Entrée ; nom accessible = libellé + valeur.
+- Info-bulle au survol et au focus clavier (`role="tooltip"`, `aria-describedby`), Échap la ferme ; au doigt : panneau du bas.
+- Valeurs négatives depuis une ligne zéro ; graduations rondes (`graduations()`) ; ligne de référence en tirets rouges.
+- L'équivalent textuel reste le tableau « Voir les données en tableau » de `ChartFrame`.

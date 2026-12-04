@@ -1,21 +1,17 @@
 import { useMemo, useState } from 'react';
-import { Bar, BarChart, CartesianGrid, Cell, LabelList, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import type { Acheteur, Marches, Mode } from '../lib/types';
 import { casseTitre, frNum } from '../lib/format';
 import { useNarrow } from '../hooks/useNarrow';
 import { Search } from 'lucide-react';
 import { Badge, Button, Callout, Card, ChartFrame, EmptyState, Field, Switch, fiabTone, Terme } from '../ui';
-import { useChartTheme } from '../ui/theme';
-import { axisProps, EndLabel, FocusableBarShape, WrapTick, type FocusShapeProps } from '../ui/charts';
+import { Barres, COULEURS } from '../ui/Barres';
 import { RowCards } from '../ui/RowCards';
 
 const label = (a: Acheteur) => (a.nom ? casseTitre(a.nom) : `SIRET ${a.id}`);
 
-function Tip({ active, payload }: { active?: boolean; payload?: { payload: Acheteur }[] }) {
-  if (!active || !payload?.[0]) return null;
-  const a = payload[0].payload;
+function Tip({ a }: { a: Acheteur }) {
   return (
-    <div className="ui-tooltip">
+    <>
       <strong>{label(a)}</strong>
       <div className="ui-tooltip__value">{frNum(a.taux, 1)} % <small>d’offre unique</small></div>
       <p>{a.unique} marchés sur {a.connus} à nombre d’offres connu.</p>
@@ -23,13 +19,13 @@ function Tip({ active, payload }: { active?: boolean; payload?: { payload: Achet
       {a.procedure && <p>Procédure dominante : {a.procedure}</p>}
       {a.cpv.length > 0 && <p>Secteurs (CPV) des offres uniques : {a.cpv.join(', ')}</p>}
       <em>Un taux élevé n’est pas une preuve d’irrégularité.</em>
-    </div>
+    </>
   );
 }
 
 function Simple({ data }: { data: Marches }) {
   const narrow = useNarrow();
-  const theme = useChartTheme(narrow);
+  const theme = COULEURS;
   const [min, setMin] = useState(200);
   const [robuste, setRobuste] = useState(false);
   const [sel, setSel] = useState<string | null>(null);
@@ -44,7 +40,6 @@ function Simple({ data }: { data: Marches }) {
   const rowsLbl = useMemo(() => rows.map((a) => ({ ...a, tauxPct: `${frNum(a.taux, 0)} %` })), [rows]);
   const selRow = rows.find((a) => a.id === sel) || null;
   const ref = robuste && data.reference.taux_robuste_national_pct ? data.reference.taux_robuste_national_pct : data.reference.taux_national_pct;
-  const height = rows.length * (narrow ? 44 : 36) + 40;
   return (
     <Card
       kicker={`Classement, ${data.meta.annee}`}
@@ -65,7 +60,6 @@ function Simple({ data }: { data: Marches }) {
         </Field>
       </div>
       <ChartFrame
-        height={height}
         label="Graphique : taux d’offre unique par acheteur"
         table={{ caption: `Taux d’offre unique par acheteur, ${data.meta.annee}`, head: ['Acheteur', 'Marchés à nombre d’offres connu', 'Offre unique'], rows: rowsLbl.map((a) => [label(a), frNum(a.connus, 0), a.tauxPct]) }}
         legend={<>
@@ -74,28 +68,25 @@ function Simple({ data }: { data: Marches }) {
           <span><i className="line" />Moyenne nationale</span>
         </>}
       >
-        <ResponsiveContainer width="100%" height="100%">
-          <BarChart key={`${min}-${robuste}`} data={rowsLbl} layout="vertical" margin={{ left: 0, right: narrow ? 44 : 56, top: 4, bottom: 4 }} barCategoryGap={8}>
-            <CartesianGrid horizontal={false} stroke={theme.grid} />
-            <XAxis type="number" domain={[0, 100]} tickFormatter={(v) => `${v} %`} {...axisProps(theme)} ticks={narrow ? [0, 50, 100] : [0, 25, 50, 75, 100]} />
-            <YAxis type="category" dataKey={(a: Acheteur) => label(a)} width={narrow ? 132 : 260} interval={0} axisLine={false} tickLine={false} tick={(p: object) => <WrapTick {...p} max={narrow ? 19 : 36} theme={theme} />} />
-            <Tooltip content={<Tip />} cursor={{ fill: theme.grid, opacity: 0.6 }} wrapperStyle={{ outline: 'none', zIndex: 40 }} />
-            <ReferenceLine x={ref} stroke={theme.accent} strokeDasharray="5 4" strokeWidth={1.5} />
-            <Bar dataKey="taux" radius={0} isAnimationActive={theme.animate} animationDuration={theme.duration} animationEasing="ease-out"
-              onClick={(d) => setSel((d as unknown as { payload?: Acheteur }).payload?.id ?? null)}
-              shape={(props: object) => (
-                <FocusableBarShape
-                  {...(props as FocusShapeProps)}
-                  onActivate={(_i, payload) => setSel((payload as Acheteur).id)}
-                  ariaFor={(_i, payload) => { const a = payload as Acheteur; return `${label(a)} : ${frNum(a.taux, 1)} % d’offre unique. Entrée pour le détail`; }}
-                />
-              )}
-            >
-              {rows.map((a) => <Cell key={a.id} fill={a.taux >= 50 ? theme.accent : theme.brand} fillOpacity={sel && sel !== a.id ? 0.45 : 1} />)}
-              <LabelList dataKey="tauxPct" content={(props: object) => <EndLabel {...props} fill={theme.ink} fontSize={theme.fontSize} />} />
-            </Bar>
-          </BarChart>
-        </ResponsiveContainer>
+        <Barres
+          key={`${min}-${robuste}`}
+          barres={rowsLbl.map((a) => ({
+            cle: a.id,
+            libelle: label(a),
+            valeur: a.taux,
+            etiquette: a.tauxPct,
+            couleur: a.taux >= 50 ? theme.accent : theme.brand,
+            aria: `${label(a)} : ${frNum(a.taux, 1)} % d’offre unique. Entrée pour le détail`,
+          }))}
+          graduations={narrow ? [0, 50, 100] : [0, 25, 50, 75, 100]}
+          format={(v) => `${v}\u00a0%`}
+          reference={ref}
+          sel={sel}
+          onActiver={setSel}
+          info={narrow ? undefined : (cle) => { const a = rows.find((x) => x.id === cle); return a && <Tip a={a} />; }}
+          largeurLibelle={narrow ? '8.25rem' : '16.25rem'}
+          reserve="2.8em"
+        />
       </ChartFrame>
       {selRow && (
         <div className="ui-explain" role="status">

@@ -20,8 +20,7 @@
     "lucide-react": "^1.87.0",
     "marked": "^18.4.0",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1",
-    "recharts": "^3.11.3"
+    "react-dom": "^19.3.1"
   },
   "devDependencies": {
     "@types/node": "^26.6.11",

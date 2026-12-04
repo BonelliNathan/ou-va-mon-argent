@@ -112,7 +112,7 @@ export type ChartTable = { caption: string; head: string[]; rows: (string | numb
  * Graphique + équivalent textuel (RGAA 1.6) : le graphique est résumé par son nom, et ses données sont
  * disponibles dans un tableau (« Voir les données en tableau »), présent dans le HTML pré-rendu.
  */
-export function ChartFrame({ height, children, label, legend, table }: { height: number; children: ReactNode; label: string; legend?: ReactNode; table?: ChartTable }) {
+export function ChartFrame({ height, children, label, legend, table }: { height?: number; children: ReactNode; label: string; legend?: ReactNode; table?: ChartTable }) {
   return (
     <figure className="ui-chart" style={{ margin: 0 }}>
       <div style={{ width: "100%", height }} role="group" aria-label={label}>

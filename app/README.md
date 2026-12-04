@@ -5,7 +5,7 @@
 Voir **[docs/DESIGN-SYSTEM.md](../docs/DESIGN-SYSTEM.md)** (obligatoire avant toute modification visuelle).
 
 ## Stack
-Vite · React 19 · TypeScript · **Recharts**
+Vite · React 19 · TypeScript · graphes en barres faits maison (HTML + CSS)
 
 ## Modes
 - **Simple** : barres empilées par focus (Afrique, Maghreb, Ukraine, PSE) + régions ; survol = explication ; clic = zoom.
