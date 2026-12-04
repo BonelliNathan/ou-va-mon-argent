@@ -1,0 +1,78 @@
+// Captures headless + test d'overflow horizontal.
+// Usage : node scripts/visual-check.mjs <url> <dossierSortie> [--no-shots]
+// Sort en code 1 si un débordement horizontal est détecté.
+import { chromium } from 'playwright-core';
+import fs from 'node:fs';
+import path from 'node:path';
+
+const url = process.argv[2] || 'http://127.0.0.1:4173/';
+const out = process.argv[3] || 'shots';
+const noShots = process.argv.includes('--no-shots');
+fs.mkdirSync(out, { recursive: true });
+const WIDTHS = [360, 390, 768, 1280, 1440];
+const SUJETS = ['aide', 'marches', 'prix'];
+const MODES = ['Simple', 'Détaillé'];
+
+async function setSujet(page, s) {
+  const btn = page.locator(`[data-sujet="${s}"]`);
+  if (await btn.count()) await btn.first().click();
+  else await page.selectOption('select[aria-label="Sujet"]', s);
+}
+async function setMode(page, m) {
+  const btn = page.locator(`[data-mode-btn="${m}"]`);
+  if (await btn.count()) await btn.first().click();
+  else await page.getByRole('button', { name: m, exact: true }).first().click();
+}
+
+const browser = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox'] });
+const report = [];
+for (const w of WIDTHS) {
+  const ctx = await browser.newContext({ viewport: { width: w, height: 900 }, deviceScaleFactor: 1, reducedMotion: 'reduce' });
+  const page = await ctx.newPage();
+  await page.goto(url, { waitUntil: 'networkidle' });
+  for (const s of SUJETS) {
+    for (const m of MODES) {
+      await setSujet(page, s);
+      await setMode(page, m);
+      await page.waitForTimeout(500);
+      const r = await page.evaluate(() => {
+        const vw = document.documentElement.clientWidth;
+        const doc = Math.max(document.documentElement.scrollWidth, document.body.scrollWidth);
+        const bad = [];
+        // éléments qui dépassent le viewport, sauf s'ils sont dans un conteneur à scroll horizontal volontaire
+        const inScroller = (el) => {
+          for (let p = el.parentElement; p; p = p.parentElement) {
+            const cs = getComputedStyle(p);
+            if ((cs.overflowX === 'auto' || cs.overflowX === 'scroll' || cs.overflowX === 'hidden' || cs.overflowX === 'clip') && p !== document.body && p !== document.documentElement) return true;
+          }
+          return false;
+        };
+        for (const el of document.querySelectorAll('body *')) {
+          const rc = el.getBoundingClientRect();
+          if (rc.width === 0 || rc.height === 0) continue;
+          if ((rc.right > vw + 1 || rc.left < -1) && !inScroller(el)) {
+            const cs = getComputedStyle(el);
+            if (cs.position === 'fixed' && cs.visibility === 'hidden') continue;
+            bad.push(`${el.tagName.toLowerCase()}${el.className && typeof el.className === 'string' ? '.' + el.className.split(' ').slice(0, 2).join('.') : ''} [${Math.round(rc.left)}→${Math.round(rc.right)}]`);
+          }
+        }
+        // textes tronqués non voulus : éléments avec scrollWidth > clientWidth et overflow visible
+        return { vw, doc, overflow: doc > vw + 1, bad: bad.slice(0, 8), nbad: bad.length };
+      });
+      const tag = `${w}-${s}-${m === 'Simple' ? 'simple' : 'detaille'}`;
+      report.push({ tag, ...r });
+      if (!noShots) await page.screenshot({ path: path.join(out, `${tag}.png`), fullPage: true });
+    }
+  }
+  await ctx.close();
+}
+await browser.close();
+let fail = 0;
+for (const r of report) {
+  const ko = r.overflow || r.nbad > 0;
+  if (ko) fail++;
+  console.log(`${ko ? 'KO' : 'ok'}  ${r.tag.padEnd(24)} doc=${r.doc} vw=${r.vw} éléments_hors_cadre=${r.nbad}${r.nbad ? ' : ' + r.bad.join(', ') : ''}`);
+}
+fs.writeFileSync(path.join(out, 'overflow-report.json'), JSON.stringify(report, null, 2));
+console.log(`\n${report.length - fail}/${report.length} vues sans débordement`);
+process.exit(fail ? 1 : 0);
