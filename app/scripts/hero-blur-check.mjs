@@ -1,7 +1,8 @@
 // Vérifie le flou résiduel du titre du hero (animation mot par mot) 2 s après chargement / changement de sujet.
 import { chromium } from 'playwright-core';
 import { spawn } from 'node:child_process';
-const url = 'http://127.0.0.1:4175/';
+import { BASE_PATH } from '../site.config.mjs';
+const url = `http://127.0.0.1:4175${BASE_PATH.endsWith('/') ? BASE_PATH : BASE_PATH + '/'}`;
 const server = spawn('npx', ['vite', 'preview', '--port', '4175', '--strictPort', '--host', '127.0.0.1', '--bypass-lock'], { stdio: 'ignore', detached: true });
 for (let i = 0; i < 150; i++) { try { if ((await fetch(url)).ok) break; } catch {} await new Promise((r) => setTimeout(r, 200)); }
 console.log('bundle servi :', (await (await fetch(url)).text()).match(/assets\/index-[^"]+\.js/)[0]);

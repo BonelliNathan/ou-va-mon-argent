@@ -5,11 +5,12 @@ import { chromium } from 'playwright-core';
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
+import { BASE_PATH } from '../site.config.mjs';
 
 const out = process.argv[2] || '../screenshots/design/v2/tmp';
 const full = process.argv.includes('--full');
 const simArg = process.argv.find((a) => a.startsWith('--sim='));
-const url = 'http://127.0.0.1:4181/';
+const url = `http://127.0.0.1:4181${BASE_PATH.endsWith('/') ? BASE_PATH : BASE_PATH + '/'}`;
 const server = spawn('npx', ['vite', 'preview', '--port', '4181', '--strictPort', '--host', '127.0.0.1', '--bypass-lock'], { stdio: 'ignore', detached: true });
 for (let i = 0; i < 60; i++) { try { if ((await fetch(url)).ok) break; } catch { /* attente */ } await new Promise((r) => setTimeout(r, 200)); }
 fs.mkdirSync(out, { recursive: true });

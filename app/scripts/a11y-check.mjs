@@ -3,8 +3,9 @@
 import { chromium } from 'playwright-core';
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
+import { BASE_PATH } from '../site.config.mjs';
 const axe = fs.readFileSync(new URL('../node_modules/axe-core/axe.min.js', import.meta.url), 'utf8');
-const url = 'http://127.0.0.1:4178/';
+const url = `http://127.0.0.1:4178${BASE_PATH.endsWith('/') ? BASE_PATH : BASE_PATH + '/'}`;
 const server = spawn('npx', ['vite', 'preview', '--port', '4178', '--strictPort', '--host', '127.0.0.1', '--bypass-lock'], { stdio: 'ignore', detached: true });
 for (let i = 0; i < 50; i++) { try { if ((await fetch(url)).ok) break; } catch { /* attente */ } await new Promise((r) => setTimeout(r, 200)); }
 const b = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox'] });

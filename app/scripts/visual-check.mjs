@@ -6,11 +6,12 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 import { spawn } from 'node:child_process';
+import { BASE_PATH } from '../site.config.mjs';
 // Sans URL (ou avec « serve ») : lance son propre `vite preview` sur un port dédié, pour ne jamais tester un build périmé.
 let server = null;
 let url = process.argv[2];
 if (!url || url === 'serve') {
-  url = 'http://127.0.0.1:4179/';
+  url = `http://127.0.0.1:4179${BASE_PATH.endsWith('/') ? BASE_PATH : BASE_PATH + '/'}`;
   server = spawn('npx', ['vite', 'preview', '--port', '4179', '--strictPort', '--host', '127.0.0.1', '--bypass-lock'], { stdio: 'ignore', detached: true });
   for (let i = 0; i < 50; i++) {
     try { const r = await fetch(url); if (r.ok) break; } catch { /* pas encore prêt */ }

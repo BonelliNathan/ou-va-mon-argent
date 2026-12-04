@@ -17,9 +17,8 @@
     </script>
     <meta name="description" content="Où va mon argent : suivre l’argent public français, chiffre par chiffre, source par source." />
     <title>Où va mon argent : suivre l’argent public</title>
-    <!-- Partage (Open Graph, Twitter). Image : /og-image.png (1200 × 630), chemin relatif.
-         TODO (quand le site sera publié) : remplacer « ./og-image.png » par l'URL absolue https://<domaine>/og-image.png
-         (og:image et twitter:image doivent être absolues pour la plupart des réseaux) et ajouter og:url. -->
+    <!-- Partage (Open Graph, Twitter). Valeurs par défaut : à l'exécution et au pré-rendu, App.tsx (useHead) les remplace
+         par des URL absolues construites depuis SITE_URL (site.config.mjs) : og:image, og:url, canonical, par page. -->
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="fr_FR" />
     <meta property="og:site_name" content="Où va mon argent" />
