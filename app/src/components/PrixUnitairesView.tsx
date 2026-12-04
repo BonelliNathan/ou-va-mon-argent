@@ -10,7 +10,7 @@ import { axisProps, EndLabel, WrapTick } from '../ui/charts';
 
 const CATS = [['chaise', 'Chaise'], ['table', 'Table'], ['bureau', 'Bureau']] as const;
 type Cat = PrixLigne['categorie'];
-type Pt = PrixLigne & { k: string; lbl: string };
+type Pt = PrixLigne & { k: string; lbl: string; prixLbl?: string };
 
 function Tip({ active, payload }: { active?: boolean; payload?: { payload: Pt }[] }) {
   if (!active || !payload?.[0]) return null;
@@ -21,6 +21,34 @@ function Tip({ active, payload }: { active?: boolean; payload?: { payload: Pt }[
       <div className="ui-tooltip__value">{frNum(r.prix_ht, 2)} € <small>HT</small></div>
       <p>{r.acheteur} · {r.annee} · {r.type_prix}</p>
       {!r.retenu && <em>Offre non retenue</em>}
+    </div>
+  );
+}
+
+function PrixTable({ rows, detail }: { rows: PrixLigne[]; detail: boolean }) {
+  return (
+    <div className="ui-table-wrap" tabIndex={0} role="region" aria-label="Tableau des prix unitaires">
+      <table className="ui-table">
+                  <thead>
+                    <tr>
+                      <th className="num">Année</th><th className="mid">Acheteur</th><th className="wide">Désignation</th><th className="num">€ HT</th><th className="num">€ TTC</th><th className="mid">Nature du prix</th>
+                      {detail && <th className="wide">Limites</th>}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {rows.map((r, i) => (
+                      <tr key={i}>
+                        <td className="num">{r.annee}</td>
+                        <td><a href={r.source_url} target="_blank" rel="noreferrer">{r.acheteur} <ExternalLink size={12} aria-label="(nouvel onglet)" /></a></td>
+                        <td>{r.description}{!r.retenu && <span className="ui-code">Offre non retenue</span>}</td>
+                        <td className="num"><strong>{frNum(r.prix_ht, 2)}</strong></td>
+                        <td className="num" title={r.ttc_origine}>{frNum(r.prix_ttc, 2)}{r.ttc_origine.startsWith('calc') ? '*' : ''}</td>
+                        <td>{r.type_prix}</td>
+                        {detail && <td>{r.limites.join(' ; ')}</td>}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
     </div>
   );
 }
@@ -58,7 +86,7 @@ export function PrixUnitairesView({ data, mode }: { data: PrixUnitaires; mode: M
         </div>
         {pts.length > 0 && (
           <ChartFrame
-            height={pts.length * (narrow ? 46 : 38) + 40}
+            height={pts.length * (narrow ? 58 : 38) + 40}
             label={`Prix unitaires HT : ${cat}`}
             legend={<>
               <span><i style={{ background: theme.brand }} />Offre retenue</span>
@@ -69,7 +97,7 @@ export function PrixUnitairesView({ data, mode }: { data: PrixUnitaires; mode: M
               <BarChart key={cat} data={pts} layout="vertical" margin={{ left: 0, right: narrow ? 64 : 80, top: 4, bottom: 4 }} barCategoryGap={8}>
                 <CartesianGrid horizontal={false} stroke={theme.grid} />
                 <XAxis type="number" tickFormatter={(v) => `${frNum(v as number, 0)} €`} {...axisProps(theme)} tickCount={narrow ? 3 : 5} />
-                <YAxis type="category" dataKey="lbl" width={narrow ? 130 : 280} interval={0} axisLine={false} tickLine={false} tick={(p: object) => <WrapTick {...p} max={narrow ? 19 : 40} theme={theme} />} />
+                <YAxis type="category" dataKey="lbl" width={narrow ? 124 : 280} interval={0} axisLine={false} tickLine={false} tick={(p: object) => <WrapTick {...p} max={narrow ? 18 : 40} lines={narrow ? 3 : 2} theme={theme} />} />
                 <Tooltip content={<Tip />} cursor={{ fill: theme.grid, opacity: 0.6 }} wrapperStyle={{ outline: 'none', zIndex: 40 }} />
                 <Bar dataKey="prix_ht" radius={[0, 6, 6, 0]} isAnimationActive={theme.animate} animationDuration={theme.duration} animationEasing="ease-out">
                   {pts.map((r) => <Cell key={r.k} fill={r.retenu ? theme.brand : theme.muted} />)}
@@ -79,29 +107,14 @@ export function PrixUnitairesView({ data, mode }: { data: PrixUnitaires; mode: M
             </ResponsiveContainer>
           </ChartFrame>
         )}
-        <div className="ui-table-wrap" tabIndex={0} role="region" aria-label="Tableau des prix unitaires">
-          <table className="ui-table">
-            <thead>
-              <tr>
-                <th className="num">Année</th><th className="mid">Acheteur</th><th className="wide">Désignation</th><th className="num">€ HT</th><th className="num">€ TTC</th><th className="mid">Nature du prix</th>
-                {detail && <th className="wide">Limites</th>}
-              </tr>
-            </thead>
-            <tbody>
-              {rows.map((r, i) => (
-                <tr key={i}>
-                  <td className="num">{r.annee}</td>
-                  <td><a href={r.source_url} target="_blank" rel="noreferrer">{r.acheteur} <ExternalLink size={12} aria-label="(nouvel onglet)" /></a></td>
-                  <td>{r.description}{!r.retenu && <span className="ui-code">Offre non retenue</span>}</td>
-                  <td className="num"><strong>{frNum(r.prix_ht, 2)}</strong></td>
-                  <td className="num" title={r.ttc_origine}>{frNum(r.prix_ttc, 2)}{r.ttc_origine.startsWith('calc') ? '*' : ''}</td>
-                  <td>{r.type_prix}</td>
-                  {detail && <td>{r.limites.join(' ; ')}</td>}
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+        {detail ? (
+          <PrixTable rows={rows} detail />
+        ) : (
+          <details className="ui-disclosure">
+            <summary>Voir les {rows.length} lignes en tableau (source, TTC, nature du prix)</summary>
+            <PrixTable rows={rows} detail={false} />
+          </details>
+        )}
         <p className="ui-note">* TTC calculé avec une TVA de {data.meta.tva_hypothese_pct} % quand la source ne le donne pas. Aucune indexation par l’inflation : les années ne sont pas comparables.</p>
       </Card>
       {detail && (
