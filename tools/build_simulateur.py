@@ -103,6 +103,16 @@ def main():
         for r in csv.DictReader(f):
             fx[r['TIME_PERIOD']] = float(r['OBS_VALUE'])
 
+    # PLRG 2025, annexe 1 : crédits votés (LFI 2025) et dépenses constatées 2025, par mission
+    exe = {}
+    with open(RAW / 'plrg2025-annexe1-etat-cp.csv', encoding='utf-8-sig') as f:
+        for r in csv.DictReader(f, delimiter=';'):
+            nom = r['Mission'].strip().replace("'", '’')
+            d = exe.setdefault(nom, {'nom': nom, 'vote': 0.0, 'depense': 0.0})
+            d['vote'] += float(r['LFI'].replace(',', '.') or 0)
+            d['depense'] += float(r['Depenses_constatees'].replace(',', '.') or 0)
+    exe_m = sorted(({'nom': d['nom'], 'vote': round(d['vote']), 'depense': round(d['depense'])} for d in exe.values()), key=lambda m: -m['depense'])
+
     data = {
         'meta': {
             'extrait_le': '2026-12-04',
@@ -121,6 +131,14 @@ def main():
             'valeur': pop, 'date': '2026-01-01', 'statut': 'provisoire',
             'source': 'INSEE, population au 1er janvier (bilan démographique 2025)',
             'source_url': 'https://www.insee.fr/fr/statistiques/5225246',
+        },
+        'execution_2025': {
+            'titre': 'Budget général de l’État 2025 : crédits votés en loi de finances initiale et dépenses constatées',
+            'source': 'Projet de loi relatif aux résultats de la gestion 2025 (PLRG), annexe 1, crédits de paiement',
+            'source_url': 'https://data.economie.gouv.fr/explore/dataset/projet-de-loi-relatif-aux-resultats-de-la-gestion-et-portant-approbation-des-comptes-de-lannee-plrg-2025/',
+            'fichier_url': 'https://data.economie.gouv.fr/api/v2/catalog/datasets/projet-de-loi-relatif-aux-resultats-de-la-gestion-et-portant-approbation-des-comptes-de-lannee-plrg-2025/attachments/annexe1_etat_cp_2025csv',
+            'unite': 'euros',
+            'missions': exe_m,
         },
         'change': {
             'usd_pour_1_eur': fx, 'serie': 'EXR.A.USD.EUR.SP00.A (moyenne annuelle)',

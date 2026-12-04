@@ -148,6 +148,180 @@
   "source": "INSEE, population au 1er janvier (bilan démographique 2025)",
   "source_url": "https://www.insee.fr/fr/statistiques/5225246"
  },
+ "execution_2025": {
+  "titre": "Budget général de l’État 2025 : crédits votés en loi de finances initiale et dépenses constatées",
+  "source": "Projet de loi relatif aux résultats de la gestion 2025 (PLRG), annexe 1, crédits de paiement",
+  "source_url": "https://data.economie.gouv.fr/explore/dataset/projet-de-loi-relatif-aux-resultats-de-la-gestion-et-portant-approbation-des-comptes-de-lannee-plrg-2025/",
+  "fichier_url": "https://data.economie.gouv.fr/api/v2/catalog/datasets/projet-de-loi-relatif-aux-resultats-de-la-gestion-et-portant-approbation-des-comptes-de-lannee-plrg-2025/attachments/annexe1_etat_cp_2025csv",
+  "unite": "euros",
+  "missions": [
+   {
+    "nom": "Remboursements et dégrèvements",
+    "vote": 148305620991,
+    "depense": 141364222531
+   },
+   {
+    "nom": "Enseignement scolaire",
+    "vote": 88642000013,
+    "depense": 87745903451
+   },
+   {
+    "nom": "Défense",
+    "vote": 59946338573,
+    "depense": 62123736750
+   },
+   {
+    "nom": "Engagements financiers de l’État",
+    "vote": 56169057153,
+    "depense": 53179836308
+   },
+   {
+    "nom": "Solidarité, insertion et égalité des chances",
+    "vote": 30308709514,
+    "depense": 30856869161
+   },
+   {
+    "nom": "Recherche et enseignement supérieur",
+    "vote": 30909249677,
+    "depense": 30586838957
+   },
+   {
+    "nom": "Écologie, développement et mobilité durables",
+    "vote": 21704135923,
+    "depense": 26110719581
+   },
+   {
+    "nom": "Sécurités",
+    "vote": 25257945836,
+    "depense": 25789014541
+   },
+   {
+    "nom": "Cohésion des territoires",
+    "vote": 23122229009,
+    "depense": 23705957480
+   },
+   {
+    "nom": "Travail, emploi et administration des ministères sociaux",
+    "vote": 20009645382,
+    "depense": 20451931261
+   },
+   {
+    "nom": "Justice",
+    "vote": 12682852196,
+    "depense": 12380278089
+   },
+   {
+    "nom": "Gestion des finances publiques",
+    "vote": 10859308458,
+    "depense": 10695089997
+   },
+   {
+    "nom": "Régimes sociaux et de retraite",
+    "vote": 5991769184,
+    "depense": 6070763254
+   },
+   {
+    "nom": "Administration générale et territoriale de l’État",
+    "vote": 4947926264,
+    "depense": 4778113638
+   },
+   {
+    "nom": "Aide publique au développement",
+    "vote": 4372603793,
+    "depense": 4202983229
+   },
+   {
+    "nom": "Agriculture, alimentation, forêt et affaires rurales",
+    "vote": 4215643789,
+    "depense": 4051329912
+   },
+   {
+    "nom": "Relations avec les collectivités territoriales",
+    "vote": 3962798332,
+    "depense": 3930190318
+   },
+   {
+    "nom": "Culture",
+    "vote": 3918028319,
+    "depense": 3867547290
+   },
+   {
+    "nom": "Économie",
+    "vote": 3729185113,
+    "depense": 3783680721
+   },
+   {
+    "nom": "Action extérieure de l’État",
+    "vote": 3456994135,
+    "depense": 3377967838
+   },
+   {
+    "nom": "Investir pour la France de 2030",
+    "vote": 5265285842,
+    "depense": 3301651946
+   },
+   {
+    "nom": "Outre-Mer",
+    "vote": 2980130886,
+    "depense": 3041162299
+   },
+   {
+    "nom": "Immigration, asile et intégration",
+    "vote": 2081191600,
+    "depense": 2058143586
+   },
+   {
+    "nom": "Anciens combattants, mémoire et liens avec la Nation",
+    "vote": 1854494628,
+    "depense": 1850120143
+   },
+   {
+    "nom": "Santé",
+    "vote": 1482029644,
+    "depense": 1537593108
+   },
+   {
+    "nom": "Plan de relance",
+    "vote": 0,
+    "depense": 1486364093
+   },
+   {
+    "nom": "Sport, jeunesse et vie associative",
+    "vote": 1498656919,
+    "depense": 1350891221
+   },
+   {
+    "nom": "Pouvoirs publics",
+    "vote": 1137842143,
+    "depense": 1137842143
+   },
+   {
+    "nom": "Direction de l’action du Gouvernement",
+    "vote": 1025787383,
+    "depense": 1071479032
+   },
+   {
+    "nom": "Conseil et contrôle de l’État",
+    "vote": 892401963,
+    "depense": 864249993
+   },
+   {
+    "nom": "Médias, livre et industries culturelles",
+    "vote": 720002959,
+    "depense": 693487969
+   },
+   {
+    "nom": "Transformation et fonction publiques",
+    "vote": 722117623,
+    "depense": 592701475
+   },
+   {
+    "nom": "Crédits non répartis",
+    "vote": 225000000,
+    "depense": 0
+   }
+  ]
+ },
  "change": {
   "usd_pour_1_eur": {
    "2020": 1.1421961089494,

@@ -10,8 +10,13 @@ avec leur source en commentaire, et vérifiés par `app/src/lib/impot.test.ts` s
 | `insee-population-1er-janvier.html` | Population de la France au 1er janvier 2026 : 69 082 milliers (provisoire) | INSEE, https://www.insee.fr/fr/statistiques/5225246 |
 | `bce-usd-eur-annuel.csv` | Taux de change annuel moyen, dollars US pour 1 euro (série EXR.A.USD.EUR.SP00.A) | BCE, https://data-api.ecb.europa.eu/service/data/EXR/A.USD.EUR.SP00.A?format=csvdata&startPeriod=2020 |
 | `brochure-ir2026-calcul.pdf` | Brochure pratique IR 2026, chapitre « Calcul de l'impôt » (barème, décote, plafonnement, tableaux d'impôt) | impots.gouv.fr, https://www.impots.gouv.fr/www2/fichiers/documentation/brochure/ir_2026/pdf_som/21-calcul_impot_369a382.pdf |
+| `plrg2025-annexe1-etat-cp.csv` | PLRG 2025, annexe 1 : par mission et programme, crédits LFI 2025, crédits ouverts et dépenses constatées 2025 (CP) | Direction du Budget, data.economie.gouv.fr, https://data.economie.gouv.fr/api/v2/catalog/datasets/projet-de-loi-relatif-aux-resultats-de-la-gestion-et-portant-approbation-des-comptes-de-lannee-plrg-2025/attachments/annexe1_etat_cp_2025csv (page : https://data.economie.gouv.fr/explore/dataset/projet-de-loi-relatif-aux-resultats-de-la-gestion-et-portant-approbation-des-comptes-de-lannee-plrg-2025/), Licence Ouverte 2.0 |
 
 Pages consultées pour les paramètres (non téléchargées) :
 - CGI art. 197 en vigueur (LFI 2026) : https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000053542636/2026-12-01
 - Déduction forfaitaire de 10 % (509 € / 14 555 €) : https://www.service-public.gouv.fr/particuliers/vosdroits/F1989
 - Cotisations salariales et CSG/CRDS 2026 : https://www.service-public.gouv.fr/particuliers/vosdroits/F2302
+
+Pages consultées et non retenues (pourquoi : `docs/methode-mon-argent.md`, « Ce qui n'est pas estimé ») :
+- TVA, taux d'effort par décile (CPO 2015) : https://www.ccomptes.fr/sites/default/files/EzPublish/20151216-rapport-Boutchenik-effets-redistributifs-de-la-TVA-.pdf ; Cour des comptes 2022 : https://www.ccomptes.fr/fr/documents/63327
+- CSG, taux d'affectation par attributaire 2023-2025 (rapport CCSS) : https://www.vie-publique.fr/files/rapport/pdf/299158.pdf ; LFSS 2026 : https://www.legifrance.gouv.fr/loda/id/JORFTEXT000053226384
