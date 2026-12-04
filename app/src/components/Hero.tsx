@@ -32,16 +32,37 @@ export function Hero({ sujet, aide, marches, prix }: Props) {
     <AnimatePresence mode="wait" initial={false}>
       <motion.div key={sujet} {...fade}>
         <span className="ui-eyebrow">{c.eyebrow}</span>
-        <h1>
-          {c.title[0]}
-          <em>{c.title[1]}</em>
+        <h1 aria-label={c.title.join('')}>
+          <Words text={c.title[0]} reduce={!!reduce} />
+          <em><Words text={c.title[1]} reduce={!!reduce} offset={c.title[0].split(' ').length} /></em>
         </h1>
         <p className="ui-hero__lead">{c.lead}</p>
-        <div style={{ marginTop: 'var(--sp-8)' }}>
+        <div className="ui-hero__metrics">
           <HeroMetrics sujet={sujet} aide={aide} marches={marches} prix={prix} />
         </div>
       </motion.div>
     </AnimatePresence>
+  );
+}
+
+/** Titre révélé mot par mot (masqué aux lecteurs d'écran : le h1 porte aria-label). */
+function Words({ text, reduce, offset = 0 }: { text: string; reduce: boolean; offset?: number }) {
+  const words = text.split(/(?<= )/);
+  if (reduce) return <span aria-hidden="true">{text}</span>;
+  return (
+    <span aria-hidden="true">
+      {words.map((w, i) => (
+        <motion.span
+          key={i}
+          className="w"
+          initial={{ opacity: 0, y: '0.4em', filter: 'blur(6px)' }}
+          animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+          transition={{ duration: 0.6, delay: 0.05 + (offset + i) * 0.07, ease: EASE_OUT }}
+        >
+          {w}
+        </motion.span>
+      ))}
+    </span>
   );
 }
 

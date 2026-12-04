@@ -9,7 +9,7 @@
 .ui-prose > * + * { margin-top: var(--sp-3); }
 
 /* ---------- Header / nav ---------- */
-.ui-header { position: sticky; top: 0; z-index: var(--z-sticky); background: color-mix(in srgb, var(--c-paper) 82%, transparent); backdrop-filter: saturate(1.4) blur(14px); -webkit-backdrop-filter: saturate(1.4) blur(14px); border-bottom: 1px solid transparent; transition: border-color var(--dur-2), box-shadow var(--dur-2); }
+.ui-header { position: sticky; top: 0; z-index: var(--z-sticky); background: color-mix(in srgb, var(--c-paper) 98%, transparent); backdrop-filter: saturate(1.4) blur(14px); -webkit-backdrop-filter: saturate(1.4) blur(14px); border-bottom: 1px solid transparent; transition: border-color var(--dur-2), box-shadow var(--dur-2); }
 .ui-header[data-scrolled='true'] { border-bottom-color: var(--c-line); box-shadow: var(--sh-1); }
 .ui-header__row { display: flex; align-items: center; gap: var(--sp-4); min-height: 64px; flex-wrap: wrap; padding-block: var(--sp-2); }
 .ui-brand { display: inline-flex; align-items: center; gap: var(--sp-2); font-family: var(--font-display); font-weight: 650; font-size: var(--fs-lg); letter-spacing: -0.02em; color: var(--c-ink); text-decoration: none; margin-right: auto; white-space: nowrap; }
@@ -34,7 +34,14 @@
 .ui-hero h1 { margin-top: var(--sp-4); max-width: 18ch; }
 .ui-hero h1 em { font-style: italic; color: var(--c-brand); }
 .ui-hero__lead { margin-top: var(--sp-4); font-size: var(--fs-md); color: var(--c-ink-2); max-width: 60ch; }
-.ui-hero__controls { margin-top: var(--sp-8); display: flex; flex-wrap: wrap; gap: var(--sp-3); align-items: center; justify-content: space-between; }
+.ui-hero__metrics { margin-top: var(--sp-8); }
+.ui-hero--compact { padding-block: var(--sp-6) var(--sp-4); }
+.ui-hero--compact h1 { font-size: var(--fs-xl); max-width: none; margin-top: var(--sp-3); }
+.ui-hero--compact .ui-hero__lead, .ui-hero--compact .ui-metric__hint { display: none; }
+.ui-hero--compact .ui-hero__metrics { margin-top: var(--sp-4); }
+.ui-hero--compact .ui-metric { padding: var(--sp-3) var(--sp-4); }
+.ui-hero--compact .ui-metric__value { font-size: var(--fs-lg); }
+.ui-hero h1 .w { display: inline-block; white-space: pre; }
 
 /* ---------- Card ---------- */
 .ui-card { background: var(--c-surface); border: 1px solid var(--c-line); border-radius: var(--r-lg); padding: var(--density-pad); box-shadow: var(--sh-1); min-width: 0; transition: box-shadow var(--dur-2) var(--ease-out), border-color var(--dur-2); }
@@ -90,6 +97,7 @@
 .ui-table .num { text-align: right; white-space: nowrap; }
 .ui-table .wide { min-width: 16rem; }
 .ui-table .mid { min-width: 9rem; }
+.ui-table .nowrap { white-space: nowrap; }
 .ui-table td .ui-code { display: block; color: var(--c-muted); font-size: var(--fs-xs); }
 .ui-table tr.is-total td { font-weight: var(--fw-semibold); background: var(--c-paper-2); }
 .ui-table--kv td:last-child { text-align: right; white-space: nowrap; font-weight: var(--fw-semibold); }
@@ -159,7 +167,10 @@
 .ui-toc { display: flex; gap: var(--sp-2); overflow-x: auto; padding-bottom: var(--sp-1); scrollbar-width: thin; }
 .ui-toc a { flex: none; font-size: var(--fs-sm); padding: var(--sp-1) var(--sp-3); border-radius: var(--r-pill); border: 1px solid var(--c-line); background: var(--c-surface); color: var(--c-ink-2); text-decoration: none; transition: border-color var(--dur-1), color var(--dur-1); }
 .ui-toc a:hover { border-color: var(--c-brand); color: var(--c-brand-ink); }
-section[id] { scroll-margin-top: 96px; }
+section[id] { scroll-margin-top: calc(var(--header-h, 72px) + 64px); }
+.ui-toc-bar { transition: top var(--dur-2) var(--ease-out); position: sticky; top: var(--header-h, 64px); z-index: calc(var(--z-sticky) - 1); margin-inline: calc(var(--gutter) * -1); padding: var(--sp-2) var(--gutter); background: var(--c-paper); box-shadow: 0 1px 0 var(--c-line); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+.ui-toc { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 48px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 48px), transparent); padding-right: 48px; }
+.ui-toc a[aria-current='true'] { background: var(--c-ink); border-color: var(--c-ink); color: #fff; }
 
 /* ---------- Cartes de liste ---------- */
 .ui-list-cards { list-style: none; padding: 0; display: grid; gap: var(--sp-3); grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
