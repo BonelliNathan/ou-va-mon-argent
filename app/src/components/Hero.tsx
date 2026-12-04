@@ -1,11 +1,12 @@
-import { useState, type ReactNode } from 'react';
+import { useState, type FormEvent, type ReactNode } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import type { AideApp, Marches, Mode, PrixUnitaires, Sujet } from '../lib/types';
 import { frNum, frParts } from '../lib/format';
 import { court, MISSION_APD, MISSION_ECOLE, partDe, repartir, usdVersEurParHabitant, type Simulateur } from '../lib/budget';
 import type { MonArgent } from '../hooks/useMonArgent';
 import { Annote, EASE_OUT, Metric, MetricPrimary, Metrics } from '../ui';
-import { SimForm } from './MonArgent';
+import { Montant, SimForm } from './MonArgent';
+import { lireMontant } from '../hooks/useMonArgent';
 
 type Props = {
   sujet: Sujet; mode: Mode; aide: AideApp | null; marches: Marches | null; prix: PrixUnitaires | null;
@@ -57,6 +58,7 @@ export function Hero(p: Props) {
           <p className="ui-hero__meta">{c.meta}</p>
           <h1>{nbsp(c.title)}</h1>
           <EnClair {...p} />
+          {sujet !== 'argent' && simple && <MaPart {...p} />}
           {sujet !== 'argent' && <SourcesDe {...p} />}
           {sujet === 'argent' && <SimForm argent={p.argent} />}
           {sujet === 'argent' && <SourcesDe {...p} />}
@@ -139,12 +141,45 @@ function SourcesDe({ sujet, aide, marches, prix, sim }: Props) {
   );
 }
 
+/** Part de l'impôt pour la mission liée au sujet (null : pas de part calculable, ex. commande publique). */
+function partSujet(sujet: Sujet, sim: Simulateur, impot: number): { montant: number; mission: string } | null {
+  const mission = sujet === 'aide' ? MISSION_APD : sujet === 'prix' ? MISSION_ECOLE : null;
+  const montant = mission ? partDe(sim, mission, impot) : null;
+  return mission && montant != null ? { montant, mission } : null;
+}
+
+/** Mini-formulaire du hero : même saisie et même mémorisation que le simulateur ; remplit la ligne « Ta part » du ticket. */
+function MaPart({ sujet, sim, argent }: Props) {
+  const [brouillon, setBrouillon] = useState(argent.saisie.mode === 'impot' ? argent.saisie.impot : '');
+  const [annonce, setAnnonce] = useState('');
+  const valider = (ev: FormEvent) => {
+    ev.preventDefault();
+    const n = lireMontant(brouillon);
+    if (n == null || !sim) { setAnnonce(''); return; }
+    argent.set({ mode: 'impot', impot: brouillon });
+    const r = partSujet(sujet, sim, n);
+    setAnnonce(r
+      ? `Ta part : ${euros(r.montant)} pour la mission ${r.mission}, sur ${euros(n)} d’impôt.`
+      : `Impôt retenu : ${euros(n)}. Ta part n’est pas calculée pour la commande publique (montants non additionnables) ; elle l’est dans Aide, Prix et le simulateur.`);
+  };
+  return (
+    <form className="ui-hero__part" onSubmit={valider} aria-label="Calculer ma part">
+      <div className="ui-hero__part-row">
+        <Montant label="Combien paies-tu d’impôt sur le revenu (€ par an) ?" value={brouillon} onChange={setBrouillon} placeholder="ex. 2 340" dataAttr="data-hero-impot" />
+        <button type="submit" className="ui-btn ui-btn--primary" data-hero-calculer>Calculer ma part</button>
+      </div>
+      <p className="ui-hero__part-out" role="status" aria-live="polite" data-hero-annonce>{annonce}</p>
+      <a className="ui-hero__part-link" href={`${import.meta.env.BASE_URL}mon-argent/`}>Simulateur complet (à partir du salaire) →</a>
+    </form>
+  );
+}
+
 /** Ligne « ta part » commune aux tickets des sujets. */
-function TaPart({ label, montant, hint, onGo }: { label: string; montant: number | null; hint?: ReactNode; onGo: () => void }) {
+function TaPart({ label, montant, hint }: { label: string; montant: number | null; hint?: ReactNode; onGo?: () => void }) {
   return (
     <Metric
       label={label}
-      display={montant == null ? <button type="button" className="ui-linkbtn ui-linkbtn--ticket" onClick={onGo}>Calcule-la</button> : euros(montant)}
+      display={montant == null ? <a className="ui-linkbtn ui-linkbtn--ticket" href={`${import.meta.env.BASE_URL}mon-argent/`}>Calcule-la</a> : euros(montant)}
       hint={hint}
     />
   );

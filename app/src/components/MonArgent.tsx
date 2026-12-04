@@ -1,11 +1,11 @@
 // Simulateur « Où va mon argent » : saisie (impôt payé ou salaire brut) et répartition selon le budget de l'État.
 // Tout est calculé dans le navigateur. Méthode : docs/methode-mon-argent.md.
-import { useState } from 'react';
+import { useEffect, useId, useState } from 'react';
 import type { Mode } from '../lib/types';
 import { frNum, frParts } from '../lib/format';
 import { court, repartir, totalNet, type Simulateur } from '../lib/budget';
 import { BAREME_2026 } from '../lib/impot';
-import type { MonArgent } from '../hooks/useMonArgent';
+import { lireMontant, type MonArgent } from '../hooks/useMonArgent';
 import { Button, Callout, Card, Field, TableWrap, Tabs } from '../ui';
 
 const MODES_SAISIE = [
@@ -13,6 +13,23 @@ const MODES_SAISIE = [
   { value: 'salaire' as const, label: 'J’indique mon salaire' },
 ];
 const eur = (n: number, d = 0) => `${frNum(n, d)} €`;
+const MSG_ERREUR = 'Montant non reconnu : écris un nombre en euros, sans lettres, par exemple 2 340.';
+
+/** Champ de montant : aide reliée par aria-describedby, erreur explicite si la saisie n'est pas un nombre. */
+export function Montant({ label, value, onChange, placeholder, hint, big, dataAttr }: { label: string; value: string; onChange: (v: string) => void; placeholder: string; hint?: string; big?: boolean; dataAttr?: string }) {
+  const id = useId();
+  const invalide = value.trim() !== '' && lireMontant(value) == null;
+  const desc = [hint && `${id}-aide`, invalide && `${id}-err`].filter(Boolean).join(' ') || undefined;
+  const extra = dataAttr ? { [dataAttr]: true } : {};
+  return (
+    <Field label={label} grow={big}
+      hint={hint && <span id={`${id}-aide`} className="ui-sim__hint">{hint}</span>}
+      error={invalide && <p id={`${id}-err`} className="ui-field__error" role="alert">{MSG_ERREUR}</p>}>
+      <input className={`ui-input${big ? ' ui-input--big' : ''}`} inputMode="decimal" autoComplete="off" placeholder={placeholder} value={value}
+        onChange={(ev) => onChange(ev.target.value)} aria-invalid={invalide || undefined} aria-describedby={desc} {...extra} />
+    </Field>
+  );
+}
 
 export function SimForm({ argent }: { argent: MonArgent }) {
   const { saisie: s, set, memoriser, setMemoriser, effacer, estimation: e } = argent;
@@ -21,10 +38,8 @@ export function SimForm({ argent }: { argent: MonArgent }) {
       <Tabs items={MODES_SAISIE} value={s.mode} onChange={(mode) => set({ mode })} label="Ce que je connais" role="group" variant="brand" dataAttr="data-sim-mode" />
       {s.mode === 'impot' ? (
         <div className="ui-sim__row">
-          <Field label="Mon impôt sur le revenu de l’année (€)" grow>
-            <input className="ui-input ui-input--big" inputMode="decimal" autoComplete="off" placeholder="ex. 2 340" value={s.impot} onChange={(ev) => set({ impot: ev.target.value })} data-sim-impot />
-            <span className="ui-sim__hint">Le montant « impôt sur le revenu net » de ton avis d’impôt.</span>
-          </Field>
+          <Montant label="Mon impôt sur le revenu de l’année (€)" big value={s.impot} onChange={(v) => set({ impot: v })} placeholder="ex. 2 340"
+            hint="Le montant « impôt sur le revenu net » de ton avis d’impôt." dataAttr="data-sim-impot" />
         </div>
       ) : (
         <>
@@ -42,13 +57,10 @@ export function SimForm({ argent }: { argent: MonArgent }) {
             </Field>
           </div>
           <div className="ui-sim__row">
-            <Field label={s.situation === 'couple' ? 'Salaire brut annuel, toi (€)' : 'Salaire brut annuel (€)'}>
-              <input className="ui-input" inputMode="decimal" autoComplete="off" placeholder="ex. 36 000" value={s.brut1} onChange={(ev) => set({ brut1: ev.target.value })} data-sim-brut />
-            </Field>
+            <Montant label={s.situation === 'couple' ? 'Salaire brut annuel, toi (€)' : 'Salaire brut annuel (€)'} value={s.brut1} onChange={(v) => set({ brut1: v })} placeholder="ex. 36 000"
+              hint="Brut annuel, avant cotisations (bulletin de paie de décembre, cumul annuel)." dataAttr="data-sim-brut" />
             {s.situation === 'couple' && (
-              <Field label="Salaire brut annuel, conjoint (€)">
-                <input className="ui-input" inputMode="decimal" autoComplete="off" placeholder="ex. 30 000" value={s.brut2} onChange={(ev) => set({ brut2: ev.target.value })} />
-              </Field>
+              <Montant label="Salaire brut annuel, conjoint (€)" value={s.brut2} onChange={(v) => set({ brut2: v })} placeholder="ex. 30 000" />
             )}
           </div>
           {s.situation === 'seul' && s.enfants > 0 && (
@@ -131,8 +143,8 @@ function DetailCalcul({ argent }: { argent: MonArgent }) {
   return (
     <Card kicker="Détail" title="Le calcul de ton impôt">
       <TableWrap label="Détail du calcul de l’impôt">
-        <table className="ui-table">
-          <thead><tr><th className="wide">Étape</th><th className="num">€ par an</th></tr></thead>
+        <table className="ui-table"><caption className="sr-only">Le calcul de ton impôt, étape par étape</caption>
+          <thead><tr><th scope="col" className="wide">Étape</th><th scope="col" className="num">€ par an</th></tr></thead>
           <tbody>
             {lignes.map(([l, v]) => <tr key={l}><td>{l}</td><td className="num tnum">{v < 0 ? '−' : ''}{frNum(Math.abs(v), 0)}</td></tr>)}
           </tbody>
@@ -151,9 +163,11 @@ export function MonArgentView({ sim, argent, mode }: { sim: Simulateur; argent: 
   const exemple = !(argent.impot != null && argent.impot > 0);
   const n = repartir(sim, base).length;
   const d = base < 1000 ? 2 : 0;
+  const annonce = <Annonce sim={sim} impot={argent.impot} />;
   if (mode === 'simple') {
     return (
       <div className="ui-stack">
+        {annonce}
         {argent.impot === 0 && <Callout>Avec 0 € d’impôt sur le revenu, rien n’est réparti ici. Tu finances quand même l’État par la TVA et d’autres taxes, non estimées sur ce site.</Callout>}
         <Card kicker="Mission par mission" title={exemple ? 'Où vont 100 € d’impôt' : `Où vont tes ${frNum(base, 0)} €`} desc={`${n} missions du budget général de l’État 2026, de la plus grosse à la plus petite.`}>
           <Barres sim={sim} base={base} max={tout ? undefined : 10} />
@@ -167,10 +181,11 @@ export function MonArgentView({ sim, argent, mode }: { sim: Simulateur; argent: 
   }
   return (
     <div className="ui-stack">
+      {annonce}
       <Card kicker="Tableau complet" title={exemple ? 'Répartition de 100 € d’impôt' : `Répartition de tes ${frNum(base, 0)} €`} desc={`${sim.budget.loi}, état B, crédits de paiement.`}>
         <TableWrap label="Répartition par mission" tall>
-          <table className="ui-table">
-            <thead><tr><th className="wide">Mission (nom officiel)</th><th className="num">Crédits 2026 (Md€)</th><th className="num">Part</th><th className="num">Ta part (€)</th></tr></thead>
+          <table className="ui-table"><caption className="sr-only">Répartition par mission du budget général de l’État 2026</caption>
+            <thead><tr><th scope="col" className="wide">Mission (nom officiel)</th><th scope="col" className="num">Crédits 2026 (Md€)</th><th scope="col" className="num">Part</th><th scope="col" className="num">Ta part (€)</th></tr></thead>
             <tbody>
               {repartir(sim, base).map((m) => (
                 <tr key={m.nom}><td>{m.nom}</td><td className="num tnum">{frNum(m.cp / 1e9, 2)}</td><td className="num tnum">{frNum(m.part * 100, 2)} %</td><td className="num tnum"><strong>{frNum(m.montant, d)}</strong></td></tr>
@@ -183,4 +198,19 @@ export function MonArgentView({ sim, argent, mode }: { sim: Simulateur; argent: 
       <Methode sim={sim} />
     </div>
   );
+}
+
+/** Annonce le résultat aux lecteurs d'écran (WCAG 4.1.3), une fois la saisie stabilisée. */
+function Annonce({ sim, impot }: { sim: Simulateur; impot: number | null }) {
+  const [texte, setTexte] = useState('');
+  useEffect(() => {
+    const t = window.setTimeout(() => {
+      if (impot == null) { setTexte(''); return; }
+      if (impot === 0) { setTexte('Impôt de 0 € : rien n’est réparti.'); return; }
+      const [a, b] = repartir(sim, impot);
+      setTexte(`Ton impôt : ${eur(impot)}. ${eur(a.montant)} pour la mission ${court(a.nom)}, ${eur(b.montant)} pour la mission ${court(b.nom)}. Détail mission par mission ci-dessous.`);
+    }, 600);
+    return () => window.clearTimeout(t);
+  }, [sim, impot]);
+  return <p className="sr-only" role="status" aria-live="polite" data-sim-annonce>{texte}</p>;
 }
