@@ -22,7 +22,7 @@ export function ContentPage({ page }: { page: Page }) {
     .replace(/<th>/g, '<th scope="col">');
   return (
     <div className="ui-container">
-      <article className={`ui-prose${page === 'facile' ? ' ui-prose--facile' : ''}`} dangerouslySetInnerHTML={{ __html: html }} />
+      <article className={`ui-prose ui-prose--${page}${page === 'facile' ? ' ui-prose--facile' : ''}`} dangerouslySetInnerHTML={{ __html: html }} />
     </div>
   );
 }

@@ -421,3 +421,22 @@ main { padding-bottom: var(--sp-16); }
   .ui-part__ligne { grid-template-columns: 1fr auto; }
   .ui-part__barre { grid-column: 1 / -1; grid-row: 2; }
 }
+
+/* Passe « regard neuf » (déc. 2026) */
+/* Libellés de champ : en casse normale, plus lisibles qu'en petites capitales pour une question. */
+.ui-field__label { font-size: var(--fs-sm); text-transform: none; letter-spacing: 0; color: var(--c-ink-2); }
+/* Sources du hero : 14 px au lieu de 12 sur mobile. */
+@media (max-width: 600px) { .ui-hero__src { font-size: var(--fs-sm); } }
+/* Page Données : sur mobile, chaque ligne du tableau devient une fiche (Fichier, Contenu, Source). */
+@media (max-width: 600px) {
+  .ui-prose--donnees table, .ui-prose--donnees tbody, .ui-prose--donnees tr, .ui-prose--donnees td { display: block; width: 100%; }
+  .ui-prose--donnees thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .ui-prose--donnees tr { padding: var(--sp-3) var(--sp-4); border-bottom: 1px solid var(--c-line-strong); }
+  .ui-prose--donnees td { border: 0; padding: var(--sp-1) 0; }
+  .ui-prose--donnees td::before { display: block; font-size: var(--fs-xs); font-weight: var(--fw-semibold); color: var(--c-muted); text-transform: uppercase; letter-spacing: 0.06em; }
+  .ui-prose--donnees td:nth-child(1)::before { content: 'Fichier'; }
+  .ui-prose--donnees td:nth-child(2)::before { content: 'Contenu'; }
+  .ui-prose--donnees td:nth-child(3)::before { content: 'Source'; }
+  .ui-prose--donnees td:nth-child(4)::before { content: 'Licence'; }
+  .ui-prose--donnees td a { word-break: normal; overflow-wrap: anywhere; }
+}
