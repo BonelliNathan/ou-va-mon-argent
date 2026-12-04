@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import type { AideApp } from '../lib/types';
 import { frNum } from '../lib/format';
 import { Search } from 'lucide-react';
-import { Card, Field } from '../ui';
+import { Button, Card, EmptyState, Field } from '../ui';
 
 const TOC: [string, string][] = [
   ['pays', 'Pays'], ['agregats', 'Agrégats'], ['maghreb', 'Maghreb'], ['ukraine', 'Ukraine'], ['israel-palestine', 'Israël / Palestine'],
@@ -81,7 +81,7 @@ export function DetailedView({ data }: Props) {
           </Field>
           <span className="ui-count" aria-live="polite">{rows.length} lignes</span>
         </div>
-        <div className="ui-table-wrap ui-table-wrap--tall" tabIndex={0}>
+        {rows.length > 0 && (<div className="ui-table-wrap ui-table-wrap--tall" tabIndex={0}>
           <table className="ui-table ui-table--keyed">
             <thead>
               <tr>
@@ -108,12 +108,17 @@ export function DetailedView({ data }: Props) {
               ))}
             </tbody>
           </table>
-        </div>
+        </div>)}
+        {rows.length === 0 && (
+          <EmptyState title="Aucun pays ne correspond" action={<Button variant="secondary" onClick={() => { setQ(''); setRegion('toutes'); }}>Effacer les filtres</Button>}>
+            Essayez un autre nom ou code, ou revenez à « Toutes les régions ».
+          </EmptyState>
+        )}
       </Card>
 
       <Card id="agregats" title={<>Agrégats régionaux OCDE</>}>
         <div className="ui-table-wrap" tabIndex={0}>
-        <table className="ui-table" data-num-from="2">
+        <table className="ui-table" data-num-from="2" data-cols="3">
           <thead>
             <tr>
               <th>Agrégat</th>
