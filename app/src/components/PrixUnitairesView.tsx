@@ -84,7 +84,7 @@ export function PrixUnitairesView({ data, mode }: { data: PrixUnitaires; mode: M
   return (
     <div className="ui-stack">
       <Card
-        kicker="Mobilier · premier relevé"
+        kicker="Mobilier, premier relevé"
         title="Prix unitaires lus dans les marchés publics"
         actions={
           <Tabs
@@ -120,7 +120,7 @@ export function PrixUnitairesView({ data, mode }: { data: PrixUnitaires; mode: M
                 <XAxis type="number" tickFormatter={(v) => `${frNum(v as number, 0)} €`} {...axisProps(theme)} tickCount={narrow ? 3 : 5} />
                 <YAxis type="category" dataKey="lbl" width={narrow ? 124 : 280} interval={0} axisLine={false} tickLine={false} tick={(p: object) => <WrapTick {...p} max={narrow ? 18 : 40} lines={narrow ? 3 : 2} theme={theme} />} />
                 <Tooltip content={<Tip />} cursor={{ fill: theme.grid, opacity: 0.6 }} wrapperStyle={{ outline: 'none', zIndex: 40 }} />
-                <Bar dataKey="prix_ht" radius={[0, 6, 6, 0]} isAnimationActive={theme.animate} animationDuration={theme.duration} animationEasing="ease-out"
+                <Bar dataKey="prix_ht" radius={0} isAnimationActive={theme.animate} animationDuration={theme.duration} animationEasing="ease-out"
                   onClick={(d) => setSel((d as unknown as { payload?: Pt }).payload?.k ?? null)}
                   shape={(props: object) => (
                     <FocusableBarShape

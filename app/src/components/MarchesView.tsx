@@ -47,9 +47,9 @@ function Simple({ data }: { data: Marches }) {
   const height = rows.length * (narrow ? 44 : 36) + 40;
   return (
     <Card
-      kicker={`Classement · ${data.meta.annee}`}
+      kicker={`Classement, ${data.meta.annee}`}
       title="Quels acheteurs reçoivent le plus souvent une seule offre ?"
-      desc={<>Moyenne nationale : <strong>{frNum(ref, 1)} %</strong>{robuste ? ' (indicateur robuste)' : ' des marchés à nombre d’offres connu'}. En corail : acheteurs à 50 % ou plus.</>}
+      desc={<>Moyenne nationale : <strong>{frNum(ref, 1)} %</strong>{robuste ? ' (indicateur robuste)' : ' des marchés à nombre d’offres connu'}. En rouge : acheteurs à 50 % ou plus.</>}
     >
       <div className="ui-filters">
         <div style={{ flex: '2 1 320px', minWidth: 0 }}>
@@ -80,7 +80,7 @@ function Simple({ data }: { data: Marches }) {
             <YAxis type="category" dataKey={(a: Acheteur) => label(a)} width={narrow ? 132 : 260} interval={0} axisLine={false} tickLine={false} tick={(p: object) => <WrapTick {...p} max={narrow ? 19 : 36} theme={theme} />} />
             <Tooltip content={<Tip />} cursor={{ fill: theme.grid, opacity: 0.6 }} wrapperStyle={{ outline: 'none', zIndex: 40 }} />
             <ReferenceLine x={ref} stroke={theme.accent} strokeDasharray="5 4" strokeWidth={1.5} />
-            <Bar dataKey="taux" radius={[0, 6, 6, 0]} isAnimationActive={theme.animate} animationDuration={theme.duration} animationEasing="ease-out"
+            <Bar dataKey="taux" radius={0} isAnimationActive={theme.animate} animationDuration={theme.duration} animationEasing="ease-out"
               onClick={(d) => setSel((d as unknown as { payload?: Acheteur }).payload?.id ?? null)}
               shape={(props: object) => (
                 <FocusableBarShape
@@ -125,7 +125,7 @@ function Detailed({ data }: { data: Marches }) {
   }, [data, q, min]);
   return (
     <div className="ui-stack">
-      <Card kicker={`Données · ${data.meta.annee}`} title="Offre unique par acheteur" desc={<>{data.meta.note}</>}>
+      <Card kicker={`Données, ${data.meta.annee}`} title="Offre unique par acheteur" desc={<>{data.meta.note}</>}>
         <div className="ui-badges">
           <Badge tone={fiabTone(data.meta.fiabilite)}>Fiabilité : {data.meta.fiabilite}</Badge>
           <Badge>Source : {data.meta.source}</Badge>

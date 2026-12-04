@@ -290,7 +290,7 @@ export function SimpleView({ data }: Props) {
 
   return (
     <Card
-      kicker={drill.kind === 'root' ? `Vue d’ensemble · ${data.annee_focus}` : 'Zoom'}
+      kicker={drill.kind === 'root' ? `Vue d’ensemble, ${data.annee_focus}` : 'Zoom'}
       title={title}
       desc={
         <>
@@ -333,7 +333,7 @@ export function SimpleView({ data }: Props) {
               animationDuration={theme.duration}
               animationEasing="ease-out"
               dataKey="value"
-              radius={[0, 6, 6, 0]}
+              radius={0}
               onClick={(d) => activateRow((d as unknown as { payload?: Row }).payload)}
               cursor="pointer"
               shape={(props: object) => (
