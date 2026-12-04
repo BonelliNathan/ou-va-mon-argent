@@ -72,7 +72,7 @@ Ordre d'import (dans `main.tsx`) : `tokens` → `base` → `components` → `app
 | **Badge** | `<Badge tone>` | `ok` vérifié, `warn` partiel, `info`, neutre. Pastille + texte. |
 | **Button** | `<Button variant>` | `primary` (encre → bleu au survol), `secondary`, `ghost`. ≥ 44 px, effet d'appui `scale(.97)`. |
 | **Callout** | `<Callout tone>` | `info` ou `warn`, icône lucide + texte. Pour les avertissements méthodologiques. |
-| **RowCards** | `<RowCards items label tall pageSize>` / `.ui-rowcards` | Sous 640 px, remplace un tableau large (Marchés, Prix) : une carte par ligne, titre + chiffre clé à droite, champs en 2 colonnes. Le tableau (`.ui-table-wrap.ui-hide-mobile`) reste sur desktop. **Pas de défilement imbriqué** : 20 cartes puis bouton « Afficher plus (N restantes) » (lots de 40). |
+| **RowCards** | `<RowCards items label tall pageSize>` / `.ui-rowcards` | Sous 640 px, remplace un tableau large (Marchés, Prix, **tableau pays du Détaillé Aide**) : une carte par ligne, titre + chiffre clé à droite, champs en 2 colonnes. Le tableau (`.ui-table-wrap.ui-hide-mobile`) reste sur desktop. **Pas de défilement imbriqué** : 20 cartes puis bouton « Afficher plus (N restantes) » (lots de 40). |
 | **EmptyState** | `<EmptyState title action>` / `.ui-empty` | Filtre à 0 résultat : icône, titre (« Aucun pays ne correspond »), conseil, bouton « Effacer les filtres ». Masquer le tableau / les cartes vides à côté. `role="status"`. |
 | **Plages par année** | `.ui-ranges` | Prix : une ligne par année — année, fourchette en Fraunces, méta (nb de lignes, acheteurs). Préférer à une rangée de pastilles. |
 | **Barres clavier** | `FocusableBarShape` (prop `shape` de `<Bar>`) | Chaque barre focusable au Tab, Entrée/Espace = clic, `aria-label` descriptif, anneau bleu `:focus-visible`. Le conteneur du graphe est `role="group"` (pas `img`). |
@@ -97,7 +97,7 @@ Points de contrôle testés : **360, 390, 768, 1280, 1440 px**.
 | Moment | Animation | Durée |
 |---|---|---|
 | Chargement du hero | titre mot par mot (fondu + flou), chiffres en compteur | 0,6 s / 1,1 s |
-| Changement de sujet / mode | fondu + glissement vertical (`AnimatePresence mode="wait"`), pastille d'onglet en ressort | 0,35 s |
+| Changement de sujet / mode | fondu + glissement vertical (`AnimatePresence mode="wait"`), pastille d'onglet en ressort | 0,22 s par phase (≈ 0,45 s au total, sortie puis entrée) |
 | Cartes | apparition au scroll (une fois) | 0,5 s |
 | Graphes | croissance des barres (Recharts, `isAnimationActive={theme.animate}`) | `--dur-4` |
 | Survol / appui | couleur, ombre, `scale(.97)` | `--dur-1` |
@@ -120,7 +120,7 @@ Points de contrôle testés : **360, 390, 768, 1280, 1440 px**.
 cd app
 npm run build                 # tsc + vite
 npm run check:visual          # construit, lance son propre vite preview (port 4179), 30 vues, sort 1 si débordement
-node scripts/a11y-check.mjs   # axe-core sur 12 vues
+node scripts/a11y-check.mjs [--dark]   # axe-core sur 12 vues, clair ou sombre
 node scripts/scroll-shot.mjs <sortie.png> <largeur> <sujet> <mode> <scrollY>        # en-têtes collants (serveur preview intégré)
 node scripts/interaction-shots.mjs <dossier>   # survol, zoom, tap mobile, focus
 node scripts/keyboard-check.mjs               # barres de graphe au clavier (Tab, Entrée)
@@ -144,10 +144,17 @@ Avant une capture, vérifier que le bundle servi correspond au build (`curl -s <
 - [ ] `npm run build` + `npm run check:visual` = 30/30 + `a11y-check` = 0 violation, et **captures relues à l'œil**.
 - [ ] Aucun chiffre inventé ; pas de modification des connecteurs Python pour une raison visuelle.
 
-## 9. Thème sombre (préparé, non activé)
+## 9. Thème clair / sombre
 
-- Tokens dans `src/styles/tokens.css`, bloc `:root[data-theme='dark']`. Activation : `<html data-theme="dark">`.
-- **Pas de bascule dans l'interface**, pas d'activation par défaut, pas de détection `prefers-color-scheme`.
-- Surfaces inversées : utiliser `--c-solid` (fond) et `--c-on-solid`, `--c-on-solid-2/3` (texte) — tooltip, panneau mobile, bouton primaire, lien d'évitement, sommaire actif. Onglet de sujet actif : `--c-tab-active` / `--c-on-tab-active`.
+- Tokens sombres dans `src/styles/tokens.css`, bloc `:root[data-theme='dark']`.
+- **Bascule** : bouton rond discret dans l'en-tête (`src/ui/ThemeToggle.tsx`, icônes lune/soleil lucide), à droite de Simple/Détaillé (groupe `.app-controls`). `aria-label` = action (« Passer en thème sombre »).
+- **Défaut** : préférence système (`prefers-color-scheme`), suivie en direct. **Choix mémorisé** dans `localStorage` (`ovma-theme`), prioritaire sur le système. Logique : `src/ui/theme-mode.ts`.
+- Un petit script dans `index.html` applique le thème **avant le premier rendu** (pas de flash clair).
+- Les couleurs Recharts sont relues quand `data-theme` change (`useChartTheme`, MutationObserver).
+- Surfaces inversées : `--c-solid` / `--c-on-solid`, `--c-on-solid-2/3`. Onglet sujet actif : `--c-tab-active` / `--c-on-tab-active`. Pastille Simple/Détaillé active : `--c-brand` / `--c-on-brand`. Pastille d'interrupteur : `--c-knob`.
 - Règle : **aucune couleur codée en dur** (`#fff`, `rgba(255,255,255,…)`) dans les composants — toujours un token.
-- Vérifié en capture claire/sombre (boucle 6) ; contraste du thème sombre non audité en détail.
+- Audit : `node app/scripts/a11y-check.mjs` (clair) et `node app/scripts/a11y-check.mjs --dark` (sombre) → 0 violation attendue dans les deux.
+
+## 10. En-tête sur mobile
+
+- ≤ 760 px : l'en-tête est une **grille 2 colonnes** — ligne 1 : marque à gauche, Simple/Détaillé + bascule thème à droite ; ligne 2 : onglets sujets. Hauteur fixe (≈ 121 px à 360 et 390), pas de repli au défilement.

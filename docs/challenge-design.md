@@ -180,3 +180,37 @@ avancée) ; thème sombre (optionnel) ; navigation par flèches entre barres (au
 **Reste volontairement non fait** : bascule de thème sombre (et audit contraste sombre complet) ; transitions
 sujet/mode inchangées (0,35 s) ; 9 px de défilement horizontal du tableau des agrégats à 360 px ; tableau pays Détaillé
 Aide (6 colonnes) toujours à défilement horizontal sur mobile ; navigation par flèches entre barres.
+
+## Boucle 7 — cohérence mobile et thème sombre (7h23 → 7h45)
+
+**Challenge à voix haute**
+
+1. Tableau pays du Détaillé Aide (6 colonnes) : sur mobile, défilement horizontal dans le conteneur, alors que
+   Marchés et Prix passent en cartes par ligne → incohérence du design system.
+2. Agrégats à 360 px : 9 px de défilement horizontal restants.
+3. Thème sombre : tokens prêts mais aucune bascule ; `#fff` codé en dur sur la pastille de l'interrupteur.
+4. Transitions sujet/mode : 0,35 s par phase, soit ≈ 0,7 s de sortie + entrée.
+
+**Corrections**
+
+1. **Tableau pays → `RowCards`** sous 640 px : nom + code · région, « Net 2024 » en grand à droite, Dons / Multi. imputé /
+   Humanitaire en grille, « Afficher plus » par lots. Le tableau reste sur desktop. Plus de défilement horizontal
+   visible à 360 et 390.
+2. **Agrégats 360 px** : cause trouvée — la règle `.ui-table[data-num-from='2'] … nth-child(n+2)` imposait
+   `white-space: nowrap` aux en-têtes numériques avec une spécificité supérieure. Corrigé : **296/296**, aucun défilement.
+3. **Bascule clair / sombre** dans l'en-tête (lune/soleil, discret) : préférence système par défaut (suivie en direct),
+   choix mémorisé (`localStorage` `ovma-theme`), appliqué avant le premier rendu (script dans `index.html`).
+   Les couleurs des graphes sont relues au changement de thème. Pastille de l'interrupteur → token `--c-knob`.
+   **Contraste sombre** : axe signalait 12 violations (texte blanc sur la pastille bleue claire « Simple/Détaillé », 2,97:1)
+   → token `--c-on-brand` (encre foncée en sombre). **Après correction : 0 violation en sombre, 0 en clair.**
+   Effet de bord corrigé : le bouton ajoutait une 3ᵉ ligne à l'en-tête mobile (et à 360 la marque était recouverte) →
+   en-tête mobile en grille 2 colonnes, 2 lignes, 121 px.
+4. **Transitions** : 0,22 s par phase (≈ 0,45 s au total), glissement réduit (10 px / −6 px). Essai en `popLayout`/`sync` :
+   la vue suivante démarrait avec un retard → conservé `mode="wait"`. `prefers-reduced-motion` : aucune animation (vérifié).
+
+**Vérifications** : `check:visual` 30/30 ; a11y clair 0 violation ; a11y sombre 0 violation ; tests Python 3/3.
+
+**Captures** : `screenshots/design/boucle7/` ; sélection `screenshots/design/pour-nathan/b7-*.png`.
+
+**Reste** : à 768 px, l'en-tête est sur 3 lignes (déjà le cas avant la boucle 7) ; audit contraste sombre manuel des
+graphes (axe ne teste pas le SVG) ; séries du Détaillé Aide sur mobile.
