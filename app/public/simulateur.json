@@ -1,0 +1,164 @@
+{
+ "meta": {
+  "extrait_le": "2026-12-04",
+  "note": "Généré par tools/build_simulateur.py à partir de data/simulateur/. Aucun chiffre saisi à la main."
+ },
+ "budget": {
+  "titre": "Budget général de l’État, crédits de paiement votés pour 2026 (LFI 2026, état B)",
+  "loi": "Loi n° 2026-103 du 19 février 2026 de finances pour 2026",
+  "source_url": "https://www.assemblee-nationale.fr/dyn/17/textes/l17t0227_texte-adopte-seance",
+  "fichier_url": "https://www.assemblee-nationale.fr/dyn/opendata/PRJLANR5L17BTA0227.html",
+  "unite": "euros",
+  "missions": [
+   {
+    "nom": "Action extérieure de l’État",
+    "cp": 3454425325
+   },
+   {
+    "nom": "Administration générale et territoriale de l’État",
+    "cp": 5081543463
+   },
+   {
+    "nom": "Agriculture, alimentation, forêt et affaires rurales",
+    "cp": 4125856189
+   },
+   {
+    "nom": "Aide publique au développement",
+    "cp": 3569384015
+   },
+   {
+    "nom": "Cohésion des territoires",
+    "cp": 22570898614
+   },
+   {
+    "nom": "Conseil et contrôle de l’État",
+    "cp": 866116724
+   },
+   {
+    "nom": "Crédits non répartis",
+    "cp": 475000000
+   },
+   {
+    "nom": "Culture",
+    "cp": 3744547181
+   },
+   {
+    "nom": "Défense",
+    "cp": 66475476236
+   },
+   {
+    "nom": "Direction de l’action du Gouvernement",
+    "cp": 1052475340
+   },
+   {
+    "nom": "Écologie, développement et mobilité durables",
+    "cp": 22762823002
+   },
+   {
+    "nom": "Économie",
+    "cp": 3512606546
+   },
+   {
+    "nom": "Engagements financiers de l’État",
+    "cp": 60341209199
+   },
+   {
+    "nom": "Enseignement scolaire",
+    "cp": 89621003132
+   },
+   {
+    "nom": "Gestion des finances publiques",
+    "cp": 11017882630
+   },
+   {
+    "nom": "Immigration, asile et intégration",
+    "cp": 2130584454
+   },
+   {
+    "nom": "Investir pour la France de 2030",
+    "cp": 4397829332
+   },
+   {
+    "nom": "Justice",
+    "cp": 12966577407
+   },
+   {
+    "nom": "Médias, livre et industries culturelles",
+    "cp": 702973552
+   },
+   {
+    "nom": "Monde combattant, mémoire et liens avec la Nation",
+    "cp": 1729987774
+   },
+   {
+    "nom": "Outre-mer",
+    "cp": 3277446171
+   },
+   {
+    "nom": "Pouvoirs publics",
+    "cp": 1140179221
+   },
+   {
+    "nom": "Recherche et enseignement supérieur",
+    "cp": 31633945500
+   },
+   {
+    "nom": "Régimes sociaux et de retraite",
+    "cp": 6067878084
+   },
+   {
+    "nom": "Relations avec les collectivités territoriales",
+    "cp": 3959044081
+   },
+   {
+    "nom": "Remboursements et dégrèvements",
+    "cp": 145600362742
+   },
+   {
+    "nom": "Santé",
+    "cp": 1888133258
+   },
+   {
+    "nom": "Sécurités",
+    "cp": 25844617241
+   },
+   {
+    "nom": "Solidarité, insertion et égalité des chances",
+    "cp": 31281524154
+   },
+   {
+    "nom": "Sport, jeunesse et vie associative",
+    "cp": 1258895900
+   },
+   {
+    "nom": "Transformation et fonction publiques",
+    "cp": 518293247
+   },
+   {
+    "nom": "Travail, emploi et administration des ministères sociaux",
+    "cp": 20820551935
+   }
+  ],
+  "total_etat_b": 593890071649
+ },
+ "population": {
+  "valeur": 69082000,
+  "date": "2026-01-01",
+  "statut": "provisoire",
+  "source": "INSEE, population au 1er janvier (bilan démographique 2025)",
+  "source_url": "https://www.insee.fr/fr/statistiques/5225246"
+ },
+ "change": {
+  "usd_pour_1_eur": {
+   "2020": 1.1421961089494,
+   "2021": 1.1827403100775,
+   "2022": 1.0530486381323,
+   "2023": 1.081268627451,
+   "2024": 1.08238046875,
+   "2025": 1.1299831372549
+  },
+  "serie": "EXR.A.USD.EUR.SP00.A (moyenne annuelle)",
+  "source": "Banque centrale européenne, taux de référence",
+  "source_url": "https://data.ecb.europa.eu/data/datasets/EXR/EXR.A.USD.EUR.SP00.A"
+ }
+}
