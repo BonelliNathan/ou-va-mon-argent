@@ -11,7 +11,7 @@ let server = null;
 let url = process.argv[2];
 if (!url || url === 'serve') {
   url = 'http://127.0.0.1:4179/';
-  server = spawn('npx', ['vite', 'preview', '--port', '4179', '--strictPort', '--host', '127.0.0.1'], { stdio: 'ignore', detached: true });
+  server = spawn('npx', ['vite', 'preview', '--port', '4179', '--strictPort', '--host', '127.0.0.1', '--bypass-lock'], { stdio: 'ignore', detached: true });
   for (let i = 0; i < 50; i++) {
     try { const r = await fetch(url); if (r.ok) break; } catch { /* pas encore prêt */ }
     await new Promise((r) => setTimeout(r, 200));
