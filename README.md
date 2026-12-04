@@ -2,6 +2,14 @@
 
 Prototype statique pour montrer où va l'argent public français et préparer un futur simulateur. État au 2 décembre 2026 (Europe/Paris). Les chiffres affichés sont les premiers trouvés : ils seront affinés.
 
+
+## 🎨 Design system (à respecter par tout agent)
+
+Projet **« Où va mon argent »**. Toute modification visuelle de `app/` suit **[docs/DESIGN-SYSTEM.md](docs/DESIGN-SYSTEM.md)** :
+tokens dans `app/src/styles/tokens.css` (seule source de vérité), composants `ui-*`, règles responsive et
+d'accessibilité, checklist en fin de document. Journal des boucles de refonte : [docs/challenge-design.md](docs/challenge-design.md).
+Vérifier avec `cd app && npm run build && npm run check:visual` et `node scripts/a11y-check.mjs`.
+
 ## Trois fichiers, trois rôles
 
 | Fichier | Pour qui | Contenu |

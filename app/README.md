@@ -1,4 +1,8 @@
-# App — aides françaises à l’étranger
+# App — « Où va mon argent »
+
+
+## Design system
+Voir **[docs/DESIGN-SYSTEM.md](../docs/DESIGN-SYSTEM.md)** (obligatoire avant toute modification visuelle).
 
 ## Stack
 Vite · React 19 · TypeScript · **Recharts**
