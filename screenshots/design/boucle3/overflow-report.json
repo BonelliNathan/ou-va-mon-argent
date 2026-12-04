@@ -1,0 +1,242 @@
+[
+  {
+    "tag": "360-aide-simple",
+    "vw": 360,
+    "doc": 360,
+    "overflow": false,
+    "bad": [],
+    "nbad": 0
+  },
+  {
+    "tag": "360-aide-detaille",
+    "vw": 360,
+    "doc": 360,
+    "overflow": false,
+    "bad": [],
+    "nbad": 0
+  },
+  {
+    "tag": "360-marches-simple",
+    "vw": 360,
+    "doc": 360,
+    "overflow": false,
+    "bad": [],
+    "nbad": 0
+  },
+  {
+    "tag": "360-marches-detaille",
+    "vw": 360,
+    "doc": 360,
+    "overflow": false,
+    "bad": [],
+    "nbad": 0
+  },
+  {
+    "tag": "360-prix-simple",
+    "vw": 360,
+    "doc": 360,
+    "overflow": false,
+    "bad": [],
+    "nbad": 0
+  },
+  {
+    "tag": "360-prix-detaille",
+    "vw": 360,
+    "doc": 360,
+    "overflow": false,
+    "bad": [],
+    "nbad": 0
+  },
+  {
+    "tag": "390-aide-simple",
+    "vw": 390,
+    "doc": 390,
+    "overflow": false,
+    "bad": [],
+    "nbad": 0
+  },
+  {
+    "tag": "390-aide-detaille",
+    "vw": 390,
+    "doc": 390,
+    "overflow": false,
+    "bad": [],
+    "nbad": 0
+  },
+  {
+    "tag": "390-marches-simple",
+    "vw": 390,
+    "doc": 390,
+    "overflow": false,
+    "bad": [],
+    "nbad": 0
+  },
+  {
+    "tag": "390-marches-detaille",
+    "vw": 390,
+    "doc": 390,
+    "overflow": false,
+    "bad": [],
+    "nbad": 0
+  },
+  {
+    "tag": "390-prix-simple",
+    "vw": 390,
+    "doc": 390,
+    "overflow": false,
+    "bad": [],
+    "nbad": 0
+  },
+  {
+    "tag": "390-prix-detaille",
+    "vw": 390,
+    "doc": 390,
+    "overflow": false,
+    "bad": [],
+    "nbad": 0
+  },
+  {
+    "tag": "768-aide-simple",
+    "vw": 768,
+    "doc": 768,
+    "overflow": false,
+    "bad": [],
+    "nbad": 0
+  },
+  {
+    "tag": "768-aide-detaille",
+    "vw": 768,
+    "doc": 768,
+    "overflow": false,
+    "bad": [],
+    "nbad": 0
+  },
+  {
+    "tag": "768-marches-simple",
+    "vw": 768,
+    "doc": 768,
+    "overflow": false,
+    "bad": [],
+    "nbad": 0
+  },
+  {
+    "tag": "768-marches-detaille",
+    "vw": 768,
+    "doc": 768,
+    "overflow": false,
+    "bad": [],
+    "nbad": 0
+  },
+  {
+    "tag": "768-prix-simple",
+    "vw": 768,
+    "doc": 768,
+    "overflow": false,
+    "bad": [],
+    "nbad": 0
+  },
+  {
+    "tag": "768-prix-detaille",
+    "vw": 768,
+    "doc": 768,
+    "overflow": false,
+    "bad": [],
+    "nbad": 0
+  },
+  {
+    "tag": "1280-aide-simple",
+    "vw": 1280,
+    "doc": 1280,
+    "overflow": false,
+    "bad": [],
+    "nbad": 0
+  },
+  {
+    "tag": "1280-aide-detaille",
+    "vw": 1280,
+    "doc": 1280,
+    "overflow": false,
+    "bad": [],
+    "nbad": 0
+  },
+  {
+    "tag": "1280-marches-simple",
+    "vw": 1280,
+    "doc": 1280,
+    "overflow": false,
+    "bad": [],
+    "nbad": 0
+  },
+  {
+    "tag": "1280-marches-detaille",
+    "vw": 1280,
+    "doc": 1280,
+    "overflow": false,
+    "bad": [],
+    "nbad": 0
+  },
+  {
+    "tag": "1280-prix-simple",
+    "vw": 1280,
+    "doc": 1280,
+    "overflow": false,
+    "bad": [],
+    "nbad": 0
+  },
+  {
+    "tag": "1280-prix-detaille",
+    "vw": 1280,
+    "doc": 1280,
+    "overflow": false,
+    "bad": [],
+    "nbad": 0
+  },
+  {
+    "tag": "1440-aide-simple",
+    "vw": 1440,
+    "doc": 1440,
+    "overflow": false,
+    "bad": [],
+    "nbad": 0
+  },
+  {
+    "tag": "1440-aide-detaille",
+    "vw": 1440,
+    "doc": 1440,
+    "overflow": false,
+    "bad": [],
+    "nbad": 0
+  },
+  {
+    "tag": "1440-marches-simple",
+    "vw": 1440,
+    "doc": 1440,
+    "overflow": false,
+    "bad": [],
+    "nbad": 0
+  },
+  {
+    "tag": "1440-marches-detaille",
+    "vw": 1440,
+    "doc": 1440,
+    "overflow": false,
+    "bad": [],
+    "nbad": 0
+  },
+  {
+    "tag": "1440-prix-simple",
+    "vw": 1440,
+    "doc": 1440,
+    "overflow": false,
+    "bad": [],
+    "nbad": 0
+  },
+  {
+    "tag": "1440-prix-detaille",
+    "vw": 1440,
+    "doc": 1440,
+    "overflow": false,
+    "bad": [],
+    "nbad": 0
+  }
+]
