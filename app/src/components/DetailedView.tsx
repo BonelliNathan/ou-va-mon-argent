@@ -82,12 +82,12 @@ export function DetailedView({ data }: Props) {
           <span className="ui-count" aria-live="polite">{rows.length} lignes</span>
         </div>
         <div className="ui-table-wrap ui-table-wrap--tall" tabIndex={0}>
-          <table className="ui-table" data-num-from="3">
+          <table className="ui-table ui-table--keyed">
             <thead>
               <tr>
                 <th className="mid">Pays</th>
-                <th className="mid">Région</th>
-                <th>Net 2024</th>
+                <th className="num-key">Net 2024</th>
+                <th>Région</th>
                 <th>Dons</th>
                 <th>Multi. imputé</th>
                 <th>Humanitaire</th>
@@ -99,8 +99,8 @@ export function DetailedView({ data }: Props) {
                   <td>
                     {p.nom} <span className="ui-code">{p.code}</span>
                   </td>
+                  <td className="num-key">{frNum(p.net_2024, 2)}</td>
                   <td>{p.region}</td>
-                  <td>{frNum(p.net_2024, 2)}</td>
                   <td>{frNum(p.dons_2024, 2)}</td>
                   <td>{frNum(p.multi_2024, 2)}</td>
                   <td>{frNum(p.huma_2024, 2)}</td>
