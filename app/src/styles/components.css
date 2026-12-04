@@ -488,7 +488,7 @@ main { padding-bottom: var(--sp-16); }
      là où elle en est, sans la rejouer.
    - Coupé sous prefers-reduced-motion. */
 @media (prefers-reduced-motion: no-preference) {
-  .ui-hero__text > *, .ui-hero__metrics, main .ui-card, .ui-prose > * {
+  .ui-hero__text > *, main .ui-card, .ui-prose > * {
     /* backwards : aucun effet une fois fini (pas de transform résiduel, qui piégerait les éléments position: fixed). */
     animation: ouverture 260ms var(--ease-out) backwards;
     animation-delay: calc(var(--d, 0ms) + var(--deja, 0ms));
@@ -508,8 +508,6 @@ main { padding-bottom: var(--sp-16); }
   .ui-prose > :nth-child(n + 6) { --d: 230ms; }
   /* Le titre : glissement seul (visible dès la première image). */
   .ui-hero__text > h1, .ui-prose > h1 { animation-name: ouverture-titre; }
-  /* Le ticket « sort de la caisse » (découpe du haut vers le bas). */
-  .ui-ticket { animation: ticket-sort 600ms cubic-bezier(0.3, 0.7, 0.2, 1) backwards; animation-delay: calc(120ms + var(--deja, 0ms)); }
   /* Navigation dans l'application : la nouvelle vue arrive en fondu court, sans cascade. */
   .ui-swap, .ui-swap * { --deja: -10s; }
   .ui-swap { animation: ouverture 220ms var(--ease-out) backwards; }
@@ -517,9 +515,8 @@ main { padding-bottom: var(--sp-16); }
 }
 @keyframes ouverture { from { opacity: 0; transform: translateY(10px); } }
 @keyframes ouverture-titre { from { transform: translateY(8px); } }
-@keyframes ticket-sort { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 -12px 0); } }
 @keyframes sheet-monte { from { transform: translateY(110%); } }
-@media print { .ui-annote, .ui-ticket, .ui-hero__text > *, .ui-hero__metrics, main .ui-card, .ui-prose > * { animation: none !important; } }
+@media print { .ui-annote, .ui-imprimante__fente, .ui-ticket, .ui-hero__text > *, .ui-hero__metrics, main .ui-card, .ui-prose > * { animation: none !important; } }
 
 /* ---------- Graphe en barres horizontales (ui/Barres.tsx, sans bibliothèque) ---------- */
 .ui-barres {
@@ -553,3 +550,83 @@ main { padding-bottom: var(--sp-16); }
 }
 @keyframes barre-pousse { from { scale: 0 1; } }
 @media print { .ui-barres__trait { animation: none; } .ui-barres__btn { opacity: 1 !important; } }
+
+/* ---------- Impression du ticket (CSS seul) ----------
+   Comme une imprimante à reçus : la feuille entière descend de la fente par à-coups (avance, pause, avance).
+   Le bas (découpe dentelée) sort d'abord, l'en-tête et le total, en haut du ticket, sortent en dernier.
+   - .ui-imprimante__sortie clippe la feuille sous la fente ; la feuille (.ui-ticket) glisse en translateY depuis
+     translateY(-100% - dents) jusqu'à 0. Transform seul : l'espace final est réservé dès le départ (CLS 0).
+   - La fente est posée en absolu sur le padding haut de .ui-hero__metrics et le bord haut du ticket : aucune hauteur ajoutée.
+   - --deja : la feuille recréée par React reprend l'animation au même point.
+   - Une seule fois par chargement : main.tsx pose data-ticket-imprime sur <html> à la fin de l'impression ; ensuite
+     (bascule Simple/Détaillé, navigation interne) le ticket est statique.
+   - Coupé sous prefers-reduced-motion et à l'impression papier. */
+.ui-imprimante { position: relative; }
+.ui-imprimante__sortie {
+  /* clip-path plutôt qu'overflow: clip : seul clip-path permet une marge de découpe différente par côté.
+     0 en haut (rien ne dépasse au-dessus de la fente), 8 px sur les côtés et en bas (anneau de focus du ticket). */
+  clip-path: inset(0 -8px -16px -8px);
+}
+.ui-imprimante__fente {
+  position: absolute;
+  z-index: 2;
+  left: -9px; right: -9px;
+  top: -7px;
+  height: 13px;
+  border-radius: 3px;
+  background: #232320;
+  border: 1px solid #232320;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.08), inset 0 -1px 0 rgba(0, 0, 0, 0.6), 0 2px 3px -1px rgba(0, 0, 0, 0.35);
+  pointer-events: none;
+}
+/* La rainure de sortie du papier. */
+.ui-imprimante__fente::after {
+  content: '';
+  position: absolute;
+  left: 7px; right: 7px; top: 5px;
+  height: 3px;
+  border-radius: 1px;
+  background: #050504;
+}
+:root[data-theme='dark'] .ui-imprimante__fente {
+  background: #3a3a34;
+  border-color: #6b6960;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 2px 3px -1px rgba(0, 0, 0, 0.7);
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-ticket-imprime]) .ui-imprimante .ui-ticket {
+    animation: ticket-imprime 1400ms linear backwards;
+    animation-delay: var(--deja, 0ms);
+  }
+  :root:not([data-ticket-imprime]) .ui-imprimante__fente {
+    animation: fente-arrive 160ms var(--ease-out) backwards;
+    animation-delay: var(--deja, 0ms);
+  }
+}
+/* 8 avances séparées par des pauses : chaque avance décélère (le rouleau freine), la dernière pose la feuille. */
+@keyframes ticket-imprime {
+  0%      { transform: translateY(calc(-100% - var(--tooth) - 2px)); animation-timing-function: cubic-bezier(0.2, 0.7, 0.3, 1); }
+  6%      { transform: translateY(-90%); }
+  11%     { transform: translateY(-90%); animation-timing-function: cubic-bezier(0.2, 0.7, 0.3, 1); }
+  18%     { transform: translateY(-78%); }
+  23%     { transform: translateY(-78%); animation-timing-function: cubic-bezier(0.2, 0.7, 0.3, 1); }
+  30%     { transform: translateY(-65%); }
+  35%     { transform: translateY(-65%); animation-timing-function: cubic-bezier(0.2, 0.7, 0.3, 1); }
+  42%     { transform: translateY(-52%); }
+  47%     { transform: translateY(-52%); animation-timing-function: cubic-bezier(0.2, 0.7, 0.3, 1); }
+  54%     { transform: translateY(-39%); }
+  59%     { transform: translateY(-39%); animation-timing-function: cubic-bezier(0.2, 0.7, 0.3, 1); }
+  66%     { transform: translateY(-26%); }
+  71%     { transform: translateY(-26%); animation-timing-function: cubic-bezier(0.2, 0.7, 0.3, 1); }
+  78%     { transform: translateY(-13%); }
+  83%     { transform: translateY(-13%); animation-timing-function: cubic-bezier(0.2, 0.7, 0.3, 1); }
+  92%     { transform: translateY(-3%); }
+  95%     { transform: translateY(-3%); animation-timing-function: cubic-bezier(0.2, 0.7, 0.3, 1); }
+  100%    { transform: translateY(0); }
+}
+@keyframes fente-arrive { from { opacity: 0; } }
+@media print {
+  .ui-imprimante__fente { display: none !important; }
+  .ui-imprimante__sortie { overflow: visible !important; clip-path: none !important; }
+  .ui-imprimante .ui-ticket { animation: none !important; transform: none !important; }
+}

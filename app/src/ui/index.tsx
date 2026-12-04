@@ -94,14 +94,20 @@ export function Annote({ children }: { children: ReactNode }) {
 
 /** Le ticket : en-tête centré, lignes, bord inférieur dentelé (découpe du ticket). */
 export function Metrics({ children, title = 'Ticket', sub }: { children: ReactNode; title?: string; sub?: string }) {
-  // Le ticket « sort de la caisse » à l'ouverture : animation CSS (.ui-ticket), coupée sous prefers-reduced-motion.
+  // Le ticket « sort de l'imprimante » à l'ouverture : la feuille descend de la fente par à-coups (CSS seul,
+  // .ui-imprimante__sortie / .ui-ticket), coupée sous prefers-reduced-motion. Voir « Impression du ticket ».
   return (
-    <div className="ui-ticket">
-      <div className="ui-ticket__head">
-        <div className="ui-ticket__title">{title}</div>
-        {sub && <div className="ui-ticket__sub">{sub}</div>}
+    <div className="ui-imprimante">
+      <div className="ui-imprimante__fente" aria-hidden="true" />
+      <div className="ui-imprimante__sortie">
+        <div className="ui-ticket">
+          <div className="ui-ticket__head">
+            <div className="ui-ticket__title">{title}</div>
+            {sub && <div className="ui-ticket__sub">{sub}</div>}
+          </div>
+          <div className="ui-metrics">{children}</div>
+        </div>
       </div>
-      <div className="ui-metrics">{children}</div>
     </div>
   );
 }

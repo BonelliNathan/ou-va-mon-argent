@@ -15,6 +15,19 @@
         } catch (e) {}
       })();
     </script>
+    <script>
+      // Départ de l'impression du ticket : l'instant où .ui-imprimante apparaît dans le HTML pré-rendu.
+      // React remplace ensuite #root (createRoot, pas d'hydratation : le pré-rendu remplace NumberFlow
+      // par un <span>, ce qui casserait hydrateRoot). main.tsx reprend l'animation via --deja.
+      (function () {
+        var t0;
+        var mo = new MutationObserver(function () {
+          if (document.querySelector('.ui-imprimante')) { t0 = performance.now(); mo.disconnect(); }
+        });
+        mo.observe(document.documentElement, { childList: true, subtree: true });
+        window.__ovmaTicketT0 = function () { return t0; };
+      })();
+    </script>
     <meta name="description" content="Où va mon argent : suivre l’argent public français, chiffre par chiffre, source par source." />
     <title>Où va mon argent : suivre l’argent public</title>
     <!-- Partage (Open Graph, Twitter). Valeurs par défaut : à l'exécution et au pré-rendu, App.tsx (useHead) les remplace

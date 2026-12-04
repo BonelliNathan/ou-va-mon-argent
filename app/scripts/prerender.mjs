@@ -32,6 +32,7 @@ try {
       const de = document.documentElement;
       // État figé : thème clair (le script du <head> réapplique le thème choisi au chargement), pas de styles d'exécution.
       de.removeAttribute('data-theme');
+      de.removeAttribute('data-ticket-imprime');
       de.removeAttribute('style');
       document.querySelector('meta[name="theme-color"]')?.setAttribute('content', '#f3f2ee');
       // Préchargements ajoutés à l'exécution (vue à graphique chargée à la demande) : retirés. main.tsx la demande
