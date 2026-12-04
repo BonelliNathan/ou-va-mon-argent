@@ -7,13 +7,13 @@ type Props = { sujet: Sujet; mode: Mode; aide: AideApp | null; marches: Marches 
 const COPY: Record<Sujet, { eyebrow: string; meta: string; title: [string, string]; lead: string }> = {
   aide: {
     eyebrow: 'Aide publique au développement',
-    meta: 'Année 2024, source OCDE',
+    meta: '2024, source OCDE',
     title: ['Où va l’aide française ', 'à l’étranger ?'],
     lead: 'Versements nets de la France par zone, pays et organisation, d’après l’OCDE. Unités : millions de dollars US courants. L’aide militaire à l’Ukraine est hors APD et présentée à part.',
   },
   marches: {
     eyebrow: 'Commande publique',
-    meta: 'Source DECP',
+    meta: 'Offre unique, source DECP',
     title: ['Qui achète sans ', 'vraie concurrence ?'],
     lead: 'Part des marchés publics n’ayant reçu qu’une seule offre, par acheteur, d’après les données essentielles (DECP). Un taux élevé n’est pas une preuve d’irrégularité.',
   },
@@ -37,7 +37,7 @@ export function Hero({ sujet, mode, aide, marches, prix }: Props) {
         <div className="ui-hero__text">
           <p className="ui-hero__meta">{c.eyebrow}, {c.meta.charAt(0).toLowerCase() + c.meta.slice(1)}</p>
           <h1 aria-label={c.title.join('')}>
-            {c.title[0].trimEnd()}<br />{c.title[1]}
+            {c.title[0].trimEnd()}{' '}<span className="ui-hero__q">{c.title[1].replace(/ ([?!:;])/g, ' $1')}</span>
           </h1>
           <p className="ui-hero__lead">{c.lead}</p>
         </div>

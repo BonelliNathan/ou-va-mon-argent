@@ -12,7 +12,7 @@ const system = (): ThemeMode => (window.matchMedia?.('(prefers-color-scheme: dar
 function apply(mode: ThemeMode) {
   const root = document.documentElement;
   if (mode === 'dark') root.setAttribute('data-theme', 'dark'); else root.removeAttribute('data-theme');
-  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', mode === 'dark' ? '#0f1220' : '#f6f4ee');
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', mode === 'dark' ? '#161614' : '#f3f2ee');
 }
 
 export function useThemeMode() {

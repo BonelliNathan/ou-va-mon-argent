@@ -38,7 +38,7 @@
 .ui-hero__grid--solo { grid-template-columns: minmax(0, 1fr); }
 .ui-hero__text { min-width: 0; }
 .ui-hero__meta { font-size: var(--fs-sm); font-weight: var(--fw-semibold); color: var(--c-ink-2); }
-.ui-hero h1 { margin-top: var(--sp-5); max-width: 16ch; font-size: clamp(2.75rem, 1.6rem + 4.6vw, 5.5rem); line-height: 0.98; font-weight: 700; }
+.ui-hero h1 { margin-top: var(--sp-5); max-width: 20ch; font-size: clamp(2.75rem, 1.6rem + 4.6vw, 5.5rem); line-height: 0.98; font-weight: 700; }
 .ui-hero__lead { margin-top: var(--sp-5); font-size: var(--fs-md); color: var(--c-ink-2); max-width: 58ch; }
 .ui-hero__metrics { min-width: 0; padding-top: var(--sp-2); }
 .ui-hero--compact { padding-block: var(--sp-5) var(--sp-4); }
@@ -245,9 +245,9 @@ main { padding-bottom: var(--sp-16); }
 
 /* Plages par année (Prix) : liste lisible plutôt qu'une rangée de pastilles */
 .ui-ranges { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--sp-2); grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
-.ui-ranges li { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--sp-1) var(--sp-2); padding: var(--sp-2) var(--sp-3); border: 1px solid var(--c-line); border-radius: var(--r-md); background: var(--c-surface-2); font-size: var(--fs-sm); color: var(--c-ink-2); }
+.ui-ranges li { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--sp-1) var(--sp-2); padding: var(--sp-2) 0; border: 0; border-bottom: 1px dashed var(--c-line-strong); border-radius: 0; background: transparent; font-size: var(--fs-sm); color: var(--c-ink-2); }
 .ui-ranges .yr { font-weight: var(--fw-semibold); color: var(--c-brand-ink); }
-.ui-ranges .rg { font-family: var(--font-display); font-size: var(--fs-md); font-weight: 600; color: var(--c-ink); font-variant-numeric: tabular-nums; }
+.ui-ranges .rg { font-family: var(--font-mono); font-size: var(--fs-md); font-weight: 600; color: var(--c-ink); font-variant-numeric: tabular-nums; }
 .ui-ranges .meta { color: var(--c-muted); font-size: var(--fs-xs); }
 
 /* ---------- État vide ---------- */

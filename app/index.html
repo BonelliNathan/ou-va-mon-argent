@@ -4,14 +4,14 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="theme-color" content="#f6f4ee" />
+    <meta name="theme-color" content="#f3f2ee" />
     <script>
       // Applique le thème avant le premier rendu (pas de flash clair en sombre).
       (function () {
         try {
           var s = localStorage.getItem('ovma-theme');
           var dark = s === 'dark' || (!s && window.matchMedia('(prefers-color-scheme: dark)').matches);
-          if (dark) { document.documentElement.setAttribute('data-theme', 'dark'); document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0f1220'); }
+          if (dark) { document.documentElement.setAttribute('data-theme', 'dark'); document.querySelector('meta[name="theme-color"]').setAttribute('content', '#161614'); }
         } catch (e) {}
       })();
     </script>
