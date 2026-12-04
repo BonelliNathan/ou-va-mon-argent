@@ -18,18 +18,18 @@ import { useThemeMode } from './ui/theme-mode';
 import { ThemeToggle } from './ui/ThemeToggle';
 
 const SUJETS: { value: Sujet; label: string; short: string }[] = [
-  { value: 'argent', label: 'Mon argent', short: 'Mon argent' },
   { value: 'aide', label: 'Aide à l’étranger', short: 'Aide' },
   { value: 'marches', label: 'Marchés publics', short: 'Marchés' },
   { value: 'prix', label: 'Prix unitaires', short: 'Prix' },
 ];
-const SUJET_IDS = SUJETS.map((x) => x.value);
+/** Le simulateur « Mon argent » n'est pas un onglet : on y accède par le bouton « Où va mon argent ? » (#argent). */
+const SUJET_IDS: Sujet[] = [...SUJETS.map((x) => x.value), 'argent'];
 
 /** Vue partageable : « #aide » ou « #aide/detaille » dans l'adresse. */
 function lireHash(): { sujet: Sujet; mode: Mode } {
   const [a, b] = window.location.hash.replace(/^#/, '').split('/');
   return {
-    sujet: (SUJET_IDS as string[]).includes(a) ? (a as Sujet) : 'argent',
+    sujet: (SUJET_IDS as string[]).includes(a) ? (a as Sujet) : 'aide',
     mode: b === 'detaille' ? 'detaille' : 'simple',
   };
 }
@@ -100,13 +100,22 @@ export default function App() {
       <a className="sr-only" href="#contenu">Aller au contenu</a>
       <header ref={headerRef} className="ui-header" data-scrolled={scrolled}>
         <div className="ui-container ui-header__row">
-          <a className="ui-brand" href="#argent" aria-label="Où va mon argent, accueil">
+          <a className="ui-brand" href="#aide" aria-label="Où va mon argent, accueil">
             <BrandMark />
             <span>Où va <em>mon argent</em></span>
           </a>
           <nav aria-label="Sujets" className="app-nav">
             <Tabs items={SUJETS} value={sujet} onChange={setSujet} label="Sujet" dataAttr="data-sujet" />
           </nav>
+            <a
+            className="ui-btn ui-btn--primary app-sim-link"
+            href="#argent"
+            onClick={(e) => { e.preventDefault(); goArgent(); }}
+            aria-current={sujet === 'argent' ? 'page' : undefined}
+            data-lien-simulateur
+            >
+              Où va mon argent&nbsp;?
+            </a>
           <div className="app-controls">
             <div className="app-mode">
               <Tabs items={MODES} value={mode} onChange={setMode} label="Mode d’affichage" role="group" variant="brand" dataAttr="data-mode-btn" />
@@ -143,7 +152,7 @@ export default function App() {
       <footer className="ui-footer">
         <div className="ui-container ui-footer__grid">
           <div>
-            <a className="ui-brand" href="#argent"><BrandMark /><span>Où va <em>mon argent</em></span></a>
+            <a className="ui-brand" href="#aide"><BrandMark /><span>Où va <em>mon argent</em></span></a>
             <p style={{ marginTop: 'var(--sp-3)' }}>Suivre l’argent public, chiffre par chiffre, source par source.</p>
           </div>
           <div>
