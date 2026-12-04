@@ -106,7 +106,7 @@ export type Drill =
   | { kind: 'pack'; pack: 'maghreb' | 'afrique' | 'ukraine' | 'palestine' | 'ue' | 'multi' }
   | { kind: 'pays'; code: string };
 
-export type Sujet = 'aide' | 'marches' | 'prix';
+export type Sujet = 'argent' | 'aide' | 'marches' | 'prix';
 
 export type Acheteur = {
   id: string; nom: string | null; n: number; connus: number; unique: number; taux: number; montant_eur: number;
