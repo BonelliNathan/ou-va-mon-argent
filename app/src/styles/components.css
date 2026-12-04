@@ -22,7 +22,7 @@
 .ui-tab { position: relative; flex: 1 0 auto; display: inline-flex; align-items: center; justify-content: center; gap: var(--sp-2); min-height: 40px; padding: 0 var(--sp-4); border: 0; background: transparent; color: var(--c-ink-2); font: inherit; font-size: var(--fs-sm); font-weight: var(--fw-medium); border-radius: var(--r-pill); cursor: pointer; white-space: nowrap; transition: color var(--dur-2) var(--ease-out); -webkit-tap-highlight-color: transparent; }
 .ui-tab:hover { color: var(--c-ink); }
 .ui-tab[aria-selected='true'], .ui-tab[aria-pressed='true'] { color: var(--c-on-tab-active); }
-.ui-tabs--brand .ui-tab[aria-pressed='true'] { color: #fff; }
+.ui-tabs--brand .ui-tab[aria-pressed='true'] { color: var(--c-on-brand); }
 .ui-tab__pill { position: absolute; inset: 0; background: var(--c-tab-active); border-radius: var(--r-pill); z-index: 0; }
 .ui-tab__label { position: relative; z-index: 1; display: inline-flex; align-items: center; gap: var(--sp-2); }
 .ui-tab svg { width: 16px; height: 16px; flex: none; }

@@ -18,6 +18,7 @@
   --c-tab-active: #14182b;     /* pastille de l'onglet de sujet actif */
   --c-on-tab-active: #ffffff;
   --c-knob: #ffffff;           /* pastille de l'interrupteur */
+  --c-on-brand: #ffffff;       /* texte sur pastille bleue (Simple/Détaillé actif) */
   --c-on-solid-2: rgba(255, 255, 255, 0.82);
   --c-on-solid-3: rgba(255, 255, 255, 0.62);
   --c-line-strong: #cbc6b6;
@@ -141,6 +142,7 @@
   --c-solid: #2a3150;
   --c-tab-active: #e6e4dc;
   --c-knob: #f1efe8;
+  --c-on-brand: #0f1220;
   --c-on-tab-active: #0f1220;
   --c-on-solid-2: rgba(15, 18, 32, 0.82);
   --c-on-solid-3: rgba(15, 18, 32, 0.62);

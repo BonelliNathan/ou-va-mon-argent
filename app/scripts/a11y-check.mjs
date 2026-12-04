@@ -1,5 +1,5 @@
 // Audit d'accessibilité automatique (axe-core) sur les 6 vues, mobile et desktop.
-// Usage : node scripts/a11y-check.mjs  (lance son propre vite preview, comme visual-check)
+// Usage : node scripts/a11y-check.mjs [--dark]  (lance son propre vite preview, comme visual-check ; --dark = thème sombre)
 import { chromium } from 'playwright-core';
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
@@ -10,7 +10,8 @@ for (let i = 0; i < 50; i++) { try { if ((await fetch(url)).ok) break; } catch {
 const b = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox'] });
 let total = 0;
 for (const w of [390, 1280]) {
-  const p = await b.newPage({ viewport: { width: w, height: 900 }, reducedMotion: 'reduce' });
+  const dark = process.argv.includes('--dark');
+  const p = await b.newPage({ viewport: { width: w, height: 900 }, reducedMotion: 'reduce', colorScheme: dark ? 'dark' : 'light' });
   await p.goto(url, { waitUntil: 'networkidle' });
   for (const s of ['aide', 'marches', 'prix']) for (const m of ['simple', 'detaille']) {
     await p.click(`[data-sujet="${s}"]`); await p.click(`[data-mode-btn="${m}"]`); await p.waitForTimeout(400);
