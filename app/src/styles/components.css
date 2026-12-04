@@ -51,18 +51,25 @@
 
 /* ---------- Ticket (métriques du hero) ---------- */
 .ui-ticket {
-  --tooth: 9px;
+  --tooth: 10px;
   position: relative;
   background: var(--c-surface);
   border: 1px solid var(--c-rule);
   border-bottom: 0;
-  padding: var(--sp-5) var(--sp-5) calc(var(--sp-6) + var(--tooth));
+  padding: var(--sp-5) var(--sp-5) var(--sp-5);
+  margin-bottom: var(--tooth);
   font-family: var(--font-mono);
   color: var(--c-ink);
-  -webkit-mask: linear-gradient(#000 0 0) top / 100% calc(100% - var(--tooth)) no-repeat,
-    conic-gradient(from -45deg at bottom, #0000 25%, #000 0 75%, #0000 0) bottom / calc(var(--tooth) * 2) var(--tooth) repeat-x;
-  mask: linear-gradient(#000 0 0) top / 100% calc(100% - var(--tooth)) no-repeat,
-    conic-gradient(from -45deg at bottom, #0000 25%, #000 0 75%, #0000 0) bottom / calc(var(--tooth) * 2) var(--tooth) repeat-x;
+}
+/* Bord inférieur dentelé (découpe du ticket), avec contour : technique validée dans docs/identite (essai /workspace/slop-tooth). */
+.ui-ticket::after {
+  content: '';
+  position: absolute;
+  left: -1px; right: -1px; bottom: calc(-1 * var(--tooth));
+  height: var(--tooth);
+  background:
+    linear-gradient(135deg, var(--c-surface) calc(50% - .6px), var(--c-rule) calc(50% - .6px), var(--c-rule) calc(50% + .6px), transparent calc(50% + .6px)) 0 0 / calc(var(--tooth) * 2) var(--tooth) repeat-x,
+    linear-gradient(45deg, var(--c-surface) calc(50% - .6px), var(--c-rule) calc(50% - .6px), var(--c-rule) calc(50% + .6px), transparent calc(50% + .6px)) var(--tooth) 0 / calc(var(--tooth) * 2) var(--tooth) repeat-x;
 }
 .ui-ticket__head { text-align: center; padding-bottom: var(--sp-3); border-bottom: 3px double var(--c-rule); margin-bottom: var(--sp-2); }
 .ui-ticket__title { font-family: var(--font-display); font-weight: 700; font-size: 1.375rem; text-transform: uppercase; letter-spacing: 0.06em; line-height: 1.1; }
@@ -94,7 +101,7 @@
   .ui-hero { padding-block: var(--sp-5) var(--sp-5); }
   .ui-hero h1 { margin-top: var(--sp-3); }
   .ui-hero__lead { font-size: var(--fs-base); margin-top: var(--sp-3); }
-  .ui-ticket { padding: var(--sp-4) var(--sp-4) calc(var(--sp-5) + var(--tooth)); }
+  .ui-ticket { padding: var(--sp-4); }
 }
 
 /* ---------- Chart wrapper ---------- */
