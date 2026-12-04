@@ -29,7 +29,7 @@
 @media (max-width: 760px) { .app-controls { order: 2; } }
 
 /* Bascule clair / sombre : bouton rond discret, à droite de la bascule Simple/Détaillé. */
-.ui-theme-toggle { flex: none; width: 40px; height: 40px; display: grid; place-items: center; border: 1px solid var(--c-line); border-radius: var(--r-pill); background: var(--c-surface); color: var(--c-ink-2); cursor: pointer; transition: color var(--dur-1), border-color var(--dur-1), background-color var(--dur-1); }
+.ui-theme-toggle { flex: none; width: 40px; height: 40px; display: grid; place-items: center; border: 1.5px solid var(--c-rule); border-radius: var(--r-md); background: var(--c-surface); color: var(--c-ink-2); cursor: pointer; transition: color var(--dur-1), border-color var(--dur-1), background-color var(--dur-1); }
 .ui-theme-toggle:hover { color: var(--c-brand-ink); border-color: var(--c-brand); }
 .ui-theme-toggle svg { width: 18px; height: 18px; }
 @media (max-width: 760px) {

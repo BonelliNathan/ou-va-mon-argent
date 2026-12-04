@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
-import { Globe2, Gavel, Armchair, LayoutGrid, TableProperties } from 'lucide-react';
 import { SimpleView } from './components/SimpleView';
 import { DetailedView } from './components/DetailedView';
 import { MarchesView } from './components/MarchesView';
@@ -15,14 +14,14 @@ import type { Mode, Sujet } from './lib/types';
 import { useThemeMode } from './ui/theme-mode';
 import { ThemeToggle } from './ui/ThemeToggle';
 
-const SUJETS: { value: Sujet; label: string; icon: React.ReactNode }[] = [
-  { value: 'aide', label: 'Aide à l’étranger', icon: <Globe2 aria-hidden /> },
-  { value: 'marches', label: 'Marchés publics', icon: <Gavel aria-hidden /> },
-  { value: 'prix', label: 'Prix unitaires', icon: <Armchair aria-hidden /> },
+const SUJETS: { value: Sujet; label: string }[] = [
+  { value: 'aide', label: 'Aide à l’étranger' },
+  { value: 'marches', label: 'Marchés publics' },
+  { value: 'prix', label: 'Prix unitaires' },
 ];
-const MODES: { value: Mode; label: string; icon: React.ReactNode }[] = [
-  { value: 'simple', label: 'Simple', icon: <LayoutGrid aria-hidden /> },
-  { value: 'detaille', label: 'Détaillé', icon: <TableProperties aria-hidden /> },
+const MODES: { value: Mode; label: string }[] = [
+  { value: 'simple', label: 'Simple' },
+  { value: 'detaille', label: 'Détaillé' },
 ];
 
 /** Hauteur réelle de l'en-tête collant, exposée en --header-h (ancres, sommaire collant). */
@@ -93,7 +92,6 @@ export default function App() {
 
       <main id="contenu" data-density={mode === 'detaille' ? 'compact' : 'comfortable'}>
         <section className={`ui-hero${mode === 'detaille' ? ' ui-hero--compact' : ''}`}>
-          <div className="ui-hero__glow" aria-hidden="true" />
           <div className="ui-container">
             <Hero sujet={sujet} mode={mode} aide={data} marches={marches} prix={prix} />
           </div>
