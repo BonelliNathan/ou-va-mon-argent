@@ -5,7 +5,18 @@ import { chromium } from 'playwright-core';
 import fs from 'node:fs';
 import path from 'node:path';
 
-const url = process.argv[2] || 'http://127.0.0.1:4173/';
+import { spawn } from 'node:child_process';
+// Sans URL (ou avec « serve ») : lance son propre `vite preview` sur un port dédié, pour ne jamais tester un build périmé.
+let server = null;
+let url = process.argv[2];
+if (!url || url === 'serve') {
+  url = 'http://127.0.0.1:4179/';
+  server = spawn('npx', ['vite', 'preview', '--port', '4179', '--strictPort', '--host', '127.0.0.1'], { stdio: 'ignore', detached: true });
+  for (let i = 0; i < 50; i++) {
+    try { const r = await fetch(url); if (r.ok) break; } catch { /* pas encore prêt */ }
+    await new Promise((r) => setTimeout(r, 200));
+  }
+}
 const out = process.argv[3] || 'shots';
 const noShots = process.argv.includes('--no-shots');
 fs.mkdirSync(out, { recursive: true });
@@ -61,12 +72,17 @@ for (const w of WIDTHS) {
       });
       const tag = `${w}-${s}-${m === 'Simple' ? 'simple' : 'detaille'}`;
       report.push({ tag, ...r });
-      if (!noShots) await page.screenshot({ path: path.join(out, `${tag}.png`), fullPage: true });
+      if (!noShots) {
+        await page.evaluate(() => window.scrollTo(0, 0));
+        await page.screenshot({ path: path.join(out, `${tag}.png`), fullPage: true });
+        if (w === 390 || w === 1280) await page.screenshot({ path: path.join(out, `${tag}-ecran.png`) });
+      }
     }
   }
   await ctx.close();
 }
 await browser.close();
+if (server) process.kill(-server.pid);
 let fail = 0;
 for (const r of report) {
   const ko = r.overflow || r.nbad > 0;
