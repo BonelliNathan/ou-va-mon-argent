@@ -4,6 +4,7 @@ import {
   BarChart,
   CartesianGrid,
   Cell,
+  LabelList,
   ResponsiveContainer,
   Tooltip,
   XAxis,
@@ -12,8 +13,11 @@ import {
 import type { AideApp, Drill } from '../lib/types';
 import { frNum } from '../lib/format';
 import { useNarrow } from '../hooks/useNarrow';
+import { ArrowLeft, ArrowRight } from 'lucide-react';
+import { Button, Callout, Card, ChartFrame } from '../ui';
+import { useChartTheme } from '../ui/theme';
+import { axisProps, WrapTick } from '../ui/charts';
 
-const COLORS = ['#2f5d8a', '#c8693c', '#4f8a5b', '#8a6bb0', '#3d8c95', '#b0566f', '#7d7a3a', '#5b6d9e'];
 
 type Props = { data: AideApp };
 
@@ -23,9 +27,9 @@ function CustomTip({ active, payload }: { active?: boolean; payload?: { payload:
   if (!active || !payload?.[0]) return null;
   const p = payload[0].payload;
   return (
-    <div className="chart-tip">
+    <div className="ui-tooltip">
       <strong>{p.label}</strong>
-      <div>{frNum(p.value, 1)} M USD (2024, net APD)</div>
+      <div className="ui-tooltip__value">{frNum(p.value, 1)} <small>M USD · 2024</small></div>
       <p>{p.tip}</p>
       <em>Cliquez pour zoomer</em>
     </div>
@@ -261,29 +265,62 @@ export function SimpleView({ data }: Props) {
                     : 'Israel / Territoires palestiniens'
           : `Pays : ${data.pays.find((p) => p.code === drill.code)?.nom || drill.code}`;
 
+  const theme = useChartTheme(narrow);
+  const rowH = narrow ? 46 : 40;
+  const height = Math.max(260, rows.length * rowH + 40);
+  const yWidth = narrow ? 112 : 200;
+  const colorOf = (r: Row, i: number) => {
+    if (drill.kind === 'root') return r.key.startsWith('pack-') ? theme.series[i % theme.series.length] : theme.brand;
+    if (r.tip.startsWith('HORS APD')) return theme.accent;
+    return theme.series[0];
+  };
+  const isContext = (r: Row) => drill.kind === 'root' && !r.key.startsWith('pack-');
+  const cur = rows.find((r) => r.key === sel) || null;
+
   return (
-    <section className="panel">
-      <div className="breadcrumb">
-        {drill.kind !== 'root' && (
-          <button type="button" className="linkish" onClick={() => go({ kind: 'root' })}>
-            ← Vue d’ensemble
-          </button>
-        )}
-        <h2>{title}</h2>
-        <p className="lead">
-          {narrow ? 'Touchez une barre pour une explication courte, touchez-la encore pour zoomer.' : 'Survolez une barre pour une explication courte. Cliquez pour un graphique plus précis.'} Unités APD : millions USD
-          courants (OCDE). L’aide militaire Ukraine est hors APD (échelle différente).
-        </p>
-      </div>
-      <div className="chart-wrap">
-        <ResponsiveContainer width="100%" height={Math.max(300, rows.length * (narrow ? 44 : 36))}>
-          <BarChart data={rows} layout="vertical" margin={{ left: 0, right: narrow ? 20 : 24, top: 8, bottom: 8 }}>
-            <CartesianGrid strokeDasharray="3 3" horizontal={false} />
-            <XAxis type="number" domain={[0, "dataMax"]} tickFormatter={(v) => frNum(v as number, 0)} tick={{ fontSize: narrow ? 10 : 12 }} />
-            <YAxis type="category" dataKey="label" width={narrow ? 96 : 170} interval={0} tickFormatter={(s: string) => (narrow && s.length > 16 ? s.slice(0, 15) + '…' : s)} tick={{ fontSize: narrow ? 11 : 12 }} />
-            {!narrow && <Tooltip content={<CustomTip />} />}
+    <Card
+      kicker={drill.kind === 'root' ? `Vue d’ensemble · ${data.annee_focus}` : 'Zoom'}
+      title={title}
+      desc={
+        <>
+          {narrow ? 'Touchez une barre pour l’expliquer, touchez-la encore pour zoomer.' : 'Survolez une barre pour l’expliquer, cliquez pour zoomer.'} Unités : millions de dollars US courants (OCDE).
+        </>
+      }
+      actions={
+        drill.kind !== 'root' ? (
+          <Button variant="secondary" onClick={() => go({ kind: 'root' })}>
+            <ArrowLeft aria-hidden /> Vue d’ensemble
+          </Button>
+        ) : undefined
+      }
+    >
+      <ChartFrame
+        height={height}
+        label={`Graphique en barres : ${title}`}
+        legend={
+          drill.kind === 'root' ? (
+            <>
+              <span><i style={{ background: theme.series[0] }} />Focus (agrégats, canaux)</span>
+              <span><i style={{ background: theme.brand, opacity: 0.35 }} />Régions (contexte)</span>
+            </>
+          ) : drill.kind === 'pack' && drill.pack === 'ukraine' ? (
+            <>
+              <span><i style={{ background: theme.series[0] }} />APD (M USD)</span>
+              <span><i style={{ background: theme.accent }} />Hors APD (Md€ ×1000, longueur indicative)</span>
+            </>
+          ) : undefined
+        }
+      >
+        <ResponsiveContainer width="100%" height="100%">
+          <BarChart key={JSON.stringify(drill)} data={rows} layout="vertical" margin={{ left: 0, right: narrow ? 52 : 64, top: 4, bottom: 4 }} barCategoryGap={narrow ? 10 : 9}>
+            <CartesianGrid horizontal={false} stroke={theme.grid} />
+            <XAxis type="number" domain={[0, 'dataMax']} tickFormatter={(v) => frNum(v as number, 0)} {...axisProps(theme)} tickCount={narrow ? 3 : 5} />
+            <YAxis type="category" dataKey="label" width={yWidth} interval={0} axisLine={false} tickLine={false} tick={(p: object) => <WrapTick {...p} max={narrow ? 15 : 26} theme={theme} />} />
+            {!narrow && <Tooltip content={<CustomTip />} cursor={{ fill: theme.grid, opacity: 0.6 }} wrapperStyle={{ outline: 'none', zIndex: 40 }} />}
             <Bar
-              isAnimationActive={false}
+              isAnimationActive={theme.animate}
+              animationDuration={theme.duration}
+              animationEasing="ease-out"
               dataKey="value"
               radius={[0, 6, 6, 0]}
               onClick={(d) => {
@@ -295,31 +332,29 @@ export function SimpleView({ data }: Props) {
               }}
               cursor="pointer"
             >
-              {rows.map((_, i) => (
-                <Cell key={i} fill={COLORS[i % COLORS.length]} />
+              {rows.map((r, i) => (
+                <Cell key={r.key} fill={colorOf(r, i)} fillOpacity={isContext(r) ? 0.35 : sel && sel !== r.key ? 0.45 : 1} />
               ))}
+              <LabelList dataKey="value" position="right" formatter={(v: unknown) => frNum(v as number, 0)} fill={theme.ink} fontSize={theme.fontSize} fontWeight={600} />
             </Bar>
           </BarChart>
         </ResponsiveContainer>
-      </div>
-      {(() => {
-        const cur = rows.find((r) => r.key === sel) || (narrow ? null : null);
-        if (!cur) return narrow && rows.length ? <p className="note">Touchez une barre : explication ici. Touchez-la encore (ou « Zoomer ») pour le détail.</p> : null;
-        return (
-          <div className="explain" role="status">
-            <strong>{cur.label}</strong>
-            <div>{frNum(cur.value, 1)} (2024)</div>
-            <p>{cur.tip}</p>
-            <button type="button" className="zoom" onClick={() => go(cur.drill)}>Zoomer ›</button>
-          </div>
-        );
-      })()}
+      </ChartFrame>
+      {cur ? (
+        <div className="ui-explain" role="status">
+          <strong>{cur.label}</strong>
+          <div className="tnum">{frNum(cur.value, 1)} M USD (2024)</div>
+          <p>{cur.tip}</p>
+          <Button variant="primary" onClick={() => go(cur.drill)}>Zoomer <ArrowRight aria-hidden /></Button>
+        </div>
+      ) : narrow && rows.length ? (
+        <p className="ui-note">Touchez une barre : l’explication s’affiche ici.</p>
+      ) : null}
       {drill.kind === 'pack' && drill.pack === 'ukraine' && (
-        <p className="note warn">
-          Attention : les barres « Md€ » hors APD sont converties ×1000 pour le dessin seulement — ce ne sont pas des M
-          USD. Lisez le survol. Fiabilité Kiel = partiel (méthode d’institut).
-        </p>
+        <Callout tone="warn">
+          <strong>Échelles différentes.</strong> Les barres « Md€ » hors APD sont multipliées par 1000 pour le dessin seulement : ce ne sont pas des M USD. Lisez le survol. Fiabilité Kiel : partielle (méthode d’institut).
+        </Callout>
       )}
-    </section>
+    </Card>
   );
 }

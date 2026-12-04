@@ -1,6 +1,13 @@
 import { useMemo, useState } from 'react';
 import type { AideApp } from '../lib/types';
 import { frNum } from '../lib/format';
+import { Search } from 'lucide-react';
+import { Card, Field } from '../ui';
+
+const TOC: [string, string][] = [
+  ['pays', 'Pays'], ['agregats', 'Agrégats'], ['maghreb', 'Maghreb'], ['ukraine', 'Ukraine'], ['israel-palestine', 'Israël / Palestine'],
+  ['ue', 'Union européenne'], ['ukraine-ue', 'Ukraine via l’UE'], ['series', 'Séries 2015–2024'], ['fep', 'FEP'], ['multilaterales', 'Multilatérales'], ['fichiers', 'Fichiers'],
+];
 
 type Props = { data: AideApp };
 
@@ -26,34 +33,38 @@ export function DetailedView({ data }: Props) {
   const uk = data.guerre.ukraine;
 
   return (
-    <div className="detail">
-      <section className="panel">
-        <h2>Table pays — APD nette 2024</h2>
-        <p className="lead">
+    <div className="ui-stack">
+      <nav className="ui-toc" aria-label="Sommaire du mode détaillé">
+        {TOC.map(([id, l]) => <a key={id} href={`#${id}`}>{l}</a>)}
+      </nav>
+      <Card id="pays" title={<>Table pays — APD nette 2024</>}>
+        <p className="ui-card__desc">
           {data.pays.length} receveurs DAC2A. Unité : {data.meta.unite_pays || 'M USD courants'}. Source : {data.meta.source}
         </p>
-        <div className="filters">
-          <input
-            value={q}
-            onChange={(e) => setQ(e.target.value)}
-            placeholder="Filtrer un pays…"
-            aria-label="Filtrer un pays"
-          />
-          <select value={region} onChange={(e) => setRegion(e.target.value)} aria-label="Région">
+        <div className="ui-filters">
+          <Field label="Pays" grow>
+            <span className="ui-input-icon">
+              <Search aria-hidden />
+              <input className="ui-input" type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Nom ou code (ex. MAR)" />
+            </span>
+          </Field>
+          <Field label="Région">
+          <select className="ui-select" value={region} onChange={(e) => setRegion(e.target.value)}>
             {regions.map((r) => (
               <option key={r} value={r}>
                 {r === 'toutes' ? 'Toutes les régions' : r}
               </option>
             ))}
           </select>
-          <span className="muted">{rows.length} lignes</span>
+          </Field>
+          <span className="ui-count" aria-live="polite">{rows.length} lignes</span>
         </div>
-        <div className="table-wrap">
-          <table>
+        <div className="ui-table-wrap ui-table-wrap--tall" tabIndex={0}>
+          <table className="ui-table" data-num-from="3">
             <thead>
               <tr>
-                <th>Pays</th>
-                <th>Région</th>
+                <th className="mid">Pays</th>
+                <th className="mid">Région</th>
                 <th>Net 2024</th>
                 <th>Dons</th>
                 <th>Multi. imputé</th>
@@ -64,7 +75,7 @@ export function DetailedView({ data }: Props) {
               {rows.map((p) => (
                 <tr key={p.code}>
                   <td>
-                    {p.nom} <span className="muted">{p.code}</span>
+                    {p.nom} <span className="ui-code">{p.code}</span>
                   </td>
                   <td>{p.region}</td>
                   <td>{frNum(p.net_2024, 2)}</td>
@@ -76,11 +87,11 @@ export function DetailedView({ data }: Props) {
             </tbody>
           </table>
         </div>
-      </section>
+      </Card>
 
-      <section className="panel">
-        <h2>Agrégats régionaux OCDE</h2>
-        <table>
+      <Card id="agregats" title={<>Agrégats régionaux OCDE</>}>
+        <div className="ui-table-wrap" tabIndex={0}>
+        <table className="ui-table" data-num-from="2">
           <thead>
             <tr>
               <th>Agrégat</th>
@@ -92,7 +103,7 @@ export function DetailedView({ data }: Props) {
             {data.agregats.map((a) => (
               <tr key={a.code}>
                 <td>
-                  {a.nom} <span className="muted">{a.code}</span>
+                  {a.nom} <span className="ui-code">{a.code}</span>
                 </td>
                 <td>{frNum(a.net_2024, 2)}</td>
                 <td>{frNum(a.multi_2024, 2)}</td>
@@ -100,19 +111,20 @@ export function DetailedView({ data }: Props) {
             ))}
           </tbody>
         </table>
-      </section>
+        </div>
+      </Card>
 
-      <section className="panel">
-        <h2>{data.packs.maghreb.titre}</h2>
-        <p className="badge-row">
-          <span className="badge ok">{data.packs.maghreb.fiabilite}</span>
-          <span className="badge">{data.packs.maghreb.source}</span>
+      <Card id="maghreb" title={<>{data.packs.maghreb.titre}</>}>
+        <p className="ui-badges">
+          <span className="ui-badge ui-badge--ok">{data.packs.maghreb.fiabilite}</span>
+          <span className="ui-badge">{data.packs.maghreb.source}</span>
         </p>
         <p>
           Net bilatéral 2024 : <strong>{frNum(data.packs.maghreb.net_bilateral, 2)} M USD</strong> — multilatéral imputé{' '}
           {frNum(data.packs.maghreb.multilateral_impute, 2)}.
         </p>
-        <table>
+        <div className="ui-table-wrap" tabIndex={0}>
+        <table className="ui-table" data-num-from="2">
           <thead>
             <tr>
               <th>Pays</th>
@@ -132,20 +144,20 @@ export function DetailedView({ data }: Props) {
             ))}
           </tbody>
         </table>
-      </section>
+        </div>
+      </Card>
 
-      <section className="panel">
-        <h2>{uk.titre}</h2>
-        <p className="note">{uk.apd_dac2a.note}</p>
+      <Card id="ukraine" title={<>{uk.titre}</>}>
+        <p className="ui-note">{uk.apd_dac2a.note}</p>
         <h3>Estimations hors APD</h3>
-        <ul className="cards">
+        <ul className="ui-list-cards">
           {uk.hors_apd_estimations.map((e) => (
             <li key={e.libelle}>
               <strong>
                 {frNum(e.valeur_basse, 2)} {e.unite}
               </strong>{' '}
               — {e.libelle}
-              <div className="muted">
+              <div className="ui-note">
                 {e.organisme} · {e.annee} · {e.fiabilite}
               </div>
               <p>
@@ -173,42 +185,40 @@ export function DetailedView({ data }: Props) {
             <li key={m}>{m}</li>
           ))}
         </ul>
-      </section>
+      </Card>
 
-      <section className="panel">
-        <h2>{ip.titre}</h2>
-        <div className="split">
+      <Card id="israel-palestine" title={<>{ip.titre}</>}>
+        <div className="ui-grid">
           <div>
             <h3>Israël</h3>
-            <p className="badge-row">
-              <span className="badge warn">{ip.israel.statut}</span>
-              <span className="badge ok">{ip.israel.fiabilite}</span>
+            <p className="ui-badges">
+              <span className="ui-badge ui-badge--warn">{ip.israel.statut}</span>
+              <span className="ui-badge ui-badge--ok">{ip.israel.fiabilite}</span>
             </p>
             <p>{ip.israel.preuve}</p>
-            <p className="note">{ip.israel.ne_pas_conclure}</p>
+            <p className="ui-note">{ip.israel.ne_pas_conclure}</p>
           </div>
           <div>
             <h3>{ip.territoires_palestiniens.nom}</h3>
-            <p className="badge-row">
-              <span className="badge ok">{ip.territoires_palestiniens.fiabilite}</span>
+            <p className="ui-badges">
+              <span className="ui-badge ui-badge--ok">{ip.territoires_palestiniens.fiabilite}</span>
             </p>
             <p>
               Net 2024 : {frNum(ip.territoires_palestiniens.net['2024'], 2)} M USD — humanitaire{' '}
               {frNum(ip.territoires_palestiniens.humanitaire['2024'], 2)}.
             </p>
-            <p className="note">{ip.territoires_palestiniens.note}</p>
+            <p className="ui-note">{ip.territoires_palestiniens.note}</p>
           </div>
         </div>
-      </section>
+      </Card>
 
       {data.ue && (
-        <section className="panel">
-          <h2>France ↔ Union européenne (2024)</h2>
-          <p className="badge-row">
-            <span className="badge warn">{data.ue.budget_ue_2024.fiabilite}</span>
+        <Card id="ue" title={<>France ↔ Union européenne (2024)</>}>
+          <p className="ui-badges">
+            <span className="ui-badge ui-badge--warn">{data.ue.budget_ue_2024.fiabilite}</span>
           </p>
-          <div className="table-wrap">
-            <table>
+          <div className="ui-table-wrap ui-table-wrap--tall" tabIndex={0}>
+            <table className="ui-table ui-table--kv">
               <tbody>
                 <tr><td>Prélèvement sur recettes UE (exécuté)</td><td>{frNum(data.ue.budget_ue_2024.psr_ue_execute_md_eur, 1)} Md€</td></tr>
                 <tr><td>Ressources propres totales versées</td><td>{frNum(data.ue.budget_ue_2024.ressources_propres_totales_md_eur, 1)} Md€</td></tr>
@@ -229,17 +239,16 @@ export function DetailedView({ data }: Props) {
               Solde net 2025 : {frNum(data.ue.serie_psr_ue_jaune_plf_2027.solde_net_2025.comptable_md_eur, 1)} Md€ (comptable), {frNum(data.ue.serie_psr_ue_jaune_plf_2027.solde_net_2025.commission_hors_ngeu_md_eur, 1)} Md€ (Commission, hors NGEU).
             </p>
           )}
-          <p className="note">{data.ue.budget_ue_2024.pourquoi_partiel}</p>
-          <p className="note">{data.ue.apd_via_ue_musd.note}</p>
-        </section>
+          <p className="ui-note">{data.ue.budget_ue_2024.pourquoi_partiel}</p>
+          <p className="ui-note">{data.ue.apd_via_ue_musd.note}</p>
+        </Card>
       )}
 
       {data.ukraine_via_ue && (
-        <section className="panel">
-          <h2>Ukraine : ce que la France paie via l’Union européenne</h2>
-          <p className="note">{data.ukraine_via_ue.avertissement}</p>
-          <div className="table-wrap">
-            <table>
+        <Card id="ukraine-ue" title={<>Ukraine : ce que la France paie via l’Union européenne</>}>
+          <p className="ui-note">{data.ukraine_via_ue.avertissement}</p>
+          <div className="ui-table-wrap ui-table-wrap--tall" tabIndex={0}>
+            <table className="ui-table">
               <thead><tr><th>Dispositif</th><th>Nature</th><th>Montant France</th><th>Statut</th></tr></thead>
               <tbody>
                 {data.ukraine_via_ue.flux.map((f) => (
@@ -260,14 +269,13 @@ export function DetailedView({ data }: Props) {
             </table>
           </div>
           <p>{data.ukraine_via_ue.lecture}</p>
-        </section>
+        </Card>
       )}
 
       {data.series_maghreb_afrique && (
-        <section className="panel">
-          <h2>Maghreb et Afrique, 2015–2024 (APD nette, M USD courants)</h2>
-          <div className="table-wrap">
-            <table>
+        <Card id="series" title={<>Maghreb et Afrique, 2015–2024 (APD nette, M USD courants)</>}>
+          <div className="ui-table-wrap ui-table-wrap--tall" tabIndex={0}>
+            <table className="ui-table" data-num-from="2">
               <thead><tr><th>Zone</th>{data.series_maghreb_afrique.meta.annees.map((y) => <th key={y}>{y}</th>)}</tr></thead>
               <tbody>
                 <tr><td><strong>Maghreb (5 pays)</strong></td>{data.series_maghreb_afrique.maghreb.total.net.map((v, i) => <td key={i}>{frNum(v, 0)}</td>)}</tr>
@@ -281,20 +289,19 @@ export function DetailedView({ data }: Props) {
             </table>
           </div>
           <ul>{data.series_maghreb_afrique.meta.limites.map((l) => <li key={l}>{l}</li>)}</ul>
-        </section>
+        </Card>
       )}
 
       {data.fep && (
-        <section className="panel">
-          <h2>Facilité européenne pour la paix (FEP)</h2>
+        <Card id="fep" title={<>Facilité européenne pour la paix (FEP)</>}>
           <p>
             Contribution du ministère des Affaires étrangères :{' '}
             <strong>{frNum(data.fep.contribution_meae_programme_105['2025_meur'], 1)} M€</strong> en 2025 et{' '}
             <strong>{frNum(data.fep.contribution_meae_programme_105['2026_plf_meur'], 1)} M€</strong> en 2026 (PLF). Plafond de la
             facilité : {frNum(data.fep.plafond_fep_md_eur.initial, 1)} → {frNum(data.fep.plafond_fep_md_eur.actuel, 0)} Md€.
           </p>
-          <p className="note">{data.fep.contribution_meae_programme_105.perimetre}</p>
-          <p className="note">{data.fep.nature}</p>
+          <p className="ui-note">{data.fep.contribution_meae_programme_105.perimetre}</p>
+          <p className="ui-note">{data.fep.nature}</p>
           <ul>
             {data.fep.sources.map((x) => (
               <li key={x.url}><a href={x.url} target="_blank" rel="noreferrer">{x.nom}</a> — <em>{x.citation}</em></li>
@@ -302,30 +309,28 @@ export function DetailedView({ data }: Props) {
           </ul>
           <h3>Manques</h3>
           <ul>{data.fep.manques.map((m) => <li key={m}>{m}</li>)}</ul>
-        </section>
+        </Card>
       )}
 
       {data.multilaterales && (
-        <section className="panel">
-          <h2>Organisations multilatérales (APD nette, M USD)</h2>
-          <div className="table-wrap">
-            <table>
+        <Card id="multilaterales" title={<>Organisations multilatérales (APD nette, M USD)</>}>
+          <div className="ui-table-wrap ui-table-wrap--tall" tabIndex={0}>
+            <table className="ui-table" data-num-from="2">
               <thead><tr><th>Organisation</th><th>2020</th><th>2022</th><th>2024</th></tr></thead>
               <tbody>
                 {data.multilaterales.map((m) => (
                   <tr key={m.code}>
-                    <td>{m.nom} <span className="muted">{m.code}</span></td>
+                    <td>{m.nom} <span className="ui-code">{m.code}</span></td>
                     <td>{frNum(m.net['2020'], 1)}</td><td>{frNum(m.net['2022'], 1)}</td><td>{frNum(m.net['2024'], 1)}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
-        </section>
+        </Card>
       )}
 
-      <section className="panel">
-        <h2>Connecteurs & fichiers</h2>
+      <Card id="fichiers" title={<>Connecteurs & fichiers</>}>
         <ul>
           <li>
             Données UI : <code>app/public/aide-app.json</code> (généré depuis <code>data/</code>)
@@ -340,7 +345,7 @@ export function DetailedView({ data }: Props) {
             Catalogue : <code>SOURCES.md</code> / <code>sources.json</code>
           </li>
         </ul>
-      </section>
+      </Card>
     </div>
   );
 }

@@ -1,8 +1,12 @@
 import { useMemo, useState } from 'react';
-import { Bar, BarChart, CartesianGrid, Cell, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
+import { Bar, BarChart, CartesianGrid, Cell, LabelList, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import type { Acheteur, Marches, Mode } from '../lib/types';
 import { frNum } from '../lib/format';
 import { useNarrow } from '../hooks/useNarrow';
+import { Search } from 'lucide-react';
+import { Badge, Callout, Card, ChartFrame, Field, Switch, fiabTone } from '../ui';
+import { useChartTheme } from '../ui/theme';
+import { axisProps, WrapTick } from '../ui/charts';
 
 const label = (a: Acheteur) => a.nom || `SIRET ${a.id}`;
 
@@ -10,12 +14,13 @@ function Tip({ active, payload }: { active?: boolean; payload?: { payload: Achet
   if (!active || !payload?.[0]) return null;
   const a = payload[0].payload;
   return (
-    <div className="chart-tip">
+    <div className="ui-tooltip">
       <strong>{label(a)}</strong>
-      <div>{frNum(a.taux, 1)} % d’offre unique ({a.unique} marchés sur {a.connus} à nombre d’offres connu)</div>
+      <div className="ui-tooltip__value">{frNum(a.taux, 1)} % <small>d’offre unique</small></div>
+      <p>{a.unique} marchés sur {a.connus} à nombre d’offres connu.</p>
       {a.taux_hors_spmc != null && <p>Hors marchés sans mise en concurrence : {frNum(a.taux_hors_spmc, 1)} %</p>}
       {a.procedure && <p>Procédure dominante : {a.procedure}</p>}
-      {a.cpv.length > 0 && <p>Secteurs (CPV, division) des offres uniques : {a.cpv.join(', ')}</p>}
+      {a.cpv.length > 0 && <p>Secteurs (CPV) des offres uniques : {a.cpv.join(', ')}</p>}
       <em>Un taux élevé n’est pas une preuve d’irrégularité.</em>
     </div>
   );
@@ -23,6 +28,7 @@ function Tip({ active, payload }: { active?: boolean; payload?: { payload: Achet
 
 function Simple({ data }: { data: Marches }) {
   const narrow = useNarrow();
+  const theme = useChartTheme(narrow);
   const [min, setMin] = useState(200);
   const [robuste, setRobuste] = useState(false);
   const rows = useMemo(
@@ -33,42 +39,52 @@ function Simple({ data }: { data: Marches }) {
       ).sort((a, b) => b.taux - a.taux).slice(0, narrow ? 12 : 20),
     [data, min, narrow, robuste],
   );
+  const ref = robuste && data.reference.taux_robuste_national_pct ? data.reference.taux_robuste_national_pct : data.reference.taux_national_pct;
+  const height = rows.length * (narrow ? 44 : 36) + 40;
   return (
-    <div className="simple">
-      <section className="panel">
-        <h2>Quels acheteurs publics reçoivent le plus souvent une seule offre ? ({data.meta.annee})</h2>
-        <p>
-          Au national : <strong>{frNum(data.reference.taux_national_pct, 1)} %</strong> des marchés (à nombre d’offres connu) n’ont qu’une offre ;{' '}
-          <strong>{frNum(data.reference.taux_national_hors_spmc_pct, 1)} %</strong> hors marchés passés sans mise en concurrence.
-        </p>
-        <label>
-          <input type="checkbox" checked={robuste} onChange={(e) => setRobuste(e.target.checked)} /> Indicateur robuste (marchés ≥ 40 000 €, hors sans-concurrence, hors marchés subséquents d'accords-cadres ; centrales d'achat exclues
-          {data.reference.taux_robuste_national_pct != null && <> ; national {frNum(data.reference.taux_robuste_national_pct, 1)} %</>})
-        </label>
-        <br />
-        <label>
-          Acheteurs avec au moins{' '}
-          <select value={min} onChange={(e) => setMin(Number(e.target.value))}>
-            {[50, 100, 200, 500, 1000].map((v) => <option key={v} value={v}>{v} marchés</option>)}
-          </select>
-        </label>
-        <div style={{ height: rows.length * (narrow ? 34 : 30) + 50 }}>
-          <ResponsiveContainer>
-            <BarChart data={rows} layout="vertical" margin={{ left: narrow ? 0 : 90, right: 16 }}>
-              <CartesianGrid strokeDasharray="3 3" />
-              <XAxis type="number" domain={[0, 100]} unit=" %" />
-              <YAxis type="category" dataKey={(a: Acheteur) => label(a).slice(0, narrow ? 18 : 34)} width={narrow ? 110 : 230} tick={{ fontSize: narrow ? 10 : 12 }} />
-              <Tooltip content={<Tip />} />
-              <ReferenceLine x={robuste && data.reference.taux_robuste_national_pct ? data.reference.taux_robuste_national_pct : data.reference.taux_national_pct} stroke="#c8693c" strokeDasharray="4 3" />
-              <Bar dataKey="taux" isAnimationActive={false}>
-                {rows.map((a) => <Cell key={a.id} fill={a.taux >= 50 ? '#c8693c' : '#2f5d8a'} />)}
-              </Bar>
-            </BarChart>
-          </ResponsiveContainer>
+    <Card
+      kicker={`Classement · ${data.meta.annee}`}
+      title="Quels acheteurs reçoivent le plus souvent une seule offre ?"
+      desc={<>Moyenne nationale : <strong>{frNum(ref, 1)} %</strong>{robuste ? ' (indicateur robuste)' : ' des marchés à nombre d’offres connu'}. En corail : acheteurs à 50 % ou plus.</>}
+    >
+      <div className="ui-filters">
+        <div style={{ flex: '2 1 320px', minWidth: 0 }}>
+          <Switch checked={robuste} onChange={setRobuste} title="Indicateur robuste">
+            Marchés ≥ 40 000 €, hors sans-concurrence et marchés subséquents d’accords-cadres ; centrales d’achat exclues
+            {data.reference.taux_robuste_national_pct != null && <> (national {frNum(data.reference.taux_robuste_national_pct, 1)} %)</>}.
+          </Switch>
         </div>
-        <p className="note">Ligne orange : moyenne nationale. {data.meta.avertissement}</p>
-      </section>
-    </div>
+        <Field label="Taille minimale de l’acheteur">
+          <select className="ui-select" value={min} onChange={(e) => setMin(Number(e.target.value))}>
+            {[50, 100, 200, 500, 1000].map((v) => <option key={v} value={v}>Au moins {v} marchés</option>)}
+          </select>
+        </Field>
+      </div>
+      <ChartFrame
+        height={height}
+        label="Graphique : taux d’offre unique par acheteur"
+        legend={<>
+          <span><i style={{ background: theme.accent }} />≥ 50 % d’offre unique</span>
+          <span><i style={{ background: theme.brand }} />&lt; 50 %</span>
+          <span><i className="line" />Moyenne nationale</span>
+        </>}
+      >
+        <ResponsiveContainer width="100%" height="100%">
+          <BarChart key={`${min}-${robuste}`} data={rows} layout="vertical" margin={{ left: 0, right: narrow ? 44 : 56, top: 4, bottom: 4 }} barCategoryGap={8}>
+            <CartesianGrid horizontal={false} stroke={theme.grid} />
+            <XAxis type="number" domain={[0, 100]} tickFormatter={(v) => `${v} %`} {...axisProps(theme)} ticks={narrow ? [0, 50, 100] : [0, 25, 50, 75, 100]} />
+            <YAxis type="category" dataKey={(a: Acheteur) => label(a)} width={narrow ? 120 : 260} interval={0} axisLine={false} tickLine={false} tick={(p: object) => <WrapTick {...p} max={narrow ? 17 : 36} theme={theme} />} />
+            <Tooltip content={<Tip />} cursor={{ fill: theme.grid, opacity: 0.6 }} wrapperStyle={{ outline: 'none', zIndex: 40 }} />
+            <ReferenceLine x={ref} stroke={theme.accent} strokeDasharray="5 4" strokeWidth={1.5} />
+            <Bar dataKey="taux" radius={[0, 6, 6, 0]} isAnimationActive={theme.animate} animationDuration={theme.duration} animationEasing="ease-out">
+              {rows.map((a) => <Cell key={a.id} fill={a.taux >= 50 ? theme.accent : theme.brand} />)}
+              <LabelList dataKey="taux" position="right" formatter={(v: unknown) => `${frNum(v as number, 0)} %`} fill={theme.ink} fontSize={theme.fontSize} fontWeight={600} />
+            </Bar>
+          </BarChart>
+        </ResponsiveContainer>
+      </ChartFrame>
+      <Callout>{data.meta.avertissement}</Callout>
+    </Card>
   );
 }
 
@@ -83,44 +99,55 @@ function Detailed({ data }: { data: Marches }) {
       .slice(0, 300);
   }, [data, q, min]);
   return (
-    <div className="detail">
-      <section className="panel">
-        <h2>Offre unique par acheteur ({data.meta.annee}) — {rows.length} lignes (max 300)</h2>
-        <p className="note">{data.meta.note} Fiabilité : {data.meta.fiabilite}. Source : {data.meta.source}.</p>
-        <input placeholder="Filtrer (nom ou SIRET)" value={q} onChange={(e) => setQ(e.target.value)} />{' '}
-        <select value={min} onChange={(e) => setMin(Number(e.target.value))}>
-          {[50, 100, 200, 500].map((v) => <option key={v} value={v}>≥ {v} marchés</option>)}
-        </select>
-        <div className="table-wrap">
-          <table>
-            <thead><tr><th>Acheteur</th><th>Marchés (offres connues)</th><th>Offre unique</th><th>Taux</th><th>Hors SPMC</th><th>Robuste (≥ 40 k€)</th><th>Procédure dominante</th><th>CPV</th><th>Montant déclaré (plafonds)</th></tr></thead>
+    <div className="ui-stack">
+      <Card kicker={`Données · ${data.meta.annee}`} title="Offre unique par acheteur" desc={<>{data.meta.note}</>}>
+        <div className="ui-badges">
+          <Badge tone={fiabTone(data.meta.fiabilite)}>Fiabilité : {data.meta.fiabilite}</Badge>
+          <Badge>Source : {data.meta.source}</Badge>
+        </div>
+        <div className="ui-filters">
+          <Field label="Acheteur" grow>
+            <span className="ui-input-icon">
+              <Search aria-hidden />
+              <input className="ui-input" type="search" placeholder="Nom ou SIRET" value={q} onChange={(e) => setQ(e.target.value)} />
+            </span>
+          </Field>
+          <Field label="Taille minimale">
+            <select className="ui-select" value={min} onChange={(e) => setMin(Number(e.target.value))}>
+              {[50, 100, 200, 500].map((v) => <option key={v} value={v}>≥ {v} marchés</option>)}
+            </select>
+          </Field>
+          <span className="ui-count" aria-live="polite">{rows.length} lignes (max 300)</span>
+        </div>
+        <div className="ui-table-wrap ui-table-wrap--tall" tabIndex={0}>
+          <table className="ui-table">
+            <thead><tr><th className="wide">Acheteur</th><th className="num">Marchés</th><th className="num">Offre unique</th><th className="num">Taux</th><th className="num">Hors SPMC</th><th className="num">Robuste (≥ 40 k€)</th><th className="mid">Procédure dominante</th><th>CPV</th><th className="num">Montant déclaré</th></tr></thead>
             <tbody>
               {rows.map((a) => (
                 <tr key={a.id}>
-                  <td>{label(a)} <span className="muted">{a.id}</span></td>
-                  <td>{a.connus}</td><td>{a.unique}</td><td>{frNum(a.taux, 1)} %</td>
-                  <td>{a.taux_hors_spmc != null ? `${frNum(a.taux_hors_spmc, 1)} %` : '—'}</td>
-                  <td>{a.taux_robuste != null ? `${frNum(a.taux_robuste, 1)} % (${a.n_robuste})` : '—'}{a.centrale ? ` · centrale d'achat (${a.centrale})` : ''}</td>
-                  <td>{a.procedure || '—'}</td><td>{a.cpv.join(', ') || '—'}</td><td>{frNum(a.montant_eur / 1e6, 1)} M€</td>
+                  <td>{label(a)} <span className="ui-code">{a.id}{a.centrale ? ` · centrale d’achat (${a.centrale})` : ''}</span></td>
+                  <td className="num">{a.connus}</td><td className="num">{a.unique}</td><td className="num"><strong>{frNum(a.taux, 1)} %</strong></td>
+                  <td className="num">{a.taux_hors_spmc != null ? `${frNum(a.taux_hors_spmc, 1)} %` : '—'}</td>
+                  <td className="num">{a.taux_robuste != null ? `${frNum(a.taux_robuste, 1)} % (${a.n_robuste})` : '—'}</td>
+                  <td>{a.procedure || '—'}</td><td>{a.cpv.join(', ') || '—'}</td><td className="num">{frNum(a.montant_eur / 1e6, 1)} M€</td>
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
-      </section>
-      <section className="panel">
-        <h2>Par procédure</h2>
-        <div className="table-wrap"><table><thead><tr><th>Procédure</th><th>Marchés</th><th>Offre unique</th></tr></thead><tbody>
+        <p className="ui-note">Montant déclaré : somme des montants publiés, souvent des plafonds d’accords-cadres.</p>
+      </Card>
+      <Card title="Par procédure">
+        <div className="ui-table-wrap" tabIndex={0}><table className="ui-table" data-num-from="2"><thead><tr><th>Procédure</th><th>Marchés</th><th>Offre unique</th></tr></thead><tbody>
           {data.par_procedure.map((p) => <tr key={p.procedure}><td>{p.procedure}</td><td>{frNum(p.total)}</td><td>{frNum(p.taux_offre_unique_pct, 1)} %</td></tr>)}
         </tbody></table></div>
-      </section>
-      <section className="panel">
-        <h2>Qualité par système de publication</h2>
-        <div className="table-wrap"><table><thead><tr><th>Source</th><th>Marchés</th><th>Offres manquantes</th><th>Offre unique</th></tr></thead><tbody>
+      </Card>
+      <Card title="Qualité par système de publication">
+        <div className="ui-table-wrap" tabIndex={0}><table className="ui-table" data-num-from="2"><thead><tr><th>Source</th><th>Marchés</th><th>Offres manquantes</th><th>Offre unique</th></tr></thead><tbody>
           {data.par_systeme_source.map((p) => <tr key={p.source}><td>{p.source}</td><td>{frNum(p.total)}</td><td>{frNum(p.offres_manquantes_pct, 1)} %</td><td>{frNum(p.taux_offre_unique_pct, 1)} %</td></tr>)}
         </tbody></table></div>
-        <p className="note">Détail et hypothèses : <code>docs/offre-unique-pourquoi.md</code>.</p>
-      </section>
+        <p className="ui-note">Détail et hypothèses : <code>docs/offre-unique-pourquoi.md</code>.</p>
+      </Card>
     </div>
   );
 }
