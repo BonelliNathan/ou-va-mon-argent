@@ -113,3 +113,29 @@ Overflow 30/30.
 2. Titre du hero : le mot en italique bleu paraît flou sur certaines captures mobiles après changement de sujet (animation de flou mot par mot) — à confirmer en capture après 2 s.
 3. Barres Recharts non atteignables au clavier.
 4. Thème sombre : non fait (optionnel).
+
+## Boucle 5 — mobile Détaillé et clavier (6h56 → 7h07)
+
+**1. Flou du titre du hero mobile** : vérifié 2 s après chargement et après chaque changement de sujet
+(`app/scripts/hero-blur-check.mjs`). Tous les mots sont à `blur(0px)`, opacité 1. Captures nettes
+(`boucle5/hero-*-390-2s.png`). **Aucun flou résiduel** : l'impression de flou venait de captures prises pendant l'animation.
+
+**2. Tableaux larges en Détaillé mobile** : sous 640 px, Marchés (9 colonnes) et Prix (7 colonnes) passent en
+**cartes par ligne** (`src/ui/RowCards.tsx`) : nom en tête, chiffre clé en grand à droite (taux d'offre unique, € HT),
+autres champs en grille de 2 colonnes. Le tableau reste tel quel sur desktop.
+
+**3. Barres de graphe au clavier** : `FocusableBarShape` (`src/ui/charts.tsx`) — chaque barre est focusable (Tab),
+Entrée/Espace fait comme le clic (zoom dans Aide ; panneau de détail sous le graphe dans Marchés et Prix), avec
+`aria-label` descriptif (« Ukraine (APD nette) : 101,4 M USD. Entrée pour zoomer »). Anneau de focus bleu visible.
+Vérifié par `app/scripts/keyboard-check.mjs` sur les 3 sujets.
+Pièges rencontrés : un `scrollIntoView` programmatique fait perdre le focus (défaut du script de test, pas de l'app) ;
+le cadre du graphe avait `overflow: hidden`, qui coupait l'anneau des petites barres → `overflow: visible`.
+
+**Accessibilité** : les barres focusables dans un conteneur `role="img"` créaient 7 violations « nested-interactive » ;
+le conteneur est passé en `role="group"`. Liste de cartes défilante rendue focusable. **Résultat : 0 violation** sur 12 vues.
+**Overflow** : 30/30.
+
+**Captures** : `screenshots/design/boucle5/` ; sélection : `screenshots/design/pour-nathan/b5-*.png`.
+
+**Reste** : tableau pays / séries du Détaillé Aide sur mobile (défilement horizontal dans le conteneur, colonne clé déjà
+avancée) ; thème sombre (optionnel) ; navigation par flèches entre barres (aujourd'hui Tab barre par barre).

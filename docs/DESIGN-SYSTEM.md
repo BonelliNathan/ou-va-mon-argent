@@ -72,6 +72,8 @@ Ordre d'import (dans `main.tsx`) : `tokens` → `base` → `components` → `app
 | **Badge** | `<Badge tone>` | `ok` vérifié, `warn` partiel, `info`, neutre. Pastille + texte. |
 | **Button** | `<Button variant>` | `primary` (encre → bleu au survol), `secondary`, `ghost`. ≥ 44 px, effet d'appui `scale(.97)`. |
 | **Callout** | `<Callout tone>` | `info` ou `warn`, icône lucide + texte. Pour les avertissements méthodologiques. |
+| **RowCards** | `<RowCards items label tall>` / `.ui-rowcards` | Sous 640 px, remplace un tableau large (Marchés, Prix) : une carte par ligne, titre + chiffre clé à droite, champs en 2 colonnes. Le tableau (`.ui-table-wrap.ui-hide-mobile`) reste sur desktop. |
+| **Barres clavier** | `FocusableBarShape` (prop `shape` de `<Bar>`) | Chaque barre focusable au Tab, Entrée/Espace = clic, `aria-label` descriptif, anneau bleu `:focus-visible`. Le conteneur du graphe est `role="group"` (pas `img`). |
 | **Sheet** | `<Sheet open onClose label>` | Panneau bas d'écran (mobile) : explication d'une barre touchée sans quitter le graphe des yeux. |
 | **Sommaire** | `.ui-toc-bar` + `.ui-toc` | Mode Détaillé : collant sous l'en-tête, fondu à droite, section visible surlignée. |
 
@@ -82,7 +84,8 @@ Points de contrôle testés : **360, 390, 768, 1280, 1440 px**.
 - Conteneur centré `max-width: var(--container)`, marges `--gutter`. Tout enfant de grille a `min-width: 0`.
 - ≤ 760 px : en-tête sur 2 lignes (marque + mode / sujets). En descendant, la barre des sujets se replie.
 - ≤ 640 px : métriques en 2 colonnes (indices masqués), filtres empilés, hero compact.
-- Tableaux larges : dans `.ui-table-wrap` (`overflow: auto`). Jamais de tableau nu.
+- Tableaux larges : dans `.ui-table-wrap` (`overflow: auto`). Jamais de tableau nu. Tableaux de 7 colonnes ou plus : fournir une vue `RowCards` sous 640 px.
+- Colonne chiffrée principale d'un tableau : la placer juste après le nom (ex. « Net 2024 ») pour qu'elle reste visible sur mobile.
 - Graphes : `ResponsiveContainer` dans `ChartFrame`, libellés d'axe sur 2 lignes, valeurs en bout de barre, marge droite suffisante (vérifier l'étiquette la plus longue).
 - **Ne jamais** mettre `overflow-x: hidden` sur `body` pour masquer un débordement : corriger la cause.
 - **Ne jamais** mettre `max-width: 100%` sur `svg` globalement (a écrasé les graphes Recharts à 0 px en boucle 1).
@@ -118,6 +121,8 @@ npm run check:visual          # construit, lance son propre vite preview (port 4
 node scripts/a11y-check.mjs   # axe-core sur 12 vues
 node scripts/scroll-shot.mjs <url> <sortie.png> <largeur> <sujet> <mode> <scrollY>   # en-têtes collants
 node scripts/interaction-shots.mjs <dossier>   # survol, zoom, tap mobile, focus
+node scripts/keyboard-check.mjs               # barres de graphe au clavier (Tab, Entrée)
+node scripts/hero-blur-check.mjs              # flou résiduel du titre du hero après 2 s
 ```
 
 Toujours **regarder les PNG** : un test d'overflow vert n'empêche pas un graphe vide ou une étiquette coupée.
@@ -131,6 +136,7 @@ Avant une capture, vérifier que le bundle servi correspond au build (`curl -s <
 - [ ] Tout tableau dans `.ui-table-wrap` ; tout graphe dans `ChartFrame` ; étiquettes via `EndLabel`.
 - [ ] Unités affichées partout (M USD, Md€, € HT, %). Jamais d'étiquette qui change d'unité en silence.
 - [ ] Animations respectant `prefers-reduced-motion`.
+- [ ] Graphes utilisables au clavier : barres via `FocusableBarShape`, conteneur en `role="group"`.
 - [ ] Focus visible conservé, cibles ≥ 44 px, hiérarchie de titres correcte.
 - [ ] Modes **Simple** et **Détaillé** conservés sur les 3 sujets (Aide à l'étranger, Marchés publics, Prix unitaires).
 - [ ] `npm run build` + `npm run check:visual` = 30/30 + `a11y-check` = 0 violation, et **captures relues à l'œil**.
