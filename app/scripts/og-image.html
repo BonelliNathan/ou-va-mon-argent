@@ -1,0 +1,40 @@
+<!doctype html>
+<!-- Source de public/og-image.png (1200 × 630). Régénérer : node scripts/og-image.mjs. Montants : 2 340 € répartis selon simulateur.json (LFI 2026). --><html lang="fr"><head><meta charset="utf-8"><style>
+@font-face{font-family:'AN';src:url('../node_modules/@fontsource/archivo-narrow/files/archivo-narrow-latin-700-normal.woff2');font-weight:700}
+@font-face{font-family:'CP';src:url('../node_modules/@fontsource/courier-prime/files/courier-prime-latin-400-normal.woff2');font-weight:400}
+@font-face{font-family:'CP';src:url('../node_modules/@fontsource/courier-prime/files/courier-prime-latin-700-normal.woff2');font-weight:700}
+@font-face{font-family:'AH';src:url('../node_modules/@fontsource-variable/atkinson-hyperlegible-next/files/atkinson-hyperlegible-next-latin-wght-normal.woff2');font-weight:200 800}
+body{margin:0;width:1200px;height:630px;background:#f3f2ee;color:#1a1a17;font-family:'AH',sans-serif;display:flex;align-items:center}
+.wrap{display:flex;width:100%;padding:0 80px;gap:60px;align-items:center;box-sizing:border-box}
+.left{flex:1}
+.brand{display:flex;align-items:center;gap:14px;font-family:'AN';font-weight:700;font-size:40px;text-transform:uppercase}
+.brand svg{width:44px;height:44px}
+.brand em{font-style:normal;color:#1e3f8f}
+h1{font-family:'AN';font-weight:700;font-size:96px;line-height:1;margin:44px 0 24px}
+p{font-size:28px;line-height:1.35;color:#3c3b36;margin:0;max-width:520px}
+.ticket{position:relative;width:400px;background:#fbfaf8;border:2px solid #1a1a17;border-bottom:0;padding:26px 30px 30px;font-family:'CP',monospace;box-sizing:border-box}
+.ticket:after{content:'';position:absolute;left:-2px;right:-2px;bottom:-12px;height:12px;background:
+ linear-gradient(135deg,#fbfaf8 calc(50% - .7px),#1a1a17 calc(50% - .7px),#1a1a17 calc(50% + .7px),transparent calc(50% + .7px)) 0 0 / 24px 12px repeat-x,
+ linear-gradient(45deg,#fbfaf8 calc(50% - .7px),#1a1a17 calc(50% - .7px),#1a1a17 calc(50% + .7px),transparent calc(50% + .7px)) 12px 0 / 24px 12px repeat-x}
+.tt{text-align:center;font-family:'AN';font-weight:700;font-size:32px;text-transform:uppercase;letter-spacing:.06em;border-bottom:5px double #1a1a17;padding-bottom:10px;margin-bottom:14px}
+.big-l{font-family:'AH',sans-serif;font-size:18px;color:#3c3b36}
+.big{font-family:'AN';font-weight:700;font-size:84px;line-height:1.05;border-bottom:5px double #1a1a17;padding-bottom:12px;margin-bottom:8px}
+.row{display:flex;align-items:baseline;gap:8px;padding:8px 0;font-size:21px;white-space:nowrap;border-bottom:1px dashed #9c9a92}
+.row b{font-weight:700;font-size:22px;white-space:nowrap}.dots{flex:1;border-bottom:2px dotted #9c9a92;transform:translateY(-4px)}
+</style></head><body><div class="wrap">
+<div class="left">
+ <div class="brand"><svg viewBox="0 0 32 32"><path d="M7 2h18v26.5l-3-2-3 2-3-2-3 2-3-2-3 2z" fill="#fbfaf8" stroke="#1a1a17" stroke-width="2" stroke-linejoin="round"/><path d="M11 9h10M11 13.5h10M11 18h6" stroke="#1a1a17" stroke-width="2"/><path d="M11 22.5h10" stroke="#b8321e" stroke-width="2.6"/></svg><span>Où va <em>mon argent</em></span></div>
+ <h1>Où va mon argent&nbsp;?</h1>
+ <p>Saisis ton impôt ou ton salaire et vois comment il se répartit entre les missions du budget de l’État. Chiffre par chiffre, source par source.</p>
+</div>
+<div class="ticket" style="width:440px">
+ <div class="tt">Ton ticket</div>
+ <div class="big-l">Ton impôt sur le revenu</div>
+ <div class="big">2 340 €</div>
+ <div class="row"><span>dont école</span><span class="dots"></span><b>468 €</b></div>
+ <div class="row"><span>dont défense</span><span class="dots"></span><b>347 €</b></div>
+ <div class="row"><span>dont dette</span><span class="dots"></span><b>315 €</b></div>
+ <div class="row"><span>dont recherche</span><span class="dots"></span><b>165 €</b></div>
+ <div class="row" style="border-bottom:0"><span>dont 26 autres</span><span class="dots"></span><b>882 €</b></div>
+</div>
+</div></body></html>
