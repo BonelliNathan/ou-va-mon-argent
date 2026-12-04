@@ -1,0 +1,17 @@
+/* Mise en page propre à l'app (pas de nouvelle valeur : tokens uniquement). */
+.app-nav { max-width: 100%; min-width: 0; }
+.sr-only:focus { position: fixed; left: var(--sp-4); top: var(--sp-4); width: auto; height: auto; clip: auto; padding: var(--sp-2) var(--sp-4); background: var(--c-ink); color: #fff; z-index: 100; border-radius: var(--r-md); }
+@media (max-width: 760px) {
+  .ui-header__row { gap: var(--sp-2); }
+  .app-nav { flex: 1 1 100%; }
+  .app-nav .ui-tabs { width: 100%; }
+  .app-nav .ui-tab { padding: 0 var(--sp-3); flex: 1 1 0; }
+}
+@media (max-width: 420px) {
+  .app-nav .ui-tab svg { display: none; }
+  .app-nav .ui-tab { font-size: var(--fs-xs); padding: 0 var(--sp-2); }
+}
+@media (max-width: 640px) {
+  .ui-hero__controls { flex-direction: column-reverse; align-items: stretch; }
+  .ui-hero__controls .ui-tabs { width: 100%; }
+}
