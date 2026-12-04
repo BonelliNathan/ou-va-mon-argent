@@ -39,7 +39,14 @@ try {
       for (const l of document.querySelectorAll('link[rel="modulepreload"][as="script"]')) l.remove();
       // Éléments à shadow DOM (compteurs NumberFlow) : on garde leur valeur en texte.
       for (const el of document.querySelectorAll('*')) {
-        if (el.shadowRoot) { const s = document.createElement('span'); s.textContent = el.getAttribute('aria-label') || el.shadowRoot.textContent.trim(); el.replaceWith(s); }
+        if (el.shadowRoot) {
+          // Valeur affichée (data-valeur, voir Num) ; jamais le texte brut du shadow DOM, qui contient sa feuille de style.
+          const s = document.createElement('span');
+          s.className = el.getAttribute('class') || '';
+          const texte = [...el.shadowRoot.childNodes].filter((n) => n.nodeName !== 'STYLE').map((n) => n.textContent).join('').trim();
+          s.textContent = el.getAttribute('data-valeur') || el.getAttribute('aria-label') || texte;
+          el.replaceWith(s);
+        }
       }
       // Version Markdown du contenu principal.
       const txt = (n) => n.textContent.replace(/\s+/g, ' ').trim();

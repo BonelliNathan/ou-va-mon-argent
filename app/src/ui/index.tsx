@@ -85,7 +85,8 @@ export function Metric({ label, value, unit, decimals = 0, hint, delay = 0, disp
 }
 /** Montant qui roule chiffre par chiffre quand il change (NumberFlow, coupé sous prefers-reduced-motion). */
 export function Num({ value, decimals = 0 }: { value: number; decimals?: number }) {
-  return <NumberFlow value={value} locales="fr-FR" format={{ minimumFractionDigits: decimals, maximumFractionDigits: decimals, useGrouping: 'always' }} className="tnum" />;
+  // data-valeur : texte lu par le pré-rendu (le contenu de NumberFlow est dans un shadow DOM, avec sa feuille de style).
+  return <NumberFlow value={value} locales="fr-FR" format={{ minimumFractionDigits: decimals, maximumFractionDigits: decimals, useGrouping: 'always' }} className="tnum" data-valeur={frNum(value, decimals)} />;
 }
 
 /** Total du ticket : libellé au-dessus, gros montant en Archivo Narrow, précision dessous. Les autres lignes deviennent des « dont ». */
