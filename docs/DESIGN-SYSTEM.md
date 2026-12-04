@@ -34,7 +34,7 @@ Skill de référence côté bot : **`design-anti-ai-slop`**. Recherche et source
 - [ ] Pas de dégradé violet/indigo, pas de halo ou blob flou, pas de verre dépoli, pas de texte en dégradé.
 - [ ] Ne pas retomber dans la **2ᵉ vague** : crème + serif contrasté + terracotta, mot du titre en italique serif.
 - [ ] Pas de pastille (pill) ni de sur-titre en CAPITALES ESPACÉES au-dessus d'un titre ; métadonnées en casse normale, séparées par des virgules (pas de « · »).
-- [ ] Pas de rangée de cartes KPI égales : utiliser le **ticket** (liste de lignes) ; pas de bande colorée de 3–4 px sur le bord d'une carte.
+- [ ] Pas de rangée de cartes KPI égales dans le hero : utiliser le **ticket** (liste de lignes). Exception admise : les **cartes de données groupées** (fourchettes de prix par année), filet noir en haut, sans ombre. Pas de bande colorée de 3–4 px sur le bord latéral d'une carte.
 - [ ] Angles francs ; pas d'onglets ni de navigation en pilule ; pas d'ombre douce sous chaque bloc.
 - [ ] Icônes : seulement si elles aident (pas de Lucide décoratif dans les onglets) ; aucun emoji.
 - [ ] Mouvement : une animation signature liée au sujet, pas de fondu + glissement sur chaque section.
@@ -107,10 +107,20 @@ Ordre d'import (dans `main.tsx`) : `tokens` → `base` → `components` → `app
 | **Callout** | `<Callout tone>` | `info` ou `warn`, icône lucide + texte. Pour les avertissements méthodologiques. |
 | **RowCards** | `<RowCards items label tall pageSize>` / `.ui-rowcards` | Sous 640 px, remplace un tableau large (Marchés, Prix, **tableau pays du Détaillé Aide**) : une carte par ligne, titre + chiffre clé à droite, champs en 2 colonnes. Le tableau (`.ui-table-wrap.ui-hide-mobile`) reste sur desktop. **Pas de défilement imbriqué** : 20 cartes puis bouton « Afficher plus (N restantes) » (lots de 40). |
 | **EmptyState** | `<EmptyState title action>` / `.ui-empty` | Filtre à 0 résultat : icône, titre (« Aucun pays ne correspond »), conseil, bouton « Effacer les filtres ». Masquer le tableau / les cartes vides à côté. `role="status"`. |
-| **Plages par année** | `.ui-ranges` | Prix : une ligne par année — année, fourchette en Courier Prime, méta (nb de lignes, acheteurs). Lignes séparées par un filet pointillé (plus de boîtes). |
+| **Plages par année** | `.ui-ranges` > `.ui-range` | Prix : **une carte de données par année** : année, fourchette en gros chiffres Archivo Narrow (« de 24,50 à 32,50 € HT »), méta (nb de lignes, acheteurs). Carte : bord 1 px, **filet noir de 3 px en haut**, angles droits, sans ombre (même règle que `Card`). Cartes de données groupées autorisées (déc. 2026, demande de Nathan : lisibles et organisées). |
 | **Barres clavier** | `FocusableBarShape` (prop `shape` de `<Bar>`) | Chaque barre focusable au Tab, Entrée/Espace = clic, `aria-label` descriptif, anneau bleu `:focus-visible`. Le conteneur du graphe est `role="group"` (pas `img`). |
 | **Sheet** | `<Sheet open onClose label>` | Panneau bas d'écran (mobile) : explication d'une barre touchée sans quitter le graphe des yeux. |
 | **Sommaire** | `.ui-toc-bar` + `.ui-toc` | Mode Détaillé : collant sous l'en-tête, fondu à droite, section visible surlignée. |
+| **Montant principal** | `<MetricPrimary label value unit decimals hint>` / `.ui-metric--primary` | Première ligne du ticket : libellé au-dessus, **gros montant** en Archivo Narrow (animé par NumberFlow), unité en petit, précision dessous, filet double en dessous. Les lignes suivantes deviennent des « dont ». Un seul par ticket. |
+| **Annotation** | `<Annote>` | Soulignement tracé à la main (Rough Notation) en rouge tampon sur le chiffre clé de la phrase « en clair ». **Une seule par page.** Statique sous `prefers-reduced-motion` ; redessinée au changement de thème. |
+| **Sources du hero** | `.ui-hero__src` | Ligne discrète sous la phrase « en clair » : « Sources : …, Fiabilité : … », puis « Copier le lien de cette vue » (bouton lien, confirmation en `aria-live`). |
+| **Formulaire du simulateur** | `<SimForm>` / `.ui-sim` | Dans le hero « Mon argent », sous le titre : sélecteur « Je connais mon impôt / J’indique mon salaire », champs `.ui-input` / `.ui-select` (impôt en gros, `.ui-input--big`), cases `.ui-check`, note de confidentialité (« Calcul fait dans ton navigateur : rien n’est envoyé »). Mobile d'abord : une colonne, champs ≥ 44 px. |
+| **Barres par mission** | `.ui-parts` | Liste ordonnée des missions : nom, barre horizontale (la première en rouge tampon, les autres en bleu), montant, part en %. Sous 640 px, nom et montant sur la première ligne, barre et % sur la seconde. |
+
+**Vue dans l'adresse** : `#sujet` ou `#sujet/detaille` (ex. `#aide/detaille`), écrite avec `history.replaceState`. Sans sujet connu, l'accueil est « Aide à l'étranger » (les trois onglets de sujet : Aide, Marchés, Prix).
+Le simulateur « Mon argent » n'est **pas** un onglet et pas la page d'accueil (demande de Nathan, déc. 2026) : un bouton
+plein « Où va mon argent&nbsp;? » (`.app-sim-link`, même style que le bouton principal, souligné en rouge tampon quand on y
+est) est placé juste après les onglets de sujet, dans l'en-tête ; sur mobile, il passe à droite de la ligne des sujets.
 
 ## 4. Règles responsive
 

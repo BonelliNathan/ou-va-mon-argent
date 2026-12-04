@@ -107,15 +107,15 @@ export default function App() {
           <nav aria-label="Sujets" className="app-nav">
             <Tabs items={SUJETS} value={sujet} onChange={setSujet} label="Sujet" dataAttr="data-sujet" />
           </nav>
-            <a
+          <a
             className="ui-btn ui-btn--primary app-sim-link"
             href="#argent"
             onClick={(e) => { e.preventDefault(); goArgent(); }}
             aria-current={sujet === 'argent' ? 'page' : undefined}
             data-lien-simulateur
-            >
-              Où va mon argent&nbsp;?
-            </a>
+          >
+            Où va mon argent&nbsp;?
+          </a>
           <div className="app-controls">
             <div className="app-mode">
               <Tabs items={MODES} value={mode} onChange={setMode} label="Mode d’affichage" role="group" variant="brand" dataAttr="data-mode-btn" />
