@@ -4,7 +4,7 @@ import type { Acheteur, Marches, Mode } from '../lib/types';
 import { casseTitre, frNum } from '../lib/format';
 import { useNarrow } from '../hooks/useNarrow';
 import { Search } from 'lucide-react';
-import { Badge, Button, Callout, Card, ChartFrame, Field, Switch, fiabTone } from '../ui';
+import { Badge, Button, Callout, Card, ChartFrame, EmptyState, Field, Switch, fiabTone } from '../ui';
 import { useChartTheme } from '../ui/theme';
 import { axisProps, EndLabel, FocusableBarShape, WrapTick, type FocusShapeProps } from '../ui/charts';
 import { RowCards } from '../ui/RowCards';
@@ -144,6 +144,8 @@ function Detailed({ data }: { data: Marches }) {
           </Field>
           <span className="ui-count" aria-live="polite">{rows.length} lignes (max 300)</span>
         </div>
+        {rows.length > 0 && (
+        <>
         <RowCards
           label="Acheteurs : offre unique (vue cartes)"
           tall
@@ -179,6 +181,13 @@ function Detailed({ data }: { data: Marches }) {
             </tbody>
           </table>
         </div>
+        </>
+        )}
+        {rows.length === 0 && (
+          <EmptyState title="Aucun acheteur ne correspond à ces filtres" action={<Button variant="secondary" onClick={() => { setQ(''); setMin(50); }}>Effacer les filtres</Button>}>
+            Modifiez le nom ou le SIRET, ou baissez la taille minimale.
+          </EmptyState>
+        )}
         <p className="ui-note">Montant déclaré : somme des montants publiés, souvent des plafonds d’accords-cadres.</p>
       </Card>
       <Card title="Par procédure">

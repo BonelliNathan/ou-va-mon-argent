@@ -1,7 +1,7 @@
 // Composants du design system « Où va mon argent ». Voir docs/DESIGN-SYSTEM.md.
 import { AnimatePresence, animate, motion, useInView, useMotionValue, useReducedMotion, useTransform } from 'motion/react';
 import { useEffect, useId, useRef, type ReactNode } from 'react';
-import { AlertTriangle, Info, X } from 'lucide-react';
+import { AlertTriangle, Info, SearchX, X } from 'lucide-react';
 import { frNum } from '../lib/format';
 
 const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(' ');
@@ -196,5 +196,17 @@ export function Sheet({ open, onClose, children, label }: { open: boolean; onClo
         </motion.div>
       )}
     </AnimatePresence>
+  );
+}
+
+/* ---------- État vide ---------- */
+export function EmptyState({ title, children, action }: { title: string; children?: ReactNode; action?: ReactNode }) {
+  return (
+    <div className="ui-empty" role="status">
+      <SearchX aria-hidden />
+      <strong>{title}</strong>
+      {children && <p>{children}</p>}
+      {action}
+    </div>
   );
 }
