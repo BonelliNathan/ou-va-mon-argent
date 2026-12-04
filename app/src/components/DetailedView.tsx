@@ -3,6 +3,7 @@ import type { AideApp } from '../lib/types';
 import { frNum } from '../lib/format';
 import { Search } from 'lucide-react';
 import { Button, Card, EmptyState, Field } from '../ui';
+import { RowCards } from '../ui/RowCards';
 
 const TOC: [string, string][] = [
   ['pays', 'Pays'], ['agregats', 'Agrégats'], ['maghreb', 'Maghreb'], ['ukraine', 'Ukraine'], ['israel-palestine', 'Israël / Palestine'],
@@ -81,7 +82,7 @@ export function DetailedView({ data }: Props) {
           </Field>
           <span className="ui-count" aria-live="polite">{rows.length} lignes</span>
         </div>
-        {rows.length > 0 && (<div className="ui-table-wrap ui-table-wrap--tall" tabIndex={0}>
+        {rows.length > 0 && (<><div className="ui-table-wrap ui-table-wrap--tall ui-hide-mobile" tabIndex={0}>
           <table className="ui-table ui-table--keyed">
             <thead>
               <tr>
@@ -108,7 +109,23 @@ export function DetailedView({ data }: Props) {
               ))}
             </tbody>
           </table>
-        </div>)}
+        </div>
+        <RowCards
+          label="Pays : aide 2024 (vue cartes)"
+          tall
+          items={rows.map((p) => ({
+            key: p.code,
+            title: p.nom,
+            sub: <>{p.code}{p.region ? ` · ${p.region}` : ''}</>,
+            highlight: { label: 'net 2024', value: frNum(p.net_2024, 2) },
+            fields: [
+              { label: 'Dons', value: frNum(p.dons_2024, 2) },
+              { label: 'Multi. imputé', value: frNum(p.multi_2024, 2) },
+              { label: 'Humanitaire', value: frNum(p.huma_2024, 2) },
+            ],
+          }))}
+        />
+        </>)}
         {rows.length === 0 && (
           <EmptyState title="Aucun pays ne correspond" action={<Button variant="secondary" onClick={() => { setQ(''); setRegion('toutes'); }}>Effacer les filtres</Button>}>
             Essayez un autre nom ou code, ou revenez à « Toutes les régions ».
