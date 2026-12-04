@@ -41,7 +41,7 @@ function sommaire(html: string): string {
   });
   if (items.length < 4) return html;
   out += '<p class="ui-toplink"><a href="#haut">Retour en haut</a></p>';
-  const nav = `<nav class="ui-toc" aria-labelledby="sommaire-titre"><p class="ui-toc__titre" id="sommaire-titre">Sommaire</p><ol>${items.map((i) => `<li><a href="#${i.id}">${i.t.replace(/<[^>]+>/g, '')}</a></li>`).join('')}</ol></nav>`;
+  const nav = `<nav class="ui-sommaire" aria-labelledby="sommaire-titre"><p class="ui-sommaire__titre" id="sommaire-titre">Sommaire</p><ol>${items.map((i) => `<li><a href="#${i.id}">${i.t.replace(/<[^>]+>/g, '').replace(/ ([?!:;»])/g, '\u00a0$1')}</a></li>`).join('')}</ol></nav>`;
   // Après le titre et le paragraphe d'introduction.
   return out.replace(/(<\/h1>\s*(?:<p>[\s\S]*?<\/p>\s*)?)/, `$1${nav}`);
 }

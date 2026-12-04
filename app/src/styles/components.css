@@ -442,10 +442,11 @@ main { padding-bottom: var(--sp-16); }
 
 /* Pages de texte : sommaire, retour en haut, mots insécables dans les titres */
 .ui-nowrap { white-space: nowrap; }
-.ui-toc { margin: var(--sp-5) 0; padding: var(--sp-4) var(--sp-5); border: 1px solid var(--c-line-strong); background: var(--c-surface); }
-.ui-toc__titre { margin: 0 0 var(--sp-2); font-weight: var(--fw-semibold); }
-.ui-toc ol { margin: 0; padding-left: 1.4rem; display: grid; gap: var(--sp-1); }
-.ui-toc a { display: inline-block; padding: 2px 0; }
+.ui-sommaire { margin: var(--sp-5) 0; padding: var(--sp-4) var(--sp-5); border: 1px solid var(--c-line-strong); background: var(--c-surface); }
+.ui-prose .ui-sommaire__titre { margin: 0 0 var(--sp-2); font-weight: var(--fw-semibold); }
+.ui-prose .ui-sommaire ol { margin: 0; padding-left: 1.4rem; }
+.ui-prose .ui-sommaire li { margin-bottom: var(--sp-1); }
+.ui-sommaire a { display: inline; padding: 3px 0; line-height: 1.8; }
 .ui-toplink { margin-top: var(--sp-4); font-size: var(--fs-sm); }
 .ui-prose h2[tabindex='-1']:focus, .ui-prose h1[tabindex='-1']:focus { outline: none; }
 .ui-prose h2 { scroll-margin-top: 7rem; }
