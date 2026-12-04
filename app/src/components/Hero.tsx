@@ -216,11 +216,11 @@ function HeroMetrics({ sujet, aide, marches, prix, sim, argent, onGoArgent }: Pr
     const conv = tot != null && sim ? usdVersEurParHabitant(sim, tot, aide.annee_focus) : null;
     return (
       <Metrics title={`Ticket : aide ${aide.annee_focus}`} sub="Aide versée par la France, en millions de dollars">
-        <MetricPrimary label="Total versé, tous receveurs" value={tot} unit="M $" hint={conv ? `soit ${frNum(conv.mEur, 0)} M€ et ${frNum(conv.parHab, 0)} € par habitant (taux BCE ${aide.annee_focus} : ${frNum(conv.taux, 4)} $ pour 1 €)` : undefined} />
+        <MetricPrimary label="Total versé, tous receveurs" value={tot} unit="M $" hint={conv ? `soit ${frNum(conv.mEur / 1000, 1)} milliards d’euros, environ ${frNum(conv.parHab, 0)} € par habitant (1 € = ${frNum(conv.taux, 4)} $ en ${aide.annee_focus}, taux BCE)` : undefined} />
         <Metric label="dont organisations multilatérales" value={multi} unit="M $" hint="Banque mondiale, ONU, UE…" />
         <Metric label="dont Afrique" value={afr} unit="M $" hint="Total Afrique calculé par l’OCDE" />
         <Metric label="dont Ukraine" value={ukr} unit="M $" hint="Hors aide militaire" />
-        {sim && <TaPart label="Ta part (mission « Aide au développement » de l’État)" montant={impot ? partDe(sim, MISSION_APD, impot) : null} onGo={onGoArgent} hint={impot ? 'Le total de l’OCDE compte aussi des prêts et la part française du budget de l’UE : il dépasse cette mission.' : undefined} />}
+        {sim && <TaPart label="Ta part" montant={impot ? partDe(sim, MISSION_APD, impot) : null} onGo={onGoArgent} hint={`Via la mission « Aide au développement » du budget de l’État.${impot ? ' ' + 'Le total de l’OCDE compte aussi des prêts et la part française du budget de l’UE : il dépasse cette mission.' : ''}`} />}
       </Metrics>
     );
   }
@@ -246,7 +246,7 @@ function HeroMetrics({ sujet, aide, marches, prix, sim, argent, onGoArgent }: Pr
         )}
         <Metric label="Lignes de prix relevées" value={prix.lignes.length} hint="Chaque ligne cite sa pièce source" />
         <Metric label="Acheteurs" value={acheteurs} hint="Échantillon non représentatif" />
-        {sim && <TaPart label={`Ta part (mission ${MISSION_ECOLE})`} montant={impot ? partDe(sim, MISSION_ECOLE, impot) : null} onGo={onGoArgent} hint="Les chaises relevées sont achetées par des communes (Vélizy, Saint-Carreuc) sur leur budget, pas par cette mission de l’État." />}
+        {sim && <TaPart label="Ta part" montant={impot ? partDe(sim, MISSION_ECOLE, impot) : null} onGo={onGoArgent} hint={`Via la mission « ${MISSION_ECOLE} » de l’État. Les chaises relevées sont achetées par des communes (Vélizy, Saint-Carreuc) sur leur budget, pas par cette mission de l’État.`} />}
       </Metrics>
     );
   }
