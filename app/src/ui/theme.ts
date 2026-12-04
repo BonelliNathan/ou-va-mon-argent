@@ -1,5 +1,5 @@
 // Lecture des tokens CSS pour Recharts (SVG) : la source de vérité reste styles/tokens.css.
-import { useMemo } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useReducedMotion } from 'motion/react';
 
 const read = (name: string, fallback: string) => {
@@ -23,6 +23,13 @@ export type ChartTheme = {
 
 export function useChartTheme(narrow = false): ChartTheme {
   const reduce = useReducedMotion();
+  // Relit les tokens quand le thème (attribut data-theme) change.
+  const [themeTick, setThemeTick] = useState(0);
+  useEffect(() => {
+    const mo = new MutationObserver(() => setThemeTick((t) => t + 1));
+    mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+    return () => mo.disconnect();
+  }, []);
   return useMemo(() => {
     const series = [1, 2, 3, 4, 5, 6, 7, 8].map((i) => read(`--chart-${i}`, '#2b3fd6'));
     const dur = parseInt(read('--dur-4', '900ms'), 10);
@@ -38,5 +45,5 @@ export function useChartTheme(narrow = false): ChartTheme {
       animate: !reduce && dur > 0,
       duration: Number.isFinite(dur) && dur > 0 ? dur : 0,
     };
-  }, [reduce, narrow]);
+  }, [reduce, narrow, themeTick]);
 }

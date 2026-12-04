@@ -24,3 +24,31 @@
   .ui-brand { font-size: var(--fs-md); }
   .ui-brand__mark { width: 26px; height: 26px; }
 }
+
+.app-controls { display: flex; align-items: center; gap: var(--sp-2); flex: none; }
+@media (max-width: 760px) { .app-controls { order: 2; } }
+
+/* Bascule clair / sombre : bouton rond discret, à droite de la bascule Simple/Détaillé. */
+.ui-theme-toggle { flex: none; width: 40px; height: 40px; display: grid; place-items: center; border: 1px solid var(--c-line); border-radius: var(--r-pill); background: var(--c-surface); color: var(--c-ink-2); cursor: pointer; transition: color var(--dur-1), border-color var(--dur-1), background-color var(--dur-1); }
+.ui-theme-toggle:hover { color: var(--c-brand-ink); border-color: var(--c-brand); }
+.ui-theme-toggle svg { width: 18px; height: 18px; }
+@media (max-width: 760px) {
+  .ui-theme-toggle { order: 2; width: 36px; height: 36px; }
+}
+
+/* Boucle 7 : en-tête mobile en grille — marque + Simple/Détaillé + bascule thème sur une seule ligne, sujets dessous. */
+@media (max-width: 760px) {
+  .ui-header__row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
+  .ui-brand { grid-column: 1; grid-row: 1; }
+  .app-controls { grid-column: 2; grid-row: 1; }
+  .app-nav { grid-column: 1 / -1; grid-row: 2; }
+}
+@media (max-width: 420px) {
+  .app-mode .ui-tab { padding: 0 var(--sp-2); }
+  .ui-theme-toggle { width: 34px; height: 34px; }
+  .app-controls { gap: var(--sp-1); }
+}
+@media (max-width: 420px) {
+  .ui-brand { font-size: var(--fs-sm); gap: var(--sp-1); }
+  .app-mode .ui-tab { font-size: var(--fs-xs); }
+}

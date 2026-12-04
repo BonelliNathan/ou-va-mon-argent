@@ -12,6 +12,8 @@ import { useMarches } from './hooks/useMarches';
 import { usePrixUnitaires } from './hooks/usePrixUnitaires';
 import { EASE_OUT, Tabs } from './ui';
 import type { Mode, Sujet } from './lib/types';
+import { useThemeMode } from './ui/theme-mode';
+import { ThemeToggle } from './ui/ThemeToggle';
 
 const SUJETS: { value: Sujet; label: string; icon: React.ReactNode }[] = [
   { value: 'aide', label: 'Aide à l’étranger', icon: <Globe2 aria-hidden /> },
@@ -61,6 +63,7 @@ export default function App() {
   const scrolled = useScrollState();
   const headerRef = useRef<HTMLElement>(null);
   useHeaderHeight(headerRef);
+  const { mode: themeMode, toggle: toggleTheme } = useThemeMode();
   const reduce = useReducedMotion();
 
   const swap = reduce
@@ -79,8 +82,11 @@ export default function App() {
           <nav aria-label="Sujets" className="app-nav">
             <Tabs items={SUJETS} value={sujet} onChange={setSujet} label="Sujet" dataAttr="data-sujet" />
           </nav>
-          <div className="app-mode">
-            <Tabs items={MODES} value={mode} onChange={setMode} label="Mode d’affichage" role="group" variant="brand" dataAttr="data-mode-btn" />
+          <div className="app-controls">
+            <div className="app-mode">
+              <Tabs items={MODES} value={mode} onChange={setMode} label="Mode d’affichage" role="group" variant="brand" dataAttr="data-mode-btn" />
+            </div>
+            <ThemeToggle mode={themeMode} onToggle={toggleTheme} />
           </div>
         </div>
       </header>
