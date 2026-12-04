@@ -1,0 +1,122 @@
+// Table des pages : chemin, vue, titre, description, indexation. Fichier sans import (lu aussi par scripts/prerender.mjs).
+export type Page = 'aide' | 'marches' | 'prix' | 'argent' | 'methode' | 'questions' | 'donnees' | 'accessibilite' | 'facile' | 'introuvable';
+export type RouteDef = {
+  path: string;
+  page: Page;
+  mode: 'simple' | 'detaille';
+  title: string;
+  description: string;
+  /** Chemin canonique si différent du chemin (variante non indexée). */
+  canonical?: string;
+  /** Fichiers JSON nécessaires au premier rendu. */
+  data: string[];
+};
+
+const SITE = 'Où va mon argent';
+
+export const ROUTES: RouteDef[] = [
+  { path: '/', page: 'aide', mode: 'simple', data: ['aide-app.json', 'simulateur.json'],
+    title: `Aide publique au développement de la France : où va l’argent ? · ${SITE}`,
+    description: 'Combien la France verse d’aide publique au développement, à quels pays et par quels canaux, d’après l’OCDE (2024). Chiffres sourcés, en clair.' },
+  { path: '/aide/', page: 'aide', mode: 'simple', canonical: '/', data: ['aide-app.json', 'simulateur.json'],
+    title: `Aide publique au développement de la France : où va l’argent ? · ${SITE}`,
+    description: 'Combien la France verse d’aide publique au développement, à quels pays et par quels canaux, d’après l’OCDE (2024). Chiffres sourcés, en clair.' },
+  { path: '/aide/detaille/', page: 'aide', mode: 'detaille', data: ['aide-app.json', 'simulateur.json'],
+    title: `Aide au développement de la France par pays, Ukraine, Maghreb, UE : les tableaux · ${SITE}`,
+    description: 'Tableaux détaillés de l’aide publique au développement de la France en 2024 : par pays, régions OCDE, Maghreb, Ukraine, Israël et Palestine, Union européenne, organisations multilatérales.' },
+  { path: '/marches/', page: 'marches', mode: 'simple', data: ['offre-unique.json'],
+    title: `Marchés publics : quels acheteurs reçoivent une seule offre ? · ${SITE}`,
+    description: 'Part des marchés publics français attribués avec une seule offre, par acheteur, d’après les données essentielles de la commande publique (DECP 2025).' },
+  { path: '/marches/detaille/', page: 'marches', mode: 'detaille', data: ['offre-unique.json'],
+    title: `Offre unique dans les marchés publics : tableau par acheteur et par procédure · ${SITE}`,
+    description: 'Tableau complet des acheteurs publics et de leur taux d’offre unique (DECP 2025), par procédure et par système de publication, avec les limites des données.' },
+  { path: '/prix/', page: 'prix', mode: 'simple', data: ['prix-unitaires.json'],
+    title: `Combien coûte une chaise d’école ? Prix unitaires des marchés publics · ${SITE}`,
+    description: 'Prix unitaires de mobilier scolaire relevés dans des pièces de marchés publics, avec la source de chaque ligne et les limites de comparaison.' },
+  { path: '/prix/detaille/', page: 'prix', mode: 'detaille', canonical: '/prix/', data: ['prix-unitaires.json'],
+    title: `Prix unitaires des marchés publics : méthode et limites · ${SITE}`,
+    description: 'Prix unitaires relevés dans des pièces de marchés publics : tableau complet, méthode et limites de comparaison.' },
+  { path: '/mon-argent/', page: 'argent', mode: 'simple', data: ['simulateur.json'],
+    title: `Où va mon argent ? Simulateur : ton impôt réparti selon le budget de l’État 2026 · ${SITE}`,
+    description: 'Saisis ton impôt sur le revenu ou ton salaire brut : vois comment il se répartit entre les 31 missions du budget de l’État 2026. Calcul dans ton navigateur, rien n’est envoyé.' },
+  { path: '/mon-argent/detaille/', page: 'argent', mode: 'detaille', canonical: '/mon-argent/', data: ['simulateur.json'],
+    title: `Où va mon argent ? Répartition détaillée par mission · ${SITE}`,
+    description: 'Répartition détaillée de ton impôt entre les missions du budget général de l’État 2026 (LFI 2026, état B).' },
+  { path: '/methode/', page: 'methode', mode: 'simple', data: [],
+    title: `Méthode : d’où viennent les chiffres et comment ils sont calculés · ${SITE}`,
+    description: 'Sources, calculs et limites de chaque rubrique : aide au développement (OCDE), marchés publics (DECP), prix unitaires, simulateur d’impôt (barème 2026, LFI 2026).' },
+  { path: '/questions-frequentes/', page: 'questions', mode: 'simple', data: [],
+    title: `Questions fréquentes sur l’argent public · ${SITE}`,
+    description: 'Où va mon impôt sur le revenu ? Combien la France donne-t-elle à l’étranger ? Qu’est-ce qu’un marché à offre unique ? Réponses courtes et sourcées.' },
+  { path: '/donnees/', page: 'donnees', mode: 'simple', data: [],
+    title: `Données ouvertes à télécharger (JSON, CSV) · ${SITE}`,
+    description: 'Téléchargez les données du site : aide au développement, marchés à offre unique, prix unitaires, budget de l’État 2026. Source, date et licence de chaque fichier.' },
+  { path: '/accessibilite/', page: 'accessibilite', mode: 'simple', data: [],
+    title: `Déclaration d’accessibilité · ${SITE}`,
+    description: 'État d’accessibilité du site Où va mon argent au regard du RGAA 4.1 : non audité officiellement, partiellement conforme d’après nos tests.' },
+  { path: '/lecture-facile/', page: 'facile', mode: 'simple', data: ['simulateur.json'],
+    title: `Où va l’argent public ? En facile à lire · ${SITE}`,
+    description: 'Le site Où va mon argent expliqué en facile à lire et à comprendre (FALC) : des phrases courtes et des mots simples.' },
+];
+
+export const NOT_FOUND: RouteDef = {
+  path: '/404.html', page: 'introuvable', mode: 'simple', data: [],
+  title: `Page introuvable · ${SITE}`, description: 'Cette page n’existe pas.',
+};
+
+/** Chemin de la vue d'un sujet dans un mode donné. */
+export function pathOf(page: Page, mode: 'simple' | 'detaille' = 'simple'): string {
+  const slug: Partial<Record<Page, string>> = { aide: 'aide', marches: 'marches', prix: 'prix', argent: 'mon-argent' };
+  if (page === 'aide' && mode === 'simple') return '/';
+  const s = slug[page];
+  if (s) return mode === 'detaille' ? `/${s}/detaille/` : `/${s}/`;
+  return ROUTES.find((r) => r.page === page)?.path ?? '/';
+}
+
+/** « /aide » ou « /aide/ » ou « /aide/index.html » → route ; sinon page introuvable. */
+export function findRoute(path: string): RouteDef {
+  let p = path.replace(/index\.html$/, '');
+  if (!p.endsWith('/')) p += '/';
+  return ROUTES.find((r) => r.path === p) ?? NOT_FOUND;
+}
+
+/** Anciennes adresses « #aide/detaille », « #argent »… → nouveau chemin (les ancres de section ne sont pas touchées). */
+export function legacyHash(hash: string): string | null {
+  const m = hash.match(/^#(aide|marches|prix|argent)(\/detaille)?$/);
+  if (!m) return null;
+  return pathOf(m[1] === 'argent' ? 'argent' : (m[1] as Page), m[2] ? 'detaille' : 'simple');
+}
+
+export const indexable = (r: RouteDef) => !r.canonical && r.page !== 'introuvable';
+
+const LICENCE_ETALAB = 'https://www.etalab.gouv.fr/licence-ouverte-open-licence/';
+const AUTEUR = { '@type': 'Person', name: 'Nathan Bonelli', url: 'https://github.com/BonelliNathan' };
+
+/** Données structurées schema.org de la page (WebSite partout, Dataset par sujet, WebApplication pour le simulateur). */
+export function jsonLd(r: RouteDef, siteUrl: string): object[] {
+  const url = siteUrl + (r.canonical ?? r.path);
+  const out: object[] = [{ '@context': 'https://schema.org', '@type': 'WebSite', name: SITE, url: siteUrl + '/', inLanguage: 'fr-FR', description: 'Suivre l’argent public français, chiffre par chiffre, source par source.' }];
+  const ds = (name: string, description: string, file: string, isBasedOn: string, temporalCoverage: string, license: string) => ({
+    '@context': 'https://schema.org', '@type': 'Dataset', name, description, url, creator: AUTEUR, license, isBasedOn, temporalCoverage, inLanguage: 'fr-FR',
+    isAccessibleForFree: true,
+    distribution: [{ '@type': 'DataDownload', encodingFormat: 'application/json', contentUrl: `${siteUrl}/${file}` }],
+  });
+  if (r.page === 'aide') out.push(ds('Aide publique au développement de la France par pays et par canal (OCDE, 2024)',
+    'Versements nets d’aide publique au développement de la France en 2024, en millions de dollars US courants, par pays receveur, par région OCDE et par canal (bilatéral, multilatéral), avec les packs Maghreb, Ukraine, Israël et territoires palestiniens, Union européenne et Facilité européenne pour la paix. Extraction de l’API SDMX de l’OCDE (tables DAC2A, DAC3A, DAC1), conversion en euros par habitant avec les taux BCE et la population INSEE.',
+    'aide-app.json', 'https://sdmx.oecd.org/public/rest/data/OECD.DCD.FSD,DSD_DAC2@DF_DAC2A,1.7/FRA..206.USD.V', '2015/2024', 'https://www.oecd.org/en/about/terms-conditions.html'));
+  if (r.page === 'marches') out.push(ds('Marchés publics français attribués avec une seule offre, par acheteur (DECP 2025)',
+    'Taux de marchés publics attribués avec une seule offre en 2025, par acheteur (au moins 50 marchés à nombre d’offres connu), par procédure et par système de publication, calculé à partir des données essentielles de la commande publique (DECP). Un taux élevé n’est pas une preuve d’irrégularité.',
+    'offre-unique.json', 'https://data.economie.gouv.fr/explore/dataset/decp-2022-marches-valides/', '2025', LICENCE_ETALAB));
+  if (r.page === 'prix') out.push(ds('Prix unitaires de mobilier scolaire relevés dans des marchés publics',
+    'Prix unitaires hors taxes de chaises, tables et bureaux scolaires recopiés depuis des pièces de marchés publics publiées par les acheteurs (bordereaux de prix, devis), avec la source et les limites de chaque ligne. Très petit échantillon, non statistique.',
+    'prix-unitaires.json', 'https://data.economie.gouv.fr/explore/dataset/decp-2022-marches-valides/', '2019/2025', LICENCE_ETALAB));
+  if (r.page === 'argent') {
+    out.push({ '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Où va mon argent ? Simulateur', url, applicationCategory: 'FinanceApplication', operatingSystem: 'Tout navigateur web', inLanguage: 'fr-FR', isAccessibleForFree: true,
+      offers: { '@type': 'Offer', price: 0, priceCurrency: 'EUR' }, creator: AUTEUR,
+      description: 'Estime ton impôt sur le revenu 2026 à partir de ton salaire brut et de ta situation, ou saisis-le, puis vois sa répartition entre les missions du budget général de l’État 2026. Calcul dans le navigateur.' });
+    out.push(ds('Budget général de l’État 2026 : crédits de paiement par mission (LFI 2026, état B)',
+      'Crédits de paiement votés pour 2026 par mission du budget général de l’État (loi n° 2026-103 du 19 février 2026 de finances pour 2026, état B), utilisés pour répartir un montant d’impôt au prorata, hors mission Remboursements et dégrèvements.',
+      'simulateur.json', 'https://www.assemblee-nationale.fr/dyn/17/textes/l17t0227_texte-adopte-seance', '2026', LICENCE_ETALAB));
+  }
+  return out;
+}

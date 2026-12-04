@@ -137,33 +137,58 @@ export function Metrics({ children, title = 'Ticket', sub }: { children: ReactNo
 }
 
 /* ---------- Chart wrapper ---------- */
-export function ChartFrame({ height, children, label, legend }: { height: number; children: ReactNode; label: string; legend?: ReactNode }) {
+export type ChartTable = { caption: string; head: string[]; rows: (string | number)[][] };
+/**
+ * Graphique + équivalent textuel (RGAA 1.6) : le graphique est résumé par son nom, et ses données sont
+ * disponibles dans un tableau (« Voir les données en tableau »), présent dans le HTML pré-rendu.
+ */
+export function ChartFrame({ height, children, label, legend, table }: { height: number; children: ReactNode; label: string; legend?: ReactNode; table?: ChartTable }) {
   return (
     <figure className="ui-chart" style={{ margin: 0 }}>
       <div style={{ width: "100%", height }} role="group" aria-label={label}>
         {children}
       </div>
       {legend && <figcaption className="ui-chart__legend">{legend}</figcaption>}
+      {table && table.rows.length > 0 && (
+        <details className="ui-disclosure ui-chart__data">
+          <summary>Voir les données en tableau ({table.rows.length} ligne{table.rows.length > 1 ? 's' : ''})</summary>
+          <div className="ui-table-wrap" tabIndex={0} role="region" aria-label={table.caption}>
+            <table className="ui-table">
+              <caption>{table.caption}</caption>
+              <thead><tr>{table.head.map((h, i) => <th key={i} scope="col" className={i ? 'num' : 'wide'}>{h}</th>)}</tr></thead>
+              <tbody>{table.rows.map((r, i) => <tr key={i}>{r.map((c, j) => j === 0 ? <th key={j} scope="row">{c}</th> : <td key={j} className="num">{c}</td>)}</tr>)}</tbody>
+            </table>
+          </div>
+        </details>
+      )}
     </figure>
   );
 }
 
 /* ---------- Tabs / segmented ---------- */
 type TabItem<T extends string> = { value: T; label: string; short?: string; icon?: ReactNode };
-export function Tabs<T extends string>({ items, value, onChange, label, variant, role = 'tablist', dataAttr }: { items: TabItem<T>[]; value: T; onChange: (v: T) => void; label: string; variant?: 'brand'; role?: 'tablist' | 'group'; dataAttr?: string }) {
+/**
+ * Sélecteur segmenté. Avec `hrefOf`, chaque élément est un vrai lien (navigation entre pages, `aria-current="page"`) :
+ * à placer dans une `<nav>`. Sans `hrefOf`, ce sont des boutons `aria-pressed` dans un `role="group"`.
+ */
+export function Tabs<T extends string>({ items, value, onChange, label, variant, dataAttr, hrefOf }: { items: TabItem<T>[]; value: T; onChange?: (v: T) => void; label: string; variant?: 'brand'; role?: 'group'; dataAttr?: string; hrefOf?: (v: T) => string }) {
   const id = useId();
   const reduce = useReducedMotion();
   return (
-    <div className={cx('ui-tabs', variant === 'brand' && 'ui-tabs--brand')} role={role} aria-label={label}>
+    <div className={cx('ui-tabs', variant === 'brand' && 'ui-tabs--brand')} role={hrefOf ? undefined : 'group'} aria-label={hrefOf ? undefined : label}>
       {items.map((it) => {
         const on = it.value === value;
-        const a11y = role === 'tablist' ? { role: 'tab', 'aria-selected': on } : { 'aria-pressed': on };
         const extra = dataAttr ? { [dataAttr]: it.value } : {};
-        return (
-          <button key={it.value} type="button" className="ui-tab" onClick={() => onChange(it.value)} {...a11y} {...extra}>
+        const inner = (
+          <>
             {on && <motion.span layoutId={`pill-${id}`} className="ui-tab__pill" transition={reduce ? { duration: 0 } : { type: 'spring', stiffness: 420, damping: 34 }} />}
             <span className="ui-tab__label">{it.icon}{it.short ? <><span className="ui-tab__long">{it.label}</span><span className="ui-tab__short" aria-hidden="true">{it.short}</span></> : it.label}</span>
-          </button>
+          </>
+        );
+        return hrefOf ? (
+          <a key={it.value} className="ui-tab" href={hrefOf(it.value)} aria-current={on ? 'page' : undefined} {...extra}>{inner}</a>
+        ) : (
+          <button key={it.value} type="button" className="ui-tab" onClick={() => onChange?.(it.value)} aria-pressed={on} {...extra}>{inner}</button>
         );
       })}
     </div>
@@ -180,12 +205,17 @@ export function TableWrap({ children, tall, label }: { children: ReactNode; tall
 }
 
 /* ---------- Filtres ---------- */
-export function Field({ label, children, grow }: { label: string; children: ReactNode; grow?: boolean }) {
+export function Field({ label, children, grow, hint, error, id }: { label: string; children: ReactNode; grow?: boolean; hint?: ReactNode; error?: ReactNode; id?: string }) {
+  void id;
   return (
-    <label className={cx('ui-field', grow && 'ui-field--grow')}>
-      <span className="ui-field__label">{label}</span>
-      {children}
-    </label>
+    <div className={cx('ui-field', grow && 'ui-field--grow')}>
+      <label className="ui-field__wrap">
+        <span className="ui-field__label">{label}</span>
+        {children}
+      </label>
+      {hint}
+      {error}
+    </div>
   );
 }
 export function Switch({ checked, onChange, title, children }: { checked: boolean; onChange: (v: boolean) => void; title: string; children?: ReactNode }) {

@@ -1,9 +1,13 @@
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
+import { BASE_PATH, SITE_URL } from './site.config.mjs'
 
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react()],
+  // Chemin de base et adresse publique : voir site.config.mjs (une seule source).
+  base: BASE_PATH,
+  define: { __SITE_URL__: JSON.stringify(SITE_URL) },
   build: {
     rolldownOptions: {
       output: {

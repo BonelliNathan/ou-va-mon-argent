@@ -1,0 +1,22 @@
+# Données à télécharger
+
+> Tous les fichiers utilisés par le site, avec leur source, leur date et leur licence. Ils sont produits par les scripts du [dépôt GitHub](https://github.com/BonelliNathan/ou-va-mon-argent) à partir des sources officielles ; aucun chiffre n’est saisi à la main.
+
+| Fichier | Contenu | Source | Licence |
+|---|---|---|---|
+| [aide-app.json](/aide-app.json) (JSON) | Aide publique au développement de la France 2024 par pays, région, canal ; Maghreb, Ukraine, UE, multilatéral | OCDE, API SDMX (DAC2A, DAC3A, DAC1), extrait le 3 décembre 2026 | Conditions d’utilisation de l’OCDE |
+| [aide-par-pays.csv](/donnees/aide-par-pays.csv) (CSV) | Aide par pays receveur, 2020 à 2024 : net, brut, dons, prêts, remboursements, multilatéral imputé, humanitaire, engagements (millions de dollars US courants) | OCDE DAC2A et DAC3A | Conditions d’utilisation de l’OCDE |
+| [ukraine-estimations.csv](/donnees/ukraine-estimations.csv) (CSV) | Estimations de l’aide à l’Ukraine hors aide au développement, avec leurs sources | Sources citées ligne par ligne | Selon chaque source |
+| [offre-unique.json](/offre-unique.json) (JSON) | Marchés publics 2025 : taux d’offre unique par acheteur, par procédure et par système de publication | DECP « decp-2022-marches-valides », data.economie.gouv.fr | Licence Ouverte Etalab 2.0 |
+| [prix-unitaires.json](/prix-unitaires.json) (JSON) | Prix unitaires de mobilier scolaire relevés dans des pièces de marchés, avec la source de chaque ligne | Pièces publiées par les acheteurs | Documents administratifs publics |
+| [simulateur.json](/simulateur.json) (JSON) | Crédits de paiement 2026 par mission du budget général, population INSEE, taux de change BCE | Loi de finances pour 2026 (état B), INSEE, BCE, extrait le 4 décembre 2026 | Licence Ouverte Etalab 2.0 (LFI, INSEE) ; BCE : réutilisation avec mention de la source |
+
+## Comment citer
+
+« Où va mon argent, d’après [source d’origine], [date d’extraction] ». Merci de citer aussi la source d’origine (OCDE, DECP, loi de finances…).
+
+## Pour les agents et les IA
+
+- [llms.txt](/llms.txt) : présentation courte du site pour les modèles de langage.
+- [llms-full.txt](/llms-full.txt) : tout le texte du site en Markdown.
+- Chaque page existe aussi en Markdown : ajouter `index.md` à son adresse (par exemple [/marches/index.md](/marches/index.md)).

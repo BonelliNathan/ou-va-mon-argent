@@ -6,6 +6,7 @@ import { MarchesView } from './components/MarchesView';
 import { PrixUnitairesView } from './components/PrixUnitairesView';
 import { Hero } from './components/Hero';
 import { MonArgentView } from './components/MonArgent';
+import { ContentPage } from './components/ContentPage';
 import { useSimulateur } from './hooks/useSimulateur';
 import { useMonArgent } from './hooks/useMonArgent';
 import { BrandMark } from './components/Brand';
@@ -16,29 +17,69 @@ import { EASE_OUT, Tabs } from './ui';
 import type { Mode, Sujet } from './lib/types';
 import { useThemeMode } from './ui/theme-mode';
 import { ThemeToggle } from './ui/ThemeToggle';
+import { findRoute, jsonLd, legacyHash, pathOf, type RouteDef } from './routes';
 
 const SUJETS: { value: Sujet; label: string; short: string }[] = [
   { value: 'aide', label: 'Aide à l’étranger', short: 'Aide' },
   { value: 'marches', label: 'Marchés publics', short: 'Marchés' },
   { value: 'prix', label: 'Prix unitaires', short: 'Prix' },
 ];
-/** Le simulateur « Mon argent » n'est pas un onglet : on y accède par le bouton « Où va mon argent ? » (#argent). */
-const SUJET_IDS: Sujet[] = [...SUJETS.map((x) => x.value), 'argent'];
-
-/** Vue partageable : « #aide » ou « #aide/detaille » dans l'adresse. */
-function lireHash(): { sujet: Sujet; mode: Mode } {
-  const [a, b] = window.location.hash.replace(/^#/, '').split('/');
-  return {
-    sujet: (SUJET_IDS as string[]).includes(a) ? (a as Sujet) : 'aide',
-    mode: b === 'detaille' ? 'detaille' : 'simple',
-  };
-}
 const MODES: { value: Mode; label: string }[] = [
   { value: 'simple', label: 'Simple' },
   { value: 'detaille', label: 'Détaillé' },
 ];
+const PIED: [string, string][] = [
+  ['/methode/', 'Méthode'],
+  ['/questions-frequentes/', 'Questions fréquentes'],
+  ['/donnees/', 'Données à télécharger'],
+  ['/lecture-facile/', 'Facile à lire'],
+  ['/accessibilite/', 'Accessibilité : partiellement conforme'],
+];
 
-/** Hauteur réelle de l'en-tête collant, exposée en --header-h (ancres, sommaire collant). */
+const BASE = import.meta.env.BASE_URL.replace(/\/$/, '');
+/** Lien interne : chemin de la table des routes → adresse réelle (avec le chemin de base). */
+export const href = (path: string) => BASE + path;
+const SUJETS_DONNEES = ['aide', 'marches', 'prix', 'argent'];
+
+/** Chemin courant sans le chemin de base. */
+function cheminCourant(): string {
+  const p = window.location.pathname;
+  return BASE && p.startsWith(BASE) ? p.slice(BASE.length) || '/' : p;
+}
+
+/** Met à jour <title>, description, canonical, Open Graph et JSON-LD (repris tels quels par le pré-rendu). */
+function useHead(r: RouteDef) {
+  useEffect(() => {
+    const abs = __SITE_URL__ + (r.canonical ?? r.path);
+    document.title = r.title;
+    const meta = (attr: 'name' | 'property', key: string, content: string) => {
+      let el = document.head.querySelector<HTMLMetaElement>(`meta[${attr}="${key}"]`);
+      if (!el) { el = document.createElement('meta'); el.setAttribute(attr, key); document.head.appendChild(el); }
+      el.content = content;
+    };
+    const link = (rel: string, h: string, type?: string) => {
+      let el = document.head.querySelector<HTMLLinkElement>(`link[rel="${rel}"]${type ? `[type="${type}"]` : ''}`);
+      if (!el) { el = document.createElement('link'); el.rel = rel; if (type) el.type = type; document.head.appendChild(el); }
+      el.href = h;
+    };
+    meta('name', 'description', r.description);
+    meta('property', 'og:title', r.title);
+    meta('property', 'og:description', r.description);
+    meta('property', 'og:url', abs);
+    meta('property', 'og:image', `${__SITE_URL__}/og-image.png`);
+    meta('name', 'twitter:title', r.title);
+    meta('name', 'twitter:image', `${__SITE_URL__}/og-image.png`);
+    meta('name', 'robots', r.page === 'introuvable' ? 'noindex' : 'index, follow');
+    link('canonical', abs);
+    link('describedby', `${__SITE_URL__}/llms.txt`);
+    if (r.page !== 'introuvable') link('alternate', `${__SITE_URL__}${r.path}index.md`, 'text/markdown');
+    let ld = document.getElementById('ld-json');
+    if (!ld) { ld = document.createElement('script'); ld.id = 'ld-json'; ld.setAttribute('type', 'application/ld+json'); document.head.appendChild(ld); }
+    ld.textContent = JSON.stringify(r.page === 'introuvable' ? [] : jsonLd(r, __SITE_URL__));
+  }, [r]);
+}
+
+/** Hauteur réelle de l'en-tête collant, exposée en --header-h (ancres, focus non masqué, sommaire collant). */
 function useHeaderHeight(ref: React.RefObject<HTMLElement | null>) {
   useEffect(() => {
     const el = ref.current;
@@ -46,16 +87,12 @@ function useHeaderHeight(ref: React.RefObject<HTMLElement | null>) {
     const set = () => document.documentElement.style.setProperty('--header-h', `${el.getBoundingClientRect().height}px`);
     const ro = new ResizeObserver(set);
     ro.observe(el);
-    // La barre des sujets se replie par une transition CSS (grid-template-rows) : on suit la hauteur pendant l'animation.
     el.addEventListener('transitionend', set);
     el.addEventListener('transitionrun', set);
     return () => { ro.disconnect(); el.removeEventListener('transitionend', set); el.removeEventListener('transitionrun', set); };
   }, [ref]);
 }
 
-/** État du défilement : `scrolled` (ombre de l'en-tête).
- *  Boucle 6 : le repli de la nav des sujets au défilement sur mobile est désactivé (hauteur d'en-tête fixe,
- *  sommaire collé dessous, aucune collision en descente comme en remontée). */
 function useScrollState() {
   const [scrolled, setScrolled] = useState(false);
   useEffect(() => {
@@ -67,24 +104,58 @@ function useScrollState() {
   return scrolled;
 }
 
+/**
+ * Navigation par vraies adresses (/aide, /marches/detaille…) avec l'History API.
+ * Les liens restent des <a href> : un clic interne est intercepté pour éviter un rechargement complet.
+ * Les ancres de section (#ukraine) et le lien d'évitement (#contenu) ne changent jamais de page.
+ */
+function useRoute() {
+  const [path, setPath] = useState(() => {
+    const ancien = legacyHash(window.location.hash);
+    if (ancien) { history.replaceState(null, '', href(ancien)); return ancien; }
+    return cheminCourant();
+  });
+  const mainRef = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const onPop = () => setPath(cheminCourant());
+    const onClick = (e: MouseEvent) => {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      const a = (e.target as Element).closest?.('a');
+      if (!a || a.target || a.hasAttribute('download')) return;
+      const u = new URL(a.href, window.location.href);
+      if (u.origin !== window.location.origin || (BASE && !u.pathname.startsWith(BASE))) return;
+      const p = BASE ? u.pathname.slice(BASE.length) || '/' : u.pathname;
+      if (/\.[a-z0-9]+$/i.test(p) && !p.endsWith('.html')) return; // fichier (JSON, CSV, .md, .txt)
+      if (p === cheminCourant() && u.hash) return; // ancre de la page courante : comportement natif
+      if (findRoute(p).page === 'introuvable') return;
+      e.preventDefault();
+      history.pushState(null, '', u.pathname + u.search + u.hash);
+      setPath(p);
+      if (u.hash) requestAnimationFrame(() => document.getElementById(u.hash.slice(1))?.scrollIntoView());
+      else {
+        window.scrollTo({ top: 0 });
+        // Changement de page : le focus va au contenu principal (lecteurs d'écran, clavier).
+        requestAnimationFrame(() => mainRef.current?.focus({ preventScroll: true }));
+      }
+    };
+    window.addEventListener('popstate', onPop);
+    document.addEventListener('click', onClick);
+    return () => { window.removeEventListener('popstate', onPop); document.removeEventListener('click', onClick); };
+  }, []);
+  return { route: findRoute(path), mainRef };
+}
+
 export default function App() {
+  const { route, mainRef } = useRoute();
+  useHead(route);
   const { data, error, loading } = useAide();
   const { data: marches, error: errM } = useMarches();
   const { data: prix, error: errP } = usePrixUnitaires();
   const { data: sim, error: errS } = useSimulateur();
   const argent = useMonArgent();
-  const [mode, setMode] = useState<Mode>(() => lireHash().mode);
-  const [sujet, setSujet] = useState<Sujet>(() => lireHash().sujet);
-  useEffect(() => {
-    const h = `#${sujet}${mode === 'detaille' ? '/detaille' : ''}`;
-    if (window.location.hash !== h) history.replaceState(null, '', h);
-  }, [sujet, mode]);
-  useEffect(() => {
-    const on = () => { const v = lireHash(); setSujet(v.sujet); setMode(v.mode); };
-    window.addEventListener('hashchange', on);
-    return () => window.removeEventListener('hashchange', on);
-  }, []);
-  const goArgent = () => { setSujet('argent'); window.scrollTo({ top: 0 }); };
+  const mode = route.mode;
+  const estSujet = SUJETS_DONNEES.includes(route.page);
+  const sujet = (estSujet ? route.page : 'aide') as Sujet;
   const scrolled = useScrollState();
   const headerRef = useRef<HTMLElement>(null);
   useHeaderHeight(headerRef);
@@ -100,60 +171,71 @@ export default function App() {
       <a className="sr-only" href="#contenu">Aller au contenu</a>
       <header ref={headerRef} className="ui-header" data-scrolled={scrolled}>
         <div className="ui-container ui-header__row">
-          <a className="ui-brand" href="#aide" aria-label="Où va mon argent, accueil">
+          <a className="ui-brand" href={href('/')} aria-label="Où va mon argent, accueil">
             <BrandMark />
             <span>Où va <em>mon argent</em></span>
           </a>
           <nav aria-label="Sujets" className="app-nav">
-            <Tabs items={SUJETS} value={sujet} onChange={setSujet} label="Sujet" dataAttr="data-sujet" />
+            <Tabs items={SUJETS} value={estSujet ? sujet : ('' as Sujet)} label="Sujets" dataAttr="data-sujet" hrefOf={(v) => href(pathOf(v, 'simple'))} />
           </nav>
           <a
             className="ui-btn ui-btn--primary app-sim-link"
-            href="#argent"
-            onClick={(e) => { e.preventDefault(); goArgent(); }}
-            aria-current={sujet === 'argent' ? 'page' : undefined}
+            href={href(pathOf('argent'))}
+            aria-current={route.page === 'argent' ? 'page' : undefined}
             data-lien-simulateur
           >
             Où va mon argent&nbsp;?
           </a>
           <div className="app-controls">
-            <div className="app-mode">
-              <Tabs items={MODES} value={mode} onChange={setMode} label="Mode d’affichage" role="group" variant="brand" dataAttr="data-mode-btn" />
-            </div>
+            {estSujet && (
+              <nav className="app-mode" aria-label="Mode d’affichage">
+                <Tabs items={MODES} value={mode} label="Mode d’affichage" variant="brand" dataAttr="data-mode-btn" hrefOf={(m) => href(pathOf(sujet, m))} />
+              </nav>
+            )}
             <ThemeToggle mode={themeMode} onToggle={toggleTheme} />
           </div>
         </div>
       </header>
 
-      <main id="contenu" data-density={mode === 'detaille' ? 'compact' : 'comfortable'}>
-        <section className={`ui-hero${mode === 'detaille' ? ' ui-hero--compact' : ''}`}>
-          <div className="ui-container">
-            <Hero sujet={sujet} mode={mode} aide={data} marches={marches} prix={prix} sim={sim} argent={argent} onGoArgent={goArgent} />
-          </div>
-        </section>
-
-        <div className="ui-container">
-          {sujet === 'aide' && loading && <div className="ui-skeleton" style={{ height: 420 }} aria-label="Chargement des données" />}
-          {sujet === 'aide' && error && <p className="ui-card ui-error">Impossible de charger aide-app.json ({error}).</p>}
-          {sujet === 'marches' && errM && <p className="ui-card ui-error">Impossible de charger offre-unique.json ({errM}).</p>}
-          {sujet === 'argent' && errS && <p className="ui-card ui-error">Impossible de charger simulateur.json ({errS}).</p>}
-          {sujet === 'prix' && errP && <p className="ui-card ui-error">Impossible de charger prix-unitaires.json ({errP}).</p>}
-          <AnimatePresence mode="wait" initial={false}>
-            <motion.div key={`${sujet}-${mode}`} {...swap}>
-              {sujet === 'argent' && sim && <MonArgentView sim={sim} argent={argent} mode={mode} />}
-              {sujet === 'prix' && prix && <PrixUnitairesView data={prix} mode={mode} />}
-              {sujet === 'marches' && marches && <MarchesView data={marches} mode={mode} />}
-              {sujet === 'aide' && data && (mode === 'simple' ? <SimpleView data={data} /> : <DetailedView data={data} />)}
-            </motion.div>
-          </AnimatePresence>
-        </div>
+      <main id="contenu" ref={mainRef} tabIndex={-1} data-density={mode === 'detaille' ? 'compact' : 'comfortable'}>
+        {estSujet ? (
+          <>
+            <section className={`ui-hero${mode === 'detaille' ? ' ui-hero--compact' : ''}`}>
+              <div className="ui-container">
+                <Hero sujet={sujet} mode={mode} aide={data} marches={marches} prix={prix} sim={sim} argent={argent} onGoArgent={() => {}} />
+              </div>
+            </section>
+            <div className="ui-container">
+              {sujet === 'aide' && loading && <div className="ui-skeleton" style={{ height: 420 }} aria-label="Chargement des données" />}
+              {sujet === 'aide' && error && <p className="ui-card ui-error">Impossible de charger aide-app.json ({error}).</p>}
+              {sujet === 'marches' && errM && <p className="ui-card ui-error">Impossible de charger offre-unique.json ({errM}).</p>}
+              {sujet === 'argent' && errS && <p className="ui-card ui-error">Impossible de charger simulateur.json ({errS}).</p>}
+              {sujet === 'prix' && errP && <p className="ui-card ui-error">Impossible de charger prix-unitaires.json ({errP}).</p>}
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.div key={`${sujet}-${mode}`} {...swap}>
+                  {sujet === 'argent' && sim && <MonArgentView sim={sim} argent={argent} mode={mode} />}
+                  {sujet === 'prix' && prix && <PrixUnitairesView data={prix} mode={mode} />}
+                  {sujet === 'marches' && marches && <MarchesView data={marches} mode={mode} />}
+                  {sujet === 'aide' && data && (mode === 'simple' ? <SimpleView data={data} /> : <DetailedView data={data} />)}
+                </motion.div>
+              </AnimatePresence>
+            </div>
+          </>
+        ) : (
+          <ContentPage page={route.page} />
+        )}
       </main>
 
       <footer className="ui-footer">
         <div className="ui-container ui-footer__grid">
           <div>
-            <a className="ui-brand" href="#aide"><BrandMark /><span>Où va <em>mon argent</em></span></a>
+            <a className="ui-brand" href={href('/')}><BrandMark /><span>Où va <em>mon argent</em></span></a>
             <p style={{ marginTop: 'var(--sp-3)' }}>Suivre l’argent public, chiffre par chiffre, source par source.</p>
+            <nav aria-label="Pages d’information">
+              <ul className="ui-footer__links">
+                {PIED.map(([p, l]) => <li key={p}><a href={href(p)} aria-current={route.path === p ? 'page' : undefined}>{l}</a></li>)}
+              </ul>
+            </nav>
           </div>
           <div>
             <h2 className="ui-footer__title">Sources</h2>
@@ -162,7 +244,7 @@ export default function App() {
           <div>
             <h2 className="ui-footer__title">Principe</h2>
             <p>Aucun chiffre inventé : chaque donnée vient d’un fichier du projet, avec sa fiabilité et ses limites.</p>
-            <p><a href="https://github.com/BonelliNathan/ou-va-mon-argent" target="_blank" rel="noreferrer">Code source et méthode sur GitHub</a></p>
+            <p><a href="https://github.com/BonelliNathan/ou-va-mon-argent">Code source et méthode sur GitHub</a></p>
           </div>
         </div>
       </footer>

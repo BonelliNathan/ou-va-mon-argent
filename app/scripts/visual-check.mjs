@@ -32,9 +32,12 @@ async function setSujet(page, s) {
   await page.locator(`[data-sujet="${s}"]`).first().click();
 }
 async function setMode(page, m) {
-  const btn = page.locator(`[data-mode-btn="${m}"]`);
+  // depuis le pré-rendu, le mode est un lien (« /aide/detaille/ ») marqué data-mode-btn="simple|detaille"
+  const v = m === 'Simple' ? 'simple' : 'detaille';
+  const btn = page.locator(`[data-mode-btn="${v}"], [data-mode-btn="${m}"]`);
   if (await btn.count()) await btn.first().click();
-  else await page.getByRole('button', { name: m, exact: true }).first().click();
+  else await page.getByRole('link', { name: m, exact: true }).or(page.getByRole('button', { name: m, exact: true })).first().click();
+  await page.waitForLoadState('networkidle');
 }
 
 const browser = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox'] });
@@ -84,7 +87,7 @@ for (const w of WIDTHS) {
   await ctx.close();
 }
 await browser.close();
-if (server) process.kill(-server.pid);
+if (server) { try { process.kill(-server.pid); } catch { /* serveur déjà arrêté */ } }
 let fail = 0;
 for (const r of report) {
   const ko = r.overflow || r.nbad > 0;

@@ -1,0 +1,47 @@
+# Questions fréquentes
+
+> Des réponses courtes, avec le chiffre et la source. Pour le détail des calculs, voir la [méthode](/methode/).
+
+## Où va mon impôt sur le revenu ?
+
+Aucun impôt n’est affecté à une dépense précise : tout entre dans le budget de l’État. Si l’on répartit 100 € d’impôt comme les crédits du budget général voté pour 2026, environ **20 €** vont à l’enseignement scolaire, **15 €** à la défense, **13 €** à la charge de la dette (« engagements financiers de l’État »), **7 €** à la recherche et à l’enseignement supérieur et **7 €** à la solidarité. Source : loi de finances pour 2026, état B. Calcule ta propre répartition avec le [simulateur](/mon-argent/).
+
+## Mes données sont-elles envoyées quelque part ?
+
+Non. Le simulateur calcule tout dans ton navigateur. Rien n’est envoyé à un serveur. La mémorisation sur l’appareil n’a lieu que si tu coches « Se souvenir sur cet appareil », et le bouton « Effacer » la supprime.
+
+## Le simulateur donne-t-il mon impôt exact ?
+
+Non, c’est une estimation : barème 2026 sur les revenus 2025, salarié du privé, sans réductions ni crédits d’impôt et sans autres revenus. Ton avis d’impôt fait foi. Tu peux aussi saisir directement le montant de ton avis.
+
+## Pourquoi la TVA n’est-elle pas comptée ?
+
+Il n’existe pas de source officielle simple qui relie un revenu à la TVA payée par un foyer. Plutôt que d’inventer un chiffre, le site ne l’estime pas, et le dit.
+
+## Combien la France donne-t-elle à l’étranger ?
+
+En 2024, la France a versé environ **15,1 milliards de dollars** d’aide publique au développement (versements nets, OCDE), soit environ **202 € par habitant**. Environ 8,4 milliards passent directement par des pays en développement et 6,7 milliards par des organisations multilatérales. Voir [l’aide à l’étranger](/) et [le détail par pays](/aide/detaille/).
+
+## L’aide au développement quitte-t-elle vraiment la France ?
+
+Pas entièrement. Selon les règles de l’OCDE, l’aide publique au développement compte aussi des dépenses faites en France, comme les bourses d’étudiants étrangers ou l’accueil des réfugiés la première année. Elle compte aussi des prêts, remboursés ensuite.
+
+## L’aide militaire à l’Ukraine fait-elle partie de l’aide au développement ?
+
+Non. L’aide militaire n’est pas de l’aide publique au développement au sens de l’OCDE. Le site la présente à part, avec ses sources et ses manques, dans [le mode détaillé](/aide/detaille/#ukraine).
+
+## Qu’est-ce qu’un marché public à offre unique ?
+
+C’est un marché pour lequel l’acheteur public n’a reçu qu’une seule offre. En 2025, c’est le cas d’environ **1 marché sur 4** (24,6 % des marchés dont le nombre d’offres est connu, données DECP). Ce n’est **pas une preuve d’irrégularité** : le marché peut être très spécialisé, ou peu de fournisseurs peuvent exister. Voir [les marchés publics](/marches/).
+
+## Combien coûte une chaise d’école ?
+
+Dans les pièces de marchés relevées, les prix varient selon l’année, le modèle et le type de marché. L’échantillon est minuscule et non comparable : chaque ligne renvoie à sa source. Voir [les prix unitaires](/prix/).
+
+## D’où viennent les données ? Puis-je les réutiliser ?
+
+Elles viennent de sources publiques : OCDE, DECP, Assemblée nationale, impots.gouv.fr, INSEE, BCE, et pièces publiées par les acheteurs. Tous les fichiers du site sont sur la page [Données](/donnees/), avec leur source et leur licence.
+
+## Le site est-il accessible ?
+
+Il est conçu pour l’être (clavier, lecteurs d’écran, zoom, contraste), mais il n’a pas fait l’objet d’un audit officiel. Voir la [déclaration d’accessibilité](/accessibilite/) et la version [facile à lire](/lecture-facile/).

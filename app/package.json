@@ -5,11 +5,12 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "build": "tsc -b && vite build && node scripts/prerender.mjs",
     "lint": "oxlint",
     "preview": "vite preview",
-    "check:visual": "vite build && node scripts/visual-check.mjs serve ../screenshots/design/latest",
-    "test": "node --test \"src/**/*.test.ts\""
+    "check:visual": "npm run build && node scripts/visual-check.mjs serve ../screenshots/design/latest",
+    "test": "node --test \"src/**/*.test.ts\"",
+    "prerender": "node scripts/prerender.mjs"
   },
   "dependencies": {
     "@fontsource-variable/atkinson-hyperlegible-next": "^5.3.0",
@@ -17,6 +18,7 @@
     "@fontsource/courier-prime": "^5.3.0",
     "@number-flow/react": "^0.6.2",
     "lucide-react": "^1.87.0",
+    "marked": "^18.4.0",
     "motion": "^14.14.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",

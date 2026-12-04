@@ -21,7 +21,8 @@
 .ui-tabs::-webkit-scrollbar { display: none; }
 .ui-tab { position: relative; flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; gap: var(--sp-2); min-height: 44px; padding: 0 2px; border: 0; background: transparent; color: var(--c-ink-2); font-family: var(--font-display); font-size: 1.125rem; font-weight: 600; cursor: pointer; white-space: nowrap; transition: color var(--dur-2) var(--ease-out); -webkit-tap-highlight-color: transparent; }
 .ui-tab:hover { color: var(--c-ink); }
-.ui-tab[aria-selected='true'], .ui-tab[aria-pressed='true'] { color: var(--c-ink); }
+.ui-tab[aria-selected='true'], .ui-tab[aria-pressed='true'], .ui-tab[aria-current='page'] { color: var(--c-ink); }
+a.ui-tab { text-decoration: none; }
 .ui-tab__pill { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--c-accent); z-index: 0; }
 .ui-tab__label { position: relative; z-index: 1; display: inline-flex; align-items: center; gap: var(--sp-2); }
 .ui-tab__short { display: none; }
@@ -34,7 +35,7 @@
 .ui-tabs--brand { gap: 0; border: 1.5px solid var(--c-rule); background: var(--c-surface); }
 .ui-tabs--brand .ui-tab { min-height: 38px; padding: 0 var(--sp-4); font-size: 1rem; text-transform: uppercase; letter-spacing: 0.04em; }
 .ui-tabs--brand .ui-tab + .ui-tab { border-left: 1.5px solid var(--c-rule); }
-.ui-tabs--brand .ui-tab[aria-pressed='true'] { color: var(--c-on-solid); }
+.ui-tabs--brand .ui-tab[aria-pressed='true'], .ui-tabs--brand .ui-tab[aria-current='page'] { color: var(--c-on-solid); }
 .ui-tabs--brand .ui-tab__pill { inset: 0; height: auto; background: var(--c-solid); }
 
 /* ---------- Hero : deux colonnes (titre | ticket) ---------- */
