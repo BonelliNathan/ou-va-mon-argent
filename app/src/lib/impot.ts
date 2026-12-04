@@ -148,3 +148,16 @@ export function estimerFoyer(f: Foyer): EstimationFoyer {
   const csgCrds = salaires.reduce((a, s) => a + s.csgDeductible + s.csgNonDeductible + s.crds, 0);
   return { salaires, abattements, ir, csgCrds };
 }
+
+/** Salaire net annuel (après cotisations, CSG et CRDS), selon les taux ci-dessus. */
+export function netAnnuel(brutAnnuel: number): number {
+  const s = salaireVersImposable(brutAnnuel);
+  return s.brut - s.cotisations - s.csgDeductible - s.csgNonDeductible - s.crds;
+}
+
+/** Brut annuel qui donne un net annuel donné (recherche par dichotomie, à l'euro près). */
+export function brutPourNetAnnuel(net: number): number {
+  let lo = 0, hi = Math.max(1000, net * 2);
+  for (let i = 0; i < 60; i++) { const m = (lo + hi) / 2; if (netAnnuel(m) < net) lo = m; else hi = m; }
+  return Math.round(hi);
+}

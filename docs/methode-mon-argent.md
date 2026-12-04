@@ -32,6 +32,32 @@ Deux modes de saisie :
 Les 29 tests unitaires reprennent les tableaux d'impôt de la brochure officielle (célibataire, couple avec et sans
 enfants, parent isolé).
 
+### Profils d'exemple (« Essaie avec un profil »)
+
+Trois boutons remplissent le mode salaire. Vérification le 4 décembre 2026 (tests dans `app/src/lib/impot.test.ts`) :
+
+| Profil | Hypothèse et source | Revenu net imposable | Parts | Impôt |
+|---|---|---|---|---|
+| Seul, au Smic | 22 768,20 € brut par an, service-public.fr F2300 ; notre net (18 023 €) = net officiel (18 023,34 €) | 16 805 € | 1 | 0 € (décote) |
+| Couple + 2 enfants | chacun 2 190 € net par mois, salaire médian du privé 2024 (Insee Première n° 2079), soit 33 199 € brut recalculé | 49 007 € | 3 | 787 € |
+| Cadre, 80 000 € | 80 000 € brut, montant d'exemple | 59 288 € | 1 | 10 890 € |
+
+Contrôle avec les tableaux officiels de la brochure IR 2026 :
+- Seul : le tableau donne 0 € jusqu'à 17 213 € de revenu net imposable, donc 0 € pour 16 805 €. Cohérent.
+- Couple + 2 enfants : le tableau donne 147 € à 45 000 € et 1 585 € à 54 000 €. 787 € tombe entre les deux, sur la même pente de décote. Cohérent.
+- Cadre : le tableau donne 11 704 € à 62 000 €. Dans la tranche à 30 %, (62 000 − 59 288) × 0,30 = 814 €, et 11 704 − 814 = 10 890 €. Égal.
+
+Le simulateur officiel d'impots.gouv.fr n'a pas été interrogé automatiquement : c'est un formulaire en ligne. Pour le
+vérifier à la main, saisir les revenus nets imposables ci-dessus (avant la déduction de 10 % : 18 672 € ; 27 226 € ×2 ;
+65 875 €) sur https://simulateur-ir-ifi.impots.gouv.fr/calcul_impot/2026/ .
+
+### Partage et impression
+
+- « Copier le lien de mon résultat » donne `/mon-argent/?impot=787` : le lien contient **seulement** le montant de
+  l'impôt (arrondi à l'euro), ni salaire ni situation. Ouvrir ce lien n'efface rien de ce qui est mémorisé sur l'appareil.
+- « Imprimer ou enregistrer en PDF » ouvre l'impression du navigateur ; la feuille garde le titre, le ticket, le détail
+  par mission et les sources, sans menu ni formulaire.
+
 ### Ce qui n'est pas estimé
 
 - **TVA** : pas d'estimation, décision revue le 4 décembre 2026. La seule base officielle trouvée est le « taux

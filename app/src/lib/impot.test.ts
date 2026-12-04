@@ -55,3 +55,19 @@ test('salaire au SMIC 2026 (1 867,02 € brut × 12) : imposable ≈ 82 % du bru
   const s = salaireVersImposable(1867.02 * 12);
   assert.ok(Math.abs(s.netImposable / s.brut - 0.82) < 0.005, String(s.netImposable / s.brut));
 });
+
+// Profils d'exemple : impôt recalculé à la main avec l'article 197 du CGI (barème, décote), voir docs/methode-mon-argent.md.
+import { estimerFoyer as estimer, netAnnuel, brutPourNetAnnuel } from './impot.ts';
+test('Smic temps plein (22 768,20 € brut) : net 18 023 € comme service-public.fr, impôt 0 € (décote)', () => {
+  assert.ok(Math.abs(netAnnuel(22768.2) - 18023.34) < 1, String(netAnnuel(22768.2)));
+  assert.equal(estimer({ situation: 'seul', enfants: 0, parentIsole: false, bruts: [22768.2] }).ir.impot, 0);
+});
+test('couple, 2 enfants, deux salaires médians (2 190 € net/mois) : 3 parts, impôt 787 €', () => {
+  const b = brutPourNetAnnuel(2190 * 12);
+  const e = estimer({ situation: 'couple', enfants: 2, parentIsole: false, bruts: [b, b] });
+  assert.equal(e.ir.parts, 3);
+  assert.equal(e.ir.impot, 787);
+});
+test('cadre seul à 80 000 € brut : impôt 10 890 €', () => {
+  assert.equal(estimer({ situation: 'seul', enfants: 0, parentIsole: false, bruts: [80000] }).ir.impot, 10890);
+});
