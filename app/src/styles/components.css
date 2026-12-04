@@ -427,16 +427,25 @@ main { padding-bottom: var(--sp-16); }
 .ui-field__label { font-size: var(--fs-sm); text-transform: none; letter-spacing: 0; color: var(--c-ink-2); }
 /* Sources du hero : 14 px au lieu de 12 sur mobile. */
 @media (max-width: 600px) { .ui-hero__src { font-size: var(--fs-sm); } }
-/* Page Données : sur mobile, chaque ligne du tableau devient une fiche (Fichier, Contenu, Source). */
+/* Page Données : sur mobile, le tableau est remplacé par des fiches (dl/dt/dd), une par fichier. */
+.ui-fiches { display: none; list-style: none; margin: var(--sp-4) 0; padding: 0; }
 @media (max-width: 600px) {
-  .ui-prose--donnees table, .ui-prose--donnees tbody, .ui-prose--donnees tr, .ui-prose--donnees td { display: block; width: 100%; }
-  .ui-prose--donnees thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-  .ui-prose--donnees tr { padding: var(--sp-3) var(--sp-4); border-bottom: 1px solid var(--c-line-strong); }
-  .ui-prose--donnees td { border: 0; padding: var(--sp-1) 0; }
-  .ui-prose--donnees td::before { display: block; font-size: var(--fs-xs); font-weight: var(--fw-semibold); color: var(--c-muted); text-transform: uppercase; letter-spacing: 0.06em; }
-  .ui-prose--donnees td:nth-child(1)::before { content: 'Fichier'; }
-  .ui-prose--donnees td:nth-child(2)::before { content: 'Contenu'; }
-  .ui-prose--donnees td:nth-child(3)::before { content: 'Source'; }
-  .ui-prose--donnees td:nth-child(4)::before { content: 'Licence'; }
-  .ui-prose--donnees td a { word-break: normal; overflow-wrap: anywhere; }
+  .ui-prose--donnees .ui-table-wrap { display: none; }
+  .ui-fiches { display: grid; gap: var(--sp-3); }
+  .ui-fiche { margin: 0; padding: var(--sp-3) var(--sp-4); border: 1px solid var(--c-line-strong); background: var(--c-surface); }
+  .ui-fiche dl { margin: 0; }
+  .ui-fiche dt { margin-top: var(--sp-2); font-size: var(--fs-xs); font-weight: var(--fw-semibold); color: var(--c-muted); text-transform: uppercase; letter-spacing: 0.06em; }
+  .ui-fiche dt:first-child { margin-top: 0; }
+  .ui-fiche dd { margin: 0; }
+  .ui-fiche a { overflow-wrap: anywhere; }
 }
+
+/* Pages de texte : sommaire, retour en haut, mots insécables dans les titres */
+.ui-nowrap { white-space: nowrap; }
+.ui-toc { margin: var(--sp-5) 0; padding: var(--sp-4) var(--sp-5); border: 1px solid var(--c-line-strong); background: var(--c-surface); }
+.ui-toc__titre { margin: 0 0 var(--sp-2); font-weight: var(--fw-semibold); }
+.ui-toc ol { margin: 0; padding-left: 1.4rem; display: grid; gap: var(--sp-1); }
+.ui-toc a { display: inline-block; padding: 2px 0; }
+.ui-toplink { margin-top: var(--sp-4); font-size: var(--fs-sm); }
+.ui-prose h2[tabindex='-1']:focus, .ui-prose h1[tabindex='-1']:focus { outline: none; }
+.ui-prose h2 { scroll-margin-top: 7rem; }
