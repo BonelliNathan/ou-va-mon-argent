@@ -4,9 +4,10 @@ import type { Acheteur, Marches, Mode } from '../lib/types';
 import { casseTitre, frNum } from '../lib/format';
 import { useNarrow } from '../hooks/useNarrow';
 import { Search } from 'lucide-react';
-import { Badge, Callout, Card, ChartFrame, Field, Switch, fiabTone } from '../ui';
+import { Badge, Button, Callout, Card, ChartFrame, Field, Switch, fiabTone } from '../ui';
 import { useChartTheme } from '../ui/theme';
-import { axisProps, EndLabel, WrapTick } from '../ui/charts';
+import { axisProps, EndLabel, FocusableBarShape, WrapTick, type FocusShapeProps } from '../ui/charts';
+import { RowCards } from '../ui/RowCards';
 
 const label = (a: Acheteur) => (a.nom ? casseTitre(a.nom) : `SIRET ${a.id}`);
 
@@ -31,6 +32,7 @@ function Simple({ data }: { data: Marches }) {
   const theme = useChartTheme(narrow);
   const [min, setMin] = useState(200);
   const [robuste, setRobuste] = useState(false);
+  const [sel, setSel] = useState<string | null>(null);
   const rows = useMemo(
     () =>
       (robuste
@@ -40,6 +42,7 @@ function Simple({ data }: { data: Marches }) {
     [data, min, narrow, robuste],
   );
   const rowsLbl = useMemo(() => rows.map((a) => ({ ...a, tauxPct: `${frNum(a.taux, 0)} %` })), [rows]);
+  const selRow = rows.find((a) => a.id === sel) || null;
   const ref = robuste && data.reference.taux_robuste_national_pct ? data.reference.taux_robuste_national_pct : data.reference.taux_national_pct;
   const height = rows.length * (narrow ? 44 : 36) + 40;
   return (
@@ -77,13 +80,34 @@ function Simple({ data }: { data: Marches }) {
             <YAxis type="category" dataKey={(a: Acheteur) => label(a)} width={narrow ? 132 : 260} interval={0} axisLine={false} tickLine={false} tick={(p: object) => <WrapTick {...p} max={narrow ? 19 : 36} theme={theme} />} />
             <Tooltip content={<Tip />} cursor={{ fill: theme.grid, opacity: 0.6 }} wrapperStyle={{ outline: 'none', zIndex: 40 }} />
             <ReferenceLine x={ref} stroke={theme.accent} strokeDasharray="5 4" strokeWidth={1.5} />
-            <Bar dataKey="taux" radius={[0, 6, 6, 0]} isAnimationActive={theme.animate} animationDuration={theme.duration} animationEasing="ease-out">
-              {rows.map((a) => <Cell key={a.id} fill={a.taux >= 50 ? theme.accent : theme.brand} />)}
+            <Bar dataKey="taux" radius={[0, 6, 6, 0]} isAnimationActive={theme.animate} animationDuration={theme.duration} animationEasing="ease-out"
+              onClick={(d) => setSel((d as unknown as { payload?: Acheteur }).payload?.id ?? null)}
+              shape={(props: object) => (
+                <FocusableBarShape
+                  {...(props as FocusShapeProps)}
+                  onActivate={(_i, payload) => setSel((payload as Acheteur).id)}
+                  ariaFor={(_i, payload) => { const a = payload as Acheteur; return `${label(a)} : ${frNum(a.taux, 1)} % d’offre unique. Entrée pour le détail`; }}
+                />
+              )}
+            >
+              {rows.map((a) => <Cell key={a.id} fill={a.taux >= 50 ? theme.accent : theme.brand} fillOpacity={sel && sel !== a.id ? 0.45 : 1} />)}
               <LabelList dataKey="tauxPct" content={(props: object) => <EndLabel {...props} fill={theme.ink} fontSize={theme.fontSize} />} />
             </Bar>
           </BarChart>
         </ResponsiveContainer>
       </ChartFrame>
+      {selRow && (
+        <div className="ui-explain" role="status">
+          <strong>{label(selRow)}</strong>
+          <div className="tnum">{frNum(selRow.taux, 1)} % d’offre unique ({selRow.unique} marchés sur {selRow.connus} à nombre d’offres connu)</div>
+          <p>
+            {selRow.taux_hors_spmc != null && <>Hors marchés sans mise en concurrence : {frNum(selRow.taux_hors_spmc, 1)} %. </>}
+            {selRow.procedure && <>Procédure dominante : {selRow.procedure}. </>}
+            {selRow.cpv.length > 0 && <>Secteurs (CPV) des offres uniques : {selRow.cpv.join(', ')}.</>}
+          </p>
+          <Button variant="ghost" onClick={() => setSel(null)}>Fermer</Button>
+        </div>
+      )}
       <Callout>{data.meta.avertissement}</Callout>
     </Card>
   );
@@ -120,7 +144,26 @@ function Detailed({ data }: { data: Marches }) {
           </Field>
           <span className="ui-count" aria-live="polite">{rows.length} lignes (max 300)</span>
         </div>
-        <div className="ui-table-wrap ui-table-wrap--tall" tabIndex={0}>
+        <RowCards
+          label="Acheteurs : offre unique (vue cartes)"
+          tall
+          items={rows.map((a) => ({
+            key: a.id,
+            title: label(a),
+            sub: <>{a.id}{a.centrale ? ` · centrale d’achat (${a.centrale})` : ''}</>,
+            highlight: { label: 'offre unique', value: `${frNum(a.taux, 1)} %` },
+            fields: [
+              { label: 'Marchés', value: a.connus },
+              { label: 'Offre unique', value: a.unique },
+              { label: 'Hors SPMC', value: a.taux_hors_spmc != null ? `${frNum(a.taux_hors_spmc, 1)} %` : '—' },
+              { label: 'Robuste (≥ 40 k€)', value: a.taux_robuste != null ? `${frNum(a.taux_robuste, 1)} % (${a.n_robuste})` : '—' },
+              { label: 'Procédure dominante', value: a.procedure || '—' },
+              { label: 'CPV', value: a.cpv.join(', ') || '—' },
+              { label: 'Montant déclaré', value: `${frNum(a.montant_eur / 1e6, 1)} M€`, full: true },
+            ],
+          }))}
+        />
+        <div className="ui-table-wrap ui-table-wrap--tall ui-hide-mobile" tabIndex={0}>
           <table className="ui-table">
             <thead><tr><th className="wide">Acheteur</th><th className="num">Marchés</th><th className="num">Offre unique</th><th className="num">Taux</th><th className="num">Hors SPMC</th><th className="num">Robuste (≥ 40 k€)</th><th className="mid">Procédure dominante</th><th>CPV</th><th className="num">Montant déclaré</th></tr></thead>
             <tbody>
