@@ -35,7 +35,7 @@ export function Hero({ sujet, mode, aide, marches, prix }: Props) {
     <AnimatePresence mode="wait" initial={false}>
       <motion.div key={sujet} {...fade} className={`ui-hero__grid${mode === 'simple' ? '' : ' ui-hero__grid--solo'}`}>
         <div className="ui-hero__text">
-          <div className="ui-hero__meta"><span>{c.eyebrow}</span><span>{c.meta}</span></div>
+          <p className="ui-hero__meta">{c.eyebrow}, {c.meta.charAt(0).toLowerCase() + c.meta.slice(1)}</p>
           <h1 aria-label={c.title.join('')}>
             {c.title[0].trimEnd()}<br />{c.title[1]}
           </h1>

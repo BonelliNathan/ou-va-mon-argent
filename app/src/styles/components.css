@@ -33,11 +33,11 @@
 .ui-tabs--brand .ui-tab__pill { inset: 0; height: auto; background: var(--c-solid); }
 
 /* ---------- Hero : deux colonnes (titre | ticket) ---------- */
-.ui-hero { position: relative; padding-block: clamp(1.75rem, 1rem + 3vw, 3.5rem) clamp(1.5rem, 1rem + 2vw, 2.5rem); }
+.ui-hero { position: relative; padding-block: clamp(1.25rem, 0.75rem + 2vw, 2.5rem) clamp(1.5rem, 1rem + 2vw, 2.5rem); }
 .ui-hero__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(320px, 400px); gap: clamp(2rem, 1rem + 3vw, 4rem); align-items: start; }
 .ui-hero__grid--solo { grid-template-columns: minmax(0, 1fr); }
 .ui-hero__text { min-width: 0; }
-.ui-hero__meta { display: flex; justify-content: space-between; gap: var(--sp-4); flex-wrap: wrap; border-top: 2px solid var(--c-rule); padding-top: var(--sp-2); font-size: var(--fs-sm); font-weight: var(--fw-semibold); color: var(--c-ink-2); }
+.ui-hero__meta { font-size: var(--fs-sm); font-weight: var(--fw-semibold); color: var(--c-ink-2); }
 .ui-hero h1 { margin-top: var(--sp-5); max-width: 16ch; font-size: clamp(2.75rem, 1.6rem + 4.6vw, 5.5rem); line-height: 0.98; font-weight: 700; }
 .ui-hero__lead { margin-top: var(--sp-5); font-size: var(--fs-md); color: var(--c-ink-2); max-width: 58ch; }
 .ui-hero__metrics { min-width: 0; padding-top: var(--sp-2); }
