@@ -76,6 +76,16 @@ export function SimForm({ argent }: { argent: MonArgent }) {
           </p>
         </>
       )}
+      {argent.impot != null && argent.impot > 0 && (
+        <a className="ui-btn ui-btn--primary ui-sim__voir" href="#ton-ticket" data-sim-voir onClick={(ev) => {
+          ev.preventDefault();
+          const t = document.getElementById('ton-ticket');
+          if (!t) return;
+          const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          t.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+          t.focus({ preventScroll: true });
+        }}>Voir où vont mes {eur(argent.impot)}</a>
+      )}
       <div className="ui-sim__privacy">
         <span>Calcul fait dans ton navigateur : rien n’est envoyé.</span>
         <label className="ui-check">

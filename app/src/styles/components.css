@@ -361,3 +361,9 @@ main { padding-bottom: var(--sp-16); }
   .ui-table[data-cols='3'] th, .ui-table[data-cols='3'] td { padding-inline: var(--sp-2); }
   .ui-table[data-cols='3'] td:not(:first-child) { white-space: nowrap; }
 }
+
+/* Raccourci mobile vers le ticket : utile seulement quand le ticket est sous le formulaire (une colonne). */
+.ui-sim__voir { align-self: flex-start; text-decoration: none; }
+@media (min-width: 901px) { .ui-sim__voir { display: none; } }
+.ui-hero__metrics:focus { outline: none; }
+.ui-hero__metrics:focus-visible .ui-ticket, .ui-hero__metrics:focus .ui-ticket { box-shadow: var(--sh-focus); }
