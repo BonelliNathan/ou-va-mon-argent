@@ -6,6 +6,7 @@ import { frNum, frParts } from '../lib/format';
 import { court, HORS_CHAMP, repartir, totalNet, type Simulateur } from '../lib/budget';
 import { BAREME_2026 } from '../lib/impot';
 import { lireMontant, type MonArgent } from '../hooks/useMonArgent';
+import { PROFILS } from '../lib/profils';
 import { Button, Callout, Card, Field, TableWrap, Tabs } from '../ui';
 
 const MODES_SAISIE = [
@@ -31,11 +32,41 @@ export function Montant({ label, value, onChange, placeholder, hint, big, dataAt
   );
 }
 
+/** Partage du résultat : lien avec le seul montant de l'impôt (aucune autre donnée), et impression du ticket. */
+function Partage({ impot }: { impot: number }) {
+  const [copie, setCopie] = useState(false);
+  const lien = () => `${window.location.origin}${import.meta.env.BASE_URL}mon-argent/?impot=${Math.round(impot)}`;
+  return (
+    <div className="ui-sim__partage">
+      <button type="button" className="ui-linkbtn" data-sim-lien onClick={() => {
+        navigator.clipboard?.writeText(lien()).then(() => { setCopie(true); window.setTimeout(() => setCopie(false), 2500); }).catch(() => {});
+      }}>Copier le lien de mon résultat</button>
+      <button type="button" className="ui-linkbtn" data-sim-imprimer onClick={() => window.print()}>Imprimer ou enregistrer en PDF</button>
+      <span role="status" className="ui-sim__copie">{copie ? 'Lien copié. Il contient seulement le montant de l’impôt.' : ''}</span>
+    </div>
+  );
+}
+
 export function SimForm({ argent }: { argent: MonArgent }) {
   const { saisie: s, set, memoriser, setMemoriser, effacer, estimation: e } = argent;
   return (
     <form className="ui-sim" onSubmit={(ev) => ev.preventDefault()} aria-label="Calculer où va mon argent">
       <Tabs items={MODES_SAISIE} value={s.mode} onChange={(mode) => set({ mode })} label="Ce que je connais" role="group" variant="brand" dataAttr="data-sim-mode" />
+      {(() => {
+        const actif = PROFILS.find((pr) => s.mode === 'salaire' && s.situation === pr.situation && s.enfants === pr.enfants && lireMontant(s.brut1) === pr.bruts[0] && (pr.bruts.length < 2 || lireMontant(s.brut2) === pr.bruts[1]));
+        return (
+          <div className="ui-sim__profils" role="group" aria-labelledby="sim-profils">
+            <span id="sim-profils" className="ui-sim__profils-titre">Pas d’idée ? Essaie avec un profil :</span>
+            {PROFILS.map((pr) => (
+              <button key={pr.id} type="button" className="ui-btn ui-btn--secondary ui-btn--sm" data-sim-profil={pr.id} aria-pressed={actif?.id === pr.id}
+                onClick={() => set({ mode: 'salaire', situation: pr.situation, enfants: pr.enfants, parentIsole: false, brut1: String(pr.bruts[0]).replace('.', ','), brut2: pr.bruts[1] != null ? String(pr.bruts[1]) : '' })}>
+                {pr.label}
+              </button>
+            ))}
+            {actif && <p className="ui-sim__profils-detail">{actif.detail}.</p>}
+          </div>
+        );
+      })()}
       {s.mode === 'impot' ? (
         <div className="ui-sim__row">
           <Montant label="Mon impôt sur le revenu de l’année (€)" big value={s.impot} onChange={(v) => set({ impot: v })} placeholder="ex. 2 340"
@@ -86,6 +117,7 @@ export function SimForm({ argent }: { argent: MonArgent }) {
           t.focus({ preventScroll: true });
         }}>Voir où vont mes {eur(argent.impot)}</a>
       )}
+      {argent.impot != null && argent.impot > 0 && <Partage impot={argent.impot} />}
       <div className="ui-sim__privacy">
         <span>Calcul fait dans ton navigateur : rien n’est envoyé.</span>
         <label className="ui-check">

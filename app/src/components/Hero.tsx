@@ -82,7 +82,7 @@ function EnClair({ sujet, aide, marches, prix, sim, argent }: Props) {
     return (
       <p className="ui-hero__lead">
         {base === 100 && argent.impot == null ? 'Sur 100 € d’impôt, ' : `Sur tes ${frNum(base, 0)} € d’impôt, `}
-        <Annote>{euros(a.montant)}</Annote> vont à « {court(a.nom)} » et {euros(b.montant)} à « {court(b.nom)} », les deux plus gros postes du budget de l’État.
+        <Annote>{euros(a.montant)}</Annote> vont à «{'\u00a0'}{court(a.nom)}{'\u00a0'}» et {euros(b.montant)} à «{'\u00a0'}{court(b.nom)}{'\u00a0'}», les deux plus gros postes du budget de l’État.
       </p>
     );
   }

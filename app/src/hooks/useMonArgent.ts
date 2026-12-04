@@ -1,5 +1,5 @@
 // État du simulateur « Où va mon argent ». Tout reste dans le navigateur ; mémorisation locale seulement si demandée.
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { estimerFoyer, type EstimationFoyer, type Situation } from '../lib/impot';
 
 export type Saisie = {
@@ -26,6 +26,15 @@ function charger(): Saisie | null {
   try { const v = localStorage.getItem(KEY); return v ? { ...VIDE, ...JSON.parse(v) } : null; } catch { return null; }
 }
 
+/** Lien partagé « ?impot=2340 » : seul le montant de l'impôt est lu, rien d'autre. */
+function depuisLien(): Saisie | null {
+  try {
+    const v = new URLSearchParams(window.location.search).get('impot');
+    const n = v == null ? null : lireMontant(v);
+    return n != null && n <= 10_000_000 ? { ...VIDE, mode: 'impot', impot: String(Math.round(n)) } : null;
+  } catch { return null; }
+}
+
 export type MonArgent = {
   saisie: Saisie;
   set: (p: Partial<Saisie>) => void;
@@ -39,9 +48,13 @@ export type MonArgent = {
 
 export function useMonArgent(): MonArgent {
   const initial = useMemo(charger, []);
-  const [saisie, setSaisie] = useState<Saisie>(initial ?? VIDE);
+  const lien = useMemo(depuisLien, []);
+  const [saisie, setSaisie] = useState<Saisie>(lien ?? initial ?? VIDE);
   const [memoriser, setMemoriser] = useState(initial != null);
+  // Tant que la saisie vient d'un lien partagé, on ne touche pas à ce qui est mémorisé sur l'appareil.
+  const vientDuLien = useRef(lien != null);
   useEffect(() => {
+    if (vientDuLien.current) return;
     try {
       if (memoriser) localStorage.setItem(KEY, JSON.stringify(saisie));
       else localStorage.removeItem(KEY);
@@ -57,10 +70,10 @@ export function useMonArgent(): MonArgent {
   const impot = saisie.mode === 'impot' ? lireMontant(saisie.impot) : estimation ? estimation.ir.impot : null;
   return {
     saisie,
-    set: (p) => setSaisie((s) => ({ ...s, ...p })),
+    set: (p) => { vientDuLien.current = false; setSaisie((s) => ({ ...s, ...p })); },
     memoriser,
-    setMemoriser,
-    effacer: () => { setSaisie(VIDE); setMemoriser(false); },
+    setMemoriser: (v) => { vientDuLien.current = false; setMemoriser(v); },
+    effacer: () => { vientDuLien.current = false; setSaisie(VIDE); setMemoriser(false); },
     impot,
     estimation,
   };

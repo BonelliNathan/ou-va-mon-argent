@@ -384,3 +384,23 @@ main { padding-bottom: var(--sp-16); }
 @media (max-width: 600px) {
   .ui-terme__def { position: fixed; left: var(--sp-4); right: var(--sp-4); top: auto; bottom: var(--sp-4); width: auto; max-width: none; }
 }
+
+/* Simulateur : profils d'exemple, partage et impression */
+.ui-btn--sm { min-height: 44px; padding: var(--sp-2) var(--sp-3); font-size: 0.9375rem; }
+.ui-sim__profils { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); }
+.ui-sim__profils-titre { flex-basis: 100%; font-size: 0.9375rem; color: var(--c-ink-2); }
+.ui-sim__partage { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-4); }
+.ui-sim__copie { font-size: 0.875rem; color: var(--c-ink-2); }
+.ui-sim__copie:empty { display: none; }
+
+/* Impression : le ticket et le détail, sans navigation ni formulaire, en noir sur blanc. */
+@media print {
+  :root { color-scheme: light; }
+  html, body { background: #fff !important; color: #000 !important; }
+  .ui-header, .ui-footer, .ui-sim, .ui-sim__voir, button, .ui-btn, .skip-link { display: none !important; }
+  .ui-hero__grid { display: block !important; }
+  .ui-ticket, .ui-card { box-shadow: none !important; border: 1px solid #000 !important; background: #fff !important; color: #000 !important; break-inside: avoid; }
+  a { color: #000 !important; }
+  a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 0.75em; word-break: break-all; }
+}
+.ui-sim__profils-detail { flex-basis: 100%; margin: 0; font-size: 0.875rem; color: var(--c-ink-2); }
