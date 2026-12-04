@@ -74,6 +74,13 @@ export function Hero(p: Props) {
 }
 
 /** La phrase « en clair » : la réponse au titre, avec le chiffre principal, avant tout jargon. */
+/** Nom parlé d'une mission pour la phrase d'accueil (« l’école »), sinon son nom court entre guillemets. */
+function simpleNom(nom: string): string {
+  if (nom === MISSION_ECOLE) return 'l’école';
+  if (nom === 'Défense') return 'la défense';
+  return `«\u00a0${court(nom)}\u00a0»`;
+}
+
 function EnClair({ sujet, aide, marches, prix, sim, argent }: Props) {
   if (sujet === 'argent') {
     if (!sim) return null;
@@ -81,8 +88,9 @@ function EnClair({ sujet, aide, marches, prix, sim, argent }: Props) {
     const [a, b] = repartir(sim, base);
     return (
       <p className="ui-hero__lead">
-        {base === 100 && argent.impot == null ? 'Sur 100 € d’impôt, ' : `Sur tes ${frNum(base, 0)} € d’impôt, `}
-        <Annote>{euros(a.montant)}</Annote> vont à «{'\u00a0'}{court(a.nom)}{'\u00a0'}» et {euros(b.montant)} à «{'\u00a0'}{court(b.nom)}{'\u00a0'}», les deux plus gros postes du budget de l’État.
+        {argent.impot == null
+          ? <>Sur 100 € d’impôt, environ <Annote>{frNum(a.montant, 0)} €</Annote> vont à {simpleNom(a.nom)} et {frNum(b.montant, 0)} € à {simpleNom(b.nom)}. Tape ton impôt ou choisis un profil pour voir ton ticket.</>
+          : <>Sur tes {frNum(base, 0)} € d’impôt, <Annote>{euros(a.montant)}</Annote> vont à «{'\u00a0'}{court(a.nom)}{'\u00a0'}» et {euros(b.montant)} à «{'\u00a0'}{court(b.nom)}{'\u00a0'}», les deux plus gros postes du budget de l’État.</>}
       </p>
     );
   }
@@ -92,7 +100,7 @@ function EnClair({ sujet, aide, marches, prix, sim, argent }: Props) {
     if (tot == null || !conv) return null;
     return (
       <p className="ui-hero__lead">
-        En {aide.annee_focus}, la France a versé {frNum(tot / 1000, 1)} milliards de dollars d’aide publique au développement, soit <Annote>{frNum(conv.parHab, 0)} € par habitant</Annote>.
+        En {aide.annee_focus}, la France a donné ou prêté {frNum(conv.mEur / 1000, 1)} milliards d’euros aux pays en développement, soit <Annote>{frNum(conv.parHab, 0)} € par habitant</Annote>.
       </p>
     );
   }
@@ -228,7 +236,7 @@ function HeroMetrics({ sujet, aide, marches, prix, sim, argent, onGoArgent }: Pr
     const r = marches.reference;
     return (
       <Metrics title={`Ticket : marchés ${marches.meta.annee}`} sub="Part des marchés à offre unique">
-        <MetricPrimary label="Marchés à offre unique" value={r.taux_national_pct} decimals={1} unit="%" hint={`National ${marches.meta.annee}, à nombre d’offres connu`} />
+        <MetricPrimary label="Marchés à offre unique" value={r.taux_national_pct} decimals={1} unit="%" hint={`France entière, ${marches.meta.annee}, marchés dont le nombre d’offres est connu`} />
         <Metric label="Sans les achats non mis en concurrence" value={r.taux_national_hors_spmc_pct} decimals={1} unit="%" hint="Procédures « sans publicité ni mise en concurrence » retirées" />
         {r.taux_robuste_national_pct != null && <Metric label="Gros marchés seulement" value={r.taux_robuste_national_pct} decimals={1} unit="%" hint="40 000 € et plus, hors accords-cadres et centrales d’achat" />}
       </Metrics>
