@@ -37,6 +37,20 @@ for (const w of [390, 1280]) {
       if (full) await page.screenshot({ path: path.join(out, `${s}-${m}-${w}-page.png`), fullPage: true });
     }
   }
+  // Mode « salaire » : couple, 2 enfants, 36 000 € et 30 000 € bruts par an.
+  if (simArg) {
+    await page.locator('[data-sujet="argent"]').first().click();
+    await page.locator('[data-mode-btn="simple"]').first().click();
+    await page.locator('[data-sim-mode="salaire"]').first().click();
+    await page.locator('[data-sim-situation]').selectOption('couple');
+    await page.getByLabel('Enfants à charge').selectOption('2');
+    await page.locator('[data-sim-brut]').fill('36000');
+    await page.getByLabel('Salaire brut annuel, conjoint (€)').fill('30000');
+    await page.waitForTimeout(2200);
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await page.screenshot({ path: path.join(out, `argent-salaire-${w}.png`) });
+    if (full) await page.screenshot({ path: path.join(out, `argent-salaire-${w}-page.png`), fullPage: true });
+  }
   await ctx.close();
 }
 await browser.close();

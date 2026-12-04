@@ -1,49 +1,69 @@
+import { useState, type ReactNode } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import type { AideApp, Marches, Mode, PrixUnitaires, Sujet } from '../lib/types';
-import { EASE_OUT, Metric, Metrics } from '../ui';
+import { frNum } from '../lib/format';
+import { court, MISSION_APD, MISSION_ECOLE, partDe, repartir, usdVersEurParHabitant, type Simulateur } from '../lib/budget';
+import type { MonArgent } from '../hooks/useMonArgent';
+import { Annote, EASE_OUT, Metric, MetricPrimary, Metrics } from '../ui';
+import { SimForm } from './MonArgent';
 
-type Props = { sujet: Sujet; mode: Mode; aide: AideApp | null; marches: Marches | null; prix: PrixUnitaires | null };
-
-const COPY: Record<Sujet, { eyebrow: string; meta: string; title: [string, string]; lead: string }> = {
-  aide: {
-    eyebrow: 'Aide publique au développement',
-    meta: '2024, source OCDE',
-    title: ['Où va l’aide française ', 'à l’étranger ?'],
-    lead: 'Versements nets de la France par zone, pays et organisation, d’après l’OCDE. Unités : millions de dollars US courants. L’aide militaire à l’Ukraine est hors APD et présentée à part.',
-  },
-  marches: {
-    eyebrow: 'Commande publique',
-    meta: 'Offre unique, source DECP',
-    title: ['Qui achète sans ', 'vraie concurrence ?'],
-    lead: 'Part des marchés publics n’ayant reçu qu’une seule offre, par acheteur, d’après les données essentielles (DECP). Un taux élevé n’est pas une preuve d’irrégularité.',
-  },
-  prix: {
-    eyebrow: 'Prix unitaires',
-    meta: 'Premier relevé, pièces de marchés publics',
-    title: ['Combien coûte ', 'une chaise d’école ?'],
-    lead: 'Prix unitaires de mobilier lus dans des pièces de marchés publics. Échantillon minuscule : chaque ligne renvoie à sa source.',
-  },
+type Props = {
+  sujet: Sujet; mode: Mode; aide: AideApp | null; marches: Marches | null; prix: PrixUnitaires | null;
+  sim: Simulateur | null; argent: MonArgent; onGoArgent: () => void;
 };
 
-export function Hero({ sujet, mode, aide, marches, prix }: Props) {
+const COPY: Record<Sujet, { meta: string; title: string }> = {
+  argent: { meta: 'Simulateur, impôt sur le revenu 2026 et budget de l’État 2026', title: 'Où va mon argent ?' },
+  aide: { meta: 'Aide publique au développement, 2024, source OCDE', title: 'Où va l’aide française à l’étranger ?' },
+  marches: { meta: 'Commande publique, offre unique, source DECP', title: 'Qui achète sans vraie concurrence ?' },
+  prix: { meta: 'Prix unitaires, premier relevé, pièces de marchés publics', title: 'Combien coûte une chaise d’école ?' },
+};
+
+const euros = (n: number) => `${frNum(n, n < 100 ? 2 : 0)} €`;
+/** Espace insécable avant « ? » pour éviter un point d'interrogation orphelin. */
+const nbsp = (t: string) => t.replace(/ ([?!:;])/g, '\u00a0$1');
+
+function Lien({ href, children }: { href: string; children: ReactNode }) {
+  return <a href={href} target="_blank" rel="noreferrer">{children}</a>;
+}
+
+/** Ligne des sources et de la fiabilité, avec « Copier le lien » de la vue. */
+function Sources({ children, fiab }: { children: ReactNode; fiab: string }) {
+  const [copie, setCopie] = useState(false);
+  const copier = () => {
+    navigator.clipboard?.writeText(window.location.href).then(() => { setCopie(true); window.setTimeout(() => setCopie(false), 2500); }).catch(() => {});
+  };
+  return (
+    <p className="ui-hero__src">
+      <span>Sources : {children}.</span> <span>Fiabilité : {fiab}.</span>{' '}
+      <button type="button" className="ui-linkbtn" onClick={copier}>Copier le lien de cette vue</button>
+      <span className="ui-hero__copied" role="status" aria-live="polite">{copie ? 'Lien copié.' : ''}</span>
+    </p>
+  );
+}
+
+export function Hero(p: Props) {
+  const { sujet, mode } = p;
   const reduce = useReducedMotion();
   const c = COPY[sujet];
   const fade = reduce
     ? {}
     : { initial: { opacity: 0, y: 14 }, animate: { opacity: 1, y: 0 }, exit: { opacity: 0, y: -8 }, transition: { duration: 0.45, ease: EASE_OUT } };
+  const simple = mode === 'simple';
   return (
     <AnimatePresence mode="wait" initial={false}>
-      <motion.div key={sujet} {...fade} className={`ui-hero__grid${mode === 'simple' ? '' : ' ui-hero__grid--solo'}`}>
+      <motion.div key={sujet} {...fade} className={`ui-hero__grid${simple || sujet === 'argent' ? '' : ' ui-hero__grid--solo'}`}>
         <div className="ui-hero__text">
-          <p className="ui-hero__meta">{c.eyebrow}, {c.meta.charAt(0).toLowerCase() + c.meta.slice(1)}</p>
-          <h1 aria-label={c.title.join('')}>
-            {c.title[0].trimEnd()}{' '}<span className="ui-hero__q">{c.title[1].replace(/ ([?!:;])/g, ' $1')}</span>
-          </h1>
-          <p className="ui-hero__lead">{c.lead}</p>
+          <p className="ui-hero__meta">{c.meta}</p>
+          <h1>{nbsp(c.title)}</h1>
+          <EnClair {...p} />
+          {sujet !== 'argent' && <SourcesDe {...p} />}
+          {sujet === 'argent' && <SimForm argent={p.argent} />}
+          {sujet === 'argent' && <SourcesDe {...p} />}
         </div>
-        {mode === 'simple' && (
+        {(simple || sujet === 'argent') && (
           <div className="ui-hero__metrics">
-            <HeroMetrics sujet={sujet} aide={aide} marches={marches} prix={prix} />
+            <HeroMetrics {...p} />
           </div>
         )}
       </motion.div>
@@ -51,41 +71,149 @@ export function Hero({ sujet, mode, aide, marches, prix }: Props) {
   );
 }
 
-function HeroMetrics({ sujet, aide, marches, prix }: Omit<Props, 'mode'>) {
+/** La phrase « en clair » : la réponse au titre, avec le chiffre principal, avant tout jargon. */
+function EnClair({ sujet, aide, marches, prix, sim, argent }: Props) {
+  if (sujet === 'argent') {
+    if (!sim) return null;
+    const base = argent.impot != null && argent.impot > 0 ? argent.impot : 100;
+    const [a, b] = repartir(sim, base);
+    return (
+      <p className="ui-hero__lead">
+        {base === 100 && argent.impot == null ? 'Sur 100 € d’impôt, ' : `Sur tes ${frNum(base, 0)} € d’impôt, `}
+        <Annote>{euros(a.montant)}</Annote> financent la mission « {court(a.nom)} » et {euros(b.montant)} la mission « {court(b.nom)} ».
+      </p>
+    );
+  }
+  if (sujet === 'aide' && aide && sim) {
+    const tot = aide.agregats.find((x) => x.code === 'ALLR')?.net_2024;
+    const conv = tot != null ? usdVersEurParHabitant(sim, tot, aide.annee_focus) : null;
+    if (tot == null || !conv) return null;
+    return (
+      <p className="ui-hero__lead">
+        En {aide.annee_focus}, la France a versé {frNum(tot / 1000, 1)} milliards de dollars d’aide publique au développement, soit <Annote>{frNum(conv.parHab, 0)} € par habitant</Annote>.
+      </p>
+    );
+  }
+  if (sujet === 'marches' && marches) {
+    const t = marches.reference.taux_national_pct;
+    return (
+      <p className="ui-hero__lead">
+        En {marches.meta.annee}, environ <Annote>1 marché public sur {Math.round(100 / t)}</Annote> n’a reçu qu’une seule offre ({frNum(t, 1)} %). Ce n’est pas une preuve d’irrégularité.
+      </p>
+    );
+  }
+  if (sujet === 'prix' && prix) {
+    const ch = prix.lignes.filter((l) => l.categorie === 'chaise').map((l) => l.prix_ht);
+    if (!ch.length) return null;
+    return (
+      <p className="ui-hero__lead">
+        Dans les pièces relevées, une chaise d’école coûte <Annote>entre {frNum(Math.min(...ch), 2)} et {frNum(Math.max(...ch), 2)} € HT</Annote> selon l’année et le modèle. Échantillon minuscule : chaque ligne renvoie à sa source.
+      </p>
+    );
+  }
+  return null;
+}
+
+function SourcesDe({ sujet, aide, marches, prix, sim }: Props) {
+  if (sujet === 'argent') return (
+    <Sources fiab="estimation, ton avis d’impôt fait foi">
+      <Lien href={sim?.budget.source_url ?? 'https://www.assemblee-nationale.fr/dyn/17/textes/l17t0227_texte-adopte-seance'}>LFI 2026, état B</Lien>,{' '}
+      <Lien href="https://www.impots.gouv.fr/www2/fichiers/documentation/brochure/ir_2026/pdf_som/21-calcul_impot_369a382.pdf">barème IR 2026 (impots.gouv)</Lien>,{' '}
+      <Lien href="https://www.service-public.gouv.fr/particuliers/vosdroits/F2302">cotisations (service-public)</Lien>
+    </Sources>
+  );
+  if (sujet === 'aide') return (
+    <Sources fiab="vérifié">
+      <Lien href="https://sdmx.oecd.org/public/rest/data/OECD.DCD.FSD,DSD_DAC2@DF_DAC2A,1.7/FRA..206.USD.V?startPeriod=2020&endPeriod=2024&format=csvfilewithlabels">OCDE DAC2A {aide?.annee_focus ?? ''}</Lien>,{' '}
+      <Lien href={sim?.change.source_url ?? 'https://data.ecb.europa.eu/data/datasets/EXR/EXR.A.USD.EUR.SP00.A'}>taux de change BCE</Lien>,{' '}
+      <Lien href={sim?.population.source_url ?? 'https://www.insee.fr/fr/statistiques/5225246'}>population INSEE au 1er janvier 2026</Lien>
+    </Sources>
+  );
+  if (sujet === 'marches') return (
+    <Sources fiab={marches?.meta.fiabilite ?? 'vérifié'}>
+      <Lien href="https://data.economie.gouv.fr/explore/dataset/decp-2022-marches-valides/">DECP, data.economie.gouv.fr</Lien>
+    </Sources>
+  );
+  return (
+    <Sources fiab={prix?.meta ? 'vérifié, très petit échantillon' : 'vérifié'}>pièces de marchés publiées par les acheteurs (liens dans le tableau)</Sources>
+  );
+}
+
+/** Ligne « ta part » commune aux tickets des sujets. */
+function TaPart({ label, montant, hint, onGo }: { label: string; montant: number | null; hint?: ReactNode; onGo: () => void }) {
+  return (
+    <Metric
+      label={label}
+      display={montant == null ? <button type="button" className="ui-linkbtn ui-linkbtn--ticket" onClick={onGo}>Calcule-la</button> : euros(montant)}
+      hint={hint}
+    />
+  );
+}
+
+function HeroMetrics({ sujet, aide, marches, prix, sim, argent, onGoArgent }: Props) {
+  const impot = argent.impot != null && argent.impot > 0 ? argent.impot : null;
+  if (sujet === 'argent' && sim) {
+    const base = impot ?? 100;
+    const parts = repartir(sim, base);
+    const top = parts.slice(0, 5);
+    const reste = parts.slice(5);
+    const d = base < 1000 ? 2 : 0;
+    const e = argent.estimation;
+    return (
+      <Metrics title="Ton ticket" sub="Impôt sur le revenu, réparti comme le budget de l’État 2026">
+        <MetricPrimary
+          label={impot ? (argent.saisie.mode === 'salaire' ? 'Ton impôt sur le revenu estimé' : 'Ton impôt sur le revenu') : 'Exemple pour 100 € d’impôt'}
+          value={base}
+          decimals={0}
+          unit="€"
+          hint={e ? `${frNum(e.ir.parts, 1)} part${e.ir.parts > 1 ? 's' : ''}, revenu net imposable ${frNum(e.ir.revenuNetImposable, 0)} €` : impot ? undefined : 'Saisis ton impôt ou ton salaire à gauche'}
+        />
+        {top.map((m) => <Metric key={m.nom} label={`dont ${court(m.nom)}`} value={m.montant} decimals={d} unit="€" flow />)}
+        <Metric label={`dont les ${reste.length} autres missions`} value={reste.reduce((a, m) => a + m.montant, 0)} decimals={d} unit="€" flow />
+      </Metrics>
+    );
+  }
   if (sujet === 'aide' && aide) {
+    const tot = aide.agregats.find((x) => x.code === 'ALLR')?.net_2024 ?? null;
     const afr = aide.packs.afrique.lignes.find((l) => l.code === 'F')?.net_2024 ?? null;
     const multi = aide.multilaterales?.reduce((a, m) => a + (m.net_2024 || 0), 0) ?? null;
-    const ukr = aide.pays.find((p) => p.code === 'UKR')?.net_2024 ?? null;
-    const pse = aide.pays.find((p) => p.code === 'PSE')?.net_2024 ?? null;
+    const ukr = aide.pays.find((x) => x.code === 'UKR')?.net_2024 ?? null;
+    const conv = tot != null && sim ? usdVersEurParHabitant(sim, tot, aide.annee_focus) : null;
     return (
-      <Metrics title="Ticket : aide 2024" sub="APD nette, millions de dollars US courants">
-        <Metric label="Organisations multilatérales" value={multi} unit="M USD" hint="Banque mondiale, ONU, UE… (somme des contributions nettes)" />
-        <Metric label="Afrique (agrégat OCDE)" value={afr} unit="M USD" hint="APD nette bilatérale 2024" delay={0.06} />
-        <Metric label="Ukraine (APD nette)" value={ukr} unit="M USD" hint="Hors aide militaire" delay={0.12} />
-        <Metric label="Territoires palestiniens" value={pse} unit="M USD" hint="Israël : aucune ligne APD" delay={0.18} />
+      <Metrics title={`Ticket : aide ${aide.annee_focus}`} sub="APD nette, millions de dollars US courants">
+        <MetricPrimary label="Total versé, tous receveurs" value={tot} unit="M USD" hint={conv ? `soit ${frNum(conv.mEur, 0)} M€ et ${frNum(conv.parHab, 0)} € par habitant (taux BCE ${aide.annee_focus} : ${frNum(conv.taux, 4)} $ pour 1 €)` : undefined} />
+        <Metric label="dont organisations multilatérales" value={multi} unit="M USD" hint="Banque mondiale, ONU, UE…" />
+        <Metric label="dont Afrique (agrégat OCDE)" value={afr} unit="M USD" />
+        <Metric label="dont Ukraine" value={ukr} unit="M USD" hint="Hors aide militaire" />
+        {sim && <TaPart label="Ta part (mission APD du budget de l’État)" montant={impot ? partDe(sim, MISSION_APD, impot) : null} onGo={onGoArgent} hint={impot ? 'L’APD OCDE compte aussi des prêts et la part française du budget de l’UE : elle dépasse cette mission.' : undefined} />}
       </Metrics>
     );
   }
   if (sujet === 'marches' && marches) {
     const r = marches.reference;
     return (
-      <Metrics title={marches ? `Ticket : commande publique ${marches.meta.annee}` : 'Ticket : commande publique'} sub="Part des marchés à offre unique">
-        <Metric label="Marchés à offre unique" value={r.taux_national_pct} decimals={1} unit="%" hint={`National ${marches.meta.annee}, à nombre d’offres connu`} />
-        <Metric label="Hors marchés sans concurrence" value={r.taux_national_hors_spmc_pct} decimals={1} unit="%" hint="Sans les marchés passés sans mise en concurrence" delay={0.06} />
-        {r.taux_robuste_national_pct != null && <Metric label="Indicateur robuste" value={r.taux_robuste_national_pct} decimals={1} unit="%" hint="≥ 40 000 €, hors accords-cadres et centrales" delay={0.12} />}
-        <Metric label="Acheteurs analysés" value={marches.acheteurs.length} hint="Avec au moins 50 marchés à nombre d’offres connu" delay={0.18} />
+      <Metrics title={`Ticket : commande publique ${marches.meta.annee}`} sub="Part des marchés à offre unique">
+        <MetricPrimary label="Marchés à offre unique" value={r.taux_national_pct} decimals={1} unit="%" hint={`National ${marches.meta.annee}, à nombre d’offres connu`} />
+        <Metric label="Hors marchés sans concurrence" value={r.taux_national_hors_spmc_pct} decimals={1} unit="%" />
+        {r.taux_robuste_national_pct != null && <Metric label="Indicateur robuste" value={r.taux_robuste_national_pct} decimals={1} unit="%" hint="≥ 40 000 €, hors accords-cadres et centrales" />}
+        <Metric label="Acheteurs analysés" value={marches.acheteurs.length} hint="Avec au moins 50 marchés à nombre d’offres connu" />
+        <Metric label="Ta part" display={<span className="ui-metric__text">non calculée</span>} hint="Les montants DECP sont des plafonds d’accords-cadres : ils ne s’additionnent pas." />
       </Metrics>
     );
   }
   if (sujet === 'prix' && prix) {
     const acheteurs = new Set(prix.lignes.map((l) => l.acheteur)).size;
-    const chaises = prix.lignes.filter((l) => l.categorie === 'chaise').map((l) => l.prix_ht);
+    const ch = prix.lignes.filter((l) => l.categorie === 'chaise').map((l) => l.prix_ht);
     return (
       <Metrics title="Ticket : prix unitaires" sub="Premier relevé, mobilier scolaire">
+        {ch.length > 0 && (
+          <MetricPrimary label="Chaise d’école : prix relevés" unit="€ HT" hint={`${ch.length} lignes, selon l’année et le modèle`}>
+            <span className="tnum">{frNum(Math.min(...ch), 2)}</span><span className="ui-metric__a"> à </span><span className="tnum">{frNum(Math.max(...ch), 2)}</span>
+          </MetricPrimary>
+        )}
         <Metric label="Lignes de prix relevées" value={prix.lignes.length} hint="Chaque ligne cite sa pièce source" />
-        <Metric label="Acheteurs" value={acheteurs} hint="Échantillon non représentatif" delay={0.06} />
-        {chaises.length > 0 && <Metric label="Chaise : prix le plus bas relevé" value={Math.min(...chaises)} decimals={2} unit="€ HT" delay={0.12} />}
-        {chaises.length > 0 && <Metric label="Chaise : prix le plus haut relevé" value={Math.max(...chaises)} decimals={2} unit="€ HT" delay={0.18} />}
+        <Metric label="Acheteurs" value={acheteurs} hint="Échantillon non représentatif" />
+        {sim && <TaPart label={`Ta part (mission ${MISSION_ECOLE})`} montant={impot ? partDe(sim, MISSION_ECOLE, impot) : null} onGo={onGoArgent} hint="Les chaises relevées sont achetées par des communes (Vélizy, Saint-Carreuc) sur leur budget, pas par cette mission de l’État." />}
       </Metrics>
     );
   }
