@@ -1,7 +1,7 @@
 // Composants du design system « Où va mon argent ». Voir docs/DESIGN-SYSTEM.md.
-import { animate, motion, useInView, useMotionValue, useReducedMotion, useTransform } from 'motion/react';
+import { AnimatePresence, animate, motion, useInView, useMotionValue, useReducedMotion, useTransform } from 'motion/react';
 import { useEffect, useId, useRef, type ReactNode } from 'react';
-import { AlertTriangle, Info } from 'lucide-react';
+import { AlertTriangle, Info, X } from 'lucide-react';
 import { frNum } from '../lib/format';
 
 const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(' ');
@@ -172,5 +172,29 @@ export function Callout({ tone = 'info', children }: { tone?: 'info' | 'warn'; c
       {tone === 'warn' ? <AlertTriangle aria-hidden /> : <Info aria-hidden />}
       <div>{children}</div>
     </div>
+  );
+}
+
+/* ---------- Sheet (panneau bas, mobile) ---------- */
+/** Panneau fixé en bas de l'écran : explication d'un élément touché sans quitter le graphe des yeux. */
+export function Sheet({ open, onClose, children, label }: { open: boolean; onClose: () => void; children: ReactNode; label: string }) {
+  const reduce = useReducedMotion();
+  return (
+    <AnimatePresence>
+      {open && (
+        <motion.div
+          className="ui-sheet"
+          role="dialog"
+          aria-label={label}
+          initial={reduce ? false : { y: '110%' }}
+          animate={{ y: 0 }}
+          exit={reduce ? { opacity: 0 } : { y: '110%' }}
+          transition={{ type: 'spring', stiffness: 380, damping: 36 }}
+        >
+          <button type="button" className="ui-sheet__close" onClick={onClose} aria-label="Fermer l’explication"><X aria-hidden /></button>
+          {children}
+        </motion.div>
+      )}
+    </AnimatePresence>
   );
 }
