@@ -32,6 +32,22 @@ Autres fichiers :
 
 Aucun outil ni réseau nécessaire : double-cliquer sur `index.html` (les données sont recopiées dans la page, elle s'ouvre en `file://`). Survoler une barre affiche une explication.
 
+## Site React (`app/`) : construire, vérifier, publier
+
+```bash
+cd app && npm ci && npm run build   # tsc + vite + pré-rendu : app/dist/ (15 pages HTML lisibles sans JavaScript)
+```
+
+- Adresse publique et sous-dossier dans **une seule** constante : `app/site.config.mjs`
+  (`SITE_URL`, par défaut `https://bonellinathan.github.io/ou-va-mon-argent` ; `BASE_PATH`, par défaut `/`).
+  Surcharge : `SITE_URL=https://mon-domaine.fr BASE_PATH=/ npm run build`.
+- Le build produit aussi `sitemap.xml`, `robots.txt` (moteurs et robots IA autorisés), `llms.txt`, `llms-full.txt`,
+  une version `index.md` de chaque page, `404.html` et les CSV de `/donnees/`.
+- Publication (non activée) : n'importe quel hébergeur statique sert `app/dist/`. Pour GitHub Pages en sous-dossier,
+  construire avec `BASE_PATH=/ou-va-mon-argent/` puis publier `dist/` (Settings → Pages). Ensuite : Google Search Console
+  et Bing Webmaster Tools, envoi du sitemap.
+- SEO, référencement IA et accessibilité (état RGAA) : `docs/seo-a11y.md`.
+
 ## Simulateur « Mon argent »
 
 Le bouton **« Où va mon argent ? »** de l'en-tête mène au simulateur (`#argent`), qui permet de saisir son impôt sur le revenu, ou son salaire brut avec sa

@@ -97,10 +97,10 @@ Ordre d'import (dans `main.tsx`) : `tokens` → `base` → `components` → `app
 |---|---|---|
 | **Card** | `<Card kicker title desc actions id>` / `.ui-card` | Un bloc = une carte. `kicker` en petites capitales (« ZOOM », « CLASSEMENT · 2025 »). Apparition au scroll (`whileInView`, une fois). |
 | **Metric** | `<Metric label value unit decimals hint color>` | Ligne de ticket : libellé, pointillés de conduite, montant en Courier Prime avec compteur animé (`CountUp`), unité en petit, précision dessous. `Metrics` = le ticket (titre, sous-titre, bord dentelé). Unité **toujours** affichée. |
-| **Chart** | `<ChartFrame height label legend>` | Toujours enveloppé ; hauteur calculée (nb de barres × hauteur de ligne + 40). Couleurs via `useChartTheme()`. Libellés d'axe avec `WrapTick`, valeurs en bout de barre avec `EndLabel`. |
-| **Tabs** | `<Tabs items value onChange label role>` | Pastille animée (`layoutId`). `role="tablist"` pour la navigation de sujets, `role="group"` + `aria-pressed` pour Simple/Détaillé. |
+| **Chart** | `<ChartFrame height label legend table>` | `table` = `{ caption, colonnes, lignes }` : rend sous le graphe « Voir les données en tableau (N lignes) » (`<details>`, `caption`, `th scope`). **Obligatoire pour tout nouveau graphe.** Toujours enveloppé ; hauteur calculée (nb de barres × hauteur de ligne + 40). Couleurs via `useChartTheme()`. Libellés d'axe avec `WrapTick`, valeurs en bout de barre avec `EndLabel`. |
+| **Tabs** | `<Tabs items value hrefOf label>` ou `<Tabs items value onChange label>` | Pastille animée (`layoutId`). Avec `hrefOf` : **vrais liens** `<a href>` et `aria-current="page"` (sujets, Simple/Détaillé). Sans : boutons `aria-pressed` dans un `role="group"` (sélecteur du simulateur). Plus de `role="tab"`. |
 | **Table** | `.ui-table` dans `.ui-table-wrap` (`--tall`) | En-tête collant, zébrage, survol bleu doux, colonnes numériques alignées à droite (`.num` ou `data-num-from="N"`). Défilement horizontal **dans** le conteneur, avec ombre de bord. |
-| **Filter** | `<Field label>` + `.ui-input` / `.ui-select` | Étiquette au-dessus, hauteur ≥ 44 px, police ≥ 16 px sur mobile (évite le zoom iOS). |
+| **Filter** | `<Field label hint error>` + `.ui-input` / `.ui-select` | `hint` et `error` sous le champ, reliés par `aria-describedby` ; erreur explicite en `role="alert"` + `aria-invalid` (`<Montant>` du simulateur). Étiquette au-dessus, hauteur ≥ 44 px, police ≥ 16 px sur mobile (évite le zoom iOS). |
 | **Switch** | `<Switch checked onChange title>` | Case à cocher stylée en interrupteur, description sous le titre. |
 | **Badge** | `<Badge tone>` | `ok` vérifié, `warn` partiel, `info`, neutre. Pastille + texte. |
 | **Button** | `<Button variant>` | `primary` (encre → bleu au survol), `secondary`, `ghost`. ≥ 44 px, effet d'appui `scale(.97)`. |
@@ -115,9 +115,11 @@ Ordre d'import (dans `main.tsx`) : `tokens` → `base` → `components` → `app
 | **Annotation** | `<Annote>` | Soulignement tracé à la main (Rough Notation) en rouge tampon sur le chiffre clé de la phrase « en clair ». **Une seule par page.** Statique sous `prefers-reduced-motion` ; redessinée au changement de thème. |
 | **Sources du hero** | `.ui-hero__src` | Ligne discrète sous la phrase « en clair » : « Sources : …, Fiabilité : … », puis « Copier le lien de cette vue » (bouton lien, confirmation en `aria-live`). |
 | **Formulaire du simulateur** | `<SimForm>` / `.ui-sim` | Dans le hero « Mon argent », sous le titre : sélecteur « Je connais mon impôt / J’indique mon salaire », champs `.ui-input` / `.ui-select` (impôt en gros, `.ui-input--big`), cases `.ui-check`, note de confidentialité (« Calcul fait dans ton navigateur : rien n’est envoyé »). Mobile d'abord : une colonne, champs ≥ 44 px. |
+| **Calculer ma part (hero)** | `MaPart` dans `Hero.tsx` / `.ui-hero__part` | Hero des sujets en Simple, sous les sources : « Combien paies-tu d’impôt sur le revenu ? » + bouton « Calculer ma part ». Même saisie et même mémorisation que le simulateur (`useMonArgent`), remplit la ligne « Ta part » du ticket, résultat en `role="status"`, lien « Simulateur complet → ». Pas de décor de remplissage. |
+| **Pages texte** | `<ContentPage>` / `.ui-prose` (`--facile`) | Méthode, Questions fréquentes, Données, Accessibilité, Facile à lire : Markdown de `app/content/*.md`, colonne de 72 caractères, tableaux `.ui-table`. |
 | **Barres par mission** | `.ui-parts` | Liste ordonnée des missions : nom, barre horizontale (la première en rouge tampon, les autres en bleu), montant, part en %. Sous 640 px, nom et montant sur la première ligne, barre et % sur la seconde. |
 
-**Vue dans l'adresse** : `#sujet` ou `#sujet/detaille` (ex. `#aide/detaille`), écrite avec `history.replaceState`. Sans sujet connu, l'accueil est « Aide à l'étranger » (les trois onglets de sujet : Aide, Marchés, Prix).
+**Vue dans l'adresse** : de vrais chemins (`/aide/`, `/aide/detaille/`, `/marches/`, `/prix/`, `/mon-argent/`, `/methode/`…), définis dans `app/src/routes.ts` (titre, description, canonique, JSON-LD). Les anciens liens `#aide/detaille` sont redirigés. L'accueil `/` est « Aide à l'étranger » en Simple. Tout lien interne est un `<a href>` (le routeur intercepte le clic) ; chaque page est pré-rendue en HTML au build.
 Le simulateur « Mon argent » n'est **pas** un onglet et pas la page d'accueil (demande de Nathan, déc. 2026) : un bouton
 plein « Où va mon argent ? » (`.app-sim-link`, même style que le bouton principal, souligné en rouge tampon quand on y
 est) est placé juste après les onglets de sujet, dans l'en-tête ; sur mobile, il passe à droite de la ligne des sujets.
@@ -155,14 +157,17 @@ Points de contrôle testés : **360, 390, 768, 1280, 1440 px**.
 - **Cibles tactiles** ≥ 44 px (boutons, onglets, champs, fermeture du panneau).
 - **Structure** : un seul `h1` (hero), `h2` pour les cartes et le pied de page, `h3` pour les sous-parties. Lien d'évitement « Aller au contenu ».
 - **Langue** : `lang="fr"`, nombres au format français (`frNum`).
+- **Focus non masqué** : `scroll-padding-top` = hauteur de l'en-tête collant ; après une navigation, le focus va sur `<main>`.
+- **Données** : chaque graphe a son tableau ; le simulateur annonce son résultat (`aria-live`, 600 ms d'attente).
+- **État RGAA critère par critère** : `docs/seo-a11y.md`.
 - **Audit** : `node app/scripts/a11y-check.mjs` (axe-core, WCAG 2 A/AA) → 0 violation attendue.
 
 ## 7. Vérification (obligatoire avant de dire « fini »)
 
 ```bash
 cd app
-npm run build                 # tsc + vite
-npm run check:visual          # construit, lance son propre vite preview (port 4179), 30 vues, sort 1 si débordement
+npm run build                 # tsc + vite + pré-rendu (échoue si une page n'a pas 1 h1, un titre, ≥ 80 mots)
+npm run check:visual          # construit, lance son propre vite preview (port 4179), 40 vues, sort 1 si débordement
 node scripts/a11y-check.mjs [--dark]   # axe-core sur 12 vues, clair ou sombre
 node scripts/scroll-shot.mjs <sortie.png> <largeur> <sujet> <mode> <scrollY>        # en-têtes collants (serveur preview intégré)
 node scripts/interaction-shots.mjs <dossier>   # survol, zoom, tap mobile, focus
@@ -201,3 +206,6 @@ Avant une capture, vérifier que le bundle servi correspond au build (`curl -s <
 ## 10. En-tête sur mobile
 
 - ≤ 760 px : l'en-tête est une **grille 2 colonnes** — ligne 1 : marque à gauche, Simple/Détaillé + bascule thème à droite ; ligne 2 : onglets sujets. Hauteur fixe (≈ 121 px à 360 et 390), pas de repli au défilement.
+
+**Sous 360 px** (320 px, zoom 400 %) : le bouton « Où va mon argent ? » passe sur une 3ᵉ ligne pleine largeur, sous les
+trois sujets, pour qu'aucun sujet ne soit masqué.
