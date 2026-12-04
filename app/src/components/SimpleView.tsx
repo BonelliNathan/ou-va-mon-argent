@@ -14,14 +14,15 @@ import type { AideApp, Drill } from '../lib/types';
 import { frNum } from '../lib/format';
 import { useNarrow } from '../hooks/useNarrow';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
-import { Button, Callout, Card, ChartFrame } from '../ui';
+import { Button, Callout, Card, ChartFrame, Sheet } from '../ui';
 import { useChartTheme } from '../ui/theme';
-import { axisProps, WrapTick } from '../ui/charts';
+import { axisProps, EndLabel, WrapTick } from '../ui/charts';
 
 
 type Props = { data: AideApp };
 
-type Row = { key: string; label: string; value: number; tip: string; drill: Drill };
+/** `shown` : valeur réelle avec unité (survol, explication) ; `short` : étiquette en bout de barre. */
+type Row = { key: string; label: string; value: number; tip: string; drill: Drill; shown?: string; short?: string };
 
 function CustomTip({ active, payload }: { active?: boolean; payload?: { payload: Row }[] }) {
   if (!active || !payload?.[0]) return null;
@@ -29,7 +30,7 @@ function CustomTip({ active, payload }: { active?: boolean; payload?: { payload:
   return (
     <div className="ui-tooltip">
       <strong>{p.label}</strong>
-      <div className="ui-tooltip__value">{frNum(p.value, 1)} <small>M USD · 2024</small></div>
+      <div className="ui-tooltip__value">{p.shown}</div>
       <p>{p.tip}</p>
       <em>Cliquez pour zoomer</em>
     </div>
@@ -42,7 +43,7 @@ export function SimpleView({ data }: Props) {
   const narrow = useNarrow();
   const go = (d: Drill) => { setSel(null); setDrill(d); };
 
-  const rows: Row[] = useMemo(() => {
+  const rawRows = useMemo((): Row[] => {
     if (drill.kind === 'root') {
       const byRegion = new Map<string, number>();
       for (const p of data.pays) {
@@ -194,7 +195,9 @@ export function SimpleView({ data }: Props) {
         rowsU.push({
           key: e.libelle.slice(0, 40),
           label: `${e.libelle.slice(0, 42)}… (${e.unite})`,
-          value: e.unite.includes('Md') ? v * 1000 : v, // rough: Md€ → « M » proxy for bar length only
+          value: e.unite.includes('Md') ? v * 1000 : v, // Md€ ×1000 : longueur de barre seulement (voir l'avertissement)
+          shown: `${frNum(v, 2)} ${e.unite}`,
+          short: e.unite.includes('Md') ? `${frNum(v, 1)} Md€` : frNum(v, 0),
           tip: `HORS APD · ${e.organisme}. Compté : ${e.ce_qui_est_compte.slice(0, 180)}… Ne compte pas : ${e.ce_qui_ne_l_est_pas.slice(0, 120)}… Fiabilité : ${e.fiabilite}.`,
           drill: { kind: 'pack', pack: 'ukraine' },
         });
@@ -245,6 +248,7 @@ export function SimpleView({ data }: Props) {
     }
     return [];
   }, [data, drill]);
+  const rows: Row[] = useMemo(() => rawRows.map((r) => ({ ...r, shown: r.shown ?? `${frNum(r.value, 1)} M USD`, short: r.short ?? frNum(r.value, 0) })), [rawRows]);
 
   const title =
     drill.kind === 'root'
@@ -267,6 +271,7 @@ export function SimpleView({ data }: Props) {
 
   const theme = useChartTheme(narrow);
   const rowH = narrow ? 46 : 40;
+  const labelRoom = rows.some((r) => (r.short || '').length > 5);
   const height = Math.max(260, rows.length * rowH + 40);
   const yWidth = narrow ? 112 : 200;
   const colorOf = (r: Row, i: number) => {
@@ -275,7 +280,7 @@ export function SimpleView({ data }: Props) {
     return theme.series[0];
   };
   const isContext = (r: Row) => drill.kind === 'root' && !r.key.startsWith('pack-');
-  const cur = rows.find((r) => r.key === sel) || null;
+    const cur = rows.find((r) => r.key === sel) || null;
 
   return (
     <Card
@@ -312,7 +317,7 @@ export function SimpleView({ data }: Props) {
         }
       >
         <ResponsiveContainer width="100%" height="100%">
-          <BarChart key={JSON.stringify(drill)} data={rows} layout="vertical" margin={{ left: 0, right: narrow ? 52 : 64, top: 4, bottom: 4 }} barCategoryGap={narrow ? 10 : 9}>
+          <BarChart key={JSON.stringify(drill)} data={rows} layout="vertical" margin={{ left: 0, right: (narrow ? 44 : 56) + (labelRoom ? 14 : 0), top: 4, bottom: 4 }} barCategoryGap={narrow ? 10 : 9}>
             <CartesianGrid horizontal={false} stroke={theme.grid} />
             <XAxis type="number" domain={[0, 'dataMax']} tickFormatter={(v) => frNum(v as number, 0)} {...axisProps(theme)} tickCount={narrow ? 3 : 5} />
             <YAxis type="category" dataKey="label" width={yWidth} interval={0} axisLine={false} tickLine={false} tick={(p: object) => <WrapTick {...p} max={narrow ? 15 : 26} theme={theme} />} />
@@ -335,21 +340,30 @@ export function SimpleView({ data }: Props) {
               {rows.map((r, i) => (
                 <Cell key={r.key} fill={colorOf(r, i)} fillOpacity={isContext(r) ? 0.35 : sel && sel !== r.key ? 0.45 : 1} />
               ))}
-              <LabelList dataKey="value" position="right" formatter={(v: unknown) => frNum(v as number, 0)} fill={theme.ink} fontSize={theme.fontSize} fontWeight={600} />
+              <LabelList dataKey="short" content={(props: object) => <EndLabel {...props} fill={theme.ink} fontSize={theme.fontSize} />} />
             </Bar>
           </BarChart>
         </ResponsiveContainer>
       </ChartFrame>
-      {cur ? (
+      {!narrow && cur && (
         <div className="ui-explain" role="status">
           <strong>{cur.label}</strong>
-          <div className="tnum">{frNum(cur.value, 1)} M USD (2024)</div>
+          <div className="tnum">{cur.shown}</div>
           <p>{cur.tip}</p>
           <Button variant="primary" onClick={() => go(cur.drill)}>Zoomer <ArrowRight aria-hidden /></Button>
         </div>
-      ) : narrow && rows.length ? (
-        <p className="ui-note">Touchez une barre : l’explication s’affiche ici.</p>
-      ) : null}
+      )}
+      {narrow && rows.length > 0 && <p className="ui-note">Touchez une barre : l’explication s’affiche en bas de l’écran.</p>}
+      <Sheet open={narrow && !!cur} onClose={() => setSel(null)} label="Explication de la barre touchée">
+        {cur && (
+          <>
+            <strong>{cur.label}</strong>
+            <div className="ui-sheet__value tnum">{cur.shown}</div>
+            <p>{cur.tip}</p>
+            <Button variant="primary" onClick={() => go(cur.drill)}>Zoomer <ArrowRight aria-hidden /></Button>
+          </>
+        )}
+      </Sheet>
       {drill.kind === 'pack' && drill.pack === 'ukraine' && (
         <Callout tone="warn">
           <strong>Échelles différentes.</strong> Les barres « Md€ » hors APD sont multipliées par 1000 pour le dessin seulement : ce ne sont pas des M USD. Lisez le survol. Fiabilité Kiel : partielle (méthode d’institut).

@@ -41,3 +41,15 @@ export const axisProps = (t: ChartTheme) => ({
   axisLine: false,
   tickLine: false,
 });
+
+type EndProps = { x?: number | string; y?: number | string; width?: number | string; height?: number | string; value?: string | number; fill: string; fontSize: number };
+/** Étiquette en bout de barre : un seul élément <text>, donc jamais coupée sur deux lignes. */
+export function EndLabel({ x = 0, y = 0, width = 0, height = 0, value, fill, fontSize }: EndProps) {
+  const w = Number(width);
+  const left = w < 0 ? Number(x) + w : Number(x);
+  return (
+    <text x={left + Math.abs(w) + 6} y={Number(y) + Number(height) / 2} dominantBaseline="central" fill={fill} fontSize={fontSize} fontWeight={600} style={{ whiteSpace: 'nowrap' }}>
+      {value}
+    </text>
+  );
+}

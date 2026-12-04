@@ -6,7 +6,7 @@ import { frNum } from '../lib/format';
 import { useNarrow } from '../hooks/useNarrow';
 import { Callout, Card, ChartFrame, Tabs } from '../ui';
 import { useChartTheme } from '../ui/theme';
-import { axisProps, WrapTick } from '../ui/charts';
+import { axisProps, EndLabel, WrapTick } from '../ui/charts';
 
 const CATS = [['chaise', 'Chaise'], ['table', 'Table'], ['bureau', 'Bureau']] as const;
 type Cat = PrixLigne['categorie'];
@@ -30,7 +30,7 @@ export function PrixUnitairesView({ data, mode }: { data: PrixUnitaires; mode: M
   const theme = useChartTheme(narrow);
   const [cat, setCat] = useState<Cat>('chaise');
   const rows = useMemo(() => data.lignes.filter((l) => l.categorie === cat).sort((a, b) => a.annee - b.annee || a.prix_ht - b.prix_ht), [data, cat]);
-  const pts: Pt[] = useMemo(() => rows.map((r, i) => ({ ...r, k: `${i}`, lbl: `${r.annee} · ${r.description}` })), [rows]);
+  const pts: Pt[] = useMemo(() => rows.map((r, i) => ({ ...r, k: `${i}`, lbl: `${r.annee} · ${r.description}`, prixLbl: `${frNum(r.prix_ht, 2)} €` })), [rows]);
   const g = data.groupes[cat];
   const detail = mode === 'detaille';
 
@@ -73,7 +73,7 @@ export function PrixUnitairesView({ data, mode }: { data: PrixUnitaires; mode: M
                 <Tooltip content={<Tip />} cursor={{ fill: theme.grid, opacity: 0.6 }} wrapperStyle={{ outline: 'none', zIndex: 40 }} />
                 <Bar dataKey="prix_ht" radius={[0, 6, 6, 0]} isAnimationActive={theme.animate} animationDuration={theme.duration} animationEasing="ease-out">
                   {pts.map((r) => <Cell key={r.k} fill={r.retenu ? theme.brand : theme.muted} />)}
-                  <LabelList dataKey="prix_ht" position="right" formatter={(v: unknown) => `${frNum(v as number, 2)} €`} fill={theme.ink} fontSize={theme.fontSize} fontWeight={600} />
+                  <LabelList dataKey="prixLbl" content={(props: object) => <EndLabel {...props} fill={theme.ink} fontSize={theme.fontSize} />} />
                 </Bar>
               </BarChart>
             </ResponsiveContainer>

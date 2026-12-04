@@ -6,7 +6,7 @@ import { useNarrow } from '../hooks/useNarrow';
 import { Search } from 'lucide-react';
 import { Badge, Callout, Card, ChartFrame, Field, Switch, fiabTone } from '../ui';
 import { useChartTheme } from '../ui/theme';
-import { axisProps, WrapTick } from '../ui/charts';
+import { axisProps, EndLabel, WrapTick } from '../ui/charts';
 
 const label = (a: Acheteur) => (a.nom ? casseTitre(a.nom) : `SIRET ${a.id}`);
 
@@ -39,6 +39,7 @@ function Simple({ data }: { data: Marches }) {
       ).sort((a, b) => b.taux - a.taux).slice(0, narrow ? 12 : 20),
     [data, min, narrow, robuste],
   );
+  const rowsLbl = useMemo(() => rows.map((a) => ({ ...a, tauxPct: `${frNum(a.taux, 0)} %` })), [rows]);
   const ref = robuste && data.reference.taux_robuste_national_pct ? data.reference.taux_robuste_national_pct : data.reference.taux_national_pct;
   const height = rows.length * (narrow ? 44 : 36) + 40;
   return (
@@ -70,7 +71,7 @@ function Simple({ data }: { data: Marches }) {
         </>}
       >
         <ResponsiveContainer width="100%" height="100%">
-          <BarChart key={`${min}-${robuste}`} data={rows} layout="vertical" margin={{ left: 0, right: narrow ? 44 : 56, top: 4, bottom: 4 }} barCategoryGap={8}>
+          <BarChart key={`${min}-${robuste}`} data={rowsLbl} layout="vertical" margin={{ left: 0, right: narrow ? 44 : 56, top: 4, bottom: 4 }} barCategoryGap={8}>
             <CartesianGrid horizontal={false} stroke={theme.grid} />
             <XAxis type="number" domain={[0, 100]} tickFormatter={(v) => `${v} %`} {...axisProps(theme)} ticks={narrow ? [0, 50, 100] : [0, 25, 50, 75, 100]} />
             <YAxis type="category" dataKey={(a: Acheteur) => label(a)} width={narrow ? 120 : 260} interval={0} axisLine={false} tickLine={false} tick={(p: object) => <WrapTick {...p} max={narrow ? 17 : 36} theme={theme} />} />
@@ -78,7 +79,7 @@ function Simple({ data }: { data: Marches }) {
             <ReferenceLine x={ref} stroke={theme.accent} strokeDasharray="5 4" strokeWidth={1.5} />
             <Bar dataKey="taux" radius={[0, 6, 6, 0]} isAnimationActive={theme.animate} animationDuration={theme.duration} animationEasing="ease-out">
               {rows.map((a) => <Cell key={a.id} fill={a.taux >= 50 ? theme.accent : theme.brand} />)}
-              <LabelList dataKey="taux" position="right" formatter={(v: unknown) => `${frNum(v as number, 0)} %`} fill={theme.ink} fontSize={theme.fontSize} fontWeight={600} />
+              <LabelList dataKey="tauxPct" content={(props: object) => <EndLabel {...props} fill={theme.ink} fontSize={theme.fontSize} />} />
             </Bar>
           </BarChart>
         </ResponsiveContainer>
