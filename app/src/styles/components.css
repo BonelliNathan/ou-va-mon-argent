@@ -119,15 +119,26 @@ a.ui-tab { text-decoration: none; }
   font-family: var(--font-mono);
   color: var(--c-ink);
 }
-/* Bord inférieur dentelé (découpe du ticket), avec contour : technique validée dans docs/identite (essai /workspace/slop-tooth). */
+/* Bord inférieur dentelé (découpe du ticket). Un motif SVG (triangle plein + trait sur les deux côtés) répété en
+   « round » : un nombre entier de dents, donc la première et la dernière touchent exactement les bords gauche et droit.
+   Le triangle est peint en couleur du ticket (--c-surface) par un masque ; le trait, en couleur du contour (--c-rule). */
+.ui-ticket::before {
+  content: '';
+  position: absolute;
+  left: -1px; right: -1px; bottom: calc(-1 * var(--tooth));
+  height: var(--tooth);
+  background: var(--c-surface);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 10' preserveAspectRatio='none'%3E%3Cpath d='M0 0 L10 10 L20 0 Z' fill='%23000'/%3E%3Cpath d='M0 0.5 L10 9.5 L20 0.5' fill='none' stroke='%23000' stroke-width='1' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") 0 0 / calc(var(--tooth) * 2) 100% round;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 10' preserveAspectRatio='none'%3E%3Cpath d='M0 0 L10 10 L20 0 Z' fill='%23000'/%3E%3Cpath d='M0 0.5 L10 9.5 L20 0.5' fill='none' stroke='%23000' stroke-width='1' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") 0 0 / calc(var(--tooth) * 2) 100% round;
+}
 .ui-ticket::after {
   content: '';
   position: absolute;
   left: -1px; right: -1px; bottom: calc(-1 * var(--tooth));
   height: var(--tooth);
-  background:
-    linear-gradient(135deg, var(--c-surface) calc(50% - .6px), var(--c-rule) calc(50% - .6px), var(--c-rule) calc(50% + .6px), transparent calc(50% + .6px)) 0 0 / calc(var(--tooth) * 2) var(--tooth) repeat-x,
-    linear-gradient(45deg, var(--c-surface) calc(50% - .6px), var(--c-rule) calc(50% - .6px), var(--c-rule) calc(50% + .6px), transparent calc(50% + .6px)) var(--tooth) 0 / calc(var(--tooth) * 2) var(--tooth) repeat-x;
+  background: var(--c-rule);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 10' preserveAspectRatio='none'%3E%3Cpath d='M0 0.5 L10 9.5 L20 0.5' fill='none' stroke='%23000' stroke-width='1' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") 0 0 / calc(var(--tooth) * 2) 100% round;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 10' preserveAspectRatio='none'%3E%3Cpath d='M0 0.5 L10 9.5 L20 0.5' fill='none' stroke='%23000' stroke-width='1' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") 0 0 / calc(var(--tooth) * 2) 100% round;
 }
 .ui-ticket__head { text-align: center; padding-bottom: var(--sp-3); border-bottom: 3px double var(--c-rule); margin-bottom: var(--sp-2); }
 .ui-ticket__title { font-family: var(--font-display); font-weight: 700; font-size: 1.375rem; text-transform: uppercase; letter-spacing: 0.06em; line-height: 1.1; }
@@ -171,7 +182,7 @@ a.ui-tab { text-decoration: none; }
 
 /* ---------- Chart wrapper ---------- */
 .ui-chart { position: relative; width: 100%; min-width: 0; overflow: visible; }
-.ui-chart__legend { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-4); font-size: var(--fs-xs); color: var(--c-muted); margin-top: var(--sp-3); }
+.ui-chart__legend { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-4); font-size: var(--fs-xs); color: var(--c-muted); margin: 0 0 var(--sp-3); }
 .ui-chart__legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
 .ui-chart__legend i.line { height: 0; width: 14px; border-top: 2px dashed var(--c-accent); border-radius: 0; vertical-align: 3px; }
 .ui-tooltip { background: var(--c-solid); color: var(--c-on-solid); padding: var(--sp-3) var(--sp-4); border-radius: var(--r-md); max-width: min(340px, 80vw); font-size: var(--fs-sm); line-height: var(--lh-snug); box-shadow: var(--sh-3); }
