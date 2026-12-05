@@ -2,7 +2,8 @@ import { useEffect, useMemo, useState } from 'react';
 import type { AideApp } from '../lib/types';
 import { frNum } from '../lib/format';
 import { Search } from 'lucide-react';
-import { Button, Card, EmptyState, Field, Terme } from '../ui';
+import { Bulle, Button, Card, EmptyState, Field, Terme } from '../ui';
+import { expliqueNet, remboursements, verse } from '../lib/aidePays';
 import { RowCards } from '../ui/RowCards';
 
 const TOC: [string, string][] = [
@@ -47,7 +48,7 @@ export function DetailedView({ data }: Props) {
       if (region !== 'toutes' && p.region !== region) return false;
       if (!qq) return true;
       return p.nom.toLowerCase().includes(qq) || p.code.toLowerCase().includes(qq);
-    });
+    }).sort((a, b) => verse(b) - verse(a)); // classement par aide versée, jamais par solde net
   }, [data.pays, q, region]);
 
   const ip = data.guerre.israel_palestine;
@@ -60,7 +61,7 @@ export function DetailedView({ data }: Props) {
           {TOC.map(([id, l]) => <a key={id} href={`#${id}`} aria-current={active === id}>{l}</a>)}
         </nav>
       </div>
-      <Card id="pays" title={<>Table pays : aide au développement (<Terme t="APD">APD</Terme>) nette 2024</>}>
+      <Card id="pays" title={<>Table pays : aide au développement (<Terme t="APD">APD</Terme>) versée en 2024</>}>
         <p className="ui-card__desc">
           {data.pays.length} pays et territoires (base OCDE DAC2A). Unité : {data.meta.unite_pays || 'M USD courants'}, millions de dollars de l’année. Source : {data.meta.source}
         </p>
@@ -83,12 +84,14 @@ export function DetailedView({ data }: Props) {
           <span className="ui-count" aria-live="polite">{rows.length} lignes</span>
         </div>
         {rows.length > 0 && (<><div className="ui-table-wrap ui-table-wrap--tall ui-hide-mobile" tabIndex={0}>
-          <table className="ui-table ui-table--keyed"><caption className="sr-only">Aide publique au développement nette 2024 par pays receveur</caption>
+          <table className="ui-table ui-table--keyed"><caption className="sr-only">Aide publique au développement versée en 2024 par pays receveur, remboursements de prêts à part</caption>
             <thead>
               <tr>
                 <th scope="col" className="mid">Pays</th>
-                <th scope="col" className="num-key">Net 2024</th>
-                <th scope="col">Région</th>
+                <th scope="col" className="num-key">Versé 2024</th>
+                <th scope="col" className="num-r">Remboursements de prêts reçus</th>
+                <th scope="col" className="num-r">Solde net</th>
+                <th scope="col" className="txt-l">Région</th>
                 <th scope="col">Dons</th>
                 <th scope="col">Multi. imputé</th>
                 <th scope="col">Humanitaire</th>
@@ -99,9 +102,12 @@ export function DetailedView({ data }: Props) {
                 <tr key={p.code}>
                   <td>
                     {p.nom} <span className="ui-code">{p.code}</span>
+                    {(p.net_2024 ?? 0) < 0 && <span className="ui-code" style={{ display: 'block' }}>remboursements supérieurs au versé : solde négatif, pas une aide négative</span>}
                   </td>
-                  <td className="num-key">{frNum(p.net_2024, 2)}</td>
-                  <td>{p.region}</td>
+                  <td className="num-key">{frNum(verse(p), 2)}</td>
+                  <td className="num-r">{remboursements(p) > 0 ? frNum(remboursements(p), 2) : '0'}</td>
+                  <td className="num-r">{(p.net_2024 ?? 0) < 0 ? <Bulle contenu={expliqueNet(p, frNum)}>{frNum(p.net_2024, 2)}</Bulle> : frNum(p.net_2024, 2)}</td>
+                  <td className="txt-l">{p.region}</td>
                   <td>{frNum(p.dons_2024, 2)}</td>
                   <td>{frNum(p.multi_2024, 2)}</td>
                   <td>{frNum(p.huma_2024, 2)}</td>
@@ -117,8 +123,10 @@ export function DetailedView({ data }: Props) {
             key: p.code,
             title: p.nom,
             sub: <>{p.code}{p.region ? `, ${p.region}` : ''}</>,
-            highlight: { label: 'net 2024', value: frNum(p.net_2024, 2) },
+            highlight: { label: 'versé 2024', value: frNum(verse(p), 2) },
             fields: [
+              { label: 'Remboursements de prêts reçus', value: frNum(remboursements(p), 2) },
+              { label: 'Solde net', value: frNum(p.net_2024, 2) },
               { label: 'Dons', value: frNum(p.dons_2024, 2) },
               { label: 'Multi. imputé', value: frNum(p.multi_2024, 2) },
               { label: 'Humanitaire', value: frNum(p.huma_2024, 2) },
@@ -172,7 +180,7 @@ export function DetailedView({ data }: Props) {
           <thead>
             <tr>
               <th scope="col">Pays</th>
-              <th scope="col">Net</th>
+              <th scope="col">Net (solde)</th>
               <th scope="col">Multi</th>
               <th scope="col">Huma</th>
             </tr>

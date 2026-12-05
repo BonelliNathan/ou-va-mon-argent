@@ -359,6 +359,8 @@ main { padding-bottom: var(--sp-16); }
 /* Tableau « pays » : le chiffre clé (Net 2024) juste après le nom, en gras, pour qu'il reste visible sur mobile. */
 .ui-table--keyed :is(td, th):nth-child(2),
 .ui-table--keyed :is(td, th):nth-child(n+4) { text-align: right; white-space: nowrap; }
+.ui-table--keyed :is(td, th).num-r { text-align: right; white-space: nowrap; }
+.ui-table--keyed :is(td, th).txt-l { text-align: left; }
 .ui-table--keyed td.num-key { font-weight: var(--fw-semibold); }
 @media (max-width: 640px) { .ui-table .mid { min-width: 7rem; } }
 

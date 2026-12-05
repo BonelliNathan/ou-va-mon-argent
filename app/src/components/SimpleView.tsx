@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import type { AideApp, Drill } from '../lib/types';
 import { frNum } from '../lib/format';
 import { useNarrow } from '../hooks/useNarrow';
+import { remboursements, verse } from '../lib/aidePays';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { Button, Callout, Card, ChartFrame, Sheet } from '../ui';
 import { Barres, COULEURS, graduations } from '../ui/Barres';
@@ -23,8 +24,8 @@ export function SimpleView({ data }: Props) {
     if (drill.kind === 'root') {
       const byRegion = new Map<string, number>();
       for (const p of data.pays) {
-        const v = p.net_2024;
-        if (v == null) continue;
+        if (p.net_2024 == null) continue;
+        const v = verse(p);
         byRegion.set(p.region || 'Autre', (byRegion.get(p.region || 'Autre') || 0) + v);
       }
       const regionRows: Row[] = [...byRegion.entries()]
@@ -34,7 +35,7 @@ export function SimpleView({ data }: Props) {
           key: region,
           label: region,
           value,
-          tip: `Somme de l’aide versée directement par la France aux pays de cette zone (chiffres OCDE). Cliquez pour voir les pays.`,
+          tip: `Somme de l’aide versée directement par la France aux pays de cette zone (dons et prêts, avant remboursements ; chiffres OCDE). Les remboursements de prêts reçus sont comptés à part. Cliquez pour voir les pays.`,
           drill: { kind: 'region', region },
         }));
 
@@ -93,13 +94,13 @@ export function SimpleView({ data }: Props) {
     if (drill.kind === 'region') {
       return data.pays
         .filter((p) => p.region === drill.region && p.net_2024 != null)
-        .sort((a, b) => (b.net_2024 || 0) - (a.net_2024 || 0))
+        .sort((a, b) => verse(b) - verse(a))
         .slice(0, 25)
         .map((p) => ({
           key: p.code,
           label: p.nom,
-          value: p.net_2024 || 0,
-          tip: `Aide 2024. Part venant des organisations internationales : ${frNum(p.multi_2024, 1)} M $ (calculée par l’OCDE, pas un virement direct).`,
+          value: verse(p),
+          tip: `Aide versée en 2024. ${remboursements(p) > 0 ? `Remboursements de prêts reçus, à part : ${frNum(remboursements(p), 1)} M $${(p.net_2024 ?? 0) < 0 ? ` (plus que le versé : solde net ${frNum(p.net_2024, 1)} M $, ce n’est pas une aide négative)` : ''}. ` : ''}Part venant des organisations internationales : ${frNum(p.multi_2024, 1)} M $ (calculée par l’OCDE, pas un virement direct).`,
           drill: { kind: 'pays', code: p.code },
         }));
     }
@@ -111,7 +112,7 @@ export function SimpleView({ data }: Props) {
           key: p.code,
           label: p.nom,
           value: p.net_2024 || 0,
-          tip: `Maghreb : net ${frNum(p.net_2024, 1)} ; humanitaire ${frNum(p.huma_2024, 1)} M $.`,
+          tip: `Maghreb : solde net ${frNum(p.net_2024, 1)} ; humanitaire ${frNum(p.huma_2024, 1)} M $.`,
           drill: { kind: 'pays', code: p.code },
         }));
     }
@@ -217,8 +218,11 @@ export function SimpleView({ data }: Props) {
         .map(([y, v]) => ({
           key: y,
           label: y,
-          value: v || 0,
-          tip: `Aide de la France à ${p.nom} en ${y} (M $).`,
+          value: Math.max(v || 0, 0),
+          ...((v || 0) < 0 ? { shown: 'remboursements > versements', short: '0' } : {}),
+          tip: (v || 0) < 0
+            ? `${y} : les remboursements de prêts reçus de ${p.nom} ont dépassé les versements (solde net ${frNum(v, 1)} M $). Ce n’est pas une aide négative : aucune aide nette cette année-là.`
+            : `Aide nette de la France à ${p.nom} en ${y} (M $, après remboursements de prêts).`,
           drill: { kind: 'pays', code: p.code },
         }));
     }
