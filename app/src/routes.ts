@@ -1,5 +1,5 @@
 // Table des pages : chemin, vue, titre, description, indexation. Fichier sans import (lu aussi par scripts/prerender.mjs).
-export type Page = 'accueil' | 'aide' | 'marches' | 'prix' | 'argent' | 'methode' | 'questions' | 'donnees' | 'accessibilite' | 'facile' | 'introuvable';
+export type Page = 'accueil' | 'europe' | 'aide' | 'marches' | 'prix' | 'argent' | 'methode' | 'questions' | 'donnees' | 'accessibilite' | 'facile' | 'introuvable';
 export type RouteDef = {
   path: string;
   page: Page;
@@ -42,6 +42,9 @@ export const ROUTES: RouteDef[] = [
   { path: '/mon-argent/detaille/', page: 'argent', mode: 'detaille', canonical: '/mon-argent/', data: ['simulateur.json'],
     title: `Où va mon argent ? Répartition détaillée par mission · ${SITE}`,
     description: 'Répartition détaillée de ton impôt entre les missions du budget général de l’État 2026 (LFI 2026, état B).' },
+  { path: '/europe/', page: 'europe', mode: 'simple', data: ['simulateur.json'],
+    title: `France et Union européenne : ce que la France verse, ce qui revient, le solde net · ${SITE}`,
+    description: 'En 2025, la France a versé 25,9 Md€ au budget de l’Union européenne et l’UE a dépensé 16,4 Md€ en France : solde net de −9,5 Md€, 2e contributeur net. Par habitant, par politique, avec les sources (Jaune budgétaire PLF 2027).' },
   { path: '/methode/', page: 'methode', mode: 'simple', data: [],
     title: `Méthode : d’où viennent les chiffres et comment ils sont calculés · ${SITE}`,
     description: 'Sources, calculs et limites : aide au développement (OCDE), marchés publics (DECP), prix unitaires, simulateur d’impôt (barème 2026), voté et dépensé 2025, dépense publique (Insee).' },

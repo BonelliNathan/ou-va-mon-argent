@@ -78,6 +78,17 @@ for (const w of WIDTHS) {
     report.push({ tag: `${w}-accueil`, ...r });
     if (!noShots) await page.screenshot({ path: path.join(out, `${w}-accueil.png`), fullPage: true });
   }
+  { // /europe/ (pas de mode Simple/Détaillé)
+    await page.locator('[data-sujet="europe"]').first().click();
+    await page.waitForLoadState('networkidle');
+    await page.waitForTimeout(500);
+    const r = await page.evaluate(mesureOverflow);
+    report.push({ tag: `${w}-europe`, ...r });
+    if (!noShots) {
+      await page.evaluate(() => window.scrollTo(0, 0));
+      await page.screenshot({ path: path.join(out, `${w}-europe.png`), fullPage: true });
+    }
+  }
   for (const s of SUJETS) {
     for (const m of MODES) {
       await setSujet(page, s);

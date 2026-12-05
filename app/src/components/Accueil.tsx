@@ -11,6 +11,7 @@ const NB = '\u00a0';
 const RUBRIQUES: { path: string; titre: string; texte: string }[] = [
   { path: '/mon-argent/', titre: 'Où va mon argent ?', texte: 'Entre le montant de ton impôt sur le revenu et vois comment il se répartit entre les missions du budget de l’État.' },
   { path: '/aide/', titre: 'Aide à l’étranger', texte: 'Ce que la France donne ou prête aux pays en développement, directement ou par des organisations internationales, d’après l’OCDE.' },
+  { path: '/europe/', titre: 'France et Europe', texte: 'Ce que la France verse au budget de l’Union européenne, ce que l’UE dépense en France, et le solde net, d’après le Jaune budgétaire.' },
   { path: '/marches/', titre: 'Marchés publics', texte: 'Combien d’achats publics ne reçoivent qu’une seule offre, d’après les données officielles de la commande publique.' },
   { path: '/prix/', titre: 'Prix unitaires', texte: 'Ce que coûtent certains achats publics, comme une chaise d’école, d’après les documents publiés par les acheteurs.' },
   { path: '/methode/', titre: 'Méthode et sources', texte: 'D’où viennent les chiffres, comment ils sont calculés et quelles sont leurs limites.' },

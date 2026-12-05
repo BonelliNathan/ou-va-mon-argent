@@ -22,6 +22,8 @@ for (const w of [390, 1280]) {
     console.log(`${tag}: ${res.length ? res.map((r) => `\n   [${r.impact}] ${r.id} ×${r.n} — ${r.ex.join(' | ')}`).join('') : 'aucune violation'}`);
   };
   await runAxe(`${w}-accueil`); // page d'accueil ( / ), avant de naviguer vers les sujets
+  await p.click('[data-sujet="europe"]');
+  await runAxe(`${w}-europe`);
   for (const s of ['argent', 'aide', 'marches', 'prix']) for (const m of ['simple', 'detaille']) {
     await p.click(s === 'argent' ? '[data-lien-simulateur]' : `[data-sujet="${s}"]`); await p.click(`[data-mode-btn="${m}"]`);
     await runAxe(`${w}-${s}-${m}`);

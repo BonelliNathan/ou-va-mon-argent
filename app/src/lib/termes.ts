@@ -10,5 +10,6 @@ export const TERMES = {
   SPMC: 'Sans publicité ni mise en concurrence : l’acheteur s’adresse directement à une entreprise, sans appel d’offres.',
   'Md€': 'Milliard d’euros : mille millions d’euros.',
   'M $': 'Million de dollars américains.',
+  'PSR-UE': 'Prélèvement sur recettes au profit de l’Union européenne : la part des recettes de l’État français versée au budget de l’UE, avant le budget de l’État.',
 } as const;
 export type Terme = keyof typeof TERMES;

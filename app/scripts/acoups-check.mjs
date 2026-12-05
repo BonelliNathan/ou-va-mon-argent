@@ -15,7 +15,7 @@ const stop = () => { try { process.kill(-srv.pid); } catch { /* déjà arrêté 
 const B = `http://127.0.0.1:${port}/ou-va-mon-argent/`;
 for (let i = 0; i < 60; i++) { try { await fetch(B); break; } catch { await new Promise((r) => setTimeout(r, 200)); } }
 
-const PAGES = ['', 'aide/', 'marches/', 'prix/', 'mon-argent/', 'aide/detaille/', 'marches/detaille/', 'methode/', 'questions-frequentes/', 'donnees/'];
+const PAGES = ['', 'aide/', 'europe/', 'marches/', 'prix/', 'mon-argent/', 'aide/detaille/', 'marches/detaille/', 'methode/', 'questions-frequentes/', 'donnees/'];
 const LARGEURS = [390, 1280];
 const SEL = 'summary, button, select, input[type=checkbox], [role=button], [role=tab]';
 

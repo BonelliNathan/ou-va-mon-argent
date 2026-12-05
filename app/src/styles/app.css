@@ -91,8 +91,8 @@ main:focus { outline: none; box-shadow: none; }
   .ui-sim .ui-tabs { display: flex; width: 100%; }
   .ui-sim .ui-tab { flex: 1 1 0; min-width: 0; white-space: normal; text-align: center; line-height: 1.2; padding-inline: var(--sp-2); }
 }
-/* Très petits écrans (320 px, zoom 400 %) : le bouton du simulateur passe sous les sujets, pour que les trois sujets restent visibles. */
-@media (max-width: 360px) {
+/* Petits écrans : le bouton du simulateur passe sous les sujets, pour que les quatre sujets (dont Europe) restent lisibles. */
+@media (max-width: 420px) {
   .ui-header__row .app-nav { grid-column: 1 / -1; }
   .ui-header__row .app-sim-link { grid-column: 1 / -1; grid-row: 3; }
   .ui-brand > span { font-size: var(--fs-xs); }
@@ -122,3 +122,13 @@ main:focus { outline: none; box-shadow: none; }
 .ui-accueil__rubrique h3 a { color: var(--c-ink); text-decoration-thickness: 1px; text-underline-offset: 3px; }
 .ui-accueil__rubrique p { margin-top: var(--sp-2); color: var(--c-ink-2); }
 #rubriques { scroll-margin-top: calc(var(--header-h, 4rem) + var(--sp-4)); }
+
+/* Page /europe/ : repères en liste à filets (pas de cartes imbriquées) et prose sans marge de page. */
+.ui-europe__reperes { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); border-top: 3px double var(--c-rule); }
+.ui-europe__reperes li { padding: var(--sp-4) var(--sp-4) var(--sp-4) 0; border-bottom: 1px solid var(--c-line); }
+.ui-europe__reperes p { margin: 0; color: var(--c-ink-2); }
+.ui-europe__valeur { font-family: var(--font-display); font-weight: 700; font-size: 2.25rem; line-height: 1; color: var(--c-ink) !important; margin-bottom: var(--sp-2) !important; }
+.ui-prose--europe { padding-block: 0; max-width: 76ch; }
+.ui-prose--europe h3 { font-size: var(--fs-md); margin: var(--sp-4) 0 var(--sp-2); }
+.ui-prose--europe h3:first-child { margin-top: 0; }
+.ui-prose--europe .ui-callout { margin-top: var(--sp-4); }

@@ -1,0 +1,69 @@
+{
+  "meta": {
+    "source": "Annexe au projet de loi de finances pour 2027, « Relations financières avec l’Union européenne » (Jaune budgétaire)",
+    "source_url": "https://www.assemblee-nationale.fr/dyn/contenu/visualisation/1129751/file/13-Jaune%202027%20-%20Relations%20financi%C3%A8res%20avec%20l%27Union%20europ%C3%A9enne.pdf",
+    "fichier_local": "data/europe/jaune-2027-relations-ue.pdf",
+    "verifie_le": "2026-12-04",
+    "unite": "M€ courants"
+  },
+  "budget_ue_2026_adopte": {
+    "engagements_md": 192.8,
+    "paiements_md": 190.1,
+    "page": 177,
+    "note": "Budget 2026 adopté (compromis). La p. 142 donne environ 193,2 Md€ en engagements et 198,1 Md€ en paiements « sur la base du projet de budget rectificatif n° 2/2026 »."
+  },
+  "france_2025": {
+    "contribution_nette_meur": 25865,
+    "contribution_nette_page": 158,
+    "contribution_nette_note": "Ligne « Ressources propres versées par la France », tableau « Solde net français de 2000 à 2025 » ; source : Commission européenne, rapports financiers 2000 à 2025. Inclut les ressources propres traditionnelles (droits de douane).",
+    "retours_meur": 16391,
+    "retours_page": "63 et 158",
+    "retours_texte_md": 16.4,
+    "retours_texte_page": 64,
+    "retours_par_habitant_eur": 238.0,
+    "retours_par_habitant_rang": 21,
+    "retours_par_habitant_page": "64 et 199 (annexe 2)",
+    "retours_hors_relance": true,
+    "solde_comptable_meur": -9474,
+    "solde_comptable_texte_md": -9.5,
+    "solde_comptable_pct_rnb": -0.31,
+    "solde_commission_meur": -6446,
+    "solde_commission_texte_md": -6.4,
+    "solde_commission_pct_rnb": -0.21,
+    "solde_page": "157 et 158",
+    "rang_contributeur_net": 2,
+    "rang_note": "Deuxième contributeur net selon la méthode comptable, derrière l’Allemagne (−21,8 Md€), devant les Pays-Bas (−6,8 Md€) et l’Italie (−6,2 Md€).",
+    "rang_page": "157 et 159"
+  },
+  "psr_ue": {
+    "lfi_2026_meur": 28440,
+    "page": "149 et 177",
+    "execution_2024_meur": 22276,
+    "execution_2024_page": 149,
+    "definition_page": 150,
+    "definition": "Depuis 2010, le PSR-UE (prélèvement sur recettes au profit de l’UE) ne comprend plus les ressources propres traditionnelles (droits de douane). La contribution nette = PSR-UE + ressources propres traditionnelles − frais de perception."
+  },
+  "retours_par_rubrique_2025_meur": [
+    { "cle": "agriculture", "libelle": "3. Agriculture", "meur": 9512 },
+    { "cle": "competitivite", "libelle": "1. Compétitivité", "meur": 2894 },
+    { "cle": "cohesion", "libelle": "2.a. Cohésion", "meur": 1955 },
+    { "cle": "internes", "libelle": "2.b. Politiques internes", "meur": 737 },
+    { "cle": "admin", "libelle": "7. Dépenses administratives", "meur": 609 },
+    { "cle": "frontieres", "libelle": "4. Frontières et migrations", "meur": 321 },
+    { "cle": "defense", "libelle": "5. Sécurité et défense", "meur": 308 },
+    { "cle": "speciaux", "libelle": "Instruments spéciaux", "meur": 29 },
+    { "cle": "exterieure", "libelle": "6. Action extérieure", "meur": 26 }
+  ],
+  "retours_par_rubrique_page": 63,
+  "pac_texte": { "md": 9.4, "part_pct": 57, "page": 64, "note": "« Les dépenses provenant de la politique agricole commune (PAC) ont représenté près de 57 % du total des retours français (9,4 Md€) ». Le tableau p. 63 donne 9 512 M€ pour la rubrique « 3. Agriculture »." },
+  "plan_relance": {
+    "percu_md": 34.2,
+    "enveloppe_md": 40.3,
+    "page": 89,
+    "note": "Subventions de la Facilité pour la reprise et la résilience (FRR) perçues depuis 2021, dont REPowerEU dans l’enveloppe de 40,3 Md€ (p. 87). 5e et dernière demande de paiement de 6,1 Md€ déposée le 26 juin 2026. Hors solde net."
+  },
+  "non_retenu": [
+    "Rubriques du budget UE 2026 (cohésion 73,2 ; ressources naturelles 52,6 ; marché unique 23,3 ; voisinage et monde 16,6 ; administration 13,3 Md€) : non retrouvées dans le texte du Jaune ; le graphique p. 143 n’a pas de valeurs.",
+    "8,9 Md€ NGEU : non retrouvé."
+  ]
+}
