@@ -15,9 +15,40 @@ const stop = () => { try { process.kill(-srv.pid); } catch { /* déjà arrêté 
 const B = `http://127.0.0.1:${port}/ou-va-mon-argent/`;
 for (let i = 0; i < 60; i++) { try { await fetch(B); break; } catch { await new Promise((r) => setTimeout(r, 200)); } }
 
-const PAGES = ['', 'aide/', 'europe/', 'marches/', 'prix/', 'mon-argent/', 'aide/detaille/', 'marches/detaille/', 'methode/', 'questions-frequentes/', 'donnees/'];
+const PAGES = process.env.PAGES != null ? process.env.PAGES.split(',').filter((x) => x !== '-').map((x) => (x === '/' ? '' : x)) : ['', 'aide/', 'europe/', 'marches/', 'prix/', 'mon-argent/', 'mon-argent/detaille/', 'aide/detaille/', 'marches/detaille/', 'methode/', 'questions-frequentes/', 'donnees/'];
+// Parcours du simulateur complet : à chaque question, un choix puis « Suivant » (mode simple et détaillé, jusqu'au ticket).
+const PARCOURS = { 'mon-argent/': 6, 'mon-argent/detaille/': 11 };
 const LARGEURS = [390, 1280];
 const SEL = 'summary, button, select, input[type=checkbox], [role=button], [role=tab]';
+
+async function mesurer(p, el, page, w) {
+  const tag = await el.evaluate((e) => e.tagName.toLowerCase());
+  const nom = await el.evaluate((e) => (e.getAttribute('aria-label') || e.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 46));
+  await el.evaluate((e) => e.scrollIntoView({ block: 'center', behavior: 'instant' })).catch(() => {});
+  // Attendre que le défilement soit stable (2 mesures identiques).
+  for (let t = 0, prec = -1; t < 10; t++) { const y = await p.evaluate(() => Math.round(window.scrollY)); if (y === prec) break; prec = y; await p.waitForTimeout(100); }
+  await p.waitForTimeout(150);
+  const avant = await p.evaluate(() => { window.__marquer(); return { y: window.scrollY, url: location.href, ls: window.__ls.length }; });
+  const box = await el.boundingBox();
+  if (!box) return false;
+  const clicY = avant.y + box.y + box.height / 2;
+  if (tag === 'select') { await el.focus(); await p.keyboard.press('ArrowDown'); }
+  else {
+    // Clic souris aux coordonnées : pas de défilement automatique de Playwright, et le clic atteint l'élément du dessus
+    // (ex. la piste d'un interrupteur posée sur la case à cocher), comme un vrai doigt.
+    const pt = await el.evaluate((e) => { const r = e.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; });
+    await p.mouse.click(pt.x, pt.y);
+  }
+  await p.waitForTimeout(700);
+  const apres = await p.evaluate((cy) => ({ y: window.scrollY, url: location.href, m: window.__mesurer(cy), ls: window.__ls }), clicY);
+  const navigation = apres.url.split('#')[0] !== avant.url.split('#')[0];
+  const cls = apres.ls.slice(avant.ls).reduce((a, e) => a + e, 0);
+  const dScroll = Math.abs(apres.y - avant.y);
+  const saut = !navigation && (cls > SEUIL_CLS || dScroll > SEUIL_PX || apres.m.max > SEUIL_PX);
+  resultats.push({ page: '/' + page, w, controle: `${tag} « ${nom} »`, cls: +cls.toFixed(4), scroll: Math.round(dScroll), dessus: Math.round(apres.m.max), element: apres.m.qui, navigation, saut });
+  { const r = resultats[resultats.length - 1]; console.log(`${r.saut ? 'SAUT' : r.navigation ? 'nav ' : 'ok  '} ${String(r.w).padEnd(4)} ${r.page.padEnd(22)} ${r.controle.padEnd(54)} cls=${r.cls} scroll=${r.scroll}px dessus=${r.dessus}px ${r.element}`); }
+  return navigation;
+}
 
 const b = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox'] });
 const resultats = [];
@@ -77,34 +108,23 @@ for (const w of LARGEURS) {
         const alt = handle.asElement();
         if (alt) el = alt;
       }
-      const tag = await el.evaluate((e) => e.tagName.toLowerCase());
-      const nom = await el.evaluate((e) => (e.getAttribute('aria-label') || e.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 46));
-      await el.evaluate((e) => e.scrollIntoView({ block: 'center', behavior: 'instant' })).catch(() => {});
-      // Attendre que le défilement soit stable (2 mesures identiques).
-      for (let t = 0, prec = -1; t < 10; t++) { const y = await p.evaluate(() => Math.round(window.scrollY)); if (y === prec) break; prec = y; await p.waitForTimeout(100); }
-      await p.waitForTimeout(150);
-      const avant = await p.evaluate(() => { window.__marquer(); return { y: window.scrollY, url: location.href, ls: window.__ls.length }; });
-      const box = await el.boundingBox();
-      if (!box) continue;
-      const clicY = avant.y + box.y + box.height / 2;
-      if (tag === 'select') { await el.focus(); await p.keyboard.press('ArrowDown'); }
-      else {
-        // Clic souris aux coordonnées : pas de défilement automatique de Playwright, et le clic atteint l'élément du dessus
-        // (ex. la piste d'un interrupteur posée sur la case à cocher), comme un vrai doigt.
-        const pt = await el.evaluate((e) => { const r = e.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; });
-        await p.mouse.click(pt.x, pt.y);
-      }
-      await p.waitForTimeout(700);
-      const apres = await p.evaluate((cy) => ({ y: window.scrollY, url: location.href, m: window.__mesurer(cy), ls: window.__ls }), clicY);
-      const navigation = apres.url.split('#')[0] !== avant.url.split('#')[0];
-      const cls = apres.ls.slice(avant.ls).reduce((a, e) => a + e, 0);
-      const dScroll = Math.abs(apres.y - avant.y);
-      const saut = !navigation && (cls > SEUIL_CLS || dScroll > SEUIL_PX || apres.m.max > SEUIL_PX);
-      resultats.push({ page: '/' + page, w, controle: `${tag} « ${nom} »`, cls: +cls.toFixed(4), scroll: Math.round(dScroll), dessus: Math.round(apres.m.max), element: apres.m.qui, navigation, saut });
-      { const r = resultats[resultats.length - 1]; console.log(`${r.saut ? 'SAUT' : r.navigation ? 'nav ' : 'ok  '} ${String(r.w).padEnd(4)} ${r.page.padEnd(22)} ${r.controle.padEnd(54)} cls=${r.cls} scroll=${r.scroll}px dessus=${r.dessus}px ${r.element}`); }
+      const navigation = await mesurer(p, el, page, w);
       if (navigation) { await p.goto(B + page, { waitUntil: 'networkidle' }); await p.waitForTimeout(1200); }
-      if (tag === 'select') await p.keyboard.press('Escape');
+      if (await el.evaluate((e) => e.tagName === 'SELECT').catch(() => false)) await p.keyboard.press('Escape');
     }
+    await p.close();
+  }
+  for (const [page, n] of Object.entries(PARCOURS)) {
+    if (process.env.PARCOURS === '0') break;
+    const p = await ctx.newPage();
+    await p.goto(B + page, { waitUntil: 'networkidle' });
+    await p.waitForTimeout(1200);
+    for (let q = 0; q < n; q++) {
+      const choix = p.locator('.sim__corps .sim-choix__btn').first();
+      if (await choix.count()) await mesurer(p, choix, page + ' (parcours)', w);
+      await mesurer(p, p.locator('[data-sim-suivant]'), page + ' (parcours)', w);
+    }
+    for (const sel of ['.sim__aides summary', '[data-sim-modifier]']) { const el = p.locator(sel); if (await el.count()) await mesurer(p, el, page + ' (fin)', w); }
     await p.close();
   }
   await ctx.close();

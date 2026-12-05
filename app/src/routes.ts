@@ -37,11 +37,11 @@ export const ROUTES: RouteDef[] = [
     title: `Prix unitaires des marchés publics : méthode et limites · ${SITE}`,
     description: 'Prix unitaires relevés dans des pièces de marchés publics : tableau complet, méthode et limites de comparaison.' },
   { path: '/mon-argent/', page: 'argent', mode: 'simple', data: ['simulateur.json'],
-    title: `Où va mon argent ? Simulateur : ton impôt réparti selon le budget de l’État 2026 · ${SITE}`,
-    description: 'Saisis ton impôt ou ton salaire brut, ou essaie un profil (Smic, couple, cadre) : vois où il va dans le budget de l’État 2026, et ce que pèse l’État sur 100 € de dépense publique.' },
+    title: `Simulateur : tout ce que tu paies à l’État, cotisations, impôt, TVA et taxes · ${SITE}`,
+    description: 'Réponds à 6 questions : cotisations, CSG, impôt sur le revenu, TVA, taxes sur le carburant et le tabac, taxe foncière. Le ticket additionne tout ce que tu paies en 2026 et montre où va ton impôt. Rien n’est envoyé ni enregistré.' },
   { path: '/mon-argent/detaille/', page: 'argent', mode: 'detaille', canonical: '/mon-argent/', data: ['simulateur.json'],
-    title: `Où va mon argent ? Répartition détaillée par mission · ${SITE}`,
-    description: 'Répartition détaillée de ton impôt entre les missions du budget général de l’État 2026 (LFI 2026, état B).' },
+    title: `Simulateur détaillé : salarié, fonctionnaire, micro-entrepreneur, propriétaire, investisseur · ${SITE}`,
+    description: 'Version détaillée du simulateur (11 questions) : statut, taille de l’entreprise, résidence secondaire, placements, loyers, assurances. Chaque ligne cite sa source ; « Je ne sais pas » prend une moyenne nationale.' },
   { path: '/europe/', page: 'europe', mode: 'simple', data: ['simulateur.json'],
     title: `France et Union européenne : ce que la France verse, ce qui revient, le solde net · ${SITE}`,
     description: 'En 2025, la France a versé 25,9 Md€ au budget de l’Union européenne et l’UE a dépensé 16,4 Md€ en France : solde net de −9,5 Md€, 2e contributeur net. Par habitant, par politique, avec les sources (Jaune budgétaire PLF 2027).' },
@@ -115,7 +115,7 @@ export function jsonLd(r: RouteDef, siteUrl: string): object[] {
   if (r.page === 'argent') {
     out.push({ '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Où va mon argent ? Simulateur', url, applicationCategory: 'FinanceApplication', operatingSystem: 'Tout navigateur web', inLanguage: 'fr-FR', isAccessibleForFree: true,
       offers: { '@type': 'Offer', price: 0, priceCurrency: 'EUR' }, creator: AUTEUR,
-      description: 'Estime ton impôt sur le revenu 2026 à partir de ton salaire brut et de ta situation, ou saisis-le, puis vois sa répartition entre les missions du budget général de l’État 2026. Calcul dans le navigateur.' });
+      description: 'Additionne ce qu’un foyer paie à la puissance publique en 2026 : cotisations, CSG, impôt sur le revenu, TVA, taxes sur le carburant, le tabac et les assurances, taxe foncière, prélèvements sur les placements ; puis répartit l’impôt entre les missions du budget de l’État. Calcul dans le navigateur, rien n’est enregistré.' });
     out.push(ds('Budget général de l’État 2026 : crédits de paiement par mission (LFI 2026, état B)',
       'Crédits de paiement votés pour 2026 par mission du budget général de l’État (loi n° 2026-103 du 19 février 2026 de finances pour 2026, état B), utilisés pour répartir un montant d’impôt au prorata, hors mission Remboursements et dégrèvements.',
       'simulateur.json', 'https://www.assemblee-nationale.fr/dyn/17/textes/l17t0227_texte-adopte-seance', '2026', LICENCE_ETALAB));

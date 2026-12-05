@@ -1,10 +1,11 @@
 import { useState, type FormEvent, type ReactNode } from 'react';
 import type { AideApp, Marches, Mode, PrixUnitaires, Sujet } from '../lib/types';
-import { frNum, frParts } from '../lib/format';
-import { court, MISSION_APD, MISSION_ECOLE, partDe, repartir, usdVersEurParHabitant, type Simulateur } from '../lib/budget';
+import { frNum } from '../lib/format';
+import { MISSION_APD, MISSION_ECOLE, partDe, usdVersEurParHabitant, type Simulateur } from '../lib/budget';
 import type { MonArgent } from '../hooks/useMonArgent';
 import { Annote, Metric, MetricPrimary, Metrics, Terme } from '../ui';
-import { Montant, SimForm } from './MonArgent';
+import { Montant } from './MonArgent';
+import { Questionnaire, TicketComplet } from './Simulateur';
 import { lireMontant } from '../hooks/useMonArgent';
 
 type Props = {
@@ -13,7 +14,7 @@ type Props = {
 };
 
 const COPY: Record<Sujet, { meta: string; title: string }> = {
-  argent: { meta: 'Simulateur, impôt sur le revenu 2026 et budget de l’État 2026', title: 'Où va mon argent ?' },
+  argent: { meta: 'Simulateur 2026 : cotisations, impôts, TVA et taxes', title: 'Où va mon argent ?' },
   aide: { meta: 'Aide publique au développement, 2024, source OCDE', title: 'Où va l’aide française à l’étranger ?' },
   marches: { meta: 'Achats publics, offre unique, source data.economie.gouv.fr', title: 'Qui achète sans vraie concurrence ?' },
   prix: { meta: 'Prix à l’unité, premier relevé, documents d’achats publics', title: 'Combien coûte une chaise d’école ?' },
@@ -57,11 +58,11 @@ export function Hero(p: Props) {
           <EnClair {...p} />
           {(sujet === 'aide' || sujet === 'prix') && simple && <MaPart {...p} />}
           {sujet !== 'argent' && <SourcesDe {...p} />}
-          {sujet === 'argent' && <SimForm argent={p.argent} />}
+          {sujet === 'argent' && <Questionnaire argent={p.argent} sim={p.sim} />}
           {sujet === 'argent' && <SourcesDe {...p} />}
         </div>
         {(simple || sujet === 'argent') && (
-          <div className="ui-hero__metrics" {...(sujet === 'argent' ? { id: 'ton-ticket', tabIndex: -1, role: 'region', 'aria-label': 'Ton ticket : où va ton impôt' } : {})}>
+          <div className="ui-hero__metrics" {...(sujet === 'argent' ? { id: 'ton-ticket', tabIndex: -1, role: 'region', 'aria-label': 'Ton ticket : tout ce que tu paies' } : {})}>
             <HeroMetrics {...p} />
           </div>
         )}
@@ -70,23 +71,11 @@ export function Hero(p: Props) {
 }
 
 /** La phrase « en clair » : la réponse au titre, avec le chiffre principal, avant tout jargon. */
-/** Nom parlé d'une mission pour la phrase d'accueil (« l’école »), sinon son nom court entre guillemets. */
-function simpleNom(nom: string): string {
-  if (nom === MISSION_ECOLE) return 'l’école';
-  if (nom === 'Défense') return 'la défense';
-  return `«\u00a0${court(nom)}\u00a0»`;
-}
-
-function EnClair({ sujet, aide, marches, prix, sim, argent }: Props) {
+function EnClair({ sujet, aide, marches, prix, sim }: Props) {
   if (sujet === 'argent') {
-    if (!sim) return null;
-    const base = argent.impot != null && argent.impot > 0 ? argent.impot : 100;
-    const [a, b] = repartir(sim, base);
     return (
       <p className="ui-hero__lead ui-hero__lead--sim">
-        {argent.impot == null
-          ? <>Sur 100 € d’impôt, environ <Annote>{frNum(a.montant, 0)} €</Annote> vont à {simpleNom(a.nom)} et {frNum(b.montant, 0)} € à {simpleNom(b.nom)}. Tape ton impôt ou choisis un profil pour voir ton ticket.</>
-          : <>Sur tes {frNum(base, 0)} € d’impôt, <Annote>{euros(a.montant)}</Annote> vont à «{'\u00a0'}{court(a.nom)}{'\u00a0'}» et {euros(b.montant)} à «{'\u00a0'}{court(b.nom)}{'\u00a0'}», les deux plus gros postes du budget de l’État.</>}
+        Cotisations, impôt sur le revenu, TVA, taxes sur le carburant, le tabac ou ta maison&nbsp;: réponds à quelques questions, le ticket additionne tout ce que tu paies, puis montre où va ton impôt.
       </p>
     );
   }
@@ -122,10 +111,11 @@ function EnClair({ sujet, aide, marches, prix, sim, argent }: Props) {
 
 function SourcesDe({ sujet, aide, marches, prix, sim }: Props) {
   if (sujet === 'argent') return (
-    <Sources fiab="estimation, ton avis d’impôt fait foi">
+    <Sources fiab="estimation, tes avis et fiches de paie font foi">
       <Lien href={sim?.budget.source_url ?? 'https://www.assemblee-nationale.fr/dyn/17/textes/l17t0227_texte-adopte-seance'}>budget voté 2026</Lien> (<Terme t="LFI">LFI</Terme>, état B),{' '}
       <Lien href="https://www.impots.gouv.fr/www2/fichiers/documentation/brochure/ir_2026/pdf_som/21-calcul_impot_369a382.pdf">barème de l’impôt sur le revenu 2026 (impots.gouv)</Lien>,{' '}
-      <Lien href="https://www.service-public.gouv.fr/particuliers/vosdroits/F2302">cotisations (service-public)</Lien>
+      <Lien href="https://www.urssaf.fr/accueil/outils-documentation/taux-baremes/taux-cotisations-secteur-prive.html">cotisations 2026 (Urssaf)</Lien>,{' '}
+      <Lien href="https://www.insee.fr/fr/statistiques/fichier/2830276/econ-gen-conso-menage-fonction-2.xlsx">consommation des ménages 2025 (Insee)</Lien>
     </Sources>
   );
   if (sujet === 'aide') return (
@@ -154,13 +144,13 @@ function partSujet(sujet: Sujet, sim: Simulateur, impot: number): { montant: num
 
 /** Mini-formulaire du hero : même saisie et même mémorisation que le simulateur ; remplit la ligne « Ta part » du ticket. */
 function MaPart({ sujet, sim, argent }: Props) {
-  const [brouillon, setBrouillon] = useState(argent.saisie.mode === 'impot' ? argent.saisie.impot : '');
+  const [brouillon, setBrouillon] = useState(argent.reponses.impot != null ? String(argent.reponses.impot) : '');
   const [annonce, setAnnonce] = useState('');
   const valider = (ev: FormEvent) => {
     ev.preventDefault();
     const n = lireMontant(brouillon);
     if (n == null || !sim) { setAnnonce(''); return; }
-    argent.set({ mode: 'impot', impot: brouillon });
+    argent.set({ impot: n });
     const r = partSujet(sujet, sim, n);
     setAnnonce(r
       ? `Ta part : ${euros(r.montant)} pour la mission ${r.mission}, sur ${euros(n)} d’impôt.`
@@ -191,27 +181,7 @@ function TaPart({ label, montant, hint }: { label: string; montant: number | nul
 
 function HeroMetrics({ sujet, aide, marches, prix, sim, argent, onGoArgent }: Props) {
   const impot = argent.impot != null && argent.impot > 0 ? argent.impot : null;
-  if (sujet === 'argent' && sim) {
-    const base = impot ?? 100;
-    const parts = repartir(sim, base);
-    const top = parts.slice(0, 5);
-    const reste = parts.slice(5);
-    const d = base < 1000 ? 2 : 0;
-    const e = argent.estimation;
-    return (
-      <Metrics title="Ton ticket" sub="Impôt sur le revenu, réparti comme le budget de l’État 2026">
-        <MetricPrimary
-          label={impot ? (argent.saisie.mode === 'salaire' ? 'Ton impôt sur le revenu estimé' : 'Ton impôt sur le revenu') : 'Exemple pour 100 € d’impôt'}
-          value={base}
-          decimals={0}
-          unit="€"
-          hint={e ? `${frParts(e.ir.parts)} part${e.ir.parts > 1 ? 's' : ''}, revenu net imposable ${frNum(e.ir.revenuNetImposable, 0)} €` : impot ? undefined : 'Saisis ton impôt ou ton salaire à gauche'}
-        />
-        {top.map((m) => <Metric key={m.nom} label={`dont ${court(m.nom)}`} value={m.montant} decimals={d} unit="€" flow />)}
-        <Metric label={`dont les ${reste.length} autres missions`} value={reste.reduce((a, m) => a + m.montant, 0)} decimals={d} unit="€" flow />
-      </Metrics>
-    );
-  }
+  if (sujet === 'argent') return <TicketComplet argent={argent} sim={sim} />;
   if (sujet === 'aide' && aide) {
     const tot = aide.agregats.find((x) => x.code === 'ALLR')?.net_2024 ?? null;
     const afr = aide.packs.afrique.lignes.find((l) => l.code === 'F')?.net_2024 ?? null;

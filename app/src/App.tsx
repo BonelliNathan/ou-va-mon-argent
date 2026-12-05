@@ -161,7 +161,7 @@ export default function App() {
   const { data: marches, error: errM } = useMarches(besoin.includes('offre-unique.json'));
   const { data: prix, error: errP } = usePrixUnitaires(besoin.includes('prix-unitaires.json'));
   const { data: sim, error: errS } = useSimulateur(besoin.includes('simulateur.json'));
-  const argent = useMonArgent();
+  const argent = useMonArgent(route.page === 'argent' ? route.mode : 'simple');
   const mode = route.mode;
   const estSujet = SUJETS_DONNEES.includes(route.page);
   const sujet = (estSujet ? route.page : 'aide') as Sujet;

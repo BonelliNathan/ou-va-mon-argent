@@ -152,7 +152,7 @@ const r0 = (x: number) => Math.round(x);
 /** Calcule toutes les lignes du ticket. */
 export function calculer(x: Entree): Resultat {
   const L: Ligne[] = [];
-  const add = (l: Ligne) => { if (Math.round(l.montant) !== 0) L.push(l); };
+  const add = (l: Ligne) => { L.push(l); };
   const couple = x.situation === 'couple';
   const adultes = couple ? 2 : 1;
   const taille = x.taille ?? '11a49';
@@ -238,11 +238,11 @@ export function calculer(x: Entree): Resultat {
     detail: 'Accise sur les produits énergétiques (ex-TICPE) : environ 0,61 € par litre de gazole, en plus de la TVA.', source: 'service-public.fr, tarifs 2026', sourceUrl: F.carburant.source_url });
   add({ id: 'acc_energie', groupe: 'conso', label: 'Taxe sur l’électricité et le gaz', montant: c.acciseEnergie, depend: ['revenu', 'foyer'], modele: true,
     detail: 'Accise sur l’électricité (30,62 €/MWh) et le gaz (16,66 €/MWh), comprise dans la facture.', source: 'Légifrance, tarifs août 2026', sourceUrl: F.accises_logement.source_url });
-  if (c.acciseTabac) add({ id: 'acc_tabac', groupe: 'conso', label: 'Taxe sur le tabac', montant: c.acciseTabac, depend: ['tabac'],
+  add({ id: 'acc_tabac', groupe: 'conso', label: 'Taxe sur le tabac', montant: c.acciseTabac, depend: ['tabac'],
     detail: 'Accise : environ 8,30 € sur un paquet à 12,43 € (prix moyen), en plus de la TVA.', source: 'Douane, circulaire tabacs 2026', sourceUrl: F.tabac.source_url });
   const as = x.assurances ?? {};
   const tsca = (as.auto ?? 0) * F.tsca.auto / (1 + F.tsca.auto) + (as.habitation ?? 0) * F.tsca.habitation / (1 + F.tsca.habitation);
-  if (tsca) add({ id: 'tsca', groupe: 'conso', label: 'Taxe sur les assurances', montant: tsca, depend: ['assurances'],
+  add({ id: 'tsca', groupe: 'conso', label: 'Taxe sur les assurances', montant: tsca, depend: ['assurances'],
     detail: 'Taxe spéciale sur les conventions d’assurance (pas de TVA sur les assurances). Taux moyen entre garanties.', source: 'CGI art. 1001', sourceUrl: F.tsca.source_url });
 
   const tf = x.taxeFonciere ?? (x.logement === 'proprietaire' ? F.taxe_fonciere_moyenne : 0);

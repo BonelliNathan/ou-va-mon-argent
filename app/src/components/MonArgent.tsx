@@ -1,18 +1,13 @@
-// Simulateur « Où va mon argent » : saisie (impôt payé ou salaire brut) et répartition selon le budget de l'État.
+// Simulateur « Où va mon argent » : sections sous le questionnaire (répartition de l'impôt selon le budget de l'État, détail du ticket).
 // Tout est calculé dans le navigateur. Méthode : docs/methode-mon-argent.md.
 import { useEffect, useId, useState } from 'react';
 import type { Mode } from '../lib/types';
-import { frNum, frParts } from '../lib/format';
+import { frNum } from '../lib/format';
 import { court, HORS_CHAMP, repartir, totalNet, type Simulateur } from '../lib/budget';
 import { BAREME_2026 } from '../lib/impot';
 import { lireMontant, type MonArgent } from '../hooks/useMonArgent';
-import { PROFILS } from '../lib/profils';
-import { Button, Callout, Card, Field, TableWrap, Tabs } from '../ui';
+import { Button, Callout, Card, Field, TableWrap } from '../ui';
 
-const MODES_SAISIE = [
-  { value: 'impot' as const, label: 'Je connais mon impôt' },
-  { value: 'salaire' as const, label: 'J’indique mon salaire' },
-];
 const eur = (n: number, d = 0) => `${frNum(n, d)} €`;
 const MSG_ERREUR = 'Montant non reconnu : écris un nombre en euros, sans lettres, par exemple 2 340.';
 
@@ -29,104 +24,6 @@ export function Montant({ label, value, onChange, placeholder, hint, big, dataAt
       <input className={`ui-input${big ? ' ui-input--big' : ''}`} inputMode="decimal" autoComplete="off" placeholder={placeholder} value={value}
         onChange={(ev) => onChange(ev.target.value)} aria-invalid={invalide || undefined} aria-describedby={desc} {...extra} />
     </Field>
-  );
-}
-
-/** Partage du résultat : lien avec le seul montant de l'impôt (aucune autre donnée), et impression du ticket. */
-function Partage({ impot }: { impot: number }) {
-  const [copie, setCopie] = useState(false);
-  const lien = () => `${window.location.origin}${import.meta.env.BASE_URL}mon-argent/?impot=${Math.round(impot)}`;
-  return (
-    <div className="ui-sim__partage">
-      <button type="button" className="ui-linkbtn" data-sim-lien onClick={() => {
-        navigator.clipboard?.writeText(lien()).then(() => { setCopie(true); window.setTimeout(() => setCopie(false), 2500); }).catch(() => {});
-      }}>Copier le lien de mon résultat</button>
-      <button type="button" className="ui-linkbtn" data-sim-imprimer onClick={() => window.print()}>Imprimer ou enregistrer en PDF</button>
-      <span role="status" className="ui-sim__copie">{copie ? 'Lien copié. Il contient seulement le montant de l’impôt.' : ''}</span>
-    </div>
-  );
-}
-
-export function SimForm({ argent }: { argent: MonArgent }) {
-  const { saisie: s, set, memoriser, setMemoriser, effacer, estimation: e } = argent;
-  return (
-    <form className="ui-sim" onSubmit={(ev) => ev.preventDefault()} aria-label="Calculer où va mon argent">
-      <Tabs items={MODES_SAISIE} value={s.mode} onChange={(mode) => set({ mode })} label="Ce que je connais" role="group" variant="brand" dataAttr="data-sim-mode" />
-      {(() => {
-        const actif = PROFILS.find((pr) => s.mode === 'salaire' && s.situation === pr.situation && s.enfants === pr.enfants && lireMontant(s.brut1) === pr.bruts[0] && (pr.bruts.length < 2 || lireMontant(s.brut2) === pr.bruts[1]));
-        return (
-          <div className="ui-sim__profils" role="group" aria-labelledby="sim-profils">
-            <span id="sim-profils" className="ui-sim__profils-titre">Pas d’idée ? Essaie avec un profil :</span>
-            {PROFILS.map((pr) => (
-              <button key={pr.id} type="button" className="ui-btn ui-btn--secondary ui-btn--sm" data-sim-profil={pr.id} aria-pressed={actif?.id === pr.id}
-                onClick={() => set({ mode: 'salaire', situation: pr.situation, enfants: pr.enfants, parentIsole: false, brut1: String(pr.bruts[0]).replace('.', ','), brut2: pr.bruts[1] != null ? String(pr.bruts[1]) : '' })}>
-                {pr.label}
-              </button>
-            ))}
-            <p className="ui-sim__profils-detail">{actif ? `${actif.detail}.` : '\u00a0'}</p>
-          </div>
-        );
-      })()}
-      {s.mode === 'impot' ? (
-        <div className="ui-sim__row">
-          <Montant label="Mon impôt sur le revenu de l’année (€)" big value={s.impot} onChange={(v) => set({ impot: v })} placeholder="ex. 2 340"
-            hint="Le montant « impôt sur le revenu net » de ton avis d’impôt." dataAttr="data-sim-impot" />
-        </div>
-      ) : (
-        <>
-          <div className="ui-sim__row">
-            <Field label="Situation">
-              <select className="ui-select" value={s.situation} onChange={(ev) => set({ situation: ev.target.value as typeof s.situation })} data-sim-situation>
-                <option value="seul">Seul(e)</option>
-                <option value="couple">En couple marié ou pacsé</option>
-              </select>
-            </Field>
-            <Field label="Enfants à charge">
-              <select className="ui-select" value={s.enfants} onChange={(ev) => set({ enfants: Number(ev.target.value) })}>
-                {[0, 1, 2, 3, 4, 5, 6].map((n) => <option key={n} value={n}>{n}</option>)}
-              </select>
-            </Field>
-          </div>
-          <div className="ui-sim__row">
-            <Montant label={s.situation === 'couple' ? 'Salaire brut annuel, toi (€)' : 'Salaire brut annuel (€)'} value={s.brut1} onChange={(v) => set({ brut1: v })} placeholder="ex. 36 000"
-              hint="Brut annuel, avant cotisations (bulletin de paie de décembre, cumul annuel)." dataAttr="data-sim-brut" />
-            {s.situation === 'couple' && (
-              <Montant label="Salaire brut annuel, conjoint (€)" value={s.brut2} onChange={(v) => set({ brut2: v })} placeholder="ex. 30 000" />
-            )}
-          </div>
-          {s.situation === 'seul' && s.enfants > 0 && (
-            <label className="ui-check">
-              <input type="checkbox" checked={s.parentIsole} onChange={(ev) => set({ parentIsole: ev.target.checked })} />
-              <span>J’élève seul(e) mes enfants (case T)</span>
-            </label>
-          )}
-          <p className="ui-sim__hint">
-            {e
-              ? <>Estimation : impôt sur le revenu <strong>{eur(e.ir.impot)}</strong>. CSG et CRDS sur ton salaire : {eur(e.csgCrds)}, versées à la Sécurité sociale et à la Cades, non réparties ici. TVA non estimée.</>
-              : <>Salarié du privé, barème 2026 sur les revenus 2025. Ton avis d’impôt fait foi.</>}
-          </p>
-        </>
-      )}
-      {argent.impot != null && argent.impot > 0 && (
-        <a className="ui-btn ui-btn--primary ui-sim__voir" href="#ton-ticket" data-sim-voir onClick={(ev) => {
-          ev.preventDefault();
-          const t = document.getElementById('ton-ticket');
-          if (!t) return;
-          const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-          t.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
-          t.focus({ preventScroll: true });
-        }}>Voir où vont mes {eur(argent.impot)}</a>
-      )}
-      {argent.impot != null && argent.impot > 0 && <Partage impot={argent.impot} />}
-      <div className="ui-sim__privacy">
-        <span>Calcul fait dans ton navigateur : rien n’est envoyé.</span>
-        <label className="ui-check">
-          <input type="checkbox" checked={memoriser} onChange={(ev) => setMemoriser(ev.target.checked)} />
-          <span>Se souvenir sur cet appareil</span>
-        </label>
-        <button type="button" className="ui-linkbtn" onClick={effacer}>Effacer</button>
-      </div>
-    </form>
   );
 }
 
@@ -167,33 +64,29 @@ function Methode({ sim }: { sim: Simulateur }) {
   );
 }
 
+const GROUPE_NOM: Record<string, string> = { travail: 'Travail', conso: 'Consommation', patrimoine: 'Patrimoine', employeur: 'Employeur' };
+
+/** Détail ligne par ligne du ticket complet, avec la source de chaque ligne. */
 function DetailCalcul({ argent }: { argent: MonArgent }) {
-  const e = argent.estimation;
-  if (!e) return null;
-  const ir = e.ir;
-  const lignes: [string, number][] = [
-    ['Salaires bruts', e.salaires.reduce((a, x) => a + x.brut, 0)],
-    ['Cotisations salariales (retraite, chômage…)', -e.salaires.reduce((a, x) => a + x.cotisations, 0)],
-    ['CSG déductible', -e.salaires.reduce((a, x) => a + x.csgDeductible, 0)],
-    ['Déduction de 10 % pour frais professionnels', -e.abattements.reduce((a, x) => a + x, 0)],
-    ['Revenu net imposable', ir.revenuNetImposable],
-    [`Impôt au barème (${frParts(ir.parts)} parts)`, ir.impotBrut],
-    ...(ir.plafonne ? [['Après plafonnement du quotient familial', ir.impotApresPlafonnement] as [string, number]] : []),
-    ...(ir.decote > 0 ? [['Décote', -ir.decote] as [string, number]] : []),
-    ['Impôt sur le revenu estimé', ir.impot],
-  ];
+  if (argent.impot == null) return null;
+  const { res, resolution } = argent;
+  const lignes = res.lignes.filter((l) => Math.round(l.montant) !== 0);
   return (
-    <Card kicker="Détail" title="Le calcul de ton impôt">
-      <TableWrap label="Détail du calcul de l’impôt">
-        <table className="ui-table"><caption className="sr-only">Le calcul de ton impôt, étape par étape</caption>
-          <thead><tr><th scope="col" className="wide">Étape</th><th scope="col" className="num">€ par an</th></tr></thead>
+    <Card kicker="Détail" title="Ton ticket ligne par ligne" desc="Montants annuels. « Moyenne » : réponse « Je ne sais pas », question pas encore vue, ou consommation répartie selon la moyenne nationale (Insee 2025).">
+      <TableWrap label="Détail du ticket">
+        <table className="ui-table"><caption className="sr-only">Ce que tu paies, ligne par ligne, avec les sources</caption>
+          <thead><tr><th scope="col">Bloc</th><th scope="col" className="wide">Ligne</th><th scope="col" className="num">€ par an</th><th scope="col">Base</th><th scope="col">Source</th></tr></thead>
           <tbody>
-            {lignes.map(([l, v]) => <tr key={l}><td>{l}</td><td className="num tnum">{v < 0 ? '−' : ''}{frNum(Math.abs(v), 0)}</td></tr>)}
+            {lignes.map((l) => (
+              <tr key={l.id}><td>{GROUPE_NOM[l.groupe]}</td><td>{l.label}</td><td className="num tnum">{frNum(l.montant, 0)}</td>
+                <td>{l.modele || l.depend.some((d) => resolution.estimes.has(d)) ? 'moyenne' : 'ta réponse'}</td>
+                <td><a href={l.sourceUrl} target="_blank" rel="noreferrer">{l.source}</a></td></tr>
+            ))}
           </tbody>
         </table>
       </TableWrap>
       <p className="ui-card__desc" style={{ marginTop: 'var(--sp-3)' }}>
-        Barème par tranches : {BAREME_2026.taux.map((t) => `${frNum(t * 100, 0)} %`).join(', ')}. Impôt non recouvré sous {BAREME_2026.seuil_recouvrement} €. Non pris en compte : autres revenus, réductions et crédits d’impôt (dons, emploi à domicile…), mutuelle d’entreprise.
+        Revenu disponible estimé : {frNum(res.revenuDisponible, 0)} €. Consommation estimée : {frNum(res.consommation, 0)} € (taux d’épargne {frNum(res.tauxEpargne * 100, 1)} %{res.consoPlafonnee ? ', plafonnée au revenu disponible' : ''}). Barème de l’impôt : {BAREME_2026.taux.map((t) => `${frNum(t * 100, 0)} %`).join(', ')}.
       </p>
     </Card>
   );
@@ -210,8 +103,8 @@ export function MonArgentView({ sim, argent, mode }: { sim: Simulateur; argent: 
     return (
       <div className="ui-stack">
         {annonce}
-        {argent.impot === 0 && <Callout>Avec 0 € d’impôt sur le revenu, rien n’est réparti ici. Tu finances quand même l’État par la TVA et d’autres taxes, non estimées sur ce site.</Callout>}
-        <Card kicker="Mission par mission" title={exemple ? 'Où vont 100 € d’impôt' : `Où vont tes ${frNum(base, 0)} €`} desc={`${n} missions du budget général de l’État 2026, de la plus grosse à la plus petite.`}>
+        {argent.impot === 0 && <Callout>Avec 0 € d’impôt sur le revenu, rien n’est réparti mission par mission. Tu paies quand même {eur(argent.res.totalToi)} par an (cotisations, TVA, taxes) : voir ton ticket.</Callout>}
+        <Card id="missions" kicker="Mission par mission" title={exemple ? 'Où vont 100 € d’impôt' : `Où vont tes ${frNum(base, 0)} €`} desc={`${n} missions du budget général de l’État 2026, de la plus grosse à la plus petite.`}>
           <Barres sim={sim} base={base} max={tout ? undefined : 10} />
           <div style={{ marginTop: 'var(--sp-4)' }}>
             <Button onClick={() => setTout((v) => !v)} aria-expanded={tout}>{tout ? 'Afficher les 10 premières' : `Afficher les ${n - 10} autres missions`}</Button>
@@ -225,7 +118,7 @@ export function MonArgentView({ sim, argent, mode }: { sim: Simulateur; argent: 
   return (
     <div className="ui-stack">
       {annonce}
-      <Card kicker="Tableau complet" title={exemple ? 'Répartition de 100 € d’impôt' : `Répartition de tes ${frNum(base, 0)} €`} desc={`${sim.budget.loi}, état B, crédits de paiement.`}>
+      <Card id="missions" kicker="Tableau complet" title={exemple ? 'Répartition de 100 € d’impôt' : `Répartition de tes ${frNum(base, 0)} €`} desc={`${sim.budget.loi}, état B, crédits de paiement.`}>
         <TableWrap label="Répartition par mission" tall>
           <table className="ui-table"><caption className="sr-only">Répartition par mission du budget général de l’État 2026</caption>
             <thead><tr><th scope="col" className="wide">Mission (nom officiel)</th><th scope="col" className="num">Crédits 2026 (Md€)</th><th scope="col" className="num">Part</th><th scope="col" className="num">Ta part (€)</th></tr></thead>

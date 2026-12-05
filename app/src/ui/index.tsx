@@ -282,3 +282,17 @@ export function Terme({ t, children }: { t: CleTerme; children?: ReactNode }) {
     </span>
   );
 }
+
+/* ---------- Info-bulle libre ----------
+   Même comportement que Terme (survol, focus, toucher, Échap), avec un contenu riche (explication + source). */
+export function Bulle({ children, contenu, className }: { children: ReactNode; contenu: ReactNode; className?: string }) {
+  const id = useId();
+  const [ferme, setFerme] = useState(false);
+  return (
+    <span className={cx('ui-terme', 'ui-bulle', ferme && 'is-ferme', className)} onMouseLeave={() => setFerme(false)}
+      onKeyDown={(e) => { if (e.key === 'Escape') setFerme(true); }}>
+      <abbr tabIndex={0} aria-describedby={id} onBlur={() => setFerme(false)} onClick={() => setFerme(false)}>{children}</abbr>
+      <span role="tooltip" id={id} className="ui-terme__def">{contenu}</span>
+    </span>
+  );
+}

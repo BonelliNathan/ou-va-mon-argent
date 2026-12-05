@@ -104,9 +104,9 @@ write('robots.txt', `# Où va mon argent : site public, données ouvertes. Tous 
 const titre = (p) => p.r.title.replace(/ · Où va mon argent$/, '');
 write('llms.txt', `# Où va mon argent
 
-> Site citoyen qui explique où va l’argent public français : aide publique au développement (OCDE), marchés publics à offre unique (DECP), prix unitaires relevés dans des marchés, et un simulateur qui répartit ton impôt sur le revenu selon le budget de l’État 2026. Chaque chiffre cite sa source, sa date et sa fiabilité. Contenu en français.
+> Site citoyen qui explique où va l’argent public français : aide publique au développement (OCDE), marchés publics à offre unique (DECP), prix unitaires relevés dans des marchés, et un simulateur qui additionne tout ce qu’un foyer paie (cotisations, CSG, impôt, TVA, taxes) puis répartit son impôt sur le revenu selon le budget de l’État 2026. Chaque chiffre cite sa source, sa date et sa fiabilité. Contenu en français.
 
-Règles de lecture : les montants d’aide sont en dollars US courants (OCDE) ; une offre unique n’est pas une preuve d’irrégularité ; la répartition du simulateur est une convention de prorata (aucun impôt n’est affecté à une dépense précise) ; la TVA n’est pas estimée.
+Règles de lecture : les montants d’aide sont en dollars US courants (OCDE) ; une offre unique n’est pas une preuve d’irrégularité ; la répartition du simulateur est une convention de prorata (aucun impôt n’est affecté à une dépense précise) ; la TVA du simulateur est une estimation à partir de la consommation moyenne des ménages (Insee 2025).
 
 ## Pages
 ${idx.filter((p) => ['accueil', 'aide', 'marches', 'prix', 'argent', 'europe'].includes(p.r.page)).map((p) => `- [${titre(p)}](${abs(p.r.path)}index.md) : ${p.r.description}`).join('\n')}

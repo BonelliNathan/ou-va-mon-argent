@@ -27,9 +27,24 @@ for (const w of [390, 1280]) {
   for (const s of ['argent', 'aide', 'marches', 'prix']) for (const m of ['simple', 'detaille']) {
     await p.click(s === 'argent' ? '[data-lien-simulateur]' : `[data-sujet="${s}"]`); await p.click(`[data-mode-btn="${m}"]`);
     await runAxe(`${w}-${s}-${m}`);
+    // Simulateur : audit à chaque écran du questionnaire, puis sur le résultat.
+    if (s === 'argent') {
+      const n = m === 'simple' ? 6 : 11;
+      for (let q = 0; q < n; q++) {
+        if (!(await p.locator('[data-sim-suivant]').count())) break;
+        const choix = p.locator('.sim__corps .sim-choix__btn').first();
+        if (await choix.count()) await choix.click();
+        if (q === 1 || (await p.locator('[data-sim-revenu]').count())) await p.fill('[data-sim-revenu]', '2400').catch(() => {});
+        await runAxe(`${w}-parcours-${m}-q${q + 1}`);
+        await p.click('[data-sim-suivant]');
+      }
+      await runAxe(`${w}-parcours-${m}-resultat`);
+      await p.click('.sim__aides summary');
+      await runAxe(`${w}-parcours-${m}-resultat-aides`);
+    }
   }
 }
 await b.close();
-process.kill(-server.pid);
+try { process.kill(-server.pid); } catch { /* déjà arrêté */ }
 console.log(`\nTotal violations (types) : ${total}`);
 process.exit(total ? 1 : 0);

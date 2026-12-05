@@ -8,15 +8,23 @@ Aucun impôt n’est affecté à une dépense précise : tout entre dans le budg
 
 ## Mes données sont-elles envoyées quelque part ?
 
-Non. Le simulateur calcule tout dans ton navigateur. Rien n’est envoyé à un serveur. La mémorisation sur l’appareil n’a lieu que si tu coches « Se souvenir sur cet appareil », et le bouton « Effacer » la supprime.
+Non. Le simulateur calcule tout dans ton navigateur. Rien n’est envoyé ni enregistré, et il n’y a aucun suivi. Seul le lien « Copier le lien de mon résultat » contient tes réponses, et seulement si tu le copies.
 
 ## Le simulateur donne-t-il mon impôt exact ?
 
-Non, c’est une estimation : barème 2026 sur les revenus 2025, salarié du privé, sans réductions ni crédits d’impôt et sans autres revenus. Ton avis d’impôt fait foi. Tu peux aussi saisir directement le montant de ton avis.
+Non, c’est une estimation : barème 2026 sur les revenus 2025, sans réductions ni crédits d’impôt. Ton avis d’impôt fait foi. En mode détaillé, tu peux saisir le montant de ton avis.
 
-## Pourquoi la TVA n’est-elle pas comptée ?
+## Que compte le simulateur ?
 
-Il n’existe pas de source officielle simple qui relie un revenu à la TVA payée par un foyer. Plutôt que d’inventer un chiffre, le site ne l’estime pas, et le dit.
+Ce que tu paies à la puissance publique, directement ou dans les prix : cotisations, CSG et CRDS, impôt sur le revenu, TVA, taxes sur le carburant, l’énergie, le tabac et les assurances, taxe foncière, prélèvements sur les placements. Les cotisations de ton employeur sont affichées à part. Voir la [méthode](/methode/).
+
+## Et si je ne connais pas un montant ?
+
+Réponds « Je ne sais pas » : le simulateur prend une moyenne nationale sourcée et marque la ligne « ≈ » sur le ticket.
+
+## Pourquoi la TVA est-elle une estimation ?
+
+Aucune source officielle ne donne la TVA payée par un foyer. Le simulateur estime ta consommation à partir de ton revenu et de tes courses, la répartit comme la consommation moyenne des ménages (Insee 2025) et applique les taux de TVA de chaque poste. C’est donc un ordre de grandeur, marqué « ≈ ».
 
 ## Combien la France donne-t-elle à l’étranger ?
 

@@ -26,18 +26,21 @@ Le code et les scripts sont publics : [dépôt GitHub](https://github.com/Bonell
 - **Échantillon** : très petit (deux acheteurs avec prix unitaires, un panier sans prix unitaire). **Non statistique.**
 - **Pourquoi ce n’est pas comparable** : années différentes sans indexation, bordereau d’accord-cadre contre devis ponctuel, gammes différentes, livraison et éco-contribution non homogènes.
 
-## Mon argent : ce que tu saisis
+## Mon argent : le questionnaire
 
-L'onglet **Mon argent** répartit ton impôt sur le revenu entre les missions du budget de l'État.
-**Tout est calculé dans le navigateur.** Rien n'est envoyé à un serveur. La mémorisation sur l'appareil (`localStorage`,
-clé `ovma-mon-argent`) n'a lieu que si tu coches « Se souvenir sur cet appareil » ; « Effacer » la supprime.
+La page **Où va mon argent ?** additionne ce que tu paies à la puissance publique, directement ou dans les prix, puis répartit ton impôt sur le revenu entre les missions du budget de l'État.
+**Tout est calculé dans le navigateur.** Rien n'est envoyé ni enregistré : aucune mémorisation sur l'appareil, aucun suivi.
 
-- **« Je connais mon impôt »** : tu recopies le montant « impôt sur le revenu net » de ton avis d'impôt. Il est réparti tel quel.
-- **« J'indique mon salaire »** : le site estime l'impôt 2026 (revenus 2025) à partir du salaire brut annuel, de la
-  situation (seul ou couple marié/pacsé), des enfants à charge et de la case T (parent isolé).
-- **« Essaie avec un profil »** : trois exemples remplissent le mode salaire (voir plus bas).
-- **« Copier le lien de mon résultat »** : le lien contient seulement le montant de l'impôt (`/mon-argent/?impot=787`).
-- **« Imprimer ou enregistrer en PDF »** : le ticket, le détail et les sources, sans menu.
+- **Simple (6 questions)** : foyer, salaire par mois, courses, logement, voiture, tabac. **Détaillé (11 questions)** : en plus le statut (salarié du privé, fonctionnaire, micro-entrepreneur), la taille de l'entreprise, la résidence secondaire, les placements et les loyers, les assurances, et ton impôt si tu le connais.
+- **« Je ne sais pas »** sur chaque question : le calcul prend alors une **valeur moyenne sourcée** et la ligne du ticket porte « ≈ ». Défauts : salaire net médian du privé (2 190 € par mois, Insee 2024), propriétaire (57,3 % des ménages, Insee 2026) avec la taxe foncière moyenne (1 117 €, DGFiP 2025), courses et carburant moyens par ménage (Insee 2025), tabac : 0 (on n'attribue pas une dépense non déclarée), seul sans enfant.
+- **Ce qui est compté**, en quatre blocs : sur le **travail** (cotisations salariales, CSG et CRDS, impôt sur le revenu, versement libératoire des micro-entrepreneurs), dans les **achats** (TVA sur toute la consommation, taxes sur le carburant, l'électricité et le gaz, le tabac, les assurances), sur le **patrimoine** (taxe foncière, taxe d'habitation d'une résidence secondaire, prélèvements sur les placements, impôt et prélèvements sur les loyers) et, **à part**, ce que ton employeur verse pour toi (cotisations patronales après la réduction générale 2026 ; pour un fonctionnaire, la contribution de l'État aux pensions). La part employeur n'est jamais additionnée à « Ce que tu paies ».
+- **TVA et taxes sur les achats** : on estime ta consommation (revenu disponible × (1 − taux d'épargne du niveau de vie, Insee 2022)), on la répartit par poste comme la consommation des ménages 2025 (Insee), avec ton montant de courses et de carburant quand tu l'as donné, puis on applique le taux de TVA effectif de chaque poste. Les loyers, la santé remboursée et les assurances n'en paient pas.
+- **Plafonnement** : la consommation estimée ne dépasse jamais ton revenu disponible (pas d'épargne négative), même si la moyenne des ménages modestes consomme plus que son revenu.
+- **Ligne « dont pour l'Union européenne »** (convention) : ton impôt sur le revenu × 28,44 Md€ (prélèvement sur recettes de la France au profit de l'UE, loi de finances 2026) / (budget général net + 28,44 Md€). C'est la part de ton impôt qui finance la contribution de la France, pas une somme en plus (voir la page Europe).
+- **Aides reçues** (prime d'activité, APL, allocations) : champ optionnel sous le résultat ; le solde « payé moins reçu » est affiché à part et ne modifie pas le total.
+- **Lien du résultat** : l'adresse contient tes réponses (`?rev=2400&cou=400…`), rien d'autre. L'ancien lien `?impot=787` fonctionne toujours. **« Imprimer ou enregistrer en PDF »** : le ticket, le détail et les sources, sans menu.
+
+Code : `app/src/lib/fiscalite.ts` (moteur) et `app/src/lib/questionnaire.ts` (réponses, moyennes, adresse). Paramètres et sources : `data/fiscalite/` (`baremes-2026.json`, `SOURCES.md`). Les cinq cas de référence de `data/fiscalite/cas-tests.md` sont dans les tests (`npm test`), à 1 € près.
 
 ## Mon argent : le calcul de l'impôt
 
@@ -53,16 +56,6 @@ Code : `app/src/lib/impot.ts` ; tests : `app/src/lib/impot.test.ts`.
 6. Arrondi à l'euro, **décote** pour les petits impôts, puis **seuil de 61 €** sous lequel rien n'est prélevé.
 
 Les tests reprennent les tableaux d'impôt de la brochure officielle IR 2026.
-
-## Mon argent : trois profils d'exemple
-
-| Profil | Hypothèse | Impôt estimé |
-|---|---|---|
-| Seul, au Smic | 22 768 € brut par an (service-public.fr) | 0 € (décote) |
-| Couple + 2 enfants | chacun au salaire médian du privé, 2 190 € net par mois (Insee 2024) | 787 € |
-| Cadre, 80 000 € | 80 000 € brut par an, montant d'exemple | 10 890 € |
-
-Les trois résultats concordent avec les tableaux de la brochure IR 2026 (détail : `docs/methode-mon-argent.md`).
 
 ## Mon argent : la répartition
 
@@ -93,13 +86,13 @@ d'euros (Insee, comptes nationaux, tableau 3.307, dépenses consolidées) :
 
 Comptabilité nationale : le total de l'État (479 milliards) ne se compare pas terme à terme au budget voté du ticket.
 
-## Ce qui n'est pas estimé
+## Ce qui n'est pas compté
 
-- **TVA** : la seule base officielle (part de la TVA dans le revenu, par tranche de niveau de vie, données 2011)
-  demande des informations que le simulateur n'a pas. Un montant serait une fausse précision.
-- **CSG et CRDS** : calculées et affichées à part ; elles vont à la Sécurité sociale et à la Cades. Leur répartition
-  par branche attend les taux officiels 2026.
-- Autres revenus, réductions et crédits d'impôt, impôt sur la fortune immobilière, impôts locaux.
+- **Impôts des entreprises répercutés dans les prix** (impôt sur les sociétés, CFE…) : aucune clé officielle simple pour les attribuer à un foyer.
+- Impôt sur la fortune immobilière, droits de mutation et de succession, cotisations des indépendants hors micro-entreprise, mutuelle et prévoyance, versement mobilité des employeurs.
+- **Réductions et crédits d'impôt** (dons, emploi à domicile…) et **aides reçues** (comptées à part, si tu les indiques).
+- **Estimations fragiles** : le taux d'AT/MP est la moyenne nationale ; les moyennes par ménage reposent sur un nombre de ménages 2025 d'une source secondaire (écart possible d'environ 2 %) ; la taxe sur les assurances n'est comptée que si tu donnes tes primes ; le prix du carburant est la moyenne 2025. Les résultats n'ont pas été comparés aux simulateurs officiels de l'Urssaf et d'impots.gouv.fr.
+- La **CSG et la CRDS** sont calculées et affichées à part ; elles vont à la Sécurité sociale et à la Cades.
 
 ## Limites
 
@@ -117,7 +110,7 @@ Aide 2024 en dollars convertie au taux annuel moyen BCE de 2024, divisée par la
 
 ## Sources
 
-Voir `data/simulateur/SOURCES.md` (fichiers téléchargés le 4 décembre 2026, avec URL).
+Voir `data/simulateur/SOURCES.md` (répartition de l'impôt) et `data/fiscalite/SOURCES.md` (cotisations, TVA, taxes ; fichiers téléchargés en décembre 2026, avec URL).
 
 | Donnée | Source |
 |---|---|
