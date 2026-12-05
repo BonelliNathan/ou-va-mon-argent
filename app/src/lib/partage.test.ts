@@ -1,0 +1,54 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { choisirAvant, ligneUtile, lireNombre, nomFichier, pdfDepuisJpeg, urlCourte, type LigneTicket } from './partage.ts';
+
+test('lecture des montants affichés', () => {
+  assert.equal(lireNombre('≈ 10 618 €'), 10618);
+  assert.equal(lireNombre('15,1 M $'), 15.1);
+  assert.equal(lireNombre('···'), null);
+  assert.equal(lireNombre('\u2212137 €'), -137);
+});
+
+test('mise en avant : les 2 plus fortes, hors employeur, dans l’ordre du ticket', () => {
+  const l: LigneTicket[] = [
+    { label: 'Cotisations', valeur: '2 575 €', n: 2575 }, { label: 'CSG', valeur: '2 170 €', n: 2170 },
+    { label: 'TVA', valeur: '≈ 2 026 €', n: 2026 }, { label: 'Patronales', valeur: '≈ 2 032 €', n: 2032, employeur: true },
+    { label: 'Tabac', valeur: '···', n: null },
+  ];
+  assert.deepEqual(choisirAvant(l), [0, 1]);
+  assert.deepEqual(choisirAvant(l, 3), [0, 1, 2]);
+});
+
+test('mise en avant : « Ta part » d’abord, pas de comparaison entre unités', () => {
+  const l: LigneTicket[] = [
+    { label: 'Versé à l’UE', valeur: '25,9 Md€', n: 25.9 }, { label: 'Revenu en France', valeur: '16,4 Md€', n: 16.4 },
+    { label: 'Ta part versée', valeur: '374 €', n: 374 }, { label: 'Ta part du solde', valeur: '\u2212137 €', n: -137 },
+    { label: 'Relance', valeur: '34,2 / 40,3 Md€', n: 34.2 },
+  ];
+  assert.deepEqual(choisirAvant(l, 2, 'Md€'), [0, 2]); // « Relance 34,2 / 40,3 » est un rapport : écarté
+  const aide: LigneTicket[] = [{ label: 'dont multilatérales', valeur: '6 687 M $', n: 6687 }, { label: 'dont Afrique', valeur: '3 339 M $', n: 3339 }, { label: 'Ta part', valeur: '42 €', n: 42 }];
+  assert.deepEqual(choisirAvant(aide, 2, 'M $'), [0, 2]);
+});
+
+test('lignes gardées sur l’image', () => {
+  assert.ok(ligneUtile('≈ 207 €') && ligneUtile('aucun') && ligneUtile('0 €'));
+  assert.ok(!ligneUtile('···') && !ligneUtile('Calcule-la'));
+});
+
+test('adresse courte et nom de fichier', () => {
+  assert.equal(urlCourte('https://bonellinathan.github.io/ou-va-mon-argent/mon-argent/?rev=2400&cou=400'), 'bonellinathan.github.io/ou-va-mon-argent/mon-argent');
+  assert.equal(nomFichier({ titre: 'Ton ticket', sous: '', lignes: [], lien: '', source: '' }, 'story', 'png'), 'ou-va-mon-argent-ton-ticket-story.png');
+});
+
+test('PDF d’une page : structure valide (xref pointe sur chaque objet), image JPEG et lien', () => {
+  const jpeg = new Uint8Array([0xff, 0xd8, 1, 2, 3, 0xff, 0xd9]);
+  const pdf = pdfDepuisJpeg(jpeg, 1080, 1920, 'https://exemple.fr/a?b=(1)');
+  const txt = new TextDecoder('latin1').decode(pdf);
+  assert.ok(txt.startsWith('%PDF-1.4'));
+  assert.ok(txt.includes('/DCTDecode') && txt.includes('/Width 1080') && txt.includes('/URI (https://exemple.fr/a?b=\\(1\\))'));
+  const xref = Number(txt.match(/startxref\n(\d+)/)![1]);
+  assert.ok(txt.slice(xref).startsWith('xref'));
+  const offs = [...txt.slice(xref).matchAll(/(\d{10}) 00000 n/g)].map((m) => Number(m[1]));
+  assert.equal(offs.length, 6);
+  offs.forEach((o, i) => assert.ok(txt.slice(o).startsWith(`${i + 1} 0 obj`), `objet ${i + 1}`));
+});

@@ -64,7 +64,7 @@ export function Europe({ sim }: { sim: Simulateur | null }) {
               </p>
             </div>
             <div className="ui-hero__metrics">
-              <Metrics title="Ticket : France et UE" sub="Année 2025, hors plan de relance">
+              <Metrics title="Ticket : France et UE" sub="Année 2025, hors plan de relance" source="Source : annexe « Relations financières avec l’UE », PLF 2027, Insee">
                 <MetricPrimary label="Solde net de la France (méthode comptable)" value={solde / 1000} decimals={1} unit="Md€" hint={<>2e contributeur net, derrière l’Allemagne. Autre méthode{NB}: {frNum(F.solde_commission_texte_md, 1)}{NB}Md€ (p.{NB}157–158)</>} />
                 <Metric label="Versé à l’UE" display={md(versé)} unit="Md€" hint="Contribution nette 2025, droits de douane inclus (p. 158)" />
                 <Metric label="Revenu en France" display={md(revient)} unit="Md€" hint={`${F.retours_par_habitant_rang}e rang, ${frNum(F.retours_par_habitant_eur, 0)} € par habitant selon le Jaune (p. 64)`} />

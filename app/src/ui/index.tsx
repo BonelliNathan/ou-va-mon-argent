@@ -1,5 +1,5 @@
 // Composants du design system « Où va mon argent ». Voir docs/DESIGN-SYSTEM.md.
-import { useId, useState, type ReactNode } from 'react';
+import { useId, useRef, useState, type ComponentType, type ReactNode, type RefObject } from 'react';
 import { AlertTriangle, Info, SearchX, X } from 'lucide-react';
 import NumberFlow from '@number-flow/react';
 import { createPortal } from 'react-dom';
@@ -93,14 +93,15 @@ export function Annote({ children }: { children: ReactNode }) {
 }
 
 /** Le ticket : en-tête centré, lignes, bord inférieur dentelé (découpe du ticket). */
-export function Metrics({ children, title = 'Ticket', sub }: { children: ReactNode; title?: string; sub?: string }) {
+export function Metrics({ children, title = 'Ticket', sub, source, lien }: { children: ReactNode; title?: string; sub?: string; source?: string; lien?: () => string }) {
   // Le ticket « sort de l'imprimante » à l'ouverture : la feuille descend de la fente par à-coups (CSS seul,
   // .ui-imprimante__sortie / .ui-ticket), coupée sous prefers-reduced-motion. Voir « Impression du ticket ».
+  const ref = useRef<HTMLDivElement>(null);
   return (
     <div className="ui-imprimante">
       <div className="ui-imprimante__fente" aria-hidden="true" />
       <div className="ui-imprimante__sortie">
-        <div className="ui-ticket">
+        <div className="ui-ticket" ref={ref}>
           <div className="ui-ticket__head">
             <div className="ui-ticket__title">{title}</div>
             {sub && <div className="ui-ticket__sub">{sub}</div>}
@@ -108,6 +109,29 @@ export function Metrics({ children, title = 'Ticket', sub }: { children: ReactNo
           <div className="ui-metrics">{children}</div>
         </div>
       </div>
+      {source && <PartageBouton cible={ref} source={source} lien={lien} />}
+    </div>
+  );
+}
+
+type Panneau = ComponentType<{ ticket: HTMLElement; lien: string; source: string; onClose: () => void }>;
+/** Bouton « Partager » sous le ticket : le panneau et le dessin de l'image sont chargés au premier clic. */
+function PartageBouton({ cible, source, lien }: { cible: RefObject<HTMLDivElement | null>; source: string; lien?: () => string }) {
+  const [ouvert, setOuvert] = useState<{ P: Panneau; lien: string } | null>(null);
+  const [charge, setCharge] = useState(false);
+  const bouton = useRef<HTMLButtonElement>(null);
+  const ouvrir = () => {
+    setCharge(true);
+    import('../components/Partage').then((m) => setOuvert({ P: m.default, lien: lien ? lien() : window.location.origin + window.location.pathname }))
+      .finally(() => setCharge(false));
+  };
+  return (
+    <div className="ui-partage">
+      <button ref={bouton} type="button" className="ui-btn ui-btn--secondary ui-btn--sm ui-partage__btn" onClick={ouvrir} aria-busy={charge || undefined} aria-haspopup="dialog">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5v8.5M4.8 4.7 8 1.5l3.2 3.2M3 8.5v5h10v-5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
+        Partager
+      </button>
+      {ouvert && cible.current && <ouvert.P ticket={cible.current} lien={ouvert.lien} source={source} onClose={() => { setOuvert(null); bouton.current?.focus({ preventScroll: true }); }} />}
     </div>
   );
 }
