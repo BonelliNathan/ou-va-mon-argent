@@ -115,7 +115,7 @@ export function Questionnaire({ argent, sim }: { argent: MonArgent; sim: Simulat
       <div className="sim__progres">
         <span className="sim__etape tnum" aria-live="polite">{cur === 'fin' ? 'Terminé' : `Question ${idx + 1} sur ${liste.length}`}</span>
         <span className="sim__barre" aria-hidden="true"><i style={{ transform: `scaleX(${idx / liste.length})` }} /></span>
-        <span className="sim__provisoire tnum">{total > 0 ? `${cur === 'fin' ? 'Total' : 'Pour l’instant'} : ${eur(total)} par an` : '\u00a0'}</span>
+        <span className="sim__provisoire tnum">{`${cur === 'fin' ? 'Total' : 'Pour l’instant'} : ${eur(total)} par an`}</span>
       </div>
       {cur === 'fin' ? (
         <Fin argent={argent} sim={sim} onModifier={() => aller(liste[0])} />
