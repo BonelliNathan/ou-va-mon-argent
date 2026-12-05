@@ -32,6 +32,8 @@ export type Reponses = {
   dividendes?: number;
   pea?: number;
   assuranceVie?: number;
+  avAnciennete?: 'plus8' | 'moins8';
+  avGros?: boolean;
   loyers?: number;
   assurances?: 'vu' | 'nsp';
   assAuto?: number;
@@ -157,7 +159,7 @@ export function resoudre(r: Reponses, mode: ModeSim): Resolution {
   const tabac = num(r.tabac);
   if (tabac != null) e.tabacPaquetsSemaine = tabac;
   marquer('tabac', 'tabac', tabac == null);
-  if (r.placements === 'vu') e.capital = { dividendes: r.dividendes, peaGains: r.pea, assuranceVieGains: r.assuranceVie, loyersNus: r.loyers };
+  if (r.placements === 'vu') e.capital = { dividendes: r.dividendes, peaGains: r.pea, assuranceVieGains: r.assuranceVie, assuranceVieAnciennete: r.avAnciennete, assuranceVieGrosEncours: r.avGros, loyersNus: r.loyers };
   marquer('placements', 'placements', false);
   if (r.assurances === 'vu') e.assurances = { auto: r.assAuto, habitation: r.assHab };
   marquer('assurances', 'assurances', false);
@@ -179,13 +181,13 @@ const CLES: [keyof Reponses, string, 'n' | 's' | 'b'][] = [
   ['revenu2', 'rev2', 'n'], ['taille', 'tai', 's'], ['primes', 'pri', 'n'], ['aeActivite', 'act', 's'], ['aeCa', 'ca', 'n'], ['aeVl', 'vl', 'b'],
   ['courses', 'cou', 'n'], ['logement', 'log', 's'], ['taxeFonciere', 'tf', 'n'], ['residence', 'rs', 's'], ['th', 'th', 'n'],
   ['voiture', 'voi', 's'], ['carburant', 'car', 'n'], ['tabac', 'tab', 'n'], ['placements', 'pla', 's'], ['dividendes', 'div', 'n'],
-  ['pea', 'pea', 'n'], ['assuranceVie', 'av', 'n'], ['loyers', 'loy', 'n'], ['assurances', 'ass', 's'], ['assAuto', 'aau', 'n'],
+  ['pea', 'pea', 'n'], ['assuranceVie', 'av', 'n'], ['avAnciennete', 'ava', 's'], ['avGros', 'avg', 'b'], ['loyers', 'loy', 'n'], ['assurances', 'ass', 's'], ['assAuto', 'aau', 'n'],
   ['assHab', 'aha', 'n'], ['impot', 'impot', 'n'], ['aides', 'aid', 'n'],
 ];
 const VALEURS: Partial<Record<keyof Reponses, string[]>> = {
   statut: ['salarie', 'fonctionnaire', 'ae'], situation: ['seul', 'couple'], taille: ['moins11', '11a49', '50plus'],
   aeActivite: ['vente', 'services_bic', 'bnc', 'bnc_cipav'], logement: ['locataire', 'proprietaire'], residence: ['oui', 'non'],
-  voiture: ['oui', 'non'], placements: ['vu'], assurances: ['vu'],
+  voiture: ['oui', 'non'], placements: ['vu'], assurances: ['vu'], avAnciennete: ['plus8', 'moins8'],
 };
 
 export function versParams(r: Reponses): string {

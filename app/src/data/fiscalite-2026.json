@@ -177,6 +177,15 @@
   "ps_17_2": 0.172,
   "source_url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F2329"
  },
+ "assurance_vie": {
+  "ps": 0.172,
+  "pfu_moins_8_ans": 0.128,
+  "abattement_seul": 4600,
+  "abattement_couple": 9200,
+  "taux_plus_8_ans": 0.075,
+  "taux_au_dela_150k": 0.128,
+  "source_url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F22414"
+ },
  "foncier": {
   "micro_abattement": 0.3,
   "micro_plafond": 15000,

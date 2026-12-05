@@ -247,9 +247,20 @@ function Question({ q, argent }: { q: QuestionId; argent: MonArgent }) {
       <div className="sim__grille">
         <Champ label="Dividendes et intérêts" unite="€ / an" value={r.dividendes} onChange={(v) => set({ dividendes: v })} />
         <Champ label="Gains retirés d’un PEA de plus de 5 ans" unite="€ / an" value={r.pea} onChange={(v) => set({ pea: v })} />
-        <Champ label="Gains retirés d’une assurance-vie" unite="€ / an" value={r.assuranceVie} onChange={(v) => set({ assuranceVie: v })} />
+        <Champ label="Gains retirés d’une assurance-vie (rachats)" unite="€ / an" value={r.assuranceVie} onChange={(v) => set({ assuranceVie: v })} aide="Seulement la part de gains, pas le capital récupéré." />
         <Champ label="Loyers d’une location vide" unite="€ / an" value={r.loyers} onChange={(v) => set({ loyers: v })} />
       </div>
+      {(r.assuranceVie ?? 0) > 0 && (
+        <div className="sim__av">
+          <label className="sim-champ__label" htmlFor="sim-av-anc">Ancienneté de ton contrat d’assurance-vie</label>
+          <select id="sim-av-anc" className="ui-select" value={r.avAnciennete ?? 'plus8'} onChange={(e) => set({ avAnciennete: e.target.value as 'plus8' | 'moins8' })}>
+            <option value="plus8">8 ans ou plus</option>
+            <option value="moins8">Moins de 8 ans</option>
+          </select>
+          <label className="ui-check"><input type="checkbox" checked={!!r.avGros} onChange={(e) => set({ avGros: e.target.checked })} /><span>Mes primes versées (tous contrats) dépassent 150 000 €</span></label>
+          <p className="sim__aide">Prélèvements sociaux de 17,2 % (la hausse 2026 à 18,6 % ne concerne pas l’assurance-vie), puis impôt forfaitaire : 12,8 % avant 8 ans ; après 8 ans, abattement de 4 600 € (9 200 € en couple) puis 7,5 %, ou 12,8 % au-delà de 150 000 € de primes (simplifié).</p>
+        </div>
+      )}
       </>
     );
     case 'assurances': return (

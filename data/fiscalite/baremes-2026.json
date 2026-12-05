@@ -1,450 +1,489 @@
 {
-  "meta": {
-    "extrait_le": "2026-12-04",
-    "statut": "v2 (4 déc. 2026) : complété ; champs « à confirmer » listés dans spec-simulateur.md, section auto-critique.",
-    "copies_locales": "data/fiscalite/sources/",
-    "convention": "Taux en décimal (0.069 = 6,9 %). Chaque paramètre porte source_url, date de la page et texte de référence quand il est connu."
+ "meta": {
+  "extrait_le": "2026-12-04",
+  "statut": "v2 (4 déc. 2026) : complété ; champs « à confirmer » listés dans spec-simulateur.md, section auto-critique.",
+  "copies_locales": "data/fiscalite/sources/",
+  "convention": "Taux en décimal (0.069 = 6,9 %). Chaque paramètre porte source_url, date de la page et texte de référence quand il est connu."
+ },
+ "pass": {
+  "mensuel": 4005,
+  "annuel": 48060,
+  "annee": 2026,
+  "source_url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F2302",
+  "note": "Plafond mensuel 4 005 € lu sur F2302 (vérifié le 1er janvier 2026) ; 4 plafonds = 192 240 € lu sur Urssaf."
+ },
+ "smic": {
+  "mensuel_brut_en_vigueur_dec_2026": 1897.35,
+  "annuel_brut_en_vigueur_dec_2026": 22768.2,
+  "mensuel_net_en_vigueur_dec_2026": 1501.94,
+  "annuel_net_en_vigueur_dec_2026": 18023.34,
+  "annuel_brut_1er_janvier_2026_pour_rgdu": 21876.4,
+  "source_url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F2300",
+  "note": "F2300 vérifié le 1er décembre 2026 : 22 768,20 € brut/an. La RGDU utilise le Smic du 1er janvier 2026 (21 876,40 €, service-public F24542 vérifié le 15 juin 2026)."
+ },
+ "salarie_prive_cotisations_salariales": {
+  "vieillesse_deplafonnee": 0.004,
+  "vieillesse_plafonnee": 0.069,
+  "agirc_arrco_t1_salarie": 0.0315,
+  "agirc_arrco_t2_salarie": 0.0864,
+  "ceg_t1_salarie": 0.0086,
+  "ceg_t2_salarie": 0.0108,
+  "cet_salarie_si_brut_sup_pass": 0.0014,
+  "apec_cadres_salarie": 0.00024,
+  "chomage_salarie": 0,
+  "alsace_moselle_maladie_salarie": 0.013,
+  "sources": [
+   {
+    "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F2302",
+    "date": "vérifié le 1er janvier 2026"
+   },
+   {
+    "url": "https://www.urssaf.fr/accueil/outils-documentation/taux-baremes/taux-cotisations-secteur-prive.html",
+    "date": "mis à jour le 1er janvier 2026"
+   }
+  ],
+  "note": "Déjà codé dans app/src/lib/impot.ts (SALARIE_PRIVE_2026). Mutuelle/prévoyance non incluses."
+ },
+ "csg_crds_activite": {
+  "csg_total": 0.092,
+  "csg_deductible": 0.068,
+  "csg_non_deductible": 0.024,
+  "crds": 0.005,
+  "assiette": "98,25 % du brut dans la limite de 192 240 €, 100 % au-delà",
+  "source_url": "https://www.urssaf.fr/accueil/outils-documentation/taux-baremes/taux-cotisations-secteur-prive.html"
+ },
+ "salarie_prive_cotisations_patronales": {
+  "maladie_taux_reduit": 0.07,
+  "maladie_taux_plein": 0.13,
+  "seuil_reduction_maladie": "Sans objet pour le cas général depuis le 1er janvier 2026 : les réductions de taux maladie et famille sont supprimées et intégrées à la RGDU (sauf exonérations zonées, Lodeom, AAD, régimes spéciaux SNCF/RATP/IEG). Sources : Urssaf « Ce qu'il faut savoir au 1er janvier 2026 » https://www.urssaf.fr/accueil/actualites/informations-nouvelle-annee.html ; Boss https://boss.gouv.fr/portail/accueil/actualites-boss-et-rescrits/actualites-boss/2025/decembre/evolutions-reglementaires-sous-j.html",
+  "csa": 0.003,
+  "vieillesse_deplafonnee": 0.0211,
+  "vieillesse_plafonnee": 0.0855,
+  "allocations_familiales_reduit": 0.0345,
+  "allocations_familiales_plein": 0.0525,
+  "seuil_reduction_famille": "Sans objet pour le cas général depuis le 1er janvier 2026 : les réductions de taux maladie et famille sont supprimées et intégrées à la RGDU (sauf exonérations zonées, Lodeom, AAD, régimes spéciaux SNCF/RATP/IEG). Sources : Urssaf « Ce qu'il faut savoir au 1er janvier 2026 » https://www.urssaf.fr/accueil/actualites/informations-nouvelle-annee.html ; Boss https://boss.gouv.fr/portail/accueil/actualites-boss-et-rescrits/actualites-boss/2025/decembre/evolutions-reglementaires-sous-j.html",
+  "dialogue_social": 0.00016,
+  "chomage_patronal": 0.04,
+  "chomage_plafond": "4 PASS = 192 240 €",
+  "ags": 0.0025,
+  "fnal_moins_50": 0.001,
+  "fnal_50_et_plus": 0.005,
+  "formation_taxe_apprentissage_moins_11": 0.0123,
+  "formation_taxe_apprentissage_11_et_plus": 0.0168,
+  "taxe_apprentissage_part_principale": 0.0059,
+  "taxe_apprentissage_solde": 0.0009,
+  "at_mp_moyen_national": 0.0208,
+  "agirc_arrco_t1_employeur": 0.0472,
+  "agirc_arrco_t2_employeur": 0.1295,
+  "ceg_employeur": {
+   "t1": 0.0129,
+   "t2": 0.0162
   },
-  "pass": {
-    "mensuel": 4005,
-    "annuel": 48060,
-    "annee": 2026,
-    "source_url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F2302",
-    "note": "Plafond mensuel 4 005 € lu sur F2302 (vérifié le 1er janvier 2026) ; 4 plafonds = 192 240 € lu sur Urssaf."
+  "cet_employeur": 0.0021,
+  "versement_mobilite": "variable selon commune, non inclus par défaut",
+  "sources": [
+   {
+    "url": "https://www.urssaf.fr/accueil/outils-documentation/taux-baremes/taux-cotisations-secteur-prive.html",
+    "date": "mis à jour le 1er janvier 2026"
+   },
+   {
+    "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F15396",
+    "date": "vérifié le 1er novembre 2026",
+    "contenu": "Agirc-Arrco T1 7,87 % (salarié 3,15 / employeur 4,72) ; T2 21,59 % (8,64 / 12,95)"
+   },
+   {
+    "url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000053228984",
+    "contenu": "Arrêté du 30 décembre 2025 : taux net moyen national AT/MP 2026 = 2,08 % (vu via résultats de recherche, PDF non téléchargé)"
+   }
+  ],
+  "maladie_taux_applicable_cas_general": 0.13,
+  "allocations_familiales_taux_applicable_cas_general": 0.0525,
+  "ceg_cet_source": "Circulaire Agirc-Arrco paramètres 2026, copie locale sources/agirc-circ-2026.pdf : CEG 2,15 % T1 (employeur 1,29 %), 2,70 % T2 (1,62 %) ; CET 0,35 % sur T1+T2 si salaire > 1 PASS (employeur 0,21 %)",
+  "formation_taxe_apprentissage_note": "Contribution unique à la formation professionnelle et à l'alternance (CUFPA) = CFP (0,55 % < 11 salariés ; 1 % ≥ 11) + taxe d'apprentissage 0,68 % (0,59 + 0,09) → 1,23 % / 1,68 %. Guide Urssaf CFPTA 2026 (12 mars 2026) https://www.urssaf.fr/files/live/sites/urssaffr/files/outils-documentation/guides/Guide-CFPTA.pdf ; Centre Inffo 2026. Le tableau Urssaf séparait les deux lignes : pas de double compte, il faut les additionner."
+ },
+ "rgdu_2026": {
+  "nom": "Réduction générale dégressive unique",
+  "formule": "C = Tmin + Tdelta × [(1/2) × (3 × SMIC_annuel_1er_janv_2026 / rémunération_annuelle_brute − 1)]^P",
+  "tmin": 0.02,
+  "tdelta_fnal_0_10": 0.3781,
+  "tdelta_fnal_0_50": 0.3821,
+  "p": 1.75,
+  "smic_annuel_reference": 21876.4,
+  "plafond_coefficient": {
+   "fnal_0_10": 0.3981,
+   "fnal_0_50": 0.4021
   },
-  "smic": {
-    "mensuel_brut_en_vigueur_dec_2026": 1897.35,
-    "annuel_brut_en_vigueur_dec_2026": 22768.2,
-    "mensuel_net_en_vigueur_dec_2026": 1501.94,
-    "annuel_net_en_vigueur_dec_2026": 18023.34,
-    "annuel_brut_1er_janvier_2026_pour_rgdu": 21876.4,
-    "source_url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F2300",
-    "note": "F2300 vérifié le 1er décembre 2026 : 22 768,20 € brut/an. La RGDU utilise le Smic du 1er janvier 2026 (21 876,40 €, service-public F24542 vérifié le 15 juin 2026)."
+  "sortie": "aucune réduction à partir de 3 SMIC",
+  "source_url": "https://entreprendre.service-public.gouv.fr/vosdroits/F24542",
+  "legislation": "CSS art. L241-13 et D241-7 ; décret n° 2026-509 du 12 juin 2026",
+  "cotisations_imputables": "maladie, vieillesse, FNAL, allocations familiales, CSA, retraite complémentaire obligatoire (Agirc-Arrco, CEG, CET), chômage ; AT/MP dans la limite de 0,49 % de la rémunération (service-public F24542)",
+  "plafond_imputation_atmp": 0.0049
+ },
+ "fonctionnaire": {
+  "pension_civile_salarie": 0.111,
+  "rafp_salarie": 0.05,
+  "rafp_assiette": "primes et indemnités dans la limite de 20 % du traitement indiciaire brut",
+  "contribution_employeur_pensions_etat_2026": 0.8228,
+  "source_url_salarie": "https://www.service-public.gouv.fr/particuliers/vosdroits/F468",
+  "source_url_employeur": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000053175170",
+  "note": "82,28 % depuis le 1er janvier 2026 (78,28 % avant), décret n° 2025-1341 du 26 décembre 2025, https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000053175170 (403 en direct, lu via résultats de recherche). Assiette : traitement indiciaire brut."
+ },
+ "impot_revenu": {
+  "repris_de": "app/src/lib/impot.ts (BAREME_2026) : limites 11 600 / 29 579 / 84 577 / 181 917 ; taux 0 / 11 / 30 / 41 / 45 % ; plafond demi-part 1 807 € ; décote ; abattement 10 % (509 € / 14 555 €) ; seuil 61 €",
+  "source_url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000053542636/2026-12-01"
+ },
+ "micro_entrepreneur_2026": {
+  "cotisations": {
+   "vente": 0.123,
+   "services_bic": 0.212,
+   "bnc_non_reglemente": 0.256,
+   "bnc_cipav": 0.232,
+   "meuble_tourisme": 0.06
   },
-  "salarie_prive_cotisations_salariales": {
-    "vieillesse_deplafonnee": 0.004,
-    "vieillesse_plafonnee": 0.069,
-    "agirc_arrco_t1_salarie": 0.0315,
-    "agirc_arrco_t2_salarie": 0.0864,
-    "ceg_t1_salarie": 0.0086,
-    "ceg_t2_salarie": 0.0108,
-    "cet_salarie_si_brut_sup_pass": 0.0014,
-    "apec_cadres_salarie": 0.00024,
-    "chomage_salarie": 0,
-    "alsace_moselle_maladie_salarie": 0.013,
-    "sources": [
-      {
-        "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F2302",
-        "date": "vérifié le 1er janvier 2026"
-      },
-      {
-        "url": "https://www.urssaf.fr/accueil/outils-documentation/taux-baremes/taux-cotisations-secteur-prive.html",
-        "date": "mis à jour le 1er janvier 2026"
-      }
-    ],
-    "note": "Déjà codé dans app/src/lib/impot.ts (SALARIE_PRIVE_2026). Mutuelle/prévoyance non incluses."
+  "versement_liberatoire_ir": {
+   "vente": 0.01,
+   "services_bic": 0.017,
+   "bnc": 0.022
   },
-  "csg_crds_activite": {
-    "csg_total": 0.092,
-    "csg_deductible": 0.068,
-    "csg_non_deductible": 0.024,
-    "crds": 0.005,
-    "assiette": "98,25 % du brut dans la limite de 192 240 €, 100 % au-delà",
-    "source_url": "https://www.urssaf.fr/accueil/outils-documentation/taux-baremes/taux-cotisations-secteur-prive.html"
+  "sources": [
+   {
+    "url": "https://entreprendre.service-public.gouv.fr/vosdroits/F36232",
+    "date": "vérifié le 1er janvier 2026"
+   },
+   {
+    "url": "https://www.impots.gouv.fr/professionnel/le-versement-liberatoire",
+    "date": "modifié le 7 janvier 2026"
+   }
+  ]
+ },
+ "tva": {
+  "taux": {
+   "normal": 0.2,
+   "intermediaire": 0.1,
+   "reduit": 0.055,
+   "particulier": 0.021
   },
-  "salarie_prive_cotisations_patronales": {
-    "maladie_taux_reduit": 0.07,
-    "maladie_taux_plein": 0.13,
-    "seuil_reduction_maladie": "Sans objet pour le cas général depuis le 1er janvier 2026 : les réductions de taux maladie et famille sont supprimées et intégrées à la RGDU (sauf exonérations zonées, Lodeom, AAD, régimes spéciaux SNCF/RATP/IEG). Sources : Urssaf « Ce qu'il faut savoir au 1er janvier 2026 » https://www.urssaf.fr/accueil/actualites/informations-nouvelle-annee.html ; Boss https://boss.gouv.fr/portail/accueil/actualites-boss-et-rescrits/actualites-boss/2025/decembre/evolutions-reglementaires-sous-j.html",
-    "csa": 0.003,
-    "vieillesse_deplafonnee": 0.0211,
-    "vieillesse_plafonnee": 0.0855,
-    "allocations_familiales_reduit": 0.0345,
-    "allocations_familiales_plein": 0.0525,
-    "seuil_reduction_famille": "Sans objet pour le cas général depuis le 1er janvier 2026 : les réductions de taux maladie et famille sont supprimées et intégrées à la RGDU (sauf exonérations zonées, Lodeom, AAD, régimes spéciaux SNCF/RATP/IEG). Sources : Urssaf « Ce qu'il faut savoir au 1er janvier 2026 » https://www.urssaf.fr/accueil/actualites/informations-nouvelle-annee.html ; Boss https://boss.gouv.fr/portail/accueil/actualites-boss-et-rescrits/actualites-boss/2025/decembre/evolutions-reglementaires-sous-j.html",
-    "dialogue_social": 0.00016,
-    "chomage_patronal": 0.04,
-    "chomage_plafond": "4 PASS = 192 240 €",
-    "ags": 0.0025,
-    "fnal_moins_50": 0.001,
-    "fnal_50_et_plus": 0.005,
-    "formation_taxe_apprentissage_moins_11": 0.0123,
-    "formation_taxe_apprentissage_11_et_plus": 0.0168,
-    "taxe_apprentissage_part_principale": 0.0059,
-    "taxe_apprentissage_solde": 0.0009,
-    "at_mp_moyen_national": 0.0208,
-    "agirc_arrco_t1_employeur": 0.0472,
-    "agirc_arrco_t2_employeur": 0.1295,
-    "ceg_employeur": {
-      "t1": 0.0129,
-      "t2": 0.0162
+  "categories": {
+   "alimentation": 0.055,
+   "restauration": 0.1,
+   "alcool": 0.2,
+   "abonnements_gaz_electricite": 0.055,
+   "transport_voyageurs": 0.1,
+   "medicaments_rembourses": 0.021,
+   "medicaments_non_rembourses": 0.1,
+   "loyers_habitation": "exonéré",
+   "carburants": 0.2
+  },
+  "source_url": "https://www.economie.gouv.fr/cedef/taux-tva-france-et-union-europeenne",
+  "note": "Page economie.gouv.fr lue via résultats de recherche (403 en direct). Articles CGI 278, 278-0 bis, 279, 281 quater.",
+  "part_effective_panier": {
+   "tva_simulee_sur_consommation_ttc_2016": 0.1073,
+   "calcul": "97 260 M€ de TVA / 906 705 M€ de consommation TTC (Ines, Insee-DREES, Économie et Statistique n° 522-523, 2021)",
+   "source_url": "https://www.insee.fr/fr/statistiques/fichier/5347220/ES_522-523_FR.pdf",
+   "limite": "Données 2016 ; 18,5 % de la consommation est exonérée (loyers, santé, assurances…)."
+  },
+  "structure_consommation_2025": {
+   "source": "Insee, comptes nationaux annuels base 2020, consommation effective des ménages par fonction, dépense des ménages, 2025 (provisoire), prix courants, M€",
+   "script": "tools/tva_structure.py",
+   "sortie": "tools/tva_structure_sortie.json",
+   "postes": {
+    "alimentation": {
+     "montant_md": 192.83,
+     "part": 0.1231,
+     "tva_md": 10.05,
+     "taux_effectif_tva_sur_ttc": 0.0521
     },
-    "cet_employeur": 0.0021,
-    "versement_mobilite": "variable selon commune, non inclus par défaut",
-    "sources": [
-      {
-        "url": "https://www.urssaf.fr/accueil/outils-documentation/taux-baremes/taux-cotisations-secteur-prive.html",
-        "date": "mis à jour le 1er janvier 2026"
-      },
-      {
-        "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F15396",
-        "date": "vérifié le 1er novembre 2026",
-        "contenu": "Agirc-Arrco T1 7,87 % (salarié 3,15 / employeur 4,72) ; T2 21,59 % (8,64 / 12,95)"
-      },
-      {
-        "url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000053228984",
-        "contenu": "Arrêté du 30 décembre 2025 : taux net moyen national AT/MP 2026 = 2,08 % (vu via résultats de recherche, PDF non téléchargé)"
-      }
-    ],
-    "maladie_taux_applicable_cas_general": 0.13,
-    "allocations_familiales_taux_applicable_cas_general": 0.0525,
-    "ceg_cet_source": "Circulaire Agirc-Arrco paramètres 2026, copie locale sources/agirc-circ-2026.pdf : CEG 2,15 % T1 (employeur 1,29 %), 2,70 % T2 (1,62 %) ; CET 0,35 % sur T1+T2 si salaire > 1 PASS (employeur 0,21 %)",
-    "formation_taxe_apprentissage_note": "Contribution unique à la formation professionnelle et à l'alternance (CUFPA) = CFP (0,55 % < 11 salariés ; 1 % ≥ 11) + taxe d'apprentissage 0,68 % (0,59 + 0,09) → 1,23 % / 1,68 %. Guide Urssaf CFPTA 2026 (12 mars 2026) https://www.urssaf.fr/files/live/sites/urssaffr/files/outils-documentation/guides/Guide-CFPTA.pdf ; Centre Inffo 2026. Le tableau Urssaf séparait les deux lignes : pas de double compte, il faut les additionner."
-  },
-  "rgdu_2026": {
-    "nom": "Réduction générale dégressive unique",
-    "formule": "C = Tmin + Tdelta × [(1/2) × (3 × SMIC_annuel_1er_janv_2026 / rémunération_annuelle_brute − 1)]^P",
-    "tmin": 0.02,
-    "tdelta_fnal_0_10": 0.3781,
-    "tdelta_fnal_0_50": 0.3821,
-    "p": 1.75,
-    "smic_annuel_reference": 21876.4,
-    "plafond_coefficient": {
-      "fnal_0_10": 0.3981,
-      "fnal_0_50": 0.4021
+    "alcool": {
+     "montant_md": 20.88,
+     "part": 0.0133,
+     "tva_md": 3.48,
+     "taux_effectif_tva_sur_ttc": 0.1667
     },
-    "sortie": "aucune réduction à partir de 3 SMIC",
-    "source_url": "https://entreprendre.service-public.gouv.fr/vosdroits/F24542",
-    "legislation": "CSS art. L241-13 et D241-7 ; décret n° 2026-509 du 12 juin 2026",
-    "cotisations_imputables": "maladie, vieillesse, FNAL, allocations familiales, CSA, retraite complémentaire obligatoire (Agirc-Arrco, CEG, CET), chômage ; AT/MP dans la limite de 0,49 % de la rémunération (service-public F24542)",
-    "plafond_imputation_atmp": 0.0049
-  },
-  "fonctionnaire": {
-    "pension_civile_salarie": 0.111,
-    "rafp_salarie": 0.05,
-    "rafp_assiette": "primes et indemnités dans la limite de 20 % du traitement indiciaire brut",
-    "contribution_employeur_pensions_etat_2026": 0.8228,
-    "source_url_salarie": "https://www.service-public.gouv.fr/particuliers/vosdroits/F468",
-    "source_url_employeur": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000053175170",
-    "note": "82,28 % depuis le 1er janvier 2026 (78,28 % avant), décret n° 2025-1341 du 26 décembre 2025, https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000053175170 (403 en direct, lu via résultats de recherche). Assiette : traitement indiciaire brut."
-  },
-  "impot_revenu": {
-    "repris_de": "app/src/lib/impot.ts (BAREME_2026) : limites 11 600 / 29 579 / 84 577 / 181 917 ; taux 0 / 11 / 30 / 41 / 45 % ; plafond demi-part 1 807 € ; décote ; abattement 10 % (509 € / 14 555 €) ; seuil 61 €",
-    "source_url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000053542636/2026-12-01"
-  },
-  "micro_entrepreneur_2026": {
-    "cotisations": {
-      "vente": 0.123,
-      "services_bic": 0.212,
-      "bnc_non_reglemente": 0.256,
-      "bnc_cipav": 0.232,
-      "meuble_tourisme": 0.06
+    "tabac": {
+     "montant_md": 23.6,
+     "part": 0.0151,
+     "tva_md": 3.93,
+     "taux_effectif_tva_sur_ttc": 0.1667
     },
-    "versement_liberatoire_ir": {
-      "vente": 0.01,
-      "services_bic": 0.017,
-      "bnc": 0.022
+    "non_taxable": {
+     "montant_md": 5.44,
+     "part": 0.0035,
+     "tva_md": 0.0,
+     "taux_effectif_tva_sur_ttc": 0.0
     },
-    "sources": [
-      {
-        "url": "https://entreprendre.service-public.gouv.fr/vosdroits/F36232",
-        "date": "vérifié le 1er janvier 2026"
-      },
-      {
-        "url": "https://www.impots.gouv.fr/professionnel/le-versement-liberatoire",
-        "date": "modifié le 7 janvier 2026"
-      }
-    ]
-  },
-  "tva": {
-    "taux": {
-      "normal": 0.2,
-      "intermediaire": 0.1,
-      "reduit": 0.055,
-      "particulier": 0.021
+    "autres_biens_services": {
+     "montant_md": 578.33,
+     "part": 0.3693,
+     "tva_md": 73.27,
+     "taux_effectif_tva_sur_ttc": 0.1267
     },
-    "categories": {
-      "alimentation": 0.055,
-      "restauration": 0.1,
-      "alcool": 0.2,
-      "abonnements_gaz_electricite": 0.055,
-      "transport_voyageurs": 0.1,
-      "medicaments_rembourses": 0.021,
-      "medicaments_non_rembourses": 0.1,
-      "loyers_habitation": "exonéré",
-      "carburants": 0.2
+    "logement_loyers": {
+     "montant_md": 306.9,
+     "part": 0.196,
+     "tva_md": 0.0,
+     "taux_effectif_tva_sur_ttc": 0.0
     },
-    "source_url": "https://www.economie.gouv.fr/cedef/taux-tva-france-et-union-europeenne",
-    "note": "Page economie.gouv.fr lue via résultats de recherche (403 en direct). Articles CGI 278, 278-0 bis, 279, 281 quater.",
-    "part_effective_panier": {
-      "tva_simulee_sur_consommation_ttc_2016": 0.1073,
-      "calcul": "97 260 M€ de TVA / 906 705 M€ de consommation TTC (Ines, Insee-DREES, Économie et Statistique n° 522-523, 2021)",
-      "source_url": "https://www.insee.fr/fr/statistiques/fichier/5347220/ES_522-523_FR.pdf",
-      "limite": "Données 2016 ; 18,5 % de la consommation est exonérée (loyers, santé, assurances…)."
+    "logement_entretien": {
+     "montant_md": 60.12,
+     "part": 0.0384,
+     "tva_md": 5.99,
+     "taux_effectif_tva_sur_ttc": 0.0996
     },
-    "structure_consommation_2025": {
-      "source": "Insee, comptes nationaux annuels base 2020, consommation effective des ménages par fonction, dépense des ménages, 2025 (provisoire), prix courants, M€",
-      "script": "tools/tva_structure.py",
-      "sortie": "tools/tva_structure_sortie.json",
-      "postes": {
-        "alimentation": {
-          "montant_md": 192.83,
-          "part": 0.1231,
-          "tva_md": 10.05,
-          "taux_effectif_tva_sur_ttc": 0.0521
-        },
-        "alcool": {
-          "montant_md": 20.88,
-          "part": 0.0133,
-          "tva_md": 3.48,
-          "taux_effectif_tva_sur_ttc": 0.1667
-        },
-        "tabac": {
-          "montant_md": 23.6,
-          "part": 0.0151,
-          "tva_md": 3.93,
-          "taux_effectif_tva_sur_ttc": 0.1667
-        },
-        "non_taxable": {
-          "montant_md": 5.44,
-          "part": 0.0035,
-          "tva_md": 0.0,
-          "taux_effectif_tva_sur_ttc": 0.0
-        },
-        "autres_biens_services": {
-          "montant_md": 578.33,
-          "part": 0.3693,
-          "tva_md": 73.27,
-          "taux_effectif_tva_sur_ttc": 0.1267
-        },
-        "logement_loyers": {
-          "montant_md": 306.9,
-          "part": 0.196,
-          "tva_md": 0.0,
-          "taux_effectif_tva_sur_ttc": 0.0
-        },
-        "logement_entretien": {
-          "montant_md": 60.12,
-          "part": 0.0384,
-          "tva_md": 5.99,
-          "taux_effectif_tva_sur_ttc": 0.0996
-        },
-        "energie_logement": {
-          "montant_md": 66.0,
-          "part": 0.0421,
-          "tva_md": 11.0,
-          "taux_effectif_tva_sur_ttc": 0.1667
-        },
-        "carburants": {
-          "montant_md": 49.48,
-          "part": 0.0316,
-          "tva_md": 8.25,
-          "taux_effectif_tva_sur_ttc": 0.1667
-        },
-        "resto_hebergement": {
-          "montant_md": 141.02,
-          "part": 0.0901,
-          "tva_md": 12.82,
-          "taux_effectif_tva_sur_ttc": 0.0909
-        },
-        "assurance_finance": {
-          "montant_md": 121.34,
-          "part": 0.0775,
-          "tva_md": 0.0,
-          "taux_effectif_tva_sur_ttc": 0.0
-        }
-      },
-      "total_postes_md": 1565.95,
-      "tva_estimee_md": 128.8,
-      "taux_effectif_global_sur_ttc": 0.0822,
-      "taux_effectif_hors_loyers_imputes": 0.0962,
-      "note": "Taux affectés par poste COICOP (voir tools/tva_structure.py, certains marqués (h) = hypothèse). Loyers imputés (226,8 Md€, fictifs) inclus dans les loyers : le taux global de 8,2 % est donc bas ; hors loyers imputés 9,6 %. Repère Ines 2016 : 10,7 %."
+    "energie_logement": {
+     "montant_md": 66.0,
+     "part": 0.0421,
+     "tva_md": 11.0,
+     "taux_effectif_tva_sur_ttc": 0.1667
+    },
+    "carburants": {
+     "montant_md": 49.48,
+     "part": 0.0316,
+     "tva_md": 8.25,
+     "taux_effectif_tva_sur_ttc": 0.1667
+    },
+    "resto_hebergement": {
+     "montant_md": 141.02,
+     "part": 0.0901,
+     "tva_md": 12.82,
+     "taux_effectif_tva_sur_ttc": 0.0909
+    },
+    "assurance_finance": {
+     "montant_md": 121.34,
+     "part": 0.0775,
+     "tva_md": 0.0,
+     "taux_effectif_tva_sur_ttc": 0.0
     }
-  },
-  "consommation_menages_2025": {
-    "total_md": 1545.9386,
-    "par_fonction_md": {
-      "alimentation_boissons_non_alcoolisees": 192.8318,
-      "alcool_tabac": 49.9216,
-      "habillement": 43.555,
-      "logement_eau_gaz_electricite": 433.0277,
-      "meubles_entretien": 57.0084,
-      "sante": 60.9635,
-      "transports": 194.9179,
-      "information_communication": 55.1992,
-      "loisirs_culture": 107.866,
-      "enseignement": 11.604,
-      "restaurants_hebergement": 141.0176,
-      "autres": 218.0366,
-      "correction_territoriale": -20.011
-    },
-    "source_url": "https://www.insee.fr/fr/statistiques/fichier/2830276/econ-gen-conso-menage-fonction-2.xlsx",
-    "note": "Insee, comptes nationaux 2025 provisoires, base 2020. Nombre de ménages 2025 non vérifié : moyenne par ménage à calculer.",
-    "carburants_lubrifiants_md": 49.5,
-    "carburants_source": "Insee Première n° 2110, 16 juin 2026, https://www.insee.fr/fr/statistiques/9006503"
-  },
-  "accises_energie_2026": {
-    "gazole_eur_litre": 0.6075,
-    "sp95_e5_sp98_eur_litre": 0.6902,
-    "sp95_e10_eur_litre": 0.6702,
-    "source_url": "https://entreprendre.service-public.gouv.fr/vosdroits/F31222",
-    "legislation": "CIBS art. L312-35, L312-36 ; circulaire douane du 26 décembre 2025"
-  },
-  "tabac_2026": {
-    "cigarettes_taux_accise": 0.55,
-    "cigarettes_tarif_eur_1000": 73.3,
-    "cigarettes_minimum_perception_eur_1000": 381.9,
-    "prix_entree_minimum_paquet_20": 11.22,
-    "prix_moyen_pondere_paquet_20_fev_2026": 12.43,
-    "tva": 0.2,
-    "sources": [
-      {
-        "url": "https://www.douane.gouv.fr/sites/default/files/ba_files/da/2026-08/Circulaire%20juillet%202026.pdf",
-        "contenu": "Circulaire douane tabacs 2026, CIBS L314-21 et L314-24, arrêté du 24 décembre 2025"
-      },
-      {
-        "url": "https://dnf.asso.fr/prix-du-tabac-fevrier-2026/",
-        "contenu": "Prix moyen pondéré 12,43 €, source Douanes Open Data (source associative, secondaire)"
-      }
-    ]
-  },
-  "alcool_2026": {
-    "vin_tranquille_eur_hl": 4.19,
-    "vin_mousseux_eur_hl": 10.38,
-    "cidre_eur_hl": 1.46,
-    "biere_sup_2_8_eur_hl_degre": 8.24,
-    "biere_inf_2_8_eur_hl_degre": 4.12,
-    "spiritueux_eur_hl_alcool_pur": 1932.42,
-    "cotisation_secu_spiritueux_eur_hl_alcool_pur": 620.47,
-    "source_url": "https://entreprendre.service-public.gouv.fr/vosdroits/F32101",
-    "date": "vérifié le 20 juillet 2026"
-  },
-  "taxe_fonciere_2025": {
-    "montant_moyen_par_particulier_eur": 1117,
-    "tfpb_totale_md": 55.1,
-    "source_url": "https://www.impots.gouv.fr/sites/default/files/media/9_statistiques/0_etudes_et_stats/0_publications/dgfip_statistiques/2026/num46_05/dgfip_stat_46_tf_2026.pdf",
-    "note": "DGFiP Statistiques n° 46, mai 2026, année 2025. Par « compte de propriétaire » particulier ; pas de montant national par m²."
-  },
-  "taxe_habitation_residences_secondaires": {
-    "montant_moyen_2025_eur": 1094,
-    "appartement": 1282,
-    "maison": 1051,
-    "source_url": "https://www.impots.gouv.fr/sites/default/files/media/9_statistiques/0_etudes_et_stats/0_publications/dgfip_statistiques/2026/num52_10/dgfipstat_52_thrs_2025.pdf",
-    "note": "DGFiP Statistiques n° 52, octobre 2026 ; valeurs lues via résultats de recherche (PDF non téléchargé). Pas de moyenne 2026 publiée."
-  },
-  "revenus_du_capital_2026": {
-    "pfu_general": {
-      "ir": 0.128,
-      "prelevements_sociaux": 0.186,
-      "total": 0.314
-    },
-    "detail_ps_general": {
-      "csg_dont_cfa_1_4": 0.106,
-      "crds": 0.005,
-      "prelevement_solidarite": 0.075
-    },
-    "exceptions_ps_17_2": [
-      "revenus fonciers",
-      "plus-values immobilières",
-      "assurance-vie et contrats de capitalisation",
-      "CEL/PEL",
-      "PEP"
-    ],
-    "pea_apres_5_ans": "exonéré d'IR ; prélèvements sociaux 18,6 % sur les gains retirés",
-    "pea_avant_5_ans": "IR 12,8 % + PS",
-    "sources": [
-      {
-        "url": "https://entreprendre.service-public.gouv.fr/actualites/A18796",
-        "date": "publié le 10 février 2026"
-      },
-      {
-        "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F2329",
-        "date": "vérifié le 30 juin 2026"
-      },
-      {
-        "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F22449",
-        "date": "vérifié le 15 avril 2026"
-      },
-      {
-        "url": "https://www.boss.gouv.fr/portail/accueil/regles-dassujettissement/contribution-sociale-generalisee.html",
-        "contenu": "art. 12 LFSS 2026 (loi n° 2025-1403 du 30 décembre 2025)"
-      }
-    ]
-  },
-  "revenus_fonciers": {
-    "micro_foncier_plafond_eur": 15000,
-    "micro_foncier_abattement": 0.3,
-    "prelevements_sociaux_location_nue": 0.172,
-    "ir": "barème progressif",
-    "source_url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F1991",
-    "note": "Vérifié le 15 avril 2026 ; CGI art. 32. Location meublée (BIC) : PS 18,6 % selon source secondaire, à confirmer."
-  },
-  "tsca_assurance": {
-    "habitation_part_incendie": 0.3,
-    "habitation_autres_garanties": 0.09,
-    "auto_rc_obligatoire": 0.33,
-    "auto_autres_garanties": 0.18,
-    "protection_juridique": 0.134,
-    "droit_commun": 0.09,
-    "contribution_fgti_par_contrat_eur": 6.5,
-    "tva": 0,
-    "source_url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000048835732",
-    "note": "CGI art. 1001 en vigueur (lu via résultats de recherche). Les assurances sont exonérées de TVA ; la TSCA la remplace. Part de la prime moyenne par type de contrat : non trouvée → TSCA non chiffrée dans les cas tests."
-  },
-  "part_proprietaires": {
-    "valeur": 0.573,
-    "date": "1er janvier 2026",
-    "source_url": "https://www.insee.fr/fr/statistiques/9055697",
-    "contenu": "Insee Focus n° 388"
-  },
-  "nombre_menages_2025": {
-    "valeur": 31883100,
-    "source": "Série Insee « population et ménages » reprise par fgeerolf.com (source secondaire) ; recensement 2023 : 31 274 741 (Insee comparateur de territoires). À confirmer sur insee.fr.",
-    "note": "31 883 100 : série Insee reprise par fgeerolf.com (source secondaire). Recensement Insee 2023 : 31 274 741. Projection Insee Focus 317 scénario central 2025 : 31 300 000. Pas de chiffre Insee direct 2025 trouvé : écart possible de ~2 %."
-  },
-  "taux_epargne_par_quintile_2022": {
-    "definition": "taux d'épargne nette = (revenu disponible net − consommation finale) / revenu disponible net",
-    "quintiles_niveau_de_vie": {
-      "C1": -0.29,
-      "C2": 0.0,
-      "C3": 0.06,
-      "C4": 0.1,
-      "C5": 0.27,
-      "ensemble": 0.11
-    },
-    "revenu_disponible_net_par_uc_eur": {
-      "C1": 14400,
-      "C2": 23000,
-      "C3": 28900,
-      "C4": 35700,
-      "C5": 58800,
-      "ensemble": 32200
-    },
-    "source_url": "https://www.insee.fr/fr/statistiques/8272803",
-    "note": "Insee Focus n° 338, comptes nationaux distribués 2022 (base 2020). Pas de découpage par décile trouvé. La consommation finale inclut les loyers imputés."
-  },
-  "accises_energie_logement_2026": {
-    "electricite_menages_eur_mwh": {
-      "2026-02-01_2026-07-31": 30.85,
-      "2026-08-01_2027-01-31": 30.62
-    },
-    "gaz_naturel_combustible_eur_mwh": {
-      "2026-02-01_2026-07-31": 16.39,
-      "2026-08-01_2027-01-31": 16.66
-    },
-    "tva_sur_facture": 0.2,
-    "tva_appliquee_sur_accise": true,
-    "prix_moyen_ttc_eur_mwh": {
-      "electricite": 288,
-      "gaz": 206.26
-    },
-    "source_url": "https://www.legifrance.gouv.fr/loda/id/JORFTEXT000046820130/",
-    "note": "Arrêté du 13 décembre 2022 modifié par l'arrêté du 8 juin 2026 (CIBS L312-36, L312-37, L312-37-1), majoration zones non interconnectées incluse. TVA 20 % sur toute la facture d'électricité depuis le 1er août 2025 (service-public A17529) ; l'accise fait partie de la base TVA. Prix moyens TTC : électricité ≈ 288 €/MWh (TRVE, client base 6 kVA, 2,2 MWh/an, via résultats de recherche) et gaz 206,26 €/MWh (prix repère CRE au 1er décembre 2026, via résultats de recherche) : à confirmer."
-  },
-  "prix_carburants": {
-    "gazole_moyenne_2025_eur_litre": 1.619,
-    "sp95_e10_2025": 1.69,
-    "gazole_2026_jan_sept": 2.02,
-    "source": "Ministère de la Transition écologique (DGEC), relevés hebdomadaires, moyennes annuelles ; lu via sites de reprise (carbufrance, prixaujourdhui) : à confirmer sur ecologie.gouv.fr"
+   },
+   "total_postes_md": 1565.95,
+   "tva_estimee_md": 128.8,
+   "taux_effectif_global_sur_ttc": 0.0822,
+   "taux_effectif_hors_loyers_imputes": 0.0962,
+   "note": "Taux affectés par poste COICOP (voir tools/tva_structure.py, certains marqués (h) = hypothèse). Loyers imputés (226,8 Md€, fictifs) inclus dans les loyers : le taux global de 8,2 % est donc bas ; hors loyers imputés 9,6 %. Repère Ines 2016 : 10,7 %."
   }
+ },
+ "consommation_menages_2025": {
+  "total_md": 1545.9386,
+  "par_fonction_md": {
+   "alimentation_boissons_non_alcoolisees": 192.8318,
+   "alcool_tabac": 49.9216,
+   "habillement": 43.555,
+   "logement_eau_gaz_electricite": 433.0277,
+   "meubles_entretien": 57.0084,
+   "sante": 60.9635,
+   "transports": 194.9179,
+   "information_communication": 55.1992,
+   "loisirs_culture": 107.866,
+   "enseignement": 11.604,
+   "restaurants_hebergement": 141.0176,
+   "autres": 218.0366,
+   "correction_territoriale": -20.011
+  },
+  "source_url": "https://www.insee.fr/fr/statistiques/fichier/2830276/econ-gen-conso-menage-fonction-2.xlsx",
+  "note": "Insee, comptes nationaux 2025 provisoires, base 2020. Nombre de ménages 2025 non vérifié : moyenne par ménage à calculer.",
+  "carburants_lubrifiants_md": 49.5,
+  "carburants_source": "Insee Première n° 2110, 16 juin 2026, https://www.insee.fr/fr/statistiques/9006503"
+ },
+ "accises_energie_2026": {
+  "gazole_eur_litre": 0.6075,
+  "sp95_e5_sp98_eur_litre": 0.6902,
+  "sp95_e10_eur_litre": 0.6702,
+  "source_url": "https://entreprendre.service-public.gouv.fr/vosdroits/F31222",
+  "legislation": "CIBS art. L312-35, L312-36 ; circulaire douane du 26 décembre 2025"
+ },
+ "tabac_2026": {
+  "cigarettes_taux_accise": 0.55,
+  "cigarettes_tarif_eur_1000": 73.3,
+  "cigarettes_minimum_perception_eur_1000": 381.9,
+  "prix_entree_minimum_paquet_20": 11.22,
+  "prix_moyen_pondere_paquet_20_fev_2026": 12.43,
+  "tva": 0.2,
+  "sources": [
+   {
+    "url": "https://www.douane.gouv.fr/sites/default/files/ba_files/da/2026-08/Circulaire%20juillet%202026.pdf",
+    "contenu": "Circulaire douane tabacs 2026, CIBS L314-21 et L314-24, arrêté du 24 décembre 2025"
+   },
+   {
+    "url": "https://dnf.asso.fr/prix-du-tabac-fevrier-2026/",
+    "contenu": "Prix moyen pondéré 12,43 €, source Douanes Open Data (source associative, secondaire)"
+   }
+  ]
+ },
+ "alcool_2026": {
+  "vin_tranquille_eur_hl": 4.19,
+  "vin_mousseux_eur_hl": 10.38,
+  "cidre_eur_hl": 1.46,
+  "biere_sup_2_8_eur_hl_degre": 8.24,
+  "biere_inf_2_8_eur_hl_degre": 4.12,
+  "spiritueux_eur_hl_alcool_pur": 1932.42,
+  "cotisation_secu_spiritueux_eur_hl_alcool_pur": 620.47,
+  "source_url": "https://entreprendre.service-public.gouv.fr/vosdroits/F32101",
+  "date": "vérifié le 20 juillet 2026"
+ },
+ "taxe_fonciere_2025": {
+  "montant_moyen_par_particulier_eur": 1117,
+  "tfpb_totale_md": 55.1,
+  "source_url": "https://www.impots.gouv.fr/sites/default/files/media/9_statistiques/0_etudes_et_stats/0_publications/dgfip_statistiques/2026/num46_05/dgfip_stat_46_tf_2026.pdf",
+  "note": "DGFiP Statistiques n° 46, mai 2026, année 2025. Par « compte de propriétaire » particulier ; pas de montant national par m²."
+ },
+ "taxe_habitation_residences_secondaires": {
+  "montant_moyen_2025_eur": 1094,
+  "appartement": 1282,
+  "maison": 1051,
+  "source_url": "https://www.impots.gouv.fr/sites/default/files/media/9_statistiques/0_etudes_et_stats/0_publications/dgfip_statistiques/2026/num52_10/dgfipstat_52_thrs_2025.pdf",
+  "note": "DGFiP Statistiques n° 52, octobre 2026 ; valeurs lues via résultats de recherche (PDF non téléchargé). Pas de moyenne 2026 publiée."
+ },
+ "revenus_du_capital_2026": {
+  "pfu_general": {
+   "ir": 0.128,
+   "prelevements_sociaux": 0.186,
+   "total": 0.314
+  },
+  "detail_ps_general": {
+   "csg_dont_cfa_1_4": 0.106,
+   "crds": 0.005,
+   "prelevement_solidarite": 0.075
+  },
+  "exceptions_ps_17_2": [
+   "revenus fonciers",
+   "plus-values immobilières",
+   "assurance-vie et contrats de capitalisation",
+   "CEL/PEL",
+   "PEP"
+  ],
+  "pea_apres_5_ans": "exonéré d'IR ; prélèvements sociaux 18,6 % sur les gains retirés",
+  "pea_avant_5_ans": "IR 12,8 % + PS",
+  "sources": [
+   {
+    "url": "https://entreprendre.service-public.gouv.fr/actualites/A18796",
+    "date": "publié le 10 février 2026"
+   },
+   {
+    "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F2329",
+    "date": "vérifié le 30 juin 2026"
+   },
+   {
+    "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F22449",
+    "date": "vérifié le 15 avril 2026"
+   },
+   {
+    "url": "https://www.boss.gouv.fr/portail/accueil/regles-dassujettissement/contribution-sociale-generalisee.html",
+    "contenu": "art. 12 LFSS 2026 (loi n° 2025-1403 du 30 décembre 2025)"
+   }
+  ]
+ },
+ "revenus_fonciers": {
+  "micro_foncier_plafond_eur": 15000,
+  "micro_foncier_abattement": 0.3,
+  "prelevements_sociaux_location_nue": 0.172,
+  "ir": "barème progressif",
+  "source_url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F1991",
+  "note": "Vérifié le 15 avril 2026 ; CGI art. 32. Location meublée (BIC) : PS 18,6 % selon source secondaire, à confirmer."
+ },
+ "tsca_assurance": {
+  "habitation_part_incendie": 0.3,
+  "habitation_autres_garanties": 0.09,
+  "auto_rc_obligatoire": 0.33,
+  "auto_autres_garanties": 0.18,
+  "protection_juridique": 0.134,
+  "droit_commun": 0.09,
+  "contribution_fgti_par_contrat_eur": 6.5,
+  "tva": 0,
+  "source_url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000048835732",
+  "note": "CGI art. 1001 en vigueur (lu via résultats de recherche). Les assurances sont exonérées de TVA ; la TSCA la remplace. Part de la prime moyenne par type de contrat : non trouvée → TSCA non chiffrée dans les cas tests."
+ },
+ "part_proprietaires": {
+  "valeur": 0.573,
+  "date": "1er janvier 2026",
+  "source_url": "https://www.insee.fr/fr/statistiques/9055697",
+  "contenu": "Insee Focus n° 388"
+ },
+ "nombre_menages_2025": {
+  "valeur": 31883100,
+  "source": "Série Insee « population et ménages » reprise par fgeerolf.com (source secondaire) ; recensement 2023 : 31 274 741 (Insee comparateur de territoires). À confirmer sur insee.fr.",
+  "note": "31 883 100 : série Insee reprise par fgeerolf.com (source secondaire). Recensement Insee 2023 : 31 274 741. Projection Insee Focus 317 scénario central 2025 : 31 300 000. Pas de chiffre Insee direct 2025 trouvé : écart possible de ~2 %."
+ },
+ "taux_epargne_par_quintile_2022": {
+  "definition": "taux d'épargne nette = (revenu disponible net − consommation finale) / revenu disponible net",
+  "quintiles_niveau_de_vie": {
+   "C1": -0.29,
+   "C2": 0.0,
+   "C3": 0.06,
+   "C4": 0.1,
+   "C5": 0.27,
+   "ensemble": 0.11
+  },
+  "revenu_disponible_net_par_uc_eur": {
+   "C1": 14400,
+   "C2": 23000,
+   "C3": 28900,
+   "C4": 35700,
+   "C5": 58800,
+   "ensemble": 32200
+  },
+  "source_url": "https://www.insee.fr/fr/statistiques/8272803",
+  "note": "Insee Focus n° 338, comptes nationaux distribués 2022 (base 2020). Pas de découpage par décile trouvé. La consommation finale inclut les loyers imputés."
+ },
+ "accises_energie_logement_2026": {
+  "electricite_menages_eur_mwh": {
+   "2026-02-01_2026-07-31": 30.85,
+   "2026-08-01_2027-01-31": 30.62
+  },
+  "gaz_naturel_combustible_eur_mwh": {
+   "2026-02-01_2026-07-31": 16.39,
+   "2026-08-01_2027-01-31": 16.66
+  },
+  "tva_sur_facture": 0.2,
+  "tva_appliquee_sur_accise": true,
+  "prix_moyen_ttc_eur_mwh": {
+   "electricite": 288,
+   "gaz": 206.26
+  },
+  "source_url": "https://www.legifrance.gouv.fr/loda/id/JORFTEXT000046820130/",
+  "note": "Arrêté du 13 décembre 2022 modifié par l'arrêté du 8 juin 2026 (CIBS L312-36, L312-37, L312-37-1), majoration zones non interconnectées incluse. TVA 20 % sur toute la facture d'électricité depuis le 1er août 2025 (service-public A17529) ; l'accise fait partie de la base TVA. Prix moyens TTC : électricité ≈ 288 €/MWh (TRVE, client base 6 kVA, 2,2 MWh/an, via résultats de recherche) et gaz 206,26 €/MWh (prix repère CRE au 1er décembre 2026, via résultats de recherche) : à confirmer."
+ },
+ "prix_carburants": {
+  "gazole_moyenne_2025_eur_litre": 1.619,
+  "sp95_e10_2025": 1.69,
+  "gazole_2026_jan_sept": 2.02,
+  "source": "Ministère de la Transition écologique (DGEC), relevés hebdomadaires, moyennes annuelles ; lu via sites de reprise (carbufrance, prixaujourdhui) : à confirmer sur ecologie.gouv.fr"
+ },
+ "assurance_vie_2026": {
+  "prelevements_sociaux": 0.172,
+  "detail_ps": {
+   "csg": 0.092,
+   "crds": 0.005,
+   "prelevement_solidarite": 0.075
+  },
+  "note_lfss_2026": "La hausse de la CSG sur le capital (9,2 % -> 10,6 %, art. 12 LFSS 2026) EXCLUT les produits des bons ou contrats de capitalisation et d'assurance-vie : CSG maintenue à 9,2 %, total 17,2 % (IV de l'art. L. 136-8 CSS). Ce n'est donc pas 18,6 %.",
+  "ir_prime_depuis_2017": {
+   "moins_8_ans": {
+    "taux_pfu": 0.128
+   },
+   "plus_8_ans": {
+    "abattement_celibataire_eur": 4600,
+    "abattement_couple_eur": 9200,
+    "taux_encours_inferieur_150k": 0.075,
+    "taux_au_dela": 0.128,
+    "seuil_encours_eur": 150000
+   }
+  },
+  "simplification": "Gains rachetés dans l'année, contrat souscrit avec des primes versées depuis le 27 septembre 2017, imposition au PFU (pas l'option barème). Au-dessus de 150 000 € de primes non remboursées, la loi coupe les gains en deux fractions (7,5 % et 12,8 %) ; le simulateur applique 12,8 % à tous les gains après abattement (surestimation, assumée). Abattement non partagé avec d'autres contrats.",
+  "sources": [
+   {
+    "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F22414",
+    "date": "vérifié le 15 avril 2026"
+   },
+   {
+    "url": "https://www.impots.gouv.fr/particulier/questions/jai-effectue-des-retraits-sur-mon-contrat-dassurance-vie-quelles-sont-les"
+   },
+   {
+    "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F2329",
+    "date": "vérifié le 30 juin 2026 (taux de PS de l'assurance-vie en 2026 : 17,2 %)"
+   },
+   {
+    "url": "https://www.boss.gouv.fr/portail/accueil/regles-dassujettissement/contribution-sociale-generalisee.html",
+    "contenu": "art. 12 LFSS 2026 : exclusion des produits d'assurance-vie de la hausse de CSG"
+   }
+  ]
+ }
 }

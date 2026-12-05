@@ -3,7 +3,7 @@
 // Lancer : npm test
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { calculer, employeurPrive, PARAMS, type Entree, type Resultat } from './fiscalite.ts';
+import { calculer, employeurPrive, PARAMS, type Entree, type Resultat, impotAssuranceVie } from './fiscalite.ts';
 import { netAnnuel } from './impot.ts';
 
 const proche = (a: number, b: number, msg: string) => assert.ok(Math.abs(a - b) <= 1, `${msg} : ${Math.round(a)} au lieu de ${b}`);
@@ -72,4 +72,21 @@ test('versement libératoire : remplace l’impôt au barème', () => {
 test('impôt connu (lien ?impot=) : remplace l’estimation', () => {
   const r = calculer({ ...base, statut: 'salarie', bruts: [36000], logement: 'locataire', impotConnu: 2340 });
   assert.equal(ligne(r, 'ir'), 2340);
+});
+
+test('assurance-vie : prélèvements sociaux 17,2 % (hors hausse LFSS 2026) + impôt forfaitaire simplifié', () => {
+  // 8 ans et plus, seul, 10 000 € de gains : PS 1 720 € ; IR 7,5 % × (10 000 − 4 600) = 405 €.
+  assert.equal(Math.round(impotAssuranceVie(10000, 'plus8', false, false)), 405);
+  // couple : abattement 9 200 € → 7,5 % × 800 = 60 €. Sous l'abattement : 0.
+  assert.equal(Math.round(impotAssuranceVie(10000, 'plus8', true, false)), 60);
+  assert.equal(impotAssuranceVie(4000, 'plus8', false, false), 0);
+  // moins de 8 ans : 12,8 % de tous les gains ; plus de 150 000 € de primes : 12,8 % après abattement (simplifié).
+  assert.equal(Math.round(impotAssuranceVie(10000, 'moins8', false, false)), 1280);
+  assert.equal(Math.round(impotAssuranceVie(10000, 'plus8', false, true)), 691);
+  const base = { situation: 'seul' as const, enfants: 0, statut: 'salarie' as const, bruts: [30000], logement: 'locataire' as const };
+  const sans = calculer({ ...base, capital: {} }).lignes.find((l) => l.id === 'placements')!.montant;
+  const avec = calculer({ ...base, capital: { assuranceVieGains: 10000 } }).lignes.find((l) => l.id === 'placements')!.montant;
+  assert.equal(Math.round(avec - sans), 1720 + 405);
+  // 18,6 % serait faux : la ligne ne doit pas le contenir.
+  assert.notEqual(Math.round(avec - sans), Math.round(10000 * 0.186 + 405));
 });

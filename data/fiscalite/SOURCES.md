@@ -34,6 +34,10 @@ ce fichier les rassemble. Généré depuis `baremes-2026.json` le 5 décembre 20
 | `revenus_du_capital_2026.sources` | https://www.service-public.gouv.fr/particuliers/vosdroits/F2329 | vérifié le 30 juin 2026 |
 | `revenus_du_capital_2026.sources` | https://www.service-public.gouv.fr/particuliers/vosdroits/F22449 | vérifié le 15 avril 2026 |
 | `revenus_du_capital_2026.sources` | https://www.boss.gouv.fr/portail/accueil/regles-dassujettissement/contribution-sociale-generalisee.html | art. 12 LFSS 2026 (loi n° 2025-1403 du 30 décembre 2025) |
+| `assurance_vie_2026.sources` | https://www.service-public.gouv.fr/particuliers/vosdroits/F22414 | vérifié le 15 avril 2026 (abattement 4 600 / 9 200 €, 7,5 % ou 12,8 %, seuil 150 000 €) |
+| `assurance_vie_2026.sources` | https://www.impots.gouv.fr/particulier/questions/jai-effectue-des-retraits-sur-mon-contrat-dassurance-vie-quelles-sont-les | encours de 150 000 € et fractions 7,5 % / 12,8 % |
+| `assurance_vie_2026.sources` | https://www.service-public.gouv.fr/particuliers/vosdroits/F2329 | vérifié le 30 juin 2026 : prélèvements sociaux de l'assurance-vie 2026 = 17,2 % (la hausse à 18,6 % ne la concerne pas) |
+| `assurance_vie_2026.sources` | https://www.boss.gouv.fr/portail/accueil/regles-dassujettissement/contribution-sociale-generalisee.html | art. 12 LFSS 2026, IV de l'art. L. 136-8 CSS : produits d'assurance-vie exclus de la hausse de CSG |
 | `revenus_fonciers` | https://www.service-public.gouv.fr/particuliers/vosdroits/F1991 |  |
 | `tsca_assurance` | https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000048835732 |  |
 | `part_proprietaires` | https://www.insee.fr/fr/statistiques/9055697 | 1er janvier 2026 |

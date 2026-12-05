@@ -30,7 +30,7 @@ export type Entree = {
   courses?: number;
   carburant?: number;
   tabacPaquetsSemaine?: number;
-  capital?: { dividendes?: number; peaGains?: number; assuranceVieGains?: number; loyersNus?: number };
+  capital?: { dividendes?: number; peaGains?: number; assuranceVieGains?: number; assuranceVieAnciennete?: 'plus8' | 'moins8'; assuranceVieGrosEncours?: boolean; loyersNus?: number };
   assurances?: { auto?: number; habitation?: number };
   /** Impôt sur le revenu lu sur l'avis : remplace l'estimation. */
   impotConnu?: number;
@@ -150,6 +150,20 @@ export function consoTaxes(rd: number, nUc: number, logement: 'locataire' | 'pro
 const r0 = (x: number) => Math.round(x);
 
 /** Calcule toutes les lignes du ticket. */
+/**
+ * Impôt sur les gains d'une assurance-vie rachetée dans l'année (primes versées depuis le 27/09/2017, PFU).
+ * Moins de 8 ans : 12,8 % de tous les gains. 8 ans et plus : abattement de 4 600 € (9 200 € en couple), puis 7,5 %
+ * (12,8 % si l'encours de primes dépasse 150 000 € : surestimation assumée, la loi coupe les gains en deux fractions).
+ * Les prélèvements sociaux (17,2 %) sont comptés à part.
+ */
+export function impotAssuranceVie(gains: number, anciennete: 'plus8' | 'moins8', couple: boolean, grosEncours: boolean): number {
+  const A = F.assurance_vie;
+  if (!(gains > 0)) return 0;
+  if (anciennete === 'moins8') return gains * A.pfu_moins_8_ans;
+  const base = Math.max(0, gains - (couple ? A.abattement_couple : A.abattement_seul));
+  return base * (grosEncours ? A.taux_au_dela_150k : A.taux_plus_8_ans);
+}
+
 export function calculer(x: Entree): Resultat {
   const L: Ligne[] = [];
   const add = (l: Ligne) => { L.push(l); };
@@ -207,7 +221,8 @@ export function calculer(x: Entree): Resultat {
   const div = cap.dividendes ?? 0, pea = cap.peaGains ?? 0, av = cap.assuranceVieGains ?? 0;
   const pfu = div * (F.capital.pfu_ir + F.capital.ps_general);
   const psPea = pea * F.capital.ps_general;
-  const psAv = av * F.capital.ps_17_2;
+  const psAv = av * F.assurance_vie.ps; // 17,2 % : la hausse LFSS 2026 (18,6 %) exclut l'assurance-vie
+  const irAv = impotAssuranceVie(av, cap.assuranceVieAnciennete ?? 'plus8', x.situation === 'couple', !!cap.assuranceVieGrosEncours);
   const irTotal = irTravail + irFoncier;
 
   // ---- Consommation ----
@@ -252,8 +267,8 @@ export function calculer(x: Entree): Resultat {
     detail: 'Supprimée pour la résidence principale, elle reste due sur une résidence secondaire. Moyenne 2025 : 1 094 €.', source: 'DGFiP Statistiques n° 52', sourceUrl: F.th_source_url });
   add({ id: 'foncier', groupe: 'patrimoine', label: 'Impôt et prélèvements sur tes loyers', montant: irFoncier + psFoncier, depend: ['placements'],
     detail: 'Micro-foncier : 30 % d’abattement, impôt au barème et prélèvements sociaux de 17,2 %.', source: 'service-public.fr', sourceUrl: F.foncier.source_url });
-  add({ id: 'placements', groupe: 'patrimoine', label: 'Prélèvements sur tes placements', montant: pfu + psPea + psAv, depend: ['placements'],
-    detail: 'Dividendes et intérêts : flat tax 31,4 %. PEA de plus de 5 ans : 18,6 % de prélèvements sociaux. Assurance-vie : 17,2 % (hors impôt éventuel).', source: 'service-public.fr', sourceUrl: F.capital.source_url });
+  add({ id: 'placements', groupe: 'patrimoine', label: 'Prélèvements sur tes placements', montant: pfu + psPea + psAv + irAv, depend: ['placements'],
+    detail: 'Dividendes et intérêts : flat tax 31,4 %. PEA de plus de 5 ans : 18,6 % de prélèvements sociaux. Assurance-vie : prélèvements sociaux de 17,2 % (la hausse 2026 ne la concerne pas) et impôt forfaitaire sur les gains retirés (7,5 % ou 12,8 % après abattement).', source: 'service-public.fr', sourceUrl: F.capital.source_url });
 
   if (employeur) add({ id: 'employeur', groupe: 'employeur', label: 'Cotisations patronales', montant: employeur, depend: ['revenu', 'statut', 'taille'],
     detail: 'Versées par l’employeur en plus de ton brut (maladie, retraite, famille, chômage…), après la réduction générale sur les bas salaires.', source: 'Urssaf, taux 2026 et RGDU', sourceUrl: SRC_URSSAF });

@@ -740,3 +740,4 @@ main { padding-bottom: var(--sp-16); }
 .tk-groupe .ui-metric__hint a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 .tk-groupe--repartition .ui-metric__value { color: var(--c-ink-2); }
 .tk-groupe .ui-metric__label { white-space: normal; overflow: visible; text-overflow: clip; }
+.sim__av { margin-top: var(--sp-3); display: grid; gap: var(--sp-2); justify-items: start; }

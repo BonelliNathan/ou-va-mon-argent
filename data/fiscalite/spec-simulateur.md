@@ -69,8 +69,9 @@ TVA contenue dans un prix TTC = TTC × τ / (1 + τ).
 ### 2.4 Patrimoine (D)
 - Taxe foncière : montant saisi, sinon moyenne DGFiP 2025 = 1 117 € par particulier propriétaire.
 - TH résidence secondaire : montant saisi, sinon moyenne 2025 = 1 094 € par résidence secondaire (DGFiP Statistiques n° 52, octobre 2026).
-- Placements : PFU 31,4 % (12,8 % IR + 18,6 % PS) ; assurance-vie et revenus fonciers : PS 17,2 % ; PEA après 5 ans :
+- Placements : PFU 31,4 % (12,8 % IR + 18,6 % PS) ; assurance-vie et revenus fonciers : PS 17,2 % (la hausse LFSS 2026 à 18,6 % exclut l'assurance-vie, art. 12 / L. 136-8 IV CSS) ; PEA après 5 ans :
   PS 18,6 % seulement.
+- Assurance-vie (gains rachetés, primes depuis le 27/09/2017, PFU) : moins de 8 ans 12,8 % ; 8 ans et plus : abattement 4 600 € (9 200 € couple) puis 7,5 %, ou 12,8 % si l'encours de primes dépasse 150 000 € (simplifié : toute la base à 12,8 %). Source : service-public F22414, impots.gouv.fr. « Je ne sais pas » à la question placements = 0.
 - Revenus fonciers (location nue) : micro-foncier si loyers ≤ 15 000 €, abattement 30 % ; IR au barème + PS 17,2 % (service-public F1991, vérifié le 15 avril 2026).
 
 ## 3. Questions
