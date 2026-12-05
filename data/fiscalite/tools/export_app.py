@@ -54,10 +54,10 @@ out = {
   'foncier': {'micro_abattement': B['revenus_fonciers']['micro_foncier_abattement'], 'micro_plafond': B['revenus_fonciers']['micro_foncier_plafond_eur'],
               'ps': B['revenus_fonciers']['prelevements_sociaux_location_nue'], 'source_url': B['revenus_fonciers']['source_url']},
   'tsca': {'auto': (B['tsca_assurance']['auto_rc_obligatoire'] + B['tsca_assurance']['auto_autres_garanties']) / 2,
-           'habitation': (B['tsca_assurance']['habitation_part_incendie'] + B['tsca_assurance']['habitation_autres_garanties']) / 2,
+           'habitation': B['tsca_assurance']['habitation_autres_garanties'],  # taux plancher 9 % : montant « au moins »
            'sante': B['tsca_assurance']['complementaire_sante_tsa']['taux_contrat_responsable_solidaire'],
            'sante_source_url': B['tsca_assurance']['complementaire_sante_tsa']['source_url'],
-           'note': 'Taux moyen simple entre les deux garanties (RC / autres ; incendie / autres) : la répartition réelle de la prime n’est pas connue.',
+           'note': 'Auto : taux moyen entre RC et autres garanties. Habitation : taux plancher de 9 % (montant « au moins »). La répartition réelle de la prime n’est pas connue.',
            'source_url': B['tsca_assurance']['source_url']},
   'epargne': {'quintiles': [B['taux_epargne_par_quintile_2022']['quintiles_niveau_de_vie'][k] for k in ['C1', 'C2', 'C3', 'C4', 'C5']],
               'rd_par_uc': [B['taux_epargne_par_quintile_2022']['revenu_disponible_net_par_uc_eur'][k] for k in ['C1', 'C2', 'C3', 'C4', 'C5']],

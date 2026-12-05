@@ -259,7 +259,7 @@ export function calculer(x: Entree): Resultat {
   const tsca = (as.auto ?? 0) * F.tsca.auto / (1 + F.tsca.auto) + (as.habitation ?? 0) * F.tsca.habitation / (1 + F.tsca.habitation)
     + (as.sante ?? 0) * F.tsca.sante / (1 + F.tsca.sante);
   add({ id: 'tsca', groupe: 'conso', label: 'Taxe sur les assurances', montant: tsca, depend: ['assurances'],
-    detail: 'Taxe spéciale sur les conventions d’assurance (pas de TVA sur les assurances) : auto et habitation, taux moyen entre garanties. Complémentaire santé : taxe de solidarité additionnelle de 13,27 %. Contrat non renseigné : 0 €.', source: 'CGI art. 1001 ; CSS art. L. 862-4', sourceUrl: F.tsca.source_url });
+    detail: 'Taxe spéciale sur les conventions d’assurance (pas de TVA sur les assurances) : auto au taux moyen entre garanties ; habitation au taux plancher de 9 %, donc au moins ce montant. Complémentaire santé : taxe de solidarité additionnelle de 13,27 %. Contrat non renseigné : 0 €.', source: 'CGI art. 1001 ; CSS art. L. 862-4', sourceUrl: F.tsca.source_url });
 
   const tf = x.taxeFonciere ?? (x.logement === 'proprietaire' ? F.taxe_fonciere_moyenne : 0);
   add({ id: 'tf', groupe: 'patrimoine', label: 'Taxe foncière', montant: tf, depend: ['logement', 'taxeFonciere'],

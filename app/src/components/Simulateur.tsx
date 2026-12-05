@@ -264,7 +264,7 @@ function Question({ q, argent }: { q: QuestionId; argent: MonArgent }) {
     case 'assurances': return (
       <div className="sim__grille">
         <Champ label="Assurance auto" unite="€ / an" value={r.assAuto} onChange={(v) => set({ assAuto: v })} aide="Pas de TVA, mais une taxe de 18 à 33 %." />
-        <Champ label="Assurance habitation" unite="€ / an" value={r.assHab} onChange={(v) => set({ assHab: v })} aide="Taxe de 9 à 30 % selon la garantie." />
+        <Champ label="Assurance habitation" unite="€ / an" value={r.assHab} onChange={(v) => set({ assHab: v })} aide="Taxe d’au moins 9 % (jusqu’à 30 % sur la part incendie)." />
         <Champ label="Complémentaire santé (mutuelle)" unite="€ / an" value={r.assSante} onChange={(v) => set({ assSante: v })} aide="Taxe de 13,27 % pour un contrat responsable." />
       </div>
     );

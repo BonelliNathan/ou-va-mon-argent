@@ -407,7 +407,7 @@
     }
    ]
   },
-  "simplification_auto_habitation": "Prime payée = prime hors taxe × (1 + taux). Auto : milieu entre 18 % (autres garanties) et 33 % (RC obligatoire). Habitation : milieu entre 9 % et 30 % (part incendie). Répartition réelle de la prime inconnue : estimation, marquée ≈. « Je ne sais pas » ou champ vide = 0 € (aucune moyenne de prime sourcée)."
+  "simplification_auto_habitation": "Prime payée = prime hors taxe × (1 + taux). Auto : milieu entre 18 % (autres garanties) et 33 % (RC obligatoire). Habitation : taux plancher de 9 % (la part incendie, taxée 30 %, n'est pas connue), donc montant « au moins ». Répartition réelle de la prime inconnue : estimation, marquée ≈. « Je ne sais pas » ou champ vide = 0 € (aucune moyenne de prime sourcée)."
  },
  "part_proprietaires": {
   "valeur": 0.573,

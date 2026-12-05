@@ -98,8 +98,8 @@ test('taxes sur les assurances : santé 13,27 %, auto et habitation à taux moye
   // 600 € de mutuelle payée = 529,72 € hors taxe + 70,28 € de taxe (13,27 %).
   assert.equal(Math.round(t({ sante: 600 }) * 100) / 100, Math.round(600 * 0.1327 / 1.1327 * 100) / 100);
   assert.equal(Math.round(t({ sante: 600 })), 70);
-  // auto 600 € : taux moyen (18 % + 33 %) / 2 = 25,5 % ; habitation 300 € : (9 % + 30 %) / 2 = 19,5 %.
+  // auto 600 € : taux moyen (18 % + 33 %) / 2 = 25,5 % ; habitation 300 € : taux plancher 9 %.
   assert.equal(Math.round(t({ auto: 600 })), Math.round(600 * 0.255 / 1.255));
-  assert.equal(Math.round(t({ auto: 600, habitation: 300, sante: 600 })), Math.round(600 * 0.255 / 1.255 + 300 * 0.195 / 1.195 + 70.28));
+  assert.equal(Math.round(t({ auto: 600, habitation: 300, sante: 600 })), Math.round(600 * 0.255 / 1.255 + 300 * 0.09 / 1.09 + 70.28));
   assert.equal(PARAMS.tsca.sante, 0.1327);
 });
