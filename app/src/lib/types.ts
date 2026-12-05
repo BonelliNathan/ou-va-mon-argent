@@ -36,6 +36,13 @@ export type AideApp = {
     };
   };
   pays: Pays[];
+  /** Décomposition 2024 (OCDE DAC1 et DAC2A), générée par tools/export_aide_canaux.py ; millions de dollars courants. */
+  canaux_2024?: {
+    annee: string; total: number; bilateral: number; multilateral: number; ue_institutions: number;
+    bilateral_dons: number; bilateral_prets_bruts: number; bilateral_remboursements: number; bilateral_recouvrements_dons: number;
+    en_france_etudiants: number; en_france_refugies_et_autres: number; en_france_administration: number;
+    source: string; source_url: string;
+  };
   multilaterales?: { code: string; nom: string; net: Record<string, number | null>; net_2024: number | null }[];
   ue?: {
     budget_ue_2024: {
