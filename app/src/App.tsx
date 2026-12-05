@@ -65,9 +65,11 @@ function useHead(r: RouteDef) {
     meta('property', 'og:title', r.title);
     meta('property', 'og:description', r.description);
     meta('property', 'og:url', abs);
-    meta('property', 'og:image', `${__SITE_URL__}/og-image.png`);
+    const og = `${__SITE_URL__}/${r.og ?? 'og-image.png'}`;
+    meta('property', 'og:image', og);
+    meta('property', 'og:image:alt', r.og ? `Ticket de caisse de la page « ${r.title.split(' · ')[0]} », avec ses chiffres principaux et sa source.` : 'Ticket de caisse « Ton ticket » : ton impôt réparti entre les missions du budget de l’État.');
     meta('name', 'twitter:title', r.title);
-    meta('name', 'twitter:image', `${__SITE_URL__}/og-image.png`);
+    meta('name', 'twitter:image', og);
     meta('name', 'robots', r.page === 'introuvable' ? 'noindex' : 'index, follow');
     link('canonical', abs);
     link('describedby', `${__SITE_URL__}/llms.txt`);

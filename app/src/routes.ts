@@ -10,6 +10,8 @@ export type RouteDef = {
   canonical?: string;
   /** Fichiers JSON nécessaires au premier rendu. */
   data: string[];
+  /** Image Open Graph propre à la page (public/og/, générée par scripts/og-pages.mjs) ; sinon og-image.png. */
+  og?: string;
 };
 
 const SITE = 'Où va mon argent';
@@ -18,31 +20,31 @@ export const ROUTES: RouteDef[] = [
   { path: '/', page: 'accueil', mode: 'simple', data: ['simulateur.json'],
     title: `Où va mon argent ? L’argent public français expliqué, chiffre par chiffre · ${SITE}`,
     description: 'Combien dépensent l’État, la Sécurité sociale et les collectivités, où va ton impôt, l’aide à l’étranger, les marchés publics : des chiffres officiels, sourcés et expliqués simplement.' },
-  { path: '/aide/', page: 'aide', mode: 'simple', data: ['aide-app.json', 'simulateur.json'],
+  { path: '/aide/', page: 'aide', mode: 'simple', og: 'og/aide.png', data: ['aide-app.json', 'simulateur.json'],
     title: `Aide publique au développement de la France : où va l’argent ? · ${SITE}`,
     description: 'Combien la France verse d’aide publique au développement, à quels pays et par quels canaux, d’après l’OCDE (2024). Chiffres sourcés, en clair.' },
-  { path: '/aide/detaille/', page: 'aide', mode: 'detaille', data: ['aide-app.json', 'simulateur.json'],
+  { path: '/aide/detaille/', page: 'aide', mode: 'detaille', og: 'og/aide.png', data: ['aide-app.json', 'simulateur.json'],
     title: `Aide au développement de la France par pays, Ukraine, Maghreb, UE : les tableaux · ${SITE}`,
     description: 'Tableaux détaillés de l’aide publique au développement de la France en 2024 : par pays, régions OCDE, Maghreb, Ukraine, Israël et Palestine, Union européenne, organisations multilatérales.' },
-  { path: '/marches/', page: 'marches', mode: 'simple', data: ['offre-unique.json'],
+  { path: '/marches/', page: 'marches', mode: 'simple', og: 'og/marches.png', data: ['offre-unique.json'],
     title: `Marchés publics : quels acheteurs reçoivent une seule offre ? · ${SITE}`,
     description: 'Part des marchés publics français attribués avec une seule offre, par acheteur, d’après les données essentielles de la commande publique (DECP 2025).' },
-  { path: '/marches/detaille/', page: 'marches', mode: 'detaille', data: ['offre-unique.json'],
+  { path: '/marches/detaille/', page: 'marches', mode: 'detaille', og: 'og/marches.png', data: ['offre-unique.json'],
     title: `Offre unique dans les marchés publics : tableau par acheteur et par procédure · ${SITE}`,
     description: 'Tableau complet des acheteurs publics et de leur taux d’offre unique (DECP 2025), par procédure et par système de publication, avec les limites des données.' },
-  { path: '/prix/', page: 'prix', mode: 'simple', data: ['prix-unitaires.json'],
+  { path: '/prix/', page: 'prix', mode: 'simple', og: 'og/prix.png', data: ['prix-unitaires.json'],
     title: `Combien coûte une chaise d’école ? Prix unitaires des marchés publics · ${SITE}`,
     description: 'Prix unitaires de mobilier scolaire relevés dans des pièces de marchés publics, avec la source de chaque ligne et les limites de comparaison.' },
-  { path: '/prix/detaille/', page: 'prix', mode: 'detaille', canonical: '/prix/', data: ['prix-unitaires.json'],
+  { path: '/prix/detaille/', page: 'prix', mode: 'detaille', og: 'og/prix.png', canonical: '/prix/', data: ['prix-unitaires.json'],
     title: `Prix unitaires des marchés publics : méthode et limites · ${SITE}`,
     description: 'Prix unitaires relevés dans des pièces de marchés publics : tableau complet, méthode et limites de comparaison.' },
-  { path: '/mon-argent/', page: 'argent', mode: 'simple', data: ['simulateur.json'],
+  { path: '/mon-argent/', page: 'argent', mode: 'simple', og: 'og/mon-argent.png', data: ['simulateur.json'],
     title: `Simulateur : tout ce que tu paies à l’État, cotisations, impôt, TVA et taxes · ${SITE}`,
     description: 'Réponds à 6 questions : cotisations, CSG, impôt sur le revenu, TVA, taxes sur le carburant et le tabac, taxe foncière. Le ticket additionne tout ce que tu paies en 2026 et montre où va ton impôt. Rien n’est envoyé ni enregistré.' },
-  { path: '/mon-argent/detaille/', page: 'argent', mode: 'detaille', canonical: '/mon-argent/', data: ['simulateur.json'],
+  { path: '/mon-argent/detaille/', page: 'argent', mode: 'detaille', og: 'og/mon-argent.png', canonical: '/mon-argent/', data: ['simulateur.json'],
     title: `Simulateur détaillé : salarié, fonctionnaire, micro-entrepreneur, propriétaire, investisseur · ${SITE}`,
     description: 'Version détaillée du simulateur (11 questions) : statut, taille de l’entreprise, résidence secondaire, placements, loyers, assurances. Chaque ligne cite sa source ; « Je ne sais pas » prend une moyenne nationale.' },
-  { path: '/europe/', page: 'europe', mode: 'simple', data: ['simulateur.json'],
+  { path: '/europe/', page: 'europe', mode: 'simple', og: 'og/europe.png', data: ['simulateur.json'],
     title: `France et Union européenne : ce que la France verse, ce qui revient, le solde net · ${SITE}`,
     description: 'En 2025, la France a versé 25,9 Md€ au budget de l’Union européenne et l’UE a dépensé 16,4 Md€ en France : solde net de −9,5 Md€, 2e contributeur net. Par habitant, par politique, avec les sources (Jaune budgétaire PLF 2027).' },
   { path: '/methode/', page: 'methode', mode: 'simple', data: [],
