@@ -1,0 +1,479 @@
+{
+ "source": "Insee, comptes nationaux annuels base 2020, consommation effective des ménages par fonction, dépense des ménages, 2025 (provisoire), prix courants, M€",
+ "source_fichier": "sources/insee-conso-eff-fonction.xlsx",
+ "postes": {
+  "alimentation": {
+   "montant_md": 192.83,
+   "part": 0.1231,
+   "tva_md": 10.05,
+   "taux_effectif_tva_sur_ttc": 0.0521,
+   "detail": [
+    {
+     "code": "CP01",
+     "libelle": "Produits alimentaires et boissons non alcoolisées",
+     "montant_m": 192831.8,
+     "taux": 0.055,
+     "note": "alimentation et boissons non alcoolisées : 5,5 % (alcool, confiseries à 20 % négligés)"
+    }
+   ]
+  },
+  "alcool": {
+   "montant_md": 20.88,
+   "part": 0.0133,
+   "tva_md": 3.48,
+   "taux_effectif_tva_sur_ttc": 0.1667,
+   "detail": [
+    {
+     "code": "CP021",
+     "libelle": "Boissons alcoolisées",
+     "montant_m": 20877.7,
+     "taux": 0.2,
+     "note": "boissons alcoolisées : 20 %"
+    }
+   ]
+  },
+  "tabac": {
+   "montant_md": 23.6,
+   "part": 0.0151,
+   "tva_md": 3.93,
+   "taux_effectif_tva_sur_ttc": 0.1667,
+   "detail": [
+    {
+     "code": "CP023",
+     "libelle": "Tabac",
+     "montant_m": 23603.4,
+     "taux": 0.2,
+     "note": "tabac : TVA 20 % sur le prix TTC (accise en plus)"
+    }
+   ]
+  },
+  "non_taxable": {
+   "montant_md": 5.44,
+   "part": 0.0035,
+   "tva_md": 0.0,
+   "taux_effectif_tva_sur_ttc": 0.0,
+   "detail": [
+    {
+     "code": "CP024",
+     "libelle": "Stupéfiants",
+     "montant_m": 5440.5,
+     "taux": 0.0,
+     "note": "stupéfiants : pas de TVA (marché illégal)"
+    }
+   ]
+  },
+  "autres_biens_services": {
+   "montant_md": 578.33,
+   "part": 0.3693,
+   "tva_md": 73.27,
+   "taux_effectif_tva_sur_ttc": 0.1267,
+   "detail": [
+    {
+     "code": "CP03",
+     "libelle": "Articles d’habillement et chaussures",
+     "montant_m": 43555.0,
+     "taux": 0.2,
+     "note": "habillement et chaussures : 20 %"
+    },
+    {
+     "code": "CP05",
+     "libelle": "Meubles, articles de ménage et entretien courant du foyer",
+     "montant_m": 57008.4,
+     "taux": 0.2,
+     "note": "meubles, articles de ménage : 20 %"
+    },
+    {
+     "code": "CP061",
+     "libelle": "Médicaments et produits de santé",
+     "montant_m": 22358.3,
+     "taux": 0.021,
+     "note": "médicaments : 2,1 % remboursables, 10 % non remboursables → 2,1 % retenu (h)"
+    },
+    {
+     "code": "CP062",
+     "libelle": "Services de soins ambulatoires",
+     "montant_m": 27147.5,
+     "taux": 0.0,
+     "note": "soins ambulatoires : exonérés"
+    },
+    {
+     "code": "CP063",
+     "libelle": "Services de soins hospitaliers",
+     "montant_m": 6718.0,
+     "taux": 0.0,
+     "note": "soins hospitaliers : exonérés"
+    },
+    {
+     "code": "CP064",
+     "libelle": "Autres services de santé",
+     "montant_m": 4739.7,
+     "taux": 0.0,
+     "note": "autres services de santé : exonérés (h)"
+    },
+    {
+     "code": "CP071",
+     "libelle": "Achats de véhicules",
+     "montant_m": 40368.0,
+     "taux": 0.2,
+     "note": "achats de véhicules : 20 %"
+    },
+    {
+     "code": "CP0721",
+     "libelle": "Pièces et accessoires pour véhicules personnels (SD)",
+     "montant_m": 35357.7,
+     "taux": 0.2,
+     "note": "pièces et accessoires : 20 %"
+    },
+    {
+     "code": "CP0723",
+     "libelle": "Entretien et réparation de véhicules personnels (S)",
+     "montant_m": 6727.8,
+     "taux": 0.2,
+     "note": "entretien et réparation : 20 %"
+    },
+    {
+     "code": "CP0724",
+     "libelle": "Services divers relatifs aux véhicules personnels (S)",
+     "montant_m": 22421.2,
+     "taux": 0.2,
+     "note": "services divers véhicules (péages, parking, location, auto-écoles) : 20 % (h)"
+    },
+    {
+     "code": "CP073",
+     "libelle": "Services de transport de voyageurs",
+     "montant_m": 37320.3,
+     "taux": 0.1,
+     "note": "transport de voyageurs : 10 %"
+    },
+    {
+     "code": "CP074",
+     "libelle": "Services de transport de marchandises",
+     "montant_m": 3239.0,
+     "taux": 0.2,
+     "note": "transport de marchandises : 20 % (h)"
+    },
+    {
+     "code": "CP08",
+     "libelle": "Information et communication",
+     "montant_m": 55199.2,
+     "taux": 0.2,
+     "note": "information et communication : 20 % (livres/presse à taux réduit négligés)"
+    },
+    {
+     "code": "CP091",
+     "libelle": "Biens durables à fonction récréative",
+     "montant_m": 8572.5,
+     "taux": 0.2,
+     "note": "biens durables récréatifs : 20 %"
+    },
+    {
+     "code": "CP092",
+     "libelle": "Autres biens à fonction récréative",
+     "montant_m": 16785.9,
+     "taux": 0.2,
+     "note": "autres biens récréatifs : 20 %"
+    },
+    {
+     "code": "CP093",
+     "libelle": "Produits de jardinage et animaux de compagnie",
+     "montant_m": 13107.2,
+     "taux": 0.2,
+     "note": "jardinage, animaux : 20 % (h)"
+    },
+    {
+     "code": "CP0941",
+     "libelle": "Location et réparation de matériel photographique et cinématographique et d’appareils optiques (S)",
+     "montant_m": 219.6,
+     "taux": 0.2,
+     "note": "défaut 20 %"
+    },
+    {
+     "code": "CP0942",
+     "libelle": "Location, entretien et réparation de gros biens durables à fonction récréative (S)",
+     "montant_m": 1463.8,
+     "taux": 0.2,
+     "note": "défaut 20 %"
+    },
+    {
+     "code": "CP0943",
+     "libelle": "Location et réparation de jeux, de jouets et d’articles de loisirs (S)",
+     "montant_m": 1103.0,
+     "taux": 0.2,
+     "note": "défaut 20 %"
+    },
+    {
+     "code": "CP0944",
+     "libelle": "Location et réparation d’articles de sport, de matériel de camping et de matériel pour activités de plein air (S)",
+     "montant_m": 853.8,
+     "taux": 0.2,
+     "note": "défaut 20 %"
+    },
+    {
+     "code": "CP0945",
+     "libelle": "Services vétérinaires et autres pour animaux de compagnie (S)",
+     "montant_m": 6375.1,
+     "taux": 0.2,
+     "note": "défaut 20 %"
+    },
+    {
+     "code": "CP0946",
+     "libelle": "Services récréatifs et sportifs (S)",
+     "montant_m": 14432.2,
+     "taux": 0.2,
+     "note": "défaut 20 %"
+    },
+    {
+     "code": "CP0947",
+     "libelle": "Jeux de hasard (S)",
+     "montant_m": 14043.1,
+     "taux": 0.0,
+     "note": "jeux de hasard : exonérés"
+    },
+    {
+     "code": "CP095",
+     "libelle": "Biens culturels",
+     "montant_m": 703.5,
+     "taux": 0.2,
+     "note": "biens culturels : 20 % (h)"
+    },
+    {
+     "code": "CP0961",
+     "libelle": "Services fournis par les cinémas, les théâtres et les salles de concert (S)",
+     "montant_m": 9887.0,
+     "taux": 0.055,
+     "note": "cinéma, spectacle vivant : 5,5 %"
+    },
+    {
+     "code": "CP0962",
+     "libelle": "Services fournis par les musées, les bibliothèques et les sites culturels (S)",
+     "montant_m": 1447.9,
+     "taux": 0.1,
+     "note": "musées, monuments : 10 %"
+    },
+    {
+     "code": "CP0963",
+     "libelle": "Services photographiques (S)",
+     "montant_m": 1571.8,
+     "taux": 0.2,
+     "note": "services photographiques : 20 % (h)"
+    },
+    {
+     "code": "CP0969",
+     "libelle": "Autres services culturels (S)",
+     "montant_m": 449.5,
+     "taux": 0.2,
+     "note": "autres services culturels : 20 % (h)"
+    },
+    {
+     "code": "CP0971",
+     "libelle": "Livres (SD)",
+     "montant_m": 4440.3,
+     "taux": 0.055,
+     "note": "livres : 5,5 %"
+    },
+    {
+     "code": "CP0972",
+     "libelle": "Journaux et périodiques (ND)",
+     "montant_m": 3982.3,
+     "taux": 0.021,
+     "note": "journaux et périodiques : 2,1 %"
+    },
+    {
+     "code": "CP0973",
+     "libelle": "Imprimés divers (ND)",
+     "montant_m": 592.8,
+     "taux": 0.2,
+     "note": "imprimés divers : 20 % (h)"
+    },
+    {
+     "code": "CP0974",
+     "libelle": "Articles de papeterie et matériel de dessin (ND)",
+     "montant_m": 1659.3,
+     "taux": 0.2,
+     "note": "papeterie : 20 %"
+    },
+    {
+     "code": "CP098",
+     "libelle": "Forfaits touristiques",
+     "montant_m": 6175.4,
+     "taux": 0.2,
+     "note": "forfaits touristiques : régime de la marge, taux effectif inconnu → 20 % (h)"
+    },
+    {
+     "code": "CP10",
+     "libelle": "Services de l’enseignement",
+     "montant_m": 11604.0,
+     "taux": 0.0,
+     "note": "enseignement : exonéré"
+    },
+    {
+     "code": "CP131",
+     "libelle": "Soins corporels",
+     "montant_m": 36546.7,
+     "taux": 0.2,
+     "note": "soins corporels : 20 %"
+    },
+    {
+     "code": "CP132",
+     "libelle": "Autres effets personnels",
+     "montant_m": 16095.5,
+     "taux": 0.2,
+     "note": "effets personnels : 20 %"
+    },
+    {
+     "code": "CP133",
+     "libelle": "Protection sociale",
+     "montant_m": 23885.6,
+     "taux": 0.0,
+     "note": "protection sociale (maisons de retraite, crèches…) : exonéré (h)"
+    },
+    {
+     "code": "CP139",
+     "libelle": "Autres services",
+     "montant_m": 20167.5,
+     "taux": 0.2,
+     "note": "autres services : 20 % (h)"
+    }
+   ]
+  },
+  "logement_loyers": {
+   "montant_md": 306.9,
+   "part": 0.196,
+   "tva_md": 0.0,
+   "taux_effectif_tva_sur_ttc": 0.0,
+   "detail": [
+    {
+     "code": "CP041",
+     "libelle": "Loyers d’habitation effectivement payés",
+     "montant_m": 80072.0,
+     "taux": 0.0,
+     "note": "loyers effectivement payés : exonérés"
+    },
+    {
+     "code": "CP042",
+     "libelle": "Loyers d’habitation imputés",
+     "montant_m": 226828.7,
+     "taux": 0.0,
+     "note": "loyers imputés des propriétaires : fictifs, exonérés"
+    }
+   ]
+  },
+  "logement_entretien": {
+   "montant_md": 60.12,
+   "part": 0.0384,
+   "tva_md": 5.99,
+   "taux_effectif_tva_sur_ttc": 0.0996,
+   "detail": [
+    {
+     "code": "CP0431",
+     "libelle": "Équipement de sécurité et fournitures pour travaux d’entretien et de réparation des logements",
+     "montant_m": 2761.1,
+     "taux": 0.2,
+     "note": "fournitures pour travaux : 20 % (h)"
+    },
+    {
+     "code": "CP0432",
+     "libelle": "Services concernant l’entretien, les réparations et la sécurité du logement (S)",
+     "montant_m": 30753.3,
+     "taux": 0.1,
+     "note": "services d’entretien/réparation du logement : 10 % (h, travaux dans logements de plus de 2 ans)"
+    },
+    {
+     "code": "CP0441",
+     "libelle": "Alimentation en eau (ND)",
+     "montant_m": 5593.6,
+     "taux": 0.055,
+     "note": "eau : 5,5 % (h)"
+    },
+    {
+     "code": "CP0442",
+     "libelle": "Collecte des ordures ménagères (S)",
+     "montant_m": 6084.9,
+     "taux": 0.1,
+     "note": "ordures ménagères : 10 % si facturé avec TVA (h)"
+    },
+    {
+     "code": "CP0443",
+     "libelle": "Reprise des eaux usées (S)",
+     "montant_m": 7899.0,
+     "taux": 0.1,
+     "note": "eaux usées : 10 % (h)"
+    },
+    {
+     "code": "CP0444",
+     "libelle": "Services divers liés au logement (S)",
+     "montant_m": 7031.0,
+     "taux": 0.2,
+     "note": "services divers liés au logement : 20 % (h)"
+    }
+   ]
+  },
+  "energie_logement": {
+   "montant_md": 66.0,
+   "part": 0.0421,
+   "tva_md": 11.0,
+   "taux_effectif_tva_sur_ttc": 0.1667,
+   "detail": [
+    {
+     "code": "CP045",
+     "libelle": "Électricité, gaz et autres combustibles",
+     "montant_m": 66004.1,
+     "taux": 0.2,
+     "note": "électricité, gaz, combustibles : 20 % depuis le 1er août 2025 (service-public A17529) ; accises en plus"
+    }
+   ]
+  },
+  "carburants": {
+   "montant_md": 49.48,
+   "part": 0.0316,
+   "tva_md": 8.25,
+   "taux_effectif_tva_sur_ttc": 0.1667,
+   "detail": [
+    {
+     "code": "CP0722",
+     "libelle": "Carburants et lubrifiants pour véhicules personnels (ND)",
+     "montant_m": 49483.9,
+     "taux": 0.2,
+     "note": "carburants : 20 % (accise en plus)"
+    }
+   ]
+  },
+  "resto_hebergement": {
+   "montant_md": 141.02,
+   "part": 0.0901,
+   "tva_md": 12.82,
+   "taux_effectif_tva_sur_ttc": 0.0909,
+   "detail": [
+    {
+     "code": "CP11",
+     "libelle": "Restaurants et services d’hébergement",
+     "montant_m": 141017.6,
+     "taux": 0.1,
+     "note": "restaurants et hébergement : 10 % (boissons alcoolisées 20 % négligées)"
+    }
+   ]
+  },
+  "assurance_finance": {
+   "montant_md": 121.34,
+   "part": 0.0775,
+   "tva_md": 0.0,
+   "taux_effectif_tva_sur_ttc": 0.0,
+   "detail": [
+    {
+     "code": "CP12",
+     "libelle": "Assurance et services financiers",
+     "montant_m": 121341.3,
+     "taux": 0.0,
+     "note": "assurance et services financiers : exonérés (assurance : TSCA à la place)"
+    }
+   ]
+  }
+ },
+ "total_postes_md": 1565.95,
+ "tva_totale_md": 128.8,
+ "taux_effectif_global": 0.0822,
+ "hors_loyers_imputes": {
+  "total_md": 1339.12,
+  "taux_effectif": 0.0962
+ }
+}
