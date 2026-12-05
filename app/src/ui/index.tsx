@@ -46,11 +46,11 @@ export function CountUp({ value, decimals = 0 }: { value: number; decimals?: num
   return <span className="tnum">{frNum(value, decimals)}</span>;
 }
 
-type MetricProps = { label: string; value?: number | null; unit?: string; decimals?: number; hint?: ReactNode; color?: string; delay?: number; display?: ReactNode; flow?: boolean };
+type MetricProps = { label: string; value?: number | null; unit?: string; decimals?: number; hint?: ReactNode; color?: string; delay?: number; display?: ReactNode; flow?: boolean; dont?: boolean };
 /** Ligne de ticket : libellé ……… montant (pointillés de conduite), précision en dessous. */
-export function Metric({ label, value, unit, decimals = 0, hint, display, flow }: MetricProps) {
+export function Metric({ label, value, unit, decimals = 0, hint, display, flow, dont }: MetricProps) {
   return (
-    <div className="ui-metric">
+    <div className={dont ? 'ui-metric ui-metric--dont' : 'ui-metric'}>
       <div className="ui-metric__row">
         <span className="ui-metric__label">{label}</span>
         <span className="ui-metric__dots" aria-hidden="true" />

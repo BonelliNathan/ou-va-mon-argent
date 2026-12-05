@@ -80,12 +80,15 @@ function EnClair({ sujet, aide, marches, prix, sim }: Props) {
     );
   }
   if (sujet === 'aide' && aide && sim) {
-    const tot = aide.agregats.find((x) => x.code === 'ALLR')?.net_2024;
-    const conv = tot != null ? usdVersEurParHabitant(sim, tot, aide.annee_focus) : null;
-    if (tot == null || !conv) return null;
+    const c = aide.canaux_2024;
+    const conv = c ? usdVersEurParHabitant(sim, c.total, aide.annee_focus) : null;
+    const dir = c ? usdVersEurParHabitant(sim, c.bilateral, aide.annee_focus) : null;
+    const org = c ? usdVersEurParHabitant(sim, c.multilateral, aide.annee_focus) : null;
+    const ue = c ? usdVersEurParHabitant(sim, c.ue_institutions, aide.annee_focus) : null;
+    if (!c || !conv || !dir || !org || !ue) return null;
     return (
       <p className="ui-hero__lead">
-        En {aide.annee_focus}, la France a donné ou prêté {frNum(conv.mEur / 1000, 1)} milliards d’euros aux pays en développement, soit <Annote>{frNum(conv.parHab, 0)} € par habitant</Annote>.
+        En {aide.annee_focus}, la France a payé {frNum(conv.mEur / 1000, 1)} milliards d’euros pour l’aide au développement, soit <Annote>{frNum(conv.parHab, 0)} € par habitant</Annote> : {frNum(dir.mEur / 1000, 1)} en direct (aide bilatérale) et {frNum(org.mEur / 1000, 1)} versés à des organisations internationales, dont {frNum(ue.mEur / 1000, 1)} via l’Union européenne. L’argent qui vient d’autres pays n’est pas compté.
       </p>
     );
   }
@@ -120,7 +123,7 @@ function SourcesDe({ sujet, aide, marches, prix, sim }: Props) {
   );
   if (sujet === 'aide') return (
     <Sources fiab="vérifié">
-      <Lien href="https://sdmx.oecd.org/public/rest/data/OECD.DCD.FSD,DSD_DAC2@DF_DAC2A,1.7/FRA..206.USD.V?startPeriod=2020&endPeriod=2024&format=csvfilewithlabels">aide par pays {aide?.annee_focus ?? ''}</Lien> (<Terme t="OCDE">OCDE</Terme>),{' '}
+      <Lien href="https://sdmx.oecd.org/public/rest/data/OECD.DCD.FSD,DSD_DAC2@DF_DAC2A,1.7/FRA..206.USD.V?startPeriod=2020&endPeriod=2024&format=csvfilewithlabels">aide par pays {aide?.annee_focus ?? ''}</Lien> et <Lien href="https://sdmx.oecd.org/public/rest/data/OECD.DCD.FSD,DSD_DAC1@DF_DAC1,1.8/FRA.">flux par canal</Lien> (<Terme t="OCDE">OCDE</Terme>),{' '}
       <Lien href={sim?.change.source_url ?? 'https://data.ecb.europa.eu/data/datasets/EXR/EXR.A.USD.EUR.SP00.A'}>taux de change BCE</Lien>,{' '}
       <Lien href={sim?.population.source_url ?? 'https://www.insee.fr/fr/statistiques/5225246'}>population INSEE au 1er janvier 2026</Lien>
     </Sources>
@@ -179,22 +182,48 @@ function TaPart({ label, montant, hint }: { label: string; montant: number | nul
   );
 }
 
+/** Bloc titré du ticket (mêmes classes que le simulateur : .tk-groupe). */
+function Groupe({ g, titre, children }: { g: string; titre: string; children: ReactNode }) {
+  return (
+    <div className={`tk-groupe tk-groupe--${g}`}>
+      <p className="tk-groupe__titre">{titre}</p>
+      {children}
+    </div>
+  );
+}
+
 function HeroMetrics({ sujet, aide, marches, prix, sim, argent, onGoArgent }: Props) {
   const impot = argent.impot != null && argent.impot > 0 ? argent.impot : null;
   if (sujet === 'argent') return <TicketComplet argent={argent} sim={sim} />;
-  if (sujet === 'aide' && aide) {
-    const tot = aide.agregats.find((x) => x.code === 'ALLR')?.net_2024 ?? null;
-    const afr = aide.packs.afrique.lignes.find((l) => l.code === 'F')?.net_2024 ?? null;
-    const multi = aide.multilaterales?.reduce((a, m) => a + (m.net_2024 || 0), 0) ?? null;
-    const ukr = aide.pays.find((x) => x.code === 'UKR')?.net_2024 ?? null;
-    const conv = tot != null && sim ? usdVersEurParHabitant(sim, tot, aide.annee_focus) : null;
+  if (sujet === 'aide' && aide?.canaux_2024) {
+    const c = aide.canaux_2024;
+    const conv = sim ? usdVersEurParHabitant(sim, c.total, aide.annee_focus) : null;
+    const afr = aide.packs.afrique.lignes.find((l) => l.code === 'F');
+    const ukr = aide.pays.find((x) => x.code === 'UKR');
+    const enFrance = c.en_france_etudiants + c.en_france_refugies_et_autres;
+    const psrMd = aide.ue?.budget_ue_2024.psr_ue_execute_md_eur;
     return (
-      <Metrics title={`Ticket : aide ${aide.annee_focus}`} sub="Aide versée par la France, en millions de dollars" source={`Sources : OCDE (aide par pays ${aide.annee_focus}), BCE, Insee`}>
-        <MetricPrimary label="Total versé, tous receveurs" value={tot} unit="M $" hint={conv ? `soit ${frNum(conv.mEur / 1000, 1)} milliards d’euros, environ ${frNum(conv.parHab, 0)} € par habitant (1 € = ${frNum(conv.taux, 4)} $ en ${aide.annee_focus}, taux BCE)` : undefined} />
-        <Metric label="dont organisations multilatérales" value={multi} unit="M $" hint="Banque mondiale, ONU, UE…" />
-        <Metric label="dont Afrique" value={afr} unit="M $" hint="Total Afrique calculé par l’OCDE" />
-        <Metric label="dont Ukraine" value={ukr} unit="M $" hint="Hors aide militaire" />
-        {sim && <TaPart label="Ta part" montant={impot ? partDe(sim, MISSION_APD, impot) : null} onGo={onGoArgent} hint={`Via la mission « Aide au développement » du budget de l’État.${impot ? ' ' + 'Le total de l’OCDE compte aussi des prêts et la part française du budget de l’UE : il dépasse cette mission.' : ''}`} />}
+      <Metrics title={`Ticket : aide ${aide.annee_focus}`} sub="Ce que la France paie, en millions de dollars" source={`Sources : OCDE (DAC1 et DAC2A ${aide.annee_focus}), BCE, Insee`}>
+        <MetricPrimary label="Aide au développement payée par la France" value={c.total} unit="M $" hint={<>{conv ? `Soit ${frNum(conv.mEur / 1000, 1)} milliards d’euros, environ ${frNum(conv.parHab, 0)} € par habitant (1 € = ${frNum(conv.taux, 4)} $ en ${aide.annee_focus}, taux BCE). ` : ''}= en direct + via les organisations, net des prêts remboursés.</>} />
+        <Groupe g="direct" titre="En direct : aide bilatérale">
+          <Metric label="Aide bilatérale" value={c.bilateral} unit="M $" hint={`Versée par la France à des pays en développement, avec les opérateurs de l’État (AFD…). Dont ${frNum(enFrance, 0)} M $ dépensés en France (bourses, accueil de réfugiés) et ${frNum(c.en_france_administration, 0)} M $ de frais d’administration comptés à part.`} />
+        </Groupe>
+        <Groupe g="indirect" titre="Indirectement : organisations internationales">
+          <Metric label="Contributions aux organisations" value={c.multilateral} unit="M $" hint="Payées sur le budget de l’État, donc par nos impôts. L’OCDE les compte comme aide de la France." />
+          <Metric dont label="Union européenne" value={c.ue_institutions} unit="M $" hint={<>Part de l’aide de l’UE que l’OCDE impute à la France, financée par notre contribution au budget européen{psrMd ? ` (${frNum(psrMd, 1)} Md€ en 2024)` : ''}. <a href={`${import.meta.env.BASE_URL}europe/`}>Page Europe</a>. Calcul de l’OCDE, pas une ligne du budget français.</>} />
+          <Metric dont label="Autres organisations" value={c.multilateral - c.ue_institutions} unit="M $" hint="Banque mondiale, ONU, banques de développement, FMI… (reste du total)" />
+        </Groupe>
+        <Groupe g="pretsdons" titre="Dons et prêts, dans l’aide bilatérale">
+          <Metric dont label="Dons" value={c.bilateral_dons} unit="M $" hint="Comprend les dépenses faites en France (bourses, réfugiés)" />
+          <Metric dont label="Prêts versés" value={c.bilateral_prets_bruts} unit="M $" hint="Un prêt est remboursé : son coût pour les impôts n’est pas ce montant, et ces données ne l’isolent pas" />
+          <Metric dont label="Prêts remboursés" value={c.bilateral_remboursements} unit="M $" hint="Reçus par la France en 2024, déduits du total" />
+          <Metric dont label="Dons récupérés" value={c.bilateral_recouvrements_dons} unit="M $" hint="Recouvrements sur des dons passés, déduits du total" />
+        </Groupe>
+        <Groupe g="repartition" titre="Répartition OCDE par zone : ne s’additionne pas">
+          {afr && <Metric label="Afrique" value={afr.net_2024} unit="M $" hint={`Aide bilatérale. L’OCDE impute en plus ${frNum(afr.multi_2024 ?? 0, 0)} M $ des organisations : ce n’est pas un virement français.`} />}
+          {ukr && <Metric label="Ukraine" value={ukr.net_2024} unit="M $" hint={`Aide bilatérale hors aide militaire. L’OCDE impute en plus ${frNum(ukr.multi_2024 ?? 0, 0)} M $ des organisations, dont l’UE : ce n’est pas un virement français.`} />}
+        </Groupe>
+        {sim && <TaPart label="Ta part" montant={impot ? partDe(sim, MISSION_APD, impot) : null} onGo={onGoArgent} hint={`Via la mission « Aide publique au développement » du budget de l’État.${impot ? ' Elle ne couvre pas la part financée via l’Union européenne, ni les bourses et l’accueil des réfugiés comptés par l’OCDE : le total ci-dessus est plus large.' : ''}`} />}
       </Metrics>
     );
   }

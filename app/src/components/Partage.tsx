@@ -34,7 +34,9 @@ export function extraire(ticket: HTMLElement, lien: string, source: string): Mod
       }
     } else {
       const valeur = texte(el.querySelector('.ui-metric__value'));
-      if (ligneUtile(valeur)) lignes.push({ label: texte(el.querySelector('.ui-metric__label')), valeur, n: lireNombre(valeur) });
+      const g = el.closest('.tk-groupe');
+      const groupe = g ? texte(g.querySelector('.tk-groupe__titre')) : undefined;
+      if (ligneUtile(valeur)) lignes.push({ groupe, label: texte(el.querySelector('.ui-metric__label')), valeur, n: lireNombre(valeur), dont: el.classList.contains('ui-metric--dont') || undefined, repartition: g?.classList.contains('tk-groupe--repartition') || undefined });
     }
   });
   return {
@@ -121,8 +123,8 @@ export async function dessiner(m: ModeleTicket, format: Format, avant: number[])
     // Lignes à 0 € retirées d'office (sauf choisies). Carré : liste courte sans titres de groupe (lisible en
     // miniature), part employeur seulement si choisie ; story : le ticket entier, par groupes.
     const nonNul = (i: number) => avant.includes(i) || m.lignes[i].n !== 0;
-    let garde = m.lignes.map((_, i) => i).filter(nonNul).filter((i) => story || avant.includes(i) || !m.lignes[i].employeur);
-    const total0 = garde.length + m.lignes.filter((l, i) => !nonNul(i) || (!story && l.employeur && !avant.includes(i))).filter((l) => l.n !== 0).length;
+    let garde = m.lignes.map((_, i) => i).filter(nonNul).filter((i) => story || avant.includes(i) || !(m.lignes[i].employeur || m.lignes[i].repartition || (m.lignes[i].dont && m.lignes[i].groupe)));
+    const total0 = garde.length + m.lignes.filter((l, i) => !garde.includes(i) && l.n !== 0).length;
     const items = (ids: number[]): Item[] => {
       const out: Item[] = [];
       let g: string | undefined;
@@ -130,8 +132,9 @@ export async function dessiner(m: ModeleTicket, format: Format, avant: number[])
         const l = m.lignes[i];
         if (story && l.groupe && l.groupe !== g) out.push({ type: 'groupe', texte: l.groupe, employeur: !!l.employeur });
         g = l.groupe;
-        const orpheline = l.dont && !ids.includes(i - 1); // sous-ligne dont la ligne mère n'est pas gardée
-        const label = !story && l.employeur ? `${l.label} (employeur)` : orpheline ? `${m.lignes[i - 1].label}, ${l.label}` : l.label;
+        let mere = i - 1; while (mere >= 0 && m.lignes[mere].dont) mere--;
+        const orpheline = !!l.dont && !ids.includes(mere); // sous-ligne dont la ligne mère n'est pas gardée
+        const label = !story && l.employeur ? `${l.label} (employeur)` : orpheline && mere >= 0 ? `${m.lignes[mere].label}, ${l.label}` : l.label;
         out.push({ type: 'ligne', l: { ...l, label, dont: l.dont && !orpheline }, i });
       }
       return out;
@@ -203,7 +206,7 @@ export async function dessiner(m: ModeleTicket, format: Format, avant: number[])
       y += t.hint;
       ctx.fillStyle = C.muet;
       const h = m.total.hint.split(/\. | \(|, environ/)[0].replace(/\.$/, '');
-      ctx.fillText(ajuster(ctx, h, larg, t.hint, F_TEXTE, 400, 0.8), ix0, y);
+      ctx.fillText(ajuster(ctx, h, larg, t.hint, F_TEXTE, 400, 0.65), ix0, y);
       y += 14;
     }
     y += 22;
@@ -215,8 +218,8 @@ export async function dessiner(m: ModeleTicket, format: Format, avant: number[])
   for (const it of its) {
     if (it.type === 'groupe') {
       if (it.employeur) { ctx.fillStyle = C.filet; ctx.fillRect(ix0, y + 4, larg, 2); ctx.fillRect(ix0, y + 10, larg, 2); }
-      ctx.fillStyle = C.muet; ctx.font = `700 ${t.groupe}px ${F_MONO}`;
-      ctx.fillText(couper(ctx, it.texte, larg), ix0, y + hG - 14);
+      ctx.fillStyle = C.muet;
+      ctx.fillText(ajuster(ctx, it.texte, larg, t.groupe, F_MONO, 700, 0.6), ix0, y + hG - 14);
       y += hG;
       continue;
     }

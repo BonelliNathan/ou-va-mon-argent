@@ -1,8 +1,8 @@
 // Partage d'un ticket : modèle de données (lu sur le ticket affiché), choix des chiffres mis en avant, lien,
 // et PDF d'une page fabriqué à la main (image JPEG intégrée, sans bibliothèque). Module pur, testé par partage.test.ts.
 
-/** employeur : part payée par l'employeur ; dont : sous-ligne (« dont pour l'Union européenne »). */
-export type LigneTicket = { groupe?: string; label: string; valeur: string; n: number | null; employeur?: boolean; dont?: boolean };
+/** employeur : part payée par l'employeur ; dont : sous-ligne ; repartition : montant imputé par zone, qui ne s'additionne à rien. */
+export type LigneTicket = { groupe?: string; label: string; valeur: string; n: number | null; employeur?: boolean; dont?: boolean; repartition?: boolean };
 export type ModeleTicket = {
   titre: string;
   sous: string;
@@ -36,7 +36,7 @@ export function unite(valeur: string): string {
  * Hors part employeur, sous-lignes, rapports (« 34,2 / 40,3 »), montants nuls ou négatifs.
  */
 export function choisirAvant(lignes: LigneTicket[], k = 2, uniteTotal?: string): number[] {
-  const c = lignes.map((l, i) => ({ i, l })).filter(({ l }) => !l.employeur && !l.dont && l.n != null && l.n > 0 && !l.valeur.includes('/'));
+  const c = lignes.map((l, i) => ({ i, l })).filter(({ l }) => !l.employeur && !l.dont && !l.repartition && l.n != null && l.n > 0 && !l.valeur.includes('/'));
   const parts = c.filter(({ l }) => /^ta part/i.test(l.label));
   const reste = c.filter((x) => !parts.includes(x));
   const unites = reste.map(({ l }) => unite(l.valeur));

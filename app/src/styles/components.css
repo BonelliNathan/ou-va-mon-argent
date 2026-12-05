@@ -51,7 +51,7 @@ a.ui-tab { text-decoration: none; }
 @media (min-width: 641px) { .ui-hero__lead--sim { min-height: calc(3em * var(--lh-body)); } }
 .ui-hero__src { margin-top: var(--sp-4); font-size: var(--fs-xs); color: var(--c-muted); max-width: 70ch; line-height: var(--lh-snug); }
 .ui-hero__src a { color: var(--c-ink-2); }
-.ui-hero__copied { margin-left: var(--sp-2); color: var(--c-ok, var(--c-ink-2)); font-weight: var(--fw-semibold); }
+.ui-hero__copied { display: inline-block; min-width: 6.5em; white-space: nowrap; margin-left: var(--sp-2); color: var(--c-ok, var(--c-ink-2)); font-weight: var(--fw-semibold); }
 .ui-linkbtn { padding: 0; border: 0; background: none; font: inherit; color: var(--c-brand); text-decoration: underline; text-underline-offset: 2px; cursor: pointer; min-height: 24px; }
 .ui-linkbtn:hover { color: var(--c-ink); }
 .ui-linkbtn--ticket { font-family: var(--font-mono); font-size: 1.125rem; font-weight: 700; }
@@ -731,3 +731,12 @@ main { padding-bottom: var(--sp-16); }
   .pt__apercu--story { width: min(100%, calc(56dvh * 9 / 16)); height: auto; }
 }
 @media print { .ui-partage { display: none; } }
+
+/* ---------- Ticket « aide » : blocs titrés (en direct, indirect, dons et prêts, répartition) ---------- */
+.tk-groupe .ui-metric { padding: 6px 0; border-bottom: 0; }
+.tk-groupe .ui-metric--dont { padding-left: var(--sp-3); }
+.tk-groupe .ui-metric--dont .ui-metric__label { font-size: 0.875rem; color: var(--c-ink-2); }
+.tk-groupe .ui-metric--dont .ui-metric__value { font-size: 1.0625rem; }
+.tk-groupe .ui-metric__hint a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.tk-groupe--repartition .ui-metric__value { color: var(--c-ink-2); }
+.tk-groupe .ui-metric__label { white-space: normal; overflow: visible; text-overflow: clip; }

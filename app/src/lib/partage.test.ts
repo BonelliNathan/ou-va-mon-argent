@@ -30,6 +30,18 @@ test('mise en avant : « Ta part » d’abord, pas de comparaison entre unités'
   assert.deepEqual(choisirAvant(aide, 2, 'M $'), [0, 2]);
 });
 
+test('mise en avant, ticket aide : les 2 canaux additifs, jamais la répartition par zone ni les « dont »', () => {
+  const l: LigneTicket[] = [
+    { groupe: 'En direct', label: 'Aide bilatérale', valeur: '8 387 M $', n: 8387 },
+    { groupe: 'Indirectement', label: 'Contributions aux organisations', valeur: '6 687 M $', n: 6687 },
+    { groupe: 'Indirectement', label: 'Union européenne', valeur: '3 822 M $', n: 3822, dont: true },
+    { groupe: 'Dons et prêts', label: 'Dons', valeur: '6 617 M $', n: 6617, dont: true },
+    { groupe: 'Où va l’aide', label: 'Afrique', valeur: '3 339 M $', n: 3339, repartition: true },
+    { groupe: 'Où va l’aide', label: 'Asie', valeur: '9 999 M $', n: 9999, repartition: true },
+  ];
+  assert.deepEqual(choisirAvant(l, 2, 'M $'), [0, 1]);
+});
+
 test('lignes gardées sur l’image', () => {
   assert.ok(ligneUtile('≈ 207 €') && ligneUtile('aucun') && ligneUtile('0 €'));
   assert.ok(!ligneUtile('···') && !ligneUtile('Calcule-la'));
