@@ -142,9 +142,18 @@ for (const w of LARGEURS) {
     for (let q = 0; q < n; q++) {
       const choix = p.locator('.sim__corps .sim-choix__btn').first();
       if (await choix.count()) await mesurer(p, choix, page + ' (parcours)', w);
-      await mesurer(p, p.locator('[data-sim-suivant]'), page + ' (parcours)', w);
+      // Dernier « Suivant » : le questionnaire cède la place au ticket (changement de vue voulu, pas un à-coup).
+      if (q < n - 1) await mesurer(p, p.locator('[data-sim-suivant]'), page + ' (parcours)', w);
+      else { await p.click('[data-sim-suivant]'); await p.waitForSelector('[data-sim-modifier]'); await p.waitForTimeout(1800); }
     }
-    for (const sel of ['.sim__aides summary', '[data-sim-modifier]']) { const el = p.locator(sel); if (await el.count()) await mesurer(p, el, page + ' (fin)', w); }
+    // Fin de parcours : le ticket est seul à l'écran, focus dessus, puis les contrôles du ticket sont testés.
+    if (await p.locator('[data-sim]').count()) throw new Error(page + ' : le questionnaire est encore affiché à la fin');
+    if (!(await p.evaluate(() => document.activeElement?.id === 'ton-ticket'))) throw new Error(page + ' : le focus n’est pas sur le ticket');
+    for (const sel of ['.sim__aides summary']) { const el = p.locator(sel); if (await el.count()) await mesurer(p, el, page + ' (fin)', w); }
+    await panneauPartage(p, page + ' (fin)', w);
+    await p.click('[data-sim-modifier]');
+    await p.waitForSelector('[data-sim] [data-sim-suivant]');
+    if (await p.locator('.ui-hero__metrics').count()) throw new Error(page + ' : le ticket reste affiché pendant les questions');
     await p.close();
   }
   await ctx.close();

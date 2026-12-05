@@ -1,11 +1,12 @@
-import { useState, type FormEvent, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import type { AideApp, Marches, Mode, PrixUnitaires, Sujet } from '../lib/types';
 import { frNum } from '../lib/format';
 import { MISSION_APD, MISSION_ECOLE, partDe, usdVersEurParHabitant, type Simulateur } from '../lib/budget';
 import type { MonArgent } from '../hooks/useMonArgent';
 import { Annote, Metric, MetricPrimary, Metrics, Terme } from '../ui';
 import { Montant } from './MonArgent';
-import { Questionnaire, TicketComplet } from './Simulateur';
+import { Fin, Questionnaire, TicketComplet } from './Simulateur';
+import { estVue, questions, type QuestionId } from '../lib/questionnaire';
 import { lireMontant } from '../hooks/useMonArgent';
 
 type Props = {
@@ -50,22 +51,47 @@ export function Hero(p: Props) {
   const [premier] = useState(sujet);
   const fondu = sujet !== premier ? ' ui-swap' : '';
   const simple = mode === 'simple';
+  // « Mon argent » : le questionnaire occupe l'écran ; à la fin il disparaît et le ticket s'imprime à sa place.
+  const { reponses } = p.argent;
+  const toutVu = questions(mode).every((q) => estVue(q, reponses));
+  const [fin, setFin] = useState(toutVu);
+  const [depart, setDepart] = useState<QuestionId | undefined>();
+  const focusTicket = useRef(false);
+  useEffect(() => { if (fin && !toutVu) setFin(false); }, [mode]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => {
+    if (fin && focusTicket.current) { focusTicket.current = false; document.getElementById('ton-ticket')?.focus(); }
+  }, [fin]);
+  const terminer = () => {
+    // Rejoue l'impression : main.tsx la marque « faite » une fois par chargement, on la ré-arme à chaque arrivée sur le ticket.
+    const de = document.documentElement;
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      de.removeAttribute('data-ticket-imprime');
+      de.style.removeProperty('--deja');
+      window.setTimeout(() => de.setAttribute('data-ticket-imprime', ''), 2500);
+    }
+    focusTicket.current = true;
+    setDepart(undefined);
+    setFin(true);
+  };
+  const modifier = () => { setDepart(questions(mode)[0]); setFin(false); };
+  const ticket = sujet === 'argent' ? fin : simple;
   return (
-      <div key={sujet} className={`ui-hero__grid${simple || sujet === 'argent' ? '' : ' ui-hero__grid--solo'}${fondu}`}>
+      <div key={sujet} className={`ui-hero__grid${ticket ? '' : ' ui-hero__grid--solo'}${fondu}`}>
         <div className="ui-hero__text">
           <p className="ui-hero__meta">{c.meta}</p>
           <h1>{nbsp(c.title)}</h1>
           <EnClair {...p} />
           {(sujet === 'aide' || sujet === 'prix') && simple && <MaPart {...p} />}
           {sujet !== 'argent' && <SourcesDe {...p} />}
-          {sujet === 'argent' && <Questionnaire argent={p.argent} sim={p.sim} />}
+          {sujet === 'argent' && !fin && <Questionnaire argent={p.argent} depart={depart} onFin={terminer} />}
           {sujet === 'argent' && <SourcesDe {...p} />}
         </div>
-        {(simple || sujet === 'argent') && (
-          <div className="ui-hero__metrics" {...(sujet === 'argent' ? { id: 'ton-ticket', tabIndex: -1, role: 'region', 'aria-label': 'Ton ticket : tout ce que tu paies' } : {})}>
+        {ticket && (
+          <div className={sujet === 'argent' ? 'ui-hero__metrics ui-hero__metrics--ticket' : 'ui-hero__metrics'} {...(sujet === 'argent' ? { id: 'ton-ticket', tabIndex: -1, role: 'region', 'aria-label': 'Ton ticket : tout ce que tu paies' } : {})}>
             <HeroMetrics {...p} />
           </div>
         )}
+        {sujet === 'argent' && fin && <div className="ui-hero__fin"><Fin argent={p.argent} onModifier={modifier} /></div>}
       </div>
   );
 }

@@ -7,7 +7,7 @@ import { estVue, questions, statutDe, versParams, type QuestionId, type Reponses
 import { lireMontant, type MonArgent } from '../hooks/useMonArgent';
 import { totalNet, type Simulateur } from '../lib/budget';
 import europe from '../data/europe.json';
-import { Annote, Bulle, MetricPrimary, Metrics, Tabs } from '../ui';
+import { Bulle, MetricPrimary, Metrics, Tabs } from '../ui';
 
 const eur = (n: number) => `${frNum(Math.round(n))} €`;
 const BASE = import.meta.env.BASE_URL;
@@ -60,16 +60,16 @@ function Champ({ label, value, onChange, unite, aide, placeholder, attr, autoFoc
 }
 
 /* ---------- Questionnaire ---------- */
-export function Questionnaire({ argent, sim }: { argent: MonArgent; sim: Simulateur | null }) {
+export function Questionnaire({ argent, depart, onFin }: { argent: MonArgent; depart?: QuestionId; onFin: () => void }) {
   const { reponses: r, set, mode } = argent;
   const liste = questions(mode);
   const premiere = () => liste.find((q) => !estVue(q, r)) ?? 'fin';
-  const [cur, setCur] = useState<QuestionId | 'fin'>(premiere);
+  const [cur, setCur] = useState<QuestionId | 'fin'>(depart ?? premiere);
   const titreRef = useRef<HTMLDivElement>(null);
-  const aBouge = useRef(false);
+  const aBouge = useRef(depart !== undefined); // retour depuis le ticket : le focus revient sur la question
   // Changement de mode : on garde les réponses, on reprend à la première question pas encore vue.
   useEffect(() => { if (cur === 'fin' ? premiere() !== 'fin' : !liste.includes(cur)) setCur(premiere()); }, [mode]); // eslint-disable-line react-hooks/exhaustive-deps
-  useEffect(() => { if (aBouge.current) titreRef.current?.focus({ preventScroll: true }); }, [cur]);
+  useEffect(() => { if (cur === 'fin') onFin(); else if (aBouge.current) titreRef.current?.focus({ preventScroll: true }); }, [cur]); // eslint-disable-line react-hooks/exhaustive-deps
   const idx = cur === 'fin' ? liste.length : liste.indexOf(cur);
   const aller = (q: QuestionId | 'fin') => { aBouge.current = true; setCur(q); };
   /** Ce qui n'a pas été répondu sur l'écran courant devient « Je ne sais pas ». */
@@ -113,13 +113,11 @@ export function Questionnaire({ argent, sim }: { argent: MonArgent; sim: Simulat
         <p className="sim__prive">Rien n’est envoyé ni enregistré&nbsp;: tout est calculé dans ton navigateur.</p>
       </div>
       <div className="sim__progres">
-        <span className="sim__etape tnum" aria-live="polite">{cur === 'fin' ? 'Terminé' : `Question ${idx + 1} sur ${liste.length}`}</span>
+        <span className="sim__etape tnum" aria-live="polite">{`Question ${Math.min(idx + 1, liste.length)} sur ${liste.length}`}</span>
         <span className="sim__barre" aria-hidden="true"><i style={{ transform: `scaleX(${idx / liste.length})` }} /></span>
-        <span className="sim__provisoire tnum">{`${cur === 'fin' ? 'Total' : 'Pour l’instant'} : ${eur(total)} par an`}</span>
+        <span className="sim__provisoire tnum">{`Pour l’instant : ${eur(total)} par an`}</span>
       </div>
-      {cur === 'fin' ? (
-        <Fin argent={argent} sim={sim} onModifier={() => aller(liste[0])} />
-      ) : (
+      {cur !== 'fin' && (
         <form className="sim__q" onSubmit={onSubmit} key={`${mode}-${cur}`} aria-labelledby="sim-q-titre" noValidate>
           <h2 id="sim-q-titre" className="sim__titre">{TITRES[cur]}</h2>
           <div className="sim__corps"><Question q={cur} argent={argent} /></div>
@@ -278,19 +276,14 @@ function Question({ q, argent }: { q: QuestionId; argent: MonArgent }) {
 }
 
 /* ---------- Fin du questionnaire ---------- */
-function Fin({ argent, sim, onModifier }: { argent: MonArgent; sim: Simulateur | null; onModifier: () => void }) {
+/** Sous le ticket final : aides reçues, modifier, partager le lien. Le ticket, lui, porte le total et le bouton Partager. */
+export function Fin({ argent, onModifier }: { argent: MonArgent; onModifier: () => void }) {
   const { res, reponses: r, set, mode } = argent;
   const [copie, setCopie] = useState(false);
   const aides = (r.aides ?? 0) * 12;
-  void sim;
   const lien = () => `${window.location.origin}${BASE}${mode === 'simple' ? 'mon-argent/' : 'mon-argent/detaille/'}?${versParams(r)}`;
   return (
-    <div className="sim__q sim__fin">
-      <h2 className="sim__titre">Ton ticket est prêt</h2>
-      <p className="sim__resume">
-        Tu paies environ <Annote>{eur(res.totalToi)} par an</Annote> à la puissance publique, soit {eur(res.totalToi / 12)} par mois.
-        {res.totalEmployeur > 0 && <> Ton employeur verse en plus {eur(res.totalEmployeur)} de cotisations pour toi.</>}
-      </p>
+    <div className="sim__fin">
       <details className="sim__aides">
         <summary>Tu touches des aides (prime d’activité, APL, allocations familiales)&nbsp;?</summary>
         <Champ label="Aides reçues, par mois" unite="€ / mois" value={r.aides} onChange={(v) => set({ aides: v })} placeholder="0" aide="Elles ne changent pas ce que tu paies : on affiche le solde à part." />
