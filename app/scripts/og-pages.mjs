@@ -42,7 +42,7 @@ try {
       x.fillStyle = css.getPropertyValue('--c-paper').trim(); x.fillRect(0, 0, 1200, 630);
       x.drawImage(img, 1200 - 630, 0, 630, 630);
       // Titre de la page (h1), en colonne de 500 px, retour à la ligne au mot.
-      const titre = document.querySelector('main h1').textContent.replace(/\s+/g, ' ').trim();
+      const titre = document.querySelector('main h1').textContent.replace(/\s+/g, ' ').trim().replace(/ ([?!:;])/g, '\u00a0$1');
       x.fillStyle = css.getPropertyValue('--c-ink').trim();
       let px = 60, lignes;
       const couper = () => {

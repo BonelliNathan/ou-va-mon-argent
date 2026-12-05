@@ -28,11 +28,11 @@ Aucune source officielle ne donne la TVA payée par un foyer. Le simulateur esti
 
 ## Combien la France donne-t-elle à l’étranger ?
 
-En 2024, la France a versé environ **15,1 milliards de dollars** d’aide publique au développement (versements nets, OCDE), soit environ **202 € par habitant**. Environ 8,4 milliards passent directement par des pays en développement et 6,7 milliards par des organisations multilatérales. Voir [l’aide à l’étranger](/aide/) et [le détail par pays](/aide/detaille/).
+En 2024, la France a payé environ **15,1 milliards de dollars** d’aide publique au développement (versements nets, OCDE), soit environ **202 € par habitant**. Environ 8,4 milliards sont versés en direct à des pays en développement (aide bilatérale) et 6,7 milliards à des organisations internationales, dont 3,8 via l’Union européenne : ces contributions sont payées par nos impôts, indirectement. L’argent qui vient d’autres pays n’est pas compté. Voir [l’aide à l’étranger](/aide/) et [le détail par pays](/aide/detaille/).
 
 ## L’aide au développement quitte-t-elle vraiment la France ?
 
-Pas entièrement. Selon les règles de l’OCDE, l’aide publique au développement compte aussi des dépenses faites en France, comme les bourses d’étudiants étrangers ou l’accueil des réfugiés la première année. Elle compte aussi des prêts, remboursés ensuite.
+Pas entièrement. Selon les règles de l’OCDE, l’aide publique au développement compte aussi des dépenses faites en France, comme les bourses d’étudiants étrangers ou l’accueil des réfugiés la première année. Elle compte aussi des prêts, remboursés ensuite (2,9 milliards de dollars remboursés en 2024, déduits du total). Les données de l’OCDE séparent les dons des prêts versés, mais pas le coût réel d’un prêt pour les impôts.
 
 ## L’aide militaire à l’Ukraine fait-elle partie de l’aide au développement ?
 

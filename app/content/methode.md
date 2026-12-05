@@ -6,12 +6,17 @@ Le code et les scripts sont publics : [dépôt GitHub](https://github.com/Bonell
 
 ## Aide à l’étranger (aide publique au développement)
 
-- **Source** : OCDE, base du Comité d’aide au développement, interrogée sans clé par l’API SDMX : tables DAC2A (versements par pays receveur), DAC3A (engagements) et DAC1 (canaux).
-- **Mesure principale** : les **versements nets** d’aide publique au développement (APD) de la France en 2024 : versements bruts moins remboursements de prêts. Un net peut donc être négatif.
-- **Unité** : millions de dollars US courants, car l’OCDE ne publie pas la table par pays en euros.
-- **Par habitant** : montant 2024 converti en euros au taux annuel moyen de la Banque centrale européenne, puis divisé par la population INSEE au 1er janvier 2026. Résultat : environ 202 € par habitant.
-- **Ce que l’APD contient** : des dons, des prêts, la part française de l’aide européenne et des organisations multilatérales, mais aussi des coûts dépensés en France (bourses d’étudiants, accueil des réfugiés).
-- **Ce qu’elle ne contient pas** : l’aide militaire à l’Ukraine, présentée à part (hors APD) dans le mode détaillé, avec ses propres sources et limites.
+Le ticket suit une question : **qu’est-ce que les Français paient, directement ou indirectement ?** Un montant qui vient d’autres pays n’est pas compté. Il a quatre blocs, qui ne se mélangent pas.
+
+- **Source** : OCDE, base du Comité d’aide au développement, interrogée sans clé par l’API SDMX : DAC1 (flux par canal : bilatéral, organisations, Union européenne, dépenses en France), DAC2A (versements par pays receveur : dons, prêts, remboursements) et DAC3A (engagements).
+- **Mesure principale** : les **versements nets** d’aide publique au développement (APD) de la France en 2024 : versements bruts moins remboursements de prêts. Un net peut donc être négatif. Total : 15 074 M$.
+- **Unité** : millions de dollars US courants, car l’OCDE ne publie pas ces tables en euros.
+- **Par habitant** : montant 2024 converti en euros au taux annuel moyen de la Banque centrale européenne, puis divisé par la population INSEE au 1er janvier 2026.
+- **1. En direct : l’aide bilatérale** (8 387 M$). Versée par la France à des pays en développement, avec les opérateurs de l’État. Elle est financée par le budget de l’État, mais pas seulement par la mission « Aide publique au développement » : les bourses d’étudiants étrangers et l’accueil des réfugiés, que l’OCDE compte (2 342 M$ en 2024), sont portés par d’autres lignes du budget. Les frais d’administration (846 M$) sont comptés à part par l’OCDE.
+- **2. Indirectement : les organisations internationales** (6 687 M$). Contributions de la France à des organisations (Union européenne, Banque mondiale, ONU, banques de développement). Elles sont payées sur le budget de l’État, donc par nos impôts. L’OCDE impute à la France 3 822 M$ de l’aide de l’**Union européenne** (budget et Fonds européen de développement) : c’est la part de notre contribution au budget européen qui finance l’aide extérieure (voir la page [Europe](/europe/)). C’est un calcul de l’OCDE d’après la part de la France dans le budget de l’UE, **pas une ligne du budget français** : le site ne sait pas la rattacher à un euro précis du prélèvement sur recettes.
+- **3. Dons et prêts, dans l’aide bilatérale.** Dons 6 617 M$ + prêts versés 4 714 M$ − prêts remboursés 2 926 M$ − dons récupérés 17 M$ = 8 387 M$. Les dons comptent des dépenses faites en France (bourses, réfugiés). **Ce qu’on ne peut pas isoler** : le coût réel d’un prêt pour les impôts. Un prêt est remboursé ; l’État ne paie que l’écart de taux et les pertes éventuelles, et ces données ne les donnent pas. Les prêts de l’AFD (concours signés, y compris des prêts hors APD et des fonds délégués par l’UE) sont d’une autre nature : ce sont des engagements, présentés dans le mode détaillé.
+- **4. Où va l’aide, selon l’OCDE** (Afrique, Ukraine…). C’est une **répartition**, pas un virement : l’OCDE attribue à chaque zone les versements bilatéraux, puis impute à part une part des contributions aux organisations. Ces montants ne s’additionnent ni entre eux, ni avec les blocs 1 et 2, et le ticket les sépare par un titre.
+- **Ce que l’APD ne contient pas** : l’aide militaire à l’Ukraine, présentée à part (hors APD) dans le mode détaillé, avec ses propres sources et limites.
 
 ## Marchés publics (offre unique)
 
@@ -100,7 +105,7 @@ Comptabilité nationale : le total de l'État (479 milliards) ne se compare pas 
   « si ton impôt était réparti comme l'ensemble du budget ».
 - **Périmètre** : le budget de l'État ne couvre ni la Sécurité sociale ni les collectivités locales.
 - **« Ta part » sur les autres onglets** : *Aide* = mission « Aide publique au développement » (plus étroite que l'aide
-  comptée par l'OCDE) ; *Marchés* = non calculée (les montants sont des plafonds) ; *Prix* = mission « Enseignement
+  comptée par l'OCDE : elle ne couvre ni la part financée via l'Union européenne, ni les bourses et l'accueil des réfugiés) ; *Marchés* = non calculée (les montants sont des plafonds) ; *Prix* = mission « Enseignement
   scolaire » (les chaises relevées sont achetées par des communes).
 
 ## Par habitant (onglet Aide)

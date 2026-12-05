@@ -22,7 +22,7 @@ export const ROUTES: RouteDef[] = [
     description: 'Combien dépensent l’État, la Sécurité sociale et les collectivités, où va ton impôt, l’aide à l’étranger, les marchés publics : des chiffres officiels, sourcés et expliqués simplement.' },
   { path: '/aide/', page: 'aide', mode: 'simple', og: 'og/aide.png', data: ['aide-app.json', 'simulateur.json'],
     title: `Aide publique au développement de la France : où va l’argent ? · ${SITE}`,
-    description: 'Combien la France verse d’aide publique au développement, à quels pays et par quels canaux, d’après l’OCDE (2024). Chiffres sourcés, en clair.' },
+    description: 'Ce que la France paie pour l’aide au développement, en direct ou via les organisations internationales et l’Union européenne, d’après l’OCDE (2024). Dons et prêts séparés, chiffres sourcés.' },
   { path: '/aide/detaille/', page: 'aide', mode: 'detaille', og: 'og/aide.png', data: ['aide-app.json', 'simulateur.json'],
     title: `Aide au développement de la France par pays, Ukraine, Maghreb, UE : les tableaux · ${SITE}`,
     description: 'Tableaux détaillés de l’aide publique au développement de la France en 2024 : par pays, régions OCDE, Maghreb, Ukraine, Israël et Palestine, Union européenne, organisations multilatérales.' },
