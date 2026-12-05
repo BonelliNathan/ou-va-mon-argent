@@ -195,6 +195,8 @@
  "tsca": {
   "auto": 0.255,
   "habitation": 0.195,
+  "sante": 0.1327,
+  "sante_source_url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000042698839",
   "note": "Taux moyen simple entre les deux garanties (RC / autres ; incendie / autres) : la répartition réelle de la prime n’est pas connue.",
   "source_url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000048835732"
  },

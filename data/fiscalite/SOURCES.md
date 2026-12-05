@@ -40,6 +40,8 @@ ce fichier les rassemble. Généré depuis `baremes-2026.json` le 5 décembre 20
 | `assurance_vie_2026.sources` | https://www.boss.gouv.fr/portail/accueil/regles-dassujettissement/contribution-sociale-generalisee.html | art. 12 LFSS 2026, IV de l'art. L. 136-8 CSS : produits d'assurance-vie exclus de la hausse de CSG |
 | `revenus_fonciers` | https://www.service-public.gouv.fr/particuliers/vosdroits/F1991 |  |
 | `tsca_assurance` | https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000048835732 |  |
+| `tsca_assurance.complementaire_sante_tsa.sources` | https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000042698839 | art. L. 862-4 CSS, II : TSA 13,27 % (contrats responsables et solidaires), +7 points sinon ; exonération de TSCA : CGI art. 995, 18° |
+| `tsca_assurance.complementaire_sante_tsa.sources` | https://drees.solidarites-sante.gouv.fr/sites/default/files/2024-07/CS24%20-%20Annexe%201%20bis%20-%20La%20taxation%20des%20compl%C3%A9mentaires%20sant%C3%A9.pdf | 96,0 % des cotisations en contrats responsables et solidaires (2022) |
 | `part_proprietaires` | https://www.insee.fr/fr/statistiques/9055697 | 1er janvier 2026 |
 | `taux_epargne_par_quintile_2022` | https://www.insee.fr/fr/statistiques/8272803 |  |
 | `accises_energie_logement_2026` | https://www.legifrance.gouv.fr/loda/id/JORFTEXT000046820130/ |  |

@@ -31,7 +31,7 @@ export type Entree = {
   carburant?: number;
   tabacPaquetsSemaine?: number;
   capital?: { dividendes?: number; peaGains?: number; assuranceVieGains?: number; assuranceVieAnciennete?: 'plus8' | 'moins8'; assuranceVieGrosEncours?: boolean; loyersNus?: number };
-  assurances?: { auto?: number; habitation?: number };
+  assurances?: { auto?: number; habitation?: number; sante?: number };
   /** Impôt sur le revenu lu sur l'avis : remplace l'estimation. */
   impotConnu?: number;
   /** Plafonne la consommation estimée au revenu disponible (pas d'épargne négative). Vrai par défaut. */
@@ -256,9 +256,10 @@ export function calculer(x: Entree): Resultat {
   add({ id: 'acc_tabac', groupe: 'conso', label: 'Taxe sur le tabac', montant: c.acciseTabac, depend: ['tabac'],
     detail: 'Accise : environ 8,30 € sur un paquet à 12,43 € (prix moyen), en plus de la TVA.', source: 'Douane, circulaire tabacs 2026', sourceUrl: F.tabac.source_url });
   const as = x.assurances ?? {};
-  const tsca = (as.auto ?? 0) * F.tsca.auto / (1 + F.tsca.auto) + (as.habitation ?? 0) * F.tsca.habitation / (1 + F.tsca.habitation);
+  const tsca = (as.auto ?? 0) * F.tsca.auto / (1 + F.tsca.auto) + (as.habitation ?? 0) * F.tsca.habitation / (1 + F.tsca.habitation)
+    + (as.sante ?? 0) * F.tsca.sante / (1 + F.tsca.sante);
   add({ id: 'tsca', groupe: 'conso', label: 'Taxe sur les assurances', montant: tsca, depend: ['assurances'],
-    detail: 'Taxe spéciale sur les conventions d’assurance (pas de TVA sur les assurances). Taux moyen entre garanties.', source: 'CGI art. 1001', sourceUrl: F.tsca.source_url });
+    detail: 'Taxe spéciale sur les conventions d’assurance (pas de TVA sur les assurances) : auto et habitation, taux moyen entre garanties. Complémentaire santé : taxe de solidarité additionnelle de 13,27 %. Contrat non renseigné : 0 €.', source: 'CGI art. 1001 ; CSS art. L. 862-4', sourceUrl: F.tsca.source_url });
 
   const tf = x.taxeFonciere ?? (x.logement === 'proprietaire' ? F.taxe_fonciere_moyenne : 0);
   add({ id: 'tf', groupe: 'patrimoine', label: 'Taxe foncière', montant: tf, depend: ['logement', 'taxeFonciere'],

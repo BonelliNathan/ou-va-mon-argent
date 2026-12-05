@@ -38,6 +38,7 @@ export type Reponses = {
   assurances?: 'vu' | 'nsp';
   assAuto?: number;
   assHab?: number;
+  assSante?: number;
   impot?: number;
   aides?: number;
 };
@@ -161,7 +162,7 @@ export function resoudre(r: Reponses, mode: ModeSim): Resolution {
   marquer('tabac', 'tabac', tabac == null);
   if (r.placements === 'vu') e.capital = { dividendes: r.dividendes, peaGains: r.pea, assuranceVieGains: r.assuranceVie, assuranceVieAnciennete: r.avAnciennete, assuranceVieGrosEncours: r.avGros, loyersNus: r.loyers };
   marquer('placements', 'placements', false);
-  if (r.assurances === 'vu') e.assurances = { auto: r.assAuto, habitation: r.assHab };
+  if (r.assurances === 'vu') e.assurances = { auto: r.assAuto, habitation: r.assHab, sante: r.assSante };
   marquer('assurances', 'assurances', false);
   if (mode === 'detaille' && r.impot != null) e.impotConnu = r.impot;
   if (mode === 'simple' && r.impot != null && !estVue('revenu', r)) e.impotConnu = r.impot; // ancien lien « ?impot= »
@@ -182,7 +183,7 @@ const CLES: [keyof Reponses, string, 'n' | 's' | 'b'][] = [
   ['courses', 'cou', 'n'], ['logement', 'log', 's'], ['taxeFonciere', 'tf', 'n'], ['residence', 'rs', 's'], ['th', 'th', 'n'],
   ['voiture', 'voi', 's'], ['carburant', 'car', 'n'], ['tabac', 'tab', 'n'], ['placements', 'pla', 's'], ['dividendes', 'div', 'n'],
   ['pea', 'pea', 'n'], ['assuranceVie', 'av', 'n'], ['avAnciennete', 'ava', 's'], ['avGros', 'avg', 'b'], ['loyers', 'loy', 'n'], ['assurances', 'ass', 's'], ['assAuto', 'aau', 'n'],
-  ['assHab', 'aha', 'n'], ['impot', 'impot', 'n'], ['aides', 'aid', 'n'],
+  ['assHab', 'aha', 'n'], ['assSante', 'asa', 'n'], ['impot', 'impot', 'n'], ['aides', 'aid', 'n'],
 ];
 const VALEURS: Partial<Record<keyof Reponses, string[]>> = {
   statut: ['salarie', 'fonctionnaire', 'ae'], situation: ['seul', 'couple'], taille: ['moins11', '11a49', '50plus'],
