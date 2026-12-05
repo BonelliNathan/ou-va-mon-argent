@@ -50,6 +50,23 @@ async function mesurer(p, el, page, w) {
   return navigation;
 }
 
+// Panneau « Partager » : ouverture, changement de format, case de mise en avant, fermeture (bouton puis Échap).
+async function panneauPartage(p, page, w) {
+  const btn = p.locator('.ui-hero__metrics .ui-partage__btn');
+  if (!(await btn.count())) return;
+  await mesurer(p, btn, page + ' (partager)', w);
+  await p.waitForSelector('dialog.pt[open] .pt__apercu img');
+  for (const sel of ['dialog.pt .pt__formats button >> nth=1', 'dialog.pt .pt__ligne input >> nth=0', 'dialog.pt .pt__formats button >> nth=0', 'dialog.pt .pt__fermer']) {
+    const el = p.locator(sel);
+    if (await el.count()) await mesurer(p, el, page + ' (partager)', w); // ticket vide : pas de case
+  }
+  await mesurer(p, btn, page + ' (partager)', w);
+  await p.waitForSelector('dialog.pt[open]');
+  await p.keyboard.press('Escape');
+  await p.waitForTimeout(300);
+  if (await p.locator('dialog.pt[open]').count()) resultats.push({ page: '/' + page, w, controle: 'Échap ne ferme pas le panneau', cls: 0, scroll: 0, dessus: 0, element: '', navigation: false, saut: true });
+}
+
 const b = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox'] });
 const resultats = [];
 for (const w of LARGEURS) {
@@ -97,6 +114,8 @@ for (const w of LARGEURS) {
     for (let k = 0; k < n; k++) {
       let el = p.locator(SEL).nth(k);
       if (!(await el.isVisible().catch(() => false))) continue;
+      // « Partager » ouvre une fenêtre modale : testé à part (ouverture, réglages, fermeture), voir plus bas.
+      if (await el.evaluate((e) => !!e.closest('.ui-partage, dialog')).catch(() => false)) continue;
       // Case à cocher masquée (interrupteur) : viser le libellé visible, comme un vrai clic.
       const masque = await el.evaluate((e) => {
         const r = e.getBoundingClientRect();
@@ -112,6 +131,7 @@ for (const w of LARGEURS) {
       if (navigation) { await p.goto(B + page, { waitUntil: 'networkidle' }); await p.waitForTimeout(1200); }
       if (await el.evaluate((e) => e.tagName === 'SELECT').catch(() => false)) await p.keyboard.press('Escape');
     }
+    await panneauPartage(p, page, w);
     await p.close();
   }
   for (const [page, n] of Object.entries(PARCOURS)) {

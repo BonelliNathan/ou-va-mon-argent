@@ -24,9 +24,20 @@ for (const w of [390, 1280]) {
   await runAxe(`${w}-accueil`); // page d'accueil ( / ), avant de naviguer vers les sujets
   await p.click('[data-sujet="europe"]');
   await runAxe(`${w}-europe`);
+  await p.click('.ui-hero__metrics .ui-partage__btn');
+  await p.waitForSelector('dialog.pt[open] .pt__apercu img');
+  await runAxe(`${w}-europe-partager`);
+  await p.keyboard.press('Escape');
   for (const s of ['argent', 'aide', 'marches', 'prix']) for (const m of ['simple', 'detaille']) {
     await p.click(s === 'argent' ? '[data-lien-simulateur]' : `[data-sujet="${s}"]`); await p.click(`[data-mode-btn="${m}"]`);
     await runAxe(`${w}-${s}-${m}`);
+    // Panneau « Partager » (fenêtre modale) : audit panneau ouvert, puis fermeture.
+    if (await p.locator('.ui-hero__metrics .ui-partage__btn').count()) {
+      await p.click('.ui-hero__metrics .ui-partage__btn');
+      await p.waitForSelector('dialog.pt[open] .pt__apercu img');
+      await runAxe(`${w}-${s}-${m}-partager`);
+      await p.keyboard.press('Escape');
+    }
     // Simulateur : audit à chaque écran du questionnaire, puis sur le résultat.
     if (s === 'argent') {
       const n = m === 'simple' ? 6 : 11;
@@ -41,6 +52,11 @@ for (const w of [390, 1280]) {
       await runAxe(`${w}-parcours-${m}-resultat`);
       await p.click('.sim__aides summary');
       await runAxe(`${w}-parcours-${m}-resultat-aides`);
+      await p.click('.ui-hero__metrics .ui-partage__btn');
+      await p.waitForSelector('dialog.pt[open] .pt__apercu img');
+      await p.click('dialog.pt .pt__formats button >> nth=1');
+      await runAxe(`${w}-parcours-${m}-partager-story`);
+      await p.keyboard.press('Escape');
     }
   }
 }
