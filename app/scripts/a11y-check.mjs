@@ -22,6 +22,12 @@ for (const w of [390, 1280]) {
     console.log(`${tag}: ${res.length ? res.map((r) => `\n   [${r.impact}] ${r.id} ×${r.n} — ${r.ex.join(' | ')}`).join('') : 'aucune violation'}`);
   };
   await runAxe(`${w}-accueil`); // page d'accueil ( / ), avant de naviguer vers les sujets
+  await p.click('[data-sujet="recap"]');
+  await runAxe(`${w}-recap`);
+  await p.click('.ui-partage__btn');
+  await p.waitForSelector('dialog.pt[open] .pt__apercu img');
+  await runAxe(`${w}-recap-partager`);
+  await p.keyboard.press('Escape');
   await p.click('[data-sujet="europe"]');
   await runAxe(`${w}-europe`);
   await p.click('.ui-hero__metrics .ui-partage__btn');

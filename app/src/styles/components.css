@@ -184,6 +184,8 @@ html:has(.ui-hero__fin) body { overflow-anchor: none; }
 .ui-card__title { font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem); }
 .ui-card__desc { margin-top: var(--sp-2); color: var(--c-ink-2); max-width: var(--measure); }
 .ui-card__desc--reserve { display: block; min-height: 3lh; }
+/* Titre de /aide/ : 2 lignes réservées pour que le zoom (titre plus long + bouton Retour) ne fasse pas sauter le graphique. */
+.ui-card--aide-vue .ui-card__title { min-height: 2lh; }
 .ui-card > * + * { margin-top: var(--sp-4); }
 .ui-card > .ui-card__head + * { margin-top: 0; }
 .ui-card h3 { margin-top: var(--sp-6); }

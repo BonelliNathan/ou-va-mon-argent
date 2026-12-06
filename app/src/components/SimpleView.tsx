@@ -268,13 +268,12 @@ export function SimpleView({ data }: Props) {
 
   return (
     <Card
+      className="ui-card--aide-vue"
       kicker={drill.kind === 'root' ? `Vue d’ensemble, ${data.annee_focus}` : 'Zoom'}
       title={title}
       desc={
         <>
-          {drill.kind === 'root'
-            ? <>La question : où va l’aide de la France aux pays en développement, et sous quelle forme ? Chaque barre est un montant versé en {data.annee_focus}, en millions de dollars (M $, chiffres de l’OCDE). On y voit l’aide <Terme t="aide bilatérale">donnée directement</Terme>, celle confiée à des <Terme t="aide multilatérale">organisations internationales</Terme> ou à l’Union européenne, puis les grandes zones du monde. Les <Terme t="remboursements de prêts">remboursements de prêts</Terme> sont comptés à part, pas comme de l’aide.</>
-            : <>Zoom sur un des éléments de la vue d’ensemble. Montants en millions de dollars (M $), chiffres de l’OCDE.</>}{' '}
+          La question : où va l’aide de la France aux pays en développement, et sous quelle forme ? Chaque barre est un montant versé, en millions de dollars (M $, chiffres de l’OCDE). L’aide peut être <Terme t="aide bilatérale">donnée directement</Terme> à un pays, ou confiée à des <Terme t="aide multilatérale">organisations internationales</Terme> ou à l’Union européenne. Les <Terme t="remboursements de prêts">remboursements de prêts</Terme> sont comptés à part, pas comme de l’aide.{' '}
           {narrow ? 'Touche une barre pour l’expliquer, touche-la encore pour zoomer.' : 'Survole une barre pour l’expliquer, clique pour zoomer.'}
         </>
       }
@@ -286,9 +285,6 @@ export function SimpleView({ data }: Props) {
         ) : undefined
       }
     >
-      {drill.kind === 'root' && data.canaux_2024 && (
-        <p className="ui-keymsg"><strong>À retenir :</strong> l’aide de la France en {data.annee_focus} représente {frNum(data.canaux_2024.total, 0)} M $. {frNum((data.canaux_2024.multilateral / data.canaux_2024.total) * 100, 0)} % passent par des organisations internationales, dont l’Union européenne, et non par un virement à un pays.</p>
-      )}
       <ChartFrame
         label={`Graphique en barres : ${title}`}
         table={{ caption: `${title} (données du graphique)`, head: ['Élément', 'Valeur'], rows: rows.map((r) => [r.label, r.shown ?? frNum(r.value, 0)]) }}
@@ -326,6 +322,9 @@ export function SimpleView({ data }: Props) {
           reserve={labelRoom ? '3.4em' : '2.6em'}
         />
       </ChartFrame>
+      {drill.kind === 'root' && data.canaux_2024 && (
+        <p className="ui-keymsg"><strong>À retenir :</strong> l’aide de la France en {data.annee_focus} représente {frNum(data.canaux_2024.total, 0)} M $. {frNum((data.canaux_2024.multilateral / data.canaux_2024.total) * 100, 0)} % passent par des organisations internationales, dont l’Union européenne, et non par un virement à un pays.</p>
+      )}
       {!narrow && cur && (
         <div className="ui-explain" role="status">
           <strong>{cur.label}</strong>
