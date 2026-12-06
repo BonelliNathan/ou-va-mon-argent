@@ -18,7 +18,13 @@ Endpoints (JSON ; ?format=csv pour du CSV ; ?limit=&offset= pour paginer) :
   /decp/titulaires?q=sfr&siret=&annee=2025
                                   titulaires récurrents
   /ugap/annees                    marchés passés par l'UGAP (DECP)
+  /recap                          ticket de la France (recettes, dépenses, déficit, dette Eurostat, aide, marchés)
+  /dette                          dette de Maastricht des administrations publiques (Eurostat, depuis recap.json)
+  /niches?sort=-m2026&q=recherche  dépenses fiscales 2026 (Budget vert PLF 2026) : total et plus grosses niches
+  /deputes?groupe=RN&q=martin     députés en exercice (open data Assemblée), filtre groupe et texte
+  /deputes/<id>                   un député (ex. /deputes/PA793214), plus le barème de rémunération
 Paramètre `sort` : nom de colonne, préfixe '-' pour décroissant.
+Les JSON du site (recap, niches, députés) sont lus dans app/src/data/ s'ils n'existent pas sous data/.
 """
 from __future__ import annotations
 import csv
@@ -31,14 +37,17 @@ from urllib.parse import parse_qs, unquote, urlparse
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
+# JSON du site (ticket, niches, députés) sont générés dans app/src/data/ (copie éventuelle dans app/public/).
+CHERCHE = (DATA, ROOT / "app" / "src" / "data", ROOT / "app" / "public")
 
 
 @lru_cache(maxsize=32)
 def _load(rel: str):
-    p = DATA / rel
-    if not p.exists():
-        return None
-    return json.loads(p.read_text(encoding="utf-8"))
+    for base in CHERCHE:
+        p = (base / rel).resolve()
+        if p.is_file() and any(str(p).startswith(str(b.resolve())) for b in CHERCHE):
+            return json.loads(p.read_text(encoding="utf-8"))
+    return None
 
 
 def _rows(rel: str) -> list[dict]:
@@ -151,6 +160,39 @@ def route(path: str, q: dict):
     if path == "/ugap/annees":
         rel = "marches/ugap_marches_par_annee.json"
         return 200, None, _rows(rel), _meta(rel)
+
+    if path == "/recap":
+        d = _load("recap.json")
+        return (200, d, None, {}) if d else (404, {"error": "recap.json introuvable"}, None, {})
+    if path == "/dette":
+        d = _load("recap.json") or {}
+        dette = d.get("dette") if isinstance(d, dict) else None
+        if not dette:
+            return 404, {"error": "dette absente de recap.json"}, None, {}
+        return 200, {"meta": {"source": dette.get("source"), "source_url": dette.get("source_url"), "perimetre": "administrations publiques (APU), dette de Maastricht"}, "dette": dette}, None, {}
+    if path == "/niches":
+        d = _load("niches.json") or {}
+        rows = list(d.get("top") or [])
+        q.setdefault("sort", "-m2026")
+        rows = _filter(rows, q, text_fields=("libelle", "code", "impot", "mission"))
+        meta = {k: v for k, v in d.items() if k != "top"}
+        return 200, None, rows, meta
+    if path == "/deputes":
+        d = _load("deputes.json") or {}
+        rows = list(d.get("deputes") or [])
+        if q.get("groupe") and "g" not in q:
+            q = {**q, "g": q["groupe"]}
+        rows = _filter(rows, q, text_fields=("nom", "prenom", "id", "d"), eq=(("g", "g"),))
+        meta = {k: v for k, v in d.items() if k not in ("deputes",)}
+        return 200, None, rows, meta
+    if path.startswith("/deputes/"):
+        ident = path.split("/")[2]
+        d = _load("deputes.json") or {}
+        hit = next((r for r in d.get("deputes") or [] if str(r.get("id") or "").lower() == ident.lower()), None)
+        if not hit:
+            return 404, {"error": "député inconnu", "id": ident}, None, {}
+        return 200, {"meta": d.get("meta") or {}, "remuneration": d.get("remuneration"), "depute": hit}, None, {}
+
     return 404, {"error": "endpoint inconnu", "voir": "/health"}, None, {}
 
 
