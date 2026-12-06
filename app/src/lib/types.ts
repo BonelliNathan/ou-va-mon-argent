@@ -17,7 +17,7 @@ export type Pays = {
 export type AideApp = {
   meta: { titre?: string; source?: string; unite_pays?: string; precautions?: string | string[] };
   annee_focus: string;
-  agregats: { code: string; nom: string; net_2024: number | null; multi_2024?: number | null }[];
+  agregats: { code: string; nom: string; net_2024: number | null; brut_2024?: number | null; multi_2024?: number | null }[];
   packs: {
     maghreb: {
       titre: string;
@@ -30,7 +30,7 @@ export type AideApp = {
     };
     afrique: {
       titre: string;
-      lignes: { code: string; nom: string; net_2024: number | null; multi_2024?: number | null }[];
+      lignes: { code: string; nom: string; net_2024: number | null; brut_2024?: number | null; multi_2024?: number | null }[];
       source: string;
       fiabilite: Fiabilite;
     };

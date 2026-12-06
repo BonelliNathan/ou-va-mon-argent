@@ -5,6 +5,7 @@ import { MonArgentView } from './components/MonArgent';
 import { ContentPage } from './components/ContentPage';
 import { Accueil } from './components/Accueil';
 import { Europe } from './components/Europe';
+import { Recap } from './components/Recap';
 import { useSimulateur } from './hooks/useSimulateur';
 import { useMonArgent } from './hooks/useMonArgent';
 import { BrandMark } from './components/Brand';
@@ -17,11 +18,12 @@ import { useThemeMode } from './ui/theme-mode';
 import { ThemeToggle } from './ui/ThemeToggle';
 import { findRoute, jsonLd, legacyHash, pathOf, type RouteDef } from './routes';
 
-const SUJETS: { value: Sujet | 'europe'; label: string; short: string }[] = [
+const SUJETS: { value: Sujet | 'europe' | 'recap'; label: string; short: string }[] = [
   { value: 'aide', label: 'Aide à l’étranger', short: 'Aide' },
   { value: 'marches', label: 'Marchés publics', short: 'Marchés' },
   { value: 'prix', label: 'Prix unitaires', short: 'Prix' },
   { value: 'europe', label: 'Europe', short: 'UE' },
+  { value: 'recap', label: 'Le ticket de la France', short: 'Ticket' },
 ];
 const MODES: { value: Mode; label: string }[] = [
   { value: 'simple', label: 'Simple' },
@@ -185,7 +187,7 @@ export default function App() {
             <span>Où va <em>mon argent</em></span>
           </a>
           <nav aria-label="Sujets" className="app-nav">
-            <Tabs items={SUJETS} value={route.page === 'europe' ? 'europe' : estSujet ? sujet : ('' as Sujet)} label="Sujets" dataAttr="data-sujet" hrefOf={(v) => href(v === 'europe' ? '/europe/' : pathOf(v, 'simple'))} />
+            <Tabs items={SUJETS} value={route.page === 'europe' ? 'europe' : route.page === 'recap' ? 'recap' : estSujet ? sujet : ('' as Sujet)} label="Sujets" dataAttr="data-sujet" hrefOf={(v) => href(v === 'europe' ? '/europe/' : v === 'recap' ? '/ticket-de-la-france/' : pathOf(v, 'simple'))} />
           </nav>
           <a
             className="ui-btn ui-btn--primary app-sim-link"
@@ -231,7 +233,7 @@ export default function App() {
             </div>
           </>
         ) : (
-          route.page === 'accueil' ? <Accueil sim={sim} /> : route.page === 'europe' ? <Europe sim={sim} /> : <ContentPage page={route.page} />
+          route.page === 'accueil' ? <Accueil sim={sim} /> : route.page === 'europe' ? <Europe sim={sim} /> : route.page === 'recap' ? <Recap sim={sim} argent={argent} /> : <ContentPage page={route.page} />
         )}
       </main>
 

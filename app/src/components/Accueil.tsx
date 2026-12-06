@@ -4,17 +4,18 @@ import { href } from '../App';
 import { totalNet } from '../lib/budget';
 import { frNum } from '../lib/format';
 import { type Simulateur } from '../lib/budget';
-import { Card } from '../ui';
+import { Card, Terme } from '../ui';
 
 const NB = '\u00a0';
 
 const RUBRIQUES: { path: string; titre: string; texte: string }[] = [
-  { path: '/mon-argent/', titre: 'Où va mon argent ?', texte: 'Entre le montant de ton impôt sur le revenu et vois comment il se répartit entre les missions du budget de l’État.' },
-  { path: '/aide/', titre: 'Aide à l’étranger', texte: 'Ce que la France donne ou prête aux pays en développement, directement ou par des organisations internationales, d’après l’OCDE.' },
-  { path: '/europe/', titre: 'France et Europe', texte: 'Ce que la France verse au budget de l’Union européenne, ce que l’UE dépense en France, et le solde net, d’après le Jaune budgétaire.' },
-  { path: '/marches/', titre: 'Marchés publics', texte: 'Combien d’achats publics ne reçoivent qu’une seule offre, d’après les données officielles de la commande publique.' },
-  { path: '/prix/', titre: 'Prix unitaires', texte: 'Ce que coûtent certains achats publics, comme une chaise d’école, d’après les documents publiés par les acheteurs.' },
-  { path: '/methode/', titre: 'Méthode et sources', texte: 'D’où viennent les chiffres, comment ils sont calculés et quelles sont leurs limites.' },
+  { path: '/ticket-de-la-france/', titre: 'Le ticket de la France', texte: 'Tout le site sur un seul ticket de caisse : ce que l’État encaisse, ce qu’il dépense, le déficit, la dette, l’Europe et l’aide à l’étranger.' },
+  { path: '/mon-argent/', titre: 'Où va mon argent ?', texte: 'Combien tu paies à l’État en un an, et à quoi sert ton impôt, mission par mission.' },
+  { path: '/aide/', titre: 'Aide à l’étranger', texte: 'Ce que la France donne ou prête aux pays en développement, et ce qui passe par des organisations internationales.' },
+  { path: '/europe/', titre: 'France et Europe', texte: 'Ce que la France verse à l’Union européenne, ce qui revient en France, et le solde.' },
+  { path: '/marches/', titre: 'Marchés publics', texte: 'Quand une administration achète quelque chose, combien d’entreprises répondent ? Parfois une seule.' },
+  { path: '/prix/', titre: 'Prix unitaires', texte: 'Ce que coûtent certains achats publics, comme une chaise d’école.' },
+  { path: '/methode/', titre: 'Méthode et sources', texte: 'D’où viennent les chiffres, comment ils sont calculés, et leurs limites.' },
 ];
 
 export function Accueil({ sim }: { sim: Simulateur | null }) {
@@ -28,11 +29,11 @@ export function Accueil({ sim }: { sim: Simulateur | null }) {
           <p className="ui-hero__meta">Argent public français, chiffres officiels</p>
           <h1>Où va mon argent{NB}?</h1>
           <p className="ui-hero__lead">
-            Ce site suit l’argent public français, chiffre par chiffre et source par source. Il montre ce que dépensent l’État, la Sécurité sociale et les collectivités, comment ton impôt se répartit, et ce que la France consacre à l’aide à l’étranger.
+            Chaque année, l’État, les communes et la Sécurité sociale dépensent des centaines de milliards d’euros. Ce site te montre où va cet argent, avec des chiffres officiels et leur source.
           </p>
           <p className="ui-accueil__cta">
             <a className="ui-btn ui-btn--primary" href={href('/mon-argent/')}>Où va mon argent{NB}?</a>
-            <a className="ui-btn ui-btn--secondary" href="#rubriques">Voir les rubriques</a>
+            <a className="ui-btn ui-btn--secondary" href={href('/ticket-de-la-france/')}>Le ticket de la France</a>
           </p>
         </div>
       </section>
@@ -40,19 +41,20 @@ export function Accueil({ sim }: { sim: Simulateur | null }) {
       <div className="ui-container ui-stack">
         {sim && dep && pop && net != null && (
           <section aria-labelledby="chiffres-cles">
-            <h2 id="chiffres-cles">Quelques chiffres clés</h2>
+            <h2 id="chiffres-cles">Trois chiffres pour se repérer</h2>
+            <p className="ui-prose">La question : combien d’argent public circule en France chaque année ? Voici l’ordre de grandeur, du plus large (tout le pays) au plus précis (le budget de l’État).</p>
             <ul className="ui-grid ui-accueil__chiffres">
               <li className="ui-card">
                 <p className="ui-accueil__valeur">{frNum(dep.total_md, 0)}{NB}Md€</p>
-                <p>de dépenses publiques en {dep.annee}, pour l’État, ses organismes, les collectivités locales et la Sécurité sociale réunis.</p>
+                <p>de <Terme t="dépenses publiques">dépenses publiques</Terme> en {dep.annee}. C’est tout ce que paient l’État, les communes et la Sécurité sociale, ensemble.</p>
               </li>
               <li className="ui-card">
                 <p className="ui-accueil__valeur">{frNum((dep.total_md * 1e9) / pop)}{NB}€</p>
-                <p>de dépenses publiques par habitant en {dep.annee} ({frNum(pop / 1e6, 1)}{NB}millions d’habitants).</p>
+                <p>de dépenses publiques par habitant en {dep.annee}, bébés et retraités compris ({frNum(pop / 1e6, 1)}{NB}millions d’habitants).</p>
               </li>
               <li className="ui-card">
                 <p className="ui-accueil__valeur">{frNum(net / 1e9, 1)}{NB}Md€</p>
-                <p>de dépenses du budget général de l’État votées pour 2026, hors remboursements et dégrèvements d’impôts.</p>
+                <p>pour le <Terme t="budget général">budget général de l’État</Terme> en 2026, hors remboursements d’impôts, en <Terme t="crédits de paiement">crédits de paiement</Terme>. C’est la part que ton impôt sur le revenu finance.</p>
               </li>
             </ul>
             <p className="ui-hero__src">
@@ -64,7 +66,7 @@ export function Accueil({ sim }: { sim: Simulateur | null }) {
         )}
 
         <section id="rubriques" aria-labelledby="rubriques-titre">
-          <h2 id="rubriques-titre">Les rubriques</h2>
+          <h2 id="rubriques-titre">Par où commencer ?</h2>
           <ul className="ui-grid ui-accueil__rubriques">
             {RUBRIQUES.map((r) => (
               <li key={r.path} className="ui-card ui-accueil__rubrique">

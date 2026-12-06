@@ -1,0 +1,68 @@
+#!/usr/bin/env python3
+"""Chiffres de la page « Le ticket de la France » (app/src/data/recap.json). Rien n'est saisi à la main, sauf la dette.
+
+- Équilibre du budget de l'État 2026 : extrait de l'article 147 de la loi de finances pour 2026 (data/simulateur/lfi2026-texte-adopte.html),
+  tableau « Budget général » (en M€) et tableau des ressources et charges de trésorerie (en Md€). Les valeurs sont vérifiées par regex.
+- Dette publique : Insee, Informations rapides n° 239 (29/09/2026), dette de Maastricht fin 2026-T2. Recopiée ici avec sa source
+  (la page de l'Insee n'est pas archivée dans le dépôt).
+- Marchés et prix : data/ (offre-unique.json, prix-unitaires.json, copies dans app/public/).
+Lancer : python3 data/recap/build_recap.py
+"""
+import html, json, re, pathlib
+
+R = pathlib.Path(__file__).resolve().parents[2]
+t = (R / 'data/simulateur/lfi2026-texte-adopte.html').read_text(encoding='utf-8', errors='ignore')
+t = re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', t)))
+i = t.index('Article 147')
+bloc = t[i:i + 5000]
+
+def nombre(s):
+    return int(s.replace(' ', '').replace('\u202f', '').replace('\xa0', '').replace('‑', '-').replace('−', '-'))
+
+# Valeurs relevées dans le tableau (colonnes : ressources, dont fonctionnement/investissement ; charges, dont ...).
+rf = re.search(r'Recettes fiscales\*\* / dépenses\*\*\* (\d{3} \d{3}) \d{3} \d{3} (\d{3} \d{3})', bloc)
+rnf = re.search(r'Recettes non fiscales (\d{2} \d{3})', bloc)
+psr = re.search(r'Prélèvements sur recettes au profit des collectivités territoriales et de l’Union européenne (\d{2} \d{3})', bloc)
+net = re.search(r'Montants nets pour le budget général (\d{3} \d{3}) \d{3} \d{3} [\d ]+? (\d{3} \d{3}) \d{3} \d{3} \d{2} \d{3} ([\-‑−]\d{3} \d{3})', bloc)
+sg = re.search(r'Solde général ([\-‑−]\d{3} \d{3})', bloc)
+df = re.search(r'Déficit à financer ([\d,]+)', bloc)
+em = re.search(r'Émission de dette à moyen et long termes, nette des rachats ([\d,]+)', bloc)
+am = re.search(r'Amortissement de la dette à moyen et long termes ([\d,]+)', bloc)
+for k, v in dict(rf=rf, rnf=rnf, psr=psr, net=net, sg=sg, df=df, em=em, am=am).items():
+    assert v, k
+mm = lambda x: nombre(x)
+f = lambda x: float(x.replace(',', '.'))
+out = {
+    'meta': {'note': 'Généré par data/recap/build_recap.py. Aucun chiffre saisi à la main hors dette (voir script).'},
+    'etat_2026': {
+        'recettes_fiscales_nettes_meur': mm(rf.group(1)),
+        'recettes_non_fiscales_meur': mm(rnf.group(1)),
+        'prelevements_sur_recettes_meur': mm(psr.group(1)),
+        'recettes_nettes_meur': mm(net.group(1)),
+        'depenses_meur': mm(net.group(2)),
+        'solde_budget_general_meur': mm(net.group(3)),
+        'solde_general_meur': mm(sg.group(1)),
+        'deficit_a_financer_md': f(df.group(1)),
+        'emission_dette_md': f(em.group(1)),
+        'amortissement_dette_md': f(am.group(1)),
+        'source': 'Loi n° 2026-103 du 19 février 2026 de finances pour 2026, article 147 (équilibre des ressources et des charges)',
+        'source_url': 'https://www.assemblee-nationale.fr/dyn/17/textes/l17t0227_texte-adopte-seance',
+    },
+    'dette': {
+        'periode': '2026-T2', 'md': 3595.5, 'pct_pib': 119.0, 'md_2025_t4': 3460.1, 'pct_pib_2025_t4': 115.7,
+        'source': 'Insee, Informations rapides n° 239 (29 septembre 2026), dette trimestrielle de Maastricht des administrations publiques',
+        'source_url': 'https://www.insee.fr/fr/statistiques/9053525',
+    },
+}
+o = json.load(open(R / 'app/public/offre-unique.json'))
+out['marches'] = {'annee': o['meta']['annee'], 'taux_offre_unique_pct': o['reference']['taux_national_pct'], 'source': o['meta']['source']}
+a = json.load(open(R / 'data/aide-app.json'))['canaux_2024']
+out['aide'] = {'annee': a['annee'], 'total_musd': a['total'], 'source': a['source'], 'source_url': a['source_url']}
+p = json.load(open(R / 'app/public/prix-unitaires.json'))
+out['prix'] = {'acheteurs_avec_prix_unitaires': len(p['groupes']['chaise']['acheteurs']), 'lignes_chaise': p['groupes']['chaise']['lignes']}
+# Cohérence : recettes nettes − dépenses = solde du budget général.
+assert out['etat_2026']['recettes_nettes_meur'] - out['etat_2026']['depenses_meur'] == out['etat_2026']['solde_budget_general_meur'], 'solde incohérent'
+dest = R / 'app/src/data/recap.json'
+dest.write_text(json.dumps(out, ensure_ascii=False, indent=1) + '\n')
+print('écrit', dest)
+print(json.dumps(out['etat_2026'], ensure_ascii=False))

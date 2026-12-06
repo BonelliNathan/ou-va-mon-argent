@@ -1,5 +1,5 @@
 // Table des pages : chemin, vue, titre, description, indexation. Fichier sans import (lu aussi par scripts/prerender.mjs).
-export type Page = 'accueil' | 'europe' | 'aide' | 'marches' | 'prix' | 'argent' | 'methode' | 'questions' | 'donnees' | 'accessibilite' | 'facile' | 'introuvable';
+export type Page = 'accueil' | 'recap' | 'europe' | 'aide' | 'marches' | 'prix' | 'argent' | 'methode' | 'questions' | 'donnees' | 'accessibilite' | 'facile' | 'introuvable';
 export type RouteDef = {
   path: string;
   page: Page;
@@ -20,6 +20,9 @@ export const ROUTES: RouteDef[] = [
   { path: '/', page: 'accueil', mode: 'simple', data: ['simulateur.json'],
     title: `Où va mon argent ? L’argent public français expliqué, chiffre par chiffre · ${SITE}`,
     description: 'Combien dépensent l’État, la Sécurité sociale et les collectivités, où va ton impôt, l’aide à l’étranger, les marchés publics : des chiffres officiels, sourcés et expliqués simplement.' },
+  { path: '/ticket-de-la-france/', page: 'recap', mode: 'simple', data: ['simulateur.json'],
+    title: `Le ticket de la France : recettes, dépenses, déficit, dette, Europe et aide en un coup d’œil · ${SITE}`,
+    description: 'Tout le site sur un ticket de caisse : ce que l’État encaisse, ce qu’il dépense par mission, le déficit et la dette, l’Union européenne, l’aide à l’étranger et les achats publics, avec un lien vers chaque page détaillée.' },
   { path: '/aide/', page: 'aide', mode: 'simple', og: 'og/aide.png', data: ['aide-app.json', 'simulateur.json'],
     title: `Aide publique au développement de la France : où va l’argent ? · ${SITE}`,
     description: 'Ce que la France paie pour l’aide au développement, en direct ou via les organisations internationales et l’Union européenne, d’après l’OCDE (2024). Dons et prêts séparés, chiffres sourcés.' },

@@ -750,3 +750,18 @@ main { padding-bottom: var(--sp-16); }
 .tk-groupe--repartition .ui-metric__value { color: var(--c-ink-2); }
 .tk-groupe .ui-metric__label { white-space: normal; overflow: visible; text-overflow: clip; }
 .sim__av { margin-top: var(--sp-3); display: grid; gap: var(--sp-2); justify-items: start; }
+
+/* Message clé d'un graphique : une phrase courte, placée avant le dessin. */
+.ui-keymsg { margin: var(--sp-3) 0 var(--sp-4); max-width: var(--measure); padding-left: var(--sp-3); border-left: 3px solid var(--c-brand); font-size: var(--fs-md); line-height: var(--lh-body); }
+.ui-keymsg strong { font-weight: var(--fw-semibold); }
+
+/* Page « Le ticket de la France » */
+.ui-recap { display: grid; gap: var(--sp-6); padding-block: var(--sp-5) var(--sp-8); }
+.ui-recap__ticket { max-width: 460px; width: 100%; margin-inline: auto; }
+.ui-recap__ticket:focus { outline: none; }
+.ui-recap__note { max-width: 640px; margin-inline: auto; }
+.tk-ligne__voir { grid-column: 1 / -1; padding-left: var(--sp-3); font-family: var(--font-mono); font-size: var(--fs-xs); color: var(--c-ink-2); }
+.tk-ligne__voir a { color: var(--c-brand); text-decoration: underline; text-underline-offset: 2px; display: inline-block; padding-block: 3px; }
+.tk-ligne__voir--seul { display: block; padding-top: var(--sp-1); }
+.tk-ligne[data-fort] .tk-ligne__label { font-weight: var(--fw-semibold); }
+.tk-total { margin-top: var(--sp-3); }

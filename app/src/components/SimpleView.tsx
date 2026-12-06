@@ -2,9 +2,10 @@ import { useMemo, useState } from 'react';
 import type { AideApp, Drill } from '../lib/types';
 import { frNum } from '../lib/format';
 import { useNarrow } from '../hooks/useNarrow';
-import { remboursements, verse } from '../lib/aidePays';
+import { verse } from '../lib/aidePays';
+import { tipMulti, tipPays, tipRegion } from '../lib/explicationsAide';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
-import { Button, Callout, Card, ChartFrame, Sheet } from '../ui';
+import { Button, Callout, Card, ChartFrame, Sheet, Terme } from '../ui';
 import { Barres, COULEURS, graduations } from '../ui/Barres';
 
 
@@ -35,7 +36,7 @@ export function SimpleView({ data }: Props) {
           key: region,
           label: region,
           value,
-          tip: `Somme de l’aide versée directement par la France aux pays de cette zone (dons et prêts, avant remboursements ; chiffres OCDE). Les remboursements de prêts reçus sont comptés à part. Cliquez pour voir les pays.`,
+          tip: `${tipRegion(data, region)} Clique pour voir les pays.`,
           drill: { kind: 'region', region },
         }));
 
@@ -44,28 +45,28 @@ export function SimpleView({ data }: Props) {
           key: 'pack-afrique',
           label: 'Afrique (total OCDE)',
           value: data.packs.afrique.lignes.find((l) => l.code === 'F')?.net_2024 || 0,
-          tip: 'Total « Afrique » calculé par l’OCDE, pas la somme des pays affichés.',
+          tip: (() => { const l = data.packs.afrique.lignes.find((x) => x.code === 'F'); return `Tous les pays d’Afrique selon le total de l’OCDE : ${frNum(l?.brut_2024 ?? 0, 0)} M $ versés au total, dont ${frNum(l?.multi_2024 ?? 0, 0)} M $ passés par des organisations internationales et attribués à l’Afrique. C’est un total de l’OCDE, pas la somme des pays affichés ici. Clique pour le détail par grande zone.`; })(),
           drill: { kind: 'pack', pack: 'afrique' },
         },
         {
           key: 'pack-maghreb',
           label: 'Maghreb (5 pays)',
           value: data.packs.maghreb.net_bilateral,
-          tip: 'Maroc + Algérie + Tunisie + Libye + Mauritanie, net bilatéral 2024.',
+          tip: `Maroc, Algérie, Tunisie, Libye et Mauritanie, des partenaires proches de la France. Net bilatéral 2024 : ${frNum(data.packs.maghreb.net_bilateral, 0)} M $, dont ${[...data.packs.maghreb.pays].sort((a, b) => (b.net_2024 ?? 0) - (a.net_2024 ?? 0)).slice(0, 2).map((p) => `${p.nom} ${frNum(p.net_2024 ?? 0, 0)} M $`).join(' et ')}. Clique pour les cinq pays.`,
           drill: { kind: 'pack', pack: 'maghreb' },
         },
         {
           key: 'pack-ukraine',
           label: 'Ukraine (aide au développement)',
           value: data.pays.find((p) => p.code === 'UKR')?.net_2024 || 0,
-          tip: "Aide au développement seulement. L’aide militaire (en milliards d’euros) n’en fait pas partie : voir le zoom Ukraine.",
+          tip: `Aide au développement de la France à l’Ukraine : ${frNum(data.pays.find((p) => p.code === 'UKR')?.net_2024 ?? 0, 0)} M $ en 2024 L’aide militaire, comptée à part en milliards d’euros, n’en fait pas partie : clique pour le zoom Ukraine.`,
           drill: { kind: 'pack', pack: 'ukraine' },
         },
         {
           key: 'pack-pse',
           label: 'Territoires palestiniens',
           value: data.pays.find((p) => p.code === 'PSE')?.net_2024 || 0,
-          tip: 'Territoires palestiniens. Israël : l’OCDE ne compte aucune aide au développement de la France.',
+          tip: `Aide au développement de la France aux territoires palestiniens : ${frNum(data.pays.find((p) => p.code === 'PSE')?.net_2024 ?? 0, 0)} M $ en 2024, avec une part humanitaire. Pour Israël, l’OCDE ne compte aucune aide au développement de la France. Clique pour le détail.`,
           drill: { kind: 'pack', pack: 'palestine' },
         },
       ];
@@ -76,14 +77,14 @@ export function SimpleView({ data }: Props) {
             key: 'pack-ue',
             label: 'Via l’Union européenne (CE + FED)',
             value: ue.reduce((a, m) => a + (m.net_2024 || 0), 0),
-            tip: "Part de la contribution française au budget de l'UE comptée comme aide au développement (Commission européenne + Fonds européen de développement). L'UE la redistribue ensuite, dont vers l'Ukraine.",
+            tip: (() => { const a = ue.reduce((t, m) => t + (m.net['2020'] || 0), 0), b = ue.reduce((t, m) => t + (m.net_2024 || 0), 0); return `La part de ce que la France verse au budget de l’UE qui est comptée comme aide au développement (Commission européenne et Fonds européen de développement). L’UE la redistribue ensuite, notamment vers l’Ukraine. ${frNum(a, 0)} M $ en 2020, ${frNum(b, 0)} M $ en 2024 : ${b >= a ? 'hausse' : 'baisse'} de ${frNum(Math.abs((b / a - 1) * 100), 0)} %. Le détail du budget européen est sur la page Europe.`; })(),
             drill: { kind: 'pack', pack: 'ue' },
           },
           {
             key: 'pack-multi',
             label: 'Organisations multilatérales',
             value: data.multilaterales.reduce((a, m) => a + (m.net_2024 || 0), 0),
-            tip: 'Contributions de la France à la Banque mondiale, aux agences de l’ONU, etc. Ce ne sont pas des versements à un pays.',
+            tip: `Ce que la France confie à des organisations internationales : Banque mondiale, agences de l’ONU, banques régionales de développement. Les plus gros bénéficiaires, hors Union européenne : ${[...data.multilaterales].filter((m) => m.code !== '4EU002' && m.code !== '4EU003').sort((a, b) => (b.net_2024 ?? 0) - (a.net_2024 ?? 0)).slice(0, 2).map((m) => tipMulti(data, m.code).nom).join(' et ')}. Ce ne sont pas des versements à un pays : chaque organisation décide de l’emploi. Clique pour la liste.`,
             drill: { kind: 'pack', pack: 'multi' },
           },
         );
@@ -100,7 +101,7 @@ export function SimpleView({ data }: Props) {
           key: p.code,
           label: p.nom,
           value: verse(p),
-          tip: `Aide versée en 2024. ${remboursements(p) > 0 ? `Remboursements de prêts reçus, à part : ${frNum(remboursements(p), 1)} M $${(p.net_2024 ?? 0) < 0 ? ` (plus que le versé : solde net ${frNum(p.net_2024, 1)} M $, ce n’est pas une aide négative)` : ''}. ` : ''}Part venant des organisations internationales : ${frNum(p.multi_2024, 1)} M $ (calculée par l’OCDE, pas un virement direct).`,
+          tip: tipPays(data, p),
           drill: { kind: 'pays', code: p.code },
         }));
     }
@@ -121,7 +122,7 @@ export function SimpleView({ data }: Props) {
       return (data.multilaterales || [])
         .filter((m) => m.net_2024 != null)
         .slice(0, 15)
-        .map((m) => ({ key: m.code, label: m.nom, value: m.net_2024 || 0, tip: `Contribution de la France en 2024 (chiffres OCDE, M $).`, drill: { kind: 'root' } }));
+        .map((m) => { const t = tipMulti(data, m.code); return { key: m.code, label: t.nom, value: m.net_2024 || 0, tip: t.tip, drill: { kind: 'root' as const } }; });
     }
 
     if (drill.kind === 'pack' && drill.pack === 'ue') {
@@ -142,7 +143,7 @@ export function SimpleView({ data }: Props) {
           key: l.code,
           label: l.nom,
           value: l.net_2024 || 0,
-          tip: 'Total régional calculé par l’OCDE.',
+          tip: `Total de l’OCDE pour cette zone : ${frNum(l.brut_2024 ?? 0, 0)} M $ versés, dont ${frNum(l.multi_2024 ?? 0, 0)} M $ passés par des organisations internationales. Ce n’est pas la somme de pays précis.`,
           drill: { kind: 'root' },
         }));
     }
@@ -215,14 +216,14 @@ export function SimpleView({ data }: Props) {
       if (!p || !p.net) return [];
       return Object.entries(p.net)
         .filter(([, v]) => v != null)
-        .map(([y, v]) => ({
+        .map(([y, v], k, arr) => ({
           key: y,
           label: y,
           value: Math.max(v || 0, 0),
           ...((v || 0) < 0 ? { shown: 'remboursements > versements', short: '0' } : {}),
           tip: (v || 0) < 0
             ? `${y} : les remboursements de prêts reçus de ${p.nom} ont dépassé les versements (solde net ${frNum(v, 1)} M $). Ce n’est pas une aide négative : aucune aide nette cette année-là.`
-            : `Aide nette de la France à ${p.nom} en ${y} (M $, après remboursements de prêts).`,
+            : `Aide nette de la France à ${p.nom} en ${y} (M $, après remboursements de prêts).${k > 0 && (arr[k - 1][1] || 0) > 0 ? ` ${(v || 0) >= (arr[k - 1][1] || 0) ? 'Hausse' : 'Baisse'} de ${frNum(Math.abs(((v || 0) / (arr[k - 1][1] || 1) - 1) * 100), 0)} % par rapport à ${arr[k - 1][0]}.` : ''}`,
           drill: { kind: 'pays', code: p.code },
         }));
     }
@@ -271,7 +272,10 @@ export function SimpleView({ data }: Props) {
       title={title}
       desc={
         <>
-          {narrow ? 'Touchez une barre pour l’expliquer, touchez-la encore pour zoomer.' : 'Survolez une barre pour l’expliquer, cliquez pour zoomer.'} Montants en millions de dollars (M $), chiffres OCDE.
+          {drill.kind === 'root'
+            ? <>La question : où va l’aide de la France aux pays en développement, et sous quelle forme ? Chaque barre est un montant versé en {data.annee_focus}, en millions de dollars (M $, chiffres de l’OCDE). On y voit l’aide <Terme t="aide bilatérale">donnée directement</Terme>, celle confiée à des <Terme t="aide multilatérale">organisations internationales</Terme> ou à l’Union européenne, puis les grandes zones du monde. Les <Terme t="remboursements de prêts">remboursements de prêts</Terme> sont comptés à part, pas comme de l’aide.</>
+            : <>Zoom sur un des éléments de la vue d’ensemble. Montants en millions de dollars (M $), chiffres de l’OCDE.</>}{' '}
+          {narrow ? 'Touche une barre pour l’expliquer, touche-la encore pour zoomer.' : 'Survole une barre pour l’expliquer, clique pour zoomer.'}
         </>
       }
       actions={
@@ -282,6 +286,9 @@ export function SimpleView({ data }: Props) {
         ) : undefined
       }
     >
+      {drill.kind === 'root' && data.canaux_2024 && (
+        <p className="ui-keymsg"><strong>À retenir :</strong> l’aide de la France en {data.annee_focus} représente {frNum(data.canaux_2024.total, 0)} M $. {frNum((data.canaux_2024.multilateral / data.canaux_2024.total) * 100, 0)} % passent par des organisations internationales, dont l’Union européenne, et non par un virement à un pays.</p>
+      )}
       <ChartFrame
         label={`Graphique en barres : ${title}`}
         table={{ caption: `${title} (données du graphique)`, head: ['Élément', 'Valeur'], rows: rows.map((r) => [r.label, r.shown ?? frNum(r.value, 0)]) }}

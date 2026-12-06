@@ -1,0 +1,111 @@
+// Page « Le ticket de la France » : tout le site sur un seul ticket de caisse, du plus large au plus précis.
+// Chiffres : src/data/recap.json (data/recap/build_recap.py : loi de finances 2026 art. 147, Insee), europe.json, simulateur.json,
+// public/aide-app.json n'est pas chargé ici : le total d'aide vient de recap.json (copié de aide-app.json au build).
+import type { ReactNode } from 'react';
+import { href } from '../App';
+import { court, repartir, usdVersEurParHabitant, type Simulateur } from '../lib/budget';
+import { frNum } from '../lib/format';
+import { versParams } from '../lib/questionnaire';
+import type { MonArgent } from '../hooks/useMonArgent';
+import { Annote, Bulle, Metrics, Terme } from '../ui';
+import { infoMission } from '../lib/explications';
+import recap from '../data/recap.json';
+import europe from '../data/europe.json';
+
+const NB = '\u00a0';
+const E = recap.etat_2026;
+const md = (meur: number, d = 1) => `${frNum(meur / 1000, d)}${NB}Md€`;
+
+function Ligne({ label, valeur, voir, fort, sous }: { label: ReactNode; valeur: ReactNode; voir?: { to: string; texte: string }; fort?: boolean; sous?: ReactNode }) {
+  return (
+    <div className="tk-ligne" data-fort={fort || undefined}>
+      <span className="tk-ligne__label">{label}</span>
+      <span className="tk-ligne__dots" aria-hidden="true" />
+      <span className="tk-ligne__val tnum">{valeur}</span>
+      {sous && <span className="tk-ligne__voir">{sous}</span>}
+      {voir && <span className="tk-ligne__voir"><a href={href(voir.to)}>{voir.texte} →</a></span>}
+    </div>
+  );
+}
+
+export function Recap({ sim, argent }: { sim: Simulateur | null; argent: MonArgent }) {
+  const pop = sim?.population.valeur ?? null;
+  const parHab = (meur: number) => (pop ? `${frNum((meur * 1e6) / pop, 0)}${NB}€` : null);
+  const top = sim ? repartir(sim, 100).slice(0, 5) : [];
+  const apd = sim ? usdVersEurParHabitant(sim, recap.aide.total_musd, recap.aide.annee) : null;
+  const deficit = -E.solde_budget_general_meur;
+  const perso = argent.impot != null;
+  const lienSim = `/mon-argent/${perso ? `?${versParams(argent.reponses)}` : ''}`;
+  const F = europe.france_2025;
+  return (
+    <>
+      <section className="ui-hero ui-accueil__hero">
+        <div className="ui-container">
+          <p className="ui-hero__meta">Le site en un seul ticket</p>
+          <h1>Le ticket de la{NB}France</h1>
+          <p className="ui-hero__lead">
+            La question : si on additionnait tout ce que montre ce site, qu’est-ce que cela donnerait ? Voici la réponse en six blocs, du budget de l’État à l’aide internationale. Chaque ligne renvoie vers la page qui détaille.
+          </p>
+        </div>
+      </section>
+      <div className="ui-container ui-recap">
+        <div className="ui-recap__ticket" id="ticket-france" tabIndex={-1}>
+          <Metrics title="Ticket de la France" sub="Budget de l’État 2026, chiffres officiels" source="Sources : loi de finances 2026, Insee, OCDE, Jaune budgétaire, données des achats publics. Estimation."
+            lien={() => `${window.location.origin}${href('/ticket-de-la-france/')}`}>
+            <div className="tk-groupe">
+              <p className="tk-groupe__titre">1. Ce que l’État encaisse</p>
+              <Ligne label="Impôts et taxes, nets" valeur={md(E.recettes_fiscales_nettes_meur)} voir={{ to: '/mon-argent/', texte: 'Ce que toi tu paies' }} />
+              <Ligne label="Autres recettes" valeur={md(E.recettes_non_fiscales_meur)} />
+              <Ligne label="Reversé aux collectivités et à l’UE" valeur={`−${md(E.prelevements_sur_recettes_meur)}`} sous={<>dont {md(europe.psr_ue.lfi_2026_meur)} pour l’Union européenne</>} />
+              <Ligne label="Reste pour l’État" valeur={md(E.recettes_nettes_meur)} fort />
+            </div>
+            <div className="tk-groupe">
+              <p className="tk-groupe__titre">2. Ce qu’il dépense</p>
+              <Ligne label={<>Dépenses du <Terme t="budget général">budget général</Terme></>} valeur={md(E.depenses_meur)} fort />
+              {sim && top.map((m) => (
+                <Ligne key={m.nom} label={<Bulle contenu={<><strong>{m.nom}</strong><br />{infoMission(sim, m.nom).cest} {infoMission(sim, m.nom).finance}</>}>{court(m.nom)}</Bulle>} valeur={`${frNum(m.montant, 1)}${NB}€`} />
+              ))}
+              <span className="tk-ligne__voir tk-ligne__voir--seul">Chiffres sur 100{NB}€ dépensés. <a href={href('/mon-argent/#missions')}>Toutes les missions →</a></span>
+            </div>
+            <div className="tk-groupe">
+              <p className="tk-groupe__titre">3. Déficit et dette</p>
+              <Ligne label={<><Terme t="déficit">Déficit</Terme> de l’État</>} valeur={md(deficit)} sous={<>l’État dépense {md(E.depenses_meur)} et encaisse {md(E.recettes_nettes_meur)}</>} />
+              <Ligne label={<><Terme t="dette publique">Dette publique</Terme>, fin 2026-T2</>} valeur={`${frNum(recap.dette.md, 1)}${NB}Md€`} sous={<>{frNum(recap.dette.pct_pib, 1)}{NB}% du <Terme t="PIB">PIB</Terme> (Insee)</>} />
+            </div>
+            <div className="tk-groupe">
+              <p className="tk-groupe__titre">4. L’Union européenne</p>
+              <Ligne label="Versé au budget de l’UE, 2026" valeur={md(europe.psr_ue.lfi_2026_meur)} />
+              <Ligne label="Solde net de la France, 2025" valeur={md(F.solde_comptable_meur)} sous={<>versé {md(F.contribution_nette_meur)}, reçu {md(F.retours_meur)}</>} voir={{ to: '/europe/', texte: 'Voir la page Europe' }} />
+            </div>
+            <div className="tk-groupe">
+              <p className="tk-groupe__titre">5. Aide à l’étranger</p>
+              <Ligne label={<><Terme t="APD">Aide au développement</Terme>, 2024</>} valeur={apd ? md(apd.mEur) : '—'} sous={apd ? <>soit {frNum(apd.parHab, 0)}{NB}€ par habitant (OCDE, converti en euros)</> : undefined} voir={{ to: '/aide/', texte: 'Voir l’aide par pays' }} />
+            </div>
+            <div className="tk-groupe">
+              <p className="tk-groupe__titre">6. Achats publics</p>
+              <Ligne label="Marchés avec une seule offre" valeur={`${frNum(recap.marches.taux_offre_unique_pct, 1)}${NB}%`} sous={`marchés de ${recap.marches.annee}, un sur ${Math.round(100 / recap.marches.taux_offre_unique_pct)} environ`} voir={{ to: '/marches/', texte: 'Voir les acheteurs' }} />
+              <Ligne label="Prix unitaires relevés" valeur={`${recap.prix.acheteurs_avec_prix_unitaires}${NB}acheteurs`} sous="échantillon trop petit pour un prix moyen" voir={{ to: '/prix/', texte: 'Voir les prix' }} />
+            </div>
+            <div className="tk-groupe tk-groupe--employeur">
+              <p className="tk-groupe__titre">Et toi ?</p>
+              {perso
+                ? <Ligne label="Ce que tu paies par an" valeur={`${frNum(argent.res.totalToi, 0)}${NB}€`} voir={{ to: lienSim, texte: 'Modifier mes réponses' }} />
+                : <Ligne label="Ce que tu paies par an" valeur="···" voir={{ to: '/mon-argent/', texte: 'Calcule-le en 2 minutes' }} />}
+            </div>
+            <div className="ui-metric ui-metric--primary tk-total">
+              <div className="ui-metric__label">Total : à emprunter en 2026 pour boucler le budget</div>
+              <div className="ui-metric__big"><Annote>{frNum(E.deficit_a_financer_md, 1)}</Annote><span className="ui-metric__unit">Md€</span></div>
+              <div className="ui-metric__hint">{parHab(E.deficit_a_financer_md * 1000) && <>soit {parHab(E.deficit_a_financer_md * 1000)} par habitant. </>}Ce déficit s’ajoute à la dette.</div>
+            </div>
+          </Metrics>
+        </div>
+        <div className="ui-prose ui-recap__note">
+          <h2>Comment lire ce ticket</h2>
+          <p>Le haut du ticket montre ce que l’État encaisse, le milieu ce qu’il dépense. Quand il dépense plus qu’il n’encaisse, la différence est le <Terme t="déficit">déficit</Terme> : il emprunte pour la payer, et la <Terme t="dette publique">dette</Terme> grossit. Le total en bas est ce déficit.</p>
+          <p>Les blocs 1 à 3 parlent de l’État seul, pas de la Sécurité sociale ni des communes. La dette, elle, est celle de toutes les <Terme t="administrations publiques">administrations publiques</Terme>. Les années ne sont pas toutes les mêmes (2026 pour le budget, 2025 pour l’Europe, 2024 pour l’aide) : chaque ligne indique la sienne.</p>
+          <p className="ui-hero__src">Sources : <a href={E.source_url}>{E.source}</a> ; <a href={recap.dette.source_url}>{recap.dette.source}</a> ; <a href={europe.meta.source_url}>Jaune budgétaire 2027</a> ; OCDE (DAC1) ; données des achats publics (DECP). <a href={href('/methode/')}>Méthode</a></p>
+        </div>
+      </div>
+    </>
+  );
+}

@@ -6,7 +6,8 @@ import { frNum } from '../lib/format';
 import { court, HORS_CHAMP, repartir, totalNet, type Simulateur } from '../lib/budget';
 import { BAREME_2026 } from '../lib/impot';
 import { lireMontant, type MonArgent } from '../hooks/useMonArgent';
-import { Button, Callout, Card, Field, TableWrap } from '../ui';
+import { Bulle, Button, Callout, Card, Field, TableWrap, Terme } from '../ui';
+import { infoMission, troisPremiers } from '../lib/explications';
 
 const eur = (n: number, d = 0) => `${frNum(n, d)} €`;
 const MSG_ERREUR = 'Montant non reconnu : écris un nombre en euros, sans lettres, par exemple 2 340.';
@@ -37,13 +38,26 @@ function Barres({ sim, base, max }: { sim: Simulateur; base: number; max?: numbe
     <ol className="ui-parts">
       {liste.map((m) => (
         <li key={m.nom} className="ui-parts__row">
-          <span className="ui-parts__name" title={m.nom}>{court(m.nom)}</span>
+          <span className="ui-parts__name"><Bulle contenu={<InfoMission sim={sim} nom={m.nom} />}>{court(m.nom)}</Bulle></span>
           <span className="ui-parts__bar" aria-hidden="true"><span style={{ width: `${(m.part / top) * 100}%` }} /></span>
           <span className="ui-parts__val tnum">{eur(m.montant, d)}</span>
           <span className="ui-parts__pct tnum">{frNum(m.part * 100, 1)} %</span>
         </li>
       ))}
     </ol>
+  );
+}
+
+/** Contenu propre à chaque mission : ce que c'est, ce que ça finance, rang et évolution. */
+function InfoMission({ sim, nom }: { sim: Simulateur; nom: string }) {
+  const i = infoMission(sim, nom);
+  return (
+    <>
+      <strong>{nom}</strong><br />
+      {i.cest} {i.finance}
+      <br /><span className="tnum">{i.montantMd} Md€ de crédits de paiement en 2026, soit {i.partPct} % du budget général ({i.rang}).</span>
+      {i.evolution && <><br />{i.evolution}</>}
+    </>
   );
 }
 
@@ -99,12 +113,15 @@ export function MonArgentView({ sim, argent, mode }: { sim: Simulateur; argent: 
   const n = repartir(sim, base).length;
   const d = base < 1000 ? 2 : 0;
   const annonce = <Annonce sim={sim} impot={argent.impot} />;
+  const cle3 = troisPremiers(sim, base);
   if (mode === 'simple') {
     return (
       <div className="ui-stack">
         {annonce}
         {argent.impot === 0 && <Callout>Avec 0 € d’impôt sur le revenu, rien n’est réparti mission par mission. Tu paies quand même {eur(argent.res.totalToi)} par an (cotisations, TVA, taxes) : voir ton ticket.</Callout>}
-        <Card id="missions" kicker="Mission par mission" title={exemple ? 'Où vont 100 € d’impôt' : `Où vont tes ${frNum(base, 0)} €`} desc={`${n} missions du budget général de l’État 2026, de la plus grosse à la plus petite.`}>
+        <Card id="missions" kicker="Mission par mission" title={exemple ? 'Où vont 100 € d’impôt' : `Où vont tes ${frNum(base, 0)} €`}
+          desc={<>La question : à quoi sert l’impôt que je paie ? On répartit ton argent comme le <Terme t="budget général">budget général</Terme> de l’État voté pour 2026, mission par mission (une <Terme t="mission">mission</Terme> est un grand poste : école, défense, justice…). Survole ou touche un nom pour savoir ce qu’il finance.</>}>
+          <p className="ui-keymsg"><strong>À retenir :</strong> {cle3.map((t, k) => <span key={t.nom}>{k > 0 ? (k === 2 ? ' et ' : ', ') : ''}{t.nom} ({eur(t.euros, d)})</span>)} sont les trois plus gros postes. Le détail est à la ligne près, de la plus grosse à la plus petite.</p>
           <Barres sim={sim} base={base} max={tout ? undefined : 10} />
           <div style={{ marginTop: 'var(--sp-4)' }}>
             <Button onClick={() => setTout((v) => !v)} aria-expanded={tout}>{tout ? 'Afficher les 10 premières' : `Afficher les ${n - 10} autres missions`}</Button>
@@ -165,9 +182,9 @@ function ToutPublic({ sim }: { sim: Simulateur }) {
   const sur100 = (md: number) => (md / d.total_md) * 100;
   const sec = (c: string) => d.secteurs.find((x) => x.code === c)?.md ?? 0;
   const parts = [
-    { cle: 'secu', nom: 'Sécurité sociale', md: sec('S1314'), detail: 'retraites, santé, famille' },
-    { cle: 'etat', nom: 'État et ses opérateurs', md: sec('S13111') + sec('S13112'), detail: 'le budget de ton ticket en fait partie', ici: true },
-    { cle: 'local', nom: 'Collectivités locales', md: sec('S1313'), detail: 'communes, départements, régions' },
+    { cle: 'secu', nom: 'Sécurité sociale', md: sec('S1314'), detail: 'retraites, santé, famille', cest: 'Les caisses de retraite, d’assurance maladie, d’allocations familiales et de chômage. Elle est financée surtout par les cotisations et la CSG, pas par le budget de l’État.' },
+    { cle: 'etat', nom: 'État et ses opérateurs', md: sec('S13111') + sec('S13112'), detail: 'le budget de ton ticket en fait partie', ici: true, cest: 'Les ministères et les organismes qui en dépendent (universités, agences). Le budget général, détaillé mission par mission au-dessus, en est le cœur.' },
+    { cle: 'local', nom: 'Collectivités locales', md: sec('S1313'), detail: 'communes, départements, régions', cest: 'Les communes, les départements et les régions : écoles primaires, routes locales, aide sociale, transports régionaux. Elles sont financées par les impôts locaux et des dotations de l’État.' },
   ];
   const top = [...d.fonctions].sort((a, b) => b.md - a.md).slice(0, 5);
   const reste = d.total_md - top.reduce((a, f) => a + f.md, 0);
@@ -175,11 +192,12 @@ function ToutPublic({ sim }: { sim: Simulateur }) {
   const eurosFonctions = arrondir100([...top.map((f) => f.md), reste]);
   return (
     <Card kicker="Vue d’ensemble" title={`L’État n’est qu’une partie : sur 100\u00a0€ de dépense publique en ${d.annee}`}
-      desc={`En ${d.annee}, l’ensemble des administrations publiques a dépensé ${frNum(d.total_md, 0)} milliards d’euros. Ton impôt sur le revenu va au budget de l’État. La CSG, les cotisations et les impôts locaux financent surtout le reste.`}>
+      desc={<>La question : l’État dépense-t-il tout l’argent public ? Non, c’est une partie. En {d.annee}, l’ensemble des <Terme t="administrations publiques">administrations publiques</Terme> a dépensé {frNum(d.total_md, 0)} milliards d’euros. Ton impôt sur le revenu va au budget de l’État ; la CSG, les cotisations et les impôts locaux financent surtout la Sécurité sociale et les collectivités. Sur 100 €, voici qui dépense, puis pour quoi.</>}>
+      <p className="ui-keymsg"><strong>À retenir :</strong> la Sécurité sociale dépense à elle seule {eurosParts[0]} € sur 100 €, bien plus que l’État.</p>
       <ul className="ui-part" aria-label="Qui dépense, sur 100 € de dépense publique">
         {parts.map((p, i) => (
           <li key={p.cle} className={`ui-part__ligne${p.ici ? ' is-ici' : ''}`}>
-            <span className="ui-part__nom">{p.nom}<small>{p.detail}</small></span>
+            <span className="ui-part__nom"><Bulle contenu={<>{p.cest} <span className="tnum">{frNum(p.md, 0)} Md€ en {d.annee}, soit {frNum(sur100(p.md), 1)} % de la dépense publique.</span></>}>{p.nom}</Bulle><small>{p.detail}</small></span>
             <span className="ui-part__barre" aria-hidden><i style={{ width: `${sur100(p.md)}%` }} /></span>
             <strong className="ui-part__val tnum">{eurosParts[i]} €</strong>
           </li>
