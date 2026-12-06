@@ -28,6 +28,8 @@ for (const w of [390, 1280]) {
   await p.waitForSelector('dialog.pt[open] .pt__apercu img');
   await runAxe(`${w}-recap-partager`);
   await p.keyboard.press('Escape');
+  await p.goto(url + 'niches-fiscales/', { waitUntil: 'networkidle' });
+  await runAxe(`${w}-niches`);
   await p.goto(url + 'deputes/', { waitUntil: 'networkidle' });
   await p.waitForSelector('.dp-hemi');
   await runAxe(`${w}-deputes`);

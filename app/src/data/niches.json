@@ -1,0 +1,135 @@
+{
+ "meta": {
+  "note": "Généré par data/niches/build_niches.py. Aucun chiffre saisi à la main.",
+  "source": "Budget vert du projet de loi de finances pour 2026 (ministère de l’Économie et des Finances), lignes « Dépenses fiscales »",
+  "source_url": "https://www.data.gouv.fr/datasets/plf-2026-budget-vert",
+  "annee": "PLF 2026 (prévision)",
+  "unite": "millions d’euros"
+ },
+ "total_meur": 88269.0,
+ "total_2025_meur": 90125.0,
+ "n_lignes": 483,
+ "n_chiffrees": 346,
+ "par_impot_meur": {
+  "Impôt sur le revenu": 41298.0,
+  "Impôt sur le revenu et impôt sur les sociétés": 14418.0,
+  "Taxe sur la valeur ajoutée": 12366.0,
+  "Accise sur les énergies": 7542.0,
+  "Droits d'enregistrement et de timbre": 4478.0,
+  "Impôt sur les sociétés": 3711.0,
+  "Autres droits": 2719.0,
+  "Impôts locaux": 1516.0,
+  "Autres impôts directs": 221.0
+ },
+ "top": [
+  {
+   "code": "200302",
+   "libelle": "Crédit d'impôt en faveur de la recherche",
+   "impot": "Impôt sur le revenu et impôt sur les sociétés",
+   "mission": "Recherche et enseignement supérieur",
+   "m2024": 7800.0,
+   "m2025": 8068.0,
+   "m2026": 8041.0
+  },
+  {
+   "code": "110246",
+   "libelle": "Crédit d'impôt au titre de l'emploi d'un salarié à domicile",
+   "impot": "Impôt sur le revenu",
+   "mission": "Travail, emploi et administration des ministères sociaux",
+   "m2024": 6420.0,
+   "m2025": 7029.0,
+   "m2026": 7208.0
+  },
+  {
+   "code": "120401",
+   "libelle": "Abattement de 10 % sur le montant des pensions (y compris les pensions alimentaires) et des retraites",
+   "impot": "Impôt sur le revenu",
+   "mission": "Solidarité, insertion et égalité des chances",
+   "m2024": 4803.0,
+   "m2025": 5322.0,
+   "m2026": 4665.0
+  },
+  {
+   "code": "520110",
+   "libelle": "Exonération partielle, sous certaines conditions, de droits de mutation à titre gratuit lors de la transmission d'entreprises exploitées sous la forme individuelle ou détenues sous forme sociale",
+   "impot": "Droits d'enregistrement et de timbre",
+   "mission": "Économie",
+   "m2024": 5000.0,
+   "m2025": 4000.0,
+   "m2026": 4000.0
+  },
+  {
+   "code": "120108",
+   "libelle": "Exonération des sommes versées au titre de la participation, de l'intéressement, de l'abondement ou d'un partage de plus-value, aux plans d'épargne salariale et aux plans d'épargne retraite d'entreprise collectifs ou obligatoires",
+   "impot": "Impôt sur le revenu",
+   "mission": "Engagements financiers de l'État",
+   "m2024": 2890.0,
+   "m2025": 2890.0,
+   "m2026": 2890.0
+  },
+  {
+   "code": "730213",
+   "libelle": "Taux de 10 % pour les travaux d’amélioration, de transformation, d’aménagement et d’entretien, autres que les travaux de rénovation énergétiques soumis au taux de 5,5 % en application de l’article 278-0 bis A, portant sur les logements achevés depuis plus de deux ans",
+   "impot": "Taxe sur la valeur ajoutée",
+   "mission": "Cohésion des territoires",
+   "m2024": 2195.0,
+   "m2025": 2205.0,
+   "m2026": 2465.0
+  },
+  {
+   "code": "730221",
+   "libelle": "Taux de 10% pour la restauration commerciale (consommation sur place et vente à emporter en vue d'une consommation immédiate)",
+   "impot": "Taxe sur la valeur ajoutée",
+   "mission": "Économie",
+   "m2024": 2025.0,
+   "m2025": 2035.0,
+   "m2026": 2275.0
+  },
+  {
+   "code": "120146",
+   "libelle": "Exonération de l’impôt sur le revenu, sous certaines conditions et limites, des rémunérations versées à raison des heures supplémentaires et complémentaires réalisées à compter du 1er janvier 2019",
+   "impot": "Impôt sur le revenu",
+   "mission": "Travail, emploi et administration des ministères sociaux",
+   "m2024": 2144.0,
+   "m2025": 2212.0,
+   "m2026": 2250.0
+  },
+  {
+   "code": "110201",
+   "libelle": "Réduction d'impôt au titre des dons",
+   "impot": "Impôt sur le revenu",
+   "mission": "Sport, jeunesse et vie associative",
+   "m2024": 1990.0,
+   "m2025": 2204.0,
+   "m2026": 2204.0
+  },
+  {
+   "code": "110203",
+   "libelle": "Crédit d'impôt pour frais de garde des enfants âgés de moins de 6 ans",
+   "impot": "Impôt sur le revenu",
+   "mission": "Solidarité, insertion et égalité des chances",
+   "m2024": 1737.0,
+   "m2025": 1799.0,
+   "m2026": 1799.0
+  },
+  {
+   "code": "210309",
+   "libelle": "Réduction d'impôt au titre des dons faits par les entreprises à des oeuvres ou organismes d'intérêt général",
+   "impot": "Impôt sur le revenu et impôt sur les sociétés",
+   "mission": "Sport, jeunesse et vie associative",
+   "m2024": 1635.0,
+   "m2025": 1730.0,
+   "m2026": 1730.0
+  },
+  {
+   "code": "800229",
+   "libelle": "Tarif réduit (remboursement) pour les gazoles, les fiouls lourds et les gaz de pétrole liquéfiés utilisés pour les travaux agricoles et forestiers",
+   "impot": "Accise sur les énergies",
+   "mission": "Agriculture, alimentation, forêt et affaires rurales",
+   "m2024": 1754.0,
+   "m2025": 2147.0,
+   "m2026": 1693.0
+  }
+ ],
+ "part_des_12_premieres_pct": 46.7
+}

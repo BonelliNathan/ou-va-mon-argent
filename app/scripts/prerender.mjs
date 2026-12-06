@@ -109,7 +109,7 @@ write('llms.txt', `# Où va mon argent
 Règles de lecture : les montants d’aide sont en dollars US courants (OCDE) ; une offre unique n’est pas une preuve d’irrégularité ; la répartition du simulateur est une convention de prorata (aucun impôt n’est affecté à une dépense précise) ; la TVA du simulateur est une estimation à partir de la consommation moyenne des ménages (Insee 2025).
 
 ## Pages
-${idx.filter((p) => ['accueil', 'recap', 'deputes', 'aide', 'marches', 'prix', 'argent', 'europe'].includes(p.r.page)).map((p) => `- [${titre(p)}](${abs(p.r.path)}index.md) : ${p.r.description}`).join('\n')}
+${idx.filter((p) => ['accueil', 'recap', 'niches', 'deputes', 'aide', 'marches', 'prix', 'argent', 'europe'].includes(p.r.page)).map((p) => `- [${titre(p)}](${abs(p.r.path)}index.md) : ${p.r.description}`).join('\n')}
 
 ## Méthode, questions et données
 ${idx.filter((p) => ['methode', 'questions', 'donnees'].includes(p.r.page)).map((p) => `- [${titre(p)}](${abs(p.r.path)}index.md) : ${p.r.description}`).join('\n')}

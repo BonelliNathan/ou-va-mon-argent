@@ -1,0 +1,59 @@
+#!/usr/bin/env python3
+"""Page « Niches fiscales » (app/src/data/niches.json) : dépenses fiscales du PLF 2026, d'après le « Budget vert » (data.gouv.fr).
+Lit data/fiscal/budget_vert_plf2026.csv (copie du fichier officiel ; `--verifier` le compare au fichier en ligne par empreinte SHA-256).
+Colonnes utilisées : « Type dépense » = « Dépenses fiscales », « Impôt », « Code dépense », « Libellé », « Mission », et les montants
+(euros dans le fichier, convertis en M€) « Exécution 2024 », « LFI 2025 (prévision 2025 si dépense fiscale) », « PLF 2026 (prévision 2026 si dépense fiscale) ».
+Les valeurs « ε » (moins de 0,5 M€) et « nc » (non chiffrable) ne sont pas comptées. Rien n'est saisi à la main.
+Lancer : python3 data/niches/build_niches.py [--verifier]
+"""
+import csv, io, json, hashlib, pathlib, sys, urllib.request
+
+R = pathlib.Path(__file__).resolve().parents[2]
+SRC = R / 'data/fiscal/budget_vert_plf2026.csv'
+raw = SRC.read_text(encoding='utf-8-sig').lstrip('\ufeff')
+rows = list(csv.reader(io.StringIO(raw), delimiter=';'))
+h = rows[0]
+col = lambda deb: next(i for i, c in enumerate(h) if c.replace('\n', ' ').strip().startswith(deb))
+iT, iM, iI, iC, iL = col('Type dépense'), col('Mission'), col('Impôt'), col('Code dépense'), col('Libellé')
+i24, i25, i26 = col('Exécution 2024'), col('LFI 2025'), col('PLF 2026')
+
+def val(s):
+    s = (s or '').strip().replace('\u202f', '').replace('\xa0', '').replace(' ', '').replace(',', '.')
+    try:
+        return float(s) / 1e6  # le fichier est en euros
+    except ValueError:
+        return None
+
+niches = []
+for r in rows[1:]:
+    if len(r) <= i26 or r[iT].strip() != 'Dépenses fiscales':
+        continue
+    m26 = val(r[i26])
+    niches.append({'code': r[iC].strip(), 'libelle': ' '.join(r[iL].split()), 'impot': r[iI].strip(), 'mission': r[iM].strip(),
+                   'm2024': val(r[i24]), 'm2025': val(r[i25]), 'm2026': m26})
+chiffrees = [n for n in niches if n['m2026'] is not None]
+total = sum(n['m2026'] for n in chiffrees)
+par_impot = {}
+for n in chiffrees:
+    par_impot[n['impot']] = par_impot.get(n['impot'], 0) + n['m2026']
+top = sorted(chiffrees, key=lambda n: -n['m2026'])[:12]
+out = {
+    'meta': {'note': 'Généré par data/niches/build_niches.py. Aucun chiffre saisi à la main.',
+             'source': 'Budget vert du projet de loi de finances pour 2026 (ministère de l’Économie et des Finances), lignes « Dépenses fiscales »',
+             'source_url': 'https://www.data.gouv.fr/datasets/plf-2026-budget-vert', 'annee': 'PLF 2026 (prévision)', 'unite': 'millions d’euros'},
+    'total_meur': round(total, 1), 'total_2025_meur': round(sum(n['m2025'] or 0 for n in chiffrees), 1),
+    'n_lignes': len(niches), 'n_chiffrees': len(chiffrees),
+    'par_impot_meur': {k: round(v, 1) for k, v in sorted(par_impot.items(), key=lambda kv: -kv[1])},
+    'top': top,
+    'part_des_12_premieres_pct': round(100 * sum(n['m2026'] for n in top) / total, 1),
+}
+dest = R / 'app/src/data/niches.json'
+dest.write_text(json.dumps(out, ensure_ascii=False, indent=1) + '\n')
+print('écrit', dest, '| total', out['total_meur'], 'M€ |', out['n_chiffrees'], 'chiffrées sur', out['n_lignes'])
+
+if '--verifier' in sys.argv:
+    api = json.load(urllib.request.urlopen(urllib.request.Request('https://www.data.gouv.fr/api/1/datasets/plf-2026-budget-vert/', headers={'User-Agent': 'Mozilla/5.0'}), timeout=60))
+    res = [x for x in api['resources'] if x.get('format', '').lower() == 'csv'][0]
+    en_ligne = urllib.request.urlopen(urllib.request.Request(res['url'], headers={'User-Agent': 'Mozilla/5.0'}), timeout=120).read()
+    a, b = hashlib.sha256(en_ligne).hexdigest(), hashlib.sha256(SRC.read_bytes()).hexdigest()
+    print('fichier en ligne', res['url'], '\nidentique à la copie locale :', a == b)

@@ -1,5 +1,5 @@
 // Table des pages : chemin, vue, titre, description, indexation. Fichier sans import (lu aussi par scripts/prerender.mjs).
-export type Page = 'accueil' | 'recap' | 'deputes' | 'europe' | 'aide' | 'marches' | 'prix' | 'argent' | 'methode' | 'questions' | 'donnees' | 'accessibilite' | 'facile' | 'introuvable';
+export type Page = 'accueil' | 'recap' | 'niches' | 'deputes' | 'europe' | 'aide' | 'marches' | 'prix' | 'argent' | 'methode' | 'questions' | 'donnees' | 'accessibilite' | 'facile' | 'introuvable';
 export type RouteDef = {
   path: string;
   page: Page;
@@ -23,6 +23,9 @@ export const ROUTES: RouteDef[] = [
   { path: '/ticket-de-la-france/', page: 'recap', mode: 'simple', data: ['simulateur.json'],
     title: `Le ticket de la France : recettes, dépenses, déficit, dette, Europe et aide en un coup d’œil · ${SITE}`,
     description: 'Tout le site sur un ticket de caisse : ce que l’État encaisse, ce qu’il dépense par mission, le déficit et la dette, l’Union européenne, l’aide à l’étranger et les achats publics, avec un lien vers chaque page détaillée.' },
+  { path: '/niches-fiscales/', page: 'niches', mode: 'simple', data: [],
+    title: `Niches fiscales : ce que l’État renonce à encaisser, les plus grosses en 2026 · ${SITE}`,
+    description: 'Les dépenses fiscales (niches) coûtent environ 88 Md€ de recettes en 2026 d’après le projet de loi de finances : coût total, plus grosses niches, qui en profite, avec la source (Budget vert PLF 2026).' },
   { path: '/deputes/', page: 'deputes', mode: 'simple', data: [],
     title: `Ce que coûte un député : salaire, avantages, hémicycle et participation aux votes · ${SITE}`,
     description: 'Indemnité, dotation de frais, collaborateurs, transports, retraite d’un député en 2026 (Assemblée nationale), l’hémicycle des 577 sièges par groupe politique, et la participation de chaque député aux scrutins publics et aux commissions.' },

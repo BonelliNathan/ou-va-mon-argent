@@ -5,6 +5,7 @@ import { MonArgentView } from './components/MonArgent';
 import { ContentPage } from './components/ContentPage';
 import { Accueil } from './components/Accueil';
 import { Europe } from './components/Europe';
+import { Niches } from './components/Niches';
 import { Recap } from './components/Recap';
 const Deputes = lazy(() => import('./components/Deputes').then((m) => ({ default: m.Deputes })));
 import { useSimulateur } from './hooks/useSimulateur';
@@ -235,7 +236,7 @@ export default function App() {
             </div>
           </>
         ) : (
-          route.page === 'accueil' ? <Accueil sim={sim} /> : route.page === 'europe' ? <Europe sim={sim} /> : route.page === 'recap' ? <Recap sim={sim} argent={argent} /> : route.page === 'deputes' ? <Suspense fallback={<div className="ui-container"><div className="ui-skeleton" style={{ height: 520 }} aria-label="Chargement de la page" /></div>}><Deputes /></Suspense> : <ContentPage page={route.page} />
+          route.page === 'accueil' ? <Accueil sim={sim} /> : route.page === 'europe' ? <Europe sim={sim} /> : route.page === 'recap' ? <Recap sim={sim} argent={argent} /> : route.page === 'niches' ? <Niches /> : route.page === 'deputes' ? <Suspense fallback={<div className="ui-container"><div className="ui-skeleton" style={{ height: 520 }} aria-label="Chargement de la page" /></div>}><Deputes /></Suspense> : <ContentPage page={route.page} />
         )}
       </main>
 

@@ -35,5 +35,8 @@ export const TERMES = {
   'délégation de vote': 'Un député absent peut, pour des motifs fixés par la loi (maladie, mission, etc.), confier son vote à un collègue présent. Son vote est alors compté à son nom.',
   hémicycle: 'La salle où siègent les 577 députés. Les groupes politiques s’y répartissent, de la gauche à la droite.',
   'groupe politique': 'Un regroupement de députés qui ont des positions proches. Il faut au moins 15 députés pour en former un ; les autres sont « non inscrits ».',
+  'dépense fiscale': 'Une règle fiscale qui fait payer moins d’impôt à certains (crédit d’impôt, abattement, taux réduit) : l’État renonce à une recette. On dit aussi « niche fiscale ».',
+  'crédit d’impôt': 'Une somme retranchée de l’impôt à payer. Si elle dépasse l’impôt dû, l’État peut verser la différence.',
+  abattement: 'Une part du revenu ou de la valeur qui n’est pas prise en compte pour calculer l’impôt.',
 } as const;
 export type Terme = keyof typeof TERMES;
