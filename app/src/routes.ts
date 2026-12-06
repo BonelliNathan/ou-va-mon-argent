@@ -1,5 +1,5 @@
 // Table des pages : chemin, vue, titre, description, indexation. Fichier sans import (lu aussi par scripts/prerender.mjs).
-export type Page = 'accueil' | 'recap' | 'europe' | 'aide' | 'marches' | 'prix' | 'argent' | 'methode' | 'questions' | 'donnees' | 'accessibilite' | 'facile' | 'introuvable';
+export type Page = 'accueil' | 'recap' | 'deputes' | 'europe' | 'aide' | 'marches' | 'prix' | 'argent' | 'methode' | 'questions' | 'donnees' | 'accessibilite' | 'facile' | 'introuvable';
 export type RouteDef = {
   path: string;
   page: Page;
@@ -23,6 +23,9 @@ export const ROUTES: RouteDef[] = [
   { path: '/ticket-de-la-france/', page: 'recap', mode: 'simple', data: ['simulateur.json'],
     title: `Le ticket de la France : recettes, dépenses, déficit, dette, Europe et aide en un coup d’œil · ${SITE}`,
     description: 'Tout le site sur un ticket de caisse : ce que l’État encaisse, ce qu’il dépense par mission, le déficit et la dette, l’Union européenne, l’aide à l’étranger et les achats publics, avec un lien vers chaque page détaillée.' },
+  { path: '/deputes/', page: 'deputes', mode: 'simple', data: [],
+    title: `Ce que coûte un député : salaire, avantages, hémicycle et participation aux votes · ${SITE}`,
+    description: 'Indemnité, dotation de frais, collaborateurs, transports, retraite d’un député en 2026 (Assemblée nationale), l’hémicycle des 577 sièges par groupe politique, et la participation de chaque député aux scrutins publics et aux commissions.' },
   { path: '/aide/', page: 'aide', mode: 'simple', og: 'og/aide.png', data: ['aide-app.json', 'simulateur.json'],
     title: `Aide publique au développement de la France : où va l’argent ? · ${SITE}`,
     description: 'Ce que la France paie pour l’aide au développement, en direct ou via les organisations internationales et l’Union européenne, d’après l’OCDE (2024). Dons et prêts séparés, chiffres sourcés.' },

@@ -16,7 +16,7 @@ const NB = '\u00a0';
 const E = recap.etat_2026;
 const md = (meur: number, d = 1) => `${frNum(meur / 1000, d)}${NB}Md€`;
 
-function Ligne({ label, valeur, voir, fort, sous }: { label: ReactNode; valeur: ReactNode; voir?: { to: string; texte: string }; fort?: boolean; sous?: ReactNode }) {
+export function Ligne({ label, valeur, voir, fort, sous }: { label: ReactNode; valeur: ReactNode; voir?: { to: string; texte: string }; fort?: boolean; sous?: ReactNode }) {
   return (
     <div className="tk-ligne" data-fort={fort || undefined}>
       <span className="tk-ligne__label">{label}</span>

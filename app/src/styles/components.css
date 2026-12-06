@@ -767,3 +767,62 @@ main { padding-bottom: var(--sp-16); }
 .tk-ligne__voir--seul { display: block; padding-top: var(--sp-1); }
 .tk-ligne[data-fort] .tk-ligne__label { font-weight: var(--fw-semibold); }
 .tk-total { margin-top: var(--sp-3); }
+
+/* ---------- Page « Ce que coûte un député » (/deputes/) ---------- */
+.dp { display: grid; gap: var(--sp-8); padding-block: var(--sp-5) var(--sp-8); }
+.dp-ticket { max-width: 460px; width: 100%; margin-inline: auto; }
+.dp-section { display: grid; gap: var(--sp-4); min-width: 0; }
+.dp-section h2 { margin: 0; font-family: var(--font-display); font-size: var(--fs-xl); line-height: var(--lh-tight); }
+.dp-intro { margin: 0; max-width: 62ch; color: var(--c-ink-2); }
+.dp-petit { margin: 0; max-width: 70ch; font-size: var(--fs-sm); color: var(--c-ink-2); }
+.dp-muted { color: var(--c-muted); }
+.dp-puce { display: inline-block; width: 0.75em; height: 0.75em; border-radius: 50%; border: 1px solid var(--c-rule); vertical-align: -0.05em; flex: none; }
+.dp-legende { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.dp-chip { display: inline-flex; align-items: center; gap: var(--sp-2); min-height: 36px; padding: 0 var(--sp-3); border: 1.5px solid var(--c-line-strong); background: var(--c-surface); color: var(--c-ink); font: inherit; font-size: var(--fs-sm); cursor: pointer; }
+.dp-chip:hover { border-color: var(--c-ink); }
+.dp-chip[aria-pressed='true'] { border-color: var(--c-ink); background: var(--c-tab-active); color: var(--c-on-tab-active); }
+.dp-chip__code { font-weight: 700; }
+.dp-chip__n { font-family: var(--font-mono); font-size: var(--fs-xs); opacity: 0.85; }
+.dp-legende__etat { margin: 0; min-height: 1.5em; font-size: var(--fs-sm); color: var(--c-ink-2); }
+.dp-lien { padding: 0; border: 0; background: none; color: var(--c-brand-ink); font: inherit; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; text-align: left; }
+.dp-scene { display: grid; gap: var(--sp-3); }
+.dp-hemi { display: block; width: 100%; height: auto; aspect-ratio: 640 / 340; }
+.dp-siege { cursor: pointer; outline: none; }
+.dp-siege circle { stroke: var(--c-rule); stroke-opacity: 0.35; stroke-width: 0.6; }
+.dp-siege[data-vide] circle { stroke-dasharray: 1.5 1.5; stroke-opacity: 0.7; cursor: default; }
+.dp-siege[data-dim] { opacity: 0.16; }
+.dp-siege[data-sel] circle { stroke: var(--c-ink); stroke-opacity: 1; stroke-width: 2; }
+.dp-siege:hover circle { stroke: var(--c-ink); stroke-opacity: 1; stroke-width: 1.4; }
+.dp-siege:focus-visible circle { stroke: var(--c-brand); stroke-opacity: 1; stroke-width: 3; }
+.dp-recherche { display: grid; gap: var(--sp-1); max-width: 26rem; font-size: var(--fs-sm); font-weight: var(--fw-semibold); }
+.dp-recherche input { min-height: 44px; padding: 0 var(--sp-3); border: 1.5px solid var(--c-rule); background: var(--c-surface); color: var(--c-ink); font: inherit; font-weight: 400; }
+.dp-fiche { display: grid; gap: var(--sp-3); align-content: start; min-height: 28rem; padding: var(--sp-5); background: var(--c-surface); border: 1.5px solid var(--c-rule); }
+.dp-fiche--vide { color: var(--c-ink-2); }
+.dp-fiche p { margin: 0; }
+.dp-fiche__titre { display: flex; align-items: center; gap: var(--sp-2); font-family: var(--font-display); font-size: var(--fs-lg); font-weight: 700; line-height: var(--lh-tight); }
+.dp-fiche__sous { font-size: var(--fs-sm); color: var(--c-ink-2); }
+.dp-fiche__bloc { display: grid; gap: var(--sp-1); padding-top: var(--sp-3); border-top: 1px dashed var(--c-line-strong); }
+.dp-fiche__h { font-family: var(--font-mono); font-size: var(--fs-xs); font-weight: 700; color: var(--c-muted); text-transform: uppercase; letter-spacing: 0.04em; }
+.dp-fiche__fait { font-size: var(--fs-base); }
+.dp-fiche__petit { font-size: var(--fs-sm); color: var(--c-ink-2); }
+.dp-fiche .tk-ligne__voir { grid-column: 1 / -1; }
+.dp-table { width: 100%; }
+.dp-table .num { text-align: right; white-space: nowrap; }
+.dp-table thead th.num { white-space: normal; line-height: 1.2; overflow-wrap: normal; word-break: keep-all; }
+.dp-table th:first-child { width: 22%; }
+.dp-table th:nth-child(2) { width: 12%; }
+.dp-table th:nth-child(n+3) { width: 22%; }
+.dp-table th[scope='row'] { font-weight: var(--fw-semibold); text-align: left; }
+.dp-table__total th, .dp-table__total td { border-top: 2px solid var(--c-rule); font-weight: 700; }
+.dp-plus { margin: 0; }
+.dp-sources ul { margin: 0; padding-left: var(--sp-5); display: grid; gap: var(--sp-1); font-size: var(--fs-sm); }
+@media (min-width: 900px) {
+  .dp-scene { grid-template-columns: 1fr; }
+  .dp-fiche { min-height: 26rem; }
+}
+.dp-table caption { text-align: left; padding: var(--sp-2) var(--sp-3); font-size: var(--fs-sm); color: var(--c-ink-2); }
+@media (max-width: 640px) {
+  .dp-nomlong { display: none; }
+  .dp-table { font-size: var(--fs-xs); table-layout: fixed; }
+  .dp-table th, .dp-table td { padding: 0.4em 0.2em; }
+}

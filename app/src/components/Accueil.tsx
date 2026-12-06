@@ -15,6 +15,7 @@ const RUBRIQUES: { path: string; titre: string; texte: string }[] = [
   { path: '/europe/', titre: 'France et Europe', texte: 'Ce que la France verse à l’Union européenne, ce qui revient en France, et le solde.' },
   { path: '/marches/', titre: 'Marchés publics', texte: 'Quand une administration achète quelque chose, combien d’entreprises répondent ? Parfois une seule.' },
   { path: '/prix/', titre: 'Prix unitaires', texte: 'Ce que coûtent certains achats publics, comme une chaise d’école.' },
+  { path: '/deputes/', titre: 'Ce que coûte un député', texte: 'Salaire, avantages et moyens de travail d’un député, l’hémicycle par groupe, et ce que disent les données officielles de sa participation.' },
   { path: '/methode/', titre: 'Méthode et sources', texte: 'D’où viennent les chiffres, comment ils sont calculés, et leurs limites.' },
 ];
 

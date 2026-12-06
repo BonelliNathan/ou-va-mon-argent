@@ -78,15 +78,21 @@ for (const w of WIDTHS) {
     report.push({ tag: `${w}-accueil`, ...r });
     if (!noShots) await page.screenshot({ path: path.join(out, `${w}-accueil.png`), fullPage: true });
   }
-  { // /europe/ (pas de mode Simple/Détaillé)
-    await page.locator('[data-sujet="europe"]').first().click();
-    await page.waitForLoadState('networkidle');
-    await page.waitForTimeout(500);
-    const r = await page.evaluate(mesureOverflow);
-    report.push({ tag: `${w}-europe`, ...r });
-    if (!noShots) {
-      await page.evaluate(() => window.scrollTo(0, 0));
-      await page.screenshot({ path: path.join(out, `${w}-europe.png`), fullPage: true });
+  { // /europe/ et /deputes/ (pas de mode Simple/Détaillé)
+    for (const s of ['europe', 'deputes']) {
+      const lien = page.locator(`[data-sujet="${s}"]`);
+      if (await lien.count()) await lien.first().click();
+      else await page.goto(url + s + '/', { waitUntil: 'networkidle' });
+      await page.waitForLoadState('networkidle');
+      if (s === 'deputes') await page.waitForSelector('.dp-hemi');
+      await page.waitForTimeout(500);
+      const r = await page.evaluate(mesureOverflow);
+      report.push({ tag: `${w}-${s}`, ...r });
+      if (!noShots) {
+        await page.evaluate(() => window.scrollTo(0, 0));
+        await page.screenshot({ path: path.join(out, `${w}-${s}.png`), fullPage: true });
+        if (s === 'deputes' && (w === 390 || w === 1280)) await page.screenshot({ path: path.join(out, `${w}-${s}-ecran.png`) });
+      }
     }
   }
   for (const s of SUJETS) {

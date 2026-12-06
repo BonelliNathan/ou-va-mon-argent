@@ -27,5 +27,13 @@ export const TERMES = {
   'versé brut': 'Ce que la France a envoyé au pays dans l’année, dons et prêts, avant de retirer ce que le pays rembourse.',
   'remboursements de prêts': 'Ce qu’un pays rend à la France sur des prêts anciens. C’est de l’argent qui rentre, pas de l’aide.',
   'solde net': 'Versé moins remboursements. Il peut être négatif quand un pays rembourse plus qu’il ne reçoit : ce n’est pas une aide négative.',
+  'indemnité parlementaire': 'Le salaire d’un député, fixé par la loi : une indemnité de base, une indemnité de résidence (3 %) et une indemnité de fonction (25 %). Elle est imposable.',
+  DFP: 'Dotation de fonctionnement parlementaire : une avance mensuelle pour payer les frais du mandat (permanence, déplacements en taxi, matériel). Ce n’est pas un salaire ; son usage est contrôlé par le déontologue de l’Assemblée.',
+  'crédit collaborateurs': 'Une enveloppe mensuelle qui sert à payer les collaborateurs du député (jusqu’à cinq). Le député est leur employeur ; l’argent va aux collaborateurs, pas à lui.',
+  'scrutin public': 'Un vote où chaque député est enregistré par son nom (pour, contre, abstention). La plupart des votes se font à main levée et ne laissent aucune trace par député.',
+  'scrutin solennel': 'Un scrutin public annoncé à l’avance, sur l’ensemble d’un texte ou une motion de censure. C’est ce vote que le Règlement de l’Assemblée prend en compte pour une retenue sur l’indemnité de fonction.',
+  'délégation de vote': 'Un député absent peut, pour des motifs fixés par la loi (maladie, mission, etc.), confier son vote à un collègue présent. Son vote est alors compté à son nom.',
+  hémicycle: 'La salle où siègent les 577 députés. Les groupes politiques s’y répartissent, de la gauche à la droite.',
+  'groupe politique': 'Un regroupement de députés qui ont des positions proches. Il faut au moins 15 députés pour en former un ; les autres sont « non inscrits ».',
 } as const;
 export type Terme = keyof typeof TERMES;

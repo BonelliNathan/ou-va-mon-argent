@@ -15,7 +15,7 @@ const stop = () => { try { process.kill(-srv.pid); } catch { /* déjà arrêté 
 const B = `http://127.0.0.1:${port}/ou-va-mon-argent/`;
 for (let i = 0; i < 60; i++) { try { await fetch(B); break; } catch { await new Promise((r) => setTimeout(r, 200)); } }
 
-const PAGES = process.env.PAGES != null ? process.env.PAGES.split(',').filter((x) => x !== '-').map((x) => (x === '/' ? '' : x)) : ['', 'aide/', 'europe/', 'marches/', 'prix/', 'mon-argent/', 'mon-argent/detaille/', 'aide/detaille/', 'marches/detaille/', 'methode/', 'questions-frequentes/', 'donnees/'];
+const PAGES = process.env.PAGES != null ? process.env.PAGES.split(',').filter((x) => x !== '-').map((x) => (x === '/' ? '' : x)) : ['', 'aide/', 'deputes/', 'europe/', 'marches/', 'prix/', 'mon-argent/', 'mon-argent/detaille/', 'aide/detaille/', 'marches/detaille/', 'methode/', 'questions-frequentes/', 'donnees/'];
 // Parcours du simulateur complet : à chaque question, un choix puis « Suivant » (mode simple et détaillé, jusqu'au ticket).
 const PARCOURS = { 'mon-argent/': 6, 'mon-argent/detaille/': 11 };
 const LARGEURS = [390, 1280];
@@ -111,9 +111,21 @@ for (const w of LARGEURS) {
     await p.goto(B + page, { waitUntil: 'networkidle' });
     await p.waitForTimeout(1500);
     const n = await p.locator(SEL).count();
+    // Hémicycle : 577 sièges identiques. On en teste un échantillon (extrémités, quarts, un siège vide), pas les 577.
+    const nSieges = await p.locator('.dp-siege').count();
+    const echantillons = nSieges ? new Set([0, Math.floor((nSieges - 1) / 4), Math.floor((nSieges - 1) / 2), Math.floor((3 * (nSieges - 1)) / 4), nSieges - 1]) : new Set();
+    let siegesVus = 0, videVu = false;
     for (let k = 0; k < n; k++) {
       let el = p.locator(SEL).nth(k);
       if (!(await el.isVisible().catch(() => false))) continue;
+      const estSiege = await el.evaluate((e) => e.classList.contains('dp-siege')).catch(() => false);
+      if (estSiege) {
+        const vide = await el.evaluate((e) => e.getAttribute('data-vide') != null);
+        const garder = echantillons.has(siegesVus) || (vide && !videVu);
+        if (vide) videVu = true;
+        siegesVus++;
+        if (!garder) continue;
+      }
       // « Partager » ouvre une fenêtre modale : testé à part (ouverture, réglages, fermeture), voir plus bas.
       if (await el.evaluate((e) => !!e.closest('.ui-partage, dialog')).catch(() => false)) continue;
       // Case à cocher masquée (interrupteur) : viser le libellé visible, comme un vrai clic.

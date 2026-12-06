@@ -1,4 +1,4 @@
-import { Suspense, useEffect, useRef, useState } from 'react';
+import { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import { DetailedView, MarchesView, PrixUnitairesView, SimpleView } from './vues';
 import { Hero } from './components/Hero';
 import { MonArgentView } from './components/MonArgent';
@@ -6,6 +6,7 @@ import { ContentPage } from './components/ContentPage';
 import { Accueil } from './components/Accueil';
 import { Europe } from './components/Europe';
 import { Recap } from './components/Recap';
+const Deputes = lazy(() => import('./components/Deputes').then((m) => ({ default: m.Deputes })));
 import { useSimulateur } from './hooks/useSimulateur';
 import { useMonArgent } from './hooks/useMonArgent';
 import { BrandMark } from './components/Brand';
@@ -31,6 +32,7 @@ const MODES: { value: Mode; label: string }[] = [
 ];
 const PIED: [string, string][] = [
   ['/methode/', 'Méthode'],
+  ['/deputes/', 'Ce que coûte un député'],
   ['/questions-frequentes/', 'Questions fréquentes'],
   ['/donnees/', 'Données à télécharger'],
   ['/lecture-facile/', 'Facile à lire'],
@@ -233,7 +235,7 @@ export default function App() {
             </div>
           </>
         ) : (
-          route.page === 'accueil' ? <Accueil sim={sim} /> : route.page === 'europe' ? <Europe sim={sim} /> : route.page === 'recap' ? <Recap sim={sim} argent={argent} /> : <ContentPage page={route.page} />
+          route.page === 'accueil' ? <Accueil sim={sim} /> : route.page === 'europe' ? <Europe sim={sim} /> : route.page === 'recap' ? <Recap sim={sim} argent={argent} /> : route.page === 'deputes' ? <Suspense fallback={<div className="ui-container"><div className="ui-skeleton" style={{ height: 520 }} aria-label="Chargement de la page" /></div>}><Deputes /></Suspense> : <ContentPage page={route.page} />
         )}
       </main>
 

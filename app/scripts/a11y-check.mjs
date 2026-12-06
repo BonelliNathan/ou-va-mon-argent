@@ -28,6 +28,12 @@ for (const w of [390, 1280]) {
   await p.waitForSelector('dialog.pt[open] .pt__apercu img');
   await runAxe(`${w}-recap-partager`);
   await p.keyboard.press('Escape');
+  await p.goto(url + 'deputes/', { waitUntil: 'networkidle' });
+  await p.waitForSelector('.dp-hemi');
+  await runAxe(`${w}-deputes`);
+  await p.locator('.dp-siege:not([data-vide])').nth(300).click();
+  await p.locator('.dp-chip').nth(2).click();
+  await runAxe(`${w}-deputes-fiche-filtre`);
   await p.click('[data-sujet="europe"]');
   await runAxe(`${w}-europe`);
   await p.click('.ui-hero__metrics .ui-partage__btn');
