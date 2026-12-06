@@ -140,13 +140,17 @@ export function Deputes() {
         <div className="ui-container">
           <p className="ui-hero__meta">Assemblée nationale · législature en cours</p>
           <h1>Ce que coûte un{NB}député</h1>
-          <p className="ui-hero__lead">
-            La question : combien l’État verse-t-il à un député, en salaire et en avantages, et que disent les données officielles de sa participation aux votes et aux commissions ? Un député touche une <Terme t="indemnité parlementaire">indemnité</Terme> et dispose d’enveloppes pour travailler. Voici les montants de 2026, puis l’<Terme t="hémicycle">hémicycle</Terme> député par député.
-          </p>
         </div>
       </section>
       <div className="ui-container dp">
-        <div className="dp-ticket">
+        <div className="dp-haut">
+          <div className="dp-intro-bloc">
+            <h2>Comment lire ce ticket</h2>
+            <p className="dp-intro">La question : combien l’État verse-t-il à un député, en salaire et en avantages, et que disent les données officielles de sa participation aux votes et aux commissions ?</p>
+            <p className="dp-intro">Un député touche une <Terme t="indemnité parlementaire">indemnité</Terme> identique pour tous (sauf une majoration pour certaines fonctions). À côté, des enveloppes servent à travailler : une <Terme t="DFP">dotation de frais</Terme>, un <Terme t="crédit collaborateurs">crédit collaborateurs</Terme>, des transports. Ce n’est pas un salaire. Les montants du ticket sont ceux de 2026.</p>
+            <p className="dp-intro">Plus bas, l’<Terme t="hémicycle">hémicycle</Terme> permet de voir chaque député : son groupe, et sa participation aux scrutins publics et aux réunions de commission, d’après les données ouvertes de l’Assemblée.</p>
+          </div>
+          <div className="dp-ticket">
           <Metrics title="Ce que coûte un député" sub="Montants officiels 2026, par mois (brut sauf mention)" source="Source : Assemblée nationale, fiche de synthèse n° 7 (janvier 2026), budget 2026 de l’Assemblée."
             lien={() => `${window.location.origin}${href('/deputes/')}`}>
             <div className="tk-groupe">
@@ -193,6 +197,7 @@ export function Deputes() {
               <div className="ui-metric__hint">soit {frNum(MOYENNE / 1000, 0)}{NB}000{NB}€ par siège et par an en moyenne, <strong>dont {frNum(((B.credit_collaborateurs * 1e6) / data.meta.sieges) / 1000, 0)}{NB}000{NB}€ pour les collaborateurs</strong>. Budgété, pas dépensé.</div>
             </div>
           </Metrics>
+          </div>
         </div>
 
         <section className="dp-section" aria-labelledby="dp-hemi-titre">

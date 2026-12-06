@@ -114,7 +114,9 @@ main:focus { outline: none; box-shadow: none; }
 
 /* ---------- Page d'accueil ---------- */
 .ui-accueil__hero h1 { max-width: none; }
-.ui-accueil__cta { display: flex; flex-wrap: wrap; gap: var(--sp-3); margin-top: var(--sp-5); }
+.ui-accueil__cta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3); margin-top: var(--sp-5); }
+.ui-accueil__lien { font-size: var(--fs-base); color: var(--c-ink); text-decoration: underline; text-underline-offset: 0.18em; }
+.ui-accueil__lien:hover { color: var(--c-brand-ink); }
 .ui-accueil__chiffres, .ui-accueil__rubriques { list-style: none; padding: 0; margin: var(--sp-4) 0 0; }
 .ui-accueil__valeur { font-family: var(--font-display); font-size: clamp(2rem, 1.5rem + 2vw, 2.75rem); font-weight: 700; line-height: 1.1; color: var(--c-ink); }
 .ui-accueil__chiffres p + p { margin-top: var(--sp-2); color: var(--c-ink-2); }

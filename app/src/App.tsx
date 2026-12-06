@@ -18,6 +18,7 @@ import { Tabs } from './ui';
 import type { Mode, Sujet } from './lib/types';
 import { useThemeMode } from './ui/theme-mode';
 import { ThemeToggle } from './ui/ThemeToggle';
+import { relancerImpressionTicket } from './lib/ticket-imprime';
 import { findRoute, jsonLd, legacyHash, pathOf, type RouteDef } from './routes';
 
 const SUJETS: { value: Sujet | 'europe' | 'recap'; label: string; short: string }[] = [
@@ -179,6 +180,15 @@ export default function App() {
   // Changement de vue (navigation dans l'application) : fondu CSS court (.ui-swap). Pas au premier affichage,
   // qui a sa propre ouverture en cascade (voir « Ouverture de page » dans components.css).
   const navigue = useNavigue(`${sujet}-${mode}`);
+  // L'impression du ticket ne se jouait qu'au chargement (main.tsx pose data-ticket-imprime et --deja).
+  // À chaque changement de page, on les remet à zéro : le ticket de la nouvelle page s'imprime à nouveau.
+  // La bascule Simple/Détaillé (même page) ne touche pas à ça, donc pas de rejeu ni d'à-coup.
+  const pagePrec = useRef(route.page);
+  useEffect(() => {
+    if (pagePrec.current === route.page) return;
+    pagePrec.current = route.page;
+    relancerImpressionTicket();
+  }, [route.page]);
 
   return (
     <>

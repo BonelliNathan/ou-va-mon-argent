@@ -8,6 +8,7 @@ import App from './App.tsx';
 import { loadJson } from './lib/data';
 import { findRoute, legacyHash } from './routes';
 import { prechargerVue } from './vues';
+import { armerFiletImpression, marquerTicketImprime } from './lib/ticket-imprime';
 
 // Le HTML pré-rendu de la page est déjà affiché. On précharge les données de la page avant le premier rendu React,
 // pour qu'il reprenne le même contenu (pas d'écran de chargement entre le HTML statique et l'application).
@@ -26,12 +27,11 @@ const posDeja = () => {
   // Ticket déjà entièrement sorti avant le premier rendu React : on le laisse statique.
   if (ticketT0 != null && elapsed >= 1400) marquerTicketImprime();
 };
-// Impression du ticket : une seule fois par chargement. À la fin de l'animation, <html data-ticket-imprime> :
-// un ticket recréé ensuite (bascule Simple/Détaillé, navigation interne) reste statique.
-const marquerTicketImprime = () => document.documentElement.setAttribute('data-ticket-imprime', '');
-document.addEventListener('animationend', (e) => { if (e.animationName === 'ticket-imprime') marquerTicketImprime(); });
+// Impression du ticket : à la fin de l'animation, <html data-ticket-imprime> (le ticket recréé par une bascule
+// Simple/Détaillé reste statique). App.tsx retire l'attribut à chaque changement de page pour rejouer l'impression.
+document.addEventListener('animationend', (e) => { if (e.animationName === 'ticket-imprime' && e.target instanceof Element && document.contains(e.target)) marquerTicketImprime(); });
 // Filet de sécurité (animation absente : reduced-motion, page sans ticket) après la durée max de l'impression.
-window.setTimeout(marquerTicketImprime, 2500);
+armerFiletImpression();
 
 Promise.allSettled([...route.data.map((f) => loadJson(f)), prechargerVue(route.page, route.mode)]).then(() => {
   posDeja();

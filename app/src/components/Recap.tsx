@@ -94,6 +94,10 @@ export function Recap({ sim, argent }: { sim: Simulateur | null; argent: MonArge
               <Ligne label="Marchés avec une seule offre" valeur={`${frNum(recap.marches.taux_offre_unique_pct, 1)}${NB}%`} sous={`marchés de ${recap.marches.annee}, un sur ${Math.round(100 / recap.marches.taux_offre_unique_pct)} environ`} voir={{ to: '/marches/', texte: 'Voir les acheteurs' }} />
               <Ligne label="Prix unitaires relevés" valeur={`${recap.prix.acheteurs_avec_prix_unitaires}${NB}acheteurs`} sous="échantillon trop petit pour un prix moyen" voir={{ to: '/prix/', texte: 'Voir les prix' }} />
             </div>
+            <div className="tk-groupe">
+              <p className="tk-groupe__titre">7. L’Assemblée nationale</p>
+              <Ligne label="Ce que coûte un député" valeur="voir le ticket" voir={{ to: '/deputes/', texte: 'Indemnité, avantages, hémicycle' }} />
+            </div>
             <div className="tk-groupe tk-groupe--employeur">
               <p className="tk-groupe__titre">Et toi ?</p>
               {perso

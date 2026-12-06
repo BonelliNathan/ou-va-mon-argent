@@ -10,13 +10,13 @@ const NB = '\u00a0';
 
 const RUBRIQUES: { path: string; titre: string; texte: string }[] = [
   { path: '/ticket-de-la-france/', titre: 'Le ticket de la France', texte: 'Tout le site sur un seul ticket de caisse : ce que l’État encaisse, ce qu’il dépense, le déficit, la dette, l’Europe et l’aide à l’étranger.' },
+  { path: '/deputes/', titre: 'Ce que coûte un député', texte: 'Salaire, avantages et moyens de travail d’un député, l’hémicycle par groupe, et ce que disent les données officielles de sa participation.' },
   { path: '/mon-argent/', titre: 'Où va mon argent ?', texte: 'Combien tu paies à l’État en un an, et à quoi sert ton impôt, mission par mission.' },
   { path: '/aide/', titre: 'Aide à l’étranger', texte: 'Ce que la France donne ou prête aux pays en développement, et ce qui passe par des organisations internationales.' },
   { path: '/europe/', titre: 'France et Europe', texte: 'Ce que la France verse à l’Union européenne, ce qui revient en France, et le solde.' },
   { path: '/marches/', titre: 'Marchés publics', texte: 'Quand une administration achète quelque chose, combien d’entreprises répondent ? Parfois une seule.' },
   { path: '/prix/', titre: 'Prix unitaires', texte: 'Ce que coûtent certains achats publics, comme une chaise d’école.' },
   { path: '/niches-fiscales/', titre: 'Niches fiscales', texte: 'Les règles qui font payer moins d’impôt à certains : ce que l’État renonce à encaisser, et les plus grosses.' },
-  { path: '/deputes/', titre: 'Ce que coûte un député', texte: 'Salaire, avantages et moyens de travail d’un député, l’hémicycle par groupe, et ce que disent les données officielles de sa participation.' },
   { path: '/methode/', titre: 'Méthode et sources', texte: 'D’où viennent les chiffres, comment ils sont calculés, et leurs limites.' },
 ];
 
@@ -36,6 +36,7 @@ export function Accueil({ sim }: { sim: Simulateur | null }) {
           <p className="ui-accueil__cta">
             <a className="ui-btn ui-btn--primary" href={href('/mon-argent/')}>Où va mon argent{NB}?</a>
             <a className="ui-btn ui-btn--secondary" href={href('/ticket-de-la-france/')}>Le ticket de la France</a>
+            <a className="ui-accueil__lien" href={href('/deputes/')}>Ce que coûte un député →</a>
           </p>
         </div>
       </section>

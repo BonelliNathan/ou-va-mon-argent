@@ -563,8 +563,8 @@ main { padding-bottom: var(--sp-16); }
      translateY(-100% - dents) jusqu'à 0. Transform seul : l'espace final est réservé dès le départ (CLS 0).
    - La fente est posée en absolu sur le padding haut de .ui-hero__metrics et le bord haut du ticket : aucune hauteur ajoutée.
    - --deja : la feuille recréée par React reprend l'animation au même point.
-   - Une seule fois par chargement : main.tsx pose data-ticket-imprime sur <html> à la fin de l'impression ; ensuite
-     (bascule Simple/Détaillé, navigation interne) le ticket est statique.
+   - À la fin de l'impression, main.tsx pose data-ticket-imprime sur <html> (bascule Simple/Détaillé : pas de rejeu).
+   - App.tsx retire l'attribut et remet --deja à 0 à chaque changement de page, pour rejouer l'impression.
    - Coupé sous prefers-reduced-motion et à l'impression papier. */
 .ui-imprimante { position: relative; }
 .ui-imprimante__sortie {
@@ -770,7 +770,14 @@ main { padding-bottom: var(--sp-16); }
 
 /* ---------- Page « Ce que coûte un député » (/deputes/) ---------- */
 .dp { display: grid; gap: var(--sp-8); padding-block: var(--sp-5) var(--sp-8); }
+.dp-haut { display: grid; gap: var(--sp-6); align-items: start; }
+@media (min-width: 900px) {
+  .dp-haut { grid-template-columns: minmax(0, 1fr) minmax(22rem, 28rem); gap: var(--sp-8); }
+}
+.dp-intro-bloc { display: grid; gap: var(--sp-3); align-content: start; max-width: 42rem; }
+.dp-intro-bloc h2 { margin: 0; font-family: var(--font-display); font-size: var(--fs-xl); line-height: var(--lh-tight); }
 .dp-ticket { max-width: 460px; width: 100%; margin-inline: auto; }
+@media (min-width: 900px) { .dp-ticket { margin-inline: 0; justify-self: end; } }
 .dp-section { display: grid; gap: var(--sp-4); min-width: 0; }
 .dp-section h2 { margin: 0; font-family: var(--font-display); font-size: var(--fs-xl); line-height: var(--lh-tight); }
 .dp-intro { margin: 0; max-width: 62ch; color: var(--c-ink-2); }
