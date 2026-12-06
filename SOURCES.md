@@ -136,6 +136,24 @@ Règles : un chiffre sans source n'est pas écrit ; séparer brut et net, engage
 - Budget de l'UE : solde net de la France (contribution moins retours) depuis le rapport financier de la Commission ; page commission.europa.eu limitée (429).
 - Aide humanitaire totale : additionner FUHS, aide alimentaire programmée, contributions volontaires aux agences et part humanitaire de l'APD (mesure 216 de l'OCDE).
 
+## Page Députés (6 décembre 2026)
+
+Prototype sur la branche `deputes`, pas encore sur `main`. Script reproductible : `data/deputes/build_deputes.py` (écrit `app/src/data/deputes.json` et `app/public/deputes.json`). Les dumps bruts restent dans `data/raw/deputes/` (ignoré par git).
+
+| Source | Accès | Test (6 déc. 2026) | Fiabilité |
+|---|---|---|---|
+| [Assemblée nationale, députés en exercice (AMO10)](https://data.assemblee-nationale.fr/acteurs/deputes-en-exercice) | ZIP JSON, Licence Ouverte, régénéré chaque nuit | 200. 574 titulaires, groupes, circonscriptions, places, fonctions. Dernière modification du fichier : 6 déc. 2026, 03 h 50. | vérifié |
+| [Assemblée nationale, scrutins publics (XVIIe)](https://data.assemblee-nationale.fr/travaux-parlementaires/votes) | ZIP JSON, Licence Ouverte | 200. 10 362 scrutins du 8 oct. 2024 au 4 déc. 2026 (101 solennels ou motions de censure, 10 261 ordinaires), vote nominatif et délégation. | vérifié |
+| [Assemblée nationale, agenda et présence en réunion](https://data.assemblee-nationale.fr/travaux-parlementaires/agendas) | ZIP JSON, Licence Ouverte | 200. Présence « présent / excusé / absent » aux réunions des 8 commissions permanentes. | vérifié |
+| [Fiche de synthèse n° 7, situation matérielle du député (janvier 2026)](https://www.assemblee-nationale.fr/dyn/synthese/deputes-groupes-parlementaires/la-situation-materielle-du-depute) | HTML et PDF | 200. Indemnité 7 637,39 € brut / 5 953,34 € net ; DFP ; crédit collaborateurs 11 463 € ; indemnités de fonction. | vérifié |
+| [Usage de la DFP](https://www.assemblee-nationale.fr/dyn/deontologie/fiches-pratiques/frais-de-mandat) | HTML | 200. Montants de la DFP selon le territoire (métropole 7 238,04 €). | vérifié |
+| [Budget 2026 de l’Assemblée nationale](https://www.assemblee-nationale.fr/dyn/17/divers/budget/Presentation-Budget-AN-2026.html) | HTML | 200. Indemnités 53,81 M€, collaborateurs 83,80 M€, DFP 54,07 M€, déplacements 7,60 M€, budget total 644,01 M€. | vérifié |
+| [Règlement de l’Assemblée (juillet 2025), art. 42 et 159](https://www.assemblee-nationale.fr/dyn/17/divers/texte_reference/02_reglement_assemblee_nationale.pdf) | PDF | 200. Retenues sur l’indemnité de fonction en cas de faible participation aux scrutins solennels ou d’absences en commission. | vérifié |
+| [Datan, députés actifs (data.gouv.fr)](https://www.data.gouv.fr/datasets/deputes-actifs-de-lassemblee-nationale-informations-et-statistiques) | CSV, Licence Ouverte, 16 nov. 2026 | Recoupement seulement (écart médian 0,5 point sur tous les scrutins). Pas une source affichée. | vérifié |
+| NosDéputés.fr (ODbL) | API JSON | Écarté : les données publiques portent encore sur la 16e législature (liste en mandat vide, synthèse arrêtée au 12 juillet 2024). | écarté |
+
+Limites retenues sur la page : pas de taux de présence officiel en séance ; délégation de vote ; travail en circonscription ou en commission ; votes à main levée sans trace ; pas de classement ni de « coût par scrutin ». L’hémicycle est un dessin simplifié (ordre usuel des groupes, pas le plan officiel des places). La typographie de la DFP pour les élus de l’étranger (« 7 7,68,85 ») a été lue 7 768,85 € (six circonscriptions « Europe », cinq « hors Europe »).
+
 ## Prochaines étapes
 
 État au 3 déc. 2026 : voir `docs/feuille-de-route-restante.md` (état du projet en 10 lignes, priorités, actions pour Nathan).
@@ -152,6 +170,7 @@ Règles : un chiffre sans source n'est pas écrit ; séparer brut et net, engage
 
 Ajouter une ligne datée (heure de Paris) à chaque passage.
 
+- **2026-12-06** — Page `/deputes/` (branche `deputes`, non publiée) : rémunération et avantages 2026 (fiche n° 7, budget de l’Assemblée), 574 députés (AMO10), participation aux scrutins publics et présence en commission (open data, Licence Ouverte). Script `data/deputes/build_deputes.py`. Aucun classement. Voir la section « Page Députés » plus bas.
 - **2026-12-03** — Grain local : communes OFGL/CIC, DECP échantillon, salaires, connecteurs 8 OK/2 KO, onglets UI, challenge voix haute.
 - **2026-12-02 matin** — Page de cadrage et inventaire des postes de dépense rédigés (hors dépôt, sur la page Canvas).
 - **2026-12-02 10:31** — Premier site statique : catalogue de 58 sources, cas de l'aide à la Chine, couverture et trous. Création du dépôt GitHub refusée par le jeton (LISEZMOI-push.md).
