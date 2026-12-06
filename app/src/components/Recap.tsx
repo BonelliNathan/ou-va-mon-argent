@@ -3,12 +3,14 @@
 // public/aide-app.json n'est pas chargé ici : le total d'aide vient de recap.json (copié de aide-app.json au build).
 import type { ReactNode } from 'react';
 import { href } from '../App';
-import { court, repartir, usdVersEurParHabitant, type Simulateur } from '../lib/budget';
+import { court, HORS_CHAMP, repartir, usdVersEurParHabitant, type Simulateur } from '../lib/budget';
 import { frNum } from '../lib/format';
 import { versParams } from '../lib/questionnaire';
 import type { MonArgent } from '../hooks/useMonArgent';
 import { Annote, Bulle, Metrics, Terme } from '../ui';
 import { infoMission } from '../lib/explications';
+import { EcartBudget } from './EcartBudget';
+import niches from '../data/niches.json';
 import recap from '../data/recap.json';
 import europe from '../data/europe.json';
 
@@ -34,6 +36,10 @@ export function Recap({ sim, argent }: { sim: Simulateur | null; argent: MonArge
   const top = sim ? repartir(sim, 100).slice(0, 5) : [];
   const apd = sim ? usdVersEurParHabitant(sim, recap.aide.total_musd, recap.aide.annee) : null;
   const deficit = -E.solde_budget_general_meur;
+  const ex = sim?.execution_2025?.missions.filter((m) => m.nom !== HORS_CHAMP) ?? [];
+  const voteTot = ex.reduce((a, m) => a + m.vote, 0);
+  const depTot = ex.reduce((a, m) => a + m.depense, 0);
+  const ecartVote = voteTot > 0 ? (depTot / voteTot - 1) * 100 : null;
   const perso = argent.impot != null;
   const lienSim = `/mon-argent/${perso ? `?${versParams(argent.reponses)}` : ''}`;
   const F = europe.france_2025;
@@ -58,10 +64,11 @@ export function Recap({ sim, argent }: { sim: Simulateur | null; argent: MonArge
               <Ligne label="Autres recettes" valeur={md(E.recettes_non_fiscales_meur)} />
               <Ligne label="Reversé aux collectivités et à l’UE" valeur={`−${md(E.prelevements_sur_recettes_meur)}`} sous={<>dont {md(europe.psr_ue.lfi_2026_meur)} pour l’Union européenne</>} />
               <Ligne label="Reste pour l’État" valeur={md(E.recettes_nettes_meur)} fort />
+              <Ligne label={<>Niches fiscales : recettes auxquelles l’État renonce</>} valeur={md(niches.total_meur)} sous={<>prévision {niches.meta.annee.replace(' (prévision)', '')}, hors ce ticket</>} voir={{ to: '/niches-fiscales/', texte: 'Voir les plus grosses niches' }} />
             </div>
             <div className="tk-groupe">
               <p className="tk-groupe__titre">2. Ce qu’il dépense</p>
-              <Ligne label={<>Dépenses du <Terme t="budget général">budget général</Terme></>} valeur={md(E.depenses_meur)} fort />
+              <Ligne label={<>Dépenses du <Terme t="budget général">budget général</Terme></>} valeur={md(E.depenses_meur)} sous={<>total de la loi de finances (article 147). <a href="#ecart-budget">Pourquoi pas {md(recap.ecart_budget.etat_b_hors_remboursements_meur)} ?</a></>} fort />
               {sim && top.map((m) => (
                 <Ligne key={m.nom} label={<Bulle contenu={<><strong>{m.nom}</strong><br />{infoMission(sim, m.nom).cest} {infoMission(sim, m.nom).finance}</>}>{court(m.nom)}</Bulle>} valeur={`${frNum(m.montant, 1)}${NB}€`} />
               ))}
@@ -70,7 +77,8 @@ export function Recap({ sim, argent }: { sim: Simulateur | null; argent: MonArge
             <div className="tk-groupe">
               <p className="tk-groupe__titre">3. Déficit et dette</p>
               <Ligne label={<><Terme t="déficit">Déficit</Terme> de l’État</>} valeur={md(deficit)} sous={<>l’État dépense {md(E.depenses_meur)} et encaisse {md(E.recettes_nettes_meur)}</>} />
-              <Ligne label={<><Terme t="dette publique">Dette publique</Terme>, fin 2026-T2</>} valeur={`${frNum(recap.dette.md, 1)}${NB}Md€`} sous={<>{frNum(recap.dette.pct_pib, 1)}{NB}% du <Terme t="PIB">PIB</Terme> (Insee)</>} />
+              <Ligne label={<><Terme t="dette publique">Dette publique</Terme>, fin {recap.dette.periode.replace('-Q', '-T')}</>} valeur={`${frNum(recap.dette.md, 1)}${NB}Md€`} sous={<>{frNum(recap.dette.pct_pib, 1)}{NB}% du <Terme t="PIB">PIB</Terme>. Elle compte toutes les <Terme t="administrations publiques">administrations publiques</Terme> (État, Sécurité sociale, collectivités), pas seulement l’État (Eurostat)</>} />
+              {ecartVote != null && <Ligne label="Voté ou dépensé, 2025" valeur={`${ecartVote >= 0 ? '+' : '−'}${frNum(Math.abs(ecartVote), 1)}${NB}%`} sous={<>{frNum(depTot / 1e9, 1)}{NB}Md€ dépensés pour {frNum(voteTot / 1e9, 1)}{NB}Md€ votés, hors remboursements d’impôts</>} voir={{ to: '/mon-argent/#vote-depense', texte: 'Voir l’écart par mission' }} />}
             </div>
             <div className="tk-groupe">
               <p className="tk-groupe__titre">4. L’Union européenne</p>
@@ -103,7 +111,8 @@ export function Recap({ sim, argent }: { sim: Simulateur | null; argent: MonArge
           <h2>Comment lire ce ticket</h2>
           <p>Le haut du ticket montre ce que l’État encaisse, le milieu ce qu’il dépense. Quand il dépense plus qu’il n’encaisse, la différence est le <Terme t="déficit">déficit</Terme> : il emprunte pour la payer, et la <Terme t="dette publique">dette</Terme> grossit. Le total en bas est ce déficit.</p>
           <p>Les blocs 1 à 3 parlent de l’État seul, pas de la Sécurité sociale ni des communes. La dette, elle, est celle de toutes les <Terme t="administrations publiques">administrations publiques</Terme>. Les années ne sont pas toutes les mêmes (2026 pour le budget, 2025 pour l’Europe, 2024 pour l’aide) : chaque ligne indique la sienne.</p>
-          <p className="ui-hero__src">Sources : <a href={E.source_url}>{E.source}</a> ; <a href={recap.dette.source_url}>{recap.dette.source}</a> ; <a href={europe.meta.source_url}>Jaune budgétaire 2027</a> ; OCDE (DAC1) ; données des achats publics (DECP). <a href={href('/methode/')}>Méthode</a></p>
+          <p id="ecart-budget"><EcartBudget /></p>
+          <p className="ui-hero__src">Sources : <a href={E.source_url}>{E.source}</a> ; <a href={recap.dette.source_url}>{recap.dette.source}</a> ; <a href={niches.meta.source_url}>Budget vert du PLF 2026</a> ; <a href={europe.meta.source_url}>Jaune budgétaire 2027</a> ; OCDE (DAC1) ; données des achats publics (DECP). <a href={href('/methode/')}>Méthode</a></p>
         </div>
       </div>
     </>

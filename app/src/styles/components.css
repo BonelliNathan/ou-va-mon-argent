@@ -87,7 +87,7 @@ a.ui-tab { text-decoration: none; }
 .ui-parts { list-style: none; margin: 0; padding: 0; }
 .ui-parts__row { display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr) 6.5rem 4rem; align-items: center; gap: var(--sp-3); padding: var(--sp-2) 0; border-bottom: 1px dashed var(--c-line); }
 .ui-parts__row:last-child { border-bottom: 0; }
-.ui-parts__name { font-size: var(--fs-sm); color: var(--c-ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ui-parts__name { font-size: var(--fs-sm); color: var(--c-ink); }  /* pas d'overflow : il coupait l'info-bulle (position absolute) sur bureau */
 .ui-parts__bar { height: 12px; background: var(--c-surface-2); }
 .ui-parts__bar > span { display: block; height: 100%; background: var(--c-brand); transition: width var(--dur-3, 400ms) var(--ease-out); }
 .ui-parts__row:first-child .ui-parts__bar > span { background: var(--c-accent); }
@@ -826,3 +826,6 @@ main { padding-bottom: var(--sp-16); }
   .dp-table { font-size: var(--fs-xs); table-layout: fixed; }
   .dp-table th, .dp-table td { padding: 0.4em 0.2em; }
 }
+
+/* Page niches fiscales : courte liste des impôts les plus concernés. */
+.ui-recap__liste { margin: var(--sp-3) 0 0; padding-left: 1.1rem; display: grid; gap: var(--sp-1); max-width: var(--measure); }

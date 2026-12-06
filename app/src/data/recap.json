@@ -17,13 +17,21 @@
   "source_url": "https://www.assemblee-nationale.fr/dyn/17/textes/l17t0227_texte-adopte-seance"
  },
  "dette": {
-  "periode": "2026-T2",
+  "periode": "2026-Q2",
   "md": 3595.5,
-  "pct_pib": 119.0,
-  "md_2025_t4": 3460.1,
-  "pct_pib_2025_t4": 115.7,
-  "source": "Insee, Informations rapides n° 239 (29 septembre 2026), dette trimestrielle de Maastricht des administrations publiques",
-  "source_url": "https://www.insee.fr/fr/statistiques/9053525"
+  "pct_pib": 119.1,
+  "periode_avant": "2025-Q4",
+  "md_avant": 3460.1,
+  "pct_pib_avant": 115.7,
+  "source": "Eurostat, dette brute des administrations publiques au sens de Maastricht (gov_10q_ggdebt), publiée le 2026-11-12",
+  "source_url": "https://ec.europa.eu/eurostat/databrowser/view/gov_10q_ggdebt/default/table?lang=fr",
+  "api_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_10q_ggdebt?geo=FR&sector=S13&na_item=GD&unit=MIO_EUR&unit=PC_GDP&sinceTimePeriod=2025-Q1&format=JSON&lang=EN"
+ },
+ "ecart_budget": {
+  "depenses_art147_meur": 452716,
+  "etat_b_hors_remboursements_meur": 448290,
+  "programme_200_meur": 141174,
+  "programme_201_dont_impots_locaux_meur": 4426
  },
  "marches": {
   "annee": 2025,

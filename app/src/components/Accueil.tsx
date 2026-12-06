@@ -15,6 +15,7 @@ const RUBRIQUES: { path: string; titre: string; texte: string }[] = [
   { path: '/europe/', titre: 'France et Europe', texte: 'Ce que la France verse à l’Union européenne, ce qui revient en France, et le solde.' },
   { path: '/marches/', titre: 'Marchés publics', texte: 'Quand une administration achète quelque chose, combien d’entreprises répondent ? Parfois une seule.' },
   { path: '/prix/', titre: 'Prix unitaires', texte: 'Ce que coûtent certains achats publics, comme une chaise d’école.' },
+  { path: '/niches-fiscales/', titre: 'Niches fiscales', texte: 'Les règles qui font payer moins d’impôt à certains : ce que l’État renonce à encaisser, et les plus grosses.' },
   { path: '/deputes/', titre: 'Ce que coûte un député', texte: 'Salaire, avantages et moyens de travail d’un député, l’hémicycle par groupe, et ce que disent les données officielles de sa participation.' },
   { path: '/methode/', titre: 'Méthode et sources', texte: 'D’où viennent les chiffres, comment ils sont calculés, et leurs limites.' },
 ];
@@ -51,7 +52,7 @@ export function Accueil({ sim }: { sim: Simulateur | null }) {
               </li>
               <li className="ui-card">
                 <p className="ui-accueil__valeur">{frNum((dep.total_md * 1e9) / pop)}{NB}€</p>
-                <p>de dépenses publiques par habitant en {dep.annee}, bébés et retraités compris ({frNum(pop / 1e6, 1)}{NB}millions d’habitants).</p>
+                <p>de dépenses publiques par habitant. Ce sont les dépenses de {dep.annee} divisées par la population au 1<sup>er</sup>{NB}janvier {sim.population.date.slice(0, 4)} ({frNum(pop / 1e6, 1)}{NB}millions d’habitants, chiffre provisoire), bébés et retraités compris. Les deux années sont différentes : la population de {dep.annee} n’est pas encore publiée dans nos données.</p>
               </li>
               <li className="ui-card">
                 <p className="ui-accueil__valeur">{frNum(net / 1e9, 1)}{NB}Md€</p>

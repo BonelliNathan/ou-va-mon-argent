@@ -3,6 +3,7 @@
 import { useEffect, useId, useState } from 'react';
 import type { Mode } from '../lib/types';
 import { frNum } from '../lib/format';
+import { EcartBudget } from './EcartBudget';
 import { court, HORS_CHAMP, repartir, totalNet, type Simulateur } from '../lib/budget';
 import { BAREME_2026 } from '../lib/impot';
 import { lireMontant, type MonArgent } from '../hooks/useMonArgent';
@@ -67,6 +68,7 @@ function Methode({ sim }: { sim: Simulateur }) {
     <Card kicker="Méthode" title="Comment ta part est calculée">
       <div className="ui-prose">
         <p>Chaque euro d’impôt est réparti comme les {frNum(net / 1e9, 1)} milliards d’euros de dépenses du budget général voté pour 2026 (crédits de paiement de l’état B de la loi de finances), hors remboursements et dégrèvements d’impôts.</p>
+        <p><EcartBudget /></p>
         <ul>
           <li>C’est une convention : en France, aucun impôt n’est affecté à une dépense précise (principe d’universalité budgétaire).</li>
           <li>Le budget de l’État ne couvre ni la Sécurité sociale ni les collectivités locales : ta CSG et tes impôts locaux financent d’autres budgets.</li>
@@ -128,6 +130,7 @@ export function MonArgentView({ sim, argent, mode }: { sim: Simulateur; argent: 
           </div>
         </Card>
         <ToutPublic sim={sim} />
+        <VoteDepense sim={sim} simple />
         <Methode sim={sim} />
       </div>
     );
@@ -217,7 +220,7 @@ function ToutPublic({ sim }: { sim: Simulateur }) {
 }
 
 /** Voté ou dépensé ? Dernière année close (2025) : crédits votés en LFI et dépenses constatées (PLRG 2025). */
-function VoteDepense({ sim }: { sim: Simulateur }) {
+function VoteDepense({ sim, simple }: { sim: Simulateur; simple?: boolean }) {
   const e = sim.execution_2025;
   if (!e) return null;
   const lignes = e.missions.filter((m) => m.nom !== HORS_CHAMP);
@@ -225,8 +228,13 @@ function VoteDepense({ sim }: { sim: Simulateur }) {
   const td = lignes.reduce((a, m) => a + m.depense, 0);
   const ecart = (v: number, d: number) => (v > 0 ? `${d >= v ? '+' : '−'}${frNum(Math.abs((d / v - 1) * 100), 1)} %` : 'non voté');
   return (
-    <Card kicker="Voté ou dépensé ?" title="En 2025, l’État a-t-il dépensé ce qui était voté ?"
-      desc={`Le budget voté est une prévision. En 2025, hors remboursements d’impôts, ${frNum(tv / 1e9, 1)} Md€ étaient votés et ${frNum(td / 1e9, 1)} Md€ ont été dépensés (${ecart(tv, td)}). Les chiffres de 2026 ne seront connus qu’au printemps 2027.`}>
+    <Card id="vote-depense" kicker="Voté ou dépensé ?" title="En 2025, l’État a-t-il dépensé ce qui était voté ?"
+      desc={simple
+        ? <>La question : l’État dépense-t-il ce que le Parlement a voté ? Chaque année, les députés votent des <Terme t="crédits de paiement">crédits</Terme> : ce sont des prévisions et des plafonds. À la fin de l’année, on peut comparer avec ce qui a vraiment été dépensé. Le tableau montre, mission par mission, l’écart de 2025, la dernière année terminée.</>
+        : `Le budget voté est une prévision. En 2025, hors remboursements d’impôts, ${frNum(tv / 1e9, 1)} Md€ étaient votés et ${frNum(td / 1e9, 1)} Md€ ont été dépensés (${ecart(tv, td)}). Les chiffres de 2026 ne seront connus qu’au printemps 2027.`}>
+      {simple && (
+        <p className="ui-keymsg"><strong>À retenir :</strong> en 2025, hors remboursements d’impôts, {frNum(tv / 1e9, 1)} Md€ étaient votés et {frNum(td / 1e9, 1)} Md€ ont été dépensés ({ecart(tv, td)}). L’écart total est faible, mais il cache des missions qui dépensent plus ou moins que prévu. Les chiffres de 2026 ne seront connus qu’au printemps 2027.</p>
+      )}
       <TableWrap label="Crédits votés et dépenses constatées en 2025, par mission" tall>
         <table className="ui-table"><caption className="sr-only">Budget général de l’État 2025 : voté en loi de finances initiale et dépensé, par mission</caption>
           <thead><tr><th scope="col" className="wide">Mission (nom officiel)</th><th scope="col" className="num">Écart</th><th scope="col" className="num">Dépensé 2025 (Md€)</th><th scope="col" className="num">Voté 2025 (Md€)</th></tr></thead>
