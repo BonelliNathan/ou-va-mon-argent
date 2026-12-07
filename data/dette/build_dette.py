@@ -49,20 +49,20 @@ SRC = R / "data/dette/raw/Webstat_Export_fr_DET2.csv"
 # « menages » = ménages, entrepreneurs individuels et ISBLSM (S1M = S14+S15).
 # « autres » = le reliquat résident : S11, S13, S125, S126, S127 et _Z.
 GROUPES = [
-    ("non_residents", "Non-résidents", "W1", ("S1",), False,
-     "Prêteurs dont le siège est hors de France (banque, fonds, banque centrale ou État étrangers). Le fichier ne dit pas lequel."),
+    ("non_residents", "Investisseurs étrangers", "W1", ("S1",), False,
+     "En statistique, on les appelle des non-résidents : des prêteurs dont le siège est hors de France (banques, fonds, banques centrales, États, etc.). Le fichier de la Banque de France ne dit pas de quel type de prêteur il s'agit, ni dans quel pays."),
     ("banque_de_france", "Banque de France", "W2", ("S121",), True,
-     "La banque centrale française. Elle détient surtout des titres d'État achetés dans le cadre de la politique monétaire de l'Eurosystème."),
+     "Investisseur en France (en statistique : résident). La banque centrale française. Elle détient surtout des titres d'État achetés dans le cadre de la politique monétaire de l'Eurosystème."),
     ("banques", "Banques", "W2", ("S122",), True,
-     "Établissements de crédit résidents (banques commerciales, au sens de la comptabilité nationale)."),
+     "Investisseurs en France (en statistique : résidents). Établissements de crédit dont le siège est en France (banques commerciales, au sens de la comptabilité nationale)."),
     ("assurances", "Assurances et fonds de pension", "W2", ("S128", "S129"), True,
-     "Assureurs et fonds de pension résidents. Une partie de l'épargne des ménages (assurance-vie notamment) passe par cette ligne, pas par « Ménages »."),
+     "Investisseurs en France (en statistique : résidents). Assureurs et fonds de pension dont le siège est en France. Une partie de l'épargne des ménages (assurance-vie notamment) passe par cette ligne, pas par « Ménages »."),
     ("opc", "OPC (fonds d'investissement)", "W2", ("S123", "S124"), True,
-     "Organismes de placement collectif : fonds d'investissement monétaires et non monétaires, qui placent l'argent de leurs clients dans ces titres."),
+     "Investisseurs en France (en statistique : résidents). Organismes de placement collectif : fonds d'investissement monétaires et non monétaires, qui placent l'argent de leurs clients dans ces titres."),
     ("menages", "Ménages", "W2", ("S14", "S15"), True,
-     "Titres détenus en direct par les ménages, les entrepreneurs individuels et les associations. L'épargne placée via une assurance-vie ou un fonds apparaît dans les lignes Assurances ou OPC, pas ici."),
-    ("autres", "Autres résidents", "W2", ("S11", "S13", "S125", "S126", "S127", "_Z"), True,
-     "Sociétés non financières, administrations publiques (autres que l'État émetteur), autres intermédiaires financiers, et un reliquat « secteur non déterminé » (écart statistique, parfois légèrement négatif)."),
+     "Investisseurs en France (en statistique : résidents). Titres détenus en direct par les ménages, les entrepreneurs individuels et les associations. L'épargne placée via une assurance-vie ou un fonds apparaît dans les lignes Assurances ou OPC, pas ici."),
+    ("autres", "Autres", "W2", ("S11", "S13", "S125", "S126", "S127", "_Z"), True,
+     "Autres investisseurs en France (en statistique : résidents). Sociétés non financières, administrations publiques (autres que l'État émetteur), autres intermédiaires financiers, et un reliquat « secteur non déterminé » (écart statistique, parfois légèrement négatif)."),
 ]
 
 DETAIL = [
@@ -281,6 +281,21 @@ def main() -> None:
             "valuation": "Valeur de marché (attribut VALUATION=M du jeu DET2), distincte de la valeur faciale utilisée pour la dette de Maastricht.",
             "perimetre": "Titres négociables de l'État (secteur S13111 : administrations centrales, instruments F3). N'inclut pas les emprunts non négociables, ni la dette de la Sécurité sociale et des collectivités.",
             "unit_mult": 3,
+            "sources_complementaires": [
+                {
+                    "id": "aft-ra-2025",
+                    "titre": "Agence France Trésor, Rapport d'activité 2025",
+                    "url": "https://www.vie-publique.fr/files/rapport/pdf/304185.pdf",
+                    "page_officielle": "https://www.aft.gouv.fr/fr/rapports-activite",
+                    "usage": "Exemples de catégories d'investisseurs (banques centrales, fonds souverains, gestionnaires d'actifs, banques, compagnies d'assurance, fonds de pension). L'AFT décrit l'ensemble des détenteurs, en France et à l'étranger, au 31 décembre 2025, pas le détail de la seule part non-résidente ni un chiffrage par type pour 2026-T2.",
+                },
+                {
+                    "id": "bdf-titres-dette",
+                    "titre": "Banque de France, Titres de dette financière",
+                    "url": "https://www.banque-france.fr/fr/titres-de-dette-financiere",
+                    "usage": "Le détail par catégorie de détenteurs porte sur la détention résidente. Le jeu DET2 ne ventile pas les non-résidents par pays ni par type.",
+                },
+            ],
         },
         "total_md": round(total_md, 6),
         "residents_md": round(res_md, 6),

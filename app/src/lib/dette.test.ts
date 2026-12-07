@@ -25,4 +25,12 @@ describe('dette.json (DET2)', () => {
     assert.equal(h[0].periode, '2008-Q1');
     assert.equal(h.at(-1)?.periode, data.meta.periode);
   });
+
+  it('les libellés publics évitent le jargon « non-résidents »', () => {
+    const ids = data.lignes.map((l) => l.id);
+    assert.deepEqual(ids, ['non_residents', 'banque_de_france', 'banques', 'assurances', 'opc', 'menages', 'autres']);
+    assert.equal(data.lignes[0].libelle, 'Investisseurs étrangers');
+    assert.ok(data.lignes[0].definition.includes('non-résidents'));
+    assert.equal(data.lignes.at(-1)?.libelle, 'Autres');
+  });
 });

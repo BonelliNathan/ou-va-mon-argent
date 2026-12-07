@@ -12,7 +12,22 @@
   "unite": "milliards d'euros, valeur de marché",
   "valuation": "Valeur de marché (attribut VALUATION=M du jeu DET2), distincte de la valeur faciale utilisée pour la dette de Maastricht.",
   "perimetre": "Titres négociables de l'État (secteur S13111 : administrations centrales, instruments F3). N'inclut pas les emprunts non négociables, ni la dette de la Sécurité sociale et des collectivités.",
-  "unit_mult": 3
+  "unit_mult": 3,
+  "sources_complementaires": [
+   {
+    "id": "aft-ra-2025",
+    "titre": "Agence France Trésor, Rapport d'activité 2025",
+    "url": "https://www.vie-publique.fr/files/rapport/pdf/304185.pdf",
+    "page_officielle": "https://www.aft.gouv.fr/fr/rapports-activite",
+    "usage": "Exemples de catégories d'investisseurs (banques centrales, fonds souverains, gestionnaires d'actifs, banques, compagnies d'assurance, fonds de pension). L'AFT décrit l'ensemble des détenteurs, en France et à l'étranger, au 31 décembre 2025, pas le détail de la seule part non-résidente ni un chiffrage par type pour 2026-T2."
+   },
+   {
+    "id": "bdf-titres-dette",
+    "titre": "Banque de France, Titres de dette financière",
+    "url": "https://www.banque-france.fr/fr/titres-de-dette-financiere",
+    "usage": "Le détail par catégorie de détenteurs porte sur la détention résidente. Le jeu DET2 ne ventile pas les non-résidents par pays ni par type."
+   }
+  ]
  },
  "total_md": 2659.764,
  "residents_md": 1073.000469,
@@ -24,11 +39,11 @@
  "lignes": [
   {
    "id": "non_residents",
-   "libelle": "Non-résidents",
+   "libelle": "Investisseurs étrangers",
    "resident": false,
    "md": 1586.763531,
    "pct": 59.6581,
-   "definition": "Prêteurs dont le siège est hors de France (banque, fonds, banque centrale ou État étrangers). Le fichier ne dit pas lequel.",
+   "definition": "En statistique, on les appelle des non-résidents : des prêteurs dont le siège est hors de France (banques, fonds, banques centrales, États, etc.). Le fichier de la Banque de France ne dit pas de quel type de prêteur il s'agit, ni dans quel pays.",
    "secteurs": [
     "S1"
    ],
@@ -47,7 +62,7 @@
    "resident": true,
    "md": 444.67438,
    "pct": 16.7186,
-   "definition": "La banque centrale française. Elle détient surtout des titres d'État achetés dans le cadre de la politique monétaire de l'Eurosystème.",
+   "definition": "Investisseur en France (en statistique : résident). La banque centrale française. Elle détient surtout des titres d'État achetés dans le cadre de la politique monétaire de l'Eurosystème.",
    "secteurs": [
     "S121"
    ],
@@ -72,7 +87,7 @@
    "resident": true,
    "md": 278.008527,
    "pct": 10.4524,
-   "definition": "Établissements de crédit résidents (banques commerciales, au sens de la comptabilité nationale).",
+   "definition": "Investisseurs en France (en statistique : résidents). Établissements de crédit dont le siège est en France (banques commerciales, au sens de la comptabilité nationale).",
    "secteurs": [
     "S122"
    ],
@@ -97,7 +112,7 @@
    "resident": true,
    "md": 265.807788,
    "pct": 9.9937,
-   "definition": "Assureurs et fonds de pension résidents. Une partie de l'épargne des ménages (assurance-vie notamment) passe par cette ligne, pas par « Ménages ».",
+   "definition": "Investisseurs en France (en statistique : résidents). Assureurs et fonds de pension dont le siège est en France. Une partie de l'épargne des ménages (assurance-vie notamment) passe par cette ligne, pas par « Ménages ».",
    "secteurs": [
     "S128",
     "S129"
@@ -135,7 +150,7 @@
    "resident": true,
    "md": 54.198599,
    "pct": 2.0377,
-   "definition": "Organismes de placement collectif : fonds d'investissement monétaires et non monétaires, qui placent l'argent de leurs clients dans ces titres.",
+   "definition": "Investisseurs en France (en statistique : résidents). Organismes de placement collectif : fonds d'investissement monétaires et non monétaires, qui placent l'argent de leurs clients dans ces titres.",
    "secteurs": [
     "S123",
     "S124"
@@ -173,7 +188,7 @@
    "resident": true,
    "md": 0.237384,
    "pct": 0.0089,
-   "definition": "Titres détenus en direct par les ménages, les entrepreneurs individuels et les associations. L'épargne placée via une assurance-vie ou un fonds apparaît dans les lignes Assurances ou OPC, pas ici.",
+   "definition": "Investisseurs en France (en statistique : résidents). Titres détenus en direct par les ménages, les entrepreneurs individuels et les associations. L'épargne placée via une assurance-vie ou un fonds apparaît dans les lignes Assurances ou OPC, pas ici.",
    "secteurs": [
     "S14",
     "S15"
@@ -207,11 +222,11 @@
   },
   {
    "id": "autres",
-   "libelle": "Autres résidents",
+   "libelle": "Autres",
    "resident": true,
    "md": 30.073794,
    "pct": 1.1307,
-   "definition": "Sociétés non financières, administrations publiques (autres que l'État émetteur), autres intermédiaires financiers, et un reliquat « secteur non déterminé » (écart statistique, parfois légèrement négatif).",
+   "definition": "Autres investisseurs en France (en statistique : résidents). Sociétés non financières, administrations publiques (autres que l'État émetteur), autres intermédiaires financiers, et un reliquat « secteur non déterminé » (écart statistique, parfois légèrement négatif).",
    "secteurs": [
     "S11",
     "S13",

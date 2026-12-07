@@ -764,6 +764,7 @@ main { padding-bottom: var(--sp-16); }
 .ui-recap__note { max-width: 640px; margin-inline: auto; }
 .ui-dette { max-width: 640px; width: 100%; margin-inline: auto; }
 .ui-dette__intro, .ui-dette__hist { margin: var(--sp-3) 0 0; font-size: var(--fs-sm); color: var(--c-ink-2); max-width: var(--measure, 40rem); }
+.ui-dette h3.ui-dette__groupe { margin: var(--sp-3) 0 var(--sp-1); padding-top: var(--sp-3); border-top: 1px dashed var(--c-line); font-size: var(--fs-sm); font-weight: var(--fw-semibold); color: var(--c-ink); letter-spacing: 0; }
 .ui-dette .ui-keymsg { margin-top: var(--sp-3); }
 .ui-dette .ui-chart { margin-top: var(--sp-4); }
 .ui-dette .ui-disclosure { margin-top: var(--sp-4); }
