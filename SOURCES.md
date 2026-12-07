@@ -15,7 +15,7 @@ Règles : un chiffre sans source n'est pas écrit ; séparer brut et net, engage
 
 ## Ce qui a été examiné
 
-102 sources, 15 postes. Fiabilité : vérifié = lien testé et chiffre relu ; partiel = lien testé, chiffre ou périmètre à confirmer ; non vérifié = lien bloqué ou chiffre repris d'une recherche web.
+103 sources, 15 postes. Fiabilité : vérifié = lien testé et chiffre relu ; partiel = lien testé, chiffre ou périmètre à confirmer ; non vérifié = lien bloqué ou chiffre repris d'une recherche web.
 
 | Source | Poste(s) | Accès | Test (2 déc. 2026) | Fiabilité |
 |---|---|---|---|---|
@@ -62,6 +62,7 @@ Règles : un chiffre sans source n'est pas écrit ; séparer brut et net, engage
 | [FIPECO, fiche sur les dépenses fiscales](https://www.fipeco.fr/fiche/Les-d%C3%A9penses-fiscales) | Niches fiscales | téléchargement (HTML) | 200. | vérifié |
 | [Liste des dépenses fiscales, open data PLF 2023](https://data.economie.gouv.fr/explore/assets/plf2023_voies_et_moyens_t2_liste_des_depenses_fiscales/) | Niches fiscales | API (CSV, JSON) | 200. | vérifié |
 | [Agence France Trésor, chiffres de la dette](https://www.aft.gouv.fr/fr/principaux-chiffres-dette) | Charge de la dette | téléchargement (Non vérifié) | 403 robots. | non vérifié |
+| [Banque de France, Webstat, jeu DET2 (détention des titres de l'État)](https://webstat.banque-france.fr/fr/catalogue/det2/) | Dette de l'État (détenteurs) | téléchargement (CSV) | 200, catalogue. Export CSV long 8,6 Mo, 306 séries, MAJ 23/09/2026. Au 2026-T2 : 2 659,8 Md€ de titres de l'État, 59,66 % non-résidents. | vérifié |
 | [Cour des comptes, engagements financiers de l'État 2025](https://www.ccomptes.fr/sites/default/files/2026-04/NEB-2026-Engagements-financiers-Etat.pdf) | Charge de la dette | téléchargement (PDF) | 200, PDF. (Contrairement à d'autres liens de la Cour, celui-ci a été servi.) | vérifié |
 | [OFGL, comptes des collectivités locales](https://data.ofgl.fr/pages/accueil/) | Collectivités et opérateurs | API (CSV, JSON, XLSX) | 200. Base départements : 88 417 lignes (exemple : FCTVA de l'Isère en 2012). Pages régions, communes et groupements : 200. Le site www.ofgl.fr a échoué (TLS ou timeout). | vérifié |
 | [DGCL, finances locales](https://www.collectivites-locales.gouv.fr/finances-locales) | Collectivités et opérateurs | téléchargement (Non vérifié en détail) | 200. | non vérifié |
@@ -177,6 +178,7 @@ Limites retenues sur la page : pas de taux de présence officiel en séance ; un
 
 Ajouter une ligne datée (heure de Paris) à chaque passage.
 
+- **2026-12-07** — Bloc « À qui on doit la dette » (branche `dette-detenteurs`, non fusionnée) : jeu DET2 de la Banque de France (Webstat), script `data/dette/build_dette.py`, encours des titres de l'État 2 659,8 Md€ au 2e trimestre 2026 (valeur de marché), dont 59,66 % détenus par des non-résidents. Endpoint `/dette/detenteurs`.
 - **2026-12-06 soir** — Page `/deputes/` (branche `deputes-v2`) : pastille d’incompatibilité (LO141-1 et répertoire des élus du 20 novembre 2026), plafond DGCL affiché à part, HATVP sans patrimoine, ancienneté depuis 1997, questions, déports, missions, montant par scrutin calculé par le site. Script `data/deputes/build_deputes.py`.
 - **2026-12-06** — Page `/deputes/` (branche `deputes`, non publiée) : rémunération et avantages 2026 (fiche n° 7, budget de l’Assemblée), 574 députés (AMO10), participation aux scrutins publics et présence en commission (open data, Licence Ouverte). Script `data/deputes/build_deputes.py`. Aucun classement. Voir la section « Page Députés » plus bas.
 - **2026-12-03** — Grain local : communes OFGL/CIC, DECP échantillon, salaires, connecteurs 8 OK/2 KO, onglets UI, challenge voix haute.
@@ -1007,6 +1009,25 @@ curl -sS "https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets/aides_
 - **Chiffres relevés :** Encours au 30 septembre 2026 : 2 921,147 Md€ (recherche web, à relire sur le site de l'AFT).
 - **Limites :** AFT refuse les outils automatiques (403).
 - **Alimente :** Encours et détenteurs de la dette de l'État.
+
+
+### Banque de France, Webstat DET2 (détention des titres de l'État)
+
+- **id :** `bdf-webstat-det2`
+- **URL :** https://webstat.banque-france.fr/fr/catalogue/det2/
+- **Poste(s) :** Dette de l'État (détenteurs)
+- **Périmètre :** Détention des titres négociables de l'État (secteur S13111, instruments F3 : OAT, bons du Trésor, etc.) par les résidents et les non-résidents, en valeur de marché, trimestriel depuis 2008.
+- **API :** oui, mais une clé gratuite est demandée. Non utilisée. Export CSV manuel (format long).
+- **Format :** CSV (séparateur « ; », décimale virgule)
+- **Licence :** Données de la Banque de France, accès libre et gratuit sur Webstat ; réutilisation avec mention de la source (mentions légales : https://webstat.banque-france.fr/fr/mentions-legales/).
+- **Historique :** Trimestriel, 2008-T1 à 2026-T2 dans l'export du 7 décembre 2026.
+- **Mise à jour :** 23 septembre 2026 (horodatage des séries du fichier).
+- **Facilité :** 3/5 (export manuel ; l'API demande une inscription gratuite)
+- **Test du 7 décembre 2026 :** catalogue 200. Export CSV long déjà téléchargé (8,6 Mo, 22 571 lignes, 306 séries). Script `data/dette/build_dette.py` : au 2e trimestre 2026, encours 2 659,764 Md€, dont 59,66 % non-résidents (1 586,764 Md€) et 40,34 % résidents. Les groupes exclusifs somment au total ; les pourcentages officiels (UNIT=PC) collent aux encours. L'Agence France Trésor reste en 403 pour les robots, donc pas de recoupement sur l'encours facial.
+- **Fiabilité :** vérifié
+- **Chiffres relevés :** Voir ci-dessus (2e trimestre 2026, valeur de marché).
+- **Limites :** Valeur de marché, pas valeur faciale (dette de Maastricht). État seul, titres négociables seulement — pas la Sécurité sociale ni les collectivités. Le fichier ne détaille pas les non-résidents par type de prêteur.
+- **Alimente :** Bloc « À qui on doit la dette » du ticket de la France ; `dette.json` ; endpoint `/dette/detenteurs`.
 
 ### Cour des comptes, engagements financiers de l'État 2025
 

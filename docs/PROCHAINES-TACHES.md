@@ -10,5 +10,5 @@ La page `/deputes/` (données : `data/deputes/build_deputes.py` → `deputes.jso
 - toute autre info publique sourcée qui différencie vraiment les députés.
 Puis : une section « Situations particulières » et un outil de tri/filtre (cumul, fonction majorée, activités annexes, participation…). Endpoint API correspondant. Sources à documenter dans `SOURCES.md`.
 
-## 2. Bloc « À qui on doit la dette »
-Répartition des détenteurs de la dette de l'État (non-résidents, assureurs, banques, Banque de France…). Source visée : Banque de France Webstat, série DET2 (l'API demande une clé gratuite ; tenter l'export CSV manuel), ou Agence France Trésor. Aucun chiffre sans source.
+## 2. Bloc « À qui on doit la dette » — fait (branche `dette-detenteurs`, pas encore fusionnée)
+Répartition des détenteurs de la dette négociable de l'État, d'après le jeu DET2 de la Banque de France (Webstat). Script `data/dette/build_dette.py` → `app/src/data/dette.json`. Bloc sur le [ticket de la France](/ticket-de-la-france/#detenteurs). Endpoint `/dette/detenteurs`. Chiffres au 2e trimestre 2026, mise à jour Webstat du 23 septembre 2026. Aucun chiffre saisi à la main.
