@@ -152,7 +152,14 @@ Prototype sur la branche `deputes`, pas encore sur `main`. Script reproductible 
 | [Datan, députés actifs (data.gouv.fr)](https://www.data.gouv.fr/datasets/deputes-actifs-de-lassemblee-nationale-informations-et-statistiques) | CSV, Licence Ouverte, 16 nov. 2026 | Recoupement seulement (écart médian 0,5 point sur tous les scrutins). Pas une source affichée. | vérifié |
 | NosDéputés.fr (ODbL) | API JSON | Écarté : les données publiques portent encore sur la 16e législature (liste en mandat vide, synthèse arrêtée au 12 juillet 2024). | écarté |
 
-Limites retenues sur la page : pas de taux de présence officiel en séance ; délégation de vote ; travail en circonscription ou en commission ; votes à main levée sans trace ; pas de classement ni de « coût par scrutin ». L’hémicycle est un dessin simplifié (ordre usuel des groupes, pas le plan officiel des places). La typographie de la DFP pour les élus de l’étranger (« 7 7,68,85 ») a été lue 7 768,85 € (six circonscriptions « Europe », cinq « hors Europe »).
+| [Répertoire national des élus (data.gouv.fr)](https://www.data.gouv.fr/datasets/repertoire-national-des-elus-1) | CSV, Licence Ouverte 2.0, snapshot du 20 novembre 2026 | Maires, conseillers municipaux, départementaux, régionaux, EPCI. Jointure nom + prénom + date de naissance. | vérifié |
+| [Code électoral, article LO141-1](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000052081093) | HTML | Incompatibilités en vigueur au 1er janvier 2026. Clause transitoire pour les conseils départementaux. | vérifié |
+| [DGCL, indemnité de fonction des élus locaux](https://www.collectivites-locales.gouv.fr/connaitre-les-acteurs-et-les-institutions/elus-locaux/conditions-dexercice-des-mandats-locaux/indemnite-de-fonction) | HTML | Plafond après cotisations : 8 897,93 € par mois « au 1er janvier 2025 ». La page n’est pas à jour pour 2026. | vérifié |
+| [HATVP, open data](https://www.hatvp.fr/opendata/) | XML et CSV, Licence Ouverte, fichier du 2 décembre 2026 | Activités, participations, conjoint, collaborateurs. Patrimoine non repris. | vérifié |
+| [Assemblée, questions (XVIIe)](https://data.assemblee-nationale.fr/travaux-parlementaires/questions) | ZIP JSON, Licence Ouverte | Questions écrites (53 003 054 octets, 6 déc. 2026), questions au gouvernement, questions orales sans débat. | vérifié |
+| [Assemblée, historique des députés (AMO30)](https://data.assemblee-nationale.fr/acteurs/historique-des-deputes) | ZIP JSON, Licence Ouverte | Mandats depuis juin 1997. Sert à compter les législatures, pas à inventer une ancienneté avant 1997. | vérifié |
+
+Limites retenues sur la page : pas de taux de présence officiel en séance ; un vote par procuration est compté au nom du député absent ; travail en circonscription ou en commission ; votes à main levée sans trace ; pas de classement. Le montant par scrutin est un calcul du site (indemnité mensuelle brute × mois ÷ scrutins avec un vote au nom), pas un chiffre de l’Assemblée. Pas de patrimoine HATVP, pas d’indemnité locale réelle, pas de « dépassement du plafond » par personne. L’hémicycle est un dessin simplifié (ordre usuel des groupes, pas le plan officiel des places). La pastille signale uniquement une incompatibilité lue dans LO141-1 et le répertoire du 20 novembre 2026. La typographie de la DFP pour les élus de l’étranger (« 7 7,68,85 ») a été lue 7 768,85 € (six circonscriptions « Europe », cinq « hors Europe »).
 
 ## Prochaines étapes
 
@@ -170,6 +177,7 @@ Limites retenues sur la page : pas de taux de présence officiel en séance ; d�
 
 Ajouter une ligne datée (heure de Paris) à chaque passage.
 
+- **2026-12-06 soir** — Page `/deputes/` (branche `deputes-v2`) : pastille d’incompatibilité (LO141-1 et répertoire des élus du 20 novembre 2026), plafond DGCL affiché à part, HATVP sans patrimoine, ancienneté depuis 1997, questions, déports, missions, montant par scrutin calculé par le site. Script `data/deputes/build_deputes.py`.
 - **2026-12-06** — Page `/deputes/` (branche `deputes`, non publiée) : rémunération et avantages 2026 (fiche n° 7, budget de l’Assemblée), 574 députés (AMO10), participation aux scrutins publics et présence en commission (open data, Licence Ouverte). Script `data/deputes/build_deputes.py`. Aucun classement. Voir la section « Page Députés » plus bas.
 - **2026-12-03** — Grain local : communes OFGL/CIC, DECP échantillon, salaires, connecteurs 8 OK/2 KO, onglets UI, challenge voix haute.
 - **2026-12-02 matin** — Page de cadrage et inventaire des postes de dépense rédigés (hors dépôt, sur la page Canvas).
