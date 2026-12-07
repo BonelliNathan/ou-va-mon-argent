@@ -128,6 +128,17 @@ La page [Députés](/deputes/) reprend les montants officiels de 2026 et les don
 
 L’hémicycle est un dessin simplifié : les groupes sont rangés de la gauche vers la droite dans l’ordre usuel, ce n’est pas le plan officiel des places (le numéro de siège officiel figure sur chaque fiche).
 
+## À qui on doit la dette
+
+Les chiffres du bloc « À qui on doit la dette », sur le [ticket de la France](/ticket-de-la-france/#detenteurs), viennent du jeu DET2 de la Banque de France (portail Webstat) : détention des titres de l’État (secteur S13111) par les résidents et les non-résidents, en valeur de marché. Le fichier brut est `data/dette/raw/Webstat_Export_fr_DET2.csv` ; le script `data/dette/build_dette.py` en tire `dette.json`. Aucun montant n’est saisi à la main. Sur la page, les non-résidents sont appelés « investisseurs étrangers » et les résidents « investisseurs en France » ; les termes statistiques restent dans les définitions et les infos-bulles.
+
+L’Agence France Trésor, dans son [rapport d’activité 2025](https://www.vie-publique.fr/files/rapport/pdf/304185.pdf), indique que les détenteurs de la dette de l’État, en France comme à l’étranger, sont notamment des banques centrales, des fonds souverains, des gestionnaires d’actifs, des banques, des assureurs et des fonds de pension. Ce n’est pas un détail chiffré de la part détenue hors de France : le jeu DET2 de la Banque de France ne ventile pas cette part par pays ni par type d’investisseur ([présentation officielle](https://www.banque-france.fr/fr/titres-de-dette-financiere)).
+
+Ce n’est pas la dette publique d’Eurostat (dette de Maastricht de toutes les administrations publiques). Ici, seuls les titres négociables de l’État sont comptés. Les parts des secteurs résidents, disponibles seulement en court terme et en long terme, sont additionnées. Les agrégats (sociétés financières, IFM, assurances et fonds de pension, ménages au sens large) ne sont pas additionnés à leurs sous-secteurs, pour éviter un double compte. Le script vérifie que les groupes exclusifs somment au total, et que les pourcentages officiels collent aux encours.
+
+Pour retélécharger le fichier : exporter le jeu DET2 en CSV long depuis [le catalogue Webstat](https://webstat.banque-france.fr/fr/catalogue/det2/), puis relancer le script.
+
+
 ## Sources
 
 Voir `data/simulateur/SOURCES.md` (répartition de l'impôt) et `data/fiscalite/SOURCES.md` (cotisations, TVA, taxes ; fichiers téléchargés en décembre 2026, avec URL).

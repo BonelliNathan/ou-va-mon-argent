@@ -1,0 +1,1051 @@
+{
+ "meta": {
+  "note": "Généré par data/dette/build_dette.py. Aucun chiffre saisi à la main.",
+  "source": "Banque de France, Webstat, jeu de données DET2 « Détention par les résidents et les non-résidents »",
+  "source_url": "https://webstat.banque-france.fr/fr/catalogue/det2/",
+  "mentions_legales_url": "https://webstat.banque-france.fr/fr/mentions-legales/",
+  "licence": "Données de la Banque de France, accès libre et gratuit sur Webstat ; réutilisation avec mention de la source (voir mentions légales du portail).",
+  "fichier_brut": "data/dette/raw/Webstat_Export_fr_DET2.csv",
+  "maj": "2026-09-23",
+  "periode": "2026-Q2",
+  "periode_libelle": "2e trimestre 2026",
+  "unite": "milliards d'euros, valeur de marché",
+  "valuation": "Valeur de marché (attribut VALUATION=M du jeu DET2), distincte de la valeur faciale utilisée pour la dette de Maastricht.",
+  "perimetre": "Titres négociables de l'État (secteur S13111 : administrations centrales, instruments F3). N'inclut pas les emprunts non négociables, ni la dette de la Sécurité sociale et des collectivités.",
+  "unit_mult": 3,
+  "sources_complementaires": [
+   {
+    "id": "aft-ra-2025",
+    "titre": "Agence France Trésor, Rapport d'activité 2025",
+    "url": "https://www.vie-publique.fr/files/rapport/pdf/304185.pdf",
+    "page_officielle": "https://www.aft.gouv.fr/fr/rapports-activite",
+    "usage": "Exemples de catégories d'investisseurs (banques centrales, fonds souverains, gestionnaires d'actifs, banques, compagnies d'assurance, fonds de pension). L'AFT décrit l'ensemble des détenteurs, en France et à l'étranger, au 31 décembre 2025, pas le détail de la seule part non-résidente ni un chiffrage par type pour 2026-T2."
+   },
+   {
+    "id": "bdf-titres-dette",
+    "titre": "Banque de France, Titres de dette financière",
+    "url": "https://www.banque-france.fr/fr/titres-de-dette-financiere",
+    "usage": "Le détail par catégorie de détenteurs porte sur la détention résidente. Le jeu DET2 ne ventile pas les non-résidents par pays ni par type."
+   }
+  ]
+ },
+ "total_md": 2659.764,
+ "residents_md": 1073.000469,
+ "residents_pct": 40.3419,
+ "residents_pct_officiel": 40.34,
+ "non_residents_md": 1586.763531,
+ "non_residents_pct": 59.6581,
+ "non_residents_pct_officiel": 59.66,
+ "lignes": [
+  {
+   "id": "non_residents",
+   "libelle": "Investisseurs étrangers",
+   "resident": false,
+   "md": 1586.763531,
+   "pct": 59.6581,
+   "definition": "En statistique, on les appelle des non-résidents : des prêteurs dont le siège est hors de France (banques, fonds, banques centrales, États, etc.). Le fichier de la Banque de France ne dit pas de quel type de prêteur il s'agit, ni dans quel pays.",
+   "secteurs": [
+    "S1"
+   ],
+   "series": [
+    {
+     "series_key": "DET2.Q.N.FR.W1.S13111.S1.N.L.LE.F3.T._Z.XDC._T.M.V.N._T",
+     "title_fr": "Détention totale par les non-résidents (total) de titres d'Etat en encours",
+     "maturite": "T",
+     "obs_milliers_eur": 1586763531.0
+    }
+   ]
+  },
+  {
+   "id": "banque_de_france",
+   "libelle": "Banque de France",
+   "resident": true,
+   "md": 444.67438,
+   "pct": 16.7186,
+   "definition": "Investisseur en France (en statistique : résident). La banque centrale française. Elle détient surtout des titres d'État achetés dans le cadre de la politique monétaire de l'Eurosystème.",
+   "secteurs": [
+    "S121"
+   ],
+   "series": [
+    {
+     "series_key": "DET2.Q.N.FR.W2.S13111.S121.N.L.LE.F3.L._Z.XDC._T.M.V.N._T",
+     "title_fr": "Détention par les autorités monétaires résidentes (Banque Centrale) de titres d'Etat long terme en encours",
+     "maturite": "L",
+     "obs_milliers_eur": 443579156.0
+    },
+    {
+     "series_key": "DET2.Q.N.FR.W2.S13111.S121.N.L.LE.F3.S._Z.XDC._T.M.V.N._T",
+     "title_fr": "Détention par les autorités monétaires résidentes (Banque Centrale) de titres d'Etat court terme en encours",
+     "maturite": "S",
+     "obs_milliers_eur": 1095224.0
+    }
+   ]
+  },
+  {
+   "id": "banques",
+   "libelle": "Banques",
+   "resident": true,
+   "md": 278.008527,
+   "pct": 10.4524,
+   "definition": "Investisseurs en France (en statistique : résidents). Établissements de crédit dont le siège est en France (banques commerciales, au sens de la comptabilité nationale).",
+   "secteurs": [
+    "S122"
+   ],
+   "series": [
+    {
+     "series_key": "DET2.Q.N.FR.W2.S13111.S122.N.L.LE.F3.L._Z.XDC._T.M.V.N._T",
+     "title_fr": "Détention par les établissements de crédit résidents de titres d'Etat long terme en encours",
+     "maturite": "L",
+     "obs_milliers_eur": 260176440.0
+    },
+    {
+     "series_key": "DET2.Q.N.FR.W2.S13111.S122.N.L.LE.F3.S._Z.XDC._T.M.V.N._T",
+     "title_fr": "Détention par les établissements de crédit résidents de titres d'Etat court terme en encours",
+     "maturite": "S",
+     "obs_milliers_eur": 17832087.0
+    }
+   ]
+  },
+  {
+   "id": "assurances",
+   "libelle": "Assurances et fonds de pension",
+   "resident": true,
+   "md": 265.807788,
+   "pct": 9.9937,
+   "definition": "Investisseurs en France (en statistique : résidents). Assureurs et fonds de pension dont le siège est en France. Une partie de l'épargne des ménages (assurance-vie notamment) passe par cette ligne, pas par « Ménages ».",
+   "secteurs": [
+    "S128",
+    "S129"
+   ],
+   "series": [
+    {
+     "series_key": "DET2.Q.N.FR.W2.S13111.S128.N.L.LE.F3.L._Z.XDC._T.M.V.N._T",
+     "title_fr": "Détention par les assurances résidentes de titres d'Etat long terme en encours",
+     "maturite": "L",
+     "obs_milliers_eur": 242523961.0
+    },
+    {
+     "series_key": "DET2.Q.N.FR.W2.S13111.S128.N.L.LE.F3.S._Z.XDC._T.M.V.N._T",
+     "title_fr": "Détention par les assurances résidentes de titres d'Etat court terme en encours",
+     "maturite": "S",
+     "obs_milliers_eur": 1248027.0
+    },
+    {
+     "series_key": "DET2.Q.N.FR.W2.S13111.S129.N.L.LE.F3.L._Z.XDC._T.M.V.N._T",
+     "title_fr": "Détention par les fonds de pension résidents de titres d'Etat long terme en encours",
+     "maturite": "L",
+     "obs_milliers_eur": 22035800.0
+    },
+    {
+     "series_key": "DET2.Q.N.FR.W2.S13111.S129.N.L.LE.F3.S._Z.XDC._T.M.V.N._T",
+     "title_fr": "Détention par les fonds de pension résidents de titres d'Etat court terme en encours",
+     "maturite": "S",
+     "obs_milliers_eur": 0.0
+    }
+   ]
+  },
+  {
+   "id": "opc",
+   "libelle": "OPC (fonds d'investissement)",
+   "resident": true,
+   "md": 54.198599,
+   "pct": 2.0377,
+   "definition": "Investisseurs en France (en statistique : résidents). Organismes de placement collectif : fonds d'investissement monétaires et non monétaires, qui placent l'argent de leurs clients dans ces titres.",
+   "secteurs": [
+    "S123",
+    "S124"
+   ],
+   "series": [
+    {
+     "series_key": "DET2.Q.N.FR.W2.S13111.S123.N.L.LE.F3.L._Z.XDC._T.M.V.N._T",
+     "title_fr": "Détention par les OPC monétaires résidents de titres d'Etat long terme en encours",
+     "maturite": "L",
+     "obs_milliers_eur": 55183.0
+    },
+    {
+     "series_key": "DET2.Q.N.FR.W2.S13111.S123.N.L.LE.F3.S._Z.XDC._T.M.V.N._T",
+     "title_fr": "Détention par les OPC monétaires résidents de titres d'Etat court terme en encours",
+     "maturite": "S",
+     "obs_milliers_eur": 3052395.0
+    },
+    {
+     "series_key": "DET2.Q.N.FR.W2.S13111.S124.N.L.LE.F3.L._Z.XDC._T.M.V.N._T",
+     "title_fr": "Détention par les OPC non monétaires résidents de titres d'Etat long terme en encours",
+     "maturite": "L",
+     "obs_milliers_eur": 29851309.0
+    },
+    {
+     "series_key": "DET2.Q.N.FR.W2.S13111.S124.N.L.LE.F3.S._Z.XDC._T.M.V.N._T",
+     "title_fr": "Détention par les OPC non monétaires résidents de titres d'Etat court terme en encours",
+     "maturite": "S",
+     "obs_milliers_eur": 21239712.0
+    }
+   ]
+  },
+  {
+   "id": "menages",
+   "libelle": "Ménages",
+   "resident": true,
+   "md": 0.237384,
+   "pct": 0.0089,
+   "definition": "Investisseurs en France (en statistique : résidents). Titres détenus en direct par les ménages, les entrepreneurs individuels et les associations. L'épargne placée via une assurance-vie ou un fonds apparaît dans les lignes Assurances ou OPC, pas ici.",
+   "secteurs": [
+    "S14",
+    "S15"
+   ],
+   "series": [
+    {
+     "series_key": "DET2.Q.N.FR.W2.S13111.S14.N.L.LE.F3.L._Z.XDC._T.M.V.N._T",
+     "title_fr": "Détention par les ménages et entrepreneurs individuels résidents de titres d'Etat long terme en encours",
+     "maturite": "L",
+     "obs_milliers_eur": 228874.0
+    },
+    {
+     "series_key": "DET2.Q.N.FR.W2.S13111.S14.N.L.LE.F3.S._Z.XDC._T.M.V.N._T",
+     "title_fr": "Détention par les ménages et entrepreneurs individuels résidents de titres d'Etat court terme en encours",
+     "maturite": "S",
+     "obs_milliers_eur": 3768.0
+    },
+    {
+     "series_key": "DET2.Q.N.FR.W2.S13111.S15.N.L.LE.F3.L._Z.XDC._T.M.V.N._T",
+     "title_fr": "Détention par les institutions résidentes sans but lucratif au service des ménages de titres d'Etat long terme en encours",
+     "maturite": "L",
+     "obs_milliers_eur": 4742.0
+    },
+    {
+     "series_key": "DET2.Q.N.FR.W2.S13111.S15.N.L.LE.F3.S._Z.XDC._T.M.V.N._T",
+     "title_fr": "Détention par les institutions résidentes sans but lucratif au service des ménages de titres d'Etat court terme en encours",
+     "maturite": "S",
+     "obs_milliers_eur": 0.0
+    }
+   ]
+  },
+  {
+   "id": "autres",
+   "libelle": "Autres",
+   "resident": true,
+   "md": 30.073794,
+   "pct": 1.1307,
+   "definition": "Autres investisseurs en France (en statistique : résidents). Sociétés non financières, administrations publiques (autres que l'État émetteur), autres intermédiaires financiers, et un reliquat « secteur non déterminé » (écart statistique, parfois légèrement négatif).",
+   "secteurs": [
+    "S11",
+    "S13",
+    "S125",
+    "S126",
+    "S127",
+    "_Z"
+   ],
+   "series": [
+    {
+     "series_key": "DET2.Q.N.FR.W2.S13111.S11.N.L.LE.F3.L._Z.XDC._T.M.V.N._T",
+     "title_fr": "Détention par les sociétés non financières résidentes de titres d'Etat long terme en encours",
+     "maturite": "L",
+     "obs_milliers_eur": 8498031.0
+    },
+    {
+     "series_key": "DET2.Q.N.FR.W2.S13111.S11.N.L.LE.F3.S._Z.XDC._T.M.V.N._T",
+     "title_fr": "Détention par les sociétés non financières résidentes de titres d'Etat court terme en encours",
+     "maturite": "S",
+     "obs_milliers_eur": 234326.0
+    },
+    {
+     "series_key": "DET2.Q.N.FR.W2.S13111.S13.N.L.LE.F3.L._Z.XDC._T.M.V.N._T",
+     "title_fr": "Détention par les administrations publiques résidentes de titres d'Etat long terme en encours",
+     "maturite": "L",
+     "obs_milliers_eur": 24658689.0
+    },
+    {
+     "series_key": "DET2.Q.N.FR.W2.S13111.S13.N.L.LE.F3.S._Z.XDC._T.M.V.N._T",
+     "title_fr": "Détention par les administrations publiques résidentes de titres d'Etat court terme en encours",
+     "maturite": "S",
+     "obs_milliers_eur": 369893.0
+    },
+    {
+     "series_key": "DET2.Q.N.FR.W2.S13111.S125.N.L.LE.F3.L._Z.XDC._T.M.V.N._T",
+     "title_fr": "Détention par les autres intermédiaires financiers résidents hors assurances et fonds de pension de titres d'Etat long terme en encours",
+     "maturite": "L",
+     "obs_milliers_eur": 536738.0
+    },
+    {
+     "series_key": "DET2.Q.N.FR.W2.S13111.S125.N.L.LE.F3.S._Z.XDC._T.M.V.N._T",
+     "title_fr": "Détention par les autres intermédiaires financiers résidents hors assurances et fonds de pension de titres d'Etat court terme en encours",
+     "maturite": "S",
+     "obs_milliers_eur": 19164.0
+    },
+    {
+     "series_key": "DET2.Q.N.FR.W2.S13111.S126.N.L.LE.F3.L._Z.XDC._T.M.V.N._T",
+     "title_fr": "Détention par les auxiliaires financiers résidents de titres d'Etat long terme en encours",
+     "maturite": "L",
+     "obs_milliers_eur": 88838.0
+    },
+    {
+     "series_key": "DET2.Q.N.FR.W2.S13111.S126.N.L.LE.F3.S._Z.XDC._T.M.V.N._T",
+     "title_fr": "Détention par les auxiliaires financiers résidents de titres d'Etat court terme en encours",
+     "maturite": "S",
+     "obs_milliers_eur": 0.0
+    },
+    {
+     "series_key": "DET2.Q.N.FR.W2.S13111.S127.N.L.LE.F3.L._Z.XDC._T.M.V.N._T",
+     "title_fr": "Détention par les institutions financières captives résidentes de titres d'Etat long terme en encours",
+     "maturite": "L",
+     "obs_milliers_eur": 95.0
+    },
+    {
+     "series_key": "DET2.Q.N.FR.W2.S13111.S127.N.L.LE.F3.S._Z.XDC._T.M.V.N._T",
+     "title_fr": "Détention par les institutions financières captives résidentes de titres d'Etat court terme en encours",
+     "maturite": "S",
+     "obs_milliers_eur": 0.0
+    },
+    {
+     "series_key": "DET2.Q.N.FR.W2.S13111._Z.N.L.LE.F3.L._Z.XDC._T.M.V.N._T",
+     "title_fr": "Détention par les résidents  (secteur non déterminé) de titres d'Etat long terme en encours",
+     "maturite": "L",
+     "obs_milliers_eur": -3179805.0
+    },
+    {
+     "series_key": "DET2.Q.N.FR.W2.S13111._Z.N.L.LE.F3.S._Z.XDC._T.M.V.N._T",
+     "title_fr": "Détention par les résidents  (secteur non déterminé) de titres d'Etat court terme en encours",
+     "maturite": "S",
+     "obs_milliers_eur": -1152175.0
+    }
+   ]
+  }
+ ],
+ "detail": [
+  {
+   "id": "S11",
+   "libelle": "Sociétés non financières",
+   "md": 8.732357,
+   "pct": 0.3283,
+   "series": [
+    {
+     "series_key": "DET2.Q.N.FR.W2.S13111.S11.N.L.LE.F3.L._Z.XDC._T.M.V.N._T",
+     "title_fr": "Détention par les sociétés non financières résidentes de titres d'Etat long terme en encours",
+     "maturite": "L",
+     "obs_milliers_eur": 8498031.0
+    },
+    {
+     "series_key": "DET2.Q.N.FR.W2.S13111.S11.N.L.LE.F3.S._Z.XDC._T.M.V.N._T",
+     "title_fr": "Détention par les sociétés non financières résidentes de titres d'Etat court terme en encours",
+     "maturite": "S",
+     "obs_milliers_eur": 234326.0
+    }
+   ]
+  },
+  {
+   "id": "S13",
+   "libelle": "Administrations publiques résidentes",
+   "md": 25.028582,
+   "pct": 0.941,
+   "series": [
+    {
+     "series_key": "DET2.Q.N.FR.W2.S13111.S13.N.L.LE.F3.L._Z.XDC._T.M.V.N._T",
+     "title_fr": "Détention par les administrations publiques résidentes de titres d'Etat long terme en encours",
+     "maturite": "L",
+     "obs_milliers_eur": 24658689.0
+    },
+    {
+     "series_key": "DET2.Q.N.FR.W2.S13111.S13.N.L.LE.F3.S._Z.XDC._T.M.V.N._T",
+     "title_fr": "Détention par les administrations publiques résidentes de titres d'Etat court terme en encours",
+     "maturite": "S",
+     "obs_milliers_eur": 369893.0
+    }
+   ]
+  },
+  {
+   "id": "S121",
+   "libelle": "Banque de France",
+   "md": 444.67438,
+   "pct": 16.7186,
+   "series": [
+    {
+     "series_key": "DET2.Q.N.FR.W2.S13111.S121.N.L.LE.F3.L._Z.XDC._T.M.V.N._T",
+     "title_fr": "Détention par les autorités monétaires résidentes (Banque Centrale) de titres d'Etat long terme en encours",
+     "maturite": "L",
+     "obs_milliers_eur": 443579156.0
+    },
+    {
+     "series_key": "DET2.Q.N.FR.W2.S13111.S121.N.L.LE.F3.S._Z.XDC._T.M.V.N._T",
+     "title_fr": "Détention par les autorités monétaires résidentes (Banque Centrale) de titres d'Etat court terme en encours",
+     "maturite": "S",
+     "obs_milliers_eur": 1095224.0
+    }
+   ]
+  },
+  {
+   "id": "S122",
+   "libelle": "Établissements de crédit",
+   "md": 278.008527,
+   "pct": 10.4524,
+   "series": [
+    {
+     "series_key": "DET2.Q.N.FR.W2.S13111.S122.N.L.LE.F3.L._Z.XDC._T.M.V.N._T",
+     "title_fr": "Détention par les établissements de crédit résidents de titres d'Etat long terme en encours",
+     "maturite": "L",
+     "obs_milliers_eur": 260176440.0
+    },
+    {
+     "series_key": "DET2.Q.N.FR.W2.S13111.S122.N.L.LE.F3.S._Z.XDC._T.M.V.N._T",
+     "title_fr": "Détention par les établissements de crédit résidents de titres d'Etat court terme en encours",
+     "maturite": "S",
+     "obs_milliers_eur": 17832087.0
+    }
+   ]
+  },
+  {
+   "id": "S123",
+   "libelle": "OPC monétaires",
+   "md": 3.107578,
+   "pct": 0.1168,
+   "series": [
+    {
+     "series_key": "DET2.Q.N.FR.W2.S13111.S123.N.L.LE.F3.L._Z.XDC._T.M.V.N._T",
+     "title_fr": "Détention par les OPC monétaires résidents de titres d'Etat long terme en encours",
+     "maturite": "L",
+     "obs_milliers_eur": 55183.0
+    },
+    {
+     "series_key": "DET2.Q.N.FR.W2.S13111.S123.N.L.LE.F3.S._Z.XDC._T.M.V.N._T",
+     "title_fr": "Détention par les OPC monétaires résidents de titres d'Etat court terme en encours",
+     "maturite": "S",
+     "obs_milliers_eur": 3052395.0
+    }
+   ]
+  },
+  {
+   "id": "S124",
+   "libelle": "OPC non monétaires",
+   "md": 51.091021,
+   "pct": 1.9209,
+   "series": [
+    {
+     "series_key": "DET2.Q.N.FR.W2.S13111.S124.N.L.LE.F3.L._Z.XDC._T.M.V.N._T",
+     "title_fr": "Détention par les OPC non monétaires résidents de titres d'Etat long terme en encours",
+     "maturite": "L",
+     "obs_milliers_eur": 29851309.0
+    },
+    {
+     "series_key": "DET2.Q.N.FR.W2.S13111.S124.N.L.LE.F3.S._Z.XDC._T.M.V.N._T",
+     "title_fr": "Détention par les OPC non monétaires résidents de titres d'Etat court terme en encours",
+     "maturite": "S",
+     "obs_milliers_eur": 21239712.0
+    }
+   ]
+  },
+  {
+   "id": "S125",
+   "libelle": "Autres intermédiaires financiers",
+   "md": 0.555902,
+   "pct": 0.0209,
+   "series": [
+    {
+     "series_key": "DET2.Q.N.FR.W2.S13111.S125.N.L.LE.F3.L._Z.XDC._T.M.V.N._T",
+     "title_fr": "Détention par les autres intermédiaires financiers résidents hors assurances et fonds de pension de titres d'Etat long terme en encours",
+     "maturite": "L",
+     "obs_milliers_eur": 536738.0
+    },
+    {
+     "series_key": "DET2.Q.N.FR.W2.S13111.S125.N.L.LE.F3.S._Z.XDC._T.M.V.N._T",
+     "title_fr": "Détention par les autres intermédiaires financiers résidents hors assurances et fonds de pension de titres d'Etat court terme en encours",
+     "maturite": "S",
+     "obs_milliers_eur": 19164.0
+    }
+   ]
+  },
+  {
+   "id": "S126",
+   "libelle": "Auxiliaires financiers",
+   "md": 0.088838,
+   "pct": 0.0033,
+   "series": [
+    {
+     "series_key": "DET2.Q.N.FR.W2.S13111.S126.N.L.LE.F3.L._Z.XDC._T.M.V.N._T",
+     "title_fr": "Détention par les auxiliaires financiers résidents de titres d'Etat long terme en encours",
+     "maturite": "L",
+     "obs_milliers_eur": 88838.0
+    },
+    {
+     "series_key": "DET2.Q.N.FR.W2.S13111.S126.N.L.LE.F3.S._Z.XDC._T.M.V.N._T",
+     "title_fr": "Détention par les auxiliaires financiers résidents de titres d'Etat court terme en encours",
+     "maturite": "S",
+     "obs_milliers_eur": 0.0
+    }
+   ]
+  },
+  {
+   "id": "S127",
+   "libelle": "Institutions financières captives",
+   "md": 9.5e-05,
+   "pct": 0.0,
+   "series": [
+    {
+     "series_key": "DET2.Q.N.FR.W2.S13111.S127.N.L.LE.F3.L._Z.XDC._T.M.V.N._T",
+     "title_fr": "Détention par les institutions financières captives résidentes de titres d'Etat long terme en encours",
+     "maturite": "L",
+     "obs_milliers_eur": 95.0
+    },
+    {
+     "series_key": "DET2.Q.N.FR.W2.S13111.S127.N.L.LE.F3.S._Z.XDC._T.M.V.N._T",
+     "title_fr": "Détention par les institutions financières captives résidentes de titres d'Etat court terme en encours",
+     "maturite": "S",
+     "obs_milliers_eur": 0.0
+    }
+   ]
+  },
+  {
+   "id": "S128",
+   "libelle": "Assurances",
+   "md": 243.771988,
+   "pct": 9.1652,
+   "series": [
+    {
+     "series_key": "DET2.Q.N.FR.W2.S13111.S128.N.L.LE.F3.L._Z.XDC._T.M.V.N._T",
+     "title_fr": "Détention par les assurances résidentes de titres d'Etat long terme en encours",
+     "maturite": "L",
+     "obs_milliers_eur": 242523961.0
+    },
+    {
+     "series_key": "DET2.Q.N.FR.W2.S13111.S128.N.L.LE.F3.S._Z.XDC._T.M.V.N._T",
+     "title_fr": "Détention par les assurances résidentes de titres d'Etat court terme en encours",
+     "maturite": "S",
+     "obs_milliers_eur": 1248027.0
+    }
+   ]
+  },
+  {
+   "id": "S129",
+   "libelle": "Fonds de pension",
+   "md": 22.0358,
+   "pct": 0.8285,
+   "series": [
+    {
+     "series_key": "DET2.Q.N.FR.W2.S13111.S129.N.L.LE.F3.L._Z.XDC._T.M.V.N._T",
+     "title_fr": "Détention par les fonds de pension résidents de titres d'Etat long terme en encours",
+     "maturite": "L",
+     "obs_milliers_eur": 22035800.0
+    },
+    {
+     "series_key": "DET2.Q.N.FR.W2.S13111.S129.N.L.LE.F3.S._Z.XDC._T.M.V.N._T",
+     "title_fr": "Détention par les fonds de pension résidents de titres d'Etat court terme en encours",
+     "maturite": "S",
+     "obs_milliers_eur": 0.0
+    }
+   ]
+  },
+  {
+   "id": "S14",
+   "libelle": "Ménages et entrepreneurs individuels",
+   "md": 0.232642,
+   "pct": 0.0087,
+   "series": [
+    {
+     "series_key": "DET2.Q.N.FR.W2.S13111.S14.N.L.LE.F3.L._Z.XDC._T.M.V.N._T",
+     "title_fr": "Détention par les ménages et entrepreneurs individuels résidents de titres d'Etat long terme en encours",
+     "maturite": "L",
+     "obs_milliers_eur": 228874.0
+    },
+    {
+     "series_key": "DET2.Q.N.FR.W2.S13111.S14.N.L.LE.F3.S._Z.XDC._T.M.V.N._T",
+     "title_fr": "Détention par les ménages et entrepreneurs individuels résidents de titres d'Etat court terme en encours",
+     "maturite": "S",
+     "obs_milliers_eur": 3768.0
+    }
+   ]
+  },
+  {
+   "id": "S15",
+   "libelle": "Institutions sans but lucratif au service des ménages",
+   "md": 0.004742,
+   "pct": 0.0002,
+   "series": [
+    {
+     "series_key": "DET2.Q.N.FR.W2.S13111.S15.N.L.LE.F3.L._Z.XDC._T.M.V.N._T",
+     "title_fr": "Détention par les institutions résidentes sans but lucratif au service des ménages de titres d'Etat long terme en encours",
+     "maturite": "L",
+     "obs_milliers_eur": 4742.0
+    },
+    {
+     "series_key": "DET2.Q.N.FR.W2.S13111.S15.N.L.LE.F3.S._Z.XDC._T.M.V.N._T",
+     "title_fr": "Détention par les institutions résidentes sans but lucratif au service des ménages de titres d'Etat court terme en encours",
+     "maturite": "S",
+     "obs_milliers_eur": 0.0
+    }
+   ]
+  },
+  {
+   "id": "_Z",
+   "libelle": "Secteur résident non déterminé",
+   "md": -4.33198,
+   "pct": -0.1629,
+   "series": [
+    {
+     "series_key": "DET2.Q.N.FR.W2.S13111._Z.N.L.LE.F3.L._Z.XDC._T.M.V.N._T",
+     "title_fr": "Détention par les résidents  (secteur non déterminé) de titres d'Etat long terme en encours",
+     "maturite": "L",
+     "obs_milliers_eur": -3179805.0
+    },
+    {
+     "series_key": "DET2.Q.N.FR.W2.S13111._Z.N.L.LE.F3.S._Z.XDC._T.M.V.N._T",
+     "title_fr": "Détention par les résidents  (secteur non déterminé) de titres d'Etat court terme en encours",
+     "maturite": "S",
+     "obs_milliers_eur": -1152175.0
+    }
+   ]
+  }
+ ],
+ "historique_non_residents": [
+  {
+   "periode": "2008-Q1",
+   "pct": 59.68,
+   "md_non_residents": 595.416564,
+   "md_total": 802.693
+  },
+  {
+   "periode": "2008-Q2",
+   "pct": 60.65,
+   "md_non_residents": 598.048716,
+   "md_total": 775.636
+  },
+  {
+   "periode": "2008-Q3",
+   "pct": 62.48,
+   "md_non_residents": 636.25962,
+   "md_total": 828.952
+  },
+  {
+   "periode": "2008-Q4",
+   "pct": 64.09,
+   "md_non_residents": 696.904012,
+   "md_total": 880.806
+  },
+  {
+   "periode": "2009-Q1",
+   "pct": 64.35,
+   "md_non_residents": 732.866454,
+   "md_total": 924.776
+  },
+  {
+   "periode": "2009-Q2",
+   "pct": 65.24,
+   "md_non_residents": 775.209567,
+   "md_total": 949.436
+  },
+  {
+   "periode": "2009-Q3",
+   "pct": 66.18,
+   "md_non_residents": 807.521867,
+   "md_total": 1001.992
+  },
+  {
+   "periode": "2009-Q4",
+   "pct": 67.86,
+   "md_non_residents": 831.160659,
+   "md_total": 999.364
+  },
+  {
+   "periode": "2010-Q1",
+   "pct": 69.31,
+   "md_non_residents": 889.432075,
+   "md_total": 1053.709
+  },
+  {
+   "periode": "2010-Q2",
+   "pct": 70.6,
+   "md_non_residents": 948.129371,
+   "md_total": 1089.637
+  },
+  {
+   "periode": "2010-Q3",
+   "pct": 67.75,
+   "md_non_residents": 921.526562,
+   "md_total": 1133.86
+  },
+  {
+   "periode": "2010-Q4",
+   "pct": 67.01,
+   "md_non_residents": 886.760328,
+   "md_total": 1086.137
+  },
+  {
+   "periode": "2011-Q1",
+   "pct": 64.44,
+   "md_non_residents": 866.397029,
+   "md_total": 1105.562
+  },
+  {
+   "periode": "2011-Q2",
+   "pct": 65.44,
+   "md_non_residents": 915.203142,
+   "md_total": 1137.926
+  },
+  {
+   "periode": "2011-Q3",
+   "pct": 65.89,
+   "md_non_residents": 951.09072,
+   "md_total": 1202.393
+  },
+  {
+   "periode": "2011-Q4",
+   "pct": 64.02,
+   "md_non_residents": 907.002696,
+   "md_total": 1158.407
+  },
+  {
+   "periode": "2012-Q1",
+   "pct": 63.54,
+   "md_non_residents": 940.889175,
+   "md_total": 1216.306
+  },
+  {
+   "periode": "2012-Q2",
+   "pct": 63.86,
+   "md_non_residents": 975.895841,
+   "md_total": 1241.905
+  },
+  {
+   "periode": "2012-Q3",
+   "pct": 62.72,
+   "md_non_residents": 978.757306,
+   "md_total": 1289.742
+  },
+  {
+   "periode": "2012-Q4",
+   "pct": 61.89,
+   "md_non_residents": 978.326326,
+   "md_total": 1296.053
+  },
+  {
+   "periode": "2013-Q1",
+   "pct": 61.34,
+   "md_non_residents": 987.437399,
+   "md_total": 1347.527
+  },
+  {
+   "periode": "2013-Q2",
+   "pct": 62.78,
+   "md_non_residents": 1013.436745,
+   "md_total": 1355.586
+  },
+  {
+   "periode": "2013-Q3",
+   "pct": 64.13,
+   "md_non_residents": 1029.356219,
+   "md_total": 1382.46
+  },
+  {
+   "periode": "2013-Q4",
+   "pct": 63.52,
+   "md_non_residents": 1017.349424,
+   "md_total": 1376.903
+  },
+  {
+   "periode": "2014-Q1",
+   "pct": 64.21,
+   "md_non_residents": 1077.296567,
+   "md_total": 1468.466
+  },
+  {
+   "periode": "2014-Q2",
+   "pct": 64.09,
+   "md_non_residents": 1115.163359,
+   "md_total": 1535.888
+  },
+  {
+   "periode": "2014-Q3",
+   "pct": 63.16,
+   "md_non_residents": 1117.584797,
+   "md_total": 1611.06
+  },
+  {
+   "periode": "2014-Q4",
+   "pct": 63.55,
+   "md_non_residents": 1138.690324,
+   "md_total": 1630.239
+  },
+  {
+   "periode": "2015-Q1",
+   "pct": 63.9,
+   "md_non_residents": 1213.128676,
+   "md_total": 1755.878
+  },
+  {
+   "periode": "2015-Q2",
+   "pct": 63.36,
+   "md_non_residents": 1156.21365,
+   "md_total": 1686.197
+  },
+  {
+   "periode": "2015-Q3",
+   "pct": 62.84,
+   "md_non_residents": 1167.172658,
+   "md_total": 1748.16
+  },
+  {
+   "periode": "2015-Q4",
+   "pct": 61.89,
+   "md_non_residents": 1132.957818,
+   "md_total": 1725.444
+  },
+  {
+   "periode": "2016-Q1",
+   "pct": 60.95,
+   "md_non_residents": 1178.292121,
+   "md_total": 1854.412
+  },
+  {
+   "periode": "2016-Q2",
+   "pct": 59.54,
+   "md_non_residents": 1184.610421,
+   "md_total": 1913.268
+  },
+  {
+   "periode": "2016-Q3",
+   "pct": 59.86,
+   "md_non_residents": 1196.626571,
+   "md_total": 1958.631
+  },
+  {
+   "periode": "2016-Q4",
+   "pct": 58.25,
+   "md_non_residents": 1115.79123,
+   "md_total": 1879.454
+  },
+  {
+   "periode": "2017-Q1",
+   "pct": 57.62,
+   "md_non_residents": 1110.806564,
+   "md_total": 1908.345
+  },
+  {
+   "periode": "2017-Q2",
+   "pct": 56.34,
+   "md_non_residents": 1105.373361,
+   "md_total": 1942.547
+  },
+  {
+   "periode": "2017-Q3",
+   "pct": 55.25,
+   "md_non_residents": 1092.954151,
+   "md_total": 1978.155
+  },
+  {
+   "periode": "2017-Q4",
+   "pct": 54.63,
+   "md_non_residents": 1070.065215,
+   "md_total": 1958.685
+  },
+  {
+   "periode": "2018-Q1",
+   "pct": 54.38,
+   "md_non_residents": 1093.350154,
+   "md_total": 2010.554
+  },
+  {
+   "periode": "2018-Q2",
+   "pct": 52.97,
+   "md_non_residents": 1073.014642,
+   "md_total": 2025.547
+  },
+  {
+   "periode": "2018-Q3",
+   "pct": 53.55,
+   "md_non_residents": 1090.03228,
+   "md_total": 2035.677
+  },
+  {
+   "periode": "2018-Q4",
+   "pct": 52.65,
+   "md_non_residents": 1059.612621,
+   "md_total": 2012.667
+  },
+  {
+   "periode": "2019-Q1",
+   "pct": 52.63,
+   "md_non_residents": 1110.262,
+   "md_total": 2109.567
+  },
+  {
+   "periode": "2019-Q2",
+   "pct": 53.61,
+   "md_non_residents": 1156.676909,
+   "md_total": 2157.689
+  },
+  {
+   "periode": "2019-Q3",
+   "pct": 54.93,
+   "md_non_residents": 1217.601303,
+   "md_total": 2216.487
+  },
+  {
+   "periode": "2019-Q4",
+   "pct": 53.55,
+   "md_non_residents": 1152.840601,
+   "md_total": 2152.99
+  },
+  {
+   "periode": "2020-Q1",
+   "pct": 53.69,
+   "md_non_residents": 1179.676001,
+   "md_total": 2197.381
+  },
+  {
+   "periode": "2020-Q2",
+   "pct": 51.86,
+   "md_non_residents": 1216.965296,
+   "md_total": 2346.468
+  },
+  {
+   "periode": "2020-Q3",
+   "pct": 51.24,
+   "md_non_residents": 1236.650388,
+   "md_total": 2413.504
+  },
+  {
+   "periode": "2020-Q4",
+   "pct": 50.09,
+   "md_non_residents": 1207.021311,
+   "md_total": 2409.789
+  },
+  {
+   "periode": "2021-Q1",
+   "pct": 49.52,
+   "md_non_residents": 1196.619404,
+   "md_total": 2416.624
+  },
+  {
+   "periode": "2021-Q2",
+   "pct": 49.25,
+   "md_non_residents": 1184.603205,
+   "md_total": 2405.178
+  },
+  {
+   "periode": "2021-Q3",
+   "pct": 48.52,
+   "md_non_residents": 1201.173382,
+   "md_total": 2475.82
+  },
+  {
+   "periode": "2021-Q4",
+   "pct": 47.52,
+   "md_non_residents": 1170.700476,
+   "md_total": 2463.828
+  },
+  {
+   "periode": "2022-Q1",
+   "pct": 48.13,
+   "md_non_residents": 1165.844912,
+   "md_total": 2422.19
+  },
+  {
+   "periode": "2022-Q2",
+   "pct": 48.74,
+   "md_non_residents": 1093.363038,
+   "md_total": 2243.163
+  },
+  {
+   "periode": "2022-Q3",
+   "pct": 49.59,
+   "md_non_residents": 1078.981774,
+   "md_total": 2175.747
+  },
+  {
+   "periode": "2022-Q4",
+   "pct": 49.82,
+   "md_non_residents": 1063.289665,
+   "md_total": 2134.268
+  },
+  {
+   "periode": "2023-Q1",
+   "pct": 50.89,
+   "md_non_residents": 1122.91755,
+   "md_total": 2206.691
+  },
+  {
+   "periode": "2023-Q2",
+   "pct": 52.36,
+   "md_non_residents": 1170.090542,
+   "md_total": 2234.77
+  },
+  {
+   "periode": "2023-Q3",
+   "pct": 52.91,
+   "md_non_residents": 1175.681782,
+   "md_total": 2221.913
+  },
+  {
+   "periode": "2023-Q4",
+   "pct": 53.61,
+   "md_non_residents": 1258.310363,
+   "md_total": 2347.259
+  },
+  {
+   "periode": "2024-Q1",
+   "pct": 53.69,
+   "md_non_residents": 1279.081151,
+   "md_total": 2382.322
+  },
+  {
+   "periode": "2024-Q2",
+   "pct": 54.27,
+   "md_non_residents": 1289.542604,
+   "md_total": 2376.021
+  },
+  {
+   "periode": "2024-Q3",
+   "pct": 54.06,
+   "md_non_residents": 1345.681974,
+   "md_total": 2489.316
+  },
+  {
+   "periode": "2024-Q4",
+   "pct": 54.62,
+   "md_non_residents": 1333.266618,
+   "md_total": 2440.979
+  },
+  {
+   "periode": "2025-Q1",
+   "pct": 54.33,
+   "md_non_residents": 1348.245858,
+   "md_total": 2481.388
+  },
+  {
+   "periode": "2025-Q2",
+   "pct": 55.02,
+   "md_non_residents": 1401.60013,
+   "md_total": 2547.474
+  },
+  {
+   "periode": "2025-Q3",
+   "pct": 55.15,
+   "md_non_residents": 1419.879459,
+   "md_total": 2574.699
+  },
+  {
+   "periode": "2025-Q4",
+   "pct": 56.07,
+   "md_non_residents": 1416.581866,
+   "md_total": 2526.251
+  },
+  {
+   "periode": "2026-Q1",
+   "pct": 57.5,
+   "md_non_residents": 1496.33281,
+   "md_total": 2602.133
+  },
+  {
+   "periode": "2026-Q2",
+   "pct": 59.66,
+   "md_non_residents": 1586.763531,
+   "md_total": 2659.764
+  }
+ ],
+ "comparaison_maastricht": {
+  "perimetre": "Dette brute des administrations publiques au sens de Maastricht (État, Sécurité sociale, collectivités)",
+  "periode": "2026-Q2",
+  "md": 3595.5,
+  "pct_pib": 119.1,
+  "source": "Eurostat, dette brute des administrations publiques au sens de Maastricht (gov_10q_ggdebt), publiée le 2026-11-12",
+  "source_url": "https://ec.europa.eu/eurostat/databrowser/view/gov_10q_ggdebt/default/table?lang=fr",
+  "ecart_md": 935.736
+ }
+}

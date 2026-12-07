@@ -762,6 +762,18 @@ main { padding-bottom: var(--sp-16); }
 .ui-recap__ticket { max-width: 460px; width: 100%; margin-inline: auto; }
 .ui-recap__ticket:focus { outline: none; }
 .ui-recap__note { max-width: 640px; margin-inline: auto; }
+.ui-dette { max-width: 640px; width: 100%; margin-inline: auto; }
+.ui-dette__intro, .ui-dette__hist { margin: var(--sp-3) 0 0; font-size: var(--fs-sm); color: var(--c-ink-2); max-width: var(--measure, 40rem); }
+.ui-dette h3.ui-dette__groupe { margin: var(--sp-3) 0 var(--sp-1); padding-top: var(--sp-3); border-top: 1px dashed var(--c-line); font-size: var(--fs-sm); font-weight: var(--fw-semibold); color: var(--c-ink); letter-spacing: 0; }
+.ui-dette .ui-keymsg { margin-top: var(--sp-3); }
+.ui-dette .ui-chart { margin-top: var(--sp-4); }
+.ui-dette .ui-disclosure { margin-top: var(--sp-4); }
+.ui-dette__detail { display: grid; gap: var(--sp-6); padding: var(--sp-4); }
+.ui-dette .ui-hero__src { margin-top: var(--sp-4); }
+.ui-parts--egal .ui-parts__row:first-child .ui-parts__bar > span { background: var(--c-brand); }
+@media (min-width: 640px) {
+  .ui-dette .ui-parts__row { grid-template-columns: minmax(0, 15rem) minmax(0, 1fr) 6.5rem 5.6rem; }
+}
 .tk-ligne__voir { grid-column: 1 / -1; padding-left: var(--sp-3); font-family: var(--font-mono); font-size: var(--fs-xs); color: var(--c-ink-2); }
 .tk-ligne__voir a { color: var(--c-brand); text-decoration: underline; text-underline-offset: 2px; display: inline-block; padding-block: 3px; }
 .tk-ligne__voir--seul { display: block; padding-top: var(--sp-1); }

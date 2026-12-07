@@ -20,12 +20,13 @@ Endpoints (JSON ; ?format=csv pour du CSV ; ?limit=&offset= pour paginer) :
   /ugap/annees                    marchés passés par l'UGAP (DECP)
   /recap                          ticket de la France (recettes, dépenses, déficit, dette Eurostat, aide, marchés)
   /dette                          dette de Maastricht des administrations publiques (Eurostat, depuis recap.json)
+  /dette/detenteurs               détenteurs de la dette négociable de l'État (Banque de France, Webstat DET2)
   /niches?sort=-m2026&q=recherche  dépenses fiscales 2026 (Budget vert PLF 2026) : total et plus grosses niches
   /deputes?groupe=RN&q=martin&situation=incompatibilite
                                   députés en exercice. situation = incompatibilite | fonction | deport | mission | mandat
   /deputes/<id>                   un député (ex. /deputes/PA793214), plus le barème de rémunération
 Paramètre `sort` : nom de colonne, préfixe '-' pour décroissant.
-Les JSON du site (recap, niches, députés) sont lus dans app/src/data/ s'ils n'existent pas sous data/.
+Les JSON du site (recap, niches, députés, dette) sont lus dans app/src/data/ s'ils n'existent pas sous data/.
 """
 from __future__ import annotations
 import csv
@@ -165,6 +166,11 @@ def route(path: str, q: dict):
     if path == "/recap":
         d = _load("recap.json")
         return (200, d, None, {}) if d else (404, {"error": "recap.json introuvable"}, None, {})
+    if path == "/dette/detenteurs":
+        d = _load("dette.json")
+        if not d:
+            return 404, {"error": "dette.json introuvable"}, None, {}
+        return 200, d, None, {}
     if path == "/dette":
         d = _load("recap.json") or {}
         dette = d.get("dette") if isinstance(d, dict) else None

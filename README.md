@@ -64,7 +64,7 @@ python3 -m connectors list
 python3 -m connectors ofgl --since 2024
 python3 -m connectors all --since 2024
 python3 api/serve.py   # http://127.0.0.1:8765/ lecture seule
-#  /health  /recap  /dette  /niches  /deputes?groupe=RN&q=  /deputes/PA793214
+#  /health  /recap  /dette  /dette/detenteurs  /niches  /deputes?groupe=RN&q=  /deputes/PA793214
 #  (plus communes, APD, marchés — voir la docstring de api/serve.py)
 ```
 
