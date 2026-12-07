@@ -17,7 +17,10 @@ Métriques (aucun classement, aucune note) :
 Dénominateur : scrutins postérieurs à la prise de fonction du député, hors scrutins où il figure comme non-votant
 pour cause de fonction (membre du gouvernement, président de l'Assemblée, président de séance).
 """
-import io, json, pathlib, sys, zipfile, urllib.request, datetime, collections
+import json, pathlib, sys, zipfile, urllib.request, datetime, collections
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from extra import cout_par_vote, enrichir, profession  # noqa: E402
 
 R = pathlib.Path(__file__).resolve().parents[2]
 RAW = R / 'data/raw/deputes'
@@ -46,6 +49,8 @@ REMUNERATION = {
     'credit_collaborateurs_mensuel': 11463.00, 'collaborateurs_max': 5,
     'hebergement_dotation_mensuelle_max': 1200.00, 'garde_enfant_mensuelle': 323.76,
     'ecretement_mandats_locaux_mensuel': 2965.98,
+    # DGCL, page lue le 6 décembre 2026 : total après cotisations sociales, « au 1er janvier 2025 ». Pas le plafond 2026, et pas un calcul par personne.
+    'plafond_cumul_net_2025': 8897.93,
     'pension_cotisation_taux': 10.85,
     'budget_2026_meur': {'indemnites': 53.81, 'charges_sociales': 76.83, 'credit_collaborateurs': 83.80,
                          'dfp': 54.07, 'deplacements': 7.60, 'total_assemblee': 644.01, 'dotation_etat': 607.65},
@@ -85,7 +90,7 @@ def main():
     for d in jsons(zam, 'json/acteur/'):
         a = d['acteur']
         uid = a['uid']['#text']
-        ass = None; gp = None; roles = []; comm = None
+        ass = None; gp = None; roles = []; roles_nus = []; comm = None
         for m in aslist(a['mandats']['mandat']):
             if m.get('dateFin'):
                 continue
@@ -95,11 +100,14 @@ def main():
             elif t == 'GP':
                 gp = m['organes']['organeRef']
             elif t == 'BUREAU':
-                q = m['infosQualite']['codeQualite']
+                q = (m.get('infosQualite') or {}).get('codeQualite') or ''
+                # La fiche n° 7 indemnise « Secrétaire », pas « Secrétaire d'âge » ni « Président d'âge ».
                 if q in ('Président', 'Questeur', 'Vice-Président', 'Secrétaire'):
                     roles.append(q)
+                elif q:
+                    roles_nus.append(q)
             elif t == 'COMPER':
-                q = m['infosQualite']['codeQualite']
+                q = (m.get('infosQualite') or {}).get('codeQualite') or ''
                 oref = m['organes']['organeRef']
                 if oref in comper:
                     comm = oref if comm is None else comm
@@ -107,6 +115,8 @@ def main():
                         roles.append('Président de commission')
                     elif q == 'Rapporteur général':
                         roles.append('Rapporteur général')
+                    elif q and q != 'Membre':
+                        roles_nus.append(q + ' de commission')
         if not ass or gp not in groupes:
             continue
         lieu = ass['election']['lieu']
@@ -118,12 +128,15 @@ def main():
         elif rt.startswith('Collectivités'): zone = 'pacifique' if reg in PACIFIQUE else 'outre_mer'
         else: zone = 'hfe_europe' if circ in HFE_EUROPE else 'hfe_hors_europe'
         ident = a['etatCivil']['ident']
+        naiss = (a['etatCivil'].get('infoNaissance') or {}).get('dateNais')
+        prof = a.get('profession') if isinstance(a.get('profession'), dict) else None
         deps[uid] = dict(
             id=uid, civ=ident['civ'], prenom=ident['prenom'], nom=ident['nom'], groupe=groupes[gp]['libelleAbrev'],
             siege=int(mand['placeHemicycle']) if (mand.get('placeHemicycle') or '').isdigit() else None,
             dep=lieu['departement'] if rt != 'Français établis hors de France' else 'Français établis hors de France',
             depNum=lieu.get('numDepartement'), circo=circ, zone=zone, debut=start, commission=comm, roles=roles,
-            hatvp=a.get('uri_hatvp'))
+            roles_nus=list(dict.fromkeys(roles_nus)), naiss=naiss, prof=profession((prof or {}).get('libelleCourant')),
+            hatvp=a.get('uri_hatvp') if isinstance(a.get('uri_hatvp'), str) else None)
     print(len(deps), 'députés', file=sys.stderr)
 
     # Scrutins
@@ -179,18 +192,23 @@ def main():
             if u in deps and r['timeStampDebut'][:10] >= deps[u]['debut'] and o['uid'] == deps[u]['commission']:
                 cm[u][x['presence']] += 1
 
+    extra = enrichir(RAW, deps, TODAY, max(dates))
+    print('incompatibilités', sum(1 for x in extra.values() if x['inc']), file=sys.stderr)
     out_deps = []
     for u, dep in sorted(deps.items(), key=lambda kv: (kv[1]['nom'].lower(), kv[1]['prenom'].lower())):
-        st = stats[u]; c = cm[u]
+        st = stats[u]; c = cm[u]; ex = extra[u]
         spe = max([REMUNERATION['indemnites_speciales'][r] for r in dep['roles']] or [0])
         ct = c['présent'] + c['excusé'] + c['absent']
+        pris = st['sol_pris'] + st['ord_pris']
         out_deps.append(dict(
             id=u, civ=dep['civ'], prenom=dep['prenom'], nom=dep['nom'], g=dep['groupe'], s=dep['siege'],
             d=dep['dep'], dn=dep['depNum'], c=dep['circo'], z=dep['zone'], debut=dep['debut'],
-            roles=dep['roles'], spe=spe,
+            ns=dep['naiss'], ag=ex['ag'], pf=dep['prof'], al=ex['al'],
+            roles=dep['roles'], rx=dep['roles_nus'], spe=spe,
             sol=[st['sol'], st['sol_pris'], st['sol_pers']], ord=[st['ord'], st['ord_pris'], st['ord_pers']],
             com=(comper[dep['commission']]['libelle'] if dep['commission'] else None), cm=[c['présent'], c['excusé'], c['absent']] if ct else None,
-            hatvp=dep['hatvp']))
+            hatvp=dep['hatvp'], lo=ex['lo'], inc=ex['inc'], ht=ex['ht'], qs=ex['qs'], dx=ex['dx'], ms=ex['ms'],
+            jr=ex['jr'], cv=cout_par_vote(REMUNERATION['brut_mensuel'] + spe, ex['jr'], pris)))
 
     gout = []
     for u, g in groupes.items():
@@ -210,7 +228,15 @@ def main():
             dict(nom='Assemblée nationale, « L’usage de la dotation de fonctionnement parlementaire »', url=URL_DFP, licence='Documents officiels'),
             dict(nom="Assemblée nationale, présentation du budget 2026", url=URL_BUDGET, licence='Documents officiels'),
             dict(nom="Règlement de l'Assemblée nationale (juillet 2025), art. 42 et 159", url=URL_REGLEMENT, licence='Documents officiels'),
-        ])
+            dict(nom='Assemblée nationale, open data : acteurs et mandats depuis 1997 (AMO30)', url='https://data.assemblee-nationale.fr/acteurs/historique-des-deputes', licence='Licence Ouverte / Open Licence'),
+            dict(nom='Assemblée nationale, questions écrites, questions au gouvernement et questions orales sans débat (XVIIe)', url='https://data.assemblee-nationale.fr/travaux-parlementaires/questions', licence='Licence Ouverte / Open Licence'),
+            dict(nom='Répertoire national des élus, snapshot du 20 novembre 2026 (maires, conseillers municipaux, départementaux, régionaux, EPCI)', url='https://www.data.gouv.fr/datasets/repertoire-national-des-elus-1', licence='Licence Ouverte 2.0'),
+            dict(nom='HATVP, déclarations (fichier fusionné) et liste des mandats', url='https://www.hatvp.fr/opendata/', licence='Licence Ouverte'),
+            dict(nom='Code électoral, article LO141-1', url='https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000052081093', licence='Données publiques'),
+            dict(nom='DGCL, indemnité de fonction des élus locaux (plafond au 1er janvier 2025)', url='https://www.collectivites-locales.gouv.fr/connaitre-les-acteurs-et-les-institutions/elus-locaux/conditions-dexercice-des-mandats-locaux/indemnite-de-fonction', licence='Documents officiels'),
+        ],
+        rne='2026-11-20',
+        )
     OUT.write_text(json.dumps(dict(meta=meta, remuneration=REMUNERATION, groupes=gout, deputes=out_deps), ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
     PUBLIC.parent.mkdir(parents=True, exist_ok=True)
     PUBLIC.write_bytes(OUT.read_bytes())
