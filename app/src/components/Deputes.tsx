@@ -15,6 +15,13 @@ const B = R.budget_2026_meur;
 const DEPUTES = data.deputes as unknown as Depute[];
 const GROUPES = data.groupes as Groupe[];
 const SIEGES = siegesHemicycle();
+const PASTILLE_R = 2.5;
+/** Centre sur le bord haut-droit du point. Même place sur chaque siège. */
+function pastille(s: { x: number; y: number; r: number }) {
+  const ang = -58 * Math.PI / 180;
+  const dist = s.r * 0.92;
+  return { x: s.x + Math.cos(ang) * dist, y: s.y + Math.sin(ang) * dist };
+}
 const PLACES = placer(DEPUTES, GROUPES);
 const COULEUR = Object.fromEntries(GROUPES.map((g) => [g.code, g.couleur]));
 const NOMGROUPE = Object.fromEntries(GROUPES.map((g) => [g.code, g.nom]));
@@ -24,6 +31,11 @@ const ZONE: Record<Depute['z'], string> = {
   hfe_hors_europe: 'élu des Français de l’étranger (hors Europe)',
 };
 const eur = (n: number, d = 2) => `${frNum(n, d)}${NB}€`;
+const HATVP: Record<string, string> = {
+  act: 'Activité déclarée', man: 'Mandat déclaré', conj: 'Conjoint', col: 'Collaborateur déclaré',
+  part: 'Participation', dir: 'Dirigeant', cons: 'Consultant',
+};
+const moisEcoules = (jours: number) => jours / (365.25 / 12);
 const meur = (n: number) => `${frNum(n, 2)}${NB}M€`;
 const parAn = (n: number) => <>soit {eur(n * 12)} par an</>;
 const TOTAL_BUDGET = B.indemnites + B.charges_sociales + B.credit_collaborateurs + B.dfp + B.deplacements;
@@ -44,6 +56,10 @@ function Fiche({ d }: { d: Depute | null }) {
   const cm = d.cm;
   const nbCm = cm ? cm[0] + cm[1] + cm[2] : 0;
   const tardif = d.debut > '2024-07-20';
+  const pris = d.sol[1] + d.ord[1];
+  const incompatibles = d.lo.filter((x) => x.inc);
+  const transitoires = d.lo.filter((x) => x.tr);
+  const autres = d.lo.filter((x) => !x.inc && !x.tr);
   return (
     <div className="dp-fiche" aria-live="polite">
       <p className="dp-fiche__titre">
@@ -51,12 +67,40 @@ function Fiche({ d }: { d: Depute | null }) {
         {d.civ} {nomComplet(d)}
       </p>
       <p className="dp-fiche__sous">{NOMGROUPE[d.g]} ({d.g}) · {libCirco(d)} · siège n°{NB}{d.s}</p>
+      {(d.pf || d.ns || d.al?.[0]) && (
+        <p className="dp-fiche__fait">
+          {d.pf && <>Profession déclarée dans le fichier de l’Assemblée : {d.pf}. </>}
+          {d.ns && <>Né le {dateFr(d.ns)}{d.ag != null && <> ({d.ag}{NB}ans au {dateFr(data.meta.genere)})</>}. </>}
+          {d.al?.[0] != null && <>{d.al[0]} législature{d.al[0] > 1 ? 's' : ''} avec un mandat de député dans les fichiers depuis 1997{d.al[1] ? <>, la première le {dateFr(d.al[1])}</> : null}.</>}
+        </p>
+      )}
+      <p className="dp-fiche__petit">La profession est celle du fichier, pas une vérification. L’ancienneté ne remonte pas avant juin 1997.</p>
+      {incompatibles.length > 0 && (
+        <Callout tone="warn">
+          <strong>Incompatibilité.</strong> L’article LO141-1 du code électoral rend le mandat de député incompatible avec {incompatibles.map((x) => `${x.f.toLowerCase()} (${x.l})`).join(', ')}. Le répertoire national des élus du {dateFr(data.meta.rne)} lui attribue encore {incompatibles.length > 1 ? 'ces fonctions' : 'cette fonction'}. Tant que l’incompatibilité n’est pas levée, le même article dit qu’il ne perçoit que l’indemnité parlementaire.
+        </Callout>
+      )}
+      {transitoires.length > 0 && (
+        <p className="dp-fiche__fait">Le répertoire du {dateFr(data.meta.rne)} le désigne encore comme {transitoires.map((x) => `${x.f.toLowerCase()} (${x.l})`).join(', ')}. L’article LO141-1, dans sa rédaction de 2025, dit que les dispositions sur les conseils départementaux s’appliquent à compter du prochain renouvellement général de ces conseils.</p>
+      )}
       <div className="dp-fiche__bloc">
         <p className="dp-fiche__h">Ce que l’Assemblée lui verse</p>
         <Ligne label="Indemnité brute par mois" valeur={eur(brut)} sous={d.spe ? <>dont {eur(d.spe)} de fonction ({d.roles.join(', ').toLowerCase()})</> : <>identique pour tous les députés</>} />
         <Ligne label={<><Terme t="DFP">Dotation de frais</Terme>, par mois</>} valeur={eur(dfp)} sous={ZONE[d.z]} />
         <Ligne label={<><Terme t="crédit collaborateurs">Crédit collaborateurs</Terme></>} valeur={`≤${NB}${eur(R.credit_collaborateurs_mensuel, 0)}`} sous="plafond mensuel, payé aux collaborateurs" />
+        <Ligne label="Par scrutin avec un vote à son nom" valeur={d.cv == null ? '—' : eur(d.cv)} sous={d.cv == null
+          ? 'Aucun scrutin n’a de vote enregistré à son nom depuis sa prise de fonction.'
+          : <>{eur(brut)} × {frNum(moisEcoules(d.jr), 1)} mois, divisé par {frNum(pris, 0)} scrutins. Calcul du site, pas un chiffre de l’Assemblée.</>} />
       </div>
+      <p className="dp-fiche__petit">Un vote compté peut être une procuration. Dans ce cas, il n’était pas en séance, et le vote est quand même à son nom. Le chiffre ne dit pas s’il était présent. Ce chiffre ne compte que les votes en séance. Le travail en commission et en circonscription n’y figure pas.</p>
+      {(autres.length > 0 || d.rx.length > 0 || d.ms.length > 0) && (
+        <div className="dp-fiche__bloc">
+          <p className="dp-fiche__h">Autres fonctions dans les fichiers</p>
+          {d.rx.map((r) => <p key={r} className="dp-fiche__fait">{r}. La fiche n° 7 ne donne pas d’indemnité spéciale pour cette fonction.</p>)}
+          {autres.map((x) => <p key={`${x.s}-${x.l}-${x.f}`} className="dp-fiche__fait">{x.f}, {x.l}. Répertoire des élus du {dateFr(data.meta.rne)}{x.deb ? <>, fonction depuis le {dateFr(x.deb)}</> : null}. Ce n’est pas une fonction que l’article LO141-1 déclare incompatible.</p>)}
+          {d.ms.map((m) => <p key={`${m.k}-${m.d}`} className="dp-fiche__fait">Le fichier de l’Assemblée le place « {m.o} »{m.q ? <> ({m.q})</> : null} depuis le {dateFr(m.d)}, sans date de fin.</p>)}
+        </div>
+      )}
       <div className="dp-fiche__bloc">
         <p className="dp-fiche__h">Ce que disent les données officielles</p>
         <p className="dp-fiche__fait">
@@ -72,13 +116,36 @@ function Fiche({ d }: { d: Depute | null }) {
           {cm ? <>Commission permanente ({d.com?.replace(/^Commission (des |de la |du |de l’)?/i, '').replace(/^./, (c) => c.toUpperCase())}) : présent à <strong>{cm[0]}</strong> réunions sur {nbCm}, excusé à {cm[1]}, absent à {cm[2]}.</> : <>Pas de commission permanente (fonction de président de l’Assemblée).</>}
         </p>
         {tardif && <p className="dp-fiche__petit">En fonction depuis le {dateFr(d.debut)} : seuls les votes et réunions depuis cette date sont comptés.</p>}
-        {d.hatvp && <p className="dp-fiche__petit"><a href={d.hatvp}>Déclarations d’intérêts (HATVP) →</a></p>}
+        <p className="dp-fiche__fait">{frNum(d.qs[0], 0)} question{d.qs[0] === 1 ? '' : 's'} écrite{d.qs[0] === 1 ? '' : 's'}, {frNum(d.qs[1], 0)} question{d.qs[1] === 1 ? '' : 's'} au gouvernement, {frNum(d.qs[2], 0)} question{d.qs[2] === 1 ? '' : 's'} orale{d.qs[2] === 1 ? '' : 's'} sans débat publiée{d.qs[0] + d.qs[1] + d.qs[2] === 1 ? '' : 's'} à son nom.</p>
+        <p className="dp-fiche__petit">Ce nombre compte des questions publiées. Il ne mesure pas le temps de travail.</p>
       </div>
+      {(d.ht.length > 0 || d.dx.length > 0 || d.hatvp) && (
+        <div className="dp-fiche__bloc">
+          <p className="dp-fiche__h">Déclarations publiées</p>
+          {d.ht.slice(0, 8).map((h, i) => (
+            <p key={i} className="dp-fiche__fait">{HATVP[h.k] || h.k} : {h.t}{h.m != null && <> · {eur(h.m)}{h.bn ? ` ${h.bn.toLowerCase()}` : ''}{h.an ? ` en ${h.an}` : ''}</>}.</p>
+          ))}
+          {d.ht.length > 8 && <p className="dp-fiche__petit">{d.ht.length - 8} autres lignes publiées dans la même déclaration.</p>}
+          {d.dx.map((x) => <p key={`${x.d}-${x.c}`} className="dp-fiche__fait">Déport publié le {dateFr(x.d)}{x.c ? <> sur {x.c}</> : null}. {x.t}</p>)}
+          {d.dx.length === 0 && <p className="dp-fiche__petit">Aucun déport de la législature en cours dans le fichier. L’absence de déport ne dit rien.</p>}
+          <p className="dp-fiche__petit">Déclaration HATVP : activités, participations, conjoint, collaborateurs. Le patrimoine n’est pas affiché. Les cases « données non publiées » non plus. Un mandat déclaré ici peut être terminé.</p>
+          {d.hatvp && <p className="dp-fiche__petit"><a href={d.hatvp}>Page HATVP →</a></p>}
+        </div>
+      )}
     </div>
   );
 }
 
-function Hemicycle({ sel, onSel, filtre }: { sel: string | null; onSel: (id: string) => void; filtre: string | null }) {
+function garde(d: Depute, situation: string | null): boolean {
+  if (!situation) return true;
+  if (situation === 'inc') return d.inc;
+  if (situation === 'fonction') return d.roles.length > 0;
+  if (situation === 'deport') return d.dx.length > 0;
+  if (situation === 'mission') return d.ms.length > 0;
+  return d.lo.length > 0;
+}
+
+function Hemicycle({ sel, onSel, filtre, situation }: { sel: string | null; onSel: (id: string) => void; filtre: string | null; situation: string | null }) {
   const [actif, setActif] = useState(0);
   const refs = useRef<(SVGGElement | null)[]>([]);
   const aller = (i: number) => {
@@ -99,15 +166,28 @@ function Hemicycle({ sel, onSel, filtre }: { sel: string | null; onSel: (id: str
     <svg className="dp-hemi" viewBox="0 0 640 340" role="group" aria-label="Hémicycle de l’Assemblée nationale : 577 sièges, un point par député, coloré selon son groupe politique" preserveAspectRatio="xMidYMid meet">
       {SIEGES.sieges.map((s, i) => {
         const d = PLACES[i];
-        const dim = !!filtre && (!d || d.g !== filtre);
+        const dim = (!!filtre && (!d || d.g !== filtre)) || (!!situation && (!d || !garde(d, situation)));
         const choisi = !!d && d.id === sel;
         return (
-          <g key={i} ref={(el) => { refs.current[i] = el; }} className="dp-siege" data-dim={dim || undefined} data-sel={choisi || undefined} data-vide={!d || undefined}
+          <g key={i} ref={(el) => { refs.current[i] = el; }} className="dp-siege" data-dim={dim || undefined} data-sel={choisi || undefined} data-vide={!d || undefined} data-alerte={d?.inc || undefined}
             tabIndex={i === actif ? 0 : -1} role="button" aria-pressed={d ? choisi : undefined} aria-disabled={d ? undefined : true}
-            aria-label={d ? `${nomComplet(d)}, ${d.g}, siège ${d.s}` : 'Siège sans titulaire dans les données officielles'}
+            aria-label={d ? `${nomComplet(d)}, ${d.g}, siège ${d.s}${d.inc ? ', incompatibilité de mandat' : ''}` : 'Siège sans titulaire dans les données officielles'}
             onClick={() => { setActif(i); if (d) onSel(d.id); }} onKeyDown={(e) => touche(e, i, d)} onFocus={() => setActif(i)}>
             <circle cx={s.x} cy={s.y} r={choisi ? s.r * 1.45 : s.r} fill={d ? COULEUR[d.g] : 'none'} />
-            <title>{d ? `${nomComplet(d)} (${d.g})` : 'Siège sans titulaire'}</title>
+            <title>{d ? `${nomComplet(d)} (${d.g})${d.inc ? ' — incompatibilité' : ''}` : 'Siège sans titulaire'}</title>
+          </g>
+        );
+      })}
+      {SIEGES.sieges.map((s, i) => {
+        const d = PLACES[i];
+        if (!d?.inc) return null;
+        const dim = (!!filtre && d.g !== filtre) || (!!situation && !garde(d, situation));
+        const p = pastille(s);
+        return (
+          <g key={`alerte-${d.id}`} className="dp-alerte" data-dim={dim || undefined} aria-hidden="true" transform={`translate(${p.x} ${p.y})`}
+            onClick={(e) => { e.stopPropagation(); setActif(i); onSel(d.id); }}>
+            <circle r={PASTILLE_R} />
+            <text textAnchor="middle" dominantBaseline="central" dy="0.15">!</text>
           </g>
         );
       })}
@@ -122,10 +202,26 @@ function Chiffre({ v }: { v: number | null }) {
 export function Deputes() {
   const [sel, setSel] = useState<string | null>(null);
   const [filtre, setFiltre] = useState<string | null>(null);
+  const [situation, setSituation] = useState<string | null>(null);
+  const [tri, setTri] = useState<'nom' | 'cv' | 'qe' | 'ag' | 'al'>('nom');
   const [nb, setNb] = useState(20);
   const [recherche, setRecherche] = useState('');
   const choisi = useMemo(() => DEPUTES.find((d) => d.id === sel) ?? null, [sel]);
-  const liste = useMemo(() => DEPUTES.filter((d) => !filtre || d.g === filtre), [filtre]);
+  const liste = useMemo(() => {
+    const rows = DEPUTES.filter((d) => (!filtre || d.g === filtre) && garde(d, situation));
+    const nom = (a: Depute, b: Depute) => a.nom.localeCompare(b.nom, 'fr') || a.prenom.localeCompare(b.prenom, 'fr');
+    if (tri === 'nom') return rows.sort(nom);
+    const val = (d: Depute) => (tri === 'cv' ? d.cv : tri === 'qe' ? d.qs[0] : tri === 'ag' ? d.ag : d.al?.[0] ?? null);
+    return rows.sort((a, b) => {
+      const va = val(a); const vb = val(b);
+      if (va == null && vb == null) return nom(a, b);
+      if (va == null) return 1;
+      if (vb == null) return -1;
+      return vb - va || nom(a, b);
+    });
+  }, [filtre, situation, tri]);
+  const alertes = useMemo(() => DEPUTES.filter((d) => d.inc).sort((a, b) => a.nom.localeCompare(b.nom, 'fr')), []);
+  const transitoires = useMemo(() => DEPUTES.filter((d) => d.lo.some((x) => x.tr) && !d.inc), []);
   const lignes = useMemo(() => GROUPES.map((g) => ({ g, a: agreger(DEPUTES.filter((d) => d.g === g.code)) })), []);
   const toutes = agreger(DEPUTES);
   const trouver = (v: string) => {
@@ -180,7 +276,8 @@ export function Deputes() {
               <p className="tk-groupe__titre">4. Ce qui change d’un député à l’autre</p>
               <Ligne label="Indemnité de fonction en plus" valeur="···" sous={<>Président de l’Assemblée {eur(R.indemnites_speciales['Président'])}, questeur {eur(R.indemnites_speciales['Questeur'])}, vice-président {eur(R.indemnites_speciales['Vice-Président'])}, président de commission {eur(R.indemnites_speciales['Président de commission'])}, secrétaire du Bureau {eur(R.indemnites_speciales['Secrétaire'])} (brut par mois).</>} />
               <Ligne label="Dotation de frais selon le territoire" valeur="···" sous={<>{eur(R.dfp_mensuelle.metropole)} en métropole, {eur(R.dfp_mensuelle.outre_mer)} outre-mer, {eur(R.dfp_mensuelle.pacifique)} dans le Pacifique, {eur(R.dfp_mensuelle.hfe_europe)} ou {eur(R.dfp_mensuelle.hfe_hors_europe)} pour les Français de l’étranger.</>} />
-              <Ligne label="Autres mandats" valeur="···" sous={<>Les indemnités d’un mandat local s’ajoutent dans la limite de {eur(R.ecretement_mandats_locaux_mensuel)} par mois.</>} />
+              <Ligne label="Plafond des indemnités locales, fiche n° 7" valeur={eur(R.ecretement_mandats_locaux_mensuel)} sous="Plafond des indemnités locales ajoutées à l’indemnité de base : la moitié de cette base. Ce n’est pas le total perçu." />
+              <Ligne label="Plafond DGCL au 1er janvier 2025" valeur={eur(R.plafond_cumul_net_2025)} sous="Total des rémunérations après cotisations sociales, pour un élu qui cumule. La page n’est pas mise à jour pour 2026. Les fichiers ne disent pas ce que chaque député touche vraiment." />
               <Ligne label="Dépenses réelles" valeur="···" sous="Aucun relevé individuel dans les données ouvertes de l’Assemblée : les montants ci-dessus sont des droits, pas des dépenses constatées." />
             </div>
             <div className="tk-groupe tk-groupe--employeur">
@@ -203,7 +300,7 @@ export function Deputes() {
         <section className="dp-section" aria-labelledby="dp-hemi-titre">
           <h2 id="dp-hemi-titre">Qui siège dans l’hémicycle ?</h2>
           <p className="dp-intro">
-            Chaque point est un des 577 sièges, coloré selon le <Terme t="groupe politique">groupe</Terme> du député. Les groupes sont rangés de la gauche à la droite dans l’ordre usuel : c’est une lecture simplifiée, pas le plan officiel des places. {data.meta.nb_deputes} sièges ont un titulaire dans le fichier officiel du {dateFr(data.meta.genere)} ; les {data.meta.sieges - data.meta.nb_deputes} autres apparaissent en creux.
+            Chaque point est un des 577 sièges, coloré selon le <Terme t="groupe politique">groupe</Terme> du député. Une pastille sur le coin du point signale une incompatibilité de mandat : le répertoire des élus du {dateFr(data.meta.rne)} attribue encore une fonction que l’article LO141-1 du code électoral déclare incompatible. Les groupes sont rangés de la gauche à la droite dans l’ordre usuel : c’est une lecture simplifiée, pas le plan officiel des places. {data.meta.nb_deputes} sièges ont un titulaire dans le fichier officiel du {dateFr(data.meta.genere)} ; les {data.meta.sieges - data.meta.nb_deputes} autres apparaissent en creux.
           </p>
           <div className="dp-legende" role="group" aria-label="Filtrer par groupe politique">
             {GROUPES.map((g) => (
@@ -214,15 +311,51 @@ export function Deputes() {
             ))}
           </div>
           <p className="dp-legende__etat" aria-live="polite">{filtre ? <>{NOMGROUPE[filtre]} : {liste.length} députés. <button type="button" className="dp-lien" onClick={() => setFiltre(null)}>Tout afficher</button></> : 'Clique sur un groupe pour le mettre en évidence.'}</p>
+          <div className="dp-legende" role="group" aria-label="Filtrer par situation">
+            {([
+              ['inc', 'Incompatibilité'],
+              ['fonction', 'Indemnité de fonction'],
+              ['deport', 'Déport'],
+              ['mission', 'Mission ou gouvernement'],
+              ['mandat', 'Autre mandat'],
+            ] as const).map(([id, label]) => (
+              <button key={id} type="button" className="dp-sit" aria-pressed={situation === id} onClick={() => { setSituation(situation === id ? null : id); setNb(20); }}>{label}</button>
+            ))}
+          </div>
           <div className="dp-scene">
-            <Hemicycle sel={sel} onSel={choisir} filtre={filtre} />
+            <Hemicycle sel={sel} onSel={choisir} filtre={filtre} situation={situation} />
             <label className="dp-recherche">
               <span>Chercher un député</span>
               <input type="search" list="dp-noms" value={recherche} onChange={(e) => trouver(e.target.value)} placeholder="Nom ou prénom" autoComplete="off" />
               <datalist id="dp-noms">{DEPUTES.map((d) => <option key={d.id} value={`${nomComplet(d)} (${d.g})`} />)}</datalist>
             </label>
           </div>
-          <Fiche d={choisi} />
+          <Fiche key={choisi?.id ?? 'vide'} d={choisi} />
+          <div>
+            <h2 id="dp-sit-titre">Situations particulières</h2>
+            <p className="dp-intro">Les personnes ci-dessous ont encore, dans le répertoire national des élus du {dateFr(data.meta.rne)}, une fonction que l’article LO141-1 déclare incompatible avec le mandat de député. La pastille sur l’hémicycle désigne le même fait.</p>
+            <ul className="dp-liste-faits">
+              {alertes.map((d) => (
+                <li key={d.id}>
+                  <button type="button" className="dp-lien" onClick={() => choisir(d.id)}>{d.civ} {nomComplet(d)}</button>
+                  {' '}— {d.lo.filter((x) => x.inc).map((x) => `${x.f}, ${x.l}`).join(' ; ')}. Incompatibilité au sens de l’article LO141-1. Tant qu’elle n’est pas levée, l’article dit qu’il ne perçoit que l’indemnité parlementaire.
+                </li>
+              ))}
+            </ul>
+            {transitoires.length > 0 && (
+              <>
+                <p className="dp-intro">Le même article dit que ses dispositions sur les conseils départementaux s’appliquent à compter du prochain renouvellement général. Ces fonctions sont donc écrites ici, sans la pastille.</p>
+                <ul className="dp-liste-faits">
+                  {transitoires.map((d) => (
+                    <li key={d.id}>
+                      <button type="button" className="dp-lien" onClick={() => choisir(d.id)}>{d.civ} {nomComplet(d)}</button>
+                      {' '}— {d.lo.filter((x) => x.tr).map((x) => `${x.f}, ${x.l}`).join(' ; ')}.
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
+          </div>
         </section>
 
         <section className="dp-section" aria-labelledby="dp-pres-titre">
@@ -247,17 +380,27 @@ export function Deputes() {
           </TableWrap>
           <p className="dp-petit">Part des scrutins (ou des réunions de commission) auxquels les membres du groupe ont pris part, en additionnant les décomptes. Les {frNum(sc.solennels, 0)} scrutins solennels et les {frNum(sc.ordinaires, 0)} autres scrutins publics sont comptés séparément.</p>
           <Callout tone="warn">
-            <strong>Ce que ces chiffres ne disent pas.</strong> Un député absent peut avoir confié son vote à un collègue (<Terme t="délégation de vote">délégation</Terme>) : son vote est compté à son nom. Un député qui ne vote pas peut travailler en commission, en circonscription, ou sur un texte qui n’est pas voté ce jour-là. Les votes à main levée ne laissent aucune trace. Ces pourcentages ne mesurent donc ni le « travail réel » ni la valeur d’un élu, et la page ne les rapproche pas de la rémunération.
+            <strong>Ce que ces chiffres ne disent pas.</strong> Un député absent peut avoir confié son vote à un collègue (<Terme t="délégation de vote">délégation</Terme>) : son vote est compté à son nom. Un député qui ne vote pas peut travailler en commission, en circonscription, ou sur un texte qui n’est pas voté ce jour-là. Les votes à main levée ne laissent aucune trace. Ces pourcentages ne mesurent donc ni le « travail réel » ni la valeur d’un élu. Le montant « par scrutin » de la fiche divise l’indemnité par les votes enregistrés au nom du député, y compris par procuration. Ce n’est pas un classement.
           </Callout>
           <p className="dp-petit">Règle de l’Assemblée (Règlement, art. 159) : un député qui prend part à moins des deux tiers des scrutins solennels d’une session voit son indemnité de fonction réduite d’un tiers, et de deux tiers s’il prend part à moins de la moitié, compte tenu des délégations et des excuses. En commission (art. 42), chaque absence au-delà de deux par mois, le mercredi matin, coûte 25{NB}% de l’indemnité de fonction.</p>
         </section>
 
         <section className="dp-section" aria-labelledby="dp-liste-titre">
           <h2 id="dp-liste-titre">Tous les députés{filtre ? `, groupe ${filtre}` : ''}</h2>
-          <p className="dp-intro">Par ordre alphabétique. Pour ouvrir la fiche d’un député, cherche son nom ou clique son siège dans l’hémicycle.</p>
+          <p className="dp-intro">L’ordre de départ est alphabétique. Changer l’ordre ne crée pas un classement : c’est un outil pour retrouver une ligne.</p>
+          <label className="dp-recherche">
+            <span>Ordre de la liste</span>
+            <select value={tri} onChange={(e) => { setTri(e.target.value as typeof tri); setNb(20); }}>
+              <option value="nom">Alphabétique</option>
+              <option value="cv">Montant par scrutin enregistré</option>
+              <option value="qe">Questions écrites publiées</option>
+              <option value="ag">Âge</option>
+              <option value="al">Législatures depuis 1997</option>
+            </select>
+          </label>
           <TableWrap label="Liste des députés">
             <table className="ui-table dp-table">
-              <caption>{liste.length} députés, ordre alphabétique</caption>
+              <caption>{liste.length} députés. L’ordre de départ est alphabétique.</caption>
               <thead><tr><th scope="col">Député</th><th scope="col">Groupe</th><th scope="col">Circonscription</th><th scope="col" className="num">Siège</th><th scope="col" className="num">Scrutins solennels</th></tr></thead>
               <tbody>
                 {liste.slice(0, nb).map((d) => (

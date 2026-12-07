@@ -801,9 +801,17 @@ main { padding-bottom: var(--sp-16); }
 .dp-siege[data-sel] circle { stroke: var(--c-ink); stroke-opacity: 1; stroke-width: 2; }
 .dp-siege:hover circle { stroke: var(--c-ink); stroke-opacity: 1; stroke-width: 1.4; }
 .dp-siege:focus-visible circle { stroke: var(--c-brand); stroke-opacity: 1; stroke-width: 3; }
+.dp-alerte { cursor: pointer; }
+.dp-alerte[data-dim] { opacity: 0.16; }
+.dp-alerte circle { fill: var(--c-danger); stroke: var(--c-surface); stroke-width: 0.55; }
+.dp-alerte text { fill: var(--c-surface); font-family: var(--font-mono); font-size: 3.4px; font-weight: 700; pointer-events: none; }
+.dp-sit { min-height: 36px; padding: 0 var(--sp-3); border: 1.5px solid var(--c-line-strong); background: var(--c-surface); color: var(--c-ink); font: inherit; font-size: var(--fs-sm); cursor: pointer; }
+.dp-sit[aria-pressed='true'] { border-color: var(--c-danger); background: var(--c-danger-soft); color: var(--c-ink); }
+.dp-liste-faits { margin: 0; padding-left: var(--sp-5); display: grid; gap: var(--sp-2); }
+.dp-recherche select { min-height: 44px; padding: 0 var(--sp-3); border: 1.5px solid var(--c-rule); background: var(--c-surface); color: var(--c-ink); font: inherit; }
 .dp-recherche { display: grid; gap: var(--sp-1); max-width: 26rem; font-size: var(--fs-sm); font-weight: var(--fw-semibold); }
 .dp-recherche input { min-height: 44px; padding: 0 var(--sp-3); border: 1.5px solid var(--c-rule); background: var(--c-surface); color: var(--c-ink); font: inherit; font-weight: 400; }
-.dp-fiche { display: grid; gap: var(--sp-3); align-content: start; min-height: 28rem; padding: var(--sp-5); background: var(--c-surface); border: 1.5px solid var(--c-rule); }
+.dp-fiche { display: grid; gap: var(--sp-3); align-content: start; height: 28rem; overflow: auto; padding: var(--sp-5); background: var(--c-surface); border: 1.5px solid var(--c-rule); }
 .dp-fiche--vide { color: var(--c-ink-2); }
 .dp-fiche p { margin: 0; }
 .dp-fiche__titre { display: flex; align-items: center; gap: var(--sp-2); font-family: var(--font-display); font-size: var(--fs-lg); font-weight: 700; line-height: var(--lh-tight); }
@@ -825,7 +833,7 @@ main { padding-bottom: var(--sp-16); }
 .dp-sources ul { margin: 0; padding-left: var(--sp-5); display: grid; gap: var(--sp-1); font-size: var(--fs-sm); }
 @media (min-width: 900px) {
   .dp-scene { grid-template-columns: 1fr; }
-  .dp-fiche { min-height: 26rem; }
+  .dp-fiche { height: 26rem; }
 }
 .dp-table caption { text-align: left; padding: var(--sp-2) var(--sp-3); font-size: var(--fs-sm); color: var(--c-ink-2); }
 @media (max-width: 640px) {

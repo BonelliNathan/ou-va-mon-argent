@@ -1,12 +1,19 @@
 // Page /deputes/ : types, géométrie de l'hémicycle, agrégats. Données : src/data/deputes.json (data/deputes/build_deputes.py).
 export type Compte = [total: number, pris: number, enPersonne: number];
+export type MandatLocal = { s: string; l: string; f: string; deb: string; inc: boolean; tr?: boolean };
+export type LigneHatvp = { k: string; t: string; m?: number; an?: string; bn?: string };
+export type Deport = { d: string; c: string; t: string };
+export type Mission = { o: string; q: string; d: string; k: string };
 export type Depute = {
   id: string; civ: string; prenom: string; nom: string; g: string; s: number | null;
   d: string; dn: string | null; c: number; z: 'metropole' | 'outre_mer' | 'pacifique' | 'hfe_europe' | 'hfe_hors_europe';
-  debut: string; roles: string[]; spe: number;
+  debut: string; roles: string[]; rx: string[]; spe: number;
+  ns: string | null; ag: number | null; pf: string | null; al: [number | null, string | null];
   sol: Compte; ord: Compte;
   com: string | null; cm: [presents: number, excuses: number, absents: number] | null;
   hatvp: string | null;
+  lo: MandatLocal[]; inc: boolean; ht: LigneHatvp[]; qs: [number, number, number];
+  dx: Deport[]; ms: Mission[]; jr: number; cv: number | null;
 };
 export type Groupe = { code: string; nom: string; couleur: string; n: number };
 

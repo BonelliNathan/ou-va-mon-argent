@@ -45,6 +45,23 @@ test('rémunération : le net est le brut moins les retenues, le brut est la som
   assert.equal(Math.round((r.brut_mensuel - ret) * 100), Math.round(r.net_mensuel * 100));
 });
 
+test('faits : incompatibilité sourcée, coût nul sans vote, pas de patrimoine', () => {
+  const inc = D.filter((d) => d.inc);
+  assert.ok(inc.length >= 1);
+  for (const d of D) {
+    if (d.inc) assert.ok(d.lo.some((x) => x.inc));
+    assert.ok(!d.roles.includes("Secrétaire d'âge") && !d.roles.includes("Président d'âge"));
+    assert.ok(!d.ms.some((m) => m.o.includes('République')));
+    const pris = d.sol[1] + d.ord[1];
+    if (pris === 0 || d.jr <= 0) assert.equal(d.cv, null);
+    else assert.equal(typeof d.cv, 'number');
+  }
+  const brut = JSON.stringify(data);
+  assert.equal(brut.includes('immeubleDto'), false);
+  assert.equal(brut.includes('Données non publiées'), false);
+  assert.equal(data.remuneration.plafond_cumul_net_2025, 8897.93);
+});
+
 test('pct, agreger, dateFr, libCirco', () => {
   assert.equal(pct(1, 3), 33); assert.equal(pct(0, 0), null);
   const a = agreger([{ sol: [10, 5, 5], ord: [100, 20, 10], cm: [3, 1, 6] } as unknown as Depute, { sol: [10, 10, 9], ord: [100, 30, 30], cm: null } as unknown as Depute]);
