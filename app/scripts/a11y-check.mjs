@@ -8,7 +8,7 @@ const axe = fs.readFileSync(new URL('../node_modules/axe-core/axe.min.js', impor
 const url = `http://127.0.0.1:4178${BASE_PATH.endsWith('/') ? BASE_PATH : BASE_PATH + '/'}`;
 const server = spawn('npx', ['vite', 'preview', '--port', '4178', '--strictPort', '--host', '127.0.0.1', '--bypass-lock'], { stdio: 'ignore', detached: true });
 for (let i = 0; i < 50; i++) { try { if ((await fetch(url)).ok) break; } catch { /* attente */ } await new Promise((r) => setTimeout(r, 200)); }
-const b = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox'] });
+const b = await chromium.launch({ executablePath: process.env.CHROME || '/usr/bin/google-chrome', args: ['--no-sandbox'] });
 let total = 0;
 for (const w of [390, 1280]) {
   const dark = process.argv.includes('--dark');

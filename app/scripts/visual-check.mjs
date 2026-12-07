@@ -66,7 +66,7 @@ for (const el of document.querySelectorAll('body *')) {
 return { vw, doc, overflow: doc > vw + 1, bad: bad.slice(0, 8), nbad: bad.length };
 };
 
-const browser = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox'] });
+const browser = await chromium.launch({ executablePath: process.env.CHROME || '/usr/bin/google-chrome', args: ['--no-sandbox'] });
 const report = [];
 for (const w of WIDTHS) {
   const ctx = await browser.newContext({ viewport: { width: w, height: 900 }, deviceScaleFactor: 1, reducedMotion: 'reduce' });

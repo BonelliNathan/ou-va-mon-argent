@@ -67,7 +67,7 @@ async function panneauPartage(p, page, w) {
   if (await p.locator('dialog.pt[open]').count()) resultats.push({ page: '/' + page, w, controle: 'Échap ne ferme pas le panneau', cls: 0, scroll: 0, dessus: 0, element: '', navigation: false, saut: true });
 }
 
-const b = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox'] });
+const b = await chromium.launch({ executablePath: process.env.CHROME || '/usr/bin/google-chrome', args: ['--no-sandbox'] });
 const resultats = [];
 for (const w of LARGEURS) {
   const ctx = await b.newContext({ viewport: { width: w, height: w < 600 ? 844 : 900 }, reducedMotion: 'reduce' });
