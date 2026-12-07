@@ -120,10 +120,25 @@ def _ligne(item, kind: str, champs: tuple[str, ...]) -> dict | None:
         if tx and t not in trouve:
             trouve[t] = tx
     parts = [trouve[k] for k in champs if trouve.get(k)]
-    if not parts or any(UNPUB in p for p in parts):
+    if any(UNPUB in p for p in parts):
+        if kind != "part":
+            return None
+        parts = [p for p in parts if UNPUB not in p]
+    if not parts and not (kind == "part" and trouve.get("evaluation")):
         return None
     montant, annee, brut = _montant(item)
-    ligne = {"k": kind, "t": ", ".join(parts)[:200]}
+    # L'évaluation d'une participation (valeur de parts) n'est pas un revenu : on la qualifie, on ne la mélange pas au libellé.
+    if kind == "part" and trouve.get("evaluation"):
+        ev = trouve["evaluation"].replace("\u00a0", " ").replace(" ", "").replace(",", ".")
+        try:
+            ev_n = f"{float(ev):,.2f}".replace(",", " ").replace(".", ",")
+            ev_n = ev_n.rstrip("0").rstrip(",")
+        except ValueError:
+            ev_n = trouve["evaluation"]
+        base = ", ".join(parts) if parts else "société non nommée"
+        ligne = {"k": kind, "t": f"{base} (évaluation déclarée : {ev_n} €)"[:200]}
+    else:
+        ligne = {"k": kind, "t": ", ".join(parts)[:200]}
     if montant is not None:
         ligne["m"] = montant
         if annee:
@@ -150,7 +165,7 @@ _KINDS = {
     "mandatElectifDto": ("man", ("descriptionMandat",)),
     "activProfConjointDto": ("conj", ("activiteProf", "employeurConjoint")),
     "collaborateurDto": ("col", ("nom", "employeur", "descriptionActivite")),
-    "participationFinanciereDto": ("part", ("nomSociete", "evaluation", "commentaire")),
+    "participationFinanciereDto": ("part", ("nomSociete", "commentaire")),
     "participationDirigeantDto": ("dir", ("nomSociete", "descriptionActivite")),
 }
 

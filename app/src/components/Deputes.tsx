@@ -41,6 +41,23 @@ const parAn = (n: number) => <>soit {eur(n * 12)} par an</>;
 const TOTAL_BUDGET = B.indemnites + B.charges_sociales + B.credit_collaborateurs + B.dfp + B.deplacements;
 const MOYENNE = (TOTAL_BUDGET * 1e6) / data.meta.sieges;
 
+
+/** Libellé HATVP : les participations ont souvent « Société, 15055 » (évaluation, pas un revenu). */
+function faitHatvp(h: { k: string; t: string; m?: number; an?: string; bn?: string }) {
+  const typ = HATVP[h.k] || h.k;
+  if (h.k === 'part') {
+    const seul = h.t.match(/^(\d+(?:[.,]\d+)?)\s*$/);
+    const coupe = h.t.match(/^(.+?),\s*(\d+(?:[.,]\d+)?)(?:\s*,\s*(.*))?$/);
+    const evTxt = (brut: string) => {
+      const n = Number(brut.replace(',', '.'));
+      return Number.isFinite(n) ? eur(n, n % 1 ? 2 : 0) : brut;
+    };
+    if (seul) return <>{typ} : évaluation déclarée {evTxt(seul[1])}. Ce n’est pas un revenu</>;
+    if (coupe) return <>{typ} : {coupe[1]} · évaluation déclarée {evTxt(coupe[2])}{coupe[3] ? <> ({coupe[3]})</> : null}. Ce n’est pas un revenu</>;
+  }
+  return <>{typ} : {h.t}{h.m != null && <> · {eur(h.m)}{h.bn ? ` ${h.bn.toLowerCase()}` : ''}{h.an ? ` en ${h.an}` : ''}</>}</>;
+}
+
 function Fiche({ d }: { d: Depute | null }) {
   if (!d) {
     return (
@@ -91,8 +108,11 @@ function Fiche({ d }: { d: Depute | null }) {
         <Ligne label="Par scrutin avec un vote à son nom" valeur={d.cv == null ? '—' : eur(d.cv)} sous={d.cv == null
           ? 'Aucun scrutin n’a de vote enregistré à son nom depuis sa prise de fonction.'
           : <>{eur(brut)} × {frNum(moisEcoules(d.jr), 1)} mois, divisé par {frNum(pris, 0)} scrutins. Calcul du site, pas un chiffre de l’Assemblée.</>} />
+        <p className="dp-fiche__fait">
+          {cm ? <>Présence en commission ({d.com?.replace(/^Commission (des |de la |du |de l’)?/i, '').replace(/^./, (c) => c.toUpperCase())}) : présent à <strong>{cm[0]}</strong> réunions sur {nbCm}, excusé à {cm[1]}, absent à {cm[2]}.</> : <>Pas de commission permanente (fonction de président de l’Assemblée).</>}
+        </p>
       </div>
-      <p className="dp-fiche__petit">Un vote compté peut être une procuration. Dans ce cas, il n’était pas en séance, et le vote est quand même à son nom. Le chiffre ne dit pas s’il était présent. Ce chiffre ne compte que les votes en séance. Le travail en commission et en circonscription n’y figure pas.</p>
+      <p className="dp-fiche__petit">Ce chiffre ne compte que les votes en séance ; le travail en commission et en circonscription n’y figure pas. Un vote à son nom peut être une procuration : le chiffre ne dit pas s’il était présent.</p>
       {(autres.length > 0 || d.rx.length > 0 || d.ms.length > 0) && (
         <div className="dp-fiche__bloc">
           <p className="dp-fiche__h">Autres fonctions dans les fichiers</p>
@@ -123,12 +143,12 @@ function Fiche({ d }: { d: Depute | null }) {
         <div className="dp-fiche__bloc">
           <p className="dp-fiche__h">Déclarations publiées</p>
           {d.ht.slice(0, 8).map((h, i) => (
-            <p key={i} className="dp-fiche__fait">{HATVP[h.k] || h.k} : {h.t}{h.m != null && <> · {eur(h.m)}{h.bn ? ` ${h.bn.toLowerCase()}` : ''}{h.an ? ` en ${h.an}` : ''}</>}.</p>
+            <p key={i} className="dp-fiche__fait">{faitHatvp(h)}.</p>
           ))}
           {d.ht.length > 8 && <p className="dp-fiche__petit">{d.ht.length - 8} autres lignes publiées dans la même déclaration.</p>}
           {d.dx.map((x) => <p key={`${x.d}-${x.c}`} className="dp-fiche__fait">Déport publié le {dateFr(x.d)}{x.c ? <> sur {x.c}</> : null}. {x.t}</p>)}
           {d.dx.length === 0 && <p className="dp-fiche__petit">Aucun déport de la législature en cours dans le fichier. L’absence de déport ne dit rien.</p>}
-          <p className="dp-fiche__petit">Déclaration HATVP : activités, participations, conjoint, collaborateurs. Le patrimoine n’est pas affiché. Les cases « données non publiées » non plus. Un mandat déclaré ici peut être terminé.</p>
+          <p className="dp-fiche__petit">Déclaration HATVP : activités, participations, conjoint, collaborateurs. Une évaluation de participation n’est pas un revenu. Le patrimoine n’est pas affiché. Les cases « données non publiées » non plus. Un mandat déclaré ici peut être terminé. Les montants d’activité sont ceux de la dernière année publiée, avec la mention brut ou net.</p>
           {d.hatvp && <p className="dp-fiche__petit"><a href={d.hatvp}>Page HATVP →</a></p>}
         </div>
       )}
