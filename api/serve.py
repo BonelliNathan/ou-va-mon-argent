@@ -21,7 +21,8 @@ Endpoints (JSON ; ?format=csv pour du CSV ; ?limit=&offset= pour paginer) :
   /recap                          ticket de la France (recettes, dépenses, déficit, dette Eurostat, aide, marchés)
   /dette                          dette de Maastricht des administrations publiques (Eurostat, depuis recap.json)
   /niches?sort=-m2026&q=recherche  dépenses fiscales 2026 (Budget vert PLF 2026) : total et plus grosses niches
-  /deputes?groupe=RN&q=martin     députés en exercice (open data Assemblée), filtre groupe et texte
+  /deputes?groupe=RN&q=martin&situation=incompatibilite
+                                  députés en exercice. situation = incompatibilite | fonction | deport | mission | mandat
   /deputes/<id>                   un député (ex. /deputes/PA793214), plus le barème de rémunération
 Paramètre `sort` : nom de colonne, préfixe '-' pour décroissant.
 Les JSON du site (recap, niches, députés) sont lus dans app/src/data/ s'ils n'existent pas sous data/.
@@ -183,6 +184,17 @@ def route(path: str, q: dict):
         if q.get("groupe") and "g" not in q:
             q = {**q, "g": q["groupe"]}
         rows = _filter(rows, q, text_fields=("nom", "prenom", "id", "d"), eq=(("g", "g"),))
+        situation = (q.get("situation") or "").lower()
+        if situation == "incompatibilite":
+            rows = [r for r in rows if r.get("inc")]
+        elif situation == "fonction":
+            rows = [r for r in rows if r.get("roles")]
+        elif situation == "deport":
+            rows = [r for r in rows if r.get("dx")]
+        elif situation == "mission":
+            rows = [r for r in rows if r.get("ms")]
+        elif situation == "mandat":
+            rows = [r for r in rows if r.get("lo")]
         meta = {k: v for k, v in d.items() if k not in ("deputes",)}
         return 200, None, rows, meta
     if path.startswith("/deputes/"):
