@@ -223,6 +223,11 @@ html:has(.ui-hero__fin) body { overflow-anchor: none; }
 .ui-table tbody tr:last-child td { border-bottom: 0; }
 .ui-table .num { text-align: right; white-space: nowrap; }
 .ui-table .wide { min-width: 16rem; }
+/* Tableau à libellés courts (dates, codes) : en-têtes sur deux lignes et marges réduites, pour tenir à 360 px. */
+.ui-table--compact th, .ui-table--compact td { padding-inline: var(--sp-1); }
+.ui-table--compact th:first-child, .ui-table--compact td:first-child { padding-inline-start: var(--sp-2); }
+.ui-table--compact caption { text-align: left; padding-inline: var(--sp-2); }
+.ui-table--compact thead th, .ui-table--compact thead th.num { white-space: normal; vertical-align: bottom; text-transform: none; letter-spacing: 0; }
 .ui-table .mid { min-width: 9rem; }
 .ui-table .nowrap { white-space: nowrap; }
 .ui-table td .ui-code { display: block; color: var(--c-muted); font-size: var(--fs-xs); }
@@ -769,6 +774,7 @@ main { padding-bottom: var(--sp-16); }
 .ui-dette .ui-chart { margin-top: var(--sp-4); }
 .ui-dette .ui-disclosure { margin-top: var(--sp-4); }
 .ui-dette__detail { display: grid; gap: var(--sp-6); padding: var(--sp-4); }
+@media (max-width: 480px) { .ui-dette__detail { padding-inline: 0; } }
 .ui-dette .ui-hero__src { margin-top: var(--sp-4); }
 .ui-parts--egal .ui-parts__row:first-child .ui-parts__bar > span { background: var(--c-brand); }
 @media (min-width: 640px) {

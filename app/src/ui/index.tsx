@@ -137,7 +137,8 @@ function PartageBouton({ cible, source, lien }: { cible: RefObject<HTMLDivElemen
 }
 
 /* ---------- Chart wrapper ---------- */
-export type ChartTable = { caption: string; head: string[]; rows: (string | number)[][] };
+/** `libellesCourts` : la 1re colonne n'impose pas de largeur minimale (dates, codes), pour tenir à 360 px. */
+export type ChartTable = { caption: string; head: string[]; rows: (string | number)[][]; libellesCourts?: boolean };
 /**
  * Graphique + équivalent textuel (RGAA 1.6) : le graphique est résumé par son nom, et ses données sont
  * disponibles dans un tableau (« Voir les données en tableau »), présent dans le HTML pré-rendu.
@@ -154,9 +155,9 @@ export function ChartFrame({ height, children, label, legend, table }: { height?
         <details className="ui-disclosure ui-chart__data">
           <summary>Voir les données en tableau ({table.rows.length} ligne{table.rows.length > 1 ? 's' : ''})</summary>
           <div className="ui-table-wrap" tabIndex={0} role="region" aria-label={table.caption}>
-            <table className="ui-table">
+            <table className={table.libellesCourts ? 'ui-table ui-table--compact' : 'ui-table'}>
               <caption>{table.caption}</caption>
-              <thead><tr>{table.head.map((h, i) => <th key={i} scope="col" className={i ? 'num' : 'wide'}>{h}</th>)}</tr></thead>
+              <thead><tr>{table.head.map((h, i) => <th key={i} scope="col" className={i ? 'num' : table.libellesCourts ? 'nowrap' : 'wide'}>{h}</th>)}</tr></thead>
               <tbody>{table.rows.map((r, i) => <tr key={i}>{r.map((c, j) => j === 0 ? <th key={j} scope="row">{c}</th> : <td key={j} className="num">{c}</td>)}</tr>)}</tbody>
             </table>
           </div>

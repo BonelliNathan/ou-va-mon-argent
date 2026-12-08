@@ -13,6 +13,11 @@ function trimestreFr(p: string): string {
   return `${q}e trimestre ${an}`;
 }
 
+function trimestreCourt(p: string): string {
+  const [an, q] = p.split('-Q');
+  return `T${q}${NB}${an}`;
+}
+
 function dateFr(iso: string): string {
   const [an, mo, j] = iso.split('-');
   const mois = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
@@ -127,9 +132,10 @@ export function DetteDetenteurs() {
             label="Part des titres de l’État détenue par les investisseurs étrangers depuis 2008"
             legend="Part des investisseurs étrangers à chaque fin d’année (et au dernier trimestre publié)"
             table={{
-              caption: 'Part et encours des titres de l’État détenus par les investisseurs étrangers, par trimestre',
-              head: ['Période', 'Part', 'Encours investisseurs étrangers (Md€)', 'Encours total (Md€)'],
-              rows: hist.map((h) => [trimestreFr(h.periode), `${frNum(h.pct, 2)} %`, frNum(h.md_non_residents, 1), frNum(h.md_total, 1)]),
+              caption: 'Part et encours (en Md€) des titres de l’État détenus par les investisseurs étrangers, par trimestre',
+              libellesCourts: true,
+              head: ['Trimestre', 'Part', 'Étrangers', 'Total'],
+              rows: hist.map((h) => [trimestreCourt(h.periode), `${frNum(h.pct, 1)} %`, frNum(h.md_non_residents, 1), frNum(h.md_total, 1)]),
             }}
           >
             <ul className="ui-parts ui-parts--egal">
