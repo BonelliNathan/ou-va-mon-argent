@@ -88,11 +88,40 @@ def _clean(text: str | None) -> str:
     return re.sub(r"\s+", " ", s)
 
 
-def _montant(item) -> tuple[int | None, str | None, str | None]:
-    """Dernier couple année / montant publié. Retourne (montant, année, brutNet)."""
+def _nombre(texte: str) -> float | None:
+    try:
+        return round(float(texte.replace("\u00a0", " ").replace(" ", "").replace(",", ".")), 2)
+    except ValueError:
+        return None
+
+
+def _mois_annee(texte: str | None) -> tuple[int | None, int | None]:
+    """« 06/2022 » → (6, 2022). « 2022 » → (None, 2022). Texte absent ou illisible → (None, None)."""
+    m = re.fullmatch(r"(?:(\d{1,2})/)?(\d{4})", (texte or "").strip())
+    return (int(m.group(1)) if m and m.group(1) else None, int(m.group(2)) if m else None)
+
+
+def _annee_partielle(annee: str, debut: str | None, fin: str | None) -> bool:
+    """Vrai si la source montre que l'activité a commencé après janvier ou fini avant décembre de cette année."""
+    mois_debut, an_debut = _mois_annee(debut)
+    mois_fin, an_fin = _mois_annee(fin)
+    commence_en_cours = an_debut == int(annee) and mois_debut is not None and mois_debut > 1
+    finit_en_cours = an_fin == int(annee) and mois_fin is not None and mois_fin < 12
+    return commence_en_cours or finit_en_cours
+
+
+def _enfant_texte(item, nom: str) -> str | None:
+    for el in item:
+        if _lt(el) == nom:
+            return _clean(el.text) or None
+    return None
+
+
+def _montants(item) -> tuple[list[list], str | None]:
+    """Tous les couples année / montant publiés, du plus ancien au plus récent : [année, montant, partielle (0/1)]. Plus brut ou net."""
     brut = ""
-    dernier = None
     annee = None
+    paires: list[tuple[str, float]] = []
     for el in item.iter():
         t = _lt(el)
         tx = _clean(el.text)
@@ -101,15 +130,13 @@ def _montant(item) -> tuple[int | None, str | None, str | None]:
         elif t == "annee" and tx:
             annee = tx
         elif t == "montant" and tx and annee:
-            nombre = tx.replace("\u00a0", " ").replace(" ", "").replace(",", ".")
-            try:
-                dernier = (annee, round(float(nombre), 2))
-            except ValueError:
-                dernier = None
+            valeur = _nombre(tx)
+            if valeur is not None:
+                paires.append((annee, valeur))
             annee = None
-    if not dernier:
-        return None, None, None
-    return dernier[1], dernier[0], brut or None
+    debut, fin = _enfant_texte(item, "dateDebut"), _enfant_texte(item, "dateFin")
+    annees = [[int(a), v, int(_annee_partielle(a, debut, fin))] for a, v in sorted(paires)]
+    return annees, brut or None
 
 
 def _ligne(item, kind: str, champs: tuple[str, ...]) -> dict | None:
@@ -126,7 +153,7 @@ def _ligne(item, kind: str, champs: tuple[str, ...]) -> dict | None:
         parts = [p for p in parts if UNPUB not in p]
     if not parts and not (kind == "part" and trouve.get("evaluation")):
         return None
-    montant, annee, brut = _montant(item)
+    annees, brut = _montants(item)
     # L'évaluation d'une participation (valeur de parts) n'est pas un revenu : on la qualifie, on ne la mélange pas au libellé.
     if kind == "part" and trouve.get("evaluation"):
         ev = trouve["evaluation"].replace("\u00a0", " ").replace(" ", "").replace(",", ".")
@@ -139,10 +166,8 @@ def _ligne(item, kind: str, champs: tuple[str, ...]) -> dict | None:
         ligne = {"k": kind, "t": f"{base} (évaluation déclarée : {ev_n} €)"[:200]}
     else:
         ligne = {"k": kind, "t": ", ".join(parts)[:200]}
-    if montant is not None:
-        ligne["m"] = montant
-        if annee:
-            ligne["an"] = annee
+    if annees:
+        ligne["ys"] = annees
         if brut:
             ligne["bn"] = brut
     return ligne
@@ -322,6 +347,52 @@ def lire_missions(z: zipfile.ZipFile) -> dict[str, list]:
             q = (m.get("infosQualite") or {}).get("codeQualite") or ""
             out[uid].append({"o": lib, "q": q, "d": (m.get("dateDebut") or "")[:10], "k": t})
     return out
+
+
+HORS_DE_FRANCE = "Français établis hors de France"
+
+
+def _mandats(acteur: dict) -> list[dict]:
+    mandats = acteur["mandats"]["mandat"]
+    return [mandats] if isinstance(mandats, dict) else mandats
+
+
+def _mandats_assemblee(path: Path, legislature: str = "17"):
+    """(acteur, mandat de député de la législature) pour chaque mandat lu dans AMO30."""
+    z = zipfile.ZipFile(path)
+    for nom in z.namelist():
+        if not nom.startswith("json/acteur/") or not nom.endswith(".json"):
+            continue
+        acteur = json.loads(z.read(nom))["acteur"]
+        for m in _mandats(acteur):
+            if m.get("typeOrgane") == "ASSEMBLEE" and str(m.get("legislature")) == legislature:
+                yield acteur, m
+
+
+def _occupe_au(mandat: dict, jour: str) -> bool:
+    fin = (mandat.get("dateFin") or "")[:10]
+    return mandat["dateDebut"][:10] <= jour and (not fin or fin > jour)
+
+
+def lire_sieges_vacants(path: Path, jour: str) -> list[dict]:
+    """Circonscriptions sans député au jour donné : le dernier titulaire, la date et la cause de fin de mandat (champs AMO30)."""
+    par_circo: dict[tuple[str, int], list[tuple[dict, dict]]] = defaultdict(list)
+    for acteur, m in _mandats_assemblee(path):
+        lieu = m["election"]["lieu"]
+        par_circo[(lieu.get("numDepartement") or "", int(lieu["numCirco"]))].append((acteur, m))
+    vacants = []
+    for mandats in par_circo.values():
+        if any(_occupe_au(m, jour) for _, m in mandats if m["dateDebut"][:10] <= jour):
+            continue
+        acteur, m = max(mandats, key=lambda am: am[1].get("dateFin") or "")
+        lieu, ident = m["election"]["lieu"], acteur["etatCivil"]["ident"]
+        hors_de_france = lieu["regionType"] == HORS_DE_FRANCE
+        vacants.append({
+            "civ": ident["civ"], "prenom": ident["prenom"], "nom": ident["nom"],
+            "d": HORS_DE_FRANCE if hors_de_france else lieu["departement"], "dn": lieu.get("numDepartement"), "c": int(lieu["numCirco"]),
+            "fin": m["dateFin"][:10], "cause": m["mandature"].get("causeFin"),
+        })
+    return sorted(vacants, key=lambda v: (v["fin"], v["nom"]))
 
 
 def lire_anciennete(path: Path) -> dict[str, dict]:

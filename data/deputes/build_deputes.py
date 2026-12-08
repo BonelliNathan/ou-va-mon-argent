@@ -20,7 +20,8 @@ pour cause de fonction (membre du gouvernement, président de l'Assemblée, pré
 import json, pathlib, sys, zipfile, urllib.request, datetime, collections
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from extra import cout_par_vote, enrichir, profession  # noqa: E402
+from extra import cout_par_vote, enrichir, lire_sieges_vacants, profession  # noqa: E402
+from sorties import ecrire_sorties  # noqa: E402
 
 R = pathlib.Path(__file__).resolve().parents[2]
 RAW = R / 'data/raw/deputes'
@@ -237,10 +238,9 @@ def main():
         ],
         rne='2026-11-20',
         )
-    OUT.write_text(json.dumps(dict(meta=meta, remuneration=REMUNERATION, groupes=gout, deputes=out_deps), ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
-    PUBLIC.parent.mkdir(parents=True, exist_ok=True)
-    PUBLIC.write_bytes(OUT.read_bytes())
-    print('écrit', OUT, 'et', PUBLIC, OUT.stat().st_size, 'octets', file=sys.stderr)
+    donnees = dict(meta=meta, remuneration=REMUNERATION, groupes=gout, deputes=out_deps, vacants=lire_sieges_vacants(RAW / 'amo30.zip', TODAY))
+    ecrire_sorties(donnees)
+    print('écrit', OUT, PUBLIC, 'et le fichier des déclarations', file=sys.stderr)
 
 
 if __name__ == '__main__':
