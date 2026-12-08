@@ -6,7 +6,8 @@ import { href } from '../App';
 import { frNum } from '../lib/format';
 import { Callout, Metrics, TableWrap, Terme } from '../ui';
 import { Ligne } from './Recap';
-import { agreger, dateFr, libCirco, nomComplet, pct, placer, siegesHemicycle, type Depute, type Groupe } from '../lib/deputes';
+import { agreger, dateFr, libCirco, nomComplet, pct, placer, siegesHemicycle, type Declarations, type Depute, type Groupe, type LigneHatvp, type MontantAnnuel } from '../lib/deputes';
+import { useJson } from '../lib/data';
 import data from '../data/deputes.json';
 
 const NB = '\u00a0';
@@ -42,23 +43,23 @@ const TOTAL_BUDGET = B.indemnites + B.charges_sociales + B.credit_collaborateurs
 const MOYENNE = (TOTAL_BUDGET * 1e6) / data.meta.sieges;
 
 
-/** Libellé HATVP : les participations ont souvent « Société, 15055 » (évaluation, pas un revenu). */
-function faitHatvp(h: { k: string; t: string; m?: number; an?: string; bn?: string }) {
-  const typ = HATVP[h.k] || h.k;
-  if (h.k === 'part') {
-    const seul = h.t.match(/^(\d+(?:[.,]\d+)?)\s*$/);
-    const coupe = h.t.match(/^(.+?),\s*(\d+(?:[.,]\d+)?)(?:\s*,\s*(.*))?$/);
-    const evTxt = (brut: string) => {
-      const n = Number(brut.replace(',', '.'));
-      return Number.isFinite(n) ? eur(n, n % 1 ? 2 : 0) : brut;
-    };
-    if (seul) return <>{typ} : évaluation déclarée {evTxt(seul[1])}. Ce n’est pas un revenu</>;
-    if (coupe) return <>{typ} : {coupe[1]} · évaluation déclarée {evTxt(coupe[2])}{coupe[3] ? <> ({coupe[3]})</> : null}. Ce n’est pas un revenu</>;
-  }
-  return <>{typ} : {h.t}{h.m != null && <> · {eur(h.m)}{h.bn ? ` ${h.bn.toLowerCase()}` : ''}{h.an ? ` en ${h.an}` : ''}</>}</>;
+/** Montants par année : « 2020 : 28 376 € ; 2022 (année partielle possible) : 7 771 € ». */
+function montantsParAnnee(ys: MontantAnnuel[], brutNet?: string) {
+  const parAnnee = ys.map(([annee, montant, partielle]) => `${annee}${partielle ? ' (année partielle possible)' : ''}${NB}: ${eur(montant)}`).join(' ; ');
+  return `${brutNet ? `montants ${brutNet.toLowerCase()}s par année` : 'montants par année'} : ${parAnnee}`;
 }
 
-function Fiche({ d }: { d: Depute | null }) {
+/** Libellé HATVP : une évaluation de participation n'est pas un revenu. */
+function faitHatvp(h: LigneHatvp) {
+  const typ = HATVP[h.k] || h.k;
+  const detail = h.ys ? ` · ${montantsParAnnee(h.ys, h.bn)}` : '';
+  const nonRevenu = h.k === 'part' && h.t.includes('évaluation déclarée') ? '. Ce n’est pas un revenu' : '';
+  return `${typ} : ${h.t}${detail}${nonRevenu}`;
+}
+
+type EtatDeclarations = { data: Declarations | null; error: string | null };
+
+function Fiche({ d, declarations }: { d: Depute | null; declarations: EtatDeclarations }) {
   if (!d) {
     return (
       <div className="dp-fiche dp-fiche--vide" aria-live="polite">
@@ -77,6 +78,7 @@ function Fiche({ d }: { d: Depute | null }) {
   const incompatibles = d.lo.filter((x) => x.inc);
   const transitoires = d.lo.filter((x) => x.tr);
   const autres = d.lo.filter((x) => !x.inc && !x.tr);
+  const lignesHatvp = declarations.data?.[d.id] ?? [];
   return (
     <div className="dp-fiche" aria-live="polite">
       <p className="dp-fiche__titre">
@@ -139,16 +141,17 @@ function Fiche({ d }: { d: Depute | null }) {
         <p className="dp-fiche__fait">{frNum(d.qs[0], 0)} question{d.qs[0] === 1 ? '' : 's'} écrite{d.qs[0] === 1 ? '' : 's'}, {frNum(d.qs[1], 0)} question{d.qs[1] === 1 ? '' : 's'} au gouvernement, {frNum(d.qs[2], 0)} question{d.qs[2] === 1 ? '' : 's'} orale{d.qs[2] === 1 ? '' : 's'} sans débat publiée{d.qs[0] + d.qs[1] + d.qs[2] === 1 ? '' : 's'} à son nom.</p>
         <p className="dp-fiche__petit">Ce nombre compte des questions publiées. Il ne mesure pas le temps de travail.</p>
       </div>
-      {(d.ht.length > 0 || d.dx.length > 0 || d.hatvp) && (
+      {(lignesHatvp.length > 0 || !declarations.data || d.dx.length > 0 || d.hatvp) && (
         <div className="dp-fiche__bloc">
           <p className="dp-fiche__h">Déclarations publiées</p>
-          {d.ht.slice(0, 8).map((h, i) => (
+          {!declarations.data && <p className="dp-fiche__petit">{declarations.error ? 'Les lignes de la déclaration n’ont pas pu être chargées. La page HATVP les contient.' : 'Chargement des lignes de la déclaration…'}</p>}
+          {lignesHatvp.slice(0, 8).map((h, i) => (
             <p key={i} className="dp-fiche__fait">{faitHatvp(h)}.</p>
           ))}
-          {d.ht.length > 8 && <p className="dp-fiche__petit">{d.ht.length - 8} autres lignes publiées dans la même déclaration.</p>}
+          {lignesHatvp.length > 8 && <p className="dp-fiche__petit">{lignesHatvp.length - 8} autres lignes publiées dans la même déclaration.</p>}
           {d.dx.map((x) => <p key={`${x.d}-${x.c}`} className="dp-fiche__fait">Déport publié le {dateFr(x.d)}{x.c ? <> sur {x.c}</> : null}. {x.t}</p>)}
           {d.dx.length === 0 && <p className="dp-fiche__petit">Aucun déport de la législature en cours dans le fichier. L’absence de déport ne dit rien.</p>}
-          <p className="dp-fiche__petit">Déclaration HATVP : activités, participations, conjoint, collaborateurs. Une évaluation de participation n’est pas un revenu. Le patrimoine n’est pas affiché. Les cases « données non publiées » non plus. Un mandat déclaré ici peut être terminé. Les montants d’activité sont ceux de la dernière année publiée, avec la mention brut ou net.</p>
+          <p className="dp-fiche__petit">Déclaration HATVP : activités, participations, conjoint, collaborateurs. Une évaluation de participation n’est pas un revenu. Le patrimoine n’est pas affiché. Les cases « données non publiées » non plus. Un mandat déclaré ici peut être terminé. Les montants sont donnés pour chaque année publiée, avec la mention brut ou net. « Année partielle possible » : la déclaration indique que l’activité a commencé après janvier ou fini avant décembre de cette année.</p>
           {d.hatvp && <p className="dp-fiche__petit"><a href={d.hatvp}>Page HATVP →</a></p>}
         </div>
       )}
@@ -227,6 +230,7 @@ export function Deputes() {
   const [nb, setNb] = useState(20);
   const [recherche, setRecherche] = useState('');
   const choisi = useMemo(() => DEPUTES.find((d) => d.id === sel) ?? null, [sel]);
+  const declarations = useJson<Declarations>('deputes-declarations.json', sel !== null);
   const liste = useMemo(() => {
     const rows = DEPUTES.filter((d) => (!filtre || d.g === filtre) && garde(d, situation));
     const nom = (a: Depute, b: Depute) => a.nom.localeCompare(b.nom, 'fr') || a.prenom.localeCompare(b.prenom, 'fr');
@@ -350,7 +354,7 @@ export function Deputes() {
               <datalist id="dp-noms">{DEPUTES.map((d) => <option key={d.id} value={`${nomComplet(d)} (${d.g})`} />)}</datalist>
             </label>
           </div>
-          <Fiche key={choisi?.id ?? 'vide'} d={choisi} />
+          <Fiche key={choisi?.id ?? 'vide'} d={choisi} declarations={declarations} />
           <div>
             <h2 id="dp-sit-titre">Situations particulières</h2>
             <p className="dp-intro">Les personnes ci-dessous ont encore, dans le répertoire national des élus du {dateFr(data.meta.rne)}, une fonction que l’article LO141-1 déclare incompatible avec le mandat de député. La pastille sur l’hémicycle désigne le même fait.</p>
