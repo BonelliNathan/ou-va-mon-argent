@@ -17,6 +17,13 @@ const DEPUTES = data.deputes as unknown as Depute[];
 const GROUPES = data.groupes as Groupe[];
 const SIEGES = siegesHemicycle();
 const VACANTS = (data as { vacants?: SiegeVacant[] }).vacants ?? [];
+const PASTILLE_R = 2.5;
+/** Centre sur le bord haut-droit du point. Même place sur chaque siège. */
+function pastille(s: { x: number; y: number; r: number }) {
+  const ang = -58 * Math.PI / 180;
+  const dist = s.r * 0.92;
+  return { x: s.x + Math.cos(ang) * dist, y: s.y + Math.sin(ang) * dist };
+}
 const PLACES = placer(DEPUTES, GROUPES);
 const COULEUR = Object.fromEntries(GROUPES.map((g) => [g.code, g.couleur]));
 const NOMGROUPE = Object.fromEntries(GROUPES.map((g) => [g.code, g.nom]));
@@ -208,8 +215,20 @@ function Hemicycle({ sel, onSel, filtre, situation }: { sel: string | null; onSe
             aria-label={d ? `${nomComplet(d)}, ${d.g}, siège ${d.s}${d.inc ? ', incompatibilité de mandat' : ''}` : 'Siège sans titulaire dans les données officielles'}
             onClick={() => { setActif(i); if (d) onSel(d.id); }} onKeyDown={(e) => touche(e, i, d)} onFocus={() => setActif(i)}>
             <circle cx={s.x} cy={s.y} r={choisi ? s.r * 1.45 : s.r} fill={d ? COULEUR[d.g] : 'none'} />
-            {d?.inc && <><circle className="dp-incompat dp-incompat--clair" cx={s.x} cy={s.y} r={s.r * 1.02} /><circle className="dp-incompat dp-incompat--encre" cx={s.x} cy={s.y} r={s.r * 1.02} /></> }
             <title>{d ? `${nomComplet(d)} (${d.g})${d.inc ? ' — incompatibilité' : ''}` : 'Siège sans titulaire'}</title>
+          </g>
+        );
+      })}
+      {SIEGES.sieges.map((s, i) => {
+        const d = PLACES[i];
+        if (!d?.inc) return null;
+        const dim = (!!filtre && d.g !== filtre) || (!!situation && !garde(d, situation));
+        const p = pastille(s);
+        return (
+          <g key={`alerte-${d.id}`} className="dp-alerte" data-dim={dim || undefined} aria-hidden="true" transform={`translate(${p.x} ${p.y})`}
+            onClick={(e) => { e.stopPropagation(); setActif(i); onSel(d.id); }}>
+            <circle r={PASTILLE_R} />
+            <text textAnchor="middle" dominantBaseline="central" dy="0.15">!</text>
           </g>
         );
       })}
@@ -323,7 +342,7 @@ export function Deputes() {
         <section className="dp-section" aria-labelledby="dp-hemi-titre">
           <h2 id="dp-hemi-titre">Qui siège dans l’hémicycle ?</h2>
           <p className="dp-intro">
-            Chaque point est un des 577 sièges, coloré selon le <Terme t="groupe politique">groupe</Terme> du député. Un double anneau (encre et papier) autour du siège signale une incompatibilité de mandat : le répertoire des élus du {dateFr(data.meta.rne)} attribue encore une fonction que l’article LO141-1 du code électoral déclare incompatible. Les groupes sont rangés de la gauche à la droite dans l’ordre usuel : c’est une lecture simplifiée, pas le plan officiel des places. {data.meta.nb_deputes} sièges ont un titulaire dans le fichier officiel du {dateFr(data.meta.genere)} ; {data.meta.sieges - data.meta.nb_deputes === 1 ? 'le siège restant apparaît' : `les ${data.meta.sieges - data.meta.nb_deputes} autres apparaissent`} en creux.
+            Chaque point est un des 577 sièges, coloré selon le <Terme t="groupe politique">groupe</Terme> du député. Une pastille sur le coin du point signale une incompatibilité de mandat : le répertoire des élus du {dateFr(data.meta.rne)} attribue encore une fonction que l’article LO141-1 du code électoral déclare incompatible. Les groupes sont rangés de la gauche à la droite dans l’ordre usuel : c’est une lecture simplifiée, pas le plan officiel des places. {data.meta.nb_deputes} sièges ont un titulaire dans le fichier officiel du {dateFr(data.meta.genere)} ; {data.meta.sieges - data.meta.nb_deputes === 1 ? 'le siège restant apparaît' : `les ${data.meta.sieges - data.meta.nb_deputes} autres apparaissent`} en creux.
           </p>
           <div className="dp-legende" role="group" aria-label="Filtrer par groupe politique">
             {GROUPES.map((g) => (
@@ -357,7 +376,7 @@ export function Deputes() {
           <SiegesVacants />
           <div>
             <h2 id="dp-sit-titre">Situations particulières</h2>
-            <p className="dp-intro">Les personnes ci-dessous ont encore, dans le répertoire national des élus du {dateFr(data.meta.rne)}, une fonction que l’article LO141-1 déclare incompatible avec le mandat de député. Le double anneau sur l’hémicycle désigne le même fait.</p>
+            <p className="dp-intro">Les personnes ci-dessous ont encore, dans le répertoire national des élus du {dateFr(data.meta.rne)}, une fonction que l’article LO141-1 déclare incompatible avec le mandat de député. La pastille sur l’hémicycle désigne le même fait.</p>
             <ul className="dp-liste-faits">
               {alertes.map((d) => (
                 <li key={d.id}>
@@ -368,7 +387,7 @@ export function Deputes() {
             </ul>
             {transitoires.length > 0 && (
               <>
-                <p className="dp-intro">Le même article dit que ses dispositions sur les conseils départementaux s’appliquent à compter du prochain renouvellement général. Ces fonctions sont donc écrites ici, sans ce double anneau.</p>
+                <p className="dp-intro">Le même article dit que ses dispositions sur les conseils départementaux s’appliquent à compter du prochain renouvellement général. Ces fonctions sont donc écrites ici, sans la pastille.</p>
                 <ul className="dp-liste-faits">
                   {transitoires.map((d) => (
                     <li key={d.id}>
