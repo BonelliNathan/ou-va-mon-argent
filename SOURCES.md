@@ -162,6 +162,16 @@ Prototype sur la branche `deputes`, pas encore sur `main`. Script reproductible 
 
 Limites retenues sur la page : pas de taux de présence officiel en séance ; un vote par procuration est compté au nom du député absent ; travail en circonscription ou en commission ; votes à main levée sans trace ; pas de classement. Le montant par scrutin est un calcul du site (indemnité mensuelle brute × mois ÷ scrutins avec un vote au nom), pas un chiffre de l’Assemblée. Pas de patrimoine HATVP, pas d’indemnité locale réelle, pas de « dépassement du plafond » par personne. L’hémicycle est un dessin simplifié (ordre usuel des groupes, pas le plan officiel des places). La pastille signale uniquement une incompatibilité lue dans LO141-1 et le répertoire du 20 novembre 2026. La typographie de la DFP pour les élus de l’étranger (« 7 7,68,85 ») a été lue 7 768,85 € (six circonscriptions « Europe », cinq « hors Europe »).
 
+### Mise à jour du 8 décembre 2026 (page Députés)
+- **Fichiers produits** par `data/deputes/build_deputes.py` (via `data/deputes/sorties.py`) :
+  - `app/src/data/deputes.json` et `app/public/deputes.json` : données légères, sans les lignes HATVP, plus `vacants` (sièges sans titulaire) ;
+  - `app/public/deputes-declarations.json` : lignes HATVP par identifiant de député (`{"PA…": [...]}`). La page le charge à l'ouverture de la première fiche.
+- **Années HATVP** : chaque ligne porte `ys`, la liste `[année, montant, partielle]` de toutes les années publiées. `partielle` vaut 1 quand la déclaration indique un début après janvier ou une fin avant décembre de cette année (« année partielle possible »).
+- **Sièges vacants** : `vacants` est lu dans AMO30 (mandats de la XVIIe législature) : circonscriptions sans mandat en cours au jour de génération, avec le dernier titulaire, la date et la cause de fin de mandat. Au 6 décembre 2026 : 3 sièges (Aube 2e, Gironde 11e, Charente-Maritime 5e), fin le 30 septembre 2026, « Élection au Sénat ».
+- **Mise à jour partielle** : `python3 data/deputes/maj_declarations_vacants.py` ne recalcule que `ht` et `vacants`, à partir de `data/raw/deputes/declarations.xml` (HATVP) et `data/raw/deputes/amo30.zip`. Utile quand le cache complet manque (questions, répertoire des élus).
+- **API locale** : `/deputes` et `/deputes/<id>` recollent les lignes HATVP (`ht`) et exposent `vacants`.
+- **Hémicycle** : l'incompatibilité est signalée par un double anneau encre/papier autour du siège (neutre, visible à 360 px), à la place de la pastille « ! ».
+
 ## Prochaines étapes
 
 État au 3 déc. 2026 : voir `docs/feuille-de-route-restante.md` (état du projet en 10 lignes, priorités, actions pour Nathan).

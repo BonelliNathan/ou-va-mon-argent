@@ -66,6 +66,7 @@ python3 -m connectors all --since 2024
 python3 api/serve.py   # http://127.0.0.1:8765/ lecture seule
 #  /health  /recap  /dette  /dette/detenteurs  /dette/interets  /niches  /deputes?groupe=RN&q=  /deputes/PA793214
 #  (plus communes, APD, marchés — voir la docstring de api/serve.py)
+#  /deputes : lignes HATVP par année dans `ht` (app/public/deputes-declarations.json), sièges vacants dans `vacants`
 ```
 
 Détail : `connectors/README.md`. Journal de challenge : `docs/challenge-voix-haute.md`.
