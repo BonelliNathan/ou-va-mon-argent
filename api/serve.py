@@ -24,7 +24,7 @@ Endpoints (JSON ; ?format=csv pour du CSV ; ?limit=&offset= pour paginer) :
   /dette/interets                 intérêts versés chaque année par toutes les administrations publiques (Eurostat D.41) + budget de l'État
   /niches?sort=-m2026&q=recherche  dépenses fiscales 2026 (Budget vert PLF 2026) : total et plus grosses niches
   /deputes?groupe=RN&q=martin&situation=incompatibilite
-                                  députés en exercice. situation = incompatibilite | fonction | deport | mission | mandat
+                                  députés en exercice (lignes HATVP par année dans `ht`, sièges vacants dans `vacants`). situation = incompatibilite | fonction | deport | mission | mandat
   /deputes/<id>                   un député (ex. /deputes/PA793214), plus le barème de rémunération
 Paramètre `sort` : nom de colonne, préfixe '-' pour décroissant.
 Les JSON du site (recap, niches, députés, dette) sont lus dans app/src/data/ s'ils n'existent pas sous data/.
@@ -51,6 +51,14 @@ def _load(rel: str):
         if p.is_file() and any(str(p).startswith(str(b.resolve())) for b in CHERCHE):
             return json.loads(p.read_text(encoding="utf-8"))
     return None
+
+
+def _deputes() -> dict:
+    """deputes.json (données légères) avec, pour chaque député, ses lignes HATVP (`ht`, lues dans deputes-declarations.json)."""
+    donnees = _load("deputes.json") or {}
+    declarations = _load("deputes-declarations.json") or {}
+    deputes = [{**d, "ht": declarations.get(d.get("id"), [])} for d in donnees.get("deputes") or []]
+    return {**donnees, "deputes": deputes}
 
 
 def _rows(rel: str) -> list[dict]:
@@ -191,7 +199,7 @@ def route(path: str, q: dict):
         meta = {k: v for k, v in d.items() if k != "top"}
         return 200, None, rows, meta
     if path == "/deputes":
-        d = _load("deputes.json") or {}
+        d = _deputes()
         rows = list(d.get("deputes") or [])
         if q.get("groupe") and "g" not in q:
             q = {**q, "g": q["groupe"]}
@@ -211,7 +219,7 @@ def route(path: str, q: dict):
         return 200, None, rows, meta
     if path.startswith("/deputes/"):
         ident = path.split("/")[2]
-        d = _load("deputes.json") or {}
+        d = _deputes()
         hit = next((r for r in d.get("deputes") or [] if str(r.get("id") or "").lower() == ident.lower()), None)
         if not hit:
             return 404, {"error": "député inconnu", "id": ident}, None, {}
