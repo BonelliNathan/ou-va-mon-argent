@@ -32,7 +32,7 @@ function Colonnes({ serie, derniere }: { serie: Point[]; derniere: number }) {
         {[haut, haut / 2].map((g) => <span key={g} style={{ bottom: `${(g / haut) * 100}%` }}>{frNum(g, 0)}</span>)}
       </div>
       <ol className="ui-colonnes__liste" aria-label="Intérêts par année ; le détail chiffré est dans le tableau ci-dessous">
-        {[haut / 2].map((g) => <li key={`g${g}`} className="ui-colonnes__grille" aria-hidden="true" style={{ bottom: `${(g / haut) * 100}%` }} />)}
+        {[haut / 2].map((g) => <li key={`g${g}`} className="ui-colonnes__grille" aria-hidden="true" style={{ bottom: `calc(var(--colonnes-bas) + var(--colonnes-haut) * ${g / haut})` }} />)}
         {serie.map((p) => {
           const repere = p.annee === derniere ? 'derniere' : undefined;
           return (
