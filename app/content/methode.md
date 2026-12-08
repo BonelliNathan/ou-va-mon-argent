@@ -138,6 +138,8 @@ Ce n’est pas la dette publique d’Eurostat (dette de Maastricht de toutes les
 
 Pour retélécharger le fichier : exporter le jeu DET2 en CSV long depuis [le catalogue Webstat](https://webstat.banque-france.fr/fr/catalogue/det2/), puis relancer le script.
 
+Le bloc « Ce que coûte la dette chaque année », juste en dessous ([ticket de la France](/ticket-de-la-france/#interets)), compte les intérêts (opération D.41) versés par toutes les administrations publiques (État, collectivités, Sécurité sociale), d’après [Eurostat, gov_10a_main](https://ec.europa.eu/eurostat/databrowser/view/gov_10a_main/default/table?lang=fr) : 65,7 Md€ en 2025. Les chiffres du budget de l’État affichés en comparaison (programme 117, mission « Engagements financiers de l’État ») viennent du PLRG 2025, de la loi de finances 2026 et du projet de loi de finances 2027 (2027 : montant proposé). Script : `data/dette/build_interets.py`.
+
 
 ## Sources
 
