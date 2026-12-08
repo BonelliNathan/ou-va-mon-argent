@@ -1,0 +1,161 @@
+{
+ "meta": {
+  "note": "Généré par data/dette/build_interets.py. Aucun chiffre saisi à la main.",
+  "source": "Eurostat, « Principaux agrégats des administrations publiques » (gov_10a_main), intérêts à payer (D.41), toutes les administrations publiques (S13)",
+  "source_url": "https://ec.europa.eu/eurostat/databrowser/view/gov_10a_main/default/table?lang=fr",
+  "licence": "Réutilisation libre avec mention de la source (Eurostat).",
+  "maj": "2026-10-21",
+  "annee": 2025,
+  "unite": "milliards d'euros",
+  "perimetre": "Intérêts (D.41) payés par toutes les administrations publiques : État, collectivités locales et Sécurité sociale. Comptabilité nationale (droits constatés), intérêts consolidés entre administrations."
+ },
+ "derniere": {
+  "annee": 2025,
+  "md": 65.721,
+  "pct_pib": 2.2,
+  "depenses_publiques_md": 1714.112,
+  "pct_depenses_publiques": 3.83,
+  "administration_centrale_md": 53.458
+ },
+ "creux": {
+  "annee": 2020,
+  "md": 29.724
+ },
+ "serie": [
+  {
+   "annee": 2005,
+   "md": 47.845,
+   "pct_pib": 2.7
+  },
+  {
+   "annee": 2006,
+   "md": 48.06,
+   "pct_pib": 2.6
+  },
+  {
+   "annee": 2007,
+   "md": 52.095,
+   "pct_pib": 2.7
+  },
+  {
+   "annee": 2008,
+   "md": 57.169,
+   "pct_pib": 2.9
+  },
+  {
+   "annee": 2009,
+   "md": 49.282,
+   "pct_pib": 2.5
+  },
+  {
+   "annee": 2010,
+   "md": 50.708,
+   "pct_pib": 2.5
+  },
+  {
+   "annee": 2011,
+   "md": 55.996,
+   "pct_pib": 2.7
+  },
+  {
+   "annee": 2012,
+   "md": 54.941,
+   "pct_pib": 2.6
+  },
+  {
+   "annee": 2013,
+   "md": 49.426,
+   "pct_pib": 2.3
+  },
+  {
+   "annee": 2014,
+   "md": 47.316,
+   "pct_pib": 2.2
+  },
+  {
+   "annee": 2015,
+   "md": 44.707,
+   "pct_pib": 2.0
+  },
+  {
+   "annee": 2016,
+   "md": 42.431,
+   "pct_pib": 1.9
+  },
+  {
+   "annee": 2017,
+   "md": 41.02,
+   "pct_pib": 1.8
+  },
+  {
+   "annee": 2018,
+   "md": 41.661,
+   "pct_pib": 1.8
+  },
+  {
+   "annee": 2019,
+   "md": 36.868,
+   "pct_pib": 1.5
+  },
+  {
+   "annee": 2020,
+   "md": 29.724,
+   "pct_pib": 1.3
+  },
+  {
+   "annee": 2021,
+   "md": 34.8,
+   "pct_pib": 1.4
+  },
+  {
+   "annee": 2022,
+   "md": 50.934,
+   "pct_pib": 1.9
+  },
+  {
+   "annee": 2023,
+   "md": 53.41,
+   "pct_pib": 1.9
+  },
+  {
+   "annee": 2024,
+   "md": 60.131,
+   "pct_pib": 2.0
+  },
+  {
+   "annee": 2025,
+   "md": 65.721,
+   "pct_pib": 2.2
+  }
+ ],
+ "budget_etat": [
+  {
+   "annee": 2025,
+   "statut": "exécuté",
+   "libelle": "Budget de l’État 2025, dépenses constatées",
+   "source": "Projet de loi relatif aux résultats de la gestion 2025 (PLRG), annexe 1, crédits de paiement",
+   "source_url": "https://data.economie.gouv.fr/explore/dataset/projet-de-loi-relatif-aux-resultats-de-la-gestion-et-portant-approbation-des-comptes-de-lannee-plrg-2025/",
+   "programme_117_md": 50.896,
+   "mission_md": 53.18
+  },
+  {
+   "annee": 2026,
+   "statut": "voté",
+   "libelle": "Budget de l’État 2026, voté en loi de finances",
+   "source": "Loi de finances 2026, état B (fichier Comptes Publics lfi-2026.csv)",
+   "source_url": "https://comptespublics.fr/donnees/budget/lfi-2026.csv",
+   "programme_117_md": 58.615,
+   "mission_md": 60.341
+  },
+  {
+   "annee": 2027,
+   "statut": "proposé",
+   "libelle": "Budget de l’État 2027, proposé (projet de loi de finances)",
+   "source": "Projet de loi de finances 2027 (fichier Comptes Publics plf-2027.csv)",
+   "source_url": "https://comptespublics.fr/donnees/budget/plf-2027.csv",
+   "programme_117_md": 72.373,
+   "mission_md": 74.452
+  }
+ ],
+ "ecart_centrale_execution_md": 0.278
+}
