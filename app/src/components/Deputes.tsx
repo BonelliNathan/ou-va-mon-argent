@@ -93,7 +93,7 @@ function Fiche({ d }: { d: Depute | null }) {
       )}
       <p className="dp-fiche__petit">La profession est celle du fichier, pas une vérification. L’ancienneté ne remonte pas avant juin 1997.</p>
       {incompatibles.length > 0 && (
-        <Callout tone="warn">
+        <Callout tone="info">
           <strong>Incompatibilité.</strong> L’article LO141-1 du code électoral rend le mandat de député incompatible avec {incompatibles.map((x) => `${x.f.toLowerCase()} (${x.l})`).join(', ')}. Le répertoire national des élus du {dateFr(data.meta.rne)} lui attribue encore {incompatibles.length > 1 ? 'ces fonctions' : 'cette fonction'}. Tant que l’incompatibilité n’est pas levée, le même article dit qu’il ne perçoit que l’indemnité parlementaire.
         </Callout>
       )}
