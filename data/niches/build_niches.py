@@ -3,7 +3,9 @@
 Lit data/fiscal/budget_vert_plf2026.csv (copie du fichier officiel ; `--verifier` le compare au fichier en ligne par empreinte SHA-256).
 Colonnes utilisées : « Type dépense » = « Dépenses fiscales », « Impôt », « Code dépense », « Libellé », « Mission », et les montants
 (euros dans le fichier, convertis en M€) « Exécution 2024 », « LFI 2025 (prévision 2025 si dépense fiscale) », « PLF 2026 (prévision 2026 si dépense fiscale) ».
-Les valeurs « ε » (moins de 0,5 M€) et « nc » (non chiffrable) ne sont pas comptées. Rien n'est saisi à la main.
+Les valeurs « ε » (moins de 0,5 M€) et « nc » (non chiffrable) ne sont pas comptées.
+Un dispositif peut occuper plusieurs lignes (cotations vertes différentes, montants déjà proratisés) : on agrège par « Code dépense »
+avant de classer le top 12 et de compter les dispositifs (n_lignes, n_chiffrees). Rien n'est saisi à la main.
 Lancer : python3 data/niches/build_niches.py [--verifier]
 """
 import csv, io, json, hashlib, pathlib, sys, urllib.request
@@ -72,7 +74,8 @@ out = {
              'source': 'Budget vert du projet de loi de finances pour 2026 (ministère de l’Économie et des Finances), lignes « Dépenses fiscales »',
              'source_url': 'https://www.data.gouv.fr/datasets/plf-2026-budget-vert', 'annee': 'PLF 2026 (prévision)', 'unite': 'millions d’euros'},
     'total_meur': round(total, 1), 'total_2025_meur': round(sum(n['m2025'] or 0 for n in chiffrees), 1),
-    'n_lignes': len(niches), 'n_chiffrees': len(chiffrees),
+    # Décomptes par dispositif (« Code dépense »), pas par ligne du fichier.
+    'n_lignes': len(dispositifs), 'n_chiffrees': len(dispositifs_chiffres),
     'par_impot_meur': {k: round(v, 1) for k, v in sorted(par_impot.items(), key=lambda kv: -kv[1])},
     'top': top,
     'part_des_12_premieres_pct': round(100 * sum(n['m2026'] for n in top) / total, 1),

@@ -16,4 +16,8 @@ describe('niches.json (Budget vert PLF 2026)', () => {
     assert.equal(reparations.m2026, 1990);
     assert.equal(reparations.libelle, "Déduction des dépenses de réparations et d'amélioration");
   });
+  it('le décompte des dispositifs compte les codes distincts : 322 chiffrés sur 457 listés', () => {
+    assert.equal(data.n_chiffrees, 322);
+    assert.equal(data.n_lignes, 457);
+  });
 });
