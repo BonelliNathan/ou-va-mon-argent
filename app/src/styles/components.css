@@ -856,3 +856,19 @@ main { padding-bottom: var(--sp-16); }
 
 /* Page niches fiscales : courte liste des impôts les plus concernés. */
 .ui-recap__liste { margin: var(--sp-3) 0 0; padding-left: 1.1rem; display: grid; gap: var(--sp-1); max-width: var(--measure); }
+
+/* Bloc « Ce que coûte la dette chaque année » : chiffre 2025, puis colonnes par année. */
+.ui-interets__chiffre { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--sp-1) var(--sp-3); margin: 0; padding-block: var(--sp-2); border-block: 1px dashed var(--c-line); }
+.ui-interets__big { font-family: var(--font-display); font-weight: 700; font-size: var(--fs-2xl); line-height: var(--lh-tight); color: var(--c-ink); }
+.ui-interets__quoi { font-size: var(--fs-sm); color: var(--c-ink-2); }
+.ui-interets__statut { font-weight: 400; color: var(--c-muted); white-space: nowrap; }
+.ui-colonnes { --colonnes-haut: 11rem; --colonnes-axe: 1.8rem; --colonnes-bas: 1.4rem; display: grid; grid-template-columns: var(--colonnes-axe) minmax(0, 1fr); }
+.ui-colonnes__axe { position: relative; height: var(--colonnes-haut); margin-bottom: var(--colonnes-bas); font-family: var(--font-mono); font-size: var(--fs-xs); color: var(--c-muted); }
+.ui-colonnes__axe span { position: absolute; right: var(--sp-1); transform: translateY(50%); }
+.ui-colonnes__liste { position: relative; list-style: none; margin: 1.2rem 0 0; padding: 0 0 var(--colonnes-bas); height: var(--colonnes-haut); box-sizing: content-box; display: flex; align-items: flex-end; gap: 2px; border-bottom: 1px solid var(--c-rule); border-left: 1px solid var(--c-line); }
+.ui-colonnes__grille { position: absolute; left: 0; right: 0; border-top: 1px dashed var(--c-line); }
+.ui-colonnes__col { position: relative; flex: 1 1 0; min-width: 0; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: stretch; }
+.ui-colonnes__barre { display: block; width: 100%; background: var(--c-brand); }
+.ui-colonnes__col[data-repere='derniere'] .ui-colonnes__barre { background: var(--c-accent); }
+.ui-colonnes__valeur { position: absolute; left: 50%; bottom: var(--h); transform: translateX(-50%); padding-bottom: 2px; z-index: 1; font-family: var(--font-mono); font-size: var(--fs-xs); font-weight: 700; color: var(--c-ink); white-space: nowrap; }
+.ui-colonnes__annee { position: absolute; top: 100%; left: 50%; transform: translateX(-50%); padding-top: var(--sp-1); font-size: var(--fs-xs); color: var(--c-muted); white-space: nowrap; }

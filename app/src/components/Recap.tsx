@@ -11,6 +11,7 @@ import { Annote, Bulle, Metrics, Terme } from '../ui';
 import { infoMission } from '../lib/explications';
 import { EcartBudget } from './EcartBudget';
 import { DetteDetenteurs } from './DetteDetenteurs';
+import { DetteInterets } from './DetteInterets';
 import niches from '../data/niches.json';
 import recap from '../data/recap.json';
 import europe from '../data/europe.json';
@@ -113,6 +114,7 @@ export function Recap({ sim, argent }: { sim: Simulateur | null; argent: MonArge
           </Metrics>
         </div>
         <DetteDetenteurs />
+        <DetteInterets />
         <div className="ui-prose ui-recap__note">
           <h2>Comment lire ce ticket</h2>
           <p>Le haut du ticket montre ce que l’État encaisse, le milieu ce qu’il dépense. Quand il dépense plus qu’il n’encaisse, la différence est le <Terme t="déficit">déficit</Terme> : il emprunte pour la payer, et la <Terme t="dette publique">dette</Terme> grossit. Le total en bas est ce déficit.</p>
