@@ -44,18 +44,33 @@ const TOTAL_BUDGET = B.indemnites + B.charges_sociales + B.credit_collaborateurs
 const MOYENNE = (TOTAL_BUDGET * 1e6) / data.meta.sieges;
 
 
-/** Montants par année : « 2020 : 28 376 € ; 2022 (année partielle possible) : 7 771 € ». */
-function montantsParAnnee(ys: MontantAnnuel[], brutNet?: string) {
-  const parAnnee = ys.map(([annee, montant, partielle]) => `${annee}${partielle ? ' (année partielle possible)' : ''}${NB}: ${eur(montant)}`).join(' ; ');
-  return `${brutNet ? `montants ${brutNet.toLowerCase()}s par année` : 'montants par année'} : ${parAnnee}`;
+/** Montants d'une ligne HATVP : une ligne par année, l'année partielle signalée à côté. */
+function MontantsParAnnee({ ys, brutNet }: { ys: MontantAnnuel[]; brutNet?: string }) {
+  return (
+    <>
+      <p className="dp-fiche__petit">{brutNet ? `Montants ${brutNet.toLowerCase()}s par année` : 'Montants par année'}</p>
+      <ul className="dp-decl__annees">
+        {ys.map(([annee, montant, partielle]) => (
+          <li key={annee}>
+            <span>{annee}{partielle ? <span className="dp-fiche__petit"> · année partielle possible</span> : null}</span>
+            <span className="tnum">{eur(montant)}</span>
+          </li>
+        ))}
+      </ul>
+    </>
+  );
 }
 
-/** Libellé HATVP : une évaluation de participation n'est pas un revenu. */
-function faitHatvp(h: LigneHatvp) {
+/** Ligne HATVP : une évaluation de participation n'est pas un revenu. */
+function LigneDeclaration({ h }: { h: LigneHatvp }) {
   const typ = HATVP[h.k] || h.k;
-  const detail = h.ys ? ` · ${montantsParAnnee(h.ys, h.bn)}` : '';
   const nonRevenu = h.k === 'part' && h.t.includes('évaluation déclarée') ? '. Ce n’est pas un revenu' : '';
-  return `${typ} : ${h.t}${detail}${nonRevenu}`;
+  return (
+    <div className="dp-decl">
+      <p className="dp-fiche__fait">{typ} : {h.t}{nonRevenu}.</p>
+      {h.ys && <MontantsParAnnee ys={h.ys} brutNet={h.bn} />}
+    </div>
+  );
 }
 
 type EtatDeclarations = { data: Declarations | null; error: string | null };
@@ -147,7 +162,7 @@ function Fiche({ d, declarations }: { d: Depute | null; declarations: EtatDeclar
           <p className="dp-fiche__h">Déclarations publiées</p>
           {!declarations.data && <p className="dp-fiche__petit">{declarations.error ? 'Les lignes de la déclaration n’ont pas pu être chargées. La page HATVP les contient.' : 'Chargement des lignes de la déclaration…'}</p>}
           {lignesHatvp.slice(0, 8).map((h, i) => (
-            <p key={i} className="dp-fiche__fait">{faitHatvp(h)}.</p>
+            <LigneDeclaration key={i} h={h} />
           ))}
           {lignesHatvp.length > 8 && <p className="dp-fiche__petit">{lignesHatvp.length - 8} autres lignes publiées dans la même déclaration.</p>}
           {d.dx.map((x) => <p key={`${x.d}-${x.c}`} className="dp-fiche__fait">Déport publié le {dateFr(x.d)}{x.c ? <> sur {x.c}</> : null}. {x.t}</p>)}
