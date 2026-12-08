@@ -17,6 +17,8 @@ export const TERMES = {
   'prélèvements obligatoires': 'Les impôts et les cotisations sociales que la loi oblige à payer. Ils financent l’État, la Sécurité sociale et les collectivités locales.',
   mission: 'Un grand poste du budget de l’État, voté d’un bloc par le Parlement : école, défense, justice, etc.',
   'budget général': 'Le budget principal de l’État. Il ne comprend ni la Sécurité sociale ni les collectivités locales.',
+  'intérêts de la dette': 'Ce que l’emprunteur paie chaque année à ceux qui lui ont prêté de l’argent, en plus du remboursement du capital. Pour les administrations publiques, c’est la « charge de la dette ».',
+  'comptabilité nationale': 'La façon dont les statisticiens (Insee, Eurostat) comptent les recettes, les dépenses et la dette de toutes les administrations publiques, avec des règles communes en Europe. Elle diffère un peu de la comptabilité budgétaire de l’État.',
   'charge de la dette': 'Les intérêts que l’État verse à ceux qui lui ont prêté de l’argent. Le remboursement du capital n’est pas compté ici.',
   'dette publique': 'Tout ce que l’État, la Sécurité sociale et les collectivités doivent à leurs prêteurs. Elle est comptée « au sens de Maastricht », la règle européenne de calcul.',
   'dette négociable de l’État': 'Les titres (OAT, bons du Trésor) que l’État a vendus sur les marchés. Ce n’est qu’une partie de la dette publique : il manque les emprunts non négociables, et la dette de la Sécurité sociale et des collectivités.',
