@@ -174,10 +174,33 @@ Limites retenues sur la page : pas de taux de présence officiel en séance ; un
 6. **Relire les chiffres « partiel »** de index.html et retenter l'API CRS de l'OCDE (APD par secteur).
 7. **Pas de push** tant que Nathan n'a pas validé (LISEZMOI-push.md).
 
+### Eurostat, intérêts versés par les administrations publiques (D.41)
+
+- **id :** `eurostat-gov-10a-main-d41`
+- **URL :** https://ec.europa.eu/eurostat/databrowser/view/gov_10a_main/default/table?lang=fr
+- **Poste(s) :** Charge d'intérêts de la dette (toutes les administrations publiques)
+- **Périmètre :** Intérêts à payer (opération D.41, `na_item=D41PAY`) par toutes les administrations publiques (S13 : État, collectivités locales, Sécurité sociale), France, annuel. Comptabilité nationale. Repères du même jeu : part du PIB (`PC_GDP`) et total des dépenses (`TE`). Administration centrale seule : `sector=S1311`.
+- **API :** oui. JSON-stat, sans clé.
+- **Exemple d'appel :**
+
+```bash
+curl -sS "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_10a_main?format=JSON&lang=fr&geo=FR&sector=S13&na_item=D41PAY&unit=MIO_EUR&sinceTimePeriod=2005"
+```
+
+- **Format :** JSON (archivé dans `data/dette/raw/eurostat-gov_10a_main-*.json`)
+- **Licence :** Réutilisation libre avec mention de la source (Eurostat).
+- **Historique :** 1995 à 2025 pour la France.
+- **Mise à jour :** jeu mis à jour le 21 octobre 2026.
+- **Test du 8 décembre 2026 :** 200. Intérêts 2025 : 65 720,9 M€ (2,2 % du PIB). Point bas 2020 : 29 724,1 M€. Administration centrale 2025 : 53 458,0 M€.
+- **Fiabilité :** vérifié
+- **Limites :** Comptabilité nationale, pas la comptabilité budgétaire : le programme 117 du budget de l'État (exécution 2025 : 50,9 Md€) et la mission « Engagements financiers de l'État » (53,2 Md€ dépensés en 2025, 60,3 Md€ votés pour 2026) sont d'autres contours. Le PLF 2027 est un montant proposé.
+- **Alimente :** Bloc « Ce que coûte la dette chaque année » du ticket de la France ; `dette-interets.json` (script `data/dette/build_interets.py`) ; endpoint `/dette/interets`.
+
 ## Journal des modifications
 
 Ajouter une ligne datée (heure de Paris) à chaque passage.
 
+- **2026-12-08** — Bloc « Ce que coûte la dette chaque année » : intérêts D.41 versés par toutes les administrations publiques (Eurostat gov_10a_main), 65,7 Md€ en 2025 (2,2 % du PIB), série 2005-2025 ; comparaison avec le budget de l'État (programme 117 et mission « Engagements financiers », 2025 exécuté, 2026 voté, 2027 proposé). Script `data/dette/build_interets.py`. Endpoint `/dette/interets`.
 - **2026-12-07** — Bloc « À qui on doit la dette » (branche `dette-detenteurs`, non fusionnée) : jeu DET2 de la Banque de France (Webstat), script `data/dette/build_dette.py`, encours des titres de l'État 2 659,8 Md€ au 2e trimestre 2026 (valeur de marché), dont 59,66 % détenus par des investisseurs étrangers (non-résidents). Libellés en langage courant ; exemples de catégories d'investisseurs cités d'après le rapport d'activité 2025 de l'Agence France Trésor (PDF sur Vie publique, le site aft.gouv.fr bloque les robots). Endpoint `/dette/detenteurs`.
 - **2026-12-06 soir** — Page `/deputes/` (branche `deputes-v2`) : pastille d’incompatibilité (LO141-1 et répertoire des élus du 20 novembre 2026), plafond DGCL affiché à part, HATVP sans patrimoine, ancienneté depuis 1997, questions, déports, missions, montant par scrutin calculé par le site. Script `data/deputes/build_deputes.py`.
 - **2026-12-06** — Page `/deputes/` (branche `deputes`, non publiée) : rémunération et avantages 2026 (fiche n° 7, budget de l’Assemblée), 574 députés (AMO10), participation aux scrutins publics et présence en commission (open data, Licence Ouverte). Script `data/deputes/build_deputes.py`. Aucun classement. Voir la section « Page Députés » plus bas.
