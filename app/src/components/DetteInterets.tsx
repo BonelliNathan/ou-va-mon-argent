@@ -5,6 +5,7 @@ import { frNum } from '../lib/format';
 import type { CSSProperties } from 'react';
 import { Card, ChartFrame, Terme } from '../ui';
 import data from '../data/dette-interets.json';
+import { derniereExecution } from '../lib/detteInterets';
 
 const NB = '\u00a0';
 const md = (v: number, d = 1) => `${frNum(v, d)}${NB}Md€`;
@@ -54,8 +55,7 @@ export function DetteInterets() {
   const creux = data.creux;
   const debut = data.serie[0];
   const budget = data.budget_etat;
-  const vote2026 = budget.find((b) => b.annee === 2026);
-  const exec2025 = budget.find((b) => b.annee === 2025);
+  const execution = derniereExecution(budget);
   const facteur = d.md / creux.md;
 
   return (
@@ -78,12 +78,12 @@ export function DetteInterets() {
         <Colonnes serie={data.serie} derniere={d.annee} />
       </ChartFrame>
       <p className="ui-dette__hist">De {debut.annee} à {creux.annee}, la charge d’intérêts est passée de {md(debut.md)} à {md(creux.md)}. Depuis, elle est remontée à {md(d.md)} en {d.annee}.</p>
-      {vote2026 && exec2025 && (
+      {execution && (
         <details className="ui-disclosure">
           <summary>Pourquoi ce n’est pas le même chiffre que la « Charge de la dette » du ticket ?</summary>
           <div className="ui-dette__detail">
             <p>Le ticket range dans ses cinq plus grosses dépenses la mission « Engagements financiers de l’État », affichée « Charge de la dette (engagements financiers) ». C’est un chiffre du <strong>budget de l’État</strong> : il ne compte ni les collectivités locales ni la Sécurité sociale, et la mission contient aussi autre chose que des intérêts (garanties de l’État, épargne…). Le programme qui porte vraiment les intérêts de l’État est le programme 117, « Charge de la dette et trésorerie de l’État ».</p>
-            <p>Ici, les {md(d.md)} de {d.annee} viennent de la <Terme t="comptabilité nationale">comptabilité nationale</Terme> (Eurostat) et couvrent <strong>toutes les administrations publiques</strong>. En {d.annee}, l’administration centrale seule (surtout l’État) en versait {md(d.administration_centrale_md)}, contre {md(exec2025.mission_md)} dépensés pour la mission dans le budget de l’État {d.annee} : les deux méthodes de compte donnent des montants proches, mais pas identiques.</p>
+            <p>Ici, les {md(d.md)} de {d.annee} viennent de la <Terme t="comptabilité nationale">comptabilité nationale</Terme> (Eurostat) et couvrent <strong>toutes les administrations publiques</strong>. En {d.annee}, l’administration centrale seule (surtout l’État) en versait {md(d.administration_centrale_md)}, contre {md(execution.mission_md)} dépensés pour la mission dans le budget de l’État {execution.annee} : les deux méthodes de compte donnent des montants proches, mais pas identiques.</p>
             <figure className="ui-interets__budget">
               <figcaption className="ui-chart__legend">Budget de l’État : charge de la dette, en milliards d’euros (crédits de paiement)</figcaption>
               <ul className="ui-interets__annees">
