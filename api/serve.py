@@ -21,6 +21,7 @@ Endpoints (JSON ; ?format=csv pour du CSV ; ?limit=&offset= pour paginer) :
   /recap                          ticket de la France (recettes, dépenses, déficit, dette Eurostat, aide, marchés)
   /dette                          dette de Maastricht des administrations publiques (Eurostat, depuis recap.json)
   /dette/detenteurs               détenteurs de la dette négociable de l'État (Banque de France, Webstat DET2)
+  /dette/interets                 intérêts versés chaque année par toutes les administrations publiques (Eurostat D.41) + budget de l'État
   /niches?sort=-m2026&q=recherche  dépenses fiscales 2026 (Budget vert PLF 2026) : total et plus grosses niches
   /deputes?groupe=RN&q=martin&situation=incompatibilite
                                   députés en exercice. situation = incompatibilite | fonction | deport | mission | mandat
@@ -170,6 +171,11 @@ def route(path: str, q: dict):
         d = _load("dette.json")
         if not d:
             return 404, {"error": "dette.json introuvable"}, None, {}
+        return 200, d, None, {}
+    if path == "/dette/interets":
+        d = _load("dette-interets.json")
+        if not d:
+            return 404, {"error": "dette-interets.json introuvable"}, None, {}
         return 200, d, None, {}
     if path == "/dette":
         d = _load("recap.json") or {}
