@@ -23,7 +23,14 @@ Contrôles (le script s'arrête si l'un échoue) :
 - total = non-résidents + résidents (à 2 milliers d'euros près) ;
 - total = court terme + long terme du monde (W0) ;
 - somme des groupes exclusifs de résidents = total résidents ;
-- les pourcentages officiels (UNIT=PC) collent au rapport des encours.
+- les pourcentages officiels (UNIT=PC) collent au rapport des encours ;
+- historique : à chaque trimestre, part officielle ≈ encours non-résidents / encours total
+  (tolérance 0,1 point).
+
+Historique, encours total : somme des non-résidents (W1, maturité T) et des résidents
+(W2, maturité T). Avant 2017-T3, le total W0 (L + S) ne vaut pas W1 + W2
+(2008-T1 : 802,7 contre 997,7 Md€) alors que la part officielle correspond à W1 + W2.
+Si W1 ou W2 manque pour un trimestre, le total de ce trimestre est masqué (null).
 
 Lancer : python3 data/dette/build_dette.py
 
@@ -164,6 +171,57 @@ def dernier_trimestre(idx) -> str:
     return max(periodes)
 
 
+TOLERANCE_PART_POINTS = 0.1
+
+
+def encours_md_si_present(idx, area, periode, maturites: tuple[str, ...]) -> float | None:
+    """Encours (Md€) du monde `area`, ou None si aucune série n'existe pour ce trimestre."""
+    try:
+        md, _ = encours_md(idx, area, "S1", periode, maturites)
+    except SystemExit:
+        return None
+    return md
+
+
+def total_non_residents_plus_residents(idx, periode) -> float | None:
+    """Encours total = non-résidents (W1, T) + résidents (W2, T) ; None si l'un des deux manque."""
+    non_residents = encours_md_si_present(idx, "W1", periode, ("T",))
+    residents = encours_md_si_present(idx, "W2", periode, ("T",))
+    if non_residents is None or residents is None:
+        return None
+    return non_residents + residents
+
+
+def verifier_part(periode: str, pct: float | None, non_residents_md: float, total_md: float | None) -> None:
+    """Arrête le script si la part affichée ne correspond pas à encours non-résidents / total."""
+    if pct is None or total_md is None:
+        return
+    calculee = 100.0 * non_residents_md / total_md
+    if abs(pct - calculee) > TOLERANCE_PART_POINTS:
+        raise SystemExit(f"Historique {periode} : part {pct} % ≠ non-résidents / total = {calculee:.2f} %")
+
+
+def historique_non_residents(idx) -> list[dict]:
+    """Part et encours des non-résidents, tous les trimestres où l'encours non-résident existe."""
+    historique = []
+    for p in sorted(idx.get(("W1", "S1", "T", "PC", "_T"), {})):
+        non_residents = encours_md_si_present(idx, "W1", p, ("T",))
+        if non_residents is None:
+            continue
+        total = total_non_residents_plus_residents(idx, p)
+        pct = pct_officiel(idx, "W1", "S1", p)
+        if pct is None and total is not None:
+            pct = round(100.0 * non_residents / total, 2)
+        verifier_part(p, pct, non_residents, total)
+        historique.append({
+            "periode": p,
+            "pct": pct,
+            "md_non_residents": round(non_residents, 6),
+            "md_total": None if total is None else round(total, 6),
+        })
+    return historique
+
+
 def main() -> None:
     rows = charger(SRC)
     idx = index_series(rows)
@@ -228,22 +286,7 @@ def main() -> None:
             "series": pieces,
         })
 
-    # Historique : part et encours des non-résidents, tous les trimestres disponibles.
-    periodes = sorted(idx.get(("W1", "S1", "T", "PC", "_T"), {}))
-    historique = []
-    for p in periodes:
-        rec_pc = val(idx, "W1", "S1", "T", "PC", p)
-        try:
-            nr, _ = encours_md(idx, "W1", "S1", p, ("T",))
-            tot, _ = encours_md(idx, "W0", "S1", p, ("L", "S"))
-        except SystemExit:
-            continue
-        historique.append({
-            "periode": p,
-            "pct": rec_pc["obs"] if rec_pc and rec_pc["obs"] is not None else round(100.0 * nr / tot, 2),
-            "md_non_residents": round(nr, 6),
-            "md_total": round(tot, 6),
-        })
+    historique = historique_non_residents(idx)
 
     # Comparaison avec la dette de Maastricht (Eurostat), lue dans recap.json s'il est déjà produit.
     comparaison = None

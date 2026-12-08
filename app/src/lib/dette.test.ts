@@ -26,6 +26,21 @@ describe('dette.json (DET2)', () => {
     assert.equal(h.at(-1)?.periode, data.meta.periode);
   });
 
+  it('l’encours total de l’historique est cohérent avec la part à chaque trimestre', () => {
+    const tolerancePoints = 0.1;
+    for (const h of data.historique_non_residents) {
+      if (h.md_total == null || h.pct == null) continue;
+      const calculee = (100 * h.md_non_residents) / h.md_total;
+      assert.ok(Math.abs(h.pct - calculee) <= tolerancePoints, `${h.periode} : part ${h.pct} % ≠ ${calculee.toFixed(2)} %`);
+    }
+  });
+
+  it('l’encours total de 2008-T1 vaut non-résidents + résidents (997,7 Md€), pas W0', () => {
+    const premier = data.historique_non_residents[0];
+    assert.equal(premier.periode, '2008-Q1');
+    assert.equal(premier.md_total, 997.682);
+  });
+
   it('les libellés publics évitent le jargon « non-résidents »', () => {
     const ids = data.lignes.map((l) => l.id);
     assert.deepEqual(ids, ['non_residents', 'banque_de_france', 'banques', 'assurances', 'opc', 'menages', 'autres']);
