@@ -104,6 +104,15 @@
    "m2026": 2204.0
   },
   {
+   "code": "130201",
+   "libelle": "Déduction des dépenses de réparations et d'amélioration",
+   "impot": "Impôt sur le revenu",
+   "mission": "Cohésion des territoires",
+   "m2024": 1990.0,
+   "m2025": 1990.0,
+   "m2026": 1990.0
+  },
+  {
    "code": "110203",
    "libelle": "Crédit d'impôt pour frais de garde des enfants âgés de moins de 6 ans",
    "impot": "Impôt sur le revenu",
@@ -120,16 +129,7 @@
    "m2024": 1635.0,
    "m2025": 1730.0,
    "m2026": 1730.0
-  },
-  {
-   "code": "800229",
-   "libelle": "Tarif réduit (remboursement) pour les gazoles, les fiouls lourds et les gaz de pétrole liquéfiés utilisés pour les travaux agricoles et forestiers",
-   "impot": "Accise sur les énergies",
-   "mission": "Agriculture, alimentation, forêt et affaires rurales",
-   "m2024": 1754.0,
-   "m2025": 2147.0,
-   "m2026": 1693.0
   }
  ],
- "part_des_12_premieres_pct": 46.7
+ "part_des_12_premieres_pct": 47.0
 }

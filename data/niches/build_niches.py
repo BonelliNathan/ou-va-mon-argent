@@ -24,6 +24,34 @@ def val(s):
     except ValueError:
         return None
 
+
+def somme_si_chiffree(valeurs):
+    """Somme des montants chiffrés ; None si aucun n'est chiffré (« ε », « nc »)."""
+    chiffres = [v for v in valeurs if v is not None]
+    return sum(chiffres) if chiffres else None
+
+
+def libelle_dispositif(libelles):
+    """Libellé sans le suffixe de cotation verte (« - part rénovation énergétique 23% »)."""
+    bases = {l.split(' - part')[0].strip() for l in libelles}
+    return min(bases, key=len)
+
+
+def agreger_par_code(lignes):
+    """Un dispositif = un « Code dépense » : le Budget vert l'éclate parfois en plusieurs lignes selon la cotation."""
+    par_code = {}
+    for l in lignes:
+        par_code.setdefault(l['code'], []).append(l)
+    return [{
+        'code': code,
+        'libelle': libelle_dispositif([l['libelle'] for l in groupe]),
+        'impot': groupe[0]['impot'],
+        'mission': groupe[0]['mission'],
+        'm2024': somme_si_chiffree([l['m2024'] for l in groupe]),
+        'm2025': somme_si_chiffree([l['m2025'] for l in groupe]),
+        'm2026': somme_si_chiffree([l['m2026'] for l in groupe]),
+    } for code, groupe in par_code.items()]
+
 niches = []
 for r in rows[1:]:
     if len(r) <= i26 or r[iT].strip() != 'Dépenses fiscales':
@@ -36,7 +64,9 @@ total = sum(n['m2026'] for n in chiffrees)
 par_impot = {}
 for n in chiffrees:
     par_impot[n['impot']] = par_impot.get(n['impot'], 0) + n['m2026']
-top = sorted(chiffrees, key=lambda n: -n['m2026'])[:12]
+dispositifs = agreger_par_code(niches)
+dispositifs_chiffres = [d for d in dispositifs if d['m2026'] is not None]
+top = sorted(dispositifs_chiffres, key=lambda n: -n['m2026'])[:12]
 out = {
     'meta': {'note': 'Généré par data/niches/build_niches.py. Aucun chiffre saisi à la main.',
              'source': 'Budget vert du projet de loi de finances pour 2026 (ministère de l’Économie et des Finances), lignes « Dépenses fiscales »',
