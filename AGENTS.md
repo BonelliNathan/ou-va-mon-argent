@@ -19,6 +19,16 @@ Site en ligne : https://bonellinathan.github.io/ou-va-mon-argent/ (chaque push s
 - Git : travailler sur une branche, jamais de force push ni de réécriture d'historique. Fusion sur `main` = publication publique : seulement avec l'accord de Nathan.
 - Rien de payant (aucune API ou service facturable) sans accord explicite.
 
+## Règle données : invariants obligatoires
+Origine : audit du 8 décembre 2026 (total DET2 faux sur 38 trimestres, top 12 des niches trié par ligne, « dispositifs » comptés en lignes). Aucun de ces défauts n'était testé.
+- Chaque `build_*.py` appelle `data/lib/invariants.py` avant d'écrire son JSON ; une violation arrête le build.
+- `part_egale_partie_sur_total` sur **chaque** ligne, jamais seulement la dernière.
+- `cles_uniques` sur toute entité affichée ou classée : agréger par identifiant (code, id) **avant** de trier ou de compter.
+- `unite_de_comptage` : tout décompte affiché déclare « lignes » ou « entites », et le libellé dit la même chose.
+- `somme_egale_total` quand des parts sont censées faire un total.
+- Aucun nombre ni année en dur dans les `.tsx` et `routes.ts` : le test de `npm test` l'interdit ; une exception se justifie dans sa liste.
+- Un défaut déjà en ligne se corrige directement sur `main` (accord de Nathan du 8 décembre 2026).
+
 ## Avant chaque livraison (depuis `app/`)
 ```bash
 npm test
