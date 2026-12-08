@@ -17,7 +17,7 @@ const DEPUTES = data.deputes as unknown as Depute[];
 const GROUPES = data.groupes as Groupe[];
 const SIEGES = siegesHemicycle();
 const VACANTS = (data as { vacants?: SiegeVacant[] }).vacants ?? [];
-const PASTILLE_R = 2.5;
+const PASTILLE_R = 4;
 /** Centre sur le bord haut-droit du point. Même place sur chaque siège. */
 function pastille(s: { x: number; y: number; r: number }) {
   const ang = -58 * Math.PI / 180;

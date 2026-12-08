@@ -170,7 +170,7 @@ Limites retenues sur la page : pas de taux de présence officiel en séance ; un
 - **Sièges vacants** : `vacants` est lu dans AMO30 (mandats de la XVIIe législature) : circonscriptions sans mandat en cours au jour de génération, avec le dernier titulaire, la date et la cause de fin de mandat. Au 6 décembre 2026 : 3 sièges (Aube 2e, Gironde 11e, Charente-Maritime 5e), fin le 30 septembre 2026, « Élection au Sénat ».
 - **Mise à jour partielle** : `python3 data/deputes/maj_declarations_vacants.py` ne recalcule que `ht` et `vacants`, à partir de `data/raw/deputes/declarations.xml` (HATVP) et `data/raw/deputes/amo30.zip`. Utile quand le cache complet manque (questions, répertoire des élus).
 - **API locale** : `/deputes` et `/deputes/<id>` recollent les lignes HATVP (`ht`) et exposent `vacants`.
-- **Hémicycle** : l'incompatibilité est signalée par une pastille neutre à l'encre du design system sur le siège.
+- **Hémicycle** : l'incompatibilité est signalée par une pastille de notification rouge « ! » sur le siège, agrandie pour rester visible à 360 px.
 
 ## Prochaines étapes
 

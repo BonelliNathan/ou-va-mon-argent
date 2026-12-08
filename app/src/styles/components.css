@@ -815,8 +815,8 @@ main { padding-bottom: var(--sp-16); }
 .dp-siege:focus-visible circle { stroke: var(--c-brand); stroke-opacity: 1; stroke-width: 3; }
 .dp-alerte { cursor: pointer; }
 .dp-alerte[data-dim] { opacity: 0.16; }
-.dp-alerte circle { fill: var(--c-solid); stroke: var(--c-surface); stroke-width: 0.55; }
-.dp-alerte text { fill: var(--c-on-solid); font-family: var(--font-mono); font-size: 3.4px; font-weight: 700; pointer-events: none; }
+.dp-alerte circle { fill: var(--c-danger); stroke: var(--c-surface); stroke-width: 0.55; }
+.dp-alerte text { fill: var(--c-surface); font-family: var(--font-mono); font-size: 5.6px; font-weight: 700; pointer-events: none; }
 .dp-sit { min-height: 36px; padding: 0 var(--sp-3); border: 1.5px solid var(--c-line-strong); background: var(--c-surface); color: var(--c-ink); font: inherit; font-size: var(--fs-sm); cursor: pointer; }
 .dp-sit[aria-pressed='true'] { border-color: var(--c-ink); background: var(--c-tab-active); color: var(--c-on-tab-active); }
 .dp-liste-faits { margin: 0; padding-left: var(--sp-5); display: grid; gap: var(--sp-2); }
