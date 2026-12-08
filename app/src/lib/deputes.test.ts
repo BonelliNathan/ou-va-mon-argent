@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { agreger, dateFr, libCirco, pct, placer, siegesHemicycle, type Depute, type Groupe } from './deputes.ts';
+import { agreger, dateFr, libCirco, libLieuCirco, pct, placer, siegesHemicycle, type Depute, type Groupe } from './deputes.ts';
 import data from '../data/deputes.json' with { type: 'json' };
 
 const D = data.deputes as unknown as Depute[];
@@ -60,6 +60,17 @@ test('faits : incompatibilité sourcée, coût nul sans vote, pas de patrimoine'
   assert.equal(brut.includes('immeubleDto'), false);
   assert.equal(brut.includes('Données non publiées'), false);
   assert.equal(data.remuneration.plafond_cumul_net_2025, 8897.93);
+});
+
+test('sièges vacants : 577 sièges = titulaires + vacants, chaque vacant avec une date de fin et une cause sourcées', () => {
+  const vacants = (data as { vacants?: { fin: string; cause: string | null }[] }).vacants ?? [];
+  assert.equal(data.meta.nb_deputes + vacants.length, data.meta.sieges);
+  for (const v of vacants) assert.match(v.fin, /^\d{4}-\d{2}-\d{2}$/);
+});
+
+test('libLieuCirco : département, hors de France, rang', () => {
+  assert.equal(libLieuCirco('Aube', '10', 2), 'Aube (10), 2e circonscription');
+  assert.equal(libLieuCirco('Français établis hors de France', null, 1), 'Français établis hors de France, 1re circonscription');
 });
 
 test('pct, agreger, dateFr, libCirco', () => {

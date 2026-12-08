@@ -6,7 +6,7 @@ import { href } from '../App';
 import { frNum } from '../lib/format';
 import { Callout, Metrics, TableWrap, Terme } from '../ui';
 import { Ligne } from './Recap';
-import { agreger, dateFr, libCirco, nomComplet, pct, placer, siegesHemicycle, type Declarations, type Depute, type Groupe, type LigneHatvp, type MontantAnnuel } from '../lib/deputes';
+import { agreger, dateFr, libCirco, libLieuCirco, nomComplet, pct, placer, siegesHemicycle, type Declarations, type Depute, type Groupe, type LigneHatvp, type MontantAnnuel, type SiegeVacant } from '../lib/deputes';
 import { useJson } from '../lib/data';
 import data from '../data/deputes.json';
 
@@ -16,6 +16,7 @@ const B = R.budget_2026_meur;
 const DEPUTES = data.deputes as unknown as Depute[];
 const GROUPES = data.groupes as Groupe[];
 const SIEGES = siegesHemicycle();
+const VACANTS = (data as { vacants?: SiegeVacant[] }).vacants ?? [];
 const PASTILLE_R = 2.5;
 /** Centre sur le bord haut-droit du point. Même place sur chaque siège. */
 function pastille(s: { x: number; y: number; r: number }) {
@@ -155,6 +156,23 @@ function Fiche({ d, declarations }: { d: Depute | null; declarations: EtatDeclar
           {d.hatvp && <p className="dp-fiche__petit"><a href={d.hatvp}>Page HATVP →</a></p>}
         </div>
       )}
+    </div>
+  );
+}
+
+function SiegesVacants() {
+  if (VACANTS.length === 0) return <p className="dp-petit">Aucun siège vacant dans les fichiers de l’Assemblée au {dateFr(data.meta.genere)}.</p>;
+  return (
+    <div>
+      <h3 id="dp-vacants-titre">Sièges sans titulaire au {dateFr(data.meta.genere)} ({VACANTS.length})</h3>
+      <ul className="dp-liste-faits" aria-labelledby="dp-vacants-titre">
+        {VACANTS.map((v) => (
+          <li key={`${v.d}-${v.c}`}>
+            {libLieuCirco(v.d, v.dn, v.c)} : {v.civ} {v.prenom} {v.nom}, dont le mandat a pris fin le {dateFr(v.fin)}{v.cause ? <> (« {v.cause} »)</> : null}. Le fichier de l’Assemblée n’indique pas de successeur à cette date.
+          </li>
+        ))}
+      </ul>
+      <p className="dp-petit">Source : Assemblée nationale, open data AMO30 (mandats de la XVIIe législature), cause de fin de mandat telle qu’elle y figure.</p>
     </div>
   );
 }
@@ -324,7 +342,7 @@ export function Deputes() {
         <section className="dp-section" aria-labelledby="dp-hemi-titre">
           <h2 id="dp-hemi-titre">Qui siège dans l’hémicycle ?</h2>
           <p className="dp-intro">
-            Chaque point est un des 577 sièges, coloré selon le <Terme t="groupe politique">groupe</Terme> du député. Une pastille sur le coin du point signale une incompatibilité de mandat : le répertoire des élus du {dateFr(data.meta.rne)} attribue encore une fonction que l’article LO141-1 du code électoral déclare incompatible. Les groupes sont rangés de la gauche à la droite dans l’ordre usuel : c’est une lecture simplifiée, pas le plan officiel des places. {data.meta.nb_deputes} sièges ont un titulaire dans le fichier officiel du {dateFr(data.meta.genere)} ; les {data.meta.sieges - data.meta.nb_deputes} autres apparaissent en creux.
+            Chaque point est un des 577 sièges, coloré selon le <Terme t="groupe politique">groupe</Terme> du député. Une pastille sur le coin du point signale une incompatibilité de mandat : le répertoire des élus du {dateFr(data.meta.rne)} attribue encore une fonction que l’article LO141-1 du code électoral déclare incompatible. Les groupes sont rangés de la gauche à la droite dans l’ordre usuel : c’est une lecture simplifiée, pas le plan officiel des places. {data.meta.nb_deputes} sièges ont un titulaire dans le fichier officiel du {dateFr(data.meta.genere)} ; {data.meta.sieges - data.meta.nb_deputes === 1 ? 'le siège restant apparaît' : `les ${data.meta.sieges - data.meta.nb_deputes} autres apparaissent`} en creux.
           </p>
           <div className="dp-legende" role="group" aria-label="Filtrer par groupe politique">
             {GROUPES.map((g) => (
@@ -355,6 +373,7 @@ export function Deputes() {
             </label>
           </div>
           <Fiche key={choisi?.id ?? 'vide'} d={choisi} declarations={declarations} />
+          <SiegesVacants />
           <div>
             <h2 id="dp-sit-titre">Situations particulières</h2>
             <p className="dp-intro">Les personnes ci-dessous ont encore, dans le répertoire national des élus du {dateFr(data.meta.rne)}, une fonction que l’article LO141-1 déclare incompatible avec le mandat de député. La pastille sur l’hémicycle désigne le même fait.</p>

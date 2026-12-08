@@ -6,6 +6,7 @@ export type MontantAnnuel = [annee: number, montant: number, partielle: 0 | 1];
 export type LigneHatvp = { k: string; t: string; ys?: MontantAnnuel[]; bn?: string };
 /** Lignes HATVP par identifiant de député (public/deputes-declarations.json). */
 export type Declarations = Record<string, LigneHatvp[]>;
+export type SiegeVacant = { civ: string; prenom: string; nom: string; d: string; dn: string | null; c: number; fin: string; cause: string | null };
 export type Deport = { d: string; c: string; t: string };
 export type Mission = { o: string; q: string; d: string; k: string };
 export type Depute = {
@@ -76,10 +77,14 @@ export function agreger(ds: Depute[]): Agregat {
 }
 
 export const nomComplet = (d: Depute) => `${d.prenom} ${d.nom}`;
-export function libCirco(d: Depute): string {
-  if (d.z === 'hfe_europe' || d.z === 'hfe_hors_europe') return `Français établis hors de France, ${d.c}${d.c === 1 ? 're' : 'e'} circonscription`;
-  return `${d.d}${d.dn ? ` (${d.dn})` : ''}, ${d.c}${d.c === 1 ? 're' : 'e'} circonscription`;
+const HORS_DE_FRANCE = 'Français établis hors de France';
+const rangCirco = (c: number) => `${c}${c === 1 ? 're' : 'e'} circonscription`;
+/** « Ariège (09), 2e circonscription » ; « Français établis hors de France, 3e circonscription ». */
+export function libLieuCirco(departement: string, numero: string | null, c: number): string {
+  if (departement === HORS_DE_FRANCE) return `${HORS_DE_FRANCE}, ${rangCirco(c)}`;
+  return `${departement}${numero ? ` (${numero})` : ''}, ${rangCirco(c)}`;
 }
+export const libCirco = (d: Depute) => (d.z === 'hfe_europe' || d.z === 'hfe_hors_europe' ? libLieuCirco(HORS_DE_FRANCE, null, d.c) : libLieuCirco(d.d, d.dn, d.c));
 /** Date « 2026-08-05 » → « 5 août 2026 ». */
 export function dateFr(iso: string): string {
   const m = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
