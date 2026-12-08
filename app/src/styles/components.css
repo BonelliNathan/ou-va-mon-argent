@@ -874,6 +874,7 @@ main { padding-bottom: var(--sp-16); }
 .ui-colonnes__annee { position: absolute; top: 100%; left: 50%; transform: translateX(-50%); padding-top: var(--sp-1); font-size: var(--fs-xs); color: var(--c-muted); white-space: nowrap; }
 .ui-colonnes__col:last-child .ui-colonnes__annee { left: auto; right: 0; transform: none; }
 .ui-colonnes__col:first-of-type .ui-colonnes__annee { left: 0; transform: none; }
+.ui-colonnes__col:last-child .ui-colonnes__valeur { left: auto; right: 0; transform: none; }
 .ui-interets .ui-table[data-cols='3'] th, .ui-interets .ui-table[data-cols='3'] td { white-space: normal; }
 .ui-interets .ui-table[data-cols='3'] td.num { white-space: nowrap; }
 .ui-interets__budget { margin: 0; }
