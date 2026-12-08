@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { frNum, frParts } from './format.ts';
+import { casseLisible, frNum, frParts } from './format.ts';
 
 test('parts entières sans décimale, demi-parts avec', () => {
   assert.equal(frParts(3), '3');
@@ -24,4 +24,15 @@ test('frNum : décimales, arrondi, négatifs, valeurs absentes', () => {
   assert.equal(frNum(1000, 2), `1${F}000,00`);
   assert.equal(frNum(null), '—');
   assert.equal(frNum(Number.NaN), '—');
+});
+
+test('casseLisible : un texte tout en majuscules passe en casse de titre, mots-outils en minuscules', () => {
+  assert.equal(casseLisible('CHARGE DE MISSION, MAIRIE DE PARIS'), 'Charge de Mission, Mairie de Paris');
+  assert.equal(casseLisible('COLLABORATEUR, BASTIEN LACHAUD'), 'Collaborateur, Bastien Lachaud');
+  assert.equal(casseLisible('MAIRE D\'ISSY-LES-MOULINEAUX'), 'Maire d\'Issy-les-Moulineaux');
+});
+
+test('casseLisible : un texte déjà en casse mixte reste tel quel', () => {
+  assert.equal(casseLisible('professeur des écoles, Education nationale'), 'professeur des écoles, Education nationale');
+  assert.equal(casseLisible('2020'), '2020');
 });

@@ -3,7 +3,7 @@
 // Aucune note, aucun classement : ordre alphabétique, formulations factuelles (« a pris part à X scrutins sur Y »).
 import { useMemo, useRef, useState, type KeyboardEvent } from 'react';
 import { href } from '../App';
-import { frNum } from '../lib/format';
+import { casseLisible, frNum } from '../lib/format';
 import { Callout, Metrics, TableWrap, Terme } from '../ui';
 import { Ligne } from './Recap';
 import { agreger, dateFr, libCirco, libLieuCirco, nomComplet, pct, placer, siegesHemicycle, type Declarations, type Depute, type Groupe, type LigneHatvp, type MontantAnnuel, type SiegeVacant } from '../lib/deputes';
@@ -67,7 +67,7 @@ function LigneDeclaration({ h }: { h: LigneHatvp }) {
   const nonRevenu = h.k === 'part' && h.t.includes('évaluation déclarée') ? '. Ce n’est pas un revenu' : '';
   return (
     <div className="dp-decl">
-      <p className="dp-fiche__fait">{typ} : {h.t}{nonRevenu}.</p>
+      <p className="dp-fiche__fait">{typ} : {casseLisible(h.t)}{nonRevenu}.</p>
       {h.ys && <MontantsParAnnee ys={h.ys} brutNet={h.bn} />}
     </div>
   );

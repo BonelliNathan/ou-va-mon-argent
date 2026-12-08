@@ -30,3 +30,18 @@ export function casseTitre(s: string): string {
     .join('')
     .replace(/\b(Chu|Chr|Cnrs|Ugap|Sncf|Ratp|Ccas|Sdis|Sivom|Sivu|Opac|Oph|Sem|Spl|Ehpad|Gip|Resah|Uniha|Ile)\b/g, (m) => (m === 'Ile' ? 'Île' : m.toUpperCase()));
 }
+
+const MOTS_OUTILS = new Set(['de', 'du', 'des', 'la', 'le', 'les', 'et', 'à', 'au', 'aux', 'en', 'sur', 'pour', 'par', 'd', 'l']);
+
+const majuscule = (mot: string) => mot.charAt(0).toUpperCase() + mot.slice(1);
+
+/** Un texte saisi tout en majuscules (« CHARGE DE MISSION, MAIRIE DE PARIS ») passe en casse de titre ; sinon il reste tel quel. */
+export function casseLisible(texte: string): string {
+  if (!/\p{Lu}/u.test(texte) || texte !== texte.toUpperCase()) return texte;
+  let premier = true;
+  return texte.toLowerCase().replace(/\p{L}+/gu, (mot) => {
+    const garder = !premier && MOTS_OUTILS.has(mot);
+    premier = false;
+    return garder ? mot : majuscule(mot);
+  });
+}
