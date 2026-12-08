@@ -11,7 +11,6 @@ const md = (v: number, d = 1) => `${frNum(v, d)}${NB}Md€`;
 const pct = (v: number, d = 1) => `${frNum(v, d)}${NB}%`;
 
 type Point = (typeof data.serie)[number];
-type Budget = (typeof data.budget_etat)[number];
 
 function dateFr(iso: string): string {
   const [an, mo, j] = iso.split('-');
@@ -25,7 +24,7 @@ function plafond(serie: Point[]): number {
   return Math.ceil(Math.max(...serie.map((p) => p.md)) / 10) * 10;
 }
 
-function Colonnes({ serie, creux, derniere }: { serie: Point[]; creux: number; derniere: number }) {
+function Colonnes({ serie, derniere }: { serie: Point[]; derniere: number }) {
   const haut = plafond(serie);
   return (
     <div className="ui-colonnes" style={{ '--colonnes-haut': '11rem' } as CSSProperties}>
@@ -33,9 +32,9 @@ function Colonnes({ serie, creux, derniere }: { serie: Point[]; creux: number; d
         {[haut, haut / 2].map((g) => <span key={g} style={{ bottom: `${(g / haut) * 100}%` }}>{frNum(g, 0)}</span>)}
       </div>
       <ol className="ui-colonnes__liste" aria-label="Intérêts par année ; le détail chiffré est dans le tableau ci-dessous">
-        {[haut, haut / 2].map((g) => <li key={`g${g}`} className="ui-colonnes__grille" aria-hidden="true" style={{ bottom: `${(g / haut) * 100}%` }} />)}
+        {[haut / 2].map((g) => <li key={`g${g}`} className="ui-colonnes__grille" aria-hidden="true" style={{ bottom: `${(g / haut) * 100}%` }} />)}
         {serie.map((p) => {
-          const repere = p.annee === creux ? 'creux' : p.annee === derniere ? 'derniere' : undefined;
+          const repere = p.annee === derniere ? 'derniere' : undefined;
           return (
             <li key={p.annee} className="ui-colonnes__col" data-repere={repere} style={{ '--h': `${(p.md / haut) * 100}%` } as CSSProperties}>
               <span className="sr-only">{p.annee}{NB}: {md(p.md)}</span>
@@ -47,16 +46,6 @@ function Colonnes({ serie, creux, derniere }: { serie: Point[]; creux: number; d
         })}
       </ol>
     </div>
-  );
-}
-
-function LigneBudget({ b }: { b: Budget }) {
-  return (
-    <tr>
-      <th scope="row">{b.annee} <span className="ui-interets__statut">({b.statut === 'proposé' ? 'montant proposé' : b.statut})</span></th>
-      <td className="num">{frNum(b.programme_117_md, 1)}</td>
-      <td className="num">{frNum(b.mission_md, 1)}</td>
-    </tr>
   );
 }
 
@@ -86,7 +75,7 @@ export function DetteInterets() {
           rows: data.serie.map((p) => [String(p.annee), frNum(p.md, 1), p.pct_pib != null ? `${frNum(p.pct_pib, 1)} %` : '—']),
         }}
       >
-        <Colonnes serie={data.serie} creux={creux.annee} derniere={d.annee} />
+        <Colonnes serie={data.serie} derniere={d.annee} />
       </ChartFrame>
       <p className="ui-dette__hist">De {debut.annee} à {creux.annee}, la charge d’intérêts est passée de {md(debut.md)} à {md(creux.md)}. Depuis, elle est remontée à {md(d.md)} en {d.annee}.</p>
       {vote2026 && exec2025 && (
@@ -95,13 +84,18 @@ export function DetteInterets() {
           <div className="ui-dette__detail">
             <p>Le ticket range dans ses cinq plus grosses dépenses la mission « Engagements financiers de l’État », affichée « Charge de la dette (engagements financiers) ». C’est un chiffre du <strong>budget de l’État</strong> : il ne compte ni les collectivités locales ni la Sécurité sociale, et la mission contient aussi autre chose que des intérêts (garanties de l’État, épargne…). Le programme qui porte vraiment les intérêts de l’État est le programme 117, « Charge de la dette et trésorerie de l’État ».</p>
             <p>Ici, les {md(d.md)} de {d.annee} viennent de la <Terme t="comptabilité nationale">comptabilité nationale</Terme> (Eurostat) et couvrent <strong>toutes les administrations publiques</strong>. En {d.annee}, l’administration centrale seule (surtout l’État) en versait {md(d.administration_centrale_md)}, contre {md(exec2025.mission_md)} dépensés pour la mission dans le budget de l’État {d.annee} : les deux méthodes de compte donnent des montants proches, mais pas identiques.</p>
-            <div className="ui-table-wrap" tabIndex={0} role="region" aria-label="Charge de la dette dans le budget de l’État">
-              <table className="ui-table">
-                <caption>Charge de la dette dans le budget de l’État, crédits de paiement (Md€)</caption>
-                <thead><tr><th scope="col" className="wide">Année</th><th scope="col" className="num">Programme 117 (intérêts de l’État)</th><th scope="col" className="num">Mission « Engagements financiers »</th></tr></thead>
-                <tbody>{budget.map((b) => <LigneBudget key={b.annee} b={b} />)}</tbody>
-              </table>
-            </div>
+            <figure className="ui-interets__budget">
+              <figcaption className="ui-chart__legend">Budget de l’État : charge de la dette, en milliards d’euros (crédits de paiement)</figcaption>
+              <ul className="ui-interets__annees">
+                {budget.map((x) => (
+                  <li key={x.annee}>
+                    <span className="ui-interets__an">{x.annee} <span className="ui-interets__statut">({x.statut === 'proposé' ? 'montant proposé' : x.statut})</span></span>
+                    <span className="ui-interets__ligne"><span>Programme 117 (intérêts de l’État)</span><span className="tnum">{md(x.programme_117_md)}</span></span>
+                    <span className="ui-interets__ligne"><span>Mission « Engagements financiers »</span><span className="tnum">{md(x.mission_md)}</span></span>
+                  </li>
+                ))}
+              </ul>
+            </figure>
             <p className="ui-hero__src">Sources : {budget.map((b, i) => <span key={b.annee}>{i > 0 && ' ; '}<a href={b.source_url}>{b.source}</a></span>)}.</p>
           </div>
         </details>
