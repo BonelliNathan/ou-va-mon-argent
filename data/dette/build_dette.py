@@ -47,6 +47,9 @@ import json
 import pathlib
 import sys
 
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
+from lib import invariants  # noqa: E402
+
 R = pathlib.Path(__file__).resolve().parents[2]
 SRC = R / "data/dette/raw/Webstat_Export_fr_DET2.csv"
 
@@ -192,15 +195,6 @@ def total_non_residents_plus_residents(idx, periode) -> float | None:
     return non_residents + residents
 
 
-def verifier_part(periode: str, pct: float | None, non_residents_md: float, total_md: float | None) -> None:
-    """Arrête le script si la part affichée ne correspond pas à encours non-résidents / total."""
-    if pct is None or total_md is None:
-        return
-    calculee = 100.0 * non_residents_md / total_md
-    if abs(pct - calculee) > TOLERANCE_PART_POINTS:
-        raise SystemExit(f"Historique {periode} : part {pct} % ≠ non-résidents / total = {calculee:.2f} %")
-
-
 def historique_non_residents(idx) -> list[dict]:
     """Part et encours des non-résidents, tous les trimestres où l'encours non-résident existe."""
     historique = []
@@ -212,13 +206,17 @@ def historique_non_residents(idx) -> list[dict]:
         pct = pct_officiel(idx, "W1", "S1", p)
         if pct is None and total is not None:
             pct = round(100.0 * non_residents / total, 2)
-        verifier_part(p, pct, non_residents, total)
         historique.append({
             "periode": p,
             "pct": pct,
             "md_non_residents": round(non_residents, 6),
             "md_total": None if total is None else round(total, 6),
         })
+    invariants.cles_uniques(historique, "periode", "historique DET2 : un trimestre par ligne")
+    invariants.part_egale_partie_sur_total(
+        historique, part="pct", partie="md_non_residents", total="md_total",
+        tolerance=TOLERANCE_PART_POINTS, nom="historique DET2 : part = encours étrangers ÷ encours total", identifiant="periode",
+    )
     return historique
 
 
@@ -235,8 +233,7 @@ def main() -> None:
     nonres_md, series_nr = encours_md(idx, "W1", "S1", periode, ("T",))
     res_md, series_res = encours_md(idx, "W2", "S1", periode, ("T",))
 
-    if abs((nonres_md + res_md) - total_md) > 0.002:
-        raise SystemExit(f"Écart total : non-résidents ({nonres_md}) + résidents ({res_md}) ≠ {total_md}")
+    invariants.somme_egale_total([nonres_md, res_md], total_md, 0.002, f"dernier trimestre {periode} : non-résidents + résidents = total W0")
 
     lignes = []
     series_doc = list(series_total)
@@ -263,8 +260,13 @@ def main() -> None:
         series_doc.extend(pieces)
         somme_groupes += md
 
-    if abs(somme_groupes - total_md) > 0.002:
-        raise SystemExit(f"Les groupes exclusifs somment à {somme_groupes} Md€, pas au total {total_md}")
+    invariants.somme_egale_total([l["md"] for l in lignes], total_md, 0.002, "groupes exclusifs : somme des encours = total")
+    invariants.somme_egale_total([l["pct"] for l in lignes], 100.0, 0.05, "groupes exclusifs : somme des parts = 100 %")
+    invariants.cles_uniques(lignes, "id", "groupes exclusifs : un groupe par ligne")
+    invariants.part_egale_partie_sur_total(
+        [dict(l, total_md=total_md) for l in lignes], part="pct", partie="md", total="total_md",
+        tolerance=0.01, nom="groupes exclusifs : part = encours ÷ total", identifiant="id",
+    )
 
     # Contrôle des pourcentages officiels résidents / non-résidents.
     pc_nr, pc_res = pct_officiel(idx, "W1", "S1", periode), pct_officiel(idx, "W2", "S1", periode)

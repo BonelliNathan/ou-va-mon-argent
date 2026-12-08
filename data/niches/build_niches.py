@@ -10,6 +10,9 @@ Lancer : python3 data/niches/build_niches.py [--verifier]
 """
 import csv, io, json, hashlib, pathlib, sys, urllib.request
 
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
+from lib import invariants  # noqa: E402
+
 R = pathlib.Path(__file__).resolve().parents[2]
 SRC = R / 'data/fiscal/budget_vert_plf2026.csv'
 raw = SRC.read_text(encoding='utf-8-sig').lstrip('\ufeff')
@@ -69,10 +72,18 @@ for n in chiffrees:
 dispositifs = agreger_par_code(niches)
 dispositifs_chiffres = [d for d in dispositifs if d['m2026'] is not None]
 top = sorted(dispositifs_chiffres, key=lambda n: -n['m2026'])[:12]
+UNITE_COMPTAGE = 'entites'  # un dispositif = un « Code dépense » (le fichier peut l'éclater en plusieurs lignes)
+invariants.unite_de_comptage(UNITE_COMPTAGE, 'niches : décompte des dispositifs')
+invariants.cles_uniques(dispositifs, 'code', 'niches : un dispositif par « Code dépense »')
+invariants.cles_uniques(top, 'code', 'niches : top 12 sans dispositif en double')
+invariants.somme_egale_total([d['m2026'] for d in dispositifs_chiffres], total, 1e-6, 'niches : somme des dispositifs chiffrés = total')
+invariants.somme_egale_total(par_impot.values(), total, 1e-6, 'niches : somme par impôt = total')
+
 out = {
     'meta': {'note': 'Généré par data/niches/build_niches.py. Aucun chiffre saisi à la main.',
              'source': 'Budget vert du projet de loi de finances pour 2026 (ministère de l’Économie et des Finances), lignes « Dépenses fiscales »',
-             'source_url': 'https://www.data.gouv.fr/datasets/plf-2026-budget-vert', 'annee': 'PLF 2026 (prévision)', 'unite': 'millions d’euros'},
+             'source_url': 'https://www.data.gouv.fr/datasets/plf-2026-budget-vert', 'annee': 'PLF 2026 (prévision)', 'unite': 'millions d’euros',
+             'unite_comptage': UNITE_COMPTAGE},
     'total_meur': round(total, 1), 'total_2025_meur': round(sum(n['m2025'] or 0 for n in chiffrees), 1),
     # Décomptes par dispositif (« Code dépense »), pas par ligne du fichier.
     'n_lignes': len(dispositifs), 'n_chiffrees': len(dispositifs_chiffres),
