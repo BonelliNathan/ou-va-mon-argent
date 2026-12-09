@@ -28,7 +28,7 @@ Fiabilité des euros de ce tableau : partiel. Ils viennent de la consolidation, 
 
 | Piste | Pourquoi c'est écarté |
 |---|---|
-| Salaire européen comparé au salaire d'un député national | La page officielle des rémunérations répond 403. L'article 10 du Statut n'a pas été ouvert. Aucun brut, aucun net. La comparaison n'a pas de base. |
+| Salaire européen comparé au salaire d'un député national | Brut et net lus par le script sur la page officielle du Parlement (net 2025 : voir `remuneration.net_mensuel` dans `eurodeputes.json`). Les deux montants ne se comparent pas terme à terme : salaire européen contre indemnité nationale. |
 | Impôt français complémentaire | L'article 74 renvoie à l'article 12 du Statut et au règlement n° 260/68. Ni l'un ni l'autre n'a été ouvert. Pas de taux, pas de phrase sur la France. |
 | Coût du double siège Strasbourg–Bruxelles | Aucun rapport de la Cour des comptes européenne n'a été ouvert. Aucun euro. |
 | Rapports OLAF, Cour des comptes européenne, médiatrice européenne | Aucun rapport ouvert le 8 décembre 2026. |
