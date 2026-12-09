@@ -23,8 +23,9 @@ Dates de mandat relues sur les fiches, rôle `MEMBER_PARLIAMENT`, organe `org/ep
 
 - Sylvie Josserand et Gaëtan Dussausaye : fin le 26 septembre 2024.
 - Séverine Werbrouck et Christophe Bay : début le 27 septembre 2024, sans date de fin dans le flux entrant.
-- Laurent Castillo, identifiant `256921` : début le 16 juillet 2024, fin le 26 septembre 2026. Il n'est pas dans les 80 en fonction. Les 28 fiches du flux `show-incoming` ne contiennent aucun mandat français de la 10e législature qui commence après le 26 septembre 2026.
-- Brice Hortefeux apparaît dans le flux entrant pour une législature antérieure (`org/ep-8`). Ce n'est pas un élu français de la législature en cours.
+- Laurent Castillo, identifiant `256921` : début le 16 juillet 2024, fin le 26 septembre 2026.
+- Brice Hortefeux, identifiant `5565` : membre de la 10e législature depuis le 8 octobre 2026 (fiche `/api/v2/meps/5565`, mandat `MEMBER_PARLIAMENT` sur `org/ep-10`).
+- Le détail des sorties et entrées, appariées par ordre de dates, est dans le bloc « mouvements » généré par le script en fin de document.
 
 Pièges :
 
@@ -91,9 +92,23 @@ Piège : seuls les appels nominaux attribuent un vote à une personne. Un vote �
 
 Ne pas recalculer. Lien vers la page déjà en ligne : `/europe/`, données `app/src/data/europe.json`, Jaune budgétaire. Le bloc existe dans `Recap.tsx` et `Simulateur.tsx`.
 
-## 6. Ce qui bloque le script
+## 6. Points restant à documenter
 
-1. Salaire brut, net, et impôt français : page officielle en 403, Statut non ouvert.
-2. Montant de l'indemnité de fin de mandat et taux de la pension de vieillesse : articles 13 et 14 du Statut non ouverts.
-3. Votes et présence : le bon fichier XML n'a pas encore été obtenu depuis l'API. Aucun pourcentage tant que ce fichier n'est pas parsé.
-4. Le 81e siège : l'API ne donne pas de successeur à l'identifiant 256921 au 8 décembre 2026.
+1. Barème de salaire 2026 : pas encore publié au Journal officiel au 9 décembre 2026. Les mois depuis le 1er juillet 2026 sont comptés au barème de 2025 (C/2025/6564).
+2. Impôt de l'État d'élection : il peut s'ajouter au net européen ; il n'est pas chiffré.
+3. Le 81e siège n'est pas vacant : Christophe Grudler (identifiant 197557) est dans `show-current`, mais sa fiche ne porte sur `org/ep-10` que le rôle `MEMBER` (sans `represents`), pas `MEMBER_PARLIAMENT`. Le script accepte ce rôle pour les élus de `show-current`, et vérifie que la liste des élus en fonction du JSON est identique à celle de l'API.
+
+<!-- mouvements:debut (généré par data/eurodeputes/build_eurodeputes.py) -->
+Mouvements de sièges de la législature, générés le 2026-12-09 :
+
+| Sortie | Fin du mandat | Entrée | Début du mandat |
+|---|---|---|---|
+| Gaëtan Dussausaye | 2024-09-26 | Christophe Bay | 2024-09-27 |
+| Sylvie Josserand | 2024-09-26 | Séverine Werbrouck | 2024-09-27 |
+| Marie-Pierre Vedrenne | 2025-10-11 | Jérémy Decerle | 2025-10-12 |
+| Laurent Castillo | 2026-09-26 | Brice Hortefeux | 2026-10-08 |
+
+Sorties : 4. Entrées : 4. Élus en fonction : 81. Sièges de la décision 2023/2061 : 81. Sièges sans titulaire dans l’API : 0.
+
+Les lignes apparient sorties et entrées dans l’ordre des dates : c’est un ordre chronologique, pas une preuve que l’entrant a été élu pour remplacer nommément le sortant. Si le nombre de sièges sans titulaire est positif alors que chaque sortie a une entrée, l’écart ne vient pas d’un remplacement manquant : l’API ne donne pas de titulaire pour ce siège.
+<!-- mouvements:fin -->

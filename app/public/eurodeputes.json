@@ -1,12 +1,13 @@
 {
  "meta": {
-  "genere": "2026-12-08",
+  "genere": "2026-12-09",
   "sieges": 81,
-  "en_fonction": 80,
-  "sans_titulaire": 1,
+  "en_fonction": 81,
+  "sans_titulaire": 0,
   "unite": "entites",
   "mandat_depuis": "2024-07-16",
   "votes_jours": 119,
+  "votes_ordre_du_jour_exclus": 61,
   "votes_premier": "2024-07-17",
   "votes_dernier": "2026-11-26",
   "presence_jours": 130,
@@ -14,7 +15,6 @@
   "questions": "L'API des questions écrites ne filtre pas par député : le volume n'est pas calculé.",
   "rapports": "L'API ne donne pas, en une liste filtrée, les rapports dont la personne est rapporteure.",
   "amendements": "Les amendements ne sont pas agrégés par député dans l'open data lu.",
-  "impot_net": "Le net après impôt européen n'est pas recalculé : le barème du règlement 260/68 n'a pas été appliqué. La page du Parlement qui publie le net a répondu 403.",
   "impot_france": "L'article 12 du statut autorise l'État d'élection à appliquer son impôt national si la double imposition est évitée. Aucun montant français individuel n'est dans les textes lus.",
   "clos": [
    {
@@ -45,11 +45,25 @@
  },
  "remuneration": {
   "brut_mensuel": 11255.26,
+  "net_mensuel": 8772.7,
+  "net_annee": 2025,
+  "net_source": "https://www.europarl.europa.eu/meps/fr/about/meps",
   "taux_juge": 38.5,
   "ad16_echelon3": 25986.17,
   "coefficient_juge": 112.5,
   "frais_generaux_mensuel": 4950.0,
   "indemnite_journaliere": 359.0,
+  "indemnite_journaliere_depuis": "2026-02-01",
+  "baremes_salaire": [
+   {
+    "depuis": "2024-07-01",
+    "brut_mensuel": 10802.91
+   },
+   {
+    "depuis": "2025-07-01",
+    "brut_mensuel": 11255.26
+   }
+  ],
   "assistants_plafond_mensuel": 32072.0,
   "assistants_depuis": "2025-07-01",
   "voyages_allers_retours": 24,
@@ -68,7 +82,7 @@
    "nom": "Le groupe de la gauche au Parlement européen - GUE/NGL",
    "couleur": "#b91c1c",
    "n": 9,
-   "part": 11.25,
+   "part": 11.11,
    "ordre": 0
   },
   {
@@ -76,7 +90,7 @@
    "nom": "Groupe des Verts/Alliance libre européenne",
    "couleur": "#15803d",
    "n": 5,
-   "part": 6.25,
+   "part": 6.17,
    "ordre": 1
   },
   {
@@ -84,15 +98,15 @@
    "nom": "Groupe de l'Alliance Progressiste des Socialistes et Démocrates au Parlement européen",
    "couleur": "#e11d48",
    "n": 13,
-   "part": 16.25,
+   "part": 16.05,
    "ordre": 2
   },
   {
    "code": "Renew",
    "nom": "Groupe Renew Europe",
    "couleur": "#f59e0b",
-   "n": 12,
-   "part": 15.0,
+   "n": 13,
+   "part": 16.05,
    "ordre": 3
   },
   {
@@ -100,7 +114,7 @@
    "nom": "Groupe du Parti populaire européen (Démocrates-Chrétiens)",
    "couleur": "#1d4ed8",
    "n": 6,
-   "part": 7.5,
+   "part": 7.41,
    "ordre": 4
   },
   {
@@ -108,7 +122,7 @@
    "nom": "Groupe des Conservateurs et Réformistes européens",
    "couleur": "#0369a1",
    "n": 4,
-   "part": 5.0,
+   "part": 4.94,
    "ordre": 5
   },
   {
@@ -116,7 +130,7 @@
    "nom": "Groupe Patriotes pour l’Europe",
    "couleur": "#1e3a8a",
    "n": 29,
-   "part": 36.25,
+   "part": 35.8,
    "ordre": 6
   },
   {
@@ -124,7 +138,7 @@
    "nom": "Groupe «L'Europe des nations souveraines»",
    "couleur": "#57534e",
    "n": 1,
-   "part": 1.25,
+   "part": 1.23,
    "ordre": 7
   },
   {
@@ -132,10 +146,66 @@
    "nom": "Non-inscrits",
    "couleur": "#78716c",
    "n": 1,
-   "part": 1.25,
+   "part": 1.23,
    "ordre": 8
   }
  ],
+ "mouvements": {
+  "lignes": [
+   {
+    "sortie": {
+     "id": "256897",
+     "nom": "Gaëtan Dussausaye",
+     "fin": "2024-09-26"
+    },
+    "entree": {
+     "id": "261797",
+     "nom": "Christophe Bay",
+     "debut": "2024-09-27"
+    }
+   },
+   {
+    "sortie": {
+     "id": "256894",
+     "nom": "Sylvie Josserand",
+     "fin": "2024-09-26"
+    },
+    "entree": {
+     "id": "261796",
+     "nom": "Séverine Werbrouck",
+     "debut": "2024-09-27"
+    }
+   },
+   {
+    "sortie": {
+     "id": "197502",
+     "nom": "Marie-Pierre Vedrenne",
+     "fin": "2025-10-11"
+    },
+    "entree": {
+     "id": "197504",
+     "nom": "Jérémy Decerle",
+     "debut": "2025-10-12"
+    }
+   },
+   {
+    "sortie": {
+     "id": "256921",
+     "nom": "Laurent Castillo",
+     "fin": "2026-09-26"
+    },
+    "entree": {
+     "id": "5565",
+     "nom": "Brice Hortefeux",
+     "debut": "2026-10-08"
+    }
+   }
+  ],
+  "sorties": 4,
+  "entrees": 4,
+  "en_fonction": 81,
+  "sans_titulaire": 0
+ },
  "elus": [
   {
    "id": "256869",
@@ -148,7 +218,9 @@
    "debut": "2024-07-16",
    "fin": null,
    "actif": true,
-   "fonctions": [],
+   "fonctions": [
+    "co-président, Intergroupe «Résilience, gestion des catastrophes et protection civile»"
+   ],
    "commissions": [
     "membre, Commission de l'emploi et des affaires sociales",
     "membre, Commission de l’environnement, du climat et de la sécurité alimentaire"
@@ -160,18 +232,20 @@
     "suppléant, Délégation pour les relations avec les pays d'Amérique centrale, y compris la commission parlementaire d’association UE-Amérique centrale"
    ],
    "votes": {
-    "tenus": 6686,
-    "exprimes": 5662,
-    "pour": 2418,
-    "contre": 3196,
+    "tenus": 6625,
+    "exprimes": 5614,
+    "pour": 2401,
+    "contre": 3165,
     "abstention": 48,
-    "part": 84.68
+    "part": 84.74
    },
    "presence": {
     "jours": 130,
     "presents": 121,
     "excuses": 0,
-    "part": 93.08
+    "part": 93.08,
+    "jours_votes": 103,
+    "presents_registre": 121
    },
    "presence_commission": null,
    "discours": 31,
@@ -304,7 +378,8 @@
      "url": "/pages_nominatives/allione-gregory"
     }
    ],
-   "cout_par_vote": 57.65,
+   "cout_par_vote": 57.17,
+   "remuneration_cumulee": 320974.34,
    "mois_mandat": 29
   },
   {
@@ -327,18 +402,20 @@
     "suppléant, Délégation pour les relations avec les pays du Maghreb et l’Union du Maghreb arabe, y compris les commissions parlementaires mixtes UE-Maroc, UE-Tunisie et UE-Algérie"
    ],
    "votes": {
-    "tenus": 6686,
-    "exprimes": 6205,
-    "pour": 3311,
-    "contre": 2178,
-    "abstention": 716,
-    "part": 92.81
+    "tenus": 6625,
+    "exprimes": 6152,
+    "pour": 3279,
+    "contre": 2160,
+    "abstention": 713,
+    "part": 92.86
    },
    "presence": {
     "jours": 130,
     "presents": 125,
     "excuses": 0,
-    "part": 96.15
+    "part": 96.15,
+    "jours_votes": 113,
+    "presents_registre": 125
    },
    "presence_commission": null,
    "discours": 55,
@@ -481,7 +558,8 @@
      "url": "/pages_nominatives/androuet-mathilde-15997"
     }
    ],
-   "cout_par_vote": 52.6,
+   "cout_par_vote": 52.17,
+   "remuneration_cumulee": 320974.34,
    "mois_mandat": 29
   },
   {
@@ -507,18 +585,20 @@
     "suppléant, Délégation pour les relations avec le Mercosur"
    ],
    "votes": {
-    "tenus": 6686,
-    "exprimes": 6358,
-    "pour": 3289,
-    "contre": 2771,
-    "abstention": 298,
-    "part": 95.09
+    "tenus": 6625,
+    "exprimes": 6308,
+    "pour": 3260,
+    "contre": 2752,
+    "abstention": 296,
+    "part": 95.22
    },
    "presence": {
     "jours": 130,
-    "presents": 119,
+    "presents": 123,
     "excuses": 0,
-    "part": 91.54
+    "part": 94.62,
+    "jours_votes": 112,
+    "presents_registre": 119
    },
    "presence_commission": null,
    "discours": 93,
@@ -646,7 +726,8 @@
      "url": "/pages_nominatives/aubry-manon-15998"
     }
    ],
-   "cout_par_vote": 51.34,
+   "cout_par_vote": 50.88,
+   "remuneration_cumulee": 320974.34,
    "mois_mandat": 29
   },
   {
@@ -672,18 +753,20 @@
     "suppléant, Délégation pour les relations avec les pays du Maghreb et l’Union du Maghreb arabe, y compris les commissions parlementaires mixtes UE-Maroc, UE-Tunisie et UE-Algérie"
    ],
    "votes": {
-    "tenus": 6686,
-    "exprimes": 5289,
-    "pour": 2844,
-    "contre": 1828,
-    "abstention": 617,
-    "part": 79.11
+    "tenus": 6625,
+    "exprimes": 5239,
+    "pour": 2815,
+    "contre": 1810,
+    "abstention": 614,
+    "part": 79.08
    },
    "presence": {
     "jours": 130,
     "presents": 99,
     "excuses": 1,
-    "part": 76.15
+    "part": 76.15,
+    "jours_votes": 92,
+    "presents_registre": 99
    },
    "presence_commission": null,
    "discours": 47,
@@ -731,7 +814,8 @@
      "url": "/pages_nominatives/bardella-jordan-15999"
     }
    ],
-   "cout_par_vote": 61.71,
+   "cout_par_vote": 61.27,
+   "remuneration_cumulee": 320974.34,
    "mois_mandat": 29
   },
   {
@@ -758,18 +842,20 @@
     "suppléant, Délégation pour les relations avec les pays de l'Asie du Sud"
    ],
    "votes": {
-    "tenus": 6566,
-    "exprimes": 5856,
-    "pour": 3161,
-    "contre": 2043,
-    "abstention": 652,
-    "part": 89.19
+    "tenus": 6509,
+    "exprimes": 5807,
+    "pour": 3133,
+    "contre": 2024,
+    "abstention": 650,
+    "part": 89.21
    },
    "presence": {
     "jours": 122,
-    "presents": 111,
+    "presents": 112,
     "excuses": 0,
-    "part": 90.98
+    "part": 91.8,
+    "jours_votes": 100,
+    "presents_registre": 111
    },
    "presence_commission": null,
    "discours": 18,
@@ -852,7 +938,8 @@
      "url": "/pages_nominatives/bay-christophe"
     }
    ],
-   "cout_par_vote": 51.89,
+   "cout_par_vote": 51.55,
+   "remuneration_cumulee": 299368.52,
    "mois_mandat": 27
   },
   {
@@ -886,18 +973,20 @@
     "vice-président, Délégation à l'Assemblée parlementaire paritaire OEACP-UE"
    ],
    "votes": {
-    "tenus": 6686,
-    "exprimes": 6099,
-    "pour": 3098,
-    "contre": 2539,
-    "abstention": 462,
-    "part": 91.22
+    "tenus": 6625,
+    "exprimes": 6071,
+    "pour": 3081,
+    "contre": 2529,
+    "abstention": 461,
+    "part": 91.64
    },
    "presence": {
     "jours": 130,
     "presents": 125,
     "excuses": 0,
-    "part": 96.15
+    "part": 96.15,
+    "jours_votes": 98,
+    "presents_registre": 125
    },
    "presence_commission": null,
    "discours": 60,
@@ -995,7 +1084,8 @@
      "url": "/pages_nominatives/bay-nicolas"
     }
    ],
-   "cout_par_vote": 53.52,
+   "cout_par_vote": 52.87,
+   "remuneration_cumulee": 320974.34,
    "mois_mandat": 29
   },
   {
@@ -1025,18 +1115,20 @@
     "président, Délégation pour les relations avec les pays du Machrek"
    ],
    "votes": {
-    "tenus": 6686,
-    "exprimes": 6001,
-    "pour": 2894,
-    "contre": 2815,
+    "tenus": 6625,
+    "exprimes": 5963,
+    "pour": 2879,
+    "contre": 2792,
     "abstention": 292,
-    "part": 89.75
+    "part": 90.01
    },
    "presence": {
     "jours": 130,
-    "presents": 119,
+    "presents": 120,
     "excuses": 0,
-    "part": 91.54
+    "part": 92.31,
+    "jours_votes": 103,
+    "presents_registre": 119
    },
    "presence_commission": null,
    "discours": 64,
@@ -1089,7 +1181,8 @@
      "url": "/pages_nominatives/bellamy-francois-xavier-16002"
     }
    ],
-   "cout_par_vote": 54.39,
+   "cout_par_vote": 53.83,
+   "remuneration_cumulee": 320974.34,
    "mois_mandat": 29
   },
   {
@@ -1111,10 +1204,10 @@
    ],
    "delegations": [],
    "votes": {
-    "tenus": 6686,
-    "exprimes": 6646,
-    "pour": 2877,
-    "contre": 3677,
+    "tenus": 6625,
+    "exprimes": 6585,
+    "pour": 2856,
+    "contre": 3637,
     "abstention": 92,
     "part": 99.4
    },
@@ -1122,7 +1215,9 @@
     "jours": 130,
     "presents": 128,
     "excuses": 0,
-    "part": 98.46
+    "part": 98.46,
+    "jours_votes": 119,
+    "presents_registre": 128
    },
    "presence_commission": null,
    "discours": 16,
@@ -1395,7 +1490,8 @@
      "url": "/pages_nominatives/boyer-gilles"
     }
    ],
-   "cout_par_vote": 49.11,
+   "cout_par_vote": 48.74,
+   "remuneration_cumulee": 320974.34,
    "mois_mandat": 29
   },
   {
@@ -1423,18 +1519,20 @@
     "suppléant, Délégation à la commission parlementaire d'association UE-Moldavie"
    ],
    "votes": {
-    "tenus": 6686,
-    "exprimes": 6680,
-    "pour": 3591,
-    "contre": 2329,
-    "abstention": 760,
-    "part": 99.91
+    "tenus": 6625,
+    "exprimes": 6620,
+    "pour": 3557,
+    "contre": 2306,
+    "abstention": 757,
+    "part": 99.92
    },
    "presence": {
     "jours": 130,
-    "presents": 128,
+    "presents": 129,
     "excuses": 0,
-    "part": 98.46
+    "part": 99.23,
+    "jours_votes": 118,
+    "presents_registre": 128
    },
    "presence_commission": null,
    "discours": 23,
@@ -1567,7 +1665,8 @@
      "url": "/pages_nominatives/brasier-clain-marie-luce-27381"
     }
    ],
-   "cout_par_vote": 48.86,
+   "cout_par_vote": 48.49,
+   "remuneration_cumulee": 320974.34,
    "mois_mandat": 29
   },
   {
@@ -1582,6 +1681,7 @@
    "fin": null,
    "actif": true,
    "fonctions": [
+    "co-président, Intergroupe «Lutte contre le racisme et diversité»",
     "vice-président, Délégation à la commission parlementaire mixte UE-Turquie"
    ],
    "commissions": [
@@ -1594,18 +1694,20 @@
     "suppléant, Délégation à l'Assemblée parlementaire Afrique-UE"
    ],
    "votes": {
-    "tenus": 6686,
-    "exprimes": 5847,
-    "pour": 3163,
-    "contre": 2537,
-    "abstention": 147,
-    "part": 87.45
+    "tenus": 6625,
+    "exprimes": 5793,
+    "pour": 3130,
+    "contre": 2517,
+    "abstention": 146,
+    "part": 87.44
    },
    "presence": {
     "jours": 130,
     "presents": 118,
     "excuses": 4,
-    "part": 90.77
+    "part": 90.77,
+    "jours_votes": 107,
+    "presents_registre": 118
    },
    "presence_commission": null,
    "discours": 36,
@@ -1813,7 +1915,8 @@
      "url": "/pages_nominatives/camara-melissa-27382"
     }
    ],
-   "cout_par_vote": 55.82,
+   "cout_par_vote": 55.41,
+   "remuneration_cumulee": 320974.34,
    "mois_mandat": 29
   },
   {
@@ -1827,7 +1930,9 @@
    "debut": "2024-07-16",
    "fin": null,
    "actif": true,
-   "fonctions": [],
+   "fonctions": [
+    "co-président, Intergroupe «Attirer les investissements pour garantir une Union européenne compétitive et durable»"
+   ],
    "commissions": [
     "membre, Commission de l’environnement, du climat et de la sécurité alimentaire",
     "membre, Commission du commerce international",
@@ -1841,18 +1946,20 @@
     "suppléant, Délégation à l'Assemblée parlementaire paritaire OEACP-UE"
    ],
    "votes": {
-    "tenus": 6686,
-    "exprimes": 6019,
-    "pour": 2610,
-    "contre": 3348,
+    "tenus": 6625,
+    "exprimes": 6006,
+    "pour": 2605,
+    "contre": 3340,
     "abstention": 61,
-    "part": 90.02
+    "part": 90.66
    },
    "presence": {
     "jours": 130,
     "presents": 114,
     "excuses": 0,
-    "part": 87.69
+    "part": 87.69,
+    "jours_votes": 93,
+    "presents_registre": 114
    },
    "presence_commission": null,
    "discours": 25,
@@ -2035,7 +2142,8 @@
      "url": "/pages_nominatives/canfin-pascal"
     }
    ],
-   "cout_par_vote": 54.23,
+   "cout_par_vote": 53.44,
+   "remuneration_cumulee": 320974.34,
    "mois_mandat": 29
   },
   {
@@ -2049,7 +2157,9 @@
    "debut": "2024-07-16",
    "fin": null,
    "actif": true,
-   "fonctions": [],
+   "fonctions": [
+    "co-président, Intergroupe «Lutte contre le racisme et diversité»"
+   ],
    "commissions": [
     "membre, Commission des libertés civiles, de la justice et des affaires intérieures",
     "membre, Commission des pétitions",
@@ -2057,18 +2167,20 @@
    ],
    "delegations": [],
    "votes": {
-    "tenus": 6686,
-    "exprimes": 5306,
-    "pour": 2629,
-    "contre": 2392,
-    "abstention": 285,
-    "part": 79.36
+    "tenus": 6625,
+    "exprimes": 5255,
+    "pour": 2599,
+    "contre": 2373,
+    "abstention": 283,
+    "part": 79.32
    },
    "presence": {
     "jours": 130,
     "presents": 117,
     "excuses": 0,
-    "part": 90.0
+    "part": 90.0,
+    "jours_votes": 99,
+    "presents_registre": 117
    },
    "presence_commission": null,
    "discours": 6,
@@ -2196,7 +2308,8 @@
      "url": "/pages_nominatives/careme-damien"
     }
    ],
-   "cout_par_vote": 61.52,
+   "cout_par_vote": 61.08,
+   "remuneration_cumulee": 320974.34,
    "mois_mandat": 29
   },
   {
@@ -2216,18 +2329,20 @@
    ],
    "delegations": [],
    "votes": {
-    "tenus": 5928,
-    "exprimes": 4960,
-    "pour": 2663,
-    "contre": 1894,
+    "tenus": 5873,
+    "exprimes": 4934,
+    "pour": 2650,
+    "contre": 1881,
     "abstention": 403,
-    "part": 83.67
+    "part": 84.01
    },
    "presence": {
     "jours": 116,
-    "presents": 97,
+    "presents": 98,
     "excuses": 0,
-    "part": 83.62
+    "part": 84.48,
+    "jours_votes": 83,
+    "presents_registre": 97
    },
    "presence_commission": null,
    "discours": 20,
@@ -2260,7 +2375,8 @@
      "url": "/pages_nominatives/castillo-laurent-27383"
     }
    ],
-   "cout_par_vote": 61.27,
+   "cout_par_vote": 60.49,
+   "remuneration_cumulee": 298463.82,
    "mois_mandat": 27
   },
   {
@@ -2274,7 +2390,9 @@
    "debut": "2024-07-16",
    "fin": null,
    "actif": true,
-   "fonctions": [],
+   "fonctions": [
+    "co-président, Intergroupe «Syndicats»"
+   ],
    "commissions": [
     "membre, Commission de l'emploi et des affaires sociales",
     "membre, Commission du marché intérieur et de la protection des consommateurs"
@@ -2285,18 +2403,20 @@
     "suppléant, Délégation à l'Assemblée parlementaire euro-latino-américaine"
    ],
    "votes": {
-    "tenus": 6686,
-    "exprimes": 6422,
-    "pour": 3299,
-    "contre": 2815,
-    "abstention": 308,
-    "part": 96.05
+    "tenus": 6625,
+    "exprimes": 6367,
+    "pour": 3265,
+    "contre": 2796,
+    "abstention": 306,
+    "part": 96.11
    },
    "presence": {
     "jours": 130,
     "presents": 127,
     "excuses": 0,
-    "part": 97.69
+    "part": 97.69,
+    "jours_votes": 115,
+    "presents_registre": 127
    },
    "presence_commission": null,
    "discours": 47,
@@ -2444,7 +2564,8 @@
      "url": "/pages_nominatives/chaibi-leila-16006"
     }
    ],
-   "cout_par_vote": 50.83,
+   "cout_par_vote": 50.41,
+   "remuneration_cumulee": 320974.34,
    "mois_mandat": 29
   },
   {
@@ -2459,6 +2580,7 @@
    "fin": null,
    "actif": true,
    "fonctions": [
+    "co-président, Intergroupe «Résilience, gestion des catastrophes et protection civile»",
     "président, Intergroupe «Mers, rivières, îles et zones côtières (SEARICA)»",
     "vice-président, Délégation à l'Assemblée parlementaire Afrique-UE",
     "vice-président, Délégation à l'Assemblée parlementaire paritaire OEACP-UE",
@@ -2475,18 +2597,20 @@
     "vice-président, Délégation à l'Assemblée parlementaire paritaire OEACP-UE"
    ],
    "votes": {
-    "tenus": 6686,
-    "exprimes": 5383,
-    "pour": 2679,
-    "contre": 2579,
-    "abstention": 125,
-    "part": 80.51
+    "tenus": 6625,
+    "exprimes": 5331,
+    "pour": 2652,
+    "contre": 2556,
+    "abstention": 123,
+    "part": 80.47
    },
    "presence": {
     "jours": 130,
     "presents": 105,
     "excuses": 0,
-    "part": 80.77
+    "part": 80.77,
+    "jours_votes": 95,
+    "presents_registre": 105
    },
    "presence_commission": null,
    "discours": 58,
@@ -2594,7 +2718,8 @@
      "url": "/pages_nominatives/clergeau-christophe"
     }
    ],
-   "cout_par_vote": 60.64,
+   "cout_par_vote": 60.21,
+   "remuneration_cumulee": 320974.34,
    "mois_mandat": 29
   },
   {
@@ -2621,18 +2746,20 @@
     "suppléant, Délégation pour les relations avec les États-Unis"
    ],
    "votes": {
-    "tenus": 6686,
-    "exprimes": 6451,
-    "pour": 3495,
-    "contre": 2796,
-    "abstention": 160,
-    "part": 96.49
+    "tenus": 6625,
+    "exprimes": 6403,
+    "pour": 3468,
+    "contre": 2776,
+    "abstention": 159,
+    "part": 96.65
    },
    "presence": {
     "jours": 130,
-    "presents": 118,
+    "presents": 121,
     "excuses": 0,
-    "part": 90.77
+    "part": 93.08,
+    "jours_votes": 113,
+    "presents_registre": 118
    },
    "presence_commission": null,
    "discours": 24,
@@ -2765,7 +2892,8 @@
      "url": "/pages_nominatives/cormand-david-16007"
     }
    ],
-   "cout_par_vote": 50.6,
+   "cout_par_vote": 50.13,
+   "remuneration_cumulee": 320974.34,
    "mois_mandat": 29
   },
   {
@@ -2789,18 +2917,20 @@
     "suppléant, Délégation pour les relations avec les pays de l'Asie du Sud"
    ],
    "votes": {
-    "tenus": 6686,
-    "exprimes": 5006,
-    "pour": 2643,
-    "contre": 1795,
-    "abstention": 568,
-    "part": 74.87
+    "tenus": 6625,
+    "exprimes": 4949,
+    "pour": 2611,
+    "contre": 1773,
+    "abstention": 565,
+    "part": 74.7
    },
    "presence": {
     "jours": 130,
-    "presents": 102,
+    "presents": 103,
     "excuses": 0,
-    "part": 78.46
+    "part": 79.23,
+    "jours_votes": 95,
+    "presents_registre": 102
    },
    "presence_commission": null,
    "discours": 31,
@@ -2908,7 +3038,8 @@
      "url": "/pages_nominatives/dauchy-marie-24642"
     }
    ],
-   "cout_par_vote": 65.2,
+   "cout_par_vote": 64.86,
+   "remuneration_cumulee": 320974.34,
    "mois_mandat": 29
   },
   {
@@ -2929,18 +3060,20 @@
    ],
    "delegations": [],
    "votes": {
-    "tenus": 4261,
-    "exprimes": 3751,
-    "pour": 1570,
-    "contre": 2126,
+    "tenus": 4230,
+    "exprimes": 3724,
+    "pour": 1560,
+    "contre": 2109,
     "abstention": 55,
-    "part": 88.03
+    "part": 88.04
    },
    "presence": {
     "jours": 64,
-    "presents": 57,
+    "presents": 58,
     "excuses": 0,
-    "part": 89.06
+    "part": 90.62,
+    "jours_votes": 52,
+    "presents_registre": 57
    },
    "presence_commission": null,
    "discours": 2,
@@ -2988,7 +3121,8 @@
      "url": "/pages_nominatives/decerle-jeremy"
     }
    ],
-   "cout_par_vote": 42.01,
+   "cout_par_vote": 42.31,
+   "remuneration_cumulee": 157573.64,
    "mois_mandat": 14
   },
   {
@@ -3014,18 +3148,20 @@
     "suppléant, Délégation pour les relations avec les pays de l'Asie du Sud-Est et l'Association des nations de l'Asie du Sud-Est (ANASE)"
    ],
    "votes": {
-    "tenus": 6686,
-    "exprimes": 6535,
-    "pour": 3522,
-    "contre": 2274,
-    "abstention": 739,
-    "part": 97.74
+    "tenus": 6625,
+    "exprimes": 6481,
+    "pour": 3489,
+    "contre": 2256,
+    "abstention": 736,
+    "part": 97.83
    },
    "presence": {
     "jours": 130,
-    "presents": 121,
+    "presents": 123,
     "excuses": 0,
-    "part": 93.08
+    "part": 94.62,
+    "jours_votes": 113,
+    "presents_registre": 121
    },
    "presence_commission": null,
    "discours": 46,
@@ -3143,7 +3279,8 @@
      "url": "/pages_nominatives/deloge-valerie-27384"
     }
    ],
-   "cout_par_vote": 49.95,
+   "cout_par_vote": 49.53,
+   "remuneration_cumulee": 320974.34,
    "mois_mandat": 29
   },
   {
@@ -3168,18 +3305,20 @@
     "membre, Délégation à l'Assemblée parlementaire euro-latino-américaine"
    ],
    "votes": {
-    "tenus": 6686,
-    "exprimes": 6170,
-    "pour": 2686,
-    "contre": 3415,
+    "tenus": 6625,
+    "exprimes": 6137,
+    "pour": 2675,
+    "contre": 3393,
     "abstention": 69,
-    "part": 92.28
+    "part": 92.63
    },
    "presence": {
     "jours": 130,
-    "presents": 104,
+    "presents": 106,
     "excuses": 0,
-    "part": 80.0
+    "part": 81.54,
+    "jours_votes": 95,
+    "presents_registre": 104
    },
    "presence_commission": null,
    "discours": 14,
@@ -3327,7 +3466,8 @@
      "url": "/pages_nominatives/devaux-valerie-18757"
     }
    ],
-   "cout_par_vote": 52.9,
+   "cout_par_vote": 52.3,
+   "remuneration_cumulee": 320974.34,
    "mois_mandat": 29
   },
   {
@@ -3351,18 +3491,20 @@
     "suppléant, Délégation pour les relations avec l'Inde"
    ],
    "votes": {
-    "tenus": 6686,
-    "exprimes": 6207,
-    "pour": 3348,
-    "contre": 2154,
-    "abstention": 705,
-    "part": 92.84
+    "tenus": 6625,
+    "exprimes": 6150,
+    "pour": 3316,
+    "contre": 2132,
+    "abstention": 702,
+    "part": 92.83
    },
    "presence": {
     "jours": 130,
     "presents": 120,
     "excuses": 4,
-    "part": 92.31
+    "part": 92.31,
+    "jours_votes": 110,
+    "presents_registre": 120
    },
    "presence_commission": null,
    "discours": 39,
@@ -3560,7 +3702,8 @@
      "url": "/pages_nominatives/disdier-melanie-27385"
     }
    ],
-   "cout_par_vote": 52.59,
+   "cout_par_vote": 52.19,
+   "remuneration_cumulee": 320974.34,
    "mois_mandat": 29
   },
   {
@@ -3587,7 +3730,7 @@
     "suppléant, Délégation à la commission parlementaire d'association UE-Ukraine"
    ],
    "votes": {
-    "tenus": 120,
+    "tenus": 116,
     "exprimes": 0,
     "pour": 0,
     "contre": 0,
@@ -3598,13 +3741,16 @@
     "jours": 8,
     "presents": 0,
     "excuses": 0,
-    "part": 0.0
+    "part": 0.0,
+    "jours_votes": 0,
+    "presents_registre": 0
    },
    "presence_commission": null,
    "discours": 0,
    "declarations": [],
    "hatvp": [],
    "cout_par_vote": null,
+   "remuneration_cumulee": 32408.73,
    "mois_mandat": 3
   },
   {
@@ -3628,18 +3774,20 @@
     "membre, Délégation pour les relations avec l'Inde"
    ],
    "votes": {
-    "tenus": 6686,
-    "exprimes": 6234,
-    "pour": 2712,
-    "contre": 3469,
+    "tenus": 6625,
+    "exprimes": 6218,
+    "pour": 2708,
+    "contre": 3457,
     "abstention": 53,
-    "part": 93.24
+    "part": 93.86
    },
    "presence": {
     "jours": 130,
     "presents": 117,
     "excuses": 0,
-    "part": 90.0
+    "part": 90.0,
+    "jours_votes": 92,
+    "presents_registre": 117
    },
    "presence_commission": null,
    "discours": 36,
@@ -3812,7 +3960,8 @@
      "url": "/pages_nominatives/farreng-laurence-16010"
     }
    ],
-   "cout_par_vote": 52.36,
+   "cout_par_vote": 51.62,
+   "remuneration_cumulee": 320974.34,
    "mois_mandat": 29
   },
   {
@@ -3840,18 +3989,20 @@
     "vice-président, Délégation à l'Assemblée parlementaire paritaire OEACP-UE"
    ],
    "votes": {
-    "tenus": 6686,
-    "exprimes": 5171,
-    "pour": 2594,
-    "contre": 2437,
-    "abstention": 140,
-    "part": 77.34
+    "tenus": 6625,
+    "exprimes": 5119,
+    "pour": 2567,
+    "contre": 2414,
+    "abstention": 138,
+    "part": 77.27
    },
    "presence": {
     "jours": 130,
     "presents": 112,
     "excuses": 0,
-    "part": 86.15
+    "part": 86.15,
+    "jours_votes": 101,
+    "presents_registre": 112
    },
    "presence_commission": null,
    "discours": 12,
@@ -3969,7 +4120,8 @@
      "url": "/pages_nominatives/fita-claire-21767"
     }
    ],
-   "cout_par_vote": 63.12,
+   "cout_par_vote": 62.7,
+   "remuneration_cumulee": 320974.34,
    "mois_mandat": 29
   },
   {
@@ -3997,18 +4149,20 @@
     "suppléant, Délégation pour la coopération septentrionale et pour les relations avec la Suisse et la Norvège, à la commission parlementaire mixte UE-Islande et à la commission parlementaire mixte de l'Espace économique européen (EEE)"
    ],
    "votes": {
-    "tenus": 6686,
-    "exprimes": 5974,
-    "pour": 3009,
-    "contre": 2663,
-    "abstention": 302,
-    "part": 89.35
+    "tenus": 6625,
+    "exprimes": 5925,
+    "pour": 2983,
+    "contre": 2642,
+    "abstention": 300,
+    "part": 89.43
    },
    "presence": {
     "jours": 130,
-    "presents": 107,
+    "presents": 110,
     "excuses": 0,
-    "part": 82.31
+    "part": 84.62,
+    "jours_votes": 105,
+    "presents_registre": 107
    },
    "presence_commission": null,
    "discours": 31,
@@ -4146,7 +4300,8 @@
      "url": "/pages_nominatives/fourreau-emma-27386"
     }
    ],
-   "cout_par_vote": 54.64,
+   "cout_par_vote": 54.17,
+   "remuneration_cumulee": 320974.34,
    "mois_mandat": 29
   },
   {
@@ -4168,18 +4323,20 @@
     "suppléant, Délégation pour les relations avec les pays de la Communauté andine"
    ],
    "votes": {
-    "tenus": 6686,
-    "exprimes": 5797,
-    "pour": 3118,
-    "contre": 2021,
-    "abstention": 658,
-    "part": 86.7
+    "tenus": 6625,
+    "exprimes": 5742,
+    "pour": 3086,
+    "contre": 2000,
+    "abstention": 656,
+    "part": 86.67
    },
    "presence": {
     "jours": 130,
     "presents": 113,
     "excuses": 4,
-    "part": 86.92
+    "part": 86.92,
+    "jours_votes": 106,
+    "presents_registre": 113
    },
    "presence_commission": null,
    "discours": 35,
@@ -4262,7 +4419,8 @@
      "url": "/pages_nominatives/frigout-anne-sophie-24295"
     }
    ],
-   "cout_par_vote": 56.31,
+   "cout_par_vote": 55.9,
+   "remuneration_cumulee": 320974.34,
    "mois_mandat": 29
   },
   {
@@ -4287,18 +4445,20 @@
     "suppléant, Délégation à la commission de coopération parlementaire UE-Russie"
    ],
    "votes": {
-    "tenus": 6686,
-    "exprimes": 6435,
-    "pour": 3445,
-    "contre": 2244,
-    "abstention": 746,
-    "part": 96.25
+    "tenus": 6625,
+    "exprimes": 6388,
+    "pour": 3416,
+    "contre": 2228,
+    "abstention": 744,
+    "part": 96.42
    },
    "presence": {
     "jours": 130,
     "presents": 121,
     "excuses": 4,
-    "part": 93.08
+    "part": 93.08,
+    "jours_votes": 108,
+    "presents_registre": 121
    },
    "presence_commission": null,
    "discours": 43,
@@ -4554,19 +4714,29 @@
      "url": "https://data.europarl.europa.eu/distribution/doc/DCI-256896-2026-12-08-612948_fr.pdf"
     },
     {
+     "date": "2025-04-24",
+     "titre": "Declaration on awareness of conflicts of interest - Angéline FURET - Shadow rapporteur for opinion - Committee on Budgets - 2025/0046(NLE) - 24-04-2025",
+     "url": "https://data.europarl.europa.eu/distribution/doc/DCI-256896-2025-04-24-458495_en.pdf"
+    },
+    {
+     "date": "2025-04-30",
+     "titre": "Declaration on awareness of conflicts of interest - Angéline FURET - Shadow rapporteur for opinion - Committee on Budgets - 2024/2108(INI) - 30-04-2025",
+     "url": "https://data.europarl.europa.eu/distribution/doc/DCI-256896-2025-04-30-459755_en.pdf"
+    },
+    {
      "date": "2025-05-20",
      "titre": "Declaration on awareness of conflicts of interest - Angéline FURET - Member participating in an official delegation - Committee on Budgets - 20-05-2025",
      "url": "https://data.europarl.europa.eu/distribution/doc/DCI-256896-2025-05-20-464327_en.pdf"
     },
     {
-     "date": "2025-10-08",
-     "titre": "Declaration on awareness of conflicts of interest - Angéline FURET - Shadow rapporteur for report - Committee on Budgets - 2025/0318(BUD) - 08-10-2025",
-     "url": "https://data.europarl.europa.eu/distribution/doc/DCI-256896-2025-10-08-498077_en.pdf"
+     "date": "2025-06-13",
+     "titre": "Declaration on awareness of conflicts of interest - Angéline FURET - Shadow rapporteur for report - Committee on Budgets - 2025/0135(BUD) - 13-06-2025",
+     "url": "https://data.europarl.europa.eu/distribution/doc/DCI-256896-2025-06-13-472003_en.pdf"
     },
     {
      "date": "2025-10-08",
-     "titre": "Declaration on awareness of conflicts of interest - Angéline FURET - Shadow rapporteur for opinion - Committee on Budgets - 2025/2142(INI) - 08-10-2025",
-     "url": "https://data.europarl.europa.eu/distribution/doc/DCI-256896-2025-10-08-498079_en.pdf"
+     "titre": "Declaration on awareness of conflicts of interest - Angéline FURET - Shadow rapporteur for report - Committee on Budgets - 2025/0318(BUD) - 08-10-2025",
+     "url": "https://data.europarl.europa.eu/distribution/doc/DCI-256896-2025-10-08-498077_en.pdf"
     },
     {
      "date": "2025-10-20",
@@ -4579,19 +4749,9 @@
      "url": "https://data.europarl.europa.eu/distribution/doc/DCI-256896-2026-02-03-530994_en.pdf"
     },
     {
-     "date": "2026-02-11",
-     "titre": "Declaration on awareness of conflicts of interest - Angéline FURET - Shadow rapporteur for opinion - Committee on Budgets - 2025/0227(COD) - 11-02-2026",
-     "url": "https://data.europarl.europa.eu/distribution/doc/DCI-256896-2026-02-11-533291_en.pdf"
-    },
-    {
-     "date": "2026-02-11",
-     "titre": "Declaration on awareness of conflicts of interest - Angéline FURET - Shadow rapporteur for opinion - Committee on Budgets - 2025/0542(COD) - 11-02-2026",
-     "url": "https://data.europarl.europa.eu/distribution/doc/DCI-256896-2026-02-11-533296_en.pdf"
-    },
-    {
-     "date": "2026-02-11",
-     "titre": "Declaration on awareness of conflicts of interest - Angéline FURET - Shadow rapporteur for opinion - Committee on Budgets - 2025/0265(CNS) - 11-02-2026",
-     "url": "https://data.europarl.europa.eu/distribution/doc/DCI-256896-2026-02-11-533300_en.pdf"
+     "date": "2026-02-26",
+     "titre": "Declaration on awareness of conflicts of interest - Angéline FURET - Shadow rapporteur for report - Committee on Budgets - 2026/0037(BUD) - 26-02-2026",
+     "url": "https://data.europarl.europa.eu/distribution/doc/DCI-256896-2026-02-26-537895_en.pdf"
     },
     {
      "date": "2026-10-21",
@@ -4621,7 +4781,8 @@
      "url": "/pages_nominatives/furet-angeline-27387"
     }
    ],
-   "cout_par_vote": 50.72,
+   "cout_par_vote": 50.25,
+   "remuneration_cumulee": 320974.34,
    "mois_mandat": 29
   },
   {
@@ -4644,18 +4805,20 @@
     "suppléant, Délégation pour les relations avec la Bosnie-Herzégovine et le Kosovo, y compris la commission parlementaire de stabilisation et d’association UE-Bosnie-Herzégovine et la commission parlementaire de stabilisation et  d’association UE-Kosovo"
    ],
    "votes": {
-    "tenus": 6686,
-    "exprimes": 6063,
-    "pour": 3271,
-    "contre": 2111,
-    "abstention": 681,
-    "part": 90.68
+    "tenus": 6625,
+    "exprimes": 6007,
+    "pour": 3239,
+    "contre": 2090,
+    "abstention": 678,
+    "part": 90.67
    },
    "presence": {
     "jours": 130,
     "presents": 122,
     "excuses": 0,
-    "part": 93.85
+    "part": 93.85,
+    "jours_votes": 108,
+    "presents_registre": 122
    },
    "presence_commission": null,
    "discours": 39,
@@ -4693,7 +4856,8 @@
      "url": "/pages_nominatives/garraud-jean-paul-16011"
     }
    ],
-   "cout_par_vote": 53.84,
+   "cout_par_vote": 53.43,
+   "remuneration_cumulee": 320974.34,
    "mois_mandat": 29
   },
   {
@@ -4717,18 +4881,20 @@
     "membre, Délégation à l'Assemblée parlementaire euro-latino-américaine"
    ],
    "votes": {
-    "tenus": 6686,
-    "exprimes": 5904,
-    "pour": 2936,
-    "contre": 2800,
-    "abstention": 168,
-    "part": 88.3
+    "tenus": 6625,
+    "exprimes": 5854,
+    "pour": 2909,
+    "contre": 2779,
+    "abstention": 166,
+    "part": 88.36
    },
    "presence": {
     "jours": 130,
     "presents": 122,
     "excuses": 0,
-    "part": 93.85
+    "part": 93.85,
+    "jours_votes": 107,
+    "presents_registre": 122
    },
    "presence_commission": null,
    "discours": 69,
@@ -4966,7 +5132,8 @@
      "url": "/pages_nominatives/germain-jean-marc"
     }
    ],
-   "cout_par_vote": 55.28,
+   "cout_par_vote": 54.83,
+   "remuneration_cumulee": 320974.34,
    "mois_mandat": 29
   },
   {
@@ -4991,18 +5158,20 @@
     "membre, Délégation à la commission parlementaire d'association UE-Ukraine"
    ],
    "votes": {
-    "tenus": 6686,
-    "exprimes": 5474,
-    "pour": 2792,
-    "contre": 2550,
+    "tenus": 6625,
+    "exprimes": 5440,
+    "pour": 2772,
+    "contre": 2536,
     "abstention": 132,
-    "part": 81.87
+    "part": 82.11
    },
    "presence": {
     "jours": 130,
-    "presents": 90,
+    "presents": 93,
     "excuses": 0,
-    "part": 69.23
+    "part": 71.54,
+    "jours_votes": 88,
+    "presents_registre": 90
    },
    "presence_commission": null,
    "discours": 47,
@@ -5055,7 +5224,8 @@
      "url": "/pages_nominatives/glucksmann-raphael-16012"
     }
    ],
-   "cout_par_vote": 59.63,
+   "cout_par_vote": 59.0,
+   "remuneration_cumulee": 320974.34,
    "mois_mandat": 29
   },
   {
@@ -5085,18 +5255,20 @@
     "suppléant, Délégation à l'Assemblée parlementaire paritaire OEACP-UE"
    ],
    "votes": {
-    "tenus": 6686,
-    "exprimes": 6265,
-    "pour": 3065,
-    "contre": 2893,
-    "abstention": 307,
-    "part": 93.7
+    "tenus": 6625,
+    "exprimes": 6234,
+    "pour": 3050,
+    "contre": 2879,
+    "abstention": 305,
+    "part": 94.1
    },
    "presence": {
     "jours": 130,
-    "presents": 111,
+    "presents": 112,
     "excuses": 0,
-    "part": 85.38
+    "part": 86.15,
+    "jours_votes": 94,
+    "presents_registre": 111
    },
    "presence_commission": null,
    "discours": 23,
@@ -5184,7 +5356,8 @@
      "url": "/pages_nominatives/gomart-christophe"
     }
    ],
-   "cout_par_vote": 52.1,
+   "cout_par_vote": 51.49,
+   "remuneration_cumulee": 320974.34,
    "mois_mandat": 29
   },
   {
@@ -5210,18 +5383,20 @@
     "suppléant, Délégation pour les relations avec l'Inde"
    ],
    "votes": {
-    "tenus": 6686,
-    "exprimes": 6032,
-    "pour": 2554,
-    "contre": 3409,
+    "tenus": 6625,
+    "exprimes": 5982,
+    "pour": 2539,
+    "contre": 3374,
     "abstention": 69,
-    "part": 90.22
+    "part": 90.29
    },
    "presence": {
     "jours": 130,
     "presents": 119,
     "excuses": 4,
-    "part": 91.54
+    "part": 91.54,
+    "jours_votes": 107,
+    "presents_registre": 119
    },
    "presence_commission": null,
    "discours": 52,
@@ -5484,7 +5659,8 @@
      "url": "/pages_nominatives/gozi-sandro-16283"
     }
    ],
-   "cout_par_vote": 54.11,
+   "cout_par_vote": 53.66,
+   "remuneration_cumulee": 320974.34,
    "mois_mandat": 29
   },
   {
@@ -5509,18 +5685,20 @@
     "suppléant, Délégation pour les relations avec le Japon"
    ],
    "votes": {
-    "tenus": 6686,
-    "exprimes": 6354,
-    "pour": 3425,
-    "contre": 2219,
-    "abstention": 710,
-    "part": 95.03
+    "tenus": 6625,
+    "exprimes": 6299,
+    "pour": 3394,
+    "contre": 2198,
+    "abstention": 707,
+    "part": 95.08
    },
    "presence": {
     "jours": 130,
     "presents": 122,
     "excuses": 0,
-    "part": 93.85
+    "part": 93.85,
+    "jours_votes": 111,
+    "presents_registre": 122
    },
    "presence_commission": null,
    "discours": 13,
@@ -5608,7 +5786,184 @@
      "url": "/pages_nominatives/griset-catherine-16013"
     }
    ],
-   "cout_par_vote": 51.37,
+   "cout_par_vote": 50.96,
+   "remuneration_cumulee": 320974.34,
+   "mois_mandat": 29
+  },
+  {
+   "id": "197557",
+   "prenom": "Christophe",
+   "nom": "Grudler",
+   "photo": "https://www.europarl.europa.eu/mepphoto/197557.jpg",
+   "groupe": "Renew",
+   "groupe_nom": "Groupe Renew Europe",
+   "parti": "Mouvement Démocrate",
+   "debut": "2024-07-16",
+   "fin": null,
+   "actif": true,
+   "fonctions": [
+    "co-président, Intergroupe «Ciel et espace»",
+    "vice-président, Délégation pour la coopération septentrionale et pour les relations avec la Suisse et la Norvège, à la commission parlementaire mixte UE-Islande et à la commission parlementaire mixte de l'Espace économique européen (EEE)"
+   ],
+   "commissions": [
+    "membre, Commission de l'industrie, de la recherche et de l'énergie",
+    "suppléant, Commission de la sécurité et de la défense",
+    "suppléant, Commission des affaires étrangères"
+   ],
+   "delegations": [
+    "suppléant, Délégation pour les relations avec les pays du Machrek",
+    "suppléant, Délégation à l'Assemblée parlementaire de l'Union pour la Méditerranée",
+    "vice-président, Délégation pour la coopération septentrionale et pour les relations avec la Suisse et la Norvège, à la commission parlementaire mixte UE-Islande et à la commission parlementaire mixte de l'Espace économique européen (EEE)"
+   ],
+   "votes": {
+    "tenus": 6625,
+    "exprimes": 6172,
+    "pour": 2660,
+    "contre": 3435,
+    "abstention": 77,
+    "part": 93.16
+   },
+   "presence": {
+    "jours": 130,
+    "presents": 122,
+    "excuses": 0,
+    "part": 93.85,
+    "jours_votes": 109,
+    "presents_registre": 122
+   },
+   "presence_commission": null,
+   "discours": 44,
+   "declarations": [
+    {
+     "date": "2024-03-25",
+     "titre": "Déclaration de connaissance de conflits d’intérêts - Christophe GRUDLER - Rapporteur fictif pour rapport - Commission de l'industrie, de la recherche et de l'énergie - 2023/0273(NLE) - 25-03-2024",
+     "url": "https://data.europarl.europa.eu/distribution/doc/DCI-197557-2024-03-25-358928_fr.pdf"
+    },
+    {
+     "date": "2024-10-02",
+     "titre": "Déclaration de connaissance de conflits d’intérêts - Christophe GRUDLER - Vice-président de la délégation parlementaire - Délégation pour la coopération septentrionale et pour les relations avec la Suisse et la Norvège, à la commission parlementaire mixte UE-Islande et à la commission parlementaire mixte de l'Espace économique européen (EEE) - 02-10-2024",
+     "url": "https://data.europarl.europa.eu/distribution/doc/DCI-197557-2024-10-02-403274_fr.pdf"
+    },
+    {
+     "date": "2024-11-18",
+     "titre": "Déclaration de connaissance de conflits d’intérêts - Christophe GRUDLER - Rapporteur fictif pour rapport - Commission des affaires étrangères - 18-11-2024",
+     "url": "https://data.europarl.europa.eu/distribution/doc/DCI-197557-2024-11-18-416227_fr.pdf"
+    },
+    {
+     "date": "2024-11-18",
+     "titre": "Déclaration de connaissance de conflits d’intérêts - Christophe GRUDLER - Rapporteur fictif pour rapport - Commission des affaires étrangères - 2024/0071(COD) - 18-11-2024",
+     "url": "https://data.europarl.europa.eu/distribution/doc/DCI-197557-2024-11-18-416228_fr.pdf"
+    },
+    {
+     "date": "2024-11-19",
+     "titre": "Déclaration de connaissance de conflits d’intérêts - Christophe GRUDLER - Rapporteur - Commission des affaires étrangères - 19-11-2024",
+     "url": "https://data.europarl.europa.eu/distribution/doc/DCI-197557-2024-11-19-416434_fr.pdf"
+    },
+    {
+     "date": "2025-04-04",
+     "titre": "Déclaration de connaissance de conflits d’intérêts - Christophe GRUDLER - Rapporteur fictif pour avis - Commission de l'industrie, de la recherche et de l'énergie - 2025/0040(COD) - 04-04-2025",
+     "url": "https://data.europarl.europa.eu/distribution/doc/DCI-197557-2025-04-04-453961_fr.pdf"
+    },
+    {
+     "date": "2025-04-07",
+     "titre": "Déclaration de connaissance de conflits d’intérêts - Christophe GRUDLER - Rapporteur fictif pour rapport - Commission de l'industrie, de la recherche et de l'énergie - 2025/2656(RSP) - 07-04-2025",
+     "url": "https://data.europarl.europa.eu/distribution/doc/DCI-197557-2025-04-07-454167_fr.pdf"
+    },
+    {
+     "date": "2025-04-08",
+     "titre": "Déclaration de connaissance de conflits d’intérêts - Christophe GRUDLER - Rapporteur fictif pour rapport - Commission des affaires étrangères - 08-04-2025",
+     "url": "https://data.europarl.europa.eu/distribution/doc/DCI-197557-2025-04-08-454698_fr.pdf"
+    },
+    {
+     "date": "2025-07-18",
+     "titre": "Déclaration de connaissance de conflits d’intérêts - Christophe GRUDLER - Membre participant à une délégation officielle - Commission des affaires étrangères - 18-07-2025",
+     "url": "https://data.europarl.europa.eu/distribution/doc/DCI-197557-2025-07-18-483870_fr.pdf"
+    },
+    {
+     "date": "2025-07-18",
+     "titre": "Déclaration de connaissance de conflits d’intérêts - Christophe GRUDLER - Rapporteur fictif pour rapport - Commission de l'industrie, de la recherche et de l'énergie - 2012/0231(NLE) - 18-07-2025",
+     "url": "https://data.europarl.europa.eu/distribution/doc/DCI-197557-2025-07-18-483871_fr.pdf"
+    },
+    {
+     "date": "2025-07-18",
+     "titre": "Déclaration de connaissance de conflits d’intérêts - Christophe GRUDLER - Rapporteur fictif pour rapport - Commission de l'industrie, de la recherche et de l'énergie - 2025/0066(NLE) - 18-07-2025",
+     "url": "https://data.europarl.europa.eu/distribution/doc/DCI-197557-2025-07-18-483874_fr.pdf"
+    },
+    {
+     "date": "2025-09-01",
+     "titre": "Déclaration de connaissance de conflits d’intérêts - Christophe GRUDLER - Membre participant à une délégation officielle - Commission de l'industrie, de la recherche et de l'énergie - 01-09-2025",
+     "url": "https://data.europarl.europa.eu/distribution/doc/DCI-197557-2025-09-01-488608_fr.pdf"
+    },
+    {
+     "date": "2025-09-23",
+     "titre": "Déclaration de connaissance de conflits d’intérêts - Christophe GRUDLER - Rapporteur fictif pour rapport - Commission de l'industrie, de la recherche et de l'énergie - 2025/0335(COD) - 23-09-2025",
+     "url": "https://data.europarl.europa.eu/distribution/doc/DCI-197557-2025-09-23-494297_fr.pdf"
+    },
+    {
+     "date": "2026-03-10",
+     "titre": "Déclaration de connaissance de conflits d’intérêts - Christophe GRUDLER - Membre participant à une délégation officielle - Commission de l'industrie, de la recherche et de l'énergie - - 10-03-2026",
+     "url": "https://data.europarl.europa.eu/distribution/doc/DCI-197557-2026-03-10-540502_fr.pdf"
+    },
+    {
+     "date": "2026-03-26",
+     "titre": "Déclaration de connaissance de conflits d’intérêts - Christophe GRUDLER - Rapporteur - Commission de l'industrie, de la recherche et de l'énergie - 2026/0068(COD) - 26-03-2026",
+     "url": "https://data.europarl.europa.eu/distribution/doc/DCI-197557-2026-03-26-544981_fr.pdf"
+    },
+    {
+     "date": "2026-05-08",
+     "titre": "Déclaration de connaissance de conflits d’intérêts - Christophe GRUDLER - Rapporteur - Commission de l'industrie, de la recherche et de l'énergie - 2026/0084(COD) - 08-05-2026",
+     "url": "https://data.europarl.europa.eu/distribution/doc/DCI-197557-2026-05-08-556526_fr.pdf"
+    },
+    {
+     "date": "2026-05-21",
+     "titre": "Déclaration de connaissance de conflits d’intérêts - Christophe GRUDLER - Membre participant à une délégation officielle - Commission de l'industrie, de la recherche et de l'énergie - 21-05-2026",
+     "url": "https://data.europarl.europa.eu/distribution/doc/DCI-197557-2026-05-21-559617_fr.pdf"
+    },
+    {
+     "date": "2026-06-01",
+     "titre": "Déclaration de connaissance de conflits d’intérêts - Christophe GRUDLER - Rapporteur fictif pour rapport - Commission de l'industrie, de la recherche et de l'énergie - 2025/0351(NLE) - 01-06-2026",
+     "url": "https://data.europarl.europa.eu/distribution/doc/DCI-197557-2026-06-01-561072_fr.pdf"
+    },
+    {
+     "date": "2026-06-01",
+     "titre": "Déclaration de connaissance de conflits d’intérêts - Christophe GRUDLER - Rapporteur fictif pour rapport - Commission de l'industrie, de la recherche et de l'énergie - 2025/0352(NLE) - 01-06-2026",
+     "url": "https://data.europarl.europa.eu/distribution/doc/DCI-197557-2026-06-01-561073_fr.pdf"
+    },
+    {
+     "date": "2026-12-01",
+     "titre": "Déclaration de connaissance de conflits d’intérêts - Christophe GRUDLER - Membre participant à une délégation officielle - Commission des affaires étrangères - 01-12-2026",
+     "url": "https://data.europarl.europa.eu/distribution/doc/DCI-197557-2026-12-01-609955_fr.pdf"
+    }
+   ],
+   "hatvp": [
+    {
+     "annee": "2025",
+     "type": "di",
+     "url": "/pages_nominatives/grudler-christophe-16014"
+    },
+    {
+     "annee": "2025",
+     "type": "dim",
+     "url": "/pages_nominatives/grudler-christophe-16014"
+    },
+    {
+     "annee": "2025",
+     "type": "dim",
+     "url": "/pages_nominatives/grudler-christophe-16014"
+    },
+    {
+     "annee": "2025",
+     "type": "dsp",
+     "url": "/pages_nominatives/grudler-christophe-16014"
+    },
+    {
+     "annee": "2025",
+     "type": "dspm",
+     "url": "/pages_nominatives/grudler-christophe-16014"
+    }
+   ],
+   "cout_par_vote": 52.0,
+   "remuneration_cumulee": 320974.34,
    "mois_mandat": 29
   },
   {
@@ -5637,18 +5992,20 @@
     "suppléant, Délégation à la commission parlementaire d'association UE-Ukraine"
    ],
    "votes": {
-    "tenus": 6686,
-    "exprimes": 5897,
-    "pour": 2633,
-    "contre": 3200,
+    "tenus": 6625,
+    "exprimes": 5858,
+    "pour": 2618,
+    "contre": 3176,
     "abstention": 64,
-    "part": 88.2
+    "part": 88.42
    },
    "presence": {
     "jours": 130,
-    "presents": 113,
+    "presents": 115,
     "excuses": 0,
-    "part": 86.92
+    "part": 88.46,
+    "jours_votes": 100,
+    "presents_registre": 113
    },
    "presence_commission": null,
    "discours": 31,
@@ -5771,7 +6128,8 @@
      "url": "/pages_nominatives/guetta-bernard-16015"
     }
    ],
-   "cout_par_vote": 55.35,
+   "cout_par_vote": 54.79,
+   "remuneration_cumulee": 320974.34,
    "mois_mandat": 29
   },
   {
@@ -5785,7 +6143,9 @@
    "debut": "2024-07-16",
    "fin": null,
    "actif": true,
-   "fonctions": [],
+   "fonctions": [
+    "co-président, Intergroupe «Lutte contre le racisme et diversité»"
+   ],
    "commissions": [
     "membre, Commission des affaires étrangères",
     "suppléant, Commission des budgets"
@@ -5797,18 +6157,20 @@
     "suppléant, Délégation à l'Assemblée parlementaire paritaire OEACP-UE"
    ],
    "votes": {
-    "tenus": 6686,
-    "exprimes": 5140,
-    "pour": 2697,
-    "contre": 2186,
-    "abstention": 257,
-    "part": 76.88
+    "tenus": 6625,
+    "exprimes": 5105,
+    "pour": 2679,
+    "contre": 2170,
+    "abstention": 256,
+    "part": 77.06
    },
    "presence": {
     "jours": 130,
     "presents": 103,
     "excuses": 0,
-    "part": 79.23
+    "part": 79.23,
+    "jours_votes": 93,
+    "presents_registre": 103
    },
    "presence_commission": null,
    "discours": 37,
@@ -5891,7 +6253,8 @@
      "url": "/pages_nominatives/hassan-rima-27388"
     }
    ],
-   "cout_par_vote": 63.5,
+   "cout_par_vote": 62.87,
+   "remuneration_cumulee": 320974.34,
    "mois_mandat": 29
   },
   {
@@ -5913,18 +6276,20 @@
    ],
    "delegations": [],
    "votes": {
-    "tenus": 6686,
-    "exprimes": 6334,
-    "pour": 2777,
-    "contre": 3513,
+    "tenus": 6625,
+    "exprimes": 6283,
+    "pour": 2760,
+    "contre": 3479,
     "abstention": 44,
-    "part": 94.74
+    "part": 94.84
    },
    "presence": {
     "jours": 130,
-    "presents": 0,
+    "presents": 110,
     "excuses": 0,
-    "part": 0.0
+    "part": 84.62,
+    "jours_votes": 110,
+    "presents_registre": 0
    },
    "presence_commission": null,
    "discours": 59,
@@ -6042,7 +6407,8 @@
      "url": "/pages_nominatives/hayer-valerie-16016"
     }
    ],
-   "cout_par_vote": 51.53,
+   "cout_par_vote": 51.09,
+   "remuneration_cumulee": 320974.34,
    "mois_mandat": 29
   },
   {
@@ -6060,18 +6426,20 @@
    "commissions": [],
    "delegations": [],
    "votes": {
-    "tenus": 676,
+    "tenus": 671,
     "exprimes": 522,
     "pour": 240,
     "contre": 264,
     "abstention": 18,
-    "part": 77.22
+    "part": 77.79
    },
    "presence": {
     "jours": 11,
     "presents": 10,
     "excuses": 0,
-    "part": 90.91
+    "part": 90.91,
+    "jours_votes": 7,
+    "presents_registre": 10
    },
    "presence_commission": null,
    "discours": 0,
@@ -6099,6 +6467,7 @@
     }
    ],
    "cout_par_vote": 64.69,
+   "remuneration_cumulee": 33765.78,
    "mois_mandat": 3
   },
   {
@@ -6126,18 +6495,20 @@
     "suppléant, Délégation pour les relations avec le Mercosur"
    ],
    "votes": {
-    "tenus": 6686,
-    "exprimes": 6113,
-    "pour": 2964,
-    "contre": 2860,
+    "tenus": 6625,
+    "exprimes": 6083,
+    "pour": 2949,
+    "contre": 2845,
     "abstention": 289,
-    "part": 91.43
+    "part": 91.82
    },
    "presence": {
     "jours": 130,
     "presents": 112,
     "excuses": 0,
-    "part": 86.15
+    "part": 86.15,
+    "jours_votes": 102,
+    "presents_registre": 112
    },
    "presence_commission": null,
    "discours": 38,
@@ -6230,7 +6601,8 @@
      "url": "/pages_nominatives/imart-celine-27389"
     }
    ],
-   "cout_par_vote": 53.39,
+   "cout_par_vote": 52.77,
+   "remuneration_cumulee": 320974.34,
    "mois_mandat": 29
   },
   {
@@ -6256,18 +6628,20 @@
     "suppléant, Délégation à l'Assemblée parlementaire Afrique-UE"
    ],
    "votes": {
-    "tenus": 6686,
-    "exprimes": 5827,
-    "pour": 3182,
-    "contre": 1988,
-    "abstention": 657,
-    "part": 87.15
+    "tenus": 6625,
+    "exprimes": 5772,
+    "pour": 3151,
+    "contre": 1967,
+    "abstention": 654,
+    "part": 87.12
    },
    "presence": {
     "jours": 130,
     "presents": 119,
     "excuses": 0,
-    "part": 91.54
+    "part": 91.54,
+    "jours_votes": 108,
+    "presents_registre": 119
    },
    "presence_commission": null,
    "discours": 23,
@@ -6340,7 +6714,8 @@
      "url": "/pages_nominatives/jamet-france"
     }
    ],
-   "cout_par_vote": 56.02,
+   "cout_par_vote": 55.61,
+   "remuneration_cumulee": 320974.34,
    "mois_mandat": 29
   },
   {
@@ -6368,18 +6743,20 @@
     "suppléant, Délégation à l'Assemblée parlementaire paritaire OEACP-UE"
    ],
    "votes": {
-    "tenus": 6686,
-    "exprimes": 6515,
-    "pour": 3494,
-    "contre": 2292,
-    "abstention": 729,
-    "part": 97.44
+    "tenus": 6625,
+    "exprimes": 6455,
+    "pour": 3460,
+    "contre": 2270,
+    "abstention": 725,
+    "part": 97.43
    },
    "presence": {
     "jours": 130,
     "presents": 126,
     "excuses": 0,
-    "part": 96.92
+    "part": 96.92,
+    "jours_votes": 117,
+    "presents_registre": 126
    },
    "presence_commission": null,
    "discours": 45,
@@ -6707,7 +7084,8 @@
      "url": "/pages_nominatives/joron-virginie-16017"
     }
    ],
-   "cout_par_vote": 50.1,
+   "cout_par_vote": 49.72,
+   "remuneration_cumulee": 320974.34,
    "mois_mandat": 29
   },
   {
@@ -6729,7 +7107,7 @@
     "membre, Délégation pour les relations avec les pays de l'Asie du Sud"
    ],
    "votes": {
-    "tenus": 120,
+    "tenus": 116,
     "exprimes": 0,
     "pour": 0,
     "contre": 0,
@@ -6740,13 +7118,16 @@
     "jours": 8,
     "presents": 0,
     "excuses": 0,
-    "part": 0.0
+    "part": 0.0,
+    "jours_votes": 0,
+    "presents_registre": 0
    },
    "presence_commission": null,
    "discours": 0,
    "declarations": [],
    "hatvp": [],
    "cout_par_vote": null,
+   "remuneration_cumulee": 32408.73,
    "mois_mandat": 3
   },
   {
@@ -6775,18 +7156,20 @@
     "vice-président, Délégation pour les relations avec les pays du Maghreb et l’Union du Maghreb arabe, y compris les commissions parlementaires mixtes UE-Maroc, UE-Tunisie et UE-Algérie"
    ],
    "votes": {
-    "tenus": 6686,
-    "exprimes": 5551,
-    "pour": 2756,
-    "contre": 2642,
+    "tenus": 6625,
+    "exprimes": 5512,
+    "pour": 2734,
+    "contre": 2625,
     "abstention": 153,
-    "part": 83.02
+    "part": 83.2
    },
    "presence": {
     "jours": 130,
     "presents": 109,
     "excuses": 4,
-    "part": 83.85
+    "part": 83.85,
+    "jours_votes": 97,
+    "presents_registre": 109
    },
    "presence_commission": null,
    "discours": 15,
@@ -6859,7 +7242,8 @@
      "url": "/pages_nominatives/jouvet-pierre"
     }
    ],
-   "cout_par_vote": 58.8,
+   "cout_par_vote": 58.23,
+   "remuneration_cumulee": 320974.34,
    "mois_mandat": 29
   },
   {
@@ -6884,18 +7268,20 @@
     "membre, Délégation pour les relations avec le Mercosur"
    ],
    "votes": {
-    "tenus": 6686,
-    "exprimes": 5891,
-    "pour": 2897,
-    "contre": 2799,
+    "tenus": 6625,
+    "exprimes": 5884,
+    "pour": 2893,
+    "contre": 2796,
     "abstention": 195,
-    "part": 88.11
+    "part": 88.82
    },
    "presence": {
     "jours": 130,
     "presents": 104,
     "excuses": 0,
-    "part": 80.0
+    "part": 80.0,
+    "jours_votes": 92,
+    "presents_registre": 104
    },
    "presence_commission": null,
    "discours": 17,
@@ -7028,7 +7414,8 @@
      "url": "/pages_nominatives/kalfon-francois-27390"
     }
    ],
-   "cout_par_vote": 55.41,
+   "cout_par_vote": 54.55,
+   "remuneration_cumulee": 320974.34,
    "mois_mandat": 29
   },
   {
@@ -7054,18 +7441,20 @@
     "membre, Délégation à l'Assemblée parlementaire de l'Union pour la Méditerranée"
    ],
    "votes": {
-    "tenus": 6686,
-    "exprimes": 6553,
-    "pour": 2826,
-    "contre": 3660,
-    "abstention": 67,
-    "part": 98.01
+    "tenus": 6625,
+    "exprimes": 6495,
+    "pour": 2806,
+    "contre": 3623,
+    "abstention": 66,
+    "part": 98.04
    },
    "presence": {
     "jours": 130,
-    "presents": 126,
+    "presents": 128,
     "excuses": 0,
-    "part": 96.92
+    "part": 98.46,
+    "jours_votes": 116,
+    "presents_registre": 126
    },
    "presence_commission": null,
    "discours": 53,
@@ -7104,6 +7493,11 @@
      "date": "2024-02-02",
      "titre": "Déclaration de connaissance de conflits d’intérêts - Fabienne KELLER - Rapporteur - Commission des budgets - 2022/0071(NLE) - 02-02-2024",
      "url": "https://data.europarl.europa.eu/distribution/doc/DCI-22858-2024-02-02-345084_fr.pdf"
+    },
+    {
+     "date": "2024-02-12",
+     "titre": "Déclaration de connaissance de conflits d’intérêts - Fabienne KELLER - Rapporteur fictif pour rapport - Commission des budgets - 2023/0397(COD) - 12-02-2024",
+     "url": "https://data.europarl.europa.eu/distribution/doc/DCI-22858-2024-02-12-347142_fr.pdf"
     },
     {
      "date": "2024-02-19",
@@ -7184,11 +7578,6 @@
      "date": "2024-11-12",
      "titre": "Déclaration de connaissance de conflits d’intérêts - Fabienne KELLER - Rapporteur fictif pour avis - Commission des budgets - 12-11-2024",
      "url": "https://data.europarl.europa.eu/distribution/doc/DCI-22858-2024-11-12-414253_fr.pdf"
-    },
-    {
-     "date": "2024-11-12",
-     "titre": "Déclaration de connaissance de conflits d’intérêts - Fabienne KELLER - Rapporteur fictif pour avis - Commission des budgets - 12-11-2024",
-     "url": "https://data.europarl.europa.eu/distribution/doc/DCI-22858-2024-11-12-414373_fr.pdf"
     },
     {
      "date": "2024-11-26",
@@ -7326,14 +7715,14 @@
      "url": "https://data.europarl.europa.eu/distribution/doc/DCI-22858-2024-02-02-345082_fr.pdf"
     },
     {
+     "date": "2024-02-12",
+     "titre": "Déclaration de connaissance de conflits d’intérêts - Fabienne KELLER - Rapporteur fictif pour rapport - Commission des budgets - 2023/0397(COD) - 12-02-2024",
+     "url": "https://data.europarl.europa.eu/distribution/doc/DCI-22858-2024-02-12-347142_fr.pdf"
+    },
+    {
      "date": "2024-03-15",
      "titre": "Déclaration de connaissance de conflits d’intérêts - Fabienne KELLER - Rapporteur fictif pour rapport - Commission des budgets - 2024/0059(COD) - 15-03-2024",
      "url": "https://data.europarl.europa.eu/distribution/doc/DCI-22858-2024-03-15-355606_fr.pdf"
-    },
-    {
-     "date": "2024-11-12",
-     "titre": "Déclaration de connaissance de conflits d’intérêts - Fabienne KELLER - Rapporteur fictif pour avis - Commission des budgets - 12-11-2024",
-     "url": "https://data.europarl.europa.eu/distribution/doc/DCI-22858-2024-11-12-414373_fr.pdf"
     }
    ],
    "hatvp": [
@@ -7363,7 +7752,8 @@
      "url": "/pages_nominatives/keller-fabienne"
     }
    ],
-   "cout_par_vote": 49.81,
+   "cout_par_vote": 49.42,
+   "remuneration_cumulee": 320974.34,
    "mois_mandat": 29
   },
   {
@@ -7390,18 +7780,20 @@
     "membre, Délégation à l'Assemblée parlementaire de l'Union pour la Méditerranée"
    ],
    "votes": {
-    "tenus": 6686,
-    "exprimes": 4914,
-    "pour": 2591,
-    "contre": 1792,
+    "tenus": 6625,
+    "exprimes": 4895,
+    "pour": 2579,
+    "contre": 1785,
     "abstention": 531,
-    "part": 73.5
+    "part": 73.89
    },
    "presence": {
     "jours": 130,
-    "presents": 86,
+    "presents": 87,
     "excuses": 27,
-    "part": 66.15
+    "part": 66.92,
+    "jours_votes": 73,
+    "presents_registre": 86
    },
    "presence_commission": null,
    "discours": 31,
@@ -7484,7 +7876,8 @@
      "url": "/pages_nominatives/knafo-sarah-24426"
     }
    ],
-   "cout_par_vote": 66.42,
+   "cout_par_vote": 65.57,
+   "remuneration_cumulee": 320974.34,
    "mois_mandat": 29
   },
   {
@@ -7510,18 +7903,20 @@
     "suppléant, Délégation pour les relations avec le Japon"
    ],
    "votes": {
-    "tenus": 6686,
-    "exprimes": 5223,
-    "pour": 2661,
-    "contre": 2440,
+    "tenus": 6625,
+    "exprimes": 5187,
+    "pour": 2642,
+    "contre": 2423,
     "abstention": 122,
-    "part": 78.12
+    "part": 78.29
    },
    "presence": {
     "jours": 130,
-    "presents": 101,
+    "presents": 104,
     "excuses": 4,
-    "part": 77.69
+    "part": 80.0,
+    "jours_votes": 90,
+    "presents_registre": 101
    },
    "presence_commission": null,
    "discours": 22,
@@ -7779,7 +8174,8 @@
      "url": "/pages_nominatives/lalucq-aurore-16019"
     }
    ],
-   "cout_par_vote": 62.49,
+   "cout_par_vote": 61.88,
+   "remuneration_cumulee": 320974.34,
    "mois_mandat": 29
   },
   {
@@ -7805,18 +8201,20 @@
     "membre, Délégation à l'Assemblée parlementaire paritaire OEACP-UE"
    ],
    "votes": {
-    "tenus": 6686,
-    "exprimes": 6145,
-    "pour": 3136,
-    "contre": 2844,
-    "abstention": 165,
-    "part": 91.91
+    "tenus": 6625,
+    "exprimes": 6090,
+    "pour": 3107,
+    "contre": 2819,
+    "abstention": 164,
+    "part": 91.92
    },
    "presence": {
     "jours": 130,
-    "presents": 120,
+    "presents": 123,
     "excuses": 0,
-    "part": 92.31
+    "part": 94.62,
+    "jours_votes": 113,
+    "presents_registre": 120
    },
    "presence_commission": null,
    "discours": 45,
@@ -7964,7 +8362,8 @@
      "url": "/pages_nominatives/laurent-murielle"
     }
    ],
-   "cout_par_vote": 53.12,
+   "cout_par_vote": 52.71,
+   "remuneration_cumulee": 320974.34,
    "mois_mandat": 29
   },
   {
@@ -7993,18 +8392,20 @@
     "suppléant, Délégation au comité parlementaire de partenariat UE-Arménie, à la commission de coopération parlementaire UE-Azerbaïdjan et à la commission parlementaire d’association UE-Géorgie"
    ],
    "votes": {
-    "tenus": 6686,
-    "exprimes": 6056,
-    "pour": 2743,
-    "contre": 2649,
-    "abstention": 664,
-    "part": 90.58
+    "tenus": 6625,
+    "exprimes": 6014,
+    "pour": 2728,
+    "contre": 2627,
+    "abstention": 659,
+    "part": 90.78
    },
    "presence": {
     "jours": 130,
     "presents": 116,
     "excuses": 0,
-    "part": 89.23
+    "part": 89.23,
+    "jours_votes": 104,
+    "presents_registre": 116
    },
    "presence_commission": null,
    "discours": 20,
@@ -8137,7 +8538,8 @@
      "url": "/pages_nominatives/le-callennec-isabelle"
     }
    ],
-   "cout_par_vote": 53.9,
+   "cout_par_vote": 53.37,
+   "remuneration_cumulee": 320974.34,
    "mois_mandat": 29
   },
   {
@@ -8162,18 +8564,20 @@
     "suppléant, Délégation pour les relations avec le Japon"
    ],
    "votes": {
-    "tenus": 6686,
-    "exprimes": 6222,
-    "pour": 3313,
-    "contre": 2207,
-    "abstention": 702,
-    "part": 93.06
+    "tenus": 6625,
+    "exprimes": 6166,
+    "pour": 3282,
+    "contre": 2185,
+    "abstention": 699,
+    "part": 93.07
    },
    "presence": {
     "jours": 130,
-    "presents": 122,
+    "presents": 123,
     "excuses": 0,
-    "part": 93.85
+    "part": 94.62,
+    "jours_votes": 112,
+    "presents_registre": 122
    },
    "presence_commission": null,
    "discours": 62,
@@ -8321,7 +8725,8 @@
      "url": "/pages_nominatives/leggeri-fabrice-27391"
     }
    ],
-   "cout_par_vote": 52.46,
+   "cout_par_vote": 52.06,
+   "remuneration_cumulee": 320974.34,
    "mois_mandat": 29
   },
   {
@@ -8347,18 +8752,20 @@
     "suppléant, Délégation à l'Assemblée parlementaire paritaire OEACP-UE"
    ],
    "votes": {
-    "tenus": 6686,
-    "exprimes": 5992,
-    "pour": 3215,
-    "contre": 2098,
-    "abstention": 679,
-    "part": 89.62
+    "tenus": 6625,
+    "exprimes": 5948,
+    "pour": 3192,
+    "contre": 2080,
+    "abstention": 676,
+    "part": 89.78
    },
    "presence": {
     "jours": 130,
-    "presents": 111,
+    "presents": 112,
     "excuses": 0,
-    "part": 85.38
+    "part": 86.15,
+    "jours_votes": 101,
+    "presents_registre": 111
    },
    "presence_commission": null,
    "discours": 39,
@@ -8431,7 +8838,8 @@
      "url": "/pages_nominatives/leonardelli-julien-27392"
     }
    ],
-   "cout_par_vote": 54.47,
+   "cout_par_vote": 53.96,
+   "remuneration_cumulee": 320974.34,
    "mois_mandat": 29
   },
   {
@@ -8459,18 +8867,20 @@
     "vice-président, Délégation au comité parlementaire de partenariat UE-Arménie, à la commission de coopération parlementaire UE-Azerbaïdjan et à la commission parlementaire d’association UE-Géorgie"
    ],
    "votes": {
-    "tenus": 6686,
-    "exprimes": 5469,
-    "pour": 2335,
-    "contre": 3065,
+    "tenus": 6625,
+    "exprimes": 5427,
+    "pour": 2318,
+    "contre": 3040,
     "abstention": 69,
-    "part": 81.8
+    "part": 81.92
    },
    "presence": {
     "jours": 130,
-    "presents": 100,
+    "presents": 101,
     "excuses": 4,
-    "part": 76.92
+    "part": 77.69,
+    "jours_votes": 88,
+    "presents_registre": 100
    },
    "presence_commission": null,
    "discours": 78,
@@ -8638,7 +9048,8 @@
      "url": "/pages_nominatives/loiseau-nathalie"
     }
    ],
-   "cout_par_vote": 59.68,
+   "cout_par_vote": 59.14,
+   "remuneration_cumulee": 320974.34,
    "mois_mandat": 29
   },
   {
@@ -8669,18 +9080,20 @@
     "suppléant, Délégation à l'Assemblée parlementaire de l'Union pour la Méditerranée"
    ],
    "votes": {
-    "tenus": 6686,
-    "exprimes": 6149,
-    "pour": 3230,
-    "contre": 2177,
-    "abstention": 742,
-    "part": 91.97
+    "tenus": 6625,
+    "exprimes": 6094,
+    "pour": 3198,
+    "contre": 2156,
+    "abstention": 740,
+    "part": 91.98
    },
    "presence": {
     "jours": 130,
     "presents": 124,
     "excuses": 0,
-    "part": 95.38
+    "part": 95.38,
+    "jours_votes": 112,
+    "presents_registre": 124
    },
    "presence_commission": null,
    "discours": 63,
@@ -8798,7 +9211,8 @@
      "url": "/pages_nominatives/mariani-thierry"
     }
    ],
-   "cout_par_vote": 53.08,
+   "cout_par_vote": 52.67,
+   "remuneration_cumulee": 320974.34,
    "mois_mandat": 29
   },
   {
@@ -8824,18 +9238,20 @@
     "suppléant, Délégation pour les relations avec les pays du Machrek"
    ],
    "votes": {
-    "tenus": 6686,
-    "exprimes": 5657,
-    "pour": 2797,
-    "contre": 2419,
+    "tenus": 6625,
+    "exprimes": 5651,
+    "pour": 2793,
+    "contre": 2417,
     "abstention": 441,
-    "part": 84.61
+    "part": 85.3
    },
    "presence": {
     "jours": 130,
-    "presents": 88,
+    "presents": 90,
     "excuses": 1,
-    "part": 67.69
+    "part": 69.23,
+    "jours_votes": 81,
+    "presents_registre": 88
    },
    "presence_commission": null,
    "discours": 55,
@@ -8867,7 +9283,8 @@
      "url": "/pages_nominatives/marechal-marion"
     }
    ],
-   "cout_par_vote": 57.7,
+   "cout_par_vote": 56.8,
+   "remuneration_cumulee": 320974.34,
    "mois_mandat": 29
   },
   {
@@ -8893,18 +9310,20 @@
     "suppléant, Délégation pour les relations avec les pays du Machrek"
    ],
    "votes": {
-    "tenus": 6686,
-    "exprimes": 5845,
-    "pour": 2931,
-    "contre": 2744,
-    "abstention": 170,
-    "part": 87.42
+    "tenus": 6625,
+    "exprimes": 5797,
+    "pour": 2908,
+    "contre": 2721,
+    "abstention": 168,
+    "part": 87.5
    },
    "presence": {
     "jours": 130,
-    "presents": 122,
+    "presents": 123,
     "excuses": 2,
-    "part": 93.85
+    "part": 94.62,
+    "jours_votes": 108,
+    "presents_registre": 122
    },
    "presence_commission": null,
    "discours": 10,
@@ -8982,7 +9401,8 @@
      "url": "/pages_nominatives/mebarek-nora-16886"
     }
    ],
-   "cout_par_vote": 55.84,
+   "cout_par_vote": 55.37,
+   "remuneration_cumulee": 320974.34,
    "mois_mandat": 29
   },
   {
@@ -9007,18 +9427,20 @@
     "membre, Délégation pour les relations avec les pays de l'Asie du Sud-Est et l'Association des nations de l'Asie du Sud-Est (ANASE)"
    ],
    "votes": {
-    "tenus": 6686,
-    "exprimes": 6504,
-    "pour": 3327,
-    "contre": 2863,
-    "abstention": 314,
-    "part": 97.28
+    "tenus": 6625,
+    "exprimes": 6448,
+    "pour": 3293,
+    "contre": 2843,
+    "abstention": 312,
+    "part": 97.33
    },
    "presence": {
     "jours": 130,
-    "presents": 125,
+    "presents": 126,
     "excuses": 0,
-    "part": 96.15
+    "part": 96.92,
+    "jours_votes": 117,
+    "presents_registre": 125
    },
    "presence_commission": null,
    "discours": 32,
@@ -9136,7 +9558,8 @@
      "url": "/pages_nominatives/mesure-marina-24641"
     }
    ],
-   "cout_par_vote": 50.18,
+   "cout_par_vote": 49.78,
+   "remuneration_cumulee": 320974.34,
    "mois_mandat": 29
   },
   {
@@ -9164,18 +9587,20 @@
     "suppléant, Délégation pour les relations avec les pays du Maghreb et l’Union du Maghreb arabe, y compris les commissions parlementaires mixtes UE-Maroc, UE-Tunisie et UE-Algérie"
    ],
    "votes": {
-    "tenus": 6686,
-    "exprimes": 5997,
+    "tenus": 6625,
+    "exprimes": 5995,
     "pour": 2895,
-    "contre": 2800,
+    "contre": 2798,
     "abstention": 302,
-    "part": 89.69
+    "part": 90.49
    },
    "presence": {
     "jours": 130,
-    "presents": 112,
+    "presents": 114,
     "excuses": 14,
-    "part": 86.15
+    "part": 87.69,
+    "jours_votes": 80,
+    "presents_registre": 112
    },
    "presence_commission": null,
    "discours": 0,
@@ -9208,7 +9633,8 @@
      "url": "/pages_nominatives/morano-nadine"
     }
    ],
-   "cout_par_vote": 54.43,
+   "cout_par_vote": 53.54,
+   "remuneration_cumulee": 320974.34,
    "mois_mandat": 29
   },
   {
@@ -9234,18 +9660,20 @@
     "suppléant, Délégation pour les relations avec la République populaire de Chine"
    ],
    "votes": {
-    "tenus": 6686,
-    "exprimes": 5831,
-    "pour": 3159,
-    "contre": 1993,
-    "abstention": 679,
-    "part": 87.21
+    "tenus": 6625,
+    "exprimes": 5793,
+    "pour": 3137,
+    "contre": 1979,
+    "abstention": 677,
+    "part": 87.44
    },
    "presence": {
     "jours": 130,
-    "presents": 113,
+    "presents": 114,
     "excuses": 0,
-    "part": 86.92
+    "part": 87.69,
+    "jours_votes": 98,
+    "presents_registre": 113
    },
    "presence_commission": null,
    "discours": 37,
@@ -9333,7 +9761,8 @@
      "url": "/pages_nominatives/nikolic-aleksandar-27393"
     }
    ],
-   "cout_par_vote": 55.98,
+   "cout_par_vote": 55.41,
+   "remuneration_cumulee": 320974.34,
    "mois_mandat": 29
   },
   {
@@ -9358,18 +9787,20 @@
     "membre, Délégation à l'Assemblée parlementaire paritaire OEACP-UE"
    ],
    "votes": {
-    "tenus": 6686,
-    "exprimes": 5484,
-    "pour": 2906,
-    "contre": 1943,
-    "abstention": 635,
-    "part": 82.02
+    "tenus": 6625,
+    "exprimes": 5445,
+    "pour": 2882,
+    "contre": 1929,
+    "abstention": 634,
+    "part": 82.19
    },
    "presence": {
     "jours": 130,
-    "presents": 114,
+    "presents": 115,
     "excuses": 0,
-    "part": 87.69
+    "part": 88.46,
+    "jours_votes": 99,
+    "presents_registre": 114
    },
    "presence_commission": null,
    "discours": 17,
@@ -9417,7 +9848,8 @@
      "url": "/pages_nominatives/olivier-philippe-16022"
     }
    ],
-   "cout_par_vote": 59.52,
+   "cout_par_vote": 58.95,
+   "remuneration_cumulee": 320974.34,
    "mois_mandat": 29
   },
   {
@@ -9444,18 +9876,20 @@
     "suppléant, Délégation pour les relations avec la République populaire de Chine"
    ],
    "votes": {
-    "tenus": 6686,
-    "exprimes": 4950,
-    "pour": 2604,
-    "contre": 2173,
+    "tenus": 6625,
+    "exprimes": 4902,
+    "pour": 2573,
+    "contre": 2156,
     "abstention": 173,
-    "part": 74.04
+    "part": 73.99
    },
    "presence": {
     "jours": 130,
-    "presents": 114,
+    "presents": 117,
     "excuses": 3,
-    "part": 87.69
+    "part": 90.0,
+    "jours_votes": 95,
+    "presents_registre": 114
    },
    "presence_commission": null,
    "discours": 199,
@@ -9643,7 +10077,8 @@
      "url": "/pages_nominatives/omarjee-younous"
     }
    ],
-   "cout_par_vote": 65.94,
+   "cout_par_vote": 65.48,
+   "remuneration_cumulee": 320974.34,
    "mois_mandat": 29
   },
   {
@@ -9657,7 +10092,9 @@
    "debut": "2024-07-16",
    "fin": null,
    "actif": true,
-   "fonctions": [],
+   "fonctions": [
+    "co-président, Intergroupe «Attirer les investissements pour garantir une Union européenne compétitive et durable»"
+   ],
    "commissions": [
     "membre, Commission de l'industrie, de la recherche et de l'énergie",
     "suppléant, Commission de l’environnement, du climat et de la sécurité alimentaire",
@@ -9667,18 +10104,20 @@
     "suppléant, Délégation pour les relations avec les pays de l'Asie du Sud-Est et l'Association des nations de l'Asie du Sud-Est (ANASE)"
    ],
    "votes": {
-    "tenus": 6686,
-    "exprimes": 6465,
-    "pour": 3271,
-    "contre": 3016,
-    "abstention": 178,
-    "part": 96.69
+    "tenus": 6625,
+    "exprimes": 6420,
+    "pour": 3249,
+    "contre": 2994,
+    "abstention": 177,
+    "part": 96.91
    },
    "presence": {
     "jours": 130,
-    "presents": 122,
+    "presents": 125,
     "excuses": 0,
-    "part": 93.85
+    "part": 96.15,
+    "jours_votes": 110,
+    "presents_registre": 122
    },
    "presence_commission": null,
    "discours": 36,
@@ -9741,7 +10180,8 @@
      "url": "/pages_nominatives/pellerin-carlin-thomas-27394"
     }
    ],
-   "cout_par_vote": 50.49,
+   "cout_par_vote": 50.0,
+   "remuneration_cumulee": 320974.34,
    "mois_mandat": 29
   },
   {
@@ -9768,18 +10208,20 @@
     "vice-président, Délégation pour les relations avec l’Asie centrale"
    ],
    "votes": {
-    "tenus": 6686,
-    "exprimes": 5642,
+    "tenus": 6625,
+    "exprimes": 5640,
     "pour": 2927,
-    "contre": 2328,
+    "contre": 2326,
     "abstention": 387,
-    "part": 84.39
+    "part": 85.13
    },
    "presence": {
     "jours": 130,
     "presents": 121,
     "excuses": 0,
-    "part": 93.08
+    "part": 93.08,
+    "jours_votes": 84,
+    "presents_registre": 121
    },
    "presence_commission": null,
    "discours": 21,
@@ -9842,7 +10284,8 @@
      "url": "/pages_nominatives/peltier-guillaume"
     }
    ],
-   "cout_par_vote": 57.85,
+   "cout_par_vote": 56.91,
+   "remuneration_cumulee": 320974.34,
    "mois_mandat": 29
   },
   {
@@ -9866,18 +10309,20 @@
     "suppléant, Délégation pour les relations avec la République populaire de Chine"
    ],
    "votes": {
-    "tenus": 6686,
-    "exprimes": 6492,
-    "pour": 3485,
-    "contre": 2279,
-    "abstention": 728,
+    "tenus": 6625,
+    "exprimes": 6433,
+    "pour": 3450,
+    "contre": 2258,
+    "abstention": 725,
     "part": 97.1
    },
    "presence": {
     "jours": 130,
     "presents": 128,
     "excuses": 0,
-    "part": 98.46
+    "part": 98.46,
+    "jours_votes": 117,
+    "presents_registre": 128
    },
    "presence_commission": null,
    "discours": 50,
@@ -9955,7 +10400,8 @@
      "url": "/pages_nominatives/pennelle-gilles-27395"
     }
    ],
-   "cout_par_vote": 50.28,
+   "cout_par_vote": 49.89,
+   "remuneration_cumulee": 320974.34,
    "mois_mandat": 29
   },
   {
@@ -9980,18 +10426,20 @@
     "suppléant, Délégation à l'Assemblée parlementaire de l'Union pour la Méditerranée"
    ],
    "votes": {
-    "tenus": 6686,
-    "exprimes": 5878,
-    "pour": 3203,
-    "contre": 2009,
-    "abstention": 666,
-    "part": 87.92
+    "tenus": 6625,
+    "exprimes": 5819,
+    "pour": 3169,
+    "contre": 1987,
+    "abstention": 663,
+    "part": 87.83
    },
    "presence": {
     "jours": 130,
     "presents": 121,
     "excuses": 4,
-    "part": 93.08
+    "part": 93.08,
+    "jours_votes": 109,
+    "presents_registre": 121
    },
    "presence_commission": null,
    "discours": 24,
@@ -10109,7 +10557,8 @@
      "url": "/pages_nominatives/piera-pascale-27396"
     }
    ],
-   "cout_par_vote": 55.53,
+   "cout_par_vote": 55.16,
+   "remuneration_cumulee": 320974.34,
    "mois_mandat": 29
   },
   {
@@ -10132,18 +10581,20 @@
     "suppléant, Délégation au comité parlementaire de partenariat UE-Arménie, à la commission de coopération parlementaire UE-Azerbaïdjan et à la commission parlementaire d’association UE-Géorgie"
    ],
    "votes": {
-    "tenus": 6686,
-    "exprimes": 6524,
-    "pour": 3511,
-    "contre": 2277,
-    "abstention": 736,
+    "tenus": 6625,
+    "exprimes": 6465,
+    "pour": 3478,
+    "contre": 2254,
+    "abstention": 733,
     "part": 97.58
    },
    "presence": {
     "jours": 130,
-    "presents": 128,
+    "presents": 129,
     "excuses": 0,
-    "part": 98.46
+    "part": 99.23,
+    "jours_votes": 116,
+    "presents_registre": 128
    },
    "presence_commission": null,
    "discours": 26,
@@ -10341,7 +10792,8 @@
      "url": "/pages_nominatives/pimpie-pierre-27397"
     }
    ],
-   "cout_par_vote": 50.03,
+   "cout_par_vote": 49.65,
+   "remuneration_cumulee": 320974.34,
    "mois_mandat": 29
   },
   {
@@ -10367,18 +10819,20 @@
     "membre, Délégation pour les relations avec l'Inde"
    ],
    "votes": {
-    "tenus": 6686,
-    "exprimes": 4737,
-    "pour": 2394,
-    "contre": 2225,
-    "abstention": 118,
-    "part": 70.85
+    "tenus": 6625,
+    "exprimes": 4719,
+    "pour": 2383,
+    "contre": 2219,
+    "abstention": 117,
+    "part": 71.23
    },
    "presence": {
     "jours": 130,
     "presents": 105,
     "excuses": 0,
-    "part": 80.77
+    "part": 80.77,
+    "jours_votes": 81,
+    "presents_registre": 105
    },
    "presence_commission": null,
    "discours": 22,
@@ -10446,7 +10900,8 @@
      "url": "/pages_nominatives/rafowicz-emma-27398"
     }
    ],
-   "cout_par_vote": 68.9,
+   "cout_par_vote": 68.02,
+   "remuneration_cumulee": 320974.34,
    "mois_mandat": 29
   },
   {
@@ -10471,18 +10926,20 @@
     "suppléant, Délégation pour les relations avec les États-Unis"
    ],
    "votes": {
-    "tenus": 6686,
-    "exprimes": 6317,
-    "pour": 3434,
-    "contre": 2157,
-    "abstention": 726,
-    "part": 94.48
+    "tenus": 6625,
+    "exprimes": 6264,
+    "pour": 3402,
+    "contre": 2139,
+    "abstention": 723,
+    "part": 94.55
    },
    "presence": {
     "jours": 130,
     "presents": 124,
     "excuses": 0,
-    "part": 95.38
+    "part": 95.38,
+    "jours_votes": 110,
+    "presents_registre": 124
    },
    "presence_commission": null,
    "discours": 43,
@@ -10565,7 +11022,8 @@
      "url": "/pages_nominatives/rechagneux-julie-27399"
     }
    ],
-   "cout_par_vote": 51.67,
+   "cout_par_vote": 51.24,
+   "remuneration_cumulee": 320974.34,
    "mois_mandat": 29
   },
   {
@@ -10579,7 +11037,9 @@
    "debut": "2024-07-16",
    "fin": null,
    "actif": true,
-   "fonctions": [],
+   "fonctions": [
+    "co-président, Intergroupe «Lutte contre la corruption»"
+   ],
    "commissions": [
     "membre, Commission des affaires étrangères",
     "membre, Commission des libertés civiles, de la justice et des affaires intérieures",
@@ -10591,18 +11051,20 @@
     "suppléant, Délégation pour les relations avec les pays d'Amérique centrale, y compris la commission parlementaire d’association UE-Amérique centrale"
    ],
    "votes": {
-    "tenus": 6686,
-    "exprimes": 4491,
-    "pour": 2166,
-    "contre": 2194,
-    "abstention": 131,
-    "part": 67.17
+    "tenus": 6625,
+    "exprimes": 4455,
+    "pour": 2147,
+    "contre": 2178,
+    "abstention": 130,
+    "part": 67.25
    },
    "presence": {
     "jours": 130,
-    "presents": 92,
+    "presents": 93,
     "excuses": 17,
-    "part": 70.77
+    "part": 71.54,
+    "jours_votes": 85,
+    "presents_registre": 92
    },
    "presence_commission": null,
    "discours": 52,
@@ -10660,7 +11122,8 @@
      "url": "/pages_nominatives/ridel-chloe-27400"
     }
    ],
-   "cout_par_vote": 72.68,
+   "cout_par_vote": 72.05,
+   "remuneration_cumulee": 320974.34,
    "mois_mandat": 29
   },
   {
@@ -10686,18 +11149,20 @@
     "suppléant, Délégation à l'Assemblée parlementaire paritaire OEACP-UE"
    ],
    "votes": {
-    "tenus": 6686,
-    "exprimes": 6484,
-    "pour": 3471,
-    "contre": 2272,
-    "abstention": 741,
-    "part": 96.98
+    "tenus": 6625,
+    "exprimes": 6429,
+    "pour": 3439,
+    "contre": 2253,
+    "abstention": 737,
+    "part": 97.04
    },
    "presence": {
     "jours": 130,
     "presents": 127,
     "excuses": 0,
-    "part": 97.69
+    "part": 97.69,
+    "jours_votes": 115,
+    "presents_registre": 127
    },
    "presence_commission": null,
    "discours": 33,
@@ -10755,7 +11220,8 @@
      "url": "/pages_nominatives/rouge-andre-16027"
     }
    ],
-   "cout_par_vote": 50.34,
+   "cout_par_vote": 49.93,
+   "remuneration_cumulee": 320974.34,
    "mois_mandat": 29
   },
   {
@@ -10781,18 +11247,20 @@
     "vice-président, Délégation pour les relations avec le Canada"
    ],
    "votes": {
-    "tenus": 6686,
-    "exprimes": 5217,
-    "pour": 2615,
-    "contre": 2343,
-    "abstention": 259,
-    "part": 78.03
+    "tenus": 6625,
+    "exprimes": 5169,
+    "pour": 2586,
+    "contre": 2325,
+    "abstention": 258,
+    "part": 78.02
    },
    "presence": {
     "jours": 130,
-    "presents": 118,
+    "presents": 119,
     "excuses": 1,
-    "part": 90.77
+    "part": 91.54,
+    "jours_votes": 104,
+    "presents_registre": 118
    },
    "presence_commission": null,
    "discours": 15,
@@ -11085,7 +11553,8 @@
      "url": "/pages_nominatives/saeidi-arash-27401"
     }
    ],
-   "cout_par_vote": 62.57,
+   "cout_par_vote": 62.1,
+   "remuneration_cumulee": 320974.34,
    "mois_mandat": 29
   },
   {
@@ -11109,18 +11578,20 @@
     "membre, Délégation pour les relations avec les États-Unis"
    ],
    "votes": {
-    "tenus": 6686,
-    "exprimes": 6290,
-    "pour": 3402,
-    "contre": 2176,
-    "abstention": 712,
-    "part": 94.08
+    "tenus": 6625,
+    "exprimes": 6232,
+    "pour": 3370,
+    "contre": 2153,
+    "abstention": 709,
+    "part": 94.07
    },
    "presence": {
     "jours": 130,
     "presents": 123,
     "excuses": 0,
-    "part": 94.62
+    "part": 94.62,
+    "jours_votes": 111,
+    "presents_registre": 123
    },
    "presence_commission": null,
    "discours": 65,
@@ -11328,7 +11799,8 @@
      "url": "/pages_nominatives/sanchez-julien-27402"
     }
    ],
-   "cout_par_vote": 51.89,
+   "cout_par_vote": 51.5,
+   "remuneration_cumulee": 320974.34,
    "mois_mandat": 29
   },
   {
@@ -11343,6 +11815,7 @@
    "fin": null,
    "actif": true,
    "fonctions": [
+    "co-président, Intergroupe «Vins, denrées alimentaires de qualité et spiritueux»",
     "vice-président, Commission de l'agriculture et du développement rural"
    ],
    "commissions": [
@@ -11352,18 +11825,20 @@
    ],
    "delegations": [],
    "votes": {
-    "tenus": 6686,
-    "exprimes": 6262,
-    "pour": 3172,
-    "contre": 2913,
-    "abstention": 177,
-    "part": 93.66
+    "tenus": 6625,
+    "exprimes": 6209,
+    "pour": 3145,
+    "contre": 2888,
+    "abstention": 176,
+    "part": 93.72
    },
    "presence": {
     "jours": 130,
-    "presents": 124,
+    "presents": 125,
     "excuses": 0,
-    "part": 95.38
+    "part": 96.15,
+    "jours_votes": 113,
+    "presents_registre": 124
    },
    "presence_commission": null,
    "discours": 23,
@@ -11476,7 +11951,8 @@
      "url": "/pages_nominatives/sargiacomo-eric-23240"
     }
    ],
-   "cout_par_vote": 52.12,
+   "cout_par_vote": 51.7,
+   "remuneration_cumulee": 320974.34,
    "mois_mandat": 29
   },
   {
@@ -11504,18 +11980,20 @@
     "suppléant, Délégation à l'Assemblée parlementaire paritaire OEACP-UE"
    ],
    "votes": {
-    "tenus": 6686,
-    "exprimes": 5661,
-    "pour": 3095,
-    "contre": 2413,
+    "tenus": 6625,
+    "exprimes": 5605,
+    "pour": 3060,
+    "contre": 2392,
     "abstention": 153,
-    "part": 84.67
+    "part": 84.6
    },
    "presence": {
     "jours": 130,
     "presents": 121,
     "excuses": 4,
-    "part": 93.08
+    "part": 93.08,
+    "jours_votes": 110,
+    "presents_registre": 121
    },
    "presence_commission": null,
    "discours": 44,
@@ -11653,7 +12131,8 @@
      "url": "/pages_nominatives/satouri-mounir-16028"
     }
    ],
-   "cout_par_vote": 57.66,
+   "cout_par_vote": 57.27,
+   "remuneration_cumulee": 320974.34,
    "mois_mandat": 29
   },
   {
@@ -11679,18 +12158,20 @@
     "suppléant, Délégation pour les relations avec les pays de l'Asie du Sud"
    ],
    "votes": {
-    "tenus": 6686,
-    "exprimes": 3579,
-    "pour": 1841,
-    "contre": 1648,
+    "tenus": 6625,
+    "exprimes": 3545,
+    "pour": 1819,
+    "contre": 1636,
     "abstention": 90,
-    "part": 53.53
+    "part": 53.51
    },
    "presence": {
     "jours": 130,
-    "presents": 78,
+    "presents": 79,
     "excuses": 38,
-    "part": 60.0
+    "part": 60.77,
+    "jours_votes": 72,
+    "presents_registre": 78
    },
    "presence_commission": null,
    "discours": 39,
@@ -11778,7 +12259,8 @@
      "url": "/pages_nominatives/sbai-majdouline"
     }
    ],
-   "cout_par_vote": 91.2,
+   "cout_par_vote": 90.54,
+   "remuneration_cumulee": 320974.34,
    "mois_mandat": 29
   },
   {
@@ -11805,18 +12287,20 @@
     "membre, Délégation à l'Assemblée parlementaire euro-latino-américaine"
    ],
    "votes": {
-    "tenus": 6686,
-    "exprimes": 6162,
-    "pour": 3142,
-    "contre": 2717,
-    "abstention": 303,
-    "part": 92.16
+    "tenus": 6625,
+    "exprimes": 6108,
+    "pour": 3110,
+    "contre": 2697,
+    "abstention": 301,
+    "part": 92.2
    },
    "presence": {
     "jours": 130,
-    "presents": 124,
+    "presents": 125,
     "excuses": 0,
-    "part": 95.38
+    "part": 96.15,
+    "jours_votes": 113,
+    "presents_registre": 124
    },
    "presence_commission": null,
    "discours": 45,
@@ -11969,7 +12453,8 @@
      "url": "/pages_nominatives/smith-anthony-27403"
     }
    ],
-   "cout_par_vote": 52.97,
+   "cout_par_vote": 52.55,
+   "remuneration_cumulee": 320974.34,
    "mois_mandat": 29
   },
   {
@@ -11992,18 +12477,20 @@
     "suppléant, Délégation pour les relations avec le Mercosur"
    ],
    "votes": {
-    "tenus": 6686,
-    "exprimes": 6618,
-    "pour": 2911,
-    "contre": 2253,
-    "abstention": 1454,
-    "part": 98.98
+    "tenus": 6625,
+    "exprimes": 6560,
+    "pour": 2873,
+    "contre": 2236,
+    "abstention": 1451,
+    "part": 99.02
    },
    "presence": {
     "jours": 130,
     "presents": 129,
     "excuses": 0,
-    "part": 99.23
+    "part": 99.23,
+    "jours_votes": 118,
+    "presents_registre": 129
    },
    "presence_commission": null,
    "discours": 55,
@@ -12076,7 +12563,8 @@
      "url": "/pages_nominatives/sorel-malika-27404"
     }
    ],
-   "cout_par_vote": 49.32,
+   "cout_par_vote": 48.93,
+   "remuneration_cumulee": 320974.34,
    "mois_mandat": 29
   },
   {
@@ -12102,18 +12590,20 @@
     "suppléant, Délégation pour les relations avec l'Inde"
    ],
    "votes": {
-    "tenus": 6686,
-    "exprimes": 6279,
-    "pour": 3343,
-    "contre": 2225,
-    "abstention": 711,
-    "part": 93.91
+    "tenus": 6625,
+    "exprimes": 6236,
+    "pour": 3318,
+    "contre": 2210,
+    "abstention": 708,
+    "part": 94.13
    },
    "presence": {
     "jours": 130,
     "presents": 119,
     "excuses": 0,
-    "part": 91.54
+    "part": 91.54,
+    "jours_votes": 101,
+    "presents_registre": 119
    },
    "presence_commission": null,
    "discours": 49,
@@ -12221,7 +12711,8 @@
      "url": "/pages_nominatives/thionnet-pierre-romain-27405"
     }
    ],
-   "cout_par_vote": 51.98,
+   "cout_par_vote": 51.47,
+   "remuneration_cumulee": 320974.34,
    "mois_mandat": 29
   },
   {
@@ -12246,18 +12737,20 @@
     "suppléant, Délégation à l'Assemblée parlementaire paritaire OEACP-UE"
    ],
    "votes": {
-    "tenus": 6686,
-    "exprimes": 5807,
-    "pour": 3152,
-    "contre": 1980,
-    "abstention": 675,
-    "part": 86.85
+    "tenus": 6625,
+    "exprimes": 5768,
+    "pour": 3131,
+    "contre": 1963,
+    "abstention": 674,
+    "part": 87.06
    },
    "presence": {
     "jours": 130,
-    "presents": 111,
+    "presents": 113,
     "excuses": 0,
-    "part": 85.38
+    "part": 86.92,
+    "jours_votes": 102,
+    "presents_registre": 111
    },
    "presence_commission": null,
    "discours": 36,
@@ -12290,7 +12783,8 @@
      "url": "/pages_nominatives/tolassy-rody-27406"
     }
    ],
-   "cout_par_vote": 56.21,
+   "cout_par_vote": 55.65,
+   "remuneration_cumulee": 320974.34,
    "mois_mandat": 29
   },
   {
@@ -12305,6 +12799,7 @@
    "fin": null,
    "actif": true,
    "fonctions": [
+    "co-président, Intergroupe «Lutte contre la pauvreté»",
     "vice-président, Groupe des Verts/Alliance libre européenne"
    ],
    "commissions": [
@@ -12318,18 +12813,20 @@
     "suppléant, Délégation à l'Assemblée parlementaire euro-latino-américaine"
    ],
    "votes": {
-    "tenus": 6686,
-    "exprimes": 6239,
-    "pour": 3360,
-    "contre": 2725,
-    "abstention": 154,
-    "part": 93.31
+    "tenus": 6625,
+    "exprimes": 6183,
+    "pour": 3326,
+    "contre": 2704,
+    "abstention": 153,
+    "part": 93.33
    },
    "presence": {
     "jours": 130,
-    "presents": 125,
+    "presents": 126,
     "excuses": 0,
-    "part": 96.15
+    "part": 96.92,
+    "jours_votes": 116,
+    "presents_registre": 125
    },
    "presence_commission": null,
    "discours": 72,
@@ -12462,7 +12959,8 @@
      "url": "/pages_nominatives/toussaint-marie-15733"
     }
    ],
-   "cout_par_vote": 52.32,
+   "cout_par_vote": 51.91,
+   "remuneration_cumulee": 320974.34,
    "mois_mandat": 29
   },
   {
@@ -12489,18 +12987,20 @@
     "vice-président, Délégation pour les relations avec la Bosnie-Herzégovine et le Kosovo, y compris la commission parlementaire de stabilisation et d’association UE-Bosnie-Herzégovine et la commission parlementaire de stabilisation et  d’association UE-Kosovo"
    ],
    "votes": {
-    "tenus": 6686,
-    "exprimes": 6423,
-    "pour": 3229,
-    "contre": 2717,
+    "tenus": 6625,
+    "exprimes": 6419,
+    "pour": 3228,
+    "contre": 2714,
     "abstention": 477,
-    "part": 96.07
+    "part": 96.89
    },
    "presence": {
     "jours": 130,
-    "presents": 96,
+    "presents": 98,
     "excuses": 0,
-    "part": 73.85
+    "part": 75.38,
+    "jours_votes": 91,
+    "presents_registre": 96
    },
    "presence_commission": null,
    "discours": 42,
@@ -12598,7 +13098,8 @@
      "url": "/pages_nominatives/trochu-laurence-27407"
     }
    ],
-   "cout_par_vote": 50.82,
+   "cout_par_vote": 50.0,
+   "remuneration_cumulee": 320974.34,
    "mois_mandat": 29
   },
   {
@@ -12625,18 +13126,20 @@
     "suppléant, Délégation à l'Assemblée parlementaire de l'Union pour la Méditerranée"
    ],
    "votes": {
-    "tenus": 6686,
-    "exprimes": 4684,
-    "pour": 2548,
-    "contre": 1579,
-    "abstention": 557,
-    "part": 70.06
+    "tenus": 6625,
+    "exprimes": 4643,
+    "pour": 2523,
+    "contre": 1565,
+    "abstention": 555,
+    "part": 70.08
    },
    "presence": {
     "jours": 130,
     "presents": 111,
     "excuses": 5,
-    "part": 85.38
+    "part": 85.38,
+    "jours_votes": 87,
+    "presents_registre": 111
    },
    "presence_commission": null,
    "discours": 46,
@@ -12769,7 +13272,8 @@
      "url": "/pages_nominatives/valet-matthieu-27408"
     }
    ],
-   "cout_par_vote": 69.68,
+   "cout_par_vote": 69.13,
+   "remuneration_cumulee": 320974.34,
    "mois_mandat": 29
   },
   {
@@ -12794,18 +13298,20 @@
     "suppléant, Délégation à l'Assemblée parlementaire de l'Union pour la Méditerranée"
    ],
    "votes": {
-    "tenus": 6686,
-    "exprimes": 6283,
-    "pour": 3311,
-    "contre": 2240,
-    "abstention": 732,
-    "part": 93.97
+    "tenus": 6625,
+    "exprimes": 6230,
+    "pour": 3278,
+    "contre": 2222,
+    "abstention": 730,
+    "part": 94.04
    },
    "presence": {
     "jours": 130,
-    "presents": 121,
+    "presents": 122,
     "excuses": 0,
-    "part": 93.08
+    "part": 93.85,
+    "jours_votes": 111,
+    "presents_registre": 121
    },
    "presence_commission": null,
    "discours": 16,
@@ -12893,7 +13399,8 @@
      "url": "/pages_nominatives/varaut-alexandre-27409"
     }
    ],
-   "cout_par_vote": 51.95,
+   "cout_par_vote": 51.52,
+   "remuneration_cumulee": 320974.34,
    "mois_mandat": 29
   },
   {
@@ -12919,18 +13426,20 @@
     "suppléant, Délégation pour les relations avec la République populaire de Chine"
    ],
    "votes": {
-    "tenus": 2425,
-    "exprimes": 2379,
-    "pour": 1021,
-    "contre": 1333,
-    "abstention": 25,
-    "part": 98.1
+    "tenus": 2395,
+    "exprimes": 2354,
+    "pour": 1013,
+    "contre": 1318,
+    "abstention": 23,
+    "part": 98.29
    },
    "presence": {
     "jours": 66,
-    "presents": 63,
+    "presents": 64,
     "excuses": 0,
-    "part": 95.45
+    "part": 96.97,
+    "jours_votes": 57,
+    "presents_registre": 63
    },
    "presence_commission": null,
    "discours": 18,
@@ -13017,7 +13526,8 @@
     }
    ],
    "hatvp": [],
-   "cout_par_vote": 70.97,
+   "cout_par_vote": 69.41,
+   "remuneration_cumulee": 163400.7,
    "mois_mandat": 15
   },
   {
@@ -13041,18 +13551,20 @@
     "suppléant, Délégation à l'Assemblée parlementaire euro-latino-américaine"
    ],
    "votes": {
-    "tenus": 6566,
-    "exprimes": 5852,
-    "pour": 3182,
-    "contre": 1998,
-    "abstention": 672,
-    "part": 89.13
+    "tenus": 6509,
+    "exprimes": 5809,
+    "pour": 3156,
+    "contre": 1982,
+    "abstention": 671,
+    "part": 89.25
    },
    "presence": {
     "jours": 122,
     "presents": 106,
     "excuses": 0,
-    "part": 86.89
+    "part": 86.89,
+    "jours_votes": 98,
+    "presents_registre": 106
    },
    "presence_commission": null,
    "discours": 15,
@@ -13175,7 +13687,8 @@
      "url": "/pages_nominatives/werbrouck-severine-27410"
     }
    ],
-   "cout_par_vote": 51.93,
+   "cout_par_vote": 51.54,
+   "remuneration_cumulee": 299368.52,
    "mois_mandat": 27
   },
   {
@@ -13202,18 +13715,20 @@
     "membre, Délégation pour les relations avec le Canada"
    ],
    "votes": {
-    "tenus": 6686,
-    "exprimes": 5638,
-    "pour": 2388,
-    "contre": 3187,
+    "tenus": 6625,
+    "exprimes": 5605,
+    "pour": 2376,
+    "contre": 3166,
     "abstention": 63,
-    "part": 84.33
+    "part": 84.6
    },
    "presence": {
     "jours": 130,
     "presents": 108,
     "excuses": 5,
-    "part": 83.08
+    "part": 83.08,
+    "jours_votes": 93,
+    "presents_registre": 108
    },
    "presence_commission": null,
    "discours": 42,
@@ -13411,7 +13926,8 @@
      "url": "/pages_nominatives/yon-courtin-stephanie-9257"
     }
    ],
-   "cout_par_vote": 57.89,
+   "cout_par_vote": 57.27,
+   "remuneration_cumulee": 320974.34,
    "mois_mandat": 29
   }
  ]

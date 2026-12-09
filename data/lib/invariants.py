@@ -71,3 +71,14 @@ def unite_de_comptage(unite: str | None, nom: str) -> str:
     if unite not in UNITES_DE_COMPTAGE:
         _echouer(nom, [f"unité de comptage {unite!r} ; attendu l'une de {UNITES_DE_COMPTAGE}"])
     return unite
+
+
+def jours_presents_au_moins_jours_votes(elus: Iterable[dict], *, nom: str, identifiant: str = "id") -> None:
+    """Un élu qui a voté un jour donné était présent ce jour-là : jours présents ≥ jours où il a voté, pour chaque élu."""
+    ecarts = []
+    for elu in elus:
+        p = elu["presence"]
+        if p["presents"] < p["jours_votes"]:
+            ecarts.append(f"{elu[identifiant]} : {p['presents']} jours présents < {p['jours_votes']} jours avec un vote")
+    if ecarts:
+        _echouer(nom, ecarts)
