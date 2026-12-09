@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { agreger, dateFr, libCirco, libLieuCirco, pct, placer, siegesHemicycle, type Depute, type Groupe } from './deputes.ts';
+import { agreger, dateFr, libCirco, libLieuCirco, pct, placer, rangsEquilibres, siegesHemicycle, type Depute, type Groupe } from './deputes.ts';
 import data from '../data/deputes.json' with { type: 'json' };
 
 const D = data.deputes as unknown as Depute[];
@@ -79,4 +79,9 @@ test('pct, agreger, dateFr, libCirco', () => {
   assert.deepEqual(a, { sol: 75, ord: 25, com: 30, n: 2 });
   assert.equal(dateFr('2026-08-05'), '5 août 2026'); assert.equal(dateFr('2024-07-01'), '1er juillet 2024');
   assert.equal(libCirco({ z: 'metropole', d: 'Paris', dn: '75', c: 1 } as Depute), 'Paris (75), 1re circonscription');
+});
+
+test('rangsEquilibres : 81 sièges sur 5 rangées, écart entre rangées proche de l’écart entre sièges', () => {
+  assert.equal(rangsEquilibres(81), 5);
+  assert.equal(siegesHemicycle(81, rangsEquilibres(81)).sieges.length, 81);
 });

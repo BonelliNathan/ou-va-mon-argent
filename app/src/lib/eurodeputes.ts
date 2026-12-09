@@ -1,5 +1,5 @@
 // Page /eurodeputes/ : types et placement dans l'hémicycle. Données : src/data/eurodeputes.json.
-import { siegesHemicycle, type Siege } from './deputes';
+import { rangsEquilibres, siegesHemicycle, type Siege } from './deputes';
 
 export type VotesElu = { tenus: number; exprimes: number; pour: number; contre: number; abstention: number; part: number | null };
 export type PresenceElu = { jours: number; presents: number; excuses: number; part: number | null; jours_votes: number; presents_registre: number };
@@ -33,5 +33,5 @@ export function placerEuro(elus: Elu[], groupes: GroupeEuro[], total: number): (
 }
 
 export function hemicycleEuro(total: number): { sieges: Siege[]; rayon: number } {
-  return siegesHemicycle(total, 8);
+  return siegesHemicycle(total, rangsEquilibres(total));
 }

@@ -48,6 +48,31 @@ export function siegesHemicycle(total = 577, rangs = 10, centre = { x: 320, y: 3
   return { sieges: bruts.map((s, i) => ({ ...s, i, r: rayon })), rayon };
 }
 
+/**
+ * Nombre de rangées qui donne un hémicycle régulier : l'écart entre deux rangées
+ * est le plus proche de l'écart entre deux sièges voisins sur la rangée la plus serrée.
+ */
+export function rangsEquilibres(total: number, rMin = 118, rMax = 304, maxRangs = 12): number {
+  let meilleur = 2;
+  let ecartMin = Infinity;
+  for (let rangs = 2; rangs <= maxRangs; rangs++) {
+    const { espRangs, espArc } = espacements(total, rangs, rMin, rMax);
+    const ecart = Math.abs(Math.log(espRangs / espArc));
+    if (ecart < ecartMin) { ecartMin = ecart; meilleur = rangs; }
+  }
+  return meilleur;
+}
+
+function espacements(total: number, rangs: number, rMin: number, rMax: number): { espRangs: number; espArc: number } {
+  const { sieges } = siegesHemicycle(total, rangs, undefined, rMin, rMax);
+  const parRang = Array.from({ length: rangs }, (_, k) => sieges.filter((s) => s.rang === k).length);
+  const rayons = Array.from({ length: rangs }, (_, k) => rMin + (k * (rMax - rMin)) / (rangs - 1));
+  return {
+    espRangs: (rMax - rMin) / (rangs - 1),
+    espArc: Math.min(...rayons.map((R, k) => (Math.PI * R) / Math.max(1, parRang[k] - 1))),
+  };
+}
+
 /** Répartit les sièges (triés gauche → droite) entre les groupes dans l'ordre usuel ; les sièges sans titulaire sont à la fin. */
 export function placer(deputes: Depute[], groupes: Groupe[], total = 577): (Depute | null)[] {
   const ordre = [...groupes].sort((a, b) => ORDRE_GROUPES.indexOf(a.code) - ORDRE_GROUPES.indexOf(b.code));
