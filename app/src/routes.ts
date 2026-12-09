@@ -1,7 +1,7 @@
 // Table des pages : chemin, vue, titre, description, indexation. Lu aussi par scripts/prerender.mjs (Node) ;
 // seul import : le JSON des niches, pour que la description de /niches-fiscales/ suive les données.
 import niches from './data/niches.json' with { type: 'json' };
-export type Page = 'accueil' | 'recap' | 'niches' | 'deputes' | 'europe' | 'aide' | 'marches' | 'prix' | 'argent' | 'methode' | 'questions' | 'donnees' | 'accessibilite' | 'facile' | 'introuvable';
+export type Page = 'accueil' | 'recap' | 'niches' | 'deputes' | 'eurodeputes' | 'europe' | 'aide' | 'marches' | 'prix' | 'argent' | 'methode' | 'questions' | 'donnees' | 'accessibilite' | 'facile' | 'introuvable';
 export type RouteDef = {
   path: string;
   page: Page;
@@ -33,6 +33,9 @@ export const ROUTES: RouteDef[] = [
   { path: '/deputes/', page: 'deputes', mode: 'simple', data: [],
     title: `Ce que coûte un député : salaire, avantages, hémicycle et participation aux votes · ${SITE}`,
     description: 'Indemnité, dotation de frais, collaborateurs, transports, retraite d’un député en 2026 (Assemblée nationale), l’hémicycle des 577 sièges par groupe politique, et la participation de chaque député aux scrutins publics et aux commissions.' },
+  { path: '/eurodeputes/', page: 'eurodeputes', mode: 'simple', data: [],
+    title: `Eurodéputés élus en France : salaire, moyens, groupes, votes et présence · ${SITE}`,
+    description: 'Salaire et moyens d’un député européen, groupes des élus en France, votes par appel nominal et registre de présence, d’après le Parlement européen et les actes publiés.' },
   { path: '/aide/', page: 'aide', mode: 'simple', og: 'og/aide.png', data: ['aide-app.json', 'simulateur.json'],
     title: `Aide publique au développement de la France : où va l’argent ? · ${SITE}`,
     description: 'Ce que la France paie pour l’aide au développement, en direct ou via les organisations internationales et l’Union européenne, d’après l’OCDE (2024). Dons et prêts séparés, chiffres sourcés.' },

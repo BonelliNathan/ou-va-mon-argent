@@ -833,6 +833,7 @@ main { padding-bottom: var(--sp-16); }
 .dp-recherche select { min-height: 44px; padding: 0 var(--sp-3); border: 1.5px solid var(--c-rule); background: var(--c-surface); color: var(--c-ink); font: inherit; }
 .dp-recherche { display: grid; gap: var(--sp-1); max-width: 26rem; font-size: var(--fs-sm); font-weight: var(--fw-semibold); }
 .dp-recherche input { min-height: 44px; padding: 0 var(--sp-3); border: 1.5px solid var(--c-rule); background: var(--c-surface); color: var(--c-ink); font: inherit; font-weight: 400; }
+.ep-photo { width: 4.5rem; height: 6rem; object-fit: cover; flex: none; }
 .dp-fiche { display: grid; gap: var(--sp-3); align-content: start; height: 28rem; overflow: auto; padding: var(--sp-5); background: var(--c-surface); border: 1.5px solid var(--c-rule); }
 .dp-fiche--vide { color: var(--c-ink-2); }
 .dp-fiche p { margin: 0; }

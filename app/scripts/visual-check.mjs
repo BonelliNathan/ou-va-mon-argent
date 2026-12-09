@@ -79,12 +79,12 @@ for (const w of WIDTHS) {
     if (!noShots) await page.screenshot({ path: path.join(out, `${w}-accueil.png`), fullPage: true });
   }
   { // /europe/ et /deputes/ (pas de mode Simple/Détaillé)
-    for (const s of ['europe', 'deputes']) {
+    for (const s of ['europe', 'deputes', 'eurodeputes']) {
       const lien = page.locator(`[data-sujet="${s}"]`);
       if (await lien.count()) await lien.first().click();
       else await page.goto(url + s + '/', { waitUntil: 'networkidle' });
       await page.waitForLoadState('networkidle');
-      if (s === 'deputes') await page.waitForSelector('.dp-hemi');
+      if (s === 'deputes' || s === 'eurodeputes') await page.waitForSelector('.dp-hemi');
       await page.waitForTimeout(500);
       const r = await page.evaluate(mesureOverflow);
       report.push({ tag: `${w}-${s}`, ...r });

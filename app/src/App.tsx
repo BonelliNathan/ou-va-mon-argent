@@ -8,6 +8,7 @@ import { Europe } from './components/Europe';
 import { Niches } from './components/Niches';
 import { Recap } from './components/Recap';
 const Deputes = lazy(() => import('./components/Deputes').then((m) => ({ default: m.Deputes })));
+const Eurodeputes = lazy(() => import('./components/Eurodeputes').then((m) => ({ default: m.Eurodeputes })));
 import { useSimulateur } from './hooks/useSimulateur';
 import { useMonArgent } from './hooks/useMonArgent';
 import { BrandMark } from './components/Brand';
@@ -35,6 +36,7 @@ const MODES: { value: Mode; label: string }[] = [
 const PIED: [string, string][] = [
   ['/methode/', 'Méthode'],
   ['/deputes/', 'Ce que coûte un député'],
+  ['/eurodeputes/', 'Eurodéputés élus en France'],
   ['/questions-frequentes/', 'Questions fréquentes'],
   ['/donnees/', 'Données à télécharger'],
   ['/lecture-facile/', 'Facile à lire'],
@@ -246,7 +248,7 @@ export default function App() {
             </div>
           </>
         ) : (
-          route.page === 'accueil' ? <Accueil sim={sim} /> : route.page === 'europe' ? <Europe sim={sim} /> : route.page === 'recap' ? <Recap sim={sim} argent={argent} /> : route.page === 'niches' ? <Niches /> : route.page === 'deputes' ? <Suspense fallback={<div className="ui-container"><div className="ui-skeleton" style={{ height: 520 }} aria-label="Chargement de la page" /></div>}><Deputes /></Suspense> : <ContentPage page={route.page} />
+          route.page === 'accueil' ? <Accueil sim={sim} /> : route.page === 'europe' ? <Europe sim={sim} /> : route.page === 'recap' ? <Recap sim={sim} argent={argent} /> : route.page === 'niches' ? <Niches /> : route.page === 'deputes' ? <Suspense fallback={<div className="ui-container"><div className="ui-skeleton" style={{ height: 520 }} aria-label="Chargement de la page" /></div>}><Deputes /></Suspense> : route.page === 'eurodeputes' ? <Suspense fallback={<div className="ui-container"><div className="ui-skeleton" style={{ height: 520 }} aria-label="Chargement de la page" /></div>}><Eurodeputes /></Suspense> : <ContentPage page={route.page} />
         )}
       </main>
 

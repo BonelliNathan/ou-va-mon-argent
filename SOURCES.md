@@ -172,6 +172,26 @@ Limites retenues sur la page : pas de taux de présence officiel en séance ; un
 - **API locale** : `/deputes` et `/deputes/<id>` recollent les lignes HATVP (`ht`) et exposent `vacants`.
 - **Hémicycle** : l'incompatibilité est signalée par une pastille de notification rouge « ! » sur le siège, agrandie pour rester visible à 360 px.
 
+## Page Eurodéputés (8 décembre 2026)
+
+Script : `data/eurodeputes/build_eurodeputes.py`. JSON : `app/src/data/eurodeputes.json` et `app/public/eurodeputes.json`. Fact-check : `docs/eurodeputes-factcheck.md`. Les XML bruts restent dans `data/raw/` (ignoré par git).
+
+| Indicateur | Source relue | Valeur au 8 décembre 2026 |
+|---|---|---|
+| Sièges de la France | Décision (UE) 2023/2061, article 3, CELEX 32023D2061 | 81 |
+| Élus en fonction | API `data.europarl.europa.eu` `show-current`, pays FR | 80, donc 1 siège sans titulaire |
+| Salaire brut mensuel | Statut 2005/684 art. 10 (38,5 %), règlement 2016/300 (112,5 % du grade 16 échelon 3), JO C/2025/6564 (AD16/3 = 25 986,17 €) | 11 255,26 € |
+| Frais généraux | Décision du Bureau, CELEX 32024D02814 | 4 950 € par mois |
+| Indemnité journalière | Modification CELEX 32026D00685, depuis le 1er février 2026 | 359 € |
+| Plafond assistants | Modification CELEX 32025D06778, depuis le 1er juillet 2025 | 32 072 € par mois |
+| Voyages dans l'État d'élection | Même décision M5, article 23 | 24 allers-retours ; 26 000 km en voiture pour la France |
+| Votes | XML `VOTE_ROLLCALL_PLENARY`, intentions exclues | 119 jours, du 17 juillet 2024 au 26 novembre 2026 |
+| Présence en plénière | XML `LIST_ATTEND_PLENARY` | 130 jours |
+| Présence en commission, questions, rapports, amendements | Non fournis par personne dans les flux lus | non estimés |
+| HATVP | `liste.csv`, mandat contenant « Europe », nom unique | joint, sans patrimoine |
+
+Le net après impôt européen n'est pas recalculé (barème du règlement 260/68 non appliqué). Aucune personne n'est nommée pour une sanction ou une condamnation : aucune décision de ce type n'a été versée au dossier de la page.
+
 ## Prochaines étapes
 
 État au 3 déc. 2026 : voir `docs/feuille-de-route-restante.md` (état du projet en 10 lignes, priorités, actions pour Nathan).
@@ -210,6 +230,8 @@ curl -sS "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/go
 
 Ajouter une ligne datée (heure de Paris) à chaque passage.
 
+- **2026-12-08** — Page `/eurodeputes/` : 80 élus en fonction sur 81 sièges (décision 2023/2061). Salaire brut 11 255,26 € calculé depuis le statut (38,5 %), le règlement 2016/300 (112,5 %) et le barème AD16 échelon 3 (25 986,17 €). Frais généraux 4 950 €, indemnité journalière 359 €, assistants 32 072 €. Votes nominaux : 119 jours du 17 juillet 2024 au 26 novembre 2026. Présence en plénière : 130 jours. Présence en commission, questions, rapports et amendements non publiés par personne : non estimés. Script `data/eurodeputes/build_eurodeputes.py`. Endpoints `/eurodeputes` et `/eurodeputes/<id>`.
+- **2026-12-08** — Page `/eurodeputes/` : 80 élus en fonction sur 81 sièges (décision 2023/2061). Salaire brut 11 255,26 € calculé depuis le statut (38,5 %), le règlement 2016/300 (112,5 %) et le barème AD16 échelon 3 (25 986,17 €). Frais généraux 4 950 €, indemnité journalière 359 €, assistants 32 072 €. Votes nominaux : 119 jours du 17 juillet 2024 au 26 novembre 2026. Présence en plénière : 130 jours. Présence en commission, questions, rapports et amendements non publiés par personne : non estimés. Script `data/eurodeputes/build_eurodeputes.py`. Endpoints `/eurodeputes` et `/eurodeputes/<id>`.
 - **2026-12-08** — Bloc « Ce que coûte la dette chaque année » : intérêts D.41 versés par toutes les administrations publiques (Eurostat gov_10a_main), 65,7 Md€ en 2025 (2,2 % du PIB), série 2005-2025 ; comparaison avec le budget de l'État (programme 117 et mission « Engagements financiers », 2025 exécuté, 2026 voté, 2027 proposé). Script `data/dette/build_interets.py`. Endpoint `/dette/interets`.
 - **2026-12-07** — Bloc « À qui on doit la dette » (branche `dette-detenteurs`, non fusionnée) : jeu DET2 de la Banque de France (Webstat), script `data/dette/build_dette.py`, encours des titres de l'État 2 659,8 Md€ au 2e trimestre 2026 (valeur de marché), dont 59,66 % détenus par des investisseurs étrangers (non-résidents). Libellés en langage courant ; exemples de catégories d'investisseurs cités d'après le rapport d'activité 2025 de l'Agence France Trésor (PDF sur Vie publique, le site aft.gouv.fr bloque les robots). Endpoint `/dette/detenteurs`.
 - **2026-12-06 soir** — Page `/deputes/` (branche `deputes-v2`) : pastille d’incompatibilité (LO141-1 et répertoire des élus du 20 novembre 2026), plafond DGCL affiché à part, HATVP sans patrimoine, ancienneté depuis 1997, questions, déports, missions, montant par scrutin calculé par le site. Script `data/deputes/build_deputes.py`.

@@ -26,6 +26,9 @@ Endpoints (JSON ; ?format=csv pour du CSV ; ?limit=&offset= pour paginer) :
   /deputes?groupe=RN&q=martin&situation=incompatibilite
                                   députés en exercice (lignes HATVP par année dans `ht`, sièges vacants dans `vacants`). situation = incompatibilite | fonction | deport | mission | mandat
   /deputes/<id>                   un député (ex. /deputes/PA793214), plus le barème de rémunération
+  /eurodeputes?groupe=PPE&q=keller
+                                  eurodéputés élus en France (en fonction et mandats clos de la législature)
+  /eurodeputes/<id>               un eurodéputé (identifiant MEP), plus le barème
 Paramètre `sort` : nom de colonne, préfixe '-' pour décroissant.
 Les JSON du site (recap, niches, députés, dette) sont lus dans app/src/data/ s'ils n'existent pas sous data/.
 """
@@ -224,6 +227,21 @@ def route(path: str, q: dict):
         if not hit:
             return 404, {"error": "député inconnu", "id": ident}, None, {}
         return 200, {"meta": d.get("meta") or {}, "remuneration": d.get("remuneration"), "depute": hit}, None, {}
+    if path == "/eurodeputes":
+        d = _load("eurodeputes.json") or {}
+        rows = list(d.get("elus") or [])
+        if q.get("groupe") and "groupe" not in q:
+            q = {**q, "groupe": q["groupe"]}
+        rows = _filter(rows, q, text_fields=("nom", "prenom", "id", "parti"), eq=(("groupe", "groupe"),))
+        meta = {k: v for k, v in d.items() if k != "elus"}
+        return 200, None, rows, meta
+    if path.startswith("/eurodeputes/"):
+        ident = path.split("/")[2]
+        d = _load("eurodeputes.json") or {}
+        hit = next((r for r in d.get("elus") or [] if str(r.get("id") or "") == ident), None)
+        if not hit:
+            return 404, {"error": "eurodéputé inconnu", "id": ident}, None, {}
+        return 200, {"meta": d.get("meta") or {}, "remuneration": d.get("remuneration"), "elu": hit}, None, {}
 
     return 404, {"error": "endpoint inconnu", "voir": "/health"}, None, {}
 
