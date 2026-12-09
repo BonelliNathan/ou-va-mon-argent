@@ -128,6 +128,18 @@ La page [Députés](/deputes/) reprend les montants officiels de 2026 et les don
 
 L’hémicycle est un dessin simplifié : les groupes sont rangés de la gauche vers la droite dans l’ordre usuel, ce n’est pas le plan officiel des places (le numéro de siège officiel figure sur chaque fiche).
 
+## Eurodéputés élus en France
+
+La page [Eurodéputés](/eurodeputes/) est produite par `data/eurodeputes/build_eurodeputes.py`. Il relit les actes de l’Office des publications et l’API du Parlement européen (CC BY 4.0), puis écrit `app/src/data/eurodeputes.json` (copie : [eurodeputes.json](/eurodeputes.json)).
+
+Au 8 décembre 2026, la décision 2023/2061 fixe 81 sièges pour la France. L’API en compte 80 en fonction. Le siège sans titulaire est dessiné en creux. Quatre mandats de cette législature sont déjà clos : le nombre de personnes passées par un siège peut donc dépasser 81.
+
+Le salaire brut, 11 255,26 € par mois, est le produit relu dans les textes : 38,5 % du traitement de base d’un juge de la Cour de justice, et ce traitement vaut 112,5 % du grade AD16, échelon 3 du barème des fonctionnaires (25 986,17 €). Le net après impôt européen n’est pas recalculé. Les frais généraux sont de 4 950 € par mois, l’indemnité journalière de 359 €, le plafond d’assistance de 32 072 € par mois depuis le 1er juillet 2025. Ces trois montants ne sont pas un revenu.
+
+Les votes sont les appels nominaux en plénière du 17 juillet 2024 au 26 novembre 2026 (119 jours). Les intentions et les corrections ne sont pas comptées. Le registre de présence couvre 130 jours. La présence en commission n’est pas publiée par le Parlement : elle n’est pas estimée. Les questions écrites, les rapports et les amendements ne sont pas agrégés par personne dans les flux lus. Le coût par vote est un calcul du site (salaire brut × mois de mandat ÷ votes nominaux auxquels l’élu a participé). Il ne compte ni la commission ni le travail hors séance, et la page n’en fait pas un classement.
+
+Les groupes affichés sont ceux de l’API, y compris quand la personne préside le groupe (ce rôle n’est pas un membership « membre »). L’ordre de l’hémicycle est une convention de lecture, pas le plan de salle.
+
 ## À qui on doit la dette
 
 Les chiffres du bloc « À qui on doit la dette », sur le [ticket de la France](/ticket-de-la-france/#detenteurs), viennent du jeu DET2 de la Banque de France (portail Webstat) : détention des titres de l’État (secteur S13111) par les résidents et les non-résidents, en valeur de marché. Le fichier brut est `data/dette/raw/Webstat_Export_fr_DET2.csv` ; le script `data/dette/build_dette.py` en tire `dette.json`. Aucun montant n’est saisi à la main. Sur la page, les non-résidents sont appelés « investisseurs étrangers » et les résidents « investisseurs en France » ; les termes statistiques restent dans les définitions et les infos-bulles.

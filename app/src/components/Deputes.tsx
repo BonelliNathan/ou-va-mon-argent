@@ -302,6 +302,7 @@ export function Deputes() {
             <p className="dp-intro">La question : combien l’État verse-t-il à un député, en salaire et en avantages, et que disent les données officielles de sa participation aux votes et aux commissions ?</p>
             <p className="dp-intro">Un député touche une <Terme t="indemnité parlementaire">indemnité</Terme> identique pour tous (sauf une majoration pour certaines fonctions). À côté, des enveloppes servent à travailler : une <Terme t="DFP">dotation de frais</Terme>, un <Terme t="crédit collaborateurs">crédit collaborateurs</Terme>, des transports. Ce n’est pas un salaire. Les montants du ticket sont ceux de 2026.</p>
             <p className="dp-intro">Plus bas, l’<Terme t="hémicycle">hémicycle</Terme> permet de voir chaque député : son groupe, et sa participation aux scrutins publics et aux réunions de commission, d’après les données ouvertes de l’Assemblée.</p>
+            <p className="dp-intro">Les députés européens élus en France sont sur une page à part : <a href={href('/eurodeputes/')}>eurodéputés</a>.</p>
           </div>
           <div className="dp-ticket">
           <Metrics title="Ce que coûte un député" sub="Montants officiels 2026, par mois (brut sauf mention)" source="Source : Assemblée nationale, fiche de synthèse n° 7 (janvier 2026), budget 2026 de l’Assemblée."

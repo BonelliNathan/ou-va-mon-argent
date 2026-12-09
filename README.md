@@ -65,6 +65,8 @@ python3 -m connectors ofgl --since 2024
 python3 -m connectors all --since 2024
 python3 api/serve.py   # http://127.0.0.1:8765/ lecture seule
 #  /health  /recap  /dette  /dette/detenteurs  /dette/interets  /niches  /deputes?groupe=RN&q=  /deputes/PA793214
+#  /eurodeputes?groupe=PPE&q=  /eurodeputes/<id>   élus français au Parlement européen (app/src/data/eurodeputes.json)
+#  /eurodeputes?groupe=PPE&q=  /eurodeputes/<id>   élus français au Parlement européen (app/src/data/eurodeputes.json)
 #  (plus communes, APD, marchés — voir la docstring de api/serve.py)
 #  /deputes : lignes HATVP par année dans `ht` (app/public/deputes-declarations.json), sièges vacants dans `vacants`
 ```

@@ -16,3 +16,4 @@ data/raw/_bulk/
 data/raw/_hourly_calls.json
 data/raw/_scrape_cache/
 data/raw/deputes/
+data/raw/eurodeputes/

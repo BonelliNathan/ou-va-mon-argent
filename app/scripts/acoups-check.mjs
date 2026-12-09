@@ -15,7 +15,7 @@ const stop = () => { try { process.kill(-srv.pid); } catch { /* déjà arrêté 
 const B = `http://127.0.0.1:${port}/ou-va-mon-argent/`;
 for (let i = 0; i < 60; i++) { try { await fetch(B); break; } catch { await new Promise((r) => setTimeout(r, 200)); } }
 
-const PAGES = process.env.PAGES != null ? process.env.PAGES.split(',').filter((x) => x !== '-').map((x) => (x === '/' ? '' : x)) : ['', 'aide/', 'deputes/', 'europe/', 'marches/', 'prix/', 'mon-argent/', 'mon-argent/detaille/', 'aide/detaille/', 'marches/detaille/', 'methode/', 'questions-frequentes/', 'donnees/'];
+const PAGES = process.env.PAGES != null ? process.env.PAGES.split(',').filter((x) => x !== '-').map((x) => (x === '/' ? '' : x)) : ['', 'aide/', 'deputes/', 'eurodeputes/', 'europe/', 'marches/', 'prix/', 'mon-argent/', 'mon-argent/detaille/', 'aide/detaille/', 'marches/detaille/', 'methode/', 'questions-frequentes/', 'donnees/'];
 // Parcours du simulateur complet : à chaque question, un choix puis « Suivant » (mode simple et détaillé, jusqu'au ticket).
 const PARCOURS = { 'mon-argent/': 6, 'mon-argent/detaille/': 11 };
 const LARGEURS = [390, 1280];

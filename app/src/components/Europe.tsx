@@ -61,6 +61,7 @@ export function Europe({ sim }: { sim: Simulateur | null }) {
               <p className="ui-hero__src">
                 <span>Source{NB}: <a href={JAUNE} target="_blank" rel="noreferrer">annexe «{NB}Relations financières avec l’Union européenne{NB}» au projet de loi de finances pour 2027</a> (p.{NB}63, 64, 157, 158){sim ? <>, <a href={sim.population.source_url}>{sim.population.source}</a></> : null}.</span>{' '}
                 <span>Fiabilité{NB}: vérifié, chaque chiffre relu dans le document.</span>
+                <span> Les députés européens élus en France : <a href={href('/eurodeputes/')}>salaire, moyens et votes</a>.</span>
               </p>
             </div>
             <div className="ui-hero__metrics">

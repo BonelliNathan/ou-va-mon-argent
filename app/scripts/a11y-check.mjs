@@ -36,6 +36,11 @@ for (const w of [390, 1280]) {
   await p.locator('.dp-siege:not([data-vide])').nth(300).click();
   await p.locator('.dp-chip').nth(2).click();
   await runAxe(`${w}-deputes-fiche-filtre`);
+  await p.goto(url + 'eurodeputes/', { waitUntil: 'networkidle' });
+  await p.waitForSelector('.dp-hemi');
+  await runAxe(`${w}-eurodeputes`);
+  await p.locator('.dp-siege:not([data-vide])').nth(10).click();
+  await runAxe(`${w}-eurodeputes-fiche`);
   await p.click('[data-sujet="europe"]');
   await runAxe(`${w}-europe`);
   await p.click('.ui-hero__metrics .ui-partage__btn');
