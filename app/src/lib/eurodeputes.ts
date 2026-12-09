@@ -2,7 +2,7 @@
 import { siegesHemicycle, type Siege } from './deputes';
 
 export type VotesElu = { tenus: number; exprimes: number; pour: number; contre: number; abstention: number; part: number | null };
-export type PresenceElu = { jours: number; presents: number; excuses: number; part: number | null };
+export type PresenceElu = { jours: number; presents: number; excuses: number; part: number | null; jours_votes: number; presents_registre: number };
 export type DeclarationParlement = { date: string | null; titre: string | null; url: string | null };
 export type LigneHatvpEuro = { annee: string; type: string | null; url: string };
 export type Elu = {
@@ -12,7 +12,7 @@ export type Elu = {
   fonctions: string[]; commissions: string[]; delegations: string[];
   votes: VotesElu; presence: PresenceElu; presence_commission: null;
   discours: number | null; declarations: DeclarationParlement[]; hatvp: LigneHatvpEuro[];
-  cout_par_vote: number | null; mois_mandat: number | null;
+  cout_par_vote: number | null; remuneration_cumulee: number | null; mois_mandat: number | null;
 };
 export type GroupeEuro = { code: string; nom: string; couleur: string; n: number; part: number | null; ordre: number };
 

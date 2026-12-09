@@ -62,12 +62,12 @@ function Fiche({ e }: { e: Elu | null }) {
       <div className="dp-fiche__bloc">
         <p className="dp-fiche__h">Votes par appel nominal</p>
         <p className="dp-fiche__fait">{frNum(e.votes.exprimes, 0)} exprimés sur {frNum(e.votes.tenus, 0)} pendant le mandat ({e.votes.part == null ? '—' : `${frNum(e.votes.part, 1)} %`}). Pour {frNum(e.votes.pour, 0)}, contre {frNum(e.votes.contre, 0)}, abstention {frNum(e.votes.abstention, 0)}.</p>
-        <p className="dp-fiche__petit">Coût par vote : {eur(e.cout_par_vote)}. Salaire brut mensuel × mois de mandat ÷ votes nominaux auxquels l’élu a participé.</p>
+        <p className="dp-fiche__petit">Coût par vote : {eur(e.cout_par_vote)}. Somme du salaire brut mensuel en vigueur chaque mois du mandat ÷ votes nominaux auxquels l’élu a participé.</p>
         <p className="dp-fiche__petit">Ce chiffre ne compte que les votes en séance ; le travail en commission et en circonscription n’y figure pas.</p>
       </div>
       <div className="dp-fiche__bloc">
         <p className="dp-fiche__h">Présence en plénière</p>
-        <p className="dp-fiche__fait">{frNum(e.presence.presents, 0)} jours inscrits présents sur {frNum(e.presence.jours, 0)}, {frNum(e.presence.excuses, 0)} jours excusés au registre.</p>
+        <p className="dp-fiche__fait">{frNum(e.presence.presents, 0)} jours présents sur {frNum(e.presence.jours, 0)} jours de séance ({e.presence.part == null ? '—' : `${frNum(e.presence.part, 0)} %`}), dont {frNum(e.presence.presents_registre, 0)} inscrits présents au registre du Parlement. {frNum(e.presence.excuses, 0)} jours excusés au registre.</p>
         <p className="dp-fiche__petit">Présence en commission : {data.meta.presence_commission}. Elle n’est pas estimée.</p>
       </div>
       <div className="dp-fiche__bloc">
@@ -123,7 +123,7 @@ export function Eurodeputes() {
         <div className="dp-haut">
           <div className="dp-intro-bloc">
             <h2>Comment lire ce ticket</h2>
-            <p className="dp-intro">La décision du Conseil européen fixe {frNum(data.meta.sieges, 0)} sièges pour la France. L’API du Parlement en compte {frNum(data.meta.en_fonction, 0)} en fonction au {dateFr(data.meta.genere)}. {data.meta.sans_titulaire === 1 ? 'Un siège n’a pas de titulaire dans cette API.' : `${frNum(data.meta.sans_titulaire, 0)} sièges n’ont pas de titulaire dans cette API.`}</p>
+            <p className="dp-intro">La décision du Conseil européen fixe {frNum(data.meta.sieges, 0)} sièges pour la France. L’API du Parlement en compte {frNum(data.meta.en_fonction, 0)} en fonction au {dateFr(data.meta.genere)}. {phraseSiegesSansTitulaire(data.meta.sans_titulaire)}</p>
             <p className="dp-intro">Le salaire est le même pour tous. À côté, des moyens servent à travailler : frais généraux, indemnité de présence, voyages, enveloppe pour les assistants. Cette enveloppe est payée par le Parlement. Ce n’est pas un revenu.</p>
             <p className="dp-intro">La contribution de la France au budget de l’Union est sur la <a href={href('/europe/')}>page Europe</a>. Elle n’est pas recalculée ici. Les députés nationaux sont sur la page <a href={href('/deputes/')}>Ce que coûte un député</a>.</p>
           </div>
@@ -132,20 +132,20 @@ export function Eurodeputes() {
               <div className="tk-groupe">
                 <p className="tk-groupe__titre">1. Sa rémunération</p>
                 <Ligne label="Salaire brut par mois" valeur={eur(R.brut_mensuel)} sous={<>{frNum(R.taux_juge, 1)} % du traitement de base d’un juge de la Cour de justice. Le juge touche {frNum(R.coefficient_juge, 1)} % du grade 16, échelon 3 ({eur(R.ad16_echelon3)}).</>} fort />
-                <Ligne label="Net après impôt européen" valeur="non recalculé" sous={data.meta.impot_net} />
+                <Ligne label="Net après impôt européen et cotisations sociales, par mois" valeur={eur(R.net_mensuel)} sous={<>Montant publié par le Parlement européen pour {R.net_annee}, sur sa page <a href={R.net_source} target="_blank" rel="noreferrer">Règles applicables aux députés</a>. L’impôt de l’État d’élection peut s’y ajouter.</>} />
                 <Ligne label="Impôt français" valeur="pouvoir de l’État" sous={data.meta.impot_france} />
                 <Ligne label="Député national, brut par mois" valeur={eur(R.depute_national_brut_mensuel)} sous="Fiche de synthèse de l’Assemblée nationale, déjà utilisée sur la page des députés. Les deux montants ne se comparent pas terme à terme : l’un est un salaire européen, l’autre une indemnité nationale." />
               </div>
               <div className="tk-groupe">
                 <p className="tk-groupe__titre">2. De quoi il dispose pour travailler</p>
                 <Ligne label="Frais généraux, par mois" valeur={eur(R.frais_generaux_mensuel, 0)} sous="Forfait versé au député, sans justificatif obligatoire. Il peut choisir de documenter l’usage et de le publier." />
-                <Ligne label={<><Terme t="indemnité journalière">Indemnité journalière</Terme></>} valeur={eur(R.indemnite_journaliere, 0)} sous="Par jour de présence sur le territoire de l’Union. Réduite de moitié le jour où il manque plus de la moitié des appels nominaux, hors ordre du jour." />
+                <Ligne label={<><Terme t="indemnité journalière">Indemnité journalière</Terme></>} valeur={eur(R.indemnite_journaliere, 0)} sous={`Depuis le ${dateFr(R.indemnite_journaliere_depuis)}. Par jour de présence sur le territoire de l’Union. Réduite de moitié le jour où il manque plus de la moitié des appels nominaux, hors ordre du jour.`} />
                 <Ligne label="Voyages" valeur="plafonds" sous={<>{frNum(R.voyages_allers_retours, 0)} allers-retours dans l’État d’élection, et {frNum(R.voyages_km, 0)} km en voiture, par an. Ce sont des plafonds de remboursement, pas des sommes versées d’office.</>} />
                 <Ligne label="Assistants, plafond par mois" valeur={eur(R.assistants_plafond_mensuel, 0)} sous={`Depuis le ${dateFr(R.assistants_depuis)}. Le Parlement paie des dépenses engagées. Ce plafond ne s’ajoute pas au salaire.`} />
               </div>
               <div className="tk-groupe">
                 <p className="tk-groupe__titre">3. Après le mandat</p>
-                <Ligne label="Indemnité de fin de mandat" valeur={`${frNum(R.fin_mandat_min_mois, 0)} à ${frNum(R.fin_mandat_max_mois, 0)} mois`} sous="Un mois de salaire par année de mandat, au minimum six mois, au maximum vingt-quatre. Elle s’arrête si la personne siège dans un autre parlement ou prend un office public." />
+                <Ligne label="Indemnité de fin de mandat" valeur={`${frNum(R.fin_mandat_min_mois, 0)} à ${frNum(R.fin_mandat_max_mois, 0)} mois`} sous={`Un mois de salaire par année de mandat, au minimum ${frNum(R.fin_mandat_min_mois, 0)} mois, au maximum ${frNum(R.fin_mandat_max_mois, 0)} mois. Elle s’arrête si la personne siège dans un autre parlement ou prend un office public.`} />
                 <Ligne label="Pension de vieillesse" valeur={`${frNum(R.pension_taux_annee, 1)} % par an`} sous={`Du salaire, par année complète de mandat, plafond ${frNum(R.pension_plafond, 0)} %, à partir de ${frNum(R.pension_age, 0)} ans. Le montant en euros dépend du nombre d’années.`} />
               </div>
             </Metrics>
@@ -216,7 +216,8 @@ export function Eurodeputes() {
               </tbody>
             </table>
           </TableWrap>
-          <p className="dp-petit">Votes nominaux du {data.meta.votes_premier ? dateFr(data.meta.votes_premier) : '—'} au {data.meta.votes_dernier ? dateFr(data.meta.votes_dernier) : '—'}, {frNum(data.meta.votes_jours, 0)} jours de séance. Les corrections et intentions de vote ne sont pas comptées : elles ne changent pas le résultat. Registre de présence : {frNum(data.meta.presence_jours, 0)} jours.</p>
+          <p className="dp-petit">Votes nominaux du {data.meta.votes_premier ? dateFr(data.meta.votes_premier) : '—'} au {data.meta.votes_dernier ? dateFr(data.meta.votes_dernier) : '—'}, {frNum(data.meta.votes_jours, 0)} jours de séance. Les corrections et intentions de vote ne sont pas comptées : elles ne changent pas le résultat. Les votes sur l’ordre du jour de la séance ({frNum(data.meta.votes_ordre_du_jour_exclus, 0)}) ne sont pas comptés. Registre de présence : {frNum(data.meta.presence_jours, 0)} jours.</p>
+          <p className="dp-petit">Présence = jours inscrits au registre du Parlement ou avec au moins un vote nominal. Les présidents de groupe ne figurent pas au registre.</p>
         </section>
 
         <section className="dp-section" aria-labelledby="ep-regime">
@@ -231,4 +232,10 @@ export function Eurodeputes() {
       </div>
     </>
   );
+}
+
+function phraseSiegesSansTitulaire(n: number): string {
+  if (n === 0) return 'Tous les sièges ont un titulaire.'
+  if (n === 1) return 'Un siège n’a pas de titulaire dans cette API.'
+  return `${frNum(n, 0)} sièges n’ont pas de titulaire dans cette API.`
 }
