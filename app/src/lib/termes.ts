@@ -39,6 +39,8 @@ export const TERMES = {
   DFP: 'Dotation de fonctionnement parlementaire : une avance mensuelle pour payer les frais du mandat (permanence, déplacements en taxi, matériel). Ce n’est pas un salaire ; son usage est contrôlé par le déontologue de l’Assemblée.',
   'crédit collaborateurs': 'Une enveloppe mensuelle qui sert à payer les collaborateurs du député (jusqu’à cinq). Le député est leur employeur ; l’argent va aux collaborateurs, pas à lui.',
   'scrutin public': 'Un vote où chaque député est enregistré par son nom (pour, contre, abstention). La plupart des votes se font à main levée et ne laissent aucune trace par député.',
+  'projet de loi de finances': 'Le texte du budget de l’État pour l’année suivante, déposé par le Gouvernement à l’automne. Il se vote en deux parties : d’abord les recettes, puis les dépenses.',
+  'mise au point': 'Après un scrutin, un député peut déclarer qu’il voulait voter autrement. C’est inscrit au compte rendu, mais le résultat officiel du vote ne change pas.',
   'scrutin solennel': 'Un scrutin public annoncé à l’avance, sur l’ensemble d’un texte ou une motion de censure. C’est ce vote que le Règlement de l’Assemblée prend en compte pour une retenue sur l’indemnité de fonction.',
   'délégation de vote': 'Un député absent peut, pour des motifs fixés par la loi (maladie, mission, etc.), confier son vote à un collègue présent. Son vote est alors compté à son nom.',
   hémicycle: 'La salle où siègent les 577 députés. Les groupes politiques s’y répartissent, de la gauche à la droite.',

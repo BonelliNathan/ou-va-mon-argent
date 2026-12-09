@@ -6,6 +6,7 @@ import { href } from '../App';
 import { casseLisible, frNum } from '../lib/format';
 import { Callout, Metrics, TableWrap, Terme } from '../ui';
 import { Ligne } from './Recap';
+import { VotesBudget } from './VotesBudget';
 import { agreger, dateFr, libCirco, libLieuCirco, nomComplet, pct, placer, siegesHemicycle, type Declarations, type Depute, type Groupe, type LigneHatvp, type MontantAnnuel, type SiegeVacant } from '../lib/deputes';
 import { useJson } from '../lib/data';
 import data from '../data/deputes.json';
@@ -416,6 +417,8 @@ export function Deputes() {
             )}
           </div>
         </section>
+
+        <VotesBudget />
 
         <section className="dp-section" aria-labelledby="dp-pres-titre">
           <h2 id="dp-pres-titre">Ce que les données disent de la présence</h2>
