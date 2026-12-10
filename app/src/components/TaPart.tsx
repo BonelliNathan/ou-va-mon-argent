@@ -7,6 +7,8 @@ import { court, MISSION_APD, MISSION_DETTE, type Simulateur } from '../lib/budge
 import { frNum } from '../lib/format';
 import { useJson } from '../lib/data';
 import { impotCourant, partsMissions } from '../lib/maPart';
+import { partFoyersDepasses, type DecilesIr } from '../lib/foyers';
+import deciles from '../data/deciles-ir.json';
 import type { Terme as CleTerme } from '../lib/termes';
 import { Terme } from '../ui';
 
@@ -27,8 +29,9 @@ export function TaPart({ missions, impot: impotPage, note }: { missions: string[
   const impot = impotPage ?? impotUrl;
   const parts = sim && impot ? partsMissions(sim, impot, missions) : [];
   const connu = parts.length > 0 && impot != null;
-  // Lignes réservées à 360 px : phrase (3), lien (1), note éventuelle (3) ; ou une ligne par mission avec son titre et son lien.
-  const style = { '--ta-lignes': missions.length > 1 ? missions.length + 3 : note ? 6 : 3 } as CSSProperties;
+  const depasses = connu && missions.length > 1 ? partFoyersDepasses(impot, deciles as DecilesIr) : null;
+  // Lignes réservées à 360 px : phrase (3), lien (1), note éventuelle (3) ; ou une ligne par mission avec la phrase des foyers (2), son titre et son lien.
+  const style = { '--ta-lignes': missions.length > 1 ? missions.length + 5 : note ? 6 : 3 } as CSSProperties;
   return (
     <div className="ta-part" style={style} data-ta-part={connu ? 'oui' : 'non'}>
       {connu ? (
@@ -39,7 +42,8 @@ export function TaPart({ missions, impot: impotPage, note }: { missions: string[
             </p>
           ) : (
             <>
-              <p className="ta-part__phrase">Sur tes <strong className="tnum">{eur(impot)}</strong> d’impôt :</p>
+              {depasses != null && <p className="ta-part__phrase">Tu paies plus d’impôt sur le revenu qu’environ <strong className="tnum">{depasses}{NB}%</strong> des foyers (revenus {deciles.meta.annee_revenus}).</p>}
+              <p className="ta-part__phrase">Sur tes <strong className="tnum">{eur(impot)}</strong> d’impôt sur le revenu :</p>
               {parts.map((m) => (
                 <div className="ta-ligne" key={m.nom}>
                   <span className="ta-ligne__label">{TERME_DE[m.nom] ? <Terme t={TERME_DE[m.nom]}>{court(m.nom)}</Terme> : court(m.nom)}</span>

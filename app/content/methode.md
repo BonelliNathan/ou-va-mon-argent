@@ -79,6 +79,12 @@ Ta part pour une mission = ton impôt × (crédits de la mission ÷ crédits de 
   (`?impot=…`) ou de la visite en cours, arrondi à l'euro. L'impôt n'est ni envoyé ni enregistré : il reste dans le
   navigateur le temps de la visite. Pour les députés, la mission est « Pouvoirs publics » (Présidence, Assemblée, Sénat,
   Conseil constitutionnel), pas le coût d'un député.
+- **« Plus qu'environ X % des foyers »** (ticket de la France) : on compare ton impôt sur le revenu à l'impôt net
+  moyen de chaque dixième de foyers fiscaux (DGFiP Statistiques n° 41, novembre 2025, onglet « Tableau 4 », revenus
+  2024), et on compte les dixièmes dont la moyenne est inférieure à la tienne. Les foyers y sont classés par revenu
+  fiscal de référence **par part** (revenu du foyer divisé par son nombre de parts), pas par montant d'impôt : à
+  impôt égal, un foyer avec plus de parts peut tomber dans un autre dixième. Le résultat est donc une approximation à
+  10 points près, arrondie à la dizaine.
 
 ## Voté ou dépensé ? (mode Détaillé)
 

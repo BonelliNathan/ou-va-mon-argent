@@ -912,6 +912,7 @@ main { padding-bottom: var(--sp-16); }
 .ta-part { font-family: var(--font-body); min-height: calc(var(--ta-lignes, 3) * 1.55em + var(--sp-6)); margin-block: var(--sp-3); padding: var(--sp-3) 0; border-top: 2px dotted var(--c-line-strong); border-bottom: 2px dotted var(--c-line-strong); font-size: 0.9375rem; }
 .ta-part p { margin: 0; max-width: 60ch; }
 .ta-part__phrase { line-height: 1.55; }
+.ta-part__phrase + .ta-part__phrase { margin-top: var(--sp-2); }
 .ta-part__phrase strong { white-space: nowrap; }
 .ta-part a { color: var(--c-brand); text-decoration: underline; text-underline-offset: 2px; display: inline-block; padding-block: 3px; }
 .ta-part__calcul, .ta-part__note { font-family: var(--font-mono); font-size: var(--fs-xs); color: var(--c-ink-2); margin-top: var(--sp-1); }
