@@ -26,7 +26,7 @@ const SUJETS = ['argent', 'aide', 'marches', 'prix'];
 const MODES = ['Simple', 'Détaillé'];
 
 async function setSujet(page, s) {
-  if (s === 'argent') { // le simulateur est atteint par le bouton « Où va mon argent ? » de l'en-tête
+  if (s === 'argent') { // le simulateur est atteint par le bouton « Calculer ma part » de l'en-tête
     await page.locator('[data-lien-simulateur]').first().click();
     return;
   }

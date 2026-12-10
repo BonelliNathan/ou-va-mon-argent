@@ -221,7 +221,7 @@ export default function App() {
             aria-current={route.page === 'argent' ? 'page' : undefined}
             data-lien-simulateur
           >
-            Où va mon argent&nbsp;?
+            Calculer ma part
           </a>
           <div className="app-controls">
             {estSujet && (
