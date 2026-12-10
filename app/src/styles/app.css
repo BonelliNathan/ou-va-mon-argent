@@ -117,11 +117,11 @@ main:focus { outline: none; box-shadow: none; }
 .ui-accueil__cta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3); margin-top: var(--sp-5); }
 .ui-accueil__lien { font-size: var(--fs-base); color: var(--c-ink); text-decoration: underline; text-underline-offset: 0.18em; }
 .ui-accueil__lien:hover { color: var(--c-brand-ink); }
-.ui-accueil__chiffres, .ui-accueil__rubriques { list-style: none; padding: 0; margin: var(--sp-4) 0 0; }
+.ui-accueil__chiffres, .ui-accueil__rubriques, .ui-accueil__parcours { list-style: none; padding: 0; margin: var(--sp-4) 0 0; }
 .ui-accueil__valeur { font-family: var(--font-display); font-size: clamp(2rem, 1.5rem + 2vw, 2.75rem); font-weight: 700; line-height: 1.1; color: var(--c-ink); }
 .ui-accueil__chiffres p + p { margin-top: var(--sp-2); color: var(--c-ink-2); }
-.ui-accueil__rubrique h3 { margin: 0; font-size: var(--fs-lg, 1.25rem); }
-.ui-accueil__rubrique h3 a { color: var(--c-ink); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.ui-accueil__rubrique :is(h3, h4) { margin: 0; font-size: var(--fs-lg, 1.25rem); }
+.ui-accueil__rubrique :is(h3, h4) a { color: var(--c-ink); text-decoration-thickness: 1px; text-underline-offset: 3px; }
 .ui-accueil__rubrique p { margin-top: var(--sp-2); color: var(--c-ink-2); }
 #rubriques { scroll-margin-top: calc(var(--header-h, 4rem) + var(--sp-4)); }
 
@@ -141,3 +141,7 @@ main:focus { outline: none; box-shadow: none; }
 .app-sous-nav a { color: var(--c-muted); text-decoration: none; padding: var(--sp-1) 0; display: inline-block; min-height: 24px; vertical-align: baseline; }
 .app-sous-nav a:hover { text-decoration: underline; }
 .app-sous-nav a[aria-current='page'] { color: var(--c-ink); font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+
+/* Accueil : tous les sujets rangés par thème, comme le menu. */
+.ui-accueil__theme + .ui-accueil__theme { margin-top: var(--sp-5); }
+.ui-accueil__theme > h3 { margin: var(--sp-4) 0 0; font-size: var(--fs-sm); color: var(--c-muted); letter-spacing: .02em; }
