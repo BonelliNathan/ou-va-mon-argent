@@ -40,5 +40,14 @@ class InvariantsTest(unittest.TestCase):
                 invariants.unite_de_comptage(mauvaise, "test")
 
 
+class TestToutesVraies(unittest.TestCase):
+    def test_accepte_des_conditions_vraies(self):
+        invariants.toutes_vraies([True, True], "ok")
+
+    def test_refuse_une_condition_fausse(self):
+        with self.assertRaises(invariants.InvariantViole):
+            invariants.toutes_vraies([280 < 16395, 16395 < 3320], "dixièmes croissants", [280, 16395, 3320])
+
+
 if __name__ == "__main__":
     unittest.main()

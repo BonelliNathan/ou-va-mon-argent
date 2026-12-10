@@ -82,3 +82,9 @@ def jours_presents_au_moins_jours_votes(elus: Iterable[dict], *, nom: str, ident
             ecarts.append(f"{elu[identifiant]} : {p['presents']} jours présents < {p['jours_votes']} jours avec un vote")
     if ecarts:
         _echouer(nom, ecarts)
+
+
+def toutes_vraies(conditions: Iterable[bool], nom: str, detail: object = "") -> None:
+    """Chaque condition de la liste est vraie (règle propre à une source, ex. ordre croissant, fourchette crédible)."""
+    if not all(conditions):
+        _echouer(nom, [str(detail)])

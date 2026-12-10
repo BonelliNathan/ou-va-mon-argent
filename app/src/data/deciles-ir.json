@@ -1,0 +1,64 @@
+{
+ "meta": {
+  "source": "DGFiP Statistiques n° 41, novembre 2025",
+  "url": "https://www.impots.gouv.fr/sites/default/files/media/9_statistiques/0_etudes_et_stats/0_publications/dgfip_statistiques/2025/num41_11/dgfip_stat_41.xlsx",
+  "onglet": "Tableau 4",
+  "cellules": "D5:D14",
+  "annee_revenus": 2024,
+  "unite": "€ par foyer",
+  "champ": "ensemble des foyers fiscaux déclarant l’IR, classés par revenu fiscal de référence par part",
+  "sha256": "0d7fd5b950231738da88f7f62827fbd41da8247dac6ca1f3d93812452a76a4f8"
+ },
+ "dixiemes": [
+  {
+   "dixieme": 1,
+   "libelle": "1er",
+   "ir_net_moyen": -31.22
+  },
+  {
+   "dixieme": 2,
+   "libelle": "2e",
+   "ir_net_moyen": -73.28
+  },
+  {
+   "dixieme": 3,
+   "libelle": "3e",
+   "ir_net_moyen": -111.99
+  },
+  {
+   "dixieme": 4,
+   "libelle": "4e",
+   "ir_net_moyen": -139.3
+  },
+  {
+   "dixieme": 5,
+   "libelle": "5e",
+   "ir_net_moyen": -73.15
+  },
+  {
+   "dixieme": 6,
+   "libelle": "6e",
+   "ir_net_moyen": 279.7
+  },
+  {
+   "dixieme": 7,
+   "libelle": "7e",
+   "ir_net_moyen": 842.88
+  },
+  {
+   "dixieme": 8,
+   "libelle": "8e",
+   "ir_net_moyen": 1650.1
+  },
+  {
+   "dixieme": 9,
+   "libelle": "9e",
+   "ir_net_moyen": 3319.72
+  },
+  {
+   "dixieme": 10,
+   "libelle": "dernier",
+   "ir_net_moyen": 16394.69
+  }
+ ]
+}
