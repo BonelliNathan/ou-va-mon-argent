@@ -946,3 +946,7 @@ main { padding-bottom: var(--sp-16); }
 /* Réponse d'une question : pas de .ui-prose (son padding-block creuse un grand vide, cf. 08a95e3). */
 .ui-accueil__faq-reponse { font-size: var(--fs-sm); color: var(--c-ink-2); }
 .ui-accueil__faq-reponse p { margin: 0; }
+
+/* Encadré « Ce que ces chiffres ne disent pas » : liste de constats sous le titre en gras. */
+.ui-nedisentpas { margin: var(--sp-2) 0 0; padding-left: 1.2em; }
+.ui-nedisentpas li + li { margin-top: var(--sp-1); }
