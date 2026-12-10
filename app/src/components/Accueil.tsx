@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 // Page d'accueil : présente le concept du site, quelques chiffres clés sourcés et renvoie vers chaque rubrique.
 // Aucun chiffre saisi à la main : tout vient de public/simulateur.json (généré depuis data/simulateur/).
 import { href } from '../App';
@@ -32,10 +33,36 @@ const THEMES: { titre: string; sujets: { path: string; titre: string; texte: str
   ] },
 ];
 
+
 export function Accueil({ sim }: { sim: Simulateur | null }) {
   const pop = sim?.population.valeur;
   const dep = sim?.depense_publique;
   const net = sim ? totalNet(sim) : null;
+  /** Questions de novice reprises telles quelles de la page Questions fréquentes (content/questions-frequentes.md), sans chiffre. */
+  const questions: { question: string; reponse: ReactNode }[] = [
+    {
+      question: 'D’où viennent les données ? Puis-je les réutiliser ?',
+      reponse: <p>Elles viennent de sources publiques : OCDE, DECP, Assemblée nationale, impots.gouv.fr, INSEE, BCE, et pièces publiées par les acheteurs. Tous les fichiers du site sont sur la page <a href={href('/donnees/')}>Données</a>, avec leur source et leur licence.</p>,
+    },
+    {
+      question: 'Mes données sont-elles envoyées quelque part ?',
+      reponse: <p>Non. Le simulateur calcule tout dans ton navigateur. Rien n’est envoyé, et il n’y a aucun suivi. Seuls ton montant d’impôt (le temps de la visite) et ton choix de thème restent dans ton navigateur. Seul le lien « Copier le lien de mon résultat » contient tes réponses, et seulement si tu le copies.</p>,
+    },
+    {
+      question: 'Que compte le simulateur ?',
+      reponse: <p>Ce que tu paies à la puissance publique, directement ou dans les prix : cotisations, CSG et CRDS, impôt sur le revenu, TVA, taxes sur le carburant, l’énergie, le tabac et les assurances, taxe foncière, prélèvements sur les placements. Les cotisations de ton employeur sont affichées à part. Voir la <a href={href('/methode/')}>méthode</a>.</p>,
+    },
+    {
+      question: 'Et si je ne connais pas un montant ?',
+      reponse: <p>Réponds « Je ne sais pas » : le simulateur prend une moyenne nationale sourcée et marque la ligne « ≈ » sur le ticket.</p>,
+    },
+    {
+      question: 'Le site est-il accessible ?',
+      reponse: <p>Il est conçu pour l’être (clavier, lecteurs d’écran, zoom, contraste), mais il n’a pas fait l’objet d’un audit officiel. Voir la <a href={href('/accessibilite/')}>déclaration d’accessibilité</a> et la version <a href={href('/lecture-facile/')}>facile à lire</a>.</p>,
+    },
+  
+  
+  ];
   return (
     <>
       <section className="ui-hero ui-accueil__hero">
@@ -107,6 +134,17 @@ export function Accueil({ sim }: { sim: Simulateur | null }) {
               </ul>
             </div>
           ))}
+        </section>
+
+        <section id="questions-frequentes" className="ui-accueil__faq" aria-labelledby="faq-titre">
+          <h2 id="faq-titre">Questions fréquentes</h2>
+          {questions.map((q) => (
+            <details key={q.question} className="ui-disclosure">
+              <summary>{q.question}</summary>
+              <div className="ui-accueil__faq-reponse">{q.reponse}</div>
+            </details>
+          ))}
+          <p className="ui-accueil__faq-lien"><a href={href('/questions-frequentes/')}>Toutes les questions <span aria-hidden="true">→</span></a></p>
         </section>
 
         <Card kicker="Lire le site" title="Simple ou détaillé">

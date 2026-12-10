@@ -938,3 +938,11 @@ main { padding-bottom: var(--sp-16); }
 .ui-calcul__corps.ui-prose { padding-block: var(--sp-2) 0; }
 .ui-calcul__corps.ui-prose > :last-child { margin-bottom: 0; }
 .ui-calcul__corps > * + * { margin-top: var(--sp-3); }
+
+/* Accueil : section « Questions fréquentes » (details natifs au style ui-disclosure). */
+.ui-accueil__faq { display: grid; gap: var(--sp-2); }
+.ui-accueil__faq h2 { margin-bottom: var(--sp-2); }
+.ui-accueil__faq-lien { margin-top: var(--sp-2); }
+/* Réponse d'une question : pas de .ui-prose (son padding-block creuse un grand vide, cf. 08a95e3). */
+.ui-accueil__faq-reponse { font-size: var(--fs-sm); color: var(--c-ink-2); }
+.ui-accueil__faq-reponse p { margin: 0; }
