@@ -56,7 +56,7 @@ export const ROUTES: RouteDef[] = [
     description: 'Prix unitaires relevés dans des pièces de marchés publics : tableau complet, méthode et limites de comparaison.' },
   { path: '/mon-argent/', page: 'argent', mode: 'simple', og: 'og/mon-argent.png', data: ['simulateur.json'],
     title: `Simulateur : tout ce que tu paies à l’État, cotisations, impôt, TVA et taxes · ${SITE}`,
-    description: 'Réponds à 6 questions : cotisations, CSG, impôt sur le revenu, TVA, taxes sur le carburant et le tabac, taxe foncière. Le ticket additionne tout ce que tu paies en 2026 et montre où va ton impôt. Rien n’est envoyé ni enregistré.' },
+    description: 'Réponds à 6 questions : cotisations, CSG, impôt sur le revenu, TVA, taxes sur le carburant et le tabac, taxe foncière. Le ticket additionne tout ce que tu paies en 2026 et montre où va ton impôt. Rien n’est envoyé.' },
   { path: '/mon-argent/detaille/', page: 'argent', mode: 'detaille', og: 'og/mon-argent.png', canonical: '/mon-argent/', data: ['simulateur.json'],
     title: `Simulateur détaillé : salarié, fonctionnaire, micro-entrepreneur, propriétaire, investisseur · ${SITE}`,
     description: 'Version détaillée du simulateur (11 questions) : statut, taille de l’entreprise, résidence secondaire, placements, loyers, assurances. Chaque ligne cite sa source ; « Je ne sais pas » prend une moyenne nationale.' },

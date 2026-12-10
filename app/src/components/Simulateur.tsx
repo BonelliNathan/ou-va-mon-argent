@@ -110,7 +110,7 @@ export function Questionnaire({ argent, depart, onFin }: { argent: MonArgent; de
         <nav aria-label="Version du questionnaire">
           <Tabs items={MODES} value={mode} label="Version du questionnaire" variant="brand" dataAttr="data-sim-mode" hrefOf={(m) => `${BASE}${m === 'simple' ? 'mon-argent/' : 'mon-argent/detaille/'}`} />
         </nav>
-        <p className="sim__prive">Rien n’est envoyé ni enregistré&nbsp;: tout est calculé dans ton navigateur.</p>
+        <p className="sim__prive">Rien n’est envoyé&nbsp;: tout est calculé dans ton navigateur.</p>
       </div>
       <div className="sim__progres">
         <span className="sim__etape tnum" aria-live="polite">{`Question ${Math.min(idx + 1, liste.length)} sur ${liste.length}`}</span>
