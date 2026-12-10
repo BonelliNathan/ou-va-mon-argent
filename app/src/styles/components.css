@@ -924,3 +924,9 @@ main { padding-bottom: var(--sp-16); }
 .ta-part__partage { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); }
 .ta-part__etat { font-family: var(--font-mono); font-size: var(--fs-xs); color: var(--c-ink-2); }
 .ta-part__bouton { font-family: var(--font-mono); font-size: var(--fs-xs); color: var(--c-brand); background: none; border: 0; padding: 12px 0; min-height: 44px; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+
+/* Encadré « L'essentiel » (mode simple) : carte sobre, filet noir en haut comme les autres cartes, aucune couleur nouvelle. */
+.ui-essentiel__titre { font-size: var(--fs-lg); margin-bottom: var(--sp-3); }
+.ui-essentiel__liste { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--sp-2); }
+.ui-essentiel__liste li { position: relative; padding-left: var(--sp-4); max-width: var(--measure); }
+.ui-essentiel__liste li::before { content: ''; position: absolute; left: 0; top: 0.55em; width: 0.45em; height: 0.45em; background: var(--c-ink); }
