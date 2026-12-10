@@ -75,6 +75,10 @@ Ta part pour une mission = ton impôt × (crédits de la mission ÷ crédits de 
   Il reste 31 missions, 448 289 708 907 €.
 - Plus gros postes : Enseignement scolaire 19,99 %, Défense 14,83 %, charge de la dette 13,46 %, Recherche et
   enseignement supérieur 7,06 %, Solidarité 6,98 %.
+- **« Ta part » sur les pages** (ticket de la France, députés, aide) : même calcul, appliqué à l'impôt de l'adresse
+  (`?impot=…`) ou de la visite en cours, arrondi à l'euro. L'impôt n'est ni envoyé ni enregistré : il reste dans le
+  navigateur le temps de la visite. Pour les députés, la mission est « Pouvoirs publics » (Présidence, Assemblée, Sénat,
+  Conseil constitutionnel), pas le coût d'un député.
 
 ## Voté ou dépensé ? (mode Détaillé)
 
