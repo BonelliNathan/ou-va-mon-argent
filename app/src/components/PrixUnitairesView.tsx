@@ -121,7 +121,7 @@ export function PrixUnitairesView({ data, mode }: { data: PrixUnitaires; mode: M
               onActiver={setSel}
               info={narrow ? undefined : (cle) => { const r = pts.find((x) => x.k === cle); return r && <Tip r={r} />; }}
               largeurLibelle={narrow ? '7.75rem' : '17.5rem'}
-              lignes={narrow ? 3 : 2}
+              lignes={narrow ? 5 : 2}
               reserve="4.4em"
             />
           </ChartFrame>
