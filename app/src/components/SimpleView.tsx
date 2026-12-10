@@ -23,11 +23,11 @@ type AutreUnite = { key: string; label: string; shown: string };
 const CLE_AUTRES = 'autres';
 
 /** Garde les plus grosses lignes et regroupe le reste dans une ligne « Autres » (lignes additives : montants par pays ou organisation). */
-function regrouperAutres(rows: Row[], intitule: string): Row[] {
+function regrouperAutres(rows: Row[], intitule: string, nom: string): Row[] {
   const { principales, autres, sommeAutres } = topEtAutres(rows, LIGNES_VISIBLES, (r) => r.value);
   if (autres.length === 0) return principales;
   const noms = autres.map((r) => r.label).join(', ');
-  return [...principales, { key: CLE_AUTRES, label: libelleAutres(autres.length), value: sommeAutres, tip: `${intitule} : ${noms}.` }];
+  return [...principales, { key: CLE_AUTRES, label: libelleAutres(autres.length, nom), value: sommeAutres, tip: `${intitule} : ${noms}.` }];
 }
 
 
@@ -231,7 +231,7 @@ export function SimpleView({ data }: Props) {
   }, [data, drill]);
   const additif = (drill.kind === 'region') || (drill.kind === 'pack' && (drill.pack === 'multi' || drill.pack === 'maghreb'));
   const rows = useMemo(() => {
-    const lignes = additif ? regrouperAutres(rawRows, drill.kind === 'region' ? `Les autres pays de la région, du plus gros au plus petit` : 'Les autres organisations, de la plus grosse à la plus petite') : rawRows;
+    const lignes = additif ? (drill.kind === 'region' ? regrouperAutres(rawRows, 'Les autres pays de la région, du plus gros au plus petit', 'pays') : regrouperAutres(rawRows, 'Les autres organisations, de la plus grosse à la plus petite', 'lignes')) : rawRows;
     return lignes.map((r) => ({ ...r, shown: `${frNum(r.value, 1)} M $`, short: frNum(r.value, 0) }));
   }, [rawRows, additif, drill.kind]);
   /** Total des lignes additives, ramené à l'habitant avec la population du simulateur (Insee) ; rien sans population. */
@@ -242,7 +242,7 @@ export function SimpleView({ data }: Props) {
     return data.guerre.ukraine.hors_apd_estimations
       .slice(0, 3)
       .filter((e) => e.valeur_basse != null)
-      .map((e) => ({ key: e.libelle, label: `${e.libelle.slice(0, 42)}…`, shown: `${frNum(e.valeur_basse ?? 0, 2)} ${e.unite}` }));
+      .map((e) => ({ key: e.libelle, label: e.libelle, shown: `${frNum(e.valeur_basse ?? 0, 2)} ${e.unite}` }));
   }, [data, drill]);
 
   const title =
@@ -328,6 +328,7 @@ export function SimpleView({ data }: Props) {
           onActiver={(cle) => activateRow(rows.find((r) => r.key === cle))}
           info={narrow ? undefined : (cle) => { const p = rows.find((r) => r.key === cle); return p && <><strong>{p.label}</strong><div className="ui-tooltip__value">{p.shown}</div><p>{p.tip}</p>{p.drill && <em>Cliquez pour zoomer</em>}</>; }}
           largeurLibelle={narrow ? '7.75rem' : '12.5rem'}
+          lignes={narrow ? 3 : 2}
           reserve={labelRoom ? '3.4em' : '2.6em'}
         />
       </ChartFrame>
