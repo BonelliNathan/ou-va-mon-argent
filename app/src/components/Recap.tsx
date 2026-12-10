@@ -107,7 +107,7 @@ export function Recap({ sim, argent }: { sim: Simulateur | null; argent: MonArge
             <div className="tk-groupe tk-groupe--employeur">
               <p className="tk-groupe__titre">Et toi ?</p>
               {perso
-                ? <Ligne label="Ce que tu paies par an" valeur={`${frNum(argent.res.totalToi, 0)}${NB}€`} voir={{ to: lienSim, texte: 'Modifier mes réponses' }} sous={impotArrondi ? <PartagerTicket impot={impotArrondi} /> : undefined} />
+                ? <Ligne label="Tes prélèvements par an" valeur={`${frNum(argent.res.totalToi, 0)}${NB}€`} voir={{ to: lienSim, texte: 'Modifier mes réponses' }} sous={impotArrondi ? <PartagerTicket impot={impotArrondi} /> : undefined} />
                 : <Ligne label="Ce que tu paies par an" valeur="···" voir={{ to: '/mon-argent/', texte: 'Calcule-le en 2 minutes' }} />}
             </div>
             <div className="ui-metric ui-metric--primary tk-total">
