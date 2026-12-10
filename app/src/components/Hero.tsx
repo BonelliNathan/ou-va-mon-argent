@@ -114,7 +114,7 @@ function EnClair({ sujet, aide, marches, prix, sim }: Props) {
     if (!c || !conv || !dir || !org || !ue) return null;
     return (
       <p className="ui-hero__lead">
-        En {aide.annee_focus}, la France a payé {frNum(conv.mEur / 1000, 1)} milliards d’euros pour l’aide au développement, soit <Annote>{frNum(conv.parHab, 0)} € par habitant</Annote> : {frNum(dir.mEur / 1000, 1)} en direct (aide bilatérale) et {frNum(org.mEur / 1000, 1)} versés à des organisations internationales, dont {frNum(ue.mEur / 1000, 1)} via l’Union européenne. L’argent qui vient d’autres pays n’est pas compté.
+        En {aide.annee_focus}, la France a payé {frNum(conv.mEur / 1000, 1)} milliards d’euros pour l’<Terme t="APD">aide au développement</Terme>, soit <Annote>{frNum(conv.parHab, 0)}{'\u00a0'}€ par habitant</Annote> : {frNum(dir.mEur / 1000, 1)} en direct (<Terme t="aide bilatérale">aide bilatérale</Terme>) et {frNum(org.mEur / 1000, 1)} versés à des <Terme t="aide multilatérale">organisations internationales</Terme>, dont {frNum(ue.mEur / 1000, 1)} via l’Union européenne. L’argent qui vient d’autres pays n’est pas compté.
       </p>
     );
   }
@@ -122,7 +122,7 @@ function EnClair({ sujet, aide, marches, prix, sim }: Props) {
     const t = marches.reference.taux_national_pct;
     return (
       <p className="ui-hero__lead">
-        En {marches.meta.annee}, environ <Annote>1 marché public sur {Math.round(100 / t)}</Annote> n’a reçu qu’une seule offre ({frNum(t, 1)}{'\u00a0'}%). Ce n’est pas une preuve d’irrégularité.
+        En {marches.meta.annee}, environ <Annote>1 marché public sur {Math.round(100 / t)}</Annote> n’a reçu qu’<Terme t="offre unique">une seule offre</Terme> ({frNum(t, 1)}{'\u00a0'}%). Ce n’est pas une preuve d’irrégularité.
       </p>
     );
   }
@@ -131,7 +131,7 @@ function EnClair({ sujet, aide, marches, prix, sim }: Props) {
     if (!ch.length) return null;
     return (
       <p className="ui-hero__lead">
-        Dans les documents d’achat relevés, une chaise d’école coûte <Annote>entre {frNum(Math.min(...ch), 2)} et {frNum(Math.max(...ch), 2)}{'\u00a0'}€ <Terme t="HT">HT</Terme></Annote> selon l’année et le modèle. Échantillon minuscule : chaque ligne renvoie à sa source.
+        Dans les <Terme t="document d’achat">documents d’achat</Terme> relevés, une chaise d’école coûte <Annote>entre {frNum(Math.min(...ch), 2)} et {frNum(Math.max(...ch), 2)}{'\u00a0'}€{'\u00a0'}<Terme t="HT">HT</Terme></Annote> selon l’année et le modèle. Échantillon minuscule : chaque ligne renvoie à sa source.
       </p>
     );
   }

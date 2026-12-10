@@ -7,6 +7,8 @@ export const TERMES = {
   HT: 'Hors taxes : le prix sans la TVA.',
   TTC: 'Toutes taxes comprises : le prix avec la TVA.',
   DECP: 'Données essentielles de la commande publique : la liste officielle des achats publics.',
+  'offre unique': 'Un marché public pour lequel une seule entreprise a répondu. L’acheteur n’a donc pas pu comparer plusieurs offres.',
+  'document d’achat': 'Une pièce qu’une administration publie quand elle achète, comme le bordereau des prix ou l’avis d’attribution. On y lit le prix de chaque article.',
   SPMC: 'Sans publicité ni mise en concurrence : l’acheteur s’adresse directement à une entreprise, sans appel d’offres.',
   'Md€': 'Milliard d’euros : mille millions d’euros.',
   'M $': 'Million de dollars américains.',

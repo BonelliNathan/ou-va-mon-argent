@@ -273,7 +273,7 @@ export function SimpleView({ data }: Props) {
       title={title}
       desc={
         <>
-          La question : où va l’aide de la France aux pays en développement, et sous quelle forme ? Chaque barre est un montant versé, en millions de dollars (M $, chiffres de l’OCDE). L’aide peut être <Terme t="aide bilatérale">donnée directement</Terme> à un pays, ou confiée à des <Terme t="aide multilatérale">organisations internationales</Terme> ou à l’Union européenne. Les <Terme t="remboursements de prêts">remboursements de prêts</Terme> sont comptés à part, pas comme de l’aide.{' '}
+          La question : où va l’aide de la France aux pays en développement, et sous quelle forme ? Chaque barre est un montant versé, en millions de dollars (<Terme t="M $">M $</Terme>, chiffres de l’<Terme t="OCDE">OCDE</Terme>). L’aide peut être <Terme t="aide bilatérale">donnée directement</Terme> à un pays, ou confiée à des <Terme t="aide multilatérale">organisations internationales</Terme> ou à l’Union européenne. Les <Terme t="remboursements de prêts">remboursements de prêts</Terme> sont comptés à part, pas comme de l’aide.{' '}
           {narrow ? 'Touche une barre pour l’expliquer, touche-la encore pour zoomer.' : 'Survole une barre pour l’expliquer, clique pour zoomer.'}
         </>
       }
