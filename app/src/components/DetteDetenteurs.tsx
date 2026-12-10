@@ -1,5 +1,6 @@
 // Bloc « À qui on doit la dette », sur le ticket de la France.
 // Chiffres : src/data/dette.json (data/dette/build_dette.py, Banque de France Webstat DET2).
+import { CalculPerimetre } from '../ui/CalculPerimetre';
 import { href } from '../App';
 import { frNum } from '../lib/format';
 import { Bulle, Card, ChartFrame, Terme } from '../ui';
@@ -79,9 +80,6 @@ export function DetteDetenteurs() {
     <Card className="ui-dette" id="detenteurs" kicker="À qui on doit la dette" title={`Les investisseurs étrangers détiennent ${frNum(pctEtr, 0)}${NB}% des titres de l’État`}
       desc={<>Ici, on regarde seulement la <Terme t="dette négociable de l’État">dette négociable de l’État</Terme> : les titres (OAT, bons du Trésor) que l’État a vendus sur les marchés, soit {md(total)} à la fin du {data.meta.periode_libelle}, en <Terme t="valeur de marché">valeur de marché</Terme>.</>}>
       <p className="ui-dette__intro">Ces titres appartiennent à deux groupes : des <Terme t="investisseurs étrangers">investisseurs étrangers</Terme> (en statistique : <Terme t="non-résident">non-résidents</Terme>) et des <Terme t="investisseurs en France">investisseurs en France</Terme> (résidents) : la Banque de France, les banques, les assurances, les <Terme t="OPC">OPC</Terme> (fonds d’investissement), et, pour une très petite part, les ménages.</p>
-      {m && (
-        <p className="ui-dette__intro">Ce total de {md(total)} n’est pas le même chiffre que les {md(m.md)} de <Terme t="dette publique">dette publique</Terme> affichés plus haut : ici, ce sont seulement les titres négociables de l’État, en valeur de marché (Banque de France) ; là, c’est la dette de toutes les <Terme t="administrations publiques">administrations publiques</Terme> (État, Sécurité sociale, collectivités), en valeur nominale, dite « de Maastricht » (Eurostat{m.periode ? `, fin ${trimestreFr(m.periode)}` : ''}).</p>
-      )}
       <p className="ui-keymsg"><strong>À retenir :</strong> à la fin du {data.meta.periode_libelle}, les investisseurs étrangers détenaient {frNum(pctEtr, 2)}{NB}% de ces titres ({md(data.non_residents_md)}). Les investisseurs en France en détenaient {frNum(pctFr, 2)}{NB}%, surtout la Banque de France, les banques et les assurances.</p>
       <ChartFrame
         label={`Détention des titres de l’État à la fin du ${data.meta.periode_libelle}, en pourcentage de l’encours`}
@@ -151,6 +149,11 @@ export function DetteDetenteurs() {
           </ChartFrame>
         </div>
       </details>
+      <CalculPerimetre>
+      {m && (
+        <p className="ui-dette__intro">Ce total de {md(total)} n’est pas le même chiffre que les {md(m.md)} de <Terme t="dette publique">dette publique</Terme> affichés plus haut : ici, ce sont seulement les titres négociables de l’État, en valeur de marché (Banque de France) ; là, c’est la dette de toutes les <Terme t="administrations publiques">administrations publiques</Terme> (État, Sécurité sociale, collectivités), en valeur nominale, dite « de Maastricht » (Eurostat{m.periode ? `, fin ${trimestreFr(m.periode)}` : ''}).</p>
+      )}
+      </CalculPerimetre>
       <p className="ui-hero__src">Source : <a href={data.meta.source_url}>{data.meta.source}</a>, {data.meta.periode_libelle}{data.meta.maj ? <>, mise à jour le {dateFr(data.meta.maj)}</> : ''}. {data.meta.licence.replace(/ \(voir mentions légales du portail\)\.?$/, '')}{data.meta.mentions_legales_url ? <> (<a href={data.meta.mentions_legales_url}>mentions légales</a>)</> : ''}. Encours en valeur de marché, titres de l’État seulement. <a href={href('/methode/')}>Méthode</a></p>
     </Card>
   );
