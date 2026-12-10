@@ -64,7 +64,7 @@ export function Niches() {
             {impots.map(([nom, v]) => <li key={nom}><strong>{md(v)}</strong> : {nom.toLowerCase().replace('impôt sur le revenu et impôt sur les sociétés', 'impôt sur le revenu et sur les sociétés')}</li>)}
           </ul>
         </Card>
-        <Card kicker="Les plus grosses" title={`Les ${top.length} niches les plus coûteuses`}
+        <Card kicker="Les plus grosses" title={`Les ${top.length} plus grosses niches font ${frNum(data.part_des_12_premieres_pct, 0)}${NB}% du coût total`}
           desc="La question : quelles règles coûtent le plus ? Survole ou touche un nom pour savoir ce que c’est, qui en profite, et ce que ça coûte.">
           <ol className="ui-parts">
             {top.map((n, i) => (

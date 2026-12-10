@@ -121,7 +121,7 @@ export function MonArgentView({ sim, argent, mode }: { sim: Simulateur; argent: 
       <div className="ui-stack">
         {annonce}
         {argent.impot === 0 && <Callout>Avec 0 € d’impôt sur le revenu, rien n’est réparti mission par mission. Tu paies quand même {eur(argent.res.totalToi)} par an (cotisations, TVA, taxes) : voir ton ticket.</Callout>}
-        <Card id="missions" kicker="Mission par mission" title={exemple ? 'Où vont 100 € d’impôt' : `Où vont tes ${frNum(base, 0)} €`}
+        <Card id="missions" kicker="Mission par mission" title={`${exemple ? 'Sur 100 € d’impôt' : `Sur tes ${frNum(base, 0)} €`}${cle3[0] ? `, la plus grosse part va à : ${cle3[0].nom}` : ''}`}
           desc={<>La question : à quoi sert l’impôt que je paie ? On répartit ton argent comme le <Terme t="budget général">budget général</Terme> de l’État voté pour 2026, mission par mission (une <Terme t="mission">mission</Terme> est un grand poste : école, défense, justice…). Survole ou touche un nom pour savoir ce qu’il finance.</>}>
           <p className="ui-keymsg"><strong>À retenir :</strong> {cle3.map((t, k) => <span key={t.nom}>{k > 0 ? (k === 2 ? ' et ' : ', ') : ''}{t.nom} ({eur(t.euros, d)})</span>)} sont les trois plus gros postes. Le détail est à la ligne près, de la plus grosse à la plus petite.</p>
           <Barres sim={sim} base={base} max={tout ? undefined : 10} />
