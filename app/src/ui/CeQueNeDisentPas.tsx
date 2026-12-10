@@ -5,9 +5,11 @@ import { Callout } from './index';
 
 export function CeQueNeDisentPas({ children }: { children: ReactNode }) {
   return (
+    <div className="ui-nedisentpas-bloc">
     <Callout tone="warn">
       <strong>Ce que ces chiffres ne disent pas.</strong>
       <ul className="ui-nedisentpas">{children}</ul>
     </Callout>
+    </div>
   );
 }
