@@ -8,6 +8,7 @@ import { frNum } from '../lib/format';
 import { versParams } from '../lib/questionnaire';
 import type { MonArgent } from '../hooks/useMonArgent';
 import { Annote, Bulle, Metrics, Terme } from '../ui';
+import { Essentiel } from '../ui/Essentiel';
 import { BLOCS_TICKET, nombreEnLettres } from '../lib/ticketBlocs';
 import { infoMission } from '../lib/explications';
 import { PartagerTicket, TaPart } from './TaPart';
@@ -60,6 +61,11 @@ export function Recap({ sim, argent }: { sim: Simulateur | null; argent: MonArge
         </div>
       </section>
       <div className="ui-container ui-recap">
+        <Essentiel phrases={[
+          <>Le budget de l’État prévoit {md(E.depenses_meur)} de dépenses.</>,
+          <>Pour boucler ce budget, l’État doit emprunter {frNum(E.deficit_a_financer_md, 1)}{NB}Md€.</>,
+          top[0] ? <>Le plus gros poste de dépense est « {court(top[0].nom)} ».</> : <>Le détail par poste est plus bas, sur le ticket.</>,
+        ]} />
         <div className="ui-recap__ticket" id="ticket-france" tabIndex={-1}>
           <Metrics title="Ticket de la France" sub="Budget de l’État 2026, chiffres officiels" source="Sources : loi de finances 2026, Insee, OCDE, Jaune budgétaire, données des achats publics. Estimation."
             lien={() => `${window.location.origin}${href('/ticket-de-la-france/')}${impotArrondi ? `?impot=${impotArrondi}` : ''}`}>
