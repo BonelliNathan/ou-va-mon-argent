@@ -9,6 +9,7 @@ import { BAREME_2026 } from '../lib/impot';
 import { lireMontant, type MonArgent } from '../hooks/useMonArgent';
 import { Bulle, Button, Callout, Card, Field, TableWrap, Terme } from '../ui';
 import { infoMission, troisPremiers } from '../lib/explications';
+import { CalculPerimetre } from '../ui/CalculPerimetre';
 import { LIGNES_VISIBLES, libelleAutres, topEtAutres } from '../lib/topEtAutres';
 
 const CLE_AUTRES = 'autres';
@@ -137,7 +138,7 @@ export function MonArgentView({ sim, argent, mode }: { sim: Simulateur; argent: 
             </div>
           )}
         </Card>
-        <ToutPublic sim={sim} />
+        <ToutPublic sim={sim} simple />
         <VoteDepense sim={sim} simple />
         <Methode sim={sim} />
       </div>
@@ -187,7 +188,7 @@ function arrondir100(v: number[]): number[] {
 }
 
 /** Encart « L'État n'est qu'une partie » : 100 € de dépense publique, par qui et pour quoi (Insee, COFOG). */
-function ToutPublic({ sim }: { sim: Simulateur }) {
+function ToutPublic({ sim, simple }: { sim: Simulateur; simple?: boolean }) {
   const d = sim.depense_publique;
   if (!d) return null;
   const sur100 = (md: number) => (md / d.total_md) * 100;
@@ -200,6 +201,7 @@ function ToutPublic({ sim }: { sim: Simulateur }) {
   const { principales: top, sommeAutres: reste } = topEtAutres(d.fonctions, LIGNES_VISIBLES, (f) => f.md);
   const eurosParts = arrondir100(parts.map((p) => p.md));
   const eurosFonctions = arrondir100([...top.map((f) => f.md), reste]);
+  const noteToutPublic = <>Montants arrondis à l’euro (leur somme fait 100 €). Dépenses « consolidées » : l’argent versé d’une administration à une autre n’est compté qu’une fois. Comptabilité nationale : le total de l’État n’est pas exactement celui de la loi de finances utilisée par le ticket.</>;
   return (
     <Card kicker="Vue d’ensemble" title={`L’État n’est qu’une partie : sur 100\u00a0€ de dépense publique en ${d.annee}`}
       desc={<>La question : l’État dépense-t-il tout l’argent public ? Non, c’est une partie. En {d.annee}, l’ensemble des <Terme t="administrations publiques">administrations publiques</Terme> a dépensé {frNum(d.total_md, 0)} milliards d’euros. Ton impôt sur le revenu va au budget de l’État ; la CSG, les cotisations et les impôts locaux financent surtout la Sécurité sociale et les collectivités. Sur 100 €, voici qui dépense, puis pour quoi.</>}>
@@ -218,9 +220,13 @@ function ToutPublic({ sim }: { sim: Simulateur }) {
         {top.map((f, i) => <li key={f.code}><strong className="tnum">{eurosFonctions[i]} €</strong> {FONCTION_SIMPLE[f.code] ?? f.nom.toLowerCase()}</li>)}
         <li><strong className="tnum">{eurosFonctions[top.length]} €</strong> le reste (défense, police et justice, logement, culture, environnement)</li>
       </ul>
+      {simple && (
+        <CalculPerimetre>
+          <p>{noteToutPublic}</p>
+        </CalculPerimetre>
+      )}
       <p className="ui-card__desc" style={{ marginTop: 'var(--sp-3)' }}>
-        Montants arrondis à l’euro (leur somme fait 100 €). Dépenses « consolidées » : l’argent versé d’une administration à une autre n’est compté qu’une fois. Comptabilité nationale : le total de l’État n’est pas exactement celui de la loi de finances utilisée par le ticket.
-        Source : <a href={d.source_url}>{d.source}</a> (classement international des dépenses par fonction, dit COFOG).
+        {!simple && <>{noteToutPublic} </>}Source : <a href={d.source_url}>{d.source}</a> (classement international des dépenses par fonction, dit COFOG).
       </p>
     </Card>
   );
@@ -234,6 +240,7 @@ function VoteDepense({ sim, simple }: { sim: Simulateur; simple?: boolean }) {
   const tv = lignes.reduce((a, m) => a + m.vote, 0);
   const td = lignes.reduce((a, m) => a + m.depense, 0);
   const ecart = (v: number, d: number) => (v > 0 ? `${d >= v ? '+' : '−'}${frNum(Math.abs((d / v - 1) * 100), 1)} %` : 'non voté');
+  const noteVoteDepense = <>Votés : crédits de la loi de finances initiale 2025. Dépensés : dépenses constatées en fin d’année (après lois rectificatives, reports et annulations). Ce tableau ne change pas le calcul de ta part, qui suit le budget voté pour 2026.</>;
   return (
     <Card id="vote-depense" kicker="Voté ou dépensé ?" title="En 2025, l’État a-t-il dépensé ce qui était voté ?"
       desc={simple
@@ -252,8 +259,13 @@ function VoteDepense({ sim, simple }: { sim: Simulateur; simple?: boolean }) {
           </tbody>
         </table>
       </TableWrap>
+      {simple ? (
+        <CalculPerimetre>
+          <p>{noteVoteDepense}</p>
+        </CalculPerimetre>
+      ) : null}
       <p className="ui-card__desc" style={{ marginTop: 'var(--sp-3)' }}>
-        Source : <a href={e.source_url}>{e.source}</a>. Votés : crédits de la loi de finances initiale 2025. Dépensés : dépenses constatées en fin d’année (après lois rectificatives, reports et annulations). Ce tableau ne change pas le calcul de ta part, qui suit le budget voté pour 2026.
+        Source : <a href={e.source_url}>{e.source}</a>.{!simple && <> {noteVoteDepense}</>}
       </p>
     </Card>
   );
