@@ -930,3 +930,9 @@ main { padding-bottom: var(--sp-16); }
 .ui-essentiel__liste { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--sp-2); }
 .ui-essentiel__liste li { position: relative; padding-left: var(--sp-4); max-width: var(--measure); }
 .ui-essentiel__liste li::before { content: ''; position: absolute; left: 0; top: 0.55em; width: 0.45em; height: 0.45em; background: var(--c-ink); }
+
+/* Bloc « Calcul et périmètre » : même style que les autres blocs dépliables, focus visible, ouverture sans animation. */
+.ui-calcul { margin-top: var(--sp-4); }
+.ui-calcul > summary:focus-visible { outline: none; box-shadow: var(--sh-focus); }
+.ui-calcul__corps { font-size: var(--fs-sm); color: var(--c-ink-2); }
+.ui-calcul__corps > * + * { margin-top: var(--sp-3); }
