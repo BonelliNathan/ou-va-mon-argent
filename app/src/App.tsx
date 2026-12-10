@@ -3,6 +3,7 @@ import { DetailedView, MarchesView, PrixUnitairesView, SimpleView } from './vues
 import { Hero } from './components/Hero';
 import { MonArgentView } from './components/MonArgent';
 import { ContentPage } from './components/ContentPage';
+import { EnSavoirPlus } from './components/EnSavoirPlus';
 import { Accueil } from './components/Accueil';
 import { Europe } from './components/Europe';
 import { Niches } from './components/Niches';
@@ -269,6 +270,7 @@ export default function App() {
         ) : (
           route.page === 'accueil' ? <Accueil sim={sim} /> : route.page === 'europe' ? <Europe sim={sim} /> : route.page === 'recap' ? <Recap sim={sim} argent={argent} /> : route.page === 'niches' ? <Niches /> : route.page === 'deputes' ? <Suspense fallback={<div className="ui-container"><div className="ui-skeleton" style={{ height: 520 }} aria-label="Chargement de la page" /></div>}><Deputes /></Suspense> : route.page === 'eurodeputes' ? <Suspense fallback={<div className="ui-container"><div className="ui-skeleton" style={{ height: 520 }} aria-label="Chargement de la page" /></div>}><Eurodeputes /></Suspense> : <ContentPage page={route.page} />
         )}
+        <EnSavoirPlus page={route.page} />
       </main>
 
       <footer className="ui-footer">
