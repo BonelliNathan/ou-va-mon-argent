@@ -24,7 +24,7 @@ export const MISSION_POUVOIRS = 'Pouvoirs publics';
 
 /** Libellés courts pour le ticket (le nom officiel reste affiché au survol et dans le tableau). */
 const COURT: Record<string, string> = {
-  'Engagements financiers de l’État': 'Charge de la dette (engagements financiers)',
+  'Engagements financiers de l’État': 'Charge de la dette',
   'Écologie, développement et mobilité durables': 'Écologie, transports, énergie',
   'Solidarité, insertion et égalité des chances': 'Solidarité, insertion, égalité',
   'Travail, emploi et administration des ministères sociaux': 'Travail et emploi',

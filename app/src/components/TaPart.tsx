@@ -28,7 +28,7 @@ export function TaPart({ missions, impot: impotPage, note }: { missions: string[
   const parts = sim && impot ? partsMissions(sim, impot, missions) : [];
   const connu = parts.length > 0 && impot != null;
   // Lignes réservées à 360 px : phrase (3), lien (1), note éventuelle (3) ; ou une ligne par mission avec son titre et son lien.
-  const style = { '--ta-lignes': missions.length > 1 ? missions.length + 3 : note ? 6 : 5 } as CSSProperties;
+  const style = { '--ta-lignes': missions.length > 1 ? missions.length + 3 : note ? 6 : 3 } as CSSProperties;
   return (
     <div className="ta-part" style={style} data-ta-part={connu ? 'oui' : 'non'}>
       {connu ? (
