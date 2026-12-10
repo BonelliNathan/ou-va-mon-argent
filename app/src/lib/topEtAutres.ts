@@ -34,8 +34,13 @@ export function texteEtAutres(nombre: number, singulier: string, pluriel: string
   return nombre > 1 ? `et ${nombre} autres ${pluriel}` : `et ${nombre} autre ${singulier}`;
 }
 
-/** « soit 21 € par habitant », ou null sans population (aucune population n'est inventée). */
+/** « soit 21 € par habitant » à partir d'un montant déjà ramené à l'habitant. */
+export function texteParHabitant(eurosParHabitant: number): string {
+  return `soit ${frNum(eurosParHabitant, 0)}\u00a0€ par habitant`;
+}
+
+/** Idem à partir d'un montant en euros et d'une population ; null sans population (aucune population n'est inventée). */
 export function soitParHabitant(montantEuros: number, population: number | null | undefined): string | null {
   if (!population || population <= 0) return null;
-  return `soit ${frNum(montantEuros / population, 0)}\u00a0€ par habitant`;
+  return texteParHabitant(montantEuros / population);
 }

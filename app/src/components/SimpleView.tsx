@@ -3,22 +3,39 @@ import type { AideApp, Drill } from '../lib/types';
 import { frNum } from '../lib/format';
 import { useNarrow } from '../hooks/useNarrow';
 import { verse } from '../lib/aidePays';
+import { useJson } from '../lib/data';
+import { usdVersEurParHabitant, type Simulateur } from '../lib/budget';
+import { LIGNES_VISIBLES, libelleAutres, texteParHabitant, topEtAutres } from '../lib/topEtAutres';
 import { tipMulti, tipPays, tipRegion } from '../lib/explicationsAide';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { Button, Callout, Card, ChartFrame, Sheet, Terme } from '../ui';
 import { Barres, COULEURS, graduations } from '../ui/Barres';
 
 
+const NB = '\u00a0';
+
 type Props = { data: AideApp };
 
-/** `shown` : valeur réelle avec unité (survol, explication) ; `short` : étiquette en bout de barre. */
-type Row = { key: string; label: string; value: number; tip: string; drill: Drill; shown?: string; short?: string };
+/** `drill` absent : ligne sans zoom (regroupement « Autres »). */
+type Row = { key: string; label: string; value: number; tip: string; drill?: Drill };
+/** Estimations hors aide au développement : une autre unité, donc écrites sous le graphique, sans barre. */
+type AutreUnite = { key: string; label: string; shown: string };
+const CLE_AUTRES = 'autres';
+
+/** Garde les plus grosses lignes et regroupe le reste dans une ligne « Autres » (lignes additives : montants par pays ou organisation). */
+function regrouperAutres(rows: Row[], intitule: string): Row[] {
+  const { principales, autres, sommeAutres } = topEtAutres(rows, LIGNES_VISIBLES, (r) => r.value);
+  if (autres.length === 0) return principales;
+  const noms = autres.map((r) => r.label).join(', ');
+  return [...principales, { key: CLE_AUTRES, label: libelleAutres(autres.length), value: sommeAutres, tip: `${intitule} : ${noms}.` }];
+}
 
 
 export function SimpleView({ data }: Props) {
   const [drill, setDrill] = useState<Drill>({ kind: 'root' });
   const [sel, setSel] = useState<string | null>(null);
   const narrow = useNarrow();
+  const { data: sim } = useJson<Simulateur>('simulateur.json');
   const go = (d: Drill) => { setSel(null); setDrill(d); };
 
   const rawRows = useMemo((): Row[] => {
@@ -95,14 +112,12 @@ export function SimpleView({ data }: Props) {
     if (drill.kind === 'region') {
       return data.pays
         .filter((p) => p.region === drill.region && p.net_2024 != null)
-        .sort((a, b) => verse(b) - verse(a))
-        .slice(0, 25)
         .map((p) => ({
           key: p.code,
           label: p.nom,
           value: verse(p),
           tip: tipPays(data, p),
-          drill: { kind: 'pays', code: p.code },
+          drill: { kind: 'pays' as const, code: p.code },
         }));
     }
 
@@ -121,7 +136,6 @@ export function SimpleView({ data }: Props) {
     if (drill.kind === 'pack' && drill.pack === 'multi') {
       return (data.multilaterales || [])
         .filter((m) => m.net_2024 != null)
-        .slice(0, 15)
         .map((m) => { const t = tipMulti(data, m.code); return { key: m.code, label: t.nom, value: m.net_2024 || 0, tip: t.tip, drill: { kind: 'root' as const } }; });
     }
 
@@ -166,20 +180,6 @@ export function SimpleView({ data }: Props) {
           drill: { kind: 'pays', code: 'UKR' },
         },
       ];
-      for (const e of u.hors_apd_estimations.slice(0, 3)) {
-        const v = e.valeur_basse;
-        if (v == null) continue;
-        // Convert Md€ display as separate scale — show as value*1000 to keep chart readable? Better separate card.
-        rowsU.push({
-          key: e.libelle.slice(0, 40),
-          label: `${e.libelle.slice(0, 42)}… (${e.unite})`,
-          value: e.unite.includes('Md') ? v * 1000 : v, // Md€ ×1000 : longueur de barre seulement (voir l'avertissement)
-          shown: `${frNum(v, 2)} ${e.unite}`,
-          short: e.unite.includes('Md') ? `${frNum(v, 1)} Md€` : frNum(v, 0),
-          tip: `HORS AIDE AU DÉVELOPPEMENT, ${e.organisme}. Compté : ${e.ce_qui_est_compte.slice(0, 180)}… Ne compte pas : ${e.ce_qui_ne_l_est_pas.slice(0, 120)}… Fiabilité : ${e.fiabilite}.`,
-          drill: { kind: 'pack', pack: 'ukraine' },
-        });
-      }
       return rowsU;
     }
 
@@ -229,7 +229,21 @@ export function SimpleView({ data }: Props) {
     }
     return [];
   }, [data, drill]);
-  const rows: Row[] = useMemo(() => rawRows.map((r) => ({ ...r, shown: r.shown ?? `${frNum(r.value, 1)} M $`, short: r.short ?? frNum(r.value, 0) })), [rawRows]);
+  const additif = (drill.kind === 'region') || (drill.kind === 'pack' && (drill.pack === 'multi' || drill.pack === 'maghreb'));
+  const rows = useMemo(() => {
+    const lignes = additif ? regrouperAutres(rawRows, drill.kind === 'region' ? `Les autres pays de la région, du plus gros au plus petit` : 'Les autres organisations, de la plus grosse à la plus petite') : rawRows;
+    return lignes.map((r) => ({ ...r, shown: `${frNum(r.value, 1)} M $`, short: frNum(r.value, 0) }));
+  }, [rawRows, additif, drill.kind]);
+  /** Total des lignes additives, ramené à l'habitant avec la population du simulateur (Insee) ; rien sans population. */
+  const totalAffiche = additif ? rawRows.reduce((somme, r) => somme + r.value, 0) : null;
+  const conversion = sim && totalAffiche != null ? usdVersEurParHabitant(sim, totalAffiche, data.annee_focus) : null;
+  const autresUnites: AutreUnite[] = useMemo(() => {
+    if (drill.kind !== 'pack' || drill.pack !== 'ukraine') return [];
+    return data.guerre.ukraine.hors_apd_estimations
+      .slice(0, 3)
+      .filter((e) => e.valeur_basse != null)
+      .map((e) => ({ key: e.libelle, label: `${e.libelle.slice(0, 42)}…`, shown: `${frNum(e.valeur_basse ?? 0, 2)} ${e.unite}` }));
+  }, [data, drill]);
 
   const title =
     drill.kind === 'root'
@@ -254,7 +268,7 @@ export function SimpleView({ data }: Props) {
   const labelRoom = rows.some((r) => (r.short || '').length > 5);
   const colorOf = (r: Row, i: number) => {
     if (drill.kind === 'root') return r.key.startsWith('pack-') ? theme.series[i % theme.series.length] : theme.brand;
-    if (r.tip.startsWith('HORS AIDE AU DÉVELOPPEMENT')) return theme.accent;
+    if (r.key === CLE_AUTRES) return theme.muted;
     return theme.series[0];
   };
   const isContext = (r: Row) => drill.kind === 'root' && !r.key.startsWith('pack-');
@@ -263,7 +277,7 @@ export function SimpleView({ data }: Props) {
   const activateRow = (row: Row | undefined) => {
     if (!row) return;
     if (narrow && sel !== row.key) { setSel(row.key); return; }
-    go(row.drill);
+    if (row.drill) go(row.drill);
   };
 
   return (
@@ -294,11 +308,6 @@ export function SimpleView({ data }: Props) {
               <span><i style={{ background: theme.series[0] }} />Focus (agrégats, canaux)</span>
               <span><i style={{ background: theme.brand, opacity: 0.35 }} />Régions (contexte)</span>
             </>
-          ) : drill.kind === 'pack' && drill.pack === 'ukraine' ? (
-            <>
-              <span><i style={{ background: theme.series[0] }} />Aide au développement (M $)</span>
-              <span><i style={{ background: theme.accent }} />Autres aides (milliards d’euros, longueur indicative)</span>
-            </>
           ) : undefined
         }
       >
@@ -311,13 +320,13 @@ export function SimpleView({ data }: Props) {
             etiquette: r.short ?? frNum(r.value, 0),
             couleur: colorOf(r, i),
             opacite: isContext(r) ? 0.35 : undefined,
-            aria: `${r.label} : ${r.shown}. ${narrow ? 'Entrée pour l’explication' : 'Entrée pour zoomer'}`,
+            aria: `${r.label} : ${r.shown}. ${narrow ? 'Entrée pour l’explication' : r.drill ? 'Entrée pour zoomer' : 'Regroupement, sans zoom'}`,
           }))}
           graduations={graduations(Math.min(0, ...rows.map((r) => r.value)), Math.max(0, ...rows.map((r) => r.value)), narrow ? 2 : 4)}
           format={(v) => frNum(v, 0)}
           sel={sel}
           onActiver={(cle) => activateRow(rows.find((r) => r.key === cle))}
-          info={narrow ? undefined : (cle) => { const p = rows.find((r) => r.key === cle); return p && <><strong>{p.label}</strong><div className="ui-tooltip__value">{p.shown}</div><p>{p.tip}</p><em>Cliquez pour zoomer</em></>; }}
+          info={narrow ? undefined : (cle) => { const p = rows.find((r) => r.key === cle); return p && <><strong>{p.label}</strong><div className="ui-tooltip__value">{p.shown}</div><p>{p.tip}</p>{p.drill && <em>Cliquez pour zoomer</em>}</>; }}
           largeurLibelle={narrow ? '7.75rem' : '12.5rem'}
           reserve={labelRoom ? '3.4em' : '2.6em'}
         />
@@ -330,7 +339,7 @@ export function SimpleView({ data }: Props) {
           <strong>{cur.label}</strong>
           <div className="tnum">{cur.shown}</div>
           <p>{cur.tip}</p>
-          <Button variant="primary" onClick={() => go(cur.drill)}>Zoomer <ArrowRight aria-hidden /></Button>
+          {cur.drill && <Button variant="primary" onClick={() => go(cur.drill!)}>Zoomer <ArrowRight aria-hidden /></Button>}
         </div>
       )}
       {narrow && rows.length > 0 && <p className="ui-note">Touchez une barre : l’explication s’affiche en bas de l’écran.</p>}
@@ -340,13 +349,18 @@ export function SimpleView({ data }: Props) {
             <strong>{cur.label}</strong>
             <div className="ui-sheet__value tnum">{cur.shown}</div>
             <p>{cur.tip}</p>
-            <Button variant="primary" onClick={() => go(cur.drill)}>Zoomer <ArrowRight aria-hidden /></Button>
+            {cur.drill && <Button variant="primary" onClick={() => go(cur.drill!)}>Zoomer <ArrowRight aria-hidden /></Button>}
           </>
         )}
       </Sheet>
-      {drill.kind === 'pack' && drill.pack === 'ukraine' && (
+      {totalAffiche != null && (
+        <p className="ui-note tnum">Total des lignes : {frNum(totalAffiche, 0)}{NB}M $
+          {conversion && <>, {texteParHabitant(conversion.parHab)} (converti en euros au taux de change BCE, population Insee).</>}</p>
+      )}
+      {autresUnites.length > 0 && (
         <Callout tone="warn">
-          <strong>Échelles différentes.</strong> Les barres « autres aides » sont en milliards d’euros, agrandies pour le dessin : ce ne sont pas des millions de dollars. Lisez le détail de chaque barre. Fiabilité Kiel : partielle (méthode d’institut).
+          <strong>Autres aides, hors aide au développement, dans d’autres unités.</strong> Elles ne sont pas des millions de dollars : on ne les compare pas aux barres. Fiabilité Kiel : partielle (méthode d’institut).
+          <ul className="ui-prose">{autresUnites.map((a) => <li key={a.key}>{a.label} : <strong className="tnum">{a.shown}</strong></li>)}</ul>
         </Callout>
       )}
     </Card>
