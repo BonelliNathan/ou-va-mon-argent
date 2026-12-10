@@ -34,7 +34,7 @@ export const EXCEPTIONS: Exception[] = [
   { fichier: 'src/components/Europe.tsx', valeur: '100 %', occurrences: 1, raison: 'ligne « Total » d’un tableau, vaut 100 % par définition' },
   { fichier: 'src/components/Europe.tsx', valeur: '2010', occurrences: 1, raison: NOM_SOURCE },
   { fichier: 'src/components/Europe.tsx', valeur: '2021', occurrences: 2, raison: ANNEE_LIBELLE },
-  { fichier: 'src/components/Europe.tsx', valeur: '2025', occurrences: 12, raison: ANNEE_LIBELLE },
+  { fichier: 'src/components/Europe.tsx', valeur: '2025', occurrences: 11, raison: ANNEE_LIBELLE },
   { fichier: 'src/components/Europe.tsx', valeur: '2026', occurrences: 3, raison: ANNEE_LIBELLE },
   { fichier: 'src/components/Europe.tsx', valeur: '2027', occurrences: 4, raison: NOM_SOURCE },
   { fichier: 'src/components/Europe.tsx', valeur: '40,3 Md€', occurrences: 1, raison: 'montant écrit dans un texte ; hors lot 1, à tirer des données' },
