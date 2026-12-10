@@ -4,6 +4,7 @@
 import { href } from '../App';
 import { frNum } from '../lib/format';
 import { Bulle, Card, Terme } from '../ui';
+import { Essentiel } from '../ui/Essentiel';
 import data from '../data/niches.json';
 
 const NB = '\u00a0';
@@ -57,6 +58,11 @@ export function Niches() {
         </div>
       </section>
       <div className="ui-container ui-stack">
+        <Essentiel phrases={[
+         <>Les niches fiscales coûtent {md(data.total_meur)} de recettes en moins, selon les prévisions du budget.</>,
+          <>Les plus grosses niches pèsent {frNum(data.part_des_12_premieres_pct, 0)}{NB}% de ce total.</>,
+          <>Une niche fiscale est une règle qui fait payer moins d’impôt à certains : l’État ne verse rien, mais il encaisse moins.</>,
+        ]} />
         <Card kicker="Le coût total" title={`${md(data.total_meur)} de recettes en moins`}
           desc={<>Une <Terme t="dépense fiscale">dépense fiscale</Terme> est une règle qui fait payer moins d’impôt à certains : un <Terme t="crédit d’impôt">crédit d’impôt</Terme>, un <Terme t="abattement">abattement</Terme>, un taux réduit de TVA. L’État ne verse rien, mais il encaisse moins. On additionne ici les {data.n_chiffrees} dispositifs dont le coût est chiffré, sur {data.n_lignes} listés.</>}>
           <p className="ui-keymsg"><strong>À retenir :</strong> {md(data.total_meur)} en 2026 (prévision). Les {top.length} premières niches pèsent {frNum(data.part_des_12_premieres_pct, 0)} % du total. Les autres sont plus petites et plus nombreuses.</p>
