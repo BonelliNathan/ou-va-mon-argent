@@ -24,9 +24,9 @@ export function topEtAutres<T>(items: readonly T[], n: number, valeur: (item: T)
   return { principales: triees.slice(0, n), autres, sommeAutres: autres.reduce((somme, item) => somme + valeur(item), 0) };
 }
 
-/** Libellé de la ligne de regroupement : « Autres (7) ». */
-export function libelleAutres(nombre: number): string {
-  return `Autres (${nombre})`;
+/** Libellé de la ligne de regroupement : « Autres (7) », ou « Autres missions (7) » avec un nom. */
+export function libelleAutres(nombre: number, nom = ''): string {
+  return `Autres${nom ? ` ${nom}` : ''} (${nombre})`;
 }
 
 /** Mention sous un graphique non additif : « et 7 autres acheteurs ». */

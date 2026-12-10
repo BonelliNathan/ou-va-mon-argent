@@ -38,15 +38,15 @@ function Barres({ sim, base, replie }: { sim: Simulateur; base: number; replie: 
   const parts = repartir(sim, base);
   const { principales, autres, sommeAutres } = topEtAutres(parts, replie ? LIGNES_VISIBLES : parts.length, (m) => m.montant);
   const lignes: LigneBarre[] = principales.map((m) => ({ cle: m.nom, nom: <Bulle contenu={<InfoMission sim={sim} nom={m.nom} />}>{court(m.nom)}</Bulle>, montant: m.montant, part: m.part }));
-  if (autres.length > 0) lignes.push({ cle: CLE_AUTRES, nom: libelleAutres(autres.length), montant: sommeAutres, part: autres.reduce((somme, m) => somme + m.part, 0) });
+  if (autres.length > 0) lignes.push({ cle: CLE_AUTRES, nom: libelleAutres(autres.length, 'missions'), montant: sommeAutres, part: autres.reduce((somme, m) => somme + m.part, 0) });
   const d = base < 1000 ? 2 : 0;
-  const top = parts[0].part;
+  const top = Math.max(...lignes.map((m) => m.part));
   return (
     <ol className="ui-parts">
       {lignes.map((m) => (
         <li key={m.cle} className="ui-parts__row">
           <span className="ui-parts__name">{m.nom}</span>
-          <span className="ui-parts__bar" aria-hidden="true"><span style={{ width: `${(m.part / top) * 100}%` }} /></span>
+          <span className="ui-parts__bar" aria-hidden="true"><span style={{ width: `${(m.part / top) * 100}%`, ...(m.cle === CLE_AUTRES ? { background: 'var(--chart-muted)' } : {}) }} /></span>
           <span className="ui-parts__val tnum">{eur(m.montant, d)}</span>
           <span className="ui-parts__pct tnum">{frNum(m.part * 100, 1)} %</span>
         </li>

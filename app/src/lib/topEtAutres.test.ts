@@ -40,6 +40,7 @@ test('liste vide', () => {
 
 test('libellés : « Autres (n) » et « et n autres … » avec pluriel', () => {
   assert.equal(libelleAutres(7), 'Autres (7)');
+  assert.equal(libelleAutres(7, 'missions'), 'Autres missions (7)');
   assert.equal(texteEtAutres(1, 'acheteur', 'acheteurs'), 'et 1 autre acheteur');
   assert.equal(texteEtAutres(7, 'acheteur', 'acheteurs'), 'et 7 autres acheteurs');
 });
