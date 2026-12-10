@@ -34,7 +34,7 @@ Le ticket suit une question : **qu’est-ce que les Français paient, directemen
 ## Mon argent : le questionnaire
 
 La page **Où va mon argent ?** additionne ce que tu paies à la puissance publique, directement ou dans les prix, puis répartit ton impôt sur le revenu entre les missions du budget de l'État.
-**Tout est calculé dans le navigateur.** Rien n'est envoyé ni enregistré : aucune mémorisation sur l'appareil, aucun suivi.
+**Tout est calculé dans le navigateur.** Rien n'est envoyé, aucun suivi. Seuls ton montant d'impôt (le temps de la visite, puis effacé à la fermeture de l'onglet) et ton choix de thème clair ou sombre restent dans ton navigateur.
 
 - **Simple (6 questions)** : foyer, salaire par mois, courses, logement, voiture, tabac. **Détaillé (11 questions)** : en plus le statut (salarié du privé, fonctionnaire, micro-entrepreneur), la taille de l'entreprise, la résidence secondaire, les placements et les loyers, les assurances, et ton impôt si tu le connais.
 - **« Je ne sais pas »** sur chaque question : le calcul prend alors une **valeur moyenne sourcée** et la ligne du ticket porte « ≈ ». Défauts : salaire net médian du privé (2 190 € par mois, Insee 2024), propriétaire (57,3 % des ménages, Insee 2026) avec la taxe foncière moyenne (1 117 €, DGFiP 2025), courses et carburant moyens par ménage (Insee 2025), tabac : 0 (on n'attribue pas une dépense non déclarée), seul sans enfant.
