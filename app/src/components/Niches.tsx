@@ -5,6 +5,7 @@ import { href } from '../App';
 import { frNum } from '../lib/format';
 import { Bulle, Card, Terme } from '../ui';
 import { CalculPerimetre } from '../ui/CalculPerimetre';
+import { CeQueNeDisentPas } from '../ui/CeQueNeDisentPas';
 import { Essentiel } from '../ui/Essentiel';
 import data from '../data/niches.json';
 
@@ -89,6 +90,11 @@ export function Niches() {
           <p>Un coût en niche fiscale n’est pas une dépense du budget : c’est une recette en moins. Le total est un ordre de grandeur : les dispositifs interagissent entre eux, certains ne sont pas chiffrables, et la liste dépend de ce que l’administration considère comme une règle « dérogatoire ». Les montants de 2026 sont des prévisions du projet de loi de finances, pas des montants constatés.</p>
           <p>Ce n’est pas un jugement : beaucoup de niches financent des choix collectifs (garde d’enfants, dons, recherche). Le site montre le coût, pas l’utilité.</p>
           </CalculPerimetre>
+          <CeQueNeDisentPas>
+            <li>Le coût d’une niche ne dit pas si elle est utile : le site montre le coût, pas l’utilité.</li>
+            <li>Le total est un ordre de grandeur : certains dispositifs ne sont pas chiffrables, et la liste dépend de ce que l’administration considère comme une règle « dérogatoire ».</li>
+            <li>Les montants sont des prévisions du projet de loi de finances, pas des montants constatés.</li>
+          </CeQueNeDisentPas>
           <p className="ui-hero__src">Source : <a href={data.meta.source_url}>{data.meta.source}</a>, colonne « PLF 2026 ». Calcul : <code>data/niches/build_niches.py</code>. <a href={href('/ticket-de-la-france/')}>Retour au ticket de la France</a> · <a href={href('/methode/')}>Méthode</a></p>
         </div>
       </div>
