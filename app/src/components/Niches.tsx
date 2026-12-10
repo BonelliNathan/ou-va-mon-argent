@@ -60,7 +60,7 @@ export function Niches() {
       <div className="ui-container ui-stack">
         <Essentiel phrases={[
          <>Les niches fiscales coûtent {md(data.total_meur)} de recettes en moins, selon les prévisions du budget.</>,
-          <>Les plus grosses niches pèsent {frNum(data.part_des_12_premieres_pct, 0)}{NB}% de ce total.</>,
+          <>Les {data.top.length} plus grosses niches pèsent {frNum(data.part_des_12_premieres_pct, 0)}{NB}% de ce total.</>,
           <>Une niche fiscale est une règle qui fait payer moins d’impôt à certains : l’État ne verse rien, mais il encaisse moins.</>,
         ]} />
         <Card kicker="Le coût total" title={`${md(data.total_meur)} de recettes en moins`}
