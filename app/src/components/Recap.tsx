@@ -9,6 +9,7 @@ import { versParams } from '../lib/questionnaire';
 import type { MonArgent } from '../hooks/useMonArgent';
 import { Annote, Bulle, Metrics, Terme } from '../ui';
 import { CalculPerimetre } from '../ui/CalculPerimetre';
+import { CeQueNeDisentPas } from '../ui/CeQueNeDisentPas';
 import { Essentiel } from '../ui/Essentiel';
 import { BLOCS_TICKET, nombreEnLettres } from '../lib/ticketBlocs';
 import { infoMission } from '../lib/explications';
@@ -132,6 +133,11 @@ export function Recap({ sim, argent }: { sim: Simulateur | null; argent: MonArge
           <p>Le haut du ticket montre ce que l’État encaisse, le milieu ce qu’il dépense. Quand il dépense plus qu’il n’encaisse, la différence est le <Terme t="déficit">déficit</Terme> : il emprunte pour la payer, et la <Terme t="dette publique">dette</Terme> grossit. Le total en bas est ce déficit.</p>
           <p>Les blocs 1 à 3 parlent de l’État seul, pas de la Sécurité sociale ni des communes. La dette publique du ticket, elle, est celle de toutes les <Terme t="administrations publiques">administrations publiques</Terme>. Le bloc « À qui on doit la dette » porte sur un périmètre plus étroit : les titres négociables de l’État seulement. Les années ne sont pas toutes les mêmes (2026 pour le budget, 2025 pour l’Europe, 2024 pour l’aide) : chaque ligne indique la sienne.</p>
           </CalculPerimetre>
+          <CeQueNeDisentPas>
+            <li>Les blocs 1 à 3 portent sur l’État seul : ils ne comptent ni la Sécurité sociale ni les communes.</li>
+            <li>La dette publique du ticket est celle de toutes les administrations publiques, et le bloc « À qui on doit la dette » ne porte que sur les titres négociables de l’État.</li>
+            <li>Les années ne sont pas toutes les mêmes d’un bloc à l’autre : chaque ligne indique la sienne.</li>
+          </CeQueNeDisentPas>
           <p id="ecart-budget"><EcartBudget /></p>
           <p className="ui-hero__src">Sources : <a href={E.source_url}>{E.source}</a> ; <a href={recap.dette.source_url}>{recap.dette.source}</a> ; <a href="https://webstat.banque-france.fr/fr/catalogue/det2/">Banque de France, Webstat DET2</a> ; <a href={niches.meta.source_url}>Budget vert du PLF 2026</a> ; <a href={europe.meta.source_url}>Jaune budgétaire 2027</a> ; OCDE (DAC1) ; données des achats publics (DECP). <a href={href('/methode/')}>Méthode</a></p>
         </div>
