@@ -19,6 +19,8 @@ export type Simulateur = {
 export const HORS_CHAMP = 'Remboursements et dégrèvements';
 export const MISSION_APD = 'Aide publique au développement';
 export const MISSION_ECOLE = 'Enseignement scolaire';
+export const MISSION_DETTE = 'Engagements financiers de l’État';
+export const MISSION_POUVOIRS = 'Pouvoirs publics';
 
 /** Libellés courts pour le ticket (le nom officiel reste affiché au survol et dans le tableau). */
 const COURT: Record<string, string> = {
