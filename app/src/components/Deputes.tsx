@@ -6,6 +6,8 @@ import { href } from '../App';
 import { casseLisible, frNum } from '../lib/format';
 import { Callout, Metrics, TableWrap, Terme } from '../ui';
 import { Ligne } from './Recap';
+import { TaPart } from './TaPart';
+import { MISSION_POUVOIRS } from '../lib/budget';
 import { VotesBudget } from './VotesBudget';
 import { agreger, dateFr, libCirco, libLieuCirco, nomComplet, pct, placer, siegesHemicycle, type Declarations, type Depute, type Groupe, type LigneHatvp, type MontantAnnuel, type SiegeVacant } from '../lib/deputes';
 import { useJson } from '../lib/data';
@@ -297,6 +299,7 @@ export function Deputes() {
         </div>
       </section>
       <div className="ui-container dp">
+        <TaPart missions={[MISSION_POUVOIRS]} note="Cette mission finance aussi la Présidence de la République, le Sénat et le Conseil constitutionnel, pas seulement l’Assemblée nationale." />
         <div className="dp-haut">
           <div className="dp-intro-bloc">
             <h2>Comment lire ce ticket</h2>

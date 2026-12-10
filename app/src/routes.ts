@@ -30,7 +30,7 @@ export const ROUTES: RouteDef[] = [
   { path: '/niches-fiscales/', page: 'niches', mode: 'simple', data: [],
     title: `Niches fiscales : ce que l’État renonce à encaisser, les plus grosses en 2026 · ${SITE}`,
     description: `Les dépenses fiscales (niches) coûtent environ ${Math.round(niches.total_meur / 1000)} Md€ de recettes en ${ANNEE_NICHES} d’après le projet de loi de finances : coût total, plus grosses niches, qui en profite, avec la source (Budget vert PLF ${ANNEE_NICHES}).` },
-  { path: '/deputes/', page: 'deputes', mode: 'simple', data: [],
+  { path: '/deputes/', page: 'deputes', mode: 'simple', data: ['simulateur.json'],
     title: `Ce que coûte un député : salaire, avantages, hémicycle et participation aux votes · ${SITE}`,
     description: 'Indemnité, dotation de frais, collaborateurs, transports, retraite d’un député en 2026 (Assemblée nationale), l’hémicycle des 577 sièges par groupe politique, et la participation de chaque député aux scrutins publics et aux commissions.' },
   { path: '/eurodeputes/', page: 'eurodeputes', mode: 'simple', data: [],

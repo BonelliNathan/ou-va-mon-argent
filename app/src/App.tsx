@@ -20,6 +20,7 @@ import type { Mode, Sujet } from './lib/types';
 import { useThemeMode } from './ui/theme-mode';
 import { ThemeToggle } from './ui/ThemeToggle';
 import { relancerImpressionTicket } from './lib/ticket-imprime';
+import { impotCourant, impotMemorise, memoriserImpot } from './lib/maPart';
 import { findRoute, jsonLd, legacyHash, pathOf, type RouteDef } from './routes';
 
 const SUJETS: { value: Sujet | 'europe' | 'recap'; label: string; short: string }[] = [
@@ -137,6 +138,9 @@ function useRoute() {
       if (/\.[a-z0-9]+$/i.test(p) && !p.endsWith('.html')) return; // fichier (JSON, CSV, .md, .txt)
       if (p === cheminCourant() && u.hash) return; // ancre de la page courante : comportement natif
       if (findRoute(p).page === 'introuvable') return;
+      // « Ta part » suit d'une page à l'autre : le lien reprend l'impôt de la visite (le simulateur garde ses propres paramètres).
+      const impot = impotMemorise();
+      if (impot && !u.search && !p.startsWith('/mon-argent')) u.search = `?impot=${impot}`;
       e.preventDefault();
       history.pushState(null, '', u.pathname + u.search + u.hash);
       setPath(p);
@@ -172,6 +176,9 @@ export default function App() {
   const { data: prix, error: errP } = usePrixUnitaires(besoin.includes('prix-unitaires.json'));
   const { data: sim, error: errS } = useSimulateur(besoin.includes('simulateur.json'));
   const argent = useMonArgent(route.page === 'argent' ? route.mode : 'simple');
+  // Mémorise l'impôt de l'adresse (?impot=…) ou du simulateur pour la durée de la visite.
+  useEffect(() => { impotCourant(window.location.search); }, []);
+  useEffect(() => { if (argent.impot != null) memoriserImpot(argent.impot); }, [argent.impot]);
   const mode = route.mode;
   const estSujet = SUJETS_DONNEES.includes(route.page);
   const sujet = (estSujet ? route.page : 'aide') as Sujet;

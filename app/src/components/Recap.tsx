@@ -3,13 +3,14 @@
 // public/aide-app.json n'est pas chargé ici : le total d'aide vient de recap.json (copié de aide-app.json au build).
 import type { ReactNode } from 'react';
 import { href } from '../App';
-import { court, HORS_CHAMP, repartir, usdVersEurParHabitant, type Simulateur } from '../lib/budget';
+import { court, HORS_CHAMP, MISSION_DETTE, repartir, usdVersEurParHabitant, type Simulateur } from '../lib/budget';
 import { frNum } from '../lib/format';
 import { versParams } from '../lib/questionnaire';
 import type { MonArgent } from '../hooks/useMonArgent';
 import { Annote, Bulle, Metrics, Terme } from '../ui';
 import { BLOCS_TICKET, nombreEnLettres } from '../lib/ticketBlocs';
 import { infoMission } from '../lib/explications';
+import { PartagerTicket, TaPart } from './TaPart';
 import { EcartBudget } from './EcartBudget';
 import { DetteDetenteurs } from './DetteDetenteurs';
 import { DetteInterets } from './DetteInterets';
@@ -44,6 +45,7 @@ export function Recap({ sim, argent }: { sim: Simulateur | null; argent: MonArge
   const depTot = ex.reduce((a, m) => a + m.depense, 0);
   const ecartVote = voteTot > 0 ? (depTot / voteTot - 1) * 100 : null;
   const perso = argent.impot != null;
+  const impotArrondi = argent.impot != null && argent.impot > 0 ? Math.round(argent.impot) : null;
   const lienSim = `/mon-argent/${perso ? `?${versParams(argent.reponses)}` : ''}`;
   const F = europe.france_2025;
   return (
@@ -60,7 +62,7 @@ export function Recap({ sim, argent }: { sim: Simulateur | null; argent: MonArge
       <div className="ui-container ui-recap">
         <div className="ui-recap__ticket" id="ticket-france" tabIndex={-1}>
           <Metrics title="Ticket de la France" sub="Budget de l’État 2026, chiffres officiels" source="Sources : loi de finances 2026, Insee, OCDE, Jaune budgétaire, données des achats publics. Estimation."
-            lien={() => `${window.location.origin}${href('/ticket-de-la-france/')}`}>
+            lien={() => `${window.location.origin}${href('/ticket-de-la-france/')}${impotArrondi ? `?impot=${impotArrondi}` : ''}`}>
             <div className="tk-groupe">
               <p className="tk-groupe__titre">1. {BLOCS_TICKET[0]}</p>
               <Ligne label="Impôts et taxes, nets" valeur={md(E.recettes_fiscales_nettes_meur)} voir={{ to: '/mon-argent/', texte: 'Ce que toi tu paies' }} />
@@ -76,6 +78,7 @@ export function Recap({ sim, argent }: { sim: Simulateur | null; argent: MonArge
                 <Ligne key={m.nom} label={<Bulle contenu={<><strong>{m.nom}</strong><br />{infoMission(sim, m.nom).cest} {infoMission(sim, m.nom).finance}</>}>{court(m.nom)}</Bulle>} valeur={`${frNum(m.montant, 1)}${NB}€`} />
               ))}
               <span className="tk-ligne__voir tk-ligne__voir--seul">Chiffres sur 100{NB}€ dépensés. <a href={href('/mon-argent/#missions')}>Toutes les missions →</a></span>
+              {sim && <TaPart missions={top.map((m) => m.nom)} impot={impotArrondi} />}
             </div>
             <div className="tk-groupe">
               <p className="tk-groupe__titre">3. {BLOCS_TICKET[2]}</p>
@@ -104,7 +107,7 @@ export function Recap({ sim, argent }: { sim: Simulateur | null; argent: MonArge
             <div className="tk-groupe tk-groupe--employeur">
               <p className="tk-groupe__titre">Et toi ?</p>
               {perso
-                ? <Ligne label="Ce que tu paies par an" valeur={`${frNum(argent.res.totalToi, 0)}${NB}€`} voir={{ to: lienSim, texte: 'Modifier mes réponses' }} />
+                ? <Ligne label="Ce que tu paies par an" valeur={`${frNum(argent.res.totalToi, 0)}${NB}€`} voir={{ to: lienSim, texte: 'Modifier mes réponses' }} sous={impotArrondi ? <PartagerTicket impot={impotArrondi} /> : undefined} />
                 : <Ligne label="Ce que tu paies par an" valeur="···" voir={{ to: '/mon-argent/', texte: 'Calcule-le en 2 minutes' }} />}
             </div>
             <div className="ui-metric ui-metric--primary tk-total">
@@ -115,6 +118,7 @@ export function Recap({ sim, argent }: { sim: Simulateur | null; argent: MonArge
           </Metrics>
         </div>
         <DetteDetenteurs />
+        <div className="ta-part--bloc"><TaPart missions={[MISSION_DETTE]} impot={impotArrondi} /></div>
         <DetteInterets />
         <div className="ui-prose ui-recap__note">
           <h2>Comment lire ce ticket</h2>
