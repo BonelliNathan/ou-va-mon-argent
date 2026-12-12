@@ -29,8 +29,9 @@ import { findRoute, jsonLd, legacyHash, pathOf, type Page, type RouteDef } from 
 type Rubrique = { value: string; label: string; short: string; pages: [Page, string, string][] };
 const RUBRIQUES: Rubrique[] = [
   { value: 'ticket', label: 'Le ticket de la France', short: 'Ticket', pages: [['recap', '/ticket-de-la-france/', 'Le ticket']] },
+  { value: 'retraites', label: 'Retraites', short: 'Retraites', pages: [['retraites', '/retraites/', 'Retraites']] },
   { value: 'elus', label: 'Élus', short: 'Élus', pages: [['deputes', '/deputes/', 'Députés'], ['eurodeputes', '/eurodeputes/', 'Eurodéputés']] },
-  { value: 'depenses', label: 'Dépenses', short: 'Dépenses', pages: [['aide', '/aide/', 'Aide à l’étranger'], ['niches', '/niches-fiscales/', 'Niches fiscales'], ['retraites', '/retraites/', 'Retraites'], ['europe', '/europe/', 'Europe']] },
+  { value: 'depenses', label: 'Dépenses', short: 'Dépenses', pages: [['aide', '/aide/', 'Aide à l’étranger'], ['niches', '/niches-fiscales/', 'Niches fiscales'], ['europe', '/europe/', 'Europe']] },
   { value: 'achats', label: 'Achats publics', short: 'Achats', pages: [['marches', '/marches/', 'Marchés publics'], ['prix', '/prix/', 'Prix unitaires']] },
 ];
 const rubriqueDe = (page: Page) => RUBRIQUES.find((r) => r.pages.some(([p]) => p === page));
@@ -39,6 +40,7 @@ const MODES: { value: Mode; label: string }[] = [
   { value: 'detaille', label: 'Détaillé' },
 ];
 const PIED: [string, string][] = [
+  ['/retraites/', 'Retraites'],
   ['/methode/', 'Méthode'],
   ['/deputes/', 'Ce que coûte un député'],
   ['/eurodeputes/', 'Eurodéputés élus en France'],

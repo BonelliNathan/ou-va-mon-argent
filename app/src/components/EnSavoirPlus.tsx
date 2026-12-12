@@ -6,8 +6,8 @@ import type { Page } from '../routes';
 type Lien = [chemin: string, question: string];
 
 const SUITE: Partial<Record<Page, Lien[]>> = {
-  recap: [['/mon-argent/', 'Et mon impôt, il va où ?'], ['/niches-fiscales/', 'Pourquoi certains paient moins d’impôt ?'], ['/europe/', 'Combien la France verse à l’Europe ?']],
-  argent: [['/ticket-de-la-france/', 'Et le budget de toute la France ?'], ['/niches-fiscales/', 'Qui paie moins d’impôt, et pourquoi ?'], ['/deputes/', 'Combien coûte un député ?']],
+  recap: [['/retraites/', 'Comment fonctionnent les retraites ?'], ['/mon-argent/', 'Et mon impôt, il va où ?'], ['/niches-fiscales/', 'Pourquoi certains paient moins d’impôt ?']],
+  argent: [['/retraites/', 'Que donnent mes cotisations retraite ?'], ['/ticket-de-la-france/', 'Et le budget de toute la France ?'], ['/niches-fiscales/', 'Qui paie moins d’impôt, et pourquoi ?']],
   deputes: [['/eurodeputes/', 'Et les eurodéputés élus en France ?'], ['/ticket-de-la-france/', 'Où va tout l’argent public ?'], ['/methode/', 'D’où viennent ces chiffres ?']],
   eurodeputes: [['/deputes/', 'Et les députés français ?'], ['/europe/', 'Combien la France verse à l’Europe ?'], ['/methode/', 'D’où viennent ces chiffres ?']],
   aide: [['/europe/', 'Et ce que la France verse à l’Europe ?'], ['/ticket-de-la-france/', 'Quelle place dans tout le budget ?'], ['/mon-argent/', 'Quelle part de mon impôt ?']],

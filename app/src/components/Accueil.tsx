@@ -13,6 +13,7 @@ const NB = '\u00a0';
 const PARCOURS: { path: string; question: string; reponse: string }[] = [
   { path: '/mon-argent/', question: 'Combien je paie, et pour quoi ?', reponse: 'Indique ton impôt sur le revenu : le site le répartit entre la santé, l’école, la défense et les autres missions de l’État.' },
   { path: '/ticket-de-la-france/', question: 'Où va tout l’argent public ?', reponse: 'Le budget de la France sur un seul ticket de caisse : ce qui rentre, ce qui sort, et ce qu’il faut emprunter.' },
+  { path: '/retraites/', question: 'Comment fonctionnent les retraites ?', reponse: 'Poids dans les dépenses, déficit, nombre de cotisants par retraité, comparaisons et simulateur.' },
   { path: '/deputes/', question: 'Combien coûtent les élus ?', reponse: 'Le salaire et les moyens d’un député, et ce que disent les données officielles de sa participation.' },
 ];
 
@@ -23,6 +24,7 @@ const THEMES: { titre: string; sujets: { path: string; titre: string; texte: str
     { path: '/eurodeputes/', titre: 'Eurodéputés', texte: 'Les eurodéputés élus en France et ce que disent les données officielles du Parlement européen.' },
   ] },
   { titre: 'Dépenses', sujets: [
+    { path: '/retraites/', titre: 'Retraites', texte: 'Poids dans le budget, trois lectures du déficit, cotisants par retraité, systèmes étrangers et simulateur.' },
     { path: '/aide/', titre: 'Aide à l’étranger', texte: 'Ce que la France donne ou prête aux pays en développement.' },
     { path: '/niches-fiscales/', titre: 'Niches fiscales', texte: 'Les règles qui font payer moins d’impôt à certains, et ce que l’État renonce à encaisser.' },
     { path: '/europe/', titre: 'France et Europe', texte: 'Ce que la France verse à l’Union européenne, ce qui revient, et le solde.' },
