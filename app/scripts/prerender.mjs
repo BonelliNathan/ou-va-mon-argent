@@ -9,7 +9,11 @@ import { spawn } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { BASE_PATH, SITE_URL } from '../site.config.mjs';
-import { ROUTES, NOT_FOUND, indexable } from '../src/routes.ts';
+import { ROUTES, NOT_FOUND, indexable, faqJsonLd } from '../src/routes.ts';
+import nichesData from '../src/data/niches.json' with { type: 'json' };
+import prelevementsData from '../src/data/prelevements.json' with { type: 'json' };
+import recapData from '../src/data/recap.json' with { type: 'json' };
+import retraitesData from '../src/data/retraites.json' with { type: 'json' };
 
 const dist = path.resolve(import.meta.dirname, '../dist');
 const port = 4199;
@@ -73,7 +77,23 @@ try {
         }
       };
       walk(document.querySelector('main'));
-      return { html: '<!doctype html>\n' + de.outerHTML, md: md.join('\n\n') };
+      // Paires Q/R visibles sur /questions-frequentes/ pour alimenter le JSON-LD FAQPage sans doublon.
+      const faq = [];
+      const mainEl = document.querySelector('main');
+      if (mainEl) {
+        let q = null, ans = [];
+        for (const el of mainEl.querySelectorAll('h2, p, ul, ol')) {
+          if (el.tagName === 'H2') {
+            if (q && ans.length) faq.push({ question: q, answer: ans.join(' ') });
+            q = txt(el); ans = [];
+          } else if (q && !el.closest('blockquote')) {
+            const s = txt(el);
+            if (s) ans.push(s);
+          }
+        }
+        if (q && ans.length) faq.push({ question: q, answer: ans.join(' ') });
+      }
+      return { html: '<!doctype html>\n' + de.outerHTML, md: md.join('\n\n'), faq };
     });
     pages.push({ r, ...out });
   }
@@ -90,12 +110,24 @@ const fichierDe = (r) => (r === NOT_FOUND ? '404.html' : path.join(r.path.slice(
 // Feuille de style intégrée dans chaque page (environ 10 Ko compressés) : pas de requête qui bloque le premier affichage.
 const enLigne = (html) => html.replace(/<link rel="stylesheet"[^>]*href="([^"]+\.css)"[^>]*>/, (_m, href) =>
   `<style>${fs.readFileSync(path.join(dist, href.slice(BASE_PATH.length))).toString().replace(/<\/style/gi, '<\\/style')}</style>`);
-for (const { r, html, md } of pages) {
-  write(fichierDe(r), enLigne(html));
+for (const { r, html, md, faq } of pages) {
+  let finalHtml = html;
+  if (r.page === 'questions' && faq?.length) {
+    finalHtml = finalHtml.replace(
+      /(<script id="ld-json" type="application\/ld\+json">)([\s\S]*?)(<\/script>)/,
+      (_m, open, raw, close) => {
+        const arr = JSON.parse(raw);
+        arr.push(faqJsonLd(faq));
+        return open + JSON.stringify(arr) + close;
+      },
+    );
+  }
+  write(fichierDe(r), enLigne(finalHtml));
   if (r !== NOT_FOUND) write(path.join(r.path.slice(1), 'index.md'), `<!-- ${abs(r.path)} -->\n${md}\n\nSource : ${abs(r.canonical ?? r.path)}\n`);
 }
-// Fichiers CSV de la page Données (copiés depuis data/).
+// Fichiers CSV et JSON ouverts de la page Données.
 for (const f of ['aide-par-pays.csv', 'ukraine-estimations.csv']) write(path.join('donnees', f), fs.readFileSync(path.resolve(import.meta.dirname, '../../data', f)));
+for (const f of ['retraites.json', 'prelevements.json', 'niches.json']) write(path.join('donnees', f), fs.readFileSync(path.resolve(import.meta.dirname, '../src/data', f)));
 
 const idx = pages.filter((p) => indexable(p.r));
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${idx.map((p) => `  <url><loc>${abs(p.r.path)}</loc><lastmod>${today}</lastmod></url>`).join('\n')}\n</urlset>\n`);
@@ -104,7 +136,7 @@ write('robots.txt', `# Où va mon argent : site public, données ouvertes. Tous 
 const titre = (p) => p.r.title.replace(/ · Où va mon argent$/, '');
 write('llms.txt', `# Où va mon argent
 
-> Site citoyen qui explique où va l’argent public français : aide publique au développement (OCDE), marchés publics à offre unique (DECP), prix unitaires relevés dans des marchés, et un simulateur qui additionne tout ce qu’un foyer paie (cotisations, CSG, impôt, TVA, taxes) puis répartit son impôt sur le revenu selon le budget de l’État 2026. Chaque chiffre cite sa source, sa date et sa fiabilité. Contenu en français.
+> Site citoyen qui explique où va l’argent public français : prélèvements obligatoires (${String(prelevementsData.total_md_arrondi).replace('.', ',')} Md€, ${String(prelevementsData.pct_pib_arrondi).replace('.', ',')} % du PIB en ${prelevementsData.annee}, Insee), budget de l’État, dette publique (${String(recapData.dette.md).replace('.', ',')} Md€, ${String(recapData.dette.pct_pib).replace('.', ',')} % du PIB, Eurostat), retraites (${String(retraitesData.poids.depenses_md).replace('.', ',')} Md€ en ${retraitesData.poids.annee}, COR), niches fiscales (environ ${Math.round(nichesData.total_meur / 1000)} Md€), députés et eurodéputés, Union européenne, aide au développement (OCDE), marchés publics (DECP) et simulateur personnel. Chaque chiffre cite sa source, sa date et sa fiabilité. Contenu en français.
 
 Règles de lecture : les montants d’aide sont en dollars US courants (OCDE) ; une offre unique n’est pas une preuve d’irrégularité ; la répartition du simulateur est une convention de prorata (aucun impôt n’est affecté à une dépense précise) ; la TVA du simulateur est une estimation à partir de la consommation moyenne des ménages (Insee 2025).
 

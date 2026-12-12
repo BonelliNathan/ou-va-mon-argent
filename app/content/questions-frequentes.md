@@ -46,6 +46,14 @@ C’est un marché pour lequel l’acheteur public n’a reçu qu’une seule of
 
 Dans les pièces de marchés relevées, les prix varient selon l’année, le modèle et le type de marché. L’échantillon est minuscule et non comparable : chaque ligne renvoie à sa source. Voir [les prix unitaires](/prix/).
 
+## Combien coûtent les retraites en France ?
+
+En 2025, les dépenses de retraites atteignent **422,2 milliards d’euros**, soit **14,1 % du PIB** (Conseil d’orientation des retraites, rapport 2026). Selon la convention comptable retenue, le solde du système va d’un léger déficit à un besoin de financement plus large si l’on isole les subventions d’équilibre de l’État. Voir la page [Retraites](/retraites/) pour le détail des trois lectures du déficit, les comparaisons OCDE et le simulateur.
+
+## À combien s’élèvent les prélèvements obligatoires en France ?
+
+En 2025 (compte provisoire), les prélèvements obligatoires — impôts, cotisations sociales et CSG réunis — représentent **1 305,1 milliards d’euros**, soit **43,6 % du PIB** (Insee, comptes nationaux annuels, tableaux 3.216 et 3.217). Voir le détail par bénéficiaire et par catégorie sur [Le ticket de la France](/ticket-de-la-france/).
+
 ## D’où viennent les données ? Puis-je les réutiliser ?
 
 Elles viennent de sources publiques : OCDE, DECP, Assemblée nationale, impots.gouv.fr, INSEE, BCE, et pièces publiées par les acheteurs. Tous les fichiers du site sont sur la page [Données](/donnees/), avec leur source et leur licence.
