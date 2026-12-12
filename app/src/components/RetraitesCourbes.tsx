@@ -8,7 +8,7 @@ import { ChartFrame, type ChartTable } from '../ui';
 import data from '../data/retraites.json';
 
 const NB = '\u00a0';
-const L = 320, H = 200, M = { g: 34, d: 10, h: 12, b: 24 };
+const L = 320, H = 204, M = { g: 48, d: 18, h: 22, b: 24 };
 const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
 /** « 2000-08 » → « août 2000 ». */
 export const moisAnnee = (aaaamm: string) => { const [a, m] = aaaamm.split('-'); return MOIS[Number(m) - 1] + ' ' + a; };
@@ -53,8 +53,8 @@ export function Courbe({ series, log = false, yMin, yMax, fmtY, zones = [], sel,
       {zones.map((z, i) => (
         <g key={z.repere}>
           <rect className="ret-courbe__zone" x={X(z.x1)} width={Math.max(X(z.x2) - X(z.x1), 2)} y={M.h} height={H - M.h - M.b} />
-          <circle className="ret-courbe__repere" cx={X(z.x1)} cy={M.h + 8 + (i % 2) * 18} r={7} />
-          <text className="ret-courbe__repere-txt" x={X(z.x1)} y={M.h + 12 + (i % 2) * 18} textAnchor="middle">{z.repere}</text>
+          <circle className="ret-courbe__repere" cx={X(z.x1) + (i === 3 ? 6 : 0)} cy={10} r={7} />
+          <text className="ret-courbe__repere-txt" x={X(z.x1) + (i === 3 ? 6 : 0)} y={14} textAnchor="middle">{z.repere}</text>
         </g>
       ))}
       {series.map((s) => {
