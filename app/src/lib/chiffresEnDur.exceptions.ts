@@ -87,16 +87,6 @@ export const EXCEPTIONS: Exception[] = [
   { fichier: 'src/components/Simulateur.tsx', valeur: '7,5 %', occurrences: 1, raison: TAUX_LEGAL },
   { fichier: 'src/components/Simulateur.tsx', valeur: '9 %', occurrences: 1, raison: TAUX_LEGAL },
   { fichier: 'src/components/Simulateur.tsx', valeur: '9 200 €', occurrences: 1, raison: TAUX_LEGAL },
-  { fichier: 'src/routes.ts', valeur: '16,4 Md€', occurrences: 1, raison: 'montant en dur dans la description SEO Europe ; relevé par l’audit lot 1, hors lot de correction' },
-  { fichier: 'src/routes.ts', valeur: '2015', occurrences: 1, raison: NOM_SOURCE },
-  { fichier: 'src/routes.ts', valeur: '2019', occurrences: 1, raison: NOM_SOURCE },
-  { fichier: 'src/routes.ts', valeur: '2022', occurrences: 2, raison: NOM_SOURCE },
-  { fichier: 'src/routes.ts', valeur: '2024', occurrences: 5, raison: ANNEE_LIBELLE },
-  { fichier: 'src/routes.ts', valeur: '2025', occurrences: 8, raison: ANNEE_LIBELLE },
-  { fichier: 'src/routes.ts', valeur: '2026', occurrences: 13, raison: ANNEE_LIBELLE },
-  { fichier: 'src/routes.ts', valeur: '2027', occurrences: 1, raison: NOM_SOURCE },
-  { fichier: 'src/routes.ts', valeur: '25,9 Md€', occurrences: 1, raison: 'montant en dur dans la description SEO Europe ; relevé par l’audit lot 1, hors lot de correction' },
-  { fichier: 'src/routes.ts', valeur: '9,5 Md€', occurrences: 1, raison: 'montant en dur dans la description SEO Europe ; relevé par l’audit lot 1, hors lot de correction' },
   { fichier: 'src/ui/index.tsx', valeur: '100%', occurrences: 1, raison: TECHNIQUE },
   // --- Extension à src/lib/*.ts (gel des occurrences existantes ; aucun nouveau chiffre/barème en dur) ---
   { fichier: 'src/lib/aidePays.ts', valeur: '2024', occurrences: 1, raison: 'Nom du champ/fallback de période dans le module d’aide internationale.' },
@@ -134,4 +124,5 @@ export const EXCEPTIONS: Exception[] = [
   { fichier: 'src/lib/termes.ts', valeur: '3 %', occurrences: 1, raison: 'Exemple pédagogique dans la définition du déficit.' },
   { fichier: 'src/lib/termes.ts', valeur: '25 %', occurrences: 1, raison: 'Exemple pédagogique dans une définition du glossaire.' },
   { fichier: 'src/lib/topEtAutres.ts', valeur: '0€', occurrences: 1, raison: 'Chaîne de fallback quand un montant vaut zéro.' },
+  { fichier: 'src/routes.ts', valeur: '2022', occurrences: 1, raison: NOM_SOURCE },
 ];

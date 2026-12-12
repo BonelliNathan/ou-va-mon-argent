@@ -71,9 +71,16 @@ function useHead(r: RouteDef) {
       if (!el) { el = document.createElement('meta'); el.setAttribute(attr, key); document.head.appendChild(el); }
       el.content = content;
     };
-    const link = (rel: string, h: string, type?: string) => {
-      let el = document.head.querySelector<HTMLLinkElement>(`link[rel="${rel}"]${type ? `[type="${type}"]` : ''}`);
-      if (!el) { el = document.createElement('link'); el.rel = rel; if (type) el.type = type; document.head.appendChild(el); }
+    const link = (rel: string, h: string, extra?: { type?: string; hreflang?: string }) => {
+      const sel = `link[rel="${rel}"]${extra?.type ? `[type="${extra.type}"]` : ''}${extra?.hreflang ? `[hreflang="${extra.hreflang}"]` : ''}`;
+      let el = document.head.querySelector<HTMLLinkElement>(sel);
+      if (!el) {
+        el = document.createElement('link');
+        el.rel = rel;
+        if (extra?.type) el.type = extra.type;
+        if (extra?.hreflang) el.hreflang = extra.hreflang;
+        document.head.appendChild(el);
+      }
       el.href = h;
     };
     meta('name', 'description', r.description);
@@ -84,11 +91,15 @@ function useHead(r: RouteDef) {
     meta('property', 'og:image', og);
     meta('property', 'og:image:alt', r.og ? `Ticket de caisse de la page « ${r.title.split(' · ')[0]} », avec ses chiffres principaux et sa source.` : 'Ticket de caisse « Ton ticket » : ton impôt réparti entre les missions du budget de l’État.');
     meta('name', 'twitter:title', r.title);
+    meta('name', 'twitter:description', r.description);
     meta('name', 'twitter:image', og);
     meta('name', 'robots', r.page === 'introuvable' ? 'noindex' : 'index, follow');
     link('canonical', abs);
     link('describedby', `${__SITE_URL__}/llms.txt`);
-    if (r.page !== 'introuvable') link('alternate', `${__SITE_URL__}${r.path}index.md`, 'text/markdown');
+    if (r.page !== 'introuvable') {
+      link('alternate', `${__SITE_URL__}${r.path}index.md`, { type: 'text/markdown' });
+      link('alternate', abs, { hreflang: 'fr' });
+    }
     let ld = document.getElementById('ld-json');
     if (!ld) { ld = document.createElement('script'); ld.id = 'ld-json'; ld.setAttribute('type', 'application/ld+json'); document.head.appendChild(ld); }
     ld.textContent = JSON.stringify(r.page === 'introuvable' ? [] : jsonLd(r, __SITE_URL__));
