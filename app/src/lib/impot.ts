@@ -9,30 +9,23 @@
 // - Cotisations salariales du secteur privé et CSG/CRDS (taux 2026, plafond mensuel 4 005 €) :
 //   https://www.service-public.gouv.fr/particuliers/vosdroits/F2302
 
-export const BAREME_2026 = {
-  annee_revenus: 2025,
-  limites: [11600, 29579, 84577, 181917],
-  taux: [0, 0.11, 0.3, 0.41, 0.45],
-  plafond_demi_part: 1807,
-  plafond_parent_isole: 4262, // 2 premières demi-parts d'une personne seule qui élève seule ses enfants (case T)
-  decote: { seuil_seul: 1982, seuil_couple: 3277, forfait_seul: 897, forfait_couple: 1483, taux: 0.4525 },
-  abattement: { taux: 0.1, min: 509, max: 14555 },
-  seuil_recouvrement: 61,
-} as const;
+import PARAMS from '../data/fiscalite-2026.json' with { type: 'json' };
+
+export const BAREME_2026 = PARAMS.ir;
 
 export const SALARIE_PRIVE_2026 = {
-  pass_annuel: 4005 * 12, // plafond de la Sécurité sociale (4 005 € par mois)
-  vieillesse_deplafonnee: 0.004,
-  vieillesse_plafonnee: 0.069,
-  agirc_t1: 0.0315,
-  agirc_t2: 0.0864,
-  ceg_t1: 0.0086,
-  ceg_t2: 0.0108,
-  cet: 0.0014,
-  csg_total: 0.092,
-  csg_deductible: 0.068,
-  crds: 0.005,
-  assiette_csg: 0.9825, // 98,25 % du brut, dans la limite de 4 plafonds, 100 % au-delà
+  pass_annuel: PARAMS.pass_annuel,
+  vieillesse_deplafonnee: PARAMS.salarie.vieillesse_deplafonnee,
+  vieillesse_plafonnee: PARAMS.salarie.vieillesse_plafonnee,
+  agirc_t1: PARAMS.salarie.agirc_arrco_t1_salarie,
+  agirc_t2: PARAMS.salarie.agirc_arrco_t2_salarie,
+  ceg_t1: PARAMS.salarie.ceg_t1_salarie,
+  ceg_t2: PARAMS.salarie.ceg_t2_salarie,
+  cet: PARAMS.salarie.cet_salarie_si_brut_sup_pass,
+  csg_total: PARAMS.csg.csg_total,
+  csg_deductible: PARAMS.csg.csg_deductible,
+  crds: PARAMS.csg.crds,
+  assiette_csg: PARAMS.csg.assiette,
 } as const;
 
 export type Situation = 'seul' | 'couple';

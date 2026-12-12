@@ -16,13 +16,13 @@ function brutPourNet(net: number) {
   return hi;
 }
 
-test('cas 1 : Smic, seul, locataire, courses 350 €/mois, carburant moyen → 7 432 € + 2 032 € employeur', () => {
+test('cas 1 : Smic, seul, locataire, courses 350 €/mois, carburant moyen → 7 432 € + 1 167 € employeur', () => {
   const r = calculer({ ...base, statut: 'salarie', bruts: [PARAMS.smic.annuel_brut], logement: 'locataire', courses: 350 * 12, carburant: PARAMS.carburant.moyenne_par_menage_eur_an });
   proche(ligne(r, 'cot_sal'), 2575, 'cotisations'); proche(ligne(r, 'csg'), 2170, 'CSG');
   assert.equal(r.ir, 0);
   proche(ligne(r, 'tva'), 2026, 'TVA'); proche(ligne(r, 'acc_energie'), 79, 'accise énergie'); proche(ligne(r, 'acc_carb'), 583, 'accise carburant');
-  proche(r.totalToi, 7432, 'total'); proche(r.totalEmployeur, 2032, 'employeur');
-  proche(employeurPrive(PARAMS.smic.annuel_brut).rgdu, 8199, 'RGDU');
+  proche(r.totalToi, 7432, 'total'); proche(r.totalEmployeur, 1167, 'employeur');
+  proche(employeurPrive(PARAMS.smic.annuel_brut).rgdu, 9064, 'RGDU');
 });
 
 test('cas 1 avec plafonnement : la consommation ne dépasse pas le revenu disponible', () => {
@@ -35,14 +35,14 @@ test('cas 1 avec plafonnement : la consommation ne dépasse pas le revenu dispon
 test('cas 2 : 3 000 € brut/mois, cadre propriétaire, courses 500 €/mois, taxe foncière moyenne → 12 636 €', () => {
   const r = calculer({ ...base, statut: 'salarie', bruts: [36000], logement: 'proprietaire', courses: 500 * 12 });
   proche(ligne(r, 'ir'), 1495, 'IR'); proche(ligne(r, 'tf'), 1117, 'taxe foncière'); proche(ligne(r, 'tva'), 2148, 'TVA');
-  proche(r.totalToi, 12636, 'total'); proche(r.totalEmployeur, 12581, 'employeur');
+  proche(r.totalToi, 12636, 'total'); proche(r.totalEmployeur, 12109, 'employeur');
 });
 
 test('cas 3 : couple, 2 enfants, 2 salaires médians, courses 700 €/mois, locataire → 20 386 €', () => {
   const b = brutPourNet(2190 * 12);
   const r = calculer({ ...base, situation: 'couple', enfants: 2, statut: 'salarie', bruts: [b, b], logement: 'locataire', courses: 700 * 12 });
   proche(r.ir, 787, 'IR'); proche(ligne(r, 'tva'), 4862, 'TVA');
-  proche(r.totalToi, 20386, 'total'); proche(r.totalEmployeur, 21344, 'employeur');
+  proche(r.totalToi, 20386, 'total'); proche(r.totalEmployeur, 20275, 'employeur');
 });
 
 test('cas 4 : micro-entrepreneur BNC, 40 000 € de CA, locataire → 14 778 €', () => {
@@ -54,7 +54,7 @@ test('cas 4 : micro-entrepreneur BNC, 40 000 € de CA, locataire → 14 778 €
 test('cas 5 : salarié 50 000 €, PEA 5 000 €, loyers nus 10 000 €, propriétaire → 22 572 €', () => {
   const r = calculer({ ...base, statut: 'salarie', bruts: [50000], logement: 'proprietaire', taxeFonciere: 0, capital: { peaGains: 5000, loyersNus: 10000 } });
   proche(ligne(r, 'ir'), 4163, 'IR salaire'); proche(ligne(r, 'foncier'), 2100 + 1204, 'IR + PS foncier'); proche(ligne(r, 'placements'), 930, 'PS PEA');
-  proche(r.totalToi, 22572, 'total'); proche(r.totalEmployeur, 20836, 'employeur');
+  proche(r.totalToi, 22572, 'total'); proche(r.totalEmployeur, 20601, 'employeur');
 });
 
 test('tabac déclaré : accise ≈ 8,30 € et TVA ≈ 2,07 € par paquet à 12,43 €', () => {
@@ -102,4 +102,8 @@ test('taxes sur les assurances : santé 13,27 %, auto et habitation à taux moye
   assert.equal(Math.round(t({ auto: 600 })), Math.round(600 * 0.255 / 1.255));
   assert.equal(Math.round(t({ auto: 600, habitation: 300, sante: 600 })), Math.round(600 * 0.255 / 1.255 + 300 * 0.09 / 1.09 + 70.28));
   assert.equal(PARAMS.tsca.sante, 0.1327);
+});
+
+test('invariant Smic unique : rgdu.smic_annuel_reference === smic.annuel_brut', () => {
+  assert.equal(PARAMS.rgdu.smic_annuel_reference, PARAMS.smic.annuel_brut);
 });

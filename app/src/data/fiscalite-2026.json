@@ -56,12 +56,44 @@
    "t2": 0.0162
   }
  },
+ "ir": {
+  "annee_revenus": 2025,
+  "limites": [
+   11600,
+   29579,
+   84577,
+   181917
+  ],
+  "taux": [
+   0,
+   0.11,
+   0.3,
+   0.41,
+   0.45
+  ],
+  "plafond_demi_part": 1807,
+  "plafond_parent_isole": 4262,
+  "decote": {
+   "seuil_seul": 1982,
+   "seuil_couple": 3277,
+   "forfait_seul": 897,
+   "forfait_couple": 1483,
+   "taux": 0.4525
+  },
+  "abattement": {
+   "taux": 0.1,
+   "min": 509,
+   "max": 14555
+  },
+  "seuil_recouvrement": 61,
+  "source_url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000053542636/2026-12-01"
+ },
  "rgdu": {
   "tmin": 0.02,
   "tdelta_fnal_0_10": 0.3781,
   "tdelta_fnal_0_50": 0.3821,
   "p": 1.75,
-  "smic_annuel_reference": 21876.4,
+  "smic_annuel_reference": 22768.2,
   "plafond_imputation_atmp": 0.0049,
   "source_url": "https://entreprendre.service-public.gouv.fr/vosdroits/F24542"
  },

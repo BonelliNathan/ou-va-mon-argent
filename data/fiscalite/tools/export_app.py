@@ -19,6 +19,7 @@ out = {
   'csg': {k: B['csg_crds_activite'][k] for k in ['csg_total', 'csg_deductible', 'csg_non_deductible', 'crds']} | {'assiette': 0.9825},
   'employeur': {k: v for k, v in B['salarie_prive_cotisations_patronales'].items() if isinstance(v, (int, float))}
                | {'ceg_employeur': B['salarie_prive_cotisations_patronales']['ceg_employeur']},
+  'ir': {k: B['impot_revenu'][k] for k in ['annee_revenus', 'limites', 'taux', 'plafond_demi_part', 'plafond_parent_isole', 'decote', 'abattement', 'seuil_recouvrement', 'source_url']},
   'rgdu': {k: B['rgdu_2026'][k] for k in ['tmin', 'tdelta_fnal_0_10', 'tdelta_fnal_0_50', 'p', 'smic_annuel_reference', 'plafond_imputation_atmp', 'source_url']},
   'fonctionnaire': {k: B['fonctionnaire'][k] for k in ['pension_civile_salarie', 'rafp_salarie', 'contribution_employeur_pensions_etat_2026', 'source_url_salarie', 'source_url_employeur']},
   'micro': {'cotisations': B['micro_entrepreneur_2026']['cotisations'], 'versement_liberatoire': B['micro_entrepreneur_2026']['versement_liberatoire_ir'],
@@ -66,6 +67,9 @@ out = {
   'salaire_net_median_mensuel': 2190, 'salaire_median_source_url': 'https://www.insee.fr/fr/statistiques/8657156',
   'conso_source_url': conso['source_url'],
 }
+assert out['rgdu']['smic_annuel_reference'] == out['smic']['annuel_brut'], (
+    f"Invariant Smic violé : rgdu.smic_annuel_reference={out['rgdu']['smic_annuel_reference']} != smic.annuel_brut={out['smic']['annuel_brut']}"
+)
 p = os.path.join(D, '..', '..', '..', 'app', 'src', 'data', 'fiscalite-2026.json')
 json.dump(out, open(p, 'w'), ensure_ascii=False, indent=1)
 print('écrit', os.path.normpath(p))
