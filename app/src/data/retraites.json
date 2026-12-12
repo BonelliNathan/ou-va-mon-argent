@@ -1,0 +1,2052 @@
+{
+ "meta": {
+  "genere": "2026-12-12",
+  "script": "data/retraites/build_retraites.py",
+  "unites": "Md€ = milliards d'euros ; % PIB = point de pourcentage du produit intérieur brut ; millions de personnes"
+ },
+ "poids": {
+  "annee": 2025,
+  "source": "COR, rapport annuel de juin 2026 : fichiers XLSX officiels et rapport complet",
+  "source_url": "https://www.cor-retraites.fr/rapports-du-cor/rapport-annuel-cor-juin-2026-evolutions-perspectives-retraites-france",
+  "perimetre": "Ensemble des régimes de retraite français légalement obligatoires, y compris FSV, hors RAFP ; dépenses brutes, y compris produits financiers.",
+  "depenses_md": 422.2,
+  "pct_pib": 14.1,
+  "pct_depenses_publiques": 24.3,
+  "pib_implicite_md": 3010.0
+ },
+ "solde": {
+  "annee": 2025,
+  "source": "COR, rapport annuel de juin 2026 : fichiers XLSX officiels et rapport complet",
+  "source_url": "https://www.cor-retraites.fr/rapports-du-cor/rapport-annuel-cor-juin-2026-evolutions-perspectives-retraites-france",
+  "perimetre": "Même périmètre ; solde hors charges et produits financiers, scénario de référence du COR, convention conforme à la législation.",
+  "solde_2025_md": -5.1,
+  "solde_2025_pct_pib": -0.2,
+  "solde_2030_pct_pib": -0.2,
+  "solde_2045_pct_pib": -0.9,
+  "solde_2070_pct_pib": -2.4,
+  "hypotheses_reference": {
+   "productivite_horaire_pct": 0.7,
+   "chomage_pct": 7.0,
+   "fecondite": 1.45,
+   "solde_migratoire_par_an": 150000
+  },
+  "conventions_2070": [
+   {
+    "nom": "Convention conforme à la législation (convention du scénario de référence)",
+    "solde_pct_pib": -2.4,
+    "lecture": "L'État équilibre les régimes de ses fonctionnaires et les régimes spéciaux ; le solde ne montre donc pas leur déficit propre."
+   },
+   {
+    "nom": "Convention EEC (effort de l'État constant)",
+    "solde_pct_pib": -1.5,
+    "lecture": "La contribution de l'État reste constante en part de PIB (moyenne 2021-2025) ; le solde retraite est moins dégradé, celui du budget de l'État l'est d'autant plus."
+   }
+  ],
+  "source_conventions": "COR, rapport de juin 2026, partie 2 chapitre 2 et annexe 2 (« Quelle que soit la convention adoptée, le solde global des finances publiques n'en est pas affecté »)",
+  "trajectoire": [
+   {
+    "annee": 2002,
+    "depenses_pct_pib": 11.78,
+    "ressources_pct_pib": 12.05,
+    "solde_pct_pib": 0.27
+   },
+   {
+    "annee": 2003,
+    "depenses_pct_pib": 11.88,
+    "ressources_pct_pib": 12.31,
+    "solde_pct_pib": 0.43
+   },
+   {
+    "annee": 2004,
+    "depenses_pct_pib": 11.96,
+    "ressources_pct_pib": 12.33,
+    "solde_pct_pib": 0.37
+   },
+   {
+    "annee": 2005,
+    "depenses_pct_pib": 12.13,
+    "ressources_pct_pib": 12.26,
+    "solde_pct_pib": 0.13
+   },
+   {
+    "annee": 2006,
+    "depenses_pct_pib": 12.15,
+    "ressources_pct_pib": 12.3,
+    "solde_pct_pib": 0.14
+   },
+   {
+    "annee": 2007,
+    "depenses_pct_pib": 12.31,
+    "ressources_pct_pib": 12.34,
+    "solde_pct_pib": 0.03
+   },
+   {
+    "annee": 2008,
+    "depenses_pct_pib": 12.43,
+    "ressources_pct_pib": 12.34,
+    "solde_pct_pib": -0.09
+   },
+   {
+    "annee": 2009,
+    "depenses_pct_pib": 13.32,
+    "ressources_pct_pib": 12.8,
+    "solde_pct_pib": -0.51
+   },
+   {
+    "annee": 2010,
+    "depenses_pct_pib": 13.36,
+    "ressources_pct_pib": 12.59,
+    "solde_pct_pib": -0.76
+   },
+   {
+    "annee": 2011,
+    "depenses_pct_pib": 13.49,
+    "ressources_pct_pib": 12.79,
+    "solde_pct_pib": -0.69
+   },
+   {
+    "annee": 2012,
+    "depenses_pct_pib": 13.79,
+    "ressources_pct_pib": 13.2,
+    "solde_pct_pib": -0.6
+   },
+   {
+    "annee": 2013,
+    "depenses_pct_pib": 13.96,
+    "ressources_pct_pib": 13.56,
+    "solde_pct_pib": -0.4
+   },
+   {
+    "annee": 2014,
+    "depenses_pct_pib": 14.07,
+    "ressources_pct_pib": 13.75,
+    "solde_pct_pib": -0.32
+   },
+   {
+    "annee": 2015,
+    "depenses_pct_pib": 14.0,
+    "ressources_pct_pib": 13.7,
+    "solde_pct_pib": -0.29
+   },
+   {
+    "annee": 2016,
+    "depenses_pct_pib": 13.99,
+    "ressources_pct_pib": 13.77,
+    "solde_pct_pib": -0.22
+   },
+   {
+    "annee": 2017,
+    "depenses_pct_pib": 13.88,
+    "ressources_pct_pib": 13.84,
+    "solde_pct_pib": -0.04
+   },
+   {
+    "annee": 2018,
+    "depenses_pct_pib": 13.84,
+    "ressources_pct_pib": 13.72,
+    "solde_pct_pib": -0.12
+   },
+   {
+    "annee": 2019,
+    "depenses_pct_pib": 13.66,
+    "ressources_pct_pib": 13.62,
+    "solde_pct_pib": -0.04
+   },
+   {
+    "annee": 2020,
+    "depenses_pct_pib": 14.7,
+    "ressources_pct_pib": 14.06,
+    "solde_pct_pib": -0.64
+   },
+   {
+    "annee": 2021,
+    "depenses_pct_pib": 13.79,
+    "ressources_pct_pib": 13.77,
+    "solde_pct_pib": -0.01
+   },
+   {
+    "annee": 2022,
+    "depenses_pct_pib": 13.63,
+    "ressources_pct_pib": 13.77,
+    "solde_pct_pib": 0.14
+   },
+   {
+    "annee": 2023,
+    "depenses_pct_pib": 13.53,
+    "ressources_pct_pib": 13.53,
+    "solde_pct_pib": 0.0
+   },
+   {
+    "annee": 2024,
+    "depenses_pct_pib": 13.86,
+    "ressources_pct_pib": 13.81,
+    "solde_pct_pib": -0.06
+   },
+   {
+    "annee": 2025,
+    "depenses_pct_pib": 14.12,
+    "ressources_pct_pib": 13.95,
+    "solde_pct_pib": -0.17
+   },
+   {
+    "annee": 2026,
+    "depenses_pct_pib": 14.13,
+    "ressources_pct_pib": 13.96,
+    "solde_pct_pib": -0.16
+   },
+   {
+    "annee": 2027,
+    "depenses_pct_pib": 14.22,
+    "ressources_pct_pib": 14.0,
+    "solde_pct_pib": -0.22
+   },
+   {
+    "annee": 2028,
+    "depenses_pct_pib": 14.23,
+    "ressources_pct_pib": 13.99,
+    "solde_pct_pib": -0.24
+   },
+   {
+    "annee": 2029,
+    "depenses_pct_pib": 14.1,
+    "ressources_pct_pib": 13.93,
+    "solde_pct_pib": -0.17
+   },
+   {
+    "annee": 2030,
+    "depenses_pct_pib": 14.07,
+    "ressources_pct_pib": 13.87,
+    "solde_pct_pib": -0.2
+   },
+   {
+    "annee": 2031,
+    "depenses_pct_pib": 14.03,
+    "ressources_pct_pib": 13.79,
+    "solde_pct_pib": -0.24
+   },
+   {
+    "annee": 2032,
+    "depenses_pct_pib": 14.0,
+    "ressources_pct_pib": 13.74,
+    "solde_pct_pib": -0.26
+   },
+   {
+    "annee": 2033,
+    "depenses_pct_pib": 13.96,
+    "ressources_pct_pib": 13.69,
+    "solde_pct_pib": -0.27
+   },
+   {
+    "annee": 2034,
+    "depenses_pct_pib": 13.97,
+    "ressources_pct_pib": 13.63,
+    "solde_pct_pib": -0.34
+   },
+   {
+    "annee": 2035,
+    "depenses_pct_pib": 13.99,
+    "ressources_pct_pib": 13.61,
+    "solde_pct_pib": -0.38
+   },
+   {
+    "annee": 2036,
+    "depenses_pct_pib": 14.0,
+    "ressources_pct_pib": 13.57,
+    "solde_pct_pib": -0.43
+   },
+   {
+    "annee": 2037,
+    "depenses_pct_pib": 14.03,
+    "ressources_pct_pib": 13.54,
+    "solde_pct_pib": -0.49
+   },
+   {
+    "annee": 2038,
+    "depenses_pct_pib": 14.04,
+    "ressources_pct_pib": 13.51,
+    "solde_pct_pib": -0.53
+   },
+   {
+    "annee": 2039,
+    "depenses_pct_pib": 14.04,
+    "ressources_pct_pib": 13.47,
+    "solde_pct_pib": -0.57
+   },
+   {
+    "annee": 2040,
+    "depenses_pct_pib": 14.04,
+    "ressources_pct_pib": 13.43,
+    "solde_pct_pib": -0.61
+   },
+   {
+    "annee": 2041,
+    "depenses_pct_pib": 14.05,
+    "ressources_pct_pib": 13.4,
+    "solde_pct_pib": -0.65
+   },
+   {
+    "annee": 2042,
+    "depenses_pct_pib": 14.07,
+    "ressources_pct_pib": 13.37,
+    "solde_pct_pib": -0.7
+   },
+   {
+    "annee": 2043,
+    "depenses_pct_pib": 14.1,
+    "ressources_pct_pib": 13.34,
+    "solde_pct_pib": -0.76
+   },
+   {
+    "annee": 2044,
+    "depenses_pct_pib": 14.13,
+    "ressources_pct_pib": 13.31,
+    "solde_pct_pib": -0.82
+   },
+   {
+    "annee": 2045,
+    "depenses_pct_pib": 14.16,
+    "ressources_pct_pib": 13.28,
+    "solde_pct_pib": -0.89
+   },
+   {
+    "annee": 2046,
+    "depenses_pct_pib": 14.2,
+    "ressources_pct_pib": 13.25,
+    "solde_pct_pib": -0.95
+   },
+   {
+    "annee": 2047,
+    "depenses_pct_pib": 14.22,
+    "ressources_pct_pib": 13.22,
+    "solde_pct_pib": -1.0
+   },
+   {
+    "annee": 2048,
+    "depenses_pct_pib": 14.27,
+    "ressources_pct_pib": 13.2,
+    "solde_pct_pib": -1.07
+   },
+   {
+    "annee": 2049,
+    "depenses_pct_pib": 14.32,
+    "ressources_pct_pib": 13.17,
+    "solde_pct_pib": -1.14
+   },
+   {
+    "annee": 2050,
+    "depenses_pct_pib": 14.37,
+    "ressources_pct_pib": 13.15,
+    "solde_pct_pib": -1.22
+   },
+   {
+    "annee": 2051,
+    "depenses_pct_pib": 14.41,
+    "ressources_pct_pib": 13.13,
+    "solde_pct_pib": -1.29
+   },
+   {
+    "annee": 2052,
+    "depenses_pct_pib": 14.46,
+    "ressources_pct_pib": 13.1,
+    "solde_pct_pib": -1.36
+   },
+   {
+    "annee": 2053,
+    "depenses_pct_pib": 14.51,
+    "ressources_pct_pib": 13.08,
+    "solde_pct_pib": -1.42
+   },
+   {
+    "annee": 2054,
+    "depenses_pct_pib": 14.55,
+    "ressources_pct_pib": 13.06,
+    "solde_pct_pib": -1.49
+   },
+   {
+    "annee": 2055,
+    "depenses_pct_pib": 14.58,
+    "ressources_pct_pib": 13.05,
+    "solde_pct_pib": -1.54
+   },
+   {
+    "annee": 2056,
+    "depenses_pct_pib": 14.62,
+    "ressources_pct_pib": 13.03,
+    "solde_pct_pib": -1.59
+   },
+   {
+    "annee": 2057,
+    "depenses_pct_pib": 14.65,
+    "ressources_pct_pib": 13.01,
+    "solde_pct_pib": -1.64
+   },
+   {
+    "annee": 2058,
+    "depenses_pct_pib": 14.68,
+    "ressources_pct_pib": 13.0,
+    "solde_pct_pib": -1.68
+   },
+   {
+    "annee": 2059,
+    "depenses_pct_pib": 14.7,
+    "ressources_pct_pib": 12.98,
+    "solde_pct_pib": -1.72
+   },
+   {
+    "annee": 2060,
+    "depenses_pct_pib": 14.74,
+    "ressources_pct_pib": 12.97,
+    "solde_pct_pib": -1.77
+   },
+   {
+    "annee": 2061,
+    "depenses_pct_pib": 14.78,
+    "ressources_pct_pib": 12.96,
+    "solde_pct_pib": -1.82
+   },
+   {
+    "annee": 2062,
+    "depenses_pct_pib": 14.82,
+    "ressources_pct_pib": 12.95,
+    "solde_pct_pib": -1.88
+   },
+   {
+    "annee": 2063,
+    "depenses_pct_pib": 14.88,
+    "ressources_pct_pib": 12.94,
+    "solde_pct_pib": -1.94
+   },
+   {
+    "annee": 2064,
+    "depenses_pct_pib": 14.95,
+    "ressources_pct_pib": 12.93,
+    "solde_pct_pib": -2.02
+   },
+   {
+    "annee": 2065,
+    "depenses_pct_pib": 15.04,
+    "ressources_pct_pib": 12.93,
+    "solde_pct_pib": -2.11
+   },
+   {
+    "annee": 2066,
+    "depenses_pct_pib": 15.11,
+    "ressources_pct_pib": 12.93,
+    "solde_pct_pib": -2.18
+   },
+   {
+    "annee": 2067,
+    "depenses_pct_pib": 15.17,
+    "ressources_pct_pib": 12.92,
+    "solde_pct_pib": -2.25
+   },
+   {
+    "annee": 2068,
+    "depenses_pct_pib": 15.22,
+    "ressources_pct_pib": 12.92,
+    "solde_pct_pib": -2.3
+   },
+   {
+    "annee": 2069,
+    "depenses_pct_pib": 15.27,
+    "ressources_pct_pib": 12.92,
+    "solde_pct_pib": -2.35
+   },
+   {
+    "annee": 2070,
+    "depenses_pct_pib": 15.3,
+    "ressources_pct_pib": 12.91,
+    "solde_pct_pib": -2.39
+   }
+  ]
+ },
+ "ratio_cotisants_retraites": {
+  "annee": 2025,
+  "source": "COR, rapport annuel de juin 2026 : fichiers XLSX officiels et rapport complet",
+  "source_url": "https://www.cor-retraites.fr/rapports-du-cor/rapport-annuel-cor-juin-2026-evolutions-perspectives-retraites-france",
+  "perimetre": "Cotisants et retraités (tous retraités), tous régimes ; observé jusqu'en 2024, projeté ensuite (scénario de référence).",
+  "dernier_observe": 2023,
+  "jalons": {
+   "2002": 2.14,
+   "2025": 1.77,
+   "2040": 1.64,
+   "2050": 1.54,
+   "2070": 1.3
+  },
+  "serie": [
+   {
+    "annee": 2002,
+    "cotisants_millions": 26.1883,
+    "retraites_millions": 12.245,
+    "ratio": 2.1387,
+    "observe": true
+   },
+   {
+    "annee": 2003,
+    "cotisants_millions": 26.1972,
+    "retraites_millions": 12.485,
+    "ratio": 2.0983,
+    "observe": true
+   },
+   {
+    "annee": 2004,
+    "cotisants_millions": 26.2324,
+    "retraites_millions": 12.78,
+    "ratio": 2.0526,
+    "observe": true
+   },
+   {
+    "annee": 2005,
+    "cotisants_millions": 26.4134,
+    "retraites_millions": 13.1119,
+    "ratio": 2.0145,
+    "observe": true
+   },
+   {
+    "annee": 2006,
+    "cotisants_millions": 26.7023,
+    "retraites_millions": 13.4497,
+    "ratio": 1.9854,
+    "observe": true
+   },
+   {
+    "annee": 2007,
+    "cotisants_millions": 27.0894,
+    "retraites_millions": 13.8294,
+    "ratio": 1.9588,
+    "observe": true
+   },
+   {
+    "annee": 2008,
+    "cotisants_millions": 27.2275,
+    "retraites_millions": 14.2201,
+    "ratio": 1.9147,
+    "observe": true
+   },
+   {
+    "annee": 2009,
+    "cotisants_millions": 26.9223,
+    "retraites_millions": 14.5805,
+    "ratio": 1.8465,
+    "observe": true
+   },
+   {
+    "annee": 2010,
+    "cotisants_millions": 26.9483,
+    "retraites_millions": 14.9126,
+    "ratio": 1.8071,
+    "observe": true
+   },
+   {
+    "annee": 2011,
+    "cotisants_millions": 27.1556,
+    "retraites_millions": 15.1863,
+    "ratio": 1.7882,
+    "observe": true
+   },
+   {
+    "annee": 2012,
+    "cotisants_millions": 27.2532,
+    "retraites_millions": 15.3199,
+    "ratio": 1.7789,
+    "observe": true
+   },
+   {
+    "annee": 2013,
+    "cotisants_millions": 27.3051,
+    "retraites_millions": 15.4893,
+    "ratio": 1.7628,
+    "observe": true
+   },
+   {
+    "annee": 2014,
+    "cotisants_millions": 27.452,
+    "retraites_millions": 15.7289,
+    "ratio": 1.7453,
+    "observe": true
+   },
+   {
+    "annee": 2015,
+    "cotisants_millions": 27.5212,
+    "retraites_millions": 15.9044,
+    "ratio": 1.7304,
+    "observe": true
+   },
+   {
+    "annee": 2016,
+    "cotisants_millions": 27.7197,
+    "retraites_millions": 16.0578,
+    "ratio": 1.7262,
+    "observe": true
+   },
+   {
+    "annee": 2017,
+    "cotisants_millions": 28.0468,
+    "retraites_millions": 16.1937,
+    "ratio": 1.732,
+    "observe": true
+   },
+   {
+    "annee": 2018,
+    "cotisants_millions": 28.3278,
+    "retraites_millions": 16.3739,
+    "ratio": 1.7301,
+    "observe": true
+   },
+   {
+    "annee": 2019,
+    "cotisants_millions": 28.662,
+    "retraites_millions": 16.6039,
+    "ratio": 1.7262,
+    "observe": true
+   },
+   {
+    "annee": 2020,
+    "cotisants_millions": 28.6453,
+    "retraites_millions": 16.6933,
+    "ratio": 1.716,
+    "observe": true
+   },
+   {
+    "annee": 2021,
+    "cotisants_millions": 29.3952,
+    "retraites_millions": 16.7378,
+    "ratio": 1.7562,
+    "observe": true
+   },
+   {
+    "annee": 2022,
+    "cotisants_millions": 30.0639,
+    "retraites_millions": 16.888,
+    "ratio": 1.7802,
+    "observe": true
+   },
+   {
+    "annee": 2023,
+    "cotisants_millions": 30.3755,
+    "retraites_millions": 17.0795,
+    "ratio": 1.7785,
+    "observe": true
+   },
+   {
+    "annee": 2024,
+    "cotisants_millions": 30.5919,
+    "retraites_millions": 17.2413,
+    "ratio": 1.7743,
+    "observe": false
+   },
+   {
+    "annee": 2025,
+    "cotisants_millions": 30.6382,
+    "retraites_millions": 17.3111,
+    "ratio": 1.7699,
+    "observe": false
+   },
+   {
+    "annee": 2026,
+    "cotisants_millions": 30.6535,
+    "retraites_millions": 17.4249,
+    "ratio": 1.7592,
+    "observe": false
+   },
+   {
+    "annee": 2027,
+    "cotisants_millions": 30.6903,
+    "retraites_millions": 17.522,
+    "ratio": 1.7515,
+    "observe": false
+   },
+   {
+    "annee": 2028,
+    "cotisants_millions": 30.8069,
+    "retraites_millions": 17.6337,
+    "ratio": 1.747,
+    "observe": false
+   },
+   {
+    "annee": 2029,
+    "cotisants_millions": 30.9425,
+    "retraites_millions": 17.6835,
+    "ratio": 1.7498,
+    "observe": false
+   },
+   {
+    "annee": 2030,
+    "cotisants_millions": 31.1127,
+    "retraites_millions": 17.775,
+    "ratio": 1.7504,
+    "observe": false
+   },
+   {
+    "annee": 2031,
+    "cotisants_millions": 31.29,
+    "retraites_millions": 17.9592,
+    "ratio": 1.7423,
+    "observe": false
+   },
+   {
+    "annee": 2032,
+    "cotisants_millions": 31.4558,
+    "retraites_millions": 18.1154,
+    "ratio": 1.7364,
+    "observe": false
+   },
+   {
+    "annee": 2033,
+    "cotisants_millions": 31.6131,
+    "retraites_millions": 18.3541,
+    "ratio": 1.7224,
+    "observe": false
+   },
+   {
+    "annee": 2034,
+    "cotisants_millions": 31.6985,
+    "retraites_millions": 18.5865,
+    "ratio": 1.7055,
+    "observe": false
+   },
+   {
+    "annee": 2035,
+    "cotisants_millions": 31.7872,
+    "retraites_millions": 18.8022,
+    "ratio": 1.6906,
+    "observe": false
+   },
+   {
+    "annee": 2036,
+    "cotisants_millions": 31.854,
+    "retraites_millions": 19.0019,
+    "ratio": 1.6764,
+    "observe": false
+   },
+   {
+    "annee": 2037,
+    "cotisants_millions": 31.9049,
+    "retraites_millions": 19.1792,
+    "ratio": 1.6635,
+    "observe": false
+   },
+   {
+    "annee": 2038,
+    "cotisants_millions": 31.9592,
+    "retraites_millions": 19.3261,
+    "ratio": 1.6537,
+    "observe": false
+   },
+   {
+    "annee": 2039,
+    "cotisants_millions": 32.0199,
+    "retraites_millions": 19.4455,
+    "ratio": 1.6466,
+    "observe": false
+   },
+   {
+    "annee": 2040,
+    "cotisants_millions": 32.0583,
+    "retraites_millions": 19.5525,
+    "ratio": 1.6396,
+    "observe": false
+   },
+   {
+    "annee": 2041,
+    "cotisants_millions": 32.068,
+    "retraites_millions": 19.6645,
+    "ratio": 1.6308,
+    "observe": false
+   },
+   {
+    "annee": 2042,
+    "cotisants_millions": 32.068,
+    "retraites_millions": 19.7548,
+    "ratio": 1.6233,
+    "observe": false
+   },
+   {
+    "annee": 2043,
+    "cotisants_millions": 32.0391,
+    "retraites_millions": 19.8569,
+    "ratio": 1.6135,
+    "observe": false
+   },
+   {
+    "annee": 2044,
+    "cotisants_millions": 31.9974,
+    "retraites_millions": 19.9672,
+    "ratio": 1.6025,
+    "observe": false
+   },
+   {
+    "annee": 2045,
+    "cotisants_millions": 31.943,
+    "retraites_millions": 20.0577,
+    "ratio": 1.5926,
+    "observe": false
+   },
+   {
+    "annee": 2046,
+    "cotisants_millions": 31.8568,
+    "retraites_millions": 20.1537,
+    "ratio": 1.5807,
+    "observe": false
+   },
+   {
+    "annee": 2047,
+    "cotisants_millions": 31.7676,
+    "retraites_millions": 20.2441,
+    "ratio": 1.5692,
+    "observe": false
+   },
+   {
+    "annee": 2048,
+    "cotisants_millions": 31.6659,
+    "retraites_millions": 20.3193,
+    "ratio": 1.5584,
+    "observe": false
+   },
+   {
+    "annee": 2049,
+    "cotisants_millions": 31.5646,
+    "retraites_millions": 20.3713,
+    "ratio": 1.5495,
+    "observe": false
+   },
+   {
+    "annee": 2050,
+    "cotisants_millions": 31.4447,
+    "retraites_millions": 20.4275,
+    "ratio": 1.5393,
+    "observe": false
+   },
+   {
+    "annee": 2051,
+    "cotisants_millions": 31.322,
+    "retraites_millions": 20.4936,
+    "ratio": 1.5284,
+    "observe": false
+   },
+   {
+    "annee": 2052,
+    "cotisants_millions": 31.1999,
+    "retraites_millions": 20.5669,
+    "ratio": 1.517,
+    "observe": false
+   },
+   {
+    "annee": 2053,
+    "cotisants_millions": 31.0751,
+    "retraites_millions": 20.6668,
+    "ratio": 1.5036,
+    "observe": false
+   },
+   {
+    "annee": 2054,
+    "cotisants_millions": 30.9539,
+    "retraites_millions": 20.6984,
+    "ratio": 1.4955,
+    "observe": false
+   },
+   {
+    "annee": 2055,
+    "cotisants_millions": 30.8424,
+    "retraites_millions": 20.7373,
+    "ratio": 1.4873,
+    "observe": false
+   },
+   {
+    "annee": 2056,
+    "cotisants_millions": 30.716,
+    "retraites_millions": 20.7792,
+    "ratio": 1.4782,
+    "observe": false
+   },
+   {
+    "annee": 2057,
+    "cotisants_millions": 30.5931,
+    "retraites_millions": 20.8102,
+    "ratio": 1.4701,
+    "observe": false
+   },
+   {
+    "annee": 2058,
+    "cotisants_millions": 30.4708,
+    "retraites_millions": 20.8499,
+    "ratio": 1.4614,
+    "observe": false
+   },
+   {
+    "annee": 2059,
+    "cotisants_millions": 30.3519,
+    "retraites_millions": 20.8755,
+    "ratio": 1.454,
+    "observe": false
+   },
+   {
+    "annee": 2060,
+    "cotisants_millions": 30.2275,
+    "retraites_millions": 20.9292,
+    "ratio": 1.4443,
+    "observe": false
+   },
+   {
+    "annee": 2061,
+    "cotisants_millions": 30.0975,
+    "retraites_millions": 20.9719,
+    "ratio": 1.4351,
+    "observe": false
+   },
+   {
+    "annee": 2062,
+    "cotisants_millions": 29.9651,
+    "retraites_millions": 21.0753,
+    "ratio": 1.4218,
+    "observe": false
+   },
+   {
+    "annee": 2063,
+    "cotisants_millions": 29.8302,
+    "retraites_millions": 21.1105,
+    "ratio": 1.413,
+    "observe": false
+   },
+   {
+    "annee": 2064,
+    "cotisants_millions": 29.69,
+    "retraites_millions": 21.2403,
+    "ratio": 1.3978,
+    "observe": false
+   },
+   {
+    "annee": 2065,
+    "cotisants_millions": 29.5416,
+    "retraites_millions": 21.3691,
+    "ratio": 1.3824,
+    "observe": false
+   },
+   {
+    "annee": 2066,
+    "cotisants_millions": 29.3821,
+    "retraites_millions": 21.5015,
+    "ratio": 1.3665,
+    "observe": false
+   },
+   {
+    "annee": 2067,
+    "cotisants_millions": 29.2293,
+    "retraites_millions": 21.629,
+    "ratio": 1.3514,
+    "observe": false
+   },
+   {
+    "annee": 2068,
+    "cotisants_millions": 29.0831,
+    "retraites_millions": 21.7892,
+    "ratio": 1.3347,
+    "observe": false
+   },
+   {
+    "annee": 2069,
+    "cotisants_millions": 28.9348,
+    "retraites_millions": 21.9364,
+    "ratio": 1.319,
+    "observe": false
+   },
+   {
+    "annee": 2070,
+    "cotisants_millions": 28.8191,
+    "retraites_millions": 22.0912,
+    "ratio": 1.3045,
+    "observe": false
+   }
+  ]
+ },
+ "pension_relative": {
+  "annee": 2025,
+  "source": "COR, rapport annuel de juin 2026 : fichiers XLSX officiels et rapport complet",
+  "source_url": "https://www.cor-retraites.fr/rapports-du-cor/rapport-annuel-cor-juin-2026-evolutions-perspectives-retraites-france",
+  "perimetre": "Pension brute moyenne de l'ensemble des retraités rapportée à la rémunération brute moyenne des cotisants (euros 2023) ; observée jusqu'en 2025.",
+  "pct_2025": 54.6,
+  "pct_2070": 45.3,
+  "dernier_observe": 2025,
+  "serie": [
+   {
+    "annee": 2005,
+    "pct": 50.2,
+    "observe": true
+   },
+   {
+    "annee": 2006,
+    "pct": 50.1,
+    "observe": true
+   },
+   {
+    "annee": 2007,
+    "pct": 50.3,
+    "observe": true
+   },
+   {
+    "annee": 2008,
+    "pct": 50.7,
+    "observe": true
+   },
+   {
+    "annee": 2009,
+    "pct": 51.6,
+    "observe": true
+   },
+   {
+    "annee": 2010,
+    "pct": 51.1,
+    "observe": true
+   },
+   {
+    "annee": 2011,
+    "pct": 51.8,
+    "observe": true
+   },
+   {
+    "annee": 2012,
+    "pct": 52.6,
+    "observe": true
+   },
+   {
+    "annee": 2013,
+    "pct": 53.1,
+    "observe": true
+   },
+   {
+    "annee": 2014,
+    "pct": 53.1,
+    "observe": true
+   },
+   {
+    "annee": 2015,
+    "pct": 52.8,
+    "observe": true
+   },
+   {
+    "annee": 2016,
+    "pct": 52.6,
+    "observe": true
+   },
+   {
+    "annee": 2017,
+    "pct": 52.4,
+    "observe": true
+   },
+   {
+    "annee": 2018,
+    "pct": 52.1,
+    "observe": true
+   },
+   {
+    "annee": 2019,
+    "pct": 51.5,
+    "observe": true
+   },
+   {
+    "annee": 2020,
+    "pct": 53.2,
+    "observe": true
+   },
+   {
+    "annee": 2021,
+    "pct": 52.3,
+    "observe": true
+   },
+   {
+    "annee": 2022,
+    "pct": 52.9,
+    "observe": true
+   },
+   {
+    "annee": 2023,
+    "pct": 52.1,
+    "observe": true
+   },
+   {
+    "annee": 2024,
+    "pct": 53.9,
+    "observe": true
+   },
+   {
+    "annee": 2025,
+    "pct": 54.6,
+    "observe": true
+   },
+   {
+    "annee": 2026,
+    "pct": 55.0,
+    "observe": false
+   },
+   {
+    "annee": 2027,
+    "pct": 55.3,
+    "observe": false
+   },
+   {
+    "annee": 2028,
+    "pct": 55.3,
+    "observe": false
+   },
+   {
+    "annee": 2029,
+    "pct": 55.2,
+    "observe": false
+   },
+   {
+    "annee": 2030,
+    "pct": 55.2,
+    "observe": false
+   },
+   {
+    "annee": 2031,
+    "pct": 54.8,
+    "observe": false
+   },
+   {
+    "annee": 2032,
+    "pct": 54.4,
+    "observe": false
+   },
+   {
+    "annee": 2033,
+    "pct": 53.8,
+    "observe": false
+   },
+   {
+    "annee": 2034,
+    "pct": 53.4,
+    "observe": false
+   },
+   {
+    "annee": 2035,
+    "pct": 53.0,
+    "observe": false
+   },
+   {
+    "annee": 2036,
+    "pct": 52.6,
+    "observe": false
+   },
+   {
+    "annee": 2037,
+    "pct": 52.3,
+    "observe": false
+   },
+   {
+    "annee": 2038,
+    "pct": 52.0,
+    "observe": false
+   },
+   {
+    "annee": 2039,
+    "pct": 51.8,
+    "observe": false
+   },
+   {
+    "annee": 2040,
+    "pct": 51.6,
+    "observe": false
+   },
+   {
+    "annee": 2041,
+    "pct": 51.3,
+    "observe": false
+   },
+   {
+    "annee": 2042,
+    "pct": 51.2,
+    "observe": false
+   },
+   {
+    "annee": 2043,
+    "pct": 51.0,
+    "observe": false
+   },
+   {
+    "annee": 2044,
+    "pct": 50.8,
+    "observe": false
+   },
+   {
+    "annee": 2045,
+    "pct": 50.6,
+    "observe": false
+   },
+   {
+    "annee": 2046,
+    "pct": 50.3,
+    "observe": false
+   },
+   {
+    "annee": 2047,
+    "pct": 50.1,
+    "observe": false
+   },
+   {
+    "annee": 2048,
+    "pct": 49.9,
+    "observe": false
+   },
+   {
+    "annee": 2049,
+    "pct": 49.8,
+    "observe": false
+   },
+   {
+    "annee": 2050,
+    "pct": 49.7,
+    "observe": false
+   },
+   {
+    "annee": 2051,
+    "pct": 49.5,
+    "observe": false
+   },
+   {
+    "annee": 2052,
+    "pct": 49.3,
+    "observe": false
+   },
+   {
+    "annee": 2053,
+    "pct": 49.1,
+    "observe": false
+   },
+   {
+    "annee": 2054,
+    "pct": 49.0,
+    "observe": false
+   },
+   {
+    "annee": 2055,
+    "pct": 48.8,
+    "observe": false
+   },
+   {
+    "annee": 2056,
+    "pct": 48.7,
+    "observe": false
+   },
+   {
+    "annee": 2057,
+    "pct": 48.5,
+    "observe": false
+   },
+   {
+    "annee": 2058,
+    "pct": 48.4,
+    "observe": false
+   },
+   {
+    "annee": 2059,
+    "pct": 48.2,
+    "observe": false
+   },
+   {
+    "annee": 2060,
+    "pct": 48.0,
+    "observe": false
+   },
+   {
+    "annee": 2061,
+    "pct": 47.9,
+    "observe": false
+   },
+   {
+    "annee": 2062,
+    "pct": 47.6,
+    "observe": false
+   },
+   {
+    "annee": 2063,
+    "pct": 47.5,
+    "observe": false
+   },
+   {
+    "annee": 2064,
+    "pct": 47.3,
+    "observe": false
+   },
+   {
+    "annee": 2065,
+    "pct": 47.0,
+    "observe": false
+   },
+   {
+    "annee": 2066,
+    "pct": 46.7,
+    "observe": false
+   },
+   {
+    "annee": 2067,
+    "pct": 46.4,
+    "observe": false
+   },
+   {
+    "annee": 2068,
+    "pct": 46.0,
+    "observe": false
+   },
+   {
+    "annee": 2069,
+    "pct": 45.6,
+    "observe": false
+   },
+   {
+    "annee": 2070,
+    "pct": 45.3,
+    "observe": false
+   }
+  ]
+ },
+ "cour_des_comptes": {
+  "annee": 2025,
+  "source": "Cour des comptes, « Situation financière et perspectives du système de retraites », communication au Premier ministre, février 2025",
+  "source_url": "https://www.ccomptes.fr/fr/publications/situation-financiere-et-perspectives-du-systeme-de-retraites",
+  "perimetre": "Déficit tous régimes tel que calculé par la Cour, hors produits et charges financières, en euros constants 2024 (hors inflation), horizon 2045.",
+  "deficit_2025_md": -6.6,
+  "deficit_2035_md": -15.0,
+  "deficit_2045_md": -30.0,
+  "cnracl_2030_md_estimation_rapport_cite": -10.0,
+  "cnracl_2045_md": -7.0,
+  "cnracl_note": "La Cour cite un rapport qui estime le déficit de la CNRACL (fonctionnaires territoriaux et hospitaliers) à 10 Md€ en 2030 ; elle projette -7 Md€ en 2045.",
+  "conventions_citation": "Au demeurant, ces différents modes de présentation des soldes sont sans incidence sur la charge qui, au final, pèse sur les finances publiques (État, collectivités territoriales et sécurité sociale).",
+  "note_cahier_des_charges": "La formule « aucun déficit caché » n'apparaît pas dans le rapport ; on cite la phrase exacte ci-dessus."
+ },
+ "engagements_fonctionnaires_etat": {
+  "annee": 2025,
+  "source": "Compte général de l'État 2025, note 25 « Engagements de retraite de l'État » (hors bilan, comptabilité d'exercice)",
+  "source_url": "https://www.assemblee-nationale.fr/dyn/contenu/visualisation/1109786/file/Compte%20g%C3%A9n%C3%A9ral%20de%20l%27Etat%202025.pdf",
+  "perimetre": "Valeur actuelle probable des pensions futures correspondant aux droits déjà acquis par les fonctionnaires civils de l'État et les militaires, La Poste incluse, au 31 décembre 2025. Ce n'est pas de la dette au sens de Maastricht.",
+  "engagements_md": 1365.6,
+  "engagements_md_2024": 1573.4,
+  "taux_actualisation_pct_2025": 2.21,
+  "taux_actualisation_pct_2024": 1.38,
+  "explication_variation": "La baisse entre 2024 et 2025 vient surtout de la hausse du taux d'actualisation (2,21 % contre 1,38 %), pas d'un remboursement.",
+  "dette_maastricht_distincte": {
+   "periode": "2025-Q4",
+   "pct_pib": 115.7,
+   "md": 3460.1,
+   "source": "Eurostat, dette brute des administrations publiques au sens de Maastricht (gov_10q_ggdebt), publiée le 2026-11-12",
+   "source_url": "https://ec.europa.eu/eurostat/databrowser/view/gov_10q_ggdebt/default/table?lang=fr"
+  }
+ },
+ "systemes_mixtes": {
+  "annee": 2024,
+  "source": "OCDE, Pensions at a Glance 2025 : tableaux 3.5, 4.2, 4.5, 8.3, 9.2 et fiches pays",
+  "source_url": "https://www.oecd.org/en/publications/pensions-at-a-glance-2025_e40274c1-en.html",
+  "perimetre": "Salarié du secteur privé au salaire moyen, carrière complète débutée à 22 ans, retraite en 2024, régimes obligatoires publics et privés ; actifs des fonds de pension et prestataires de retraite fin 2024 en % du PIB ; âge normal d'un homme en 2024 (Suède : âge de la pension de garantie, la pension liée aux revenus est liquidable dès 63 ans).",
+  "pays": [
+   {
+    "pays": "France",
+    "code": "FR",
+    "taux_remplacement_net_salaire_moyen_pct": 70.0,
+    "taux_remplacement_brut_public_pct": 56.6,
+    "taux_remplacement_brut_prive_obligatoire_pct": 0.0,
+    "taux_remplacement_brut_total_pct": 56.6,
+    "depense_publique_pct_pib": 13.4,
+    "depense_privee_pct_pib": 0.3,
+    "depense_totale_pct_pib": 13.7,
+    "actifs_fonds_de_pension_pct_pib": 12.9,
+    "age_normal_2024": 64.3
+   },
+   {
+    "pays": "Netherlands",
+    "code": "NL",
+    "taux_remplacement_net_salaire_moyen_pct": 96.0,
+    "taux_remplacement_brut_public_pct": 28.6,
+    "taux_remplacement_brut_prive_obligatoire_pct": 46.1,
+    "taux_remplacement_brut_total_pct": 74.7,
+    "depense_publique_pct_pib": 6.4,
+    "depense_privee_pct_pib": 3.7,
+    "depense_totale_pct_pib": 10.2,
+    "actifs_fonds_de_pension_pct_pib": 150.9,
+    "age_normal_2024": 67.0
+   },
+   {
+    "pays": "Sweden",
+    "code": "SE",
+    "taux_remplacement_net_salaire_moyen_pct": 66.3,
+    "taux_remplacement_brut_public_pct": 50.1,
+    "taux_remplacement_brut_prive_obligatoire_pct": 13.6,
+    "taux_remplacement_brut_total_pct": 63.7,
+    "depense_publique_pct_pib": 8.0,
+    "depense_privee_pct_pib": 2.0,
+    "depense_totale_pct_pib": 10.0,
+    "actifs_fonds_de_pension_pct_pib": 115.8,
+    "age_normal_2024": 66.0
+   },
+   {
+    "pays": "Switzerland",
+    "code": "CH",
+    "taux_remplacement_net_salaire_moyen_pct": 47.5,
+    "taux_remplacement_brut_public_pct": 23.4,
+    "taux_remplacement_brut_prive_obligatoire_pct": 19.0,
+    "taux_remplacement_brut_total_pct": 42.4,
+    "depense_publique_pct_pib": 6.6,
+    "depense_privee_pct_pib": 5.7,
+    "depense_totale_pct_pib": 12.3,
+    "actifs_fonds_de_pension_pct_pib": 166.9,
+    "age_normal_2024": 65.0
+   }
+  ]
+ },
+ "bourse": {
+  "annee": 2026,
+  "source": "Robert J. Shiller (Yale), « Stock Market Data Used in Irrational Exuberance » (ie_data.xls) : indice S&P 500 composite, dividendes réinvestis, déflaté par l'indice des prix à la consommation américain",
+  "source_url": "https://shillerdata.com/",
+  "perimetre": "Actions américaines (S&P 500), en dollars, rendement réel (net d'inflation américaine), dividendes réinvestis, avant frais de gestion, impôts et effet de change. Le dernier point (2026-12) est le cours de clôture du 3 décembre 2026 d'après la note du fichier.",
+  "methode_scenarios": "Rendement réel annualisé = (indice réel fin / indice réel début)^(1/durée) − 1, sur toutes les fenêtres glissantes mensuelles de la durée voulue depuis janvier 1871. Prudent = 10e percentile, médian = 50e, optimiste = 90e (interpolation linéaire). Les fenêtres se chevauchent : elles ne sont pas indépendantes.",
+  "scenarios_par_duree_ans": {
+   "20": {
+    "fenetres": 1632,
+    "premiere_fenetre": "1871-01 → 1891-01",
+    "derniere_fenetre": "2006-12 → 2026-12",
+    "minimum_pct": -0.22,
+    "prudent_pct": 2.69,
+    "median_pct": 6.87,
+    "optimiste_pct": 10.57,
+    "maximum_pct": 13.61
+   },
+   "30": {
+    "fenetres": 1512,
+    "premiere_fenetre": "1871-01 → 1901-01",
+    "derniere_fenetre": "1996-12 → 2026-12",
+    "minimum_pct": 1.89,
+    "prudent_pct": 4.5,
+    "median_pct": 6.77,
+    "optimiste_pct": 8.66,
+    "maximum_pct": 11.15
+   },
+   "40": {
+    "fenetres": 1392,
+    "premiere_fenetre": "1871-01 → 1911-01",
+    "derniere_fenetre": "1986-12 → 2026-12",
+    "minimum_pct": 3.19,
+    "prudent_pct": 4.93,
+    "median_pct": 6.5,
+    "optimiste_pct": 8.57,
+    "maximum_pct": 10.28
+   }
+  },
+  "scenario_par_defaut_duree_ans": 30,
+  "debut_serie": "1871-01",
+  "fin_serie": "2026-12",
+  "nb_mois": 1872,
+  "courbe_base_100": {
+   "debut": "1986-01",
+   "fin": "2026-12",
+   "indice_reel_base_100": [
+    100.0,
+    106.0,
+    113.1,
+    116.4,
+    116.6,
+    119.6,
+    117.5,
+    119.9,
+    116.5,
+    116.2,
+    120.2,
+    122.2,
+    129.5,
+    137.4,
+    142.8,
+    140.8,
+    140.5,
+    146.4,
+    150.5,
+    159.4,
+    153.8,
+    135.2,
+    118.5,
+    116.9,
+    121.5,
+    125.2,
+    128.7,
+    127.0,
+    123.8,
+    130.6,
+    129.7,
+    126.9,
+    128.5,
+    132.9,
+    130.2,
+    133.0,
+    137.0,
+    140.9,
+    139.9,
+    143.9,
+    149.0,
+    153.7,
+    157.6,
+    164.7,
+    165.0,
+    164.7,
+    161.3,
+    165.5,
+    160.1,
+    155.4,
+    158.7,
+    158.8,
+    164.5,
+    168.8,
+    168.5,
+    153.8,
+    145.9,
+    141.7,
+    145.6,
+    152.3,
+    150.3,
+    167.5,
+    172.4,
+    176.0,
+    175.2,
+    175.3,
+    176.4,
+    180.6,
+    179.2,
+    179.3,
+    178.8,
+    180.3,
+    193.3,
+    191.5,
+    188.6,
+    188.8,
+    192.4,
+    189.2,
+    192.4,
+    193.7,
+    193.9,
+    190.9,
+    195.9,
+    202.4,
+    201.7,
+    204.5,
+    208.2,
+    204.8,
+    206.0,
+    207.5,
+    207.6,
+    210.7,
+    213.1,
+    214.9,
+    214.7,
+    216.6,
+    219.8,
+    218.9,
+    215.0,
+    207.6,
+    209.6,
+    211.2,
+    209.6,
+    215.2,
+    216.3,
+    215.2,
+    214.2,
+    212.0,
+    216.3,
+    223.7,
+    228.6,
+    235.2,
+    242.6,
+    249.8,
+    258.7,
+    259.3,
+    268.4,
+    270.0,
+    276.6,
+    286.1,
+    284.9,
+    300.8,
+    298.6,
+    298.1,
+    304.5,
+    308.2,
+    296.9,
+    305.5,
+    310.7,
+    322.5,
+    338.1,
+    342.2,
+    352.2,
+    366.4,
+    363.2,
+    350.4,
+    383.0,
+    402.9,
+    425.5,
+    426.2,
+    430.2,
+    436.2,
+    431.4,
+    443.4,
+    443.6,
+    471.1,
+    495.2,
+    511.1,
+    509.1,
+    509.1,
+    531.1,
+    493.5,
+    468.8,
+    473.7,
+    525.6,
+    547.6,
+    573.8,
+    572.7,
+    587.7,
+    608.2,
+    607.6,
+    603.9,
+    629.3,
+    604.1,
+    597.7,
+    589.0,
+    630.5,
+    648.2,
+    645.5,
+    625.8,
+    645.1,
+    654.0,
+    634.6,
+    651.3,
+    655.3,
+    661.5,
+    650.9,
+    615.9,
+    610.8,
+    590.9,
+    589.8,
+    574.9,
+    521.5,
+    521.8,
+    555.2,
+    541.0,
+    528.1,
+    517.3,
+    457.1,
+    473.2,
+    498.0,
+    507.3,
+    504.6,
+    485.8,
+    506.9,
+    486.4,
+    472.7,
+    444.5,
+    396.2,
+    399.4,
+    379.7,
+    373.9,
+    398.7,
+    395.5,
+    392.8,
+    364.8,
+    367.4,
+    387.7,
+    408.9,
+    431.8,
+    433.9,
+    431.5,
+    443.7,
+    453.2,
+    460.0,
+    474.6,
+    495.6,
+    498.3,
+    487.4,
+    490.5,
+    475.2,
+    487.2,
+    477.1,
+    470.2,
+    482.3,
+    480.2,
+    502.9,
+    518.5,
+    510.5,
+    516.1,
+    510.8,
+    495.1,
+    502.3,
+    513.0,
+    519.9,
+    518.8,
+    514.0,
+    499.5,
+    523.5,
+    536.9,
+    540.7,
+    539.5,
+    544.5,
+    544.2,
+    537.3,
+    521.7,
+    524.0,
+    534.9,
+    551.2,
+    574.2,
+    586.6,
+    598.3,
+    600.6,
+    607.0,
+    586.6,
+    607.2,
+    624.0,
+    625.0,
+    628.7,
+    603.4,
+    620.3,
+    637.5,
+    603.3,
+    611.2,
+    567.8,
+    557.3,
+    538.0,
+    557.5,
+    567.0,
+    537.5,
+    502.2,
+    514.8,
+    490.6,
+    395.5,
+    368.5,
+    371.0,
+    365.4,
+    339.2,
+    319.1,
+    357.5,
+    380.2,
+    387.8,
+    393.3,
+    424.3,
+    439.5,
+    449.6,
+    458.7,
+    469.7,
+    474.4,
+    460.6,
+    485.9,
+    504.9,
+    474.9,
+    458.5,
+    457.7,
+    461.0,
+    476.2,
+    497.4,
+    509.6,
+    527.6,
+    543.3,
+    557.7,
+    546.2,
+    554.7,
+    555.8,
+    536.0,
+    552.2,
+    493.4,
+    488.8,
+    504.6,
+    513.9,
+    523.2,
+    545.9,
+    566.1,
+    578.0,
+    576.1,
+    559.0,
+    553.3,
+    570.4,
+    586.5,
+    601.6,
+    600.5,
+    586.3,
+    600.7,
+    624.5,
+    633.9,
+    649.4,
+    659.6,
+    688.5,
+    679.2,
+    701.1,
+    702.0,
+    709.6,
+    726.5,
+    756.1,
+    767.6,
+    772.2,
+    768.4,
+    784.3,
+    783.3,
+    792.5,
+    816.3,
+    828.9,
+    826.7,
+    840.8,
+    820.6,
+    872.2,
+    882.7,
+    877.1,
+    898.0,
+    893.2,
+    899.2,
+    903.4,
+    896.4,
+    895.6,
+    875.1,
+    837.0,
+    873.5,
+    901.1,
+    894.2,
+    835.4,
+    830.1,
+    879.2,
+    899.8,
+    893.5,
+    900.0,
+    931.2,
+    941.5,
+    935.2,
+    929.3,
+    941.9,
+    978.8,
+    987.1,
+    1009.4,
+    1026.2,
+    1021.6,
+    1038.0,
+    1055.5,
+    1066.7,
+    1066.1,
+    1078.1,
+    1108.3,
+    1125.9,
+    1159.0,
+    1208.8,
+    1168.6,
+    1166.8,
+    1142.8,
+    1160.4,
+    1183.1,
+    1201.7,
+    1230.5,
+    1249.7,
+    1199.5,
+    1178.6,
+    1116.6,
+    1133.8,
+    1194.9,
+    1211.3,
+    1249.8,
+    1228.1,
+    1245.1,
+    1290.6,
+    1250.2,
+    1287.8,
+    1285.0,
+    1342.7,
+    1377.1,
+    1417.7,
+    1415.6,
+    1150.3,
+    1208.1,
+    1279.2,
+    1355.0,
+    1395.1,
+    1472.6,
+    1461.4,
+    1486.0,
+    1545.6,
+    1610.0,
+    1648.0,
+    1679.8,
+    1681.7,
+    1768.4,
+    1767.7,
+    1783.1,
+    1829.1,
+    1865.2,
+    1858.6,
+    1851.6,
+    1930.0,
+    1929.2,
+    1873.9,
+    1803.0,
+    1763.4,
+    1755.7,
+    1599.9,
+    1525.1,
+    1532.3,
+    1631.7,
+    1509.7,
+    1457.2,
+    1535.8,
+    1540.7,
+    1549.5,
+    1589.4,
+    1543.2,
+    1596.8,
+    1604.6,
+    1678.4,
+    1740.2,
+    1715.3,
+    1694.8,
+    1644.0,
+    1723.1,
+    1814.1,
+    1856.8,
+    1922.9,
+    1973.2,
+    1945.7,
+    1991.4,
+    2061.4,
+    2108.1,
+    2085.9,
+    2139.3,
+    2204.2,
+    2260.1,
+    2292.6,
+    2268.1,
+    2282.8,
+    2146.3,
+    2023.7,
+    2187.9,
+    2265.1,
+    2364.0,
+    2401.8,
+    2463.6,
+    2519.6,
+    2532.5,
+    2577.6,
+    2599.1,
+    2576.2,
+    2463.3,
+    2556.1,
+    2708.8,
+    2734.6,
+    2748.8,
+    2826.8,
+    2797.6,
+    2813.7,
+    2688.9,
+    2693.5
+   ],
+   "rendement_reel_annualise_pct": 8.38
+  },
+  "krachs": [
+   {
+    "nom": "Éclatement de la bulle internet",
+    "pic": "2000-08",
+    "creux": "2003-02",
+    "baisse_pct": -44.8,
+    "retour_au_pic": "2013-05"
+   },
+   {
+    "nom": "Crise financière de 2008",
+    "pic": "2007-10",
+    "creux": "2009-03",
+    "baisse_pct": -49.9,
+    "retour_au_pic": "2013-03"
+   },
+   {
+    "nom": "Covid-19",
+    "pic": "2020-01",
+    "creux": "2020-03",
+    "baisse_pct": -18.9,
+    "retour_au_pic": "2020-08"
+   },
+   {
+    "nom": "Hausse des taux et de l'inflation",
+    "pic": "2021-11",
+    "creux": "2022-10",
+    "baisse_pct": -24.5,
+    "retour_au_pic": "2024-03"
+   }
+  ]
+ },
+ "cotisations_simulateur": {
+  "annee": 2026,
+  "source": "Taux Urssaf 2026 déjà utilisés par le simulateur (data/fiscalite/baremes-2026.json)",
+  "source_url": "https://www.urssaf.fr/accueil/outils-documentation/taux-baremes/taux-cotisations-secteur-prive.html",
+  "perimetre": "Salarié du secteur privé non cadre ou cadre : vieillesse de base, Agirc-Arrco, contribution d'équilibre général (CEG) ; hors CET, hors fonction publique.",
+  "pass_annuel_euros": 48060,
+  "salarie": {
+   "tranche_1_pct": 11.31,
+   "tranche_2_pct": 10.12
+  },
+  "employeur": {
+   "tranche_1_pct": 16.67,
+   "tranche_2_pct": 16.68
+  },
+  "tranche_1": "jusqu'à 1 plafond annuel de la Sécurité sociale",
+  "tranche_2": "entre 1 et 8 plafonds",
+  "recoupement_ocde": "OCDE Table 8.1 (2024) : salarié 11,3 %, employeur 16,5 % sous le plafond."
+ },
+ "fichiers_bruts": [
+  {
+   "fichier": "data/retraites/raw/cor/RA2026_synthese.xlsx",
+   "url": "https://www.cor-retraites.fr/sites/default/files/2026-06/Donn%C3%A9es_RA2026_synth%C3%A8se_0.xlsx",
+   "sha256": "288f75a0784536fd4ccecbe267f83ca44f394a0b6d9cae8350a5782691a78097"
+  },
+  {
+   "fichier": "data/retraites/raw/cor/RA2026_P2.xlsx",
+   "url": "https://www.cor-retraites.fr/sites/default/files/2026-06/Donn%C3%A9es_RA2026_P2.xlsx",
+   "sha256": "0a05bb83be269c72b7148f9b396a36aad73d9d2fc3cb210ef39f6d48d69e33f6"
+  },
+  {
+   "fichier": "data/retraites/raw/cor/RA2026_donnees_complementaires.xlsx",
+   "url": "https://www.cor-retraites.fr/sites/default/files/2026-10/Donn%C3%A9es_compl%C3%A9mentaires.xlsx",
+   "sha256": "a6688bcb61c4afd51a730ff2c95c483ac16ff7a7dd2b7a4978cbca01c0d41f47"
+  },
+  {
+   "fichier": "data/retraites/raw/cor/RA2026_rapport_complet.pdf",
+   "url": "https://www.cor-retraites.fr/sites/default/files/2026-07/RA_2026_def_1.pdf",
+   "sha256": "bd083bd5dd373544053fdd06555ab9d22f72c5bda6f8e4caa1f679cd9f2ce18b"
+  },
+  {
+   "fichier": "data/retraites/raw/cor/RA2026_synthese.pdf",
+   "url": "https://www.cor-retraites.fr/sites/default/files/2026-06/Synth%C3%A8se_RA_2026_0.pdf",
+   "sha256": "1ac1a549ce48920f6e5a3d344481a283a216adbca97ef457f2c656b69660e65a"
+  },
+  {
+   "fichier": "data/retraites/raw/cdc-2025-02-retraites.pdf",
+   "url": "https://www.ccomptes.fr/sites/default/files/2025-02/20250220-Situation-financiere-et-perspectives-du-systeme-de%20retraites.pdf",
+   "sha256": "f7b35376cc176e2295a589cb3e6490b3a100c160a8bb2e8a0c675b085447fbac"
+  },
+  {
+   "fichier": "data/retraites/raw/etat/compte-general-etat-2025.pdf",
+   "url": "https://www.assemblee-nationale.fr/dyn/contenu/visualisation/1109786/file/Compte%20g%C3%A9n%C3%A9ral%20de%20l%27Etat%202025.pdf",
+   "sha256": "56dcaf2a4036bce80315a9c2426bf9908c727a88c6f3c7b3d9bb0c84323d1569"
+  },
+  {
+   "fichier": "data/retraites/raw/oecd/pensions-at-a-glance-2025.pdf",
+   "url": "https://www.oecd.org/content/dam/oecd/en/publications/reports/2025/11/pensions-at-a-glance-2025_76510fe4/e40274c1-en.pdf",
+   "sha256": "d58e7f093b5f812d436932ce263baf0bcfbe94d05134d481eb60bb2cdb04b9e1"
+  },
+  {
+   "fichier": "data/retraites/raw/oecd/PAG2025-country-profile-France.pdf",
+   "url": "https://www.oecd.org/content/dam/oecd/en/publications/support-materials/2025/11/pensions-at-a-glance-2025_76510fe4/country-notes/PAG2025-country-profile-France.pdf",
+   "sha256": "f98ac25d1a55a44597579df87b5ad4862f65466d8b70737fa787ca38c4a9beea"
+  },
+  {
+   "fichier": "data/retraites/raw/oecd/PAG2025-country-profile-Netherlands.pdf",
+   "url": "https://www.oecd.org/content/dam/oecd/en/publications/support-materials/2025/11/pensions-at-a-glance-2025_76510fe4/country-notes/PAG2025-country-profile-Netherlands.pdf",
+   "sha256": "5275d7437284e7cdf1d2553ba42eeef66892f60381cf800027c44ccf8ad2edf5"
+  },
+  {
+   "fichier": "data/retraites/raw/oecd/PAG2025-country-profile-Sweden.pdf",
+   "url": "https://www.oecd.org/content/dam/oecd/en/publications/support-materials/2025/11/pensions-at-a-glance-2025_76510fe4/country-notes/PAG2025-country-profile-Sweden.pdf",
+   "sha256": "051ab3648565b02fe6a07e3304cf9af8f0594d028998e76c0e78b63d9e8401e2"
+  },
+  {
+   "fichier": "data/retraites/raw/oecd/PAG2025-country-profile-Switzerland.pdf",
+   "url": "https://www.oecd.org/content/dam/oecd/en/publications/support-materials/2025/11/pensions-at-a-glance-2025_76510fe4/country-notes/PAG2025-country-profile-Switzerland.pdf",
+   "sha256": "cf4d82166937216832e5842ce30e92fb68d19afed593e2289473b352b4efeb6f"
+  },
+  {
+   "fichier": "data/retraites/raw/bourse/shiller_ie_data.xls",
+   "url": "https://shillerdata.com/ (lien « ie_data.xls », jeu de données de Robert Shiller, Yale)",
+   "sha256": "fff204626299078fb5ddfa31272739579de493f8e8a68efdf2ebcdc33578f447"
+  }
+ ]
+}
