@@ -16,6 +16,8 @@ export const TERMES = {
   déficit: 'Quand l’État dépense plus qu’il n’encaisse dans l’année. La différence est empruntée.',
   solde: 'Recettes moins dépenses. Un solde négatif s’appelle un déficit ; un solde positif, un excédent.',
   'crédits de paiement': 'L’argent que l’État peut vraiment payer dans l’année pour une mission. À ne pas confondre avec les autorisations d’engagement, qui permettent de signer des contrats sur plusieurs années.',
+  ODAC: 'Organisme divers d’administration centrale : un organisme public financé surtout par l’État, comme une université, le CNRS ou France Compétences.',
+  CSG: 'Contribution sociale généralisée : un impôt prélevé sur presque tous les revenus, qui finance surtout la Sécurité sociale.',
   'prélèvements obligatoires': 'Les impôts et les cotisations sociales que la loi oblige à payer. Ils financent l’État, la Sécurité sociale et les collectivités locales.',
   mission: 'Un grand poste du budget de l’État, voté d’un bloc par le Parlement : école, défense, justice, etc.',
   'budget général': 'Le budget principal de l’État. Il ne comprend ni la Sécurité sociale ni les collectivités locales.',
