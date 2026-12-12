@@ -6,6 +6,7 @@ import { useNarrow } from '../hooks/useNarrow';
 import { Button, Callout, Card, ChartFrame, Tabs, Terme } from '../ui';
 import { Barres, COULEURS, graduations } from '../ui/Barres';
 import { RowCards } from '../ui/RowCards';
+import { LIGNES_VISIBLES, texteEtAutres, topEtAutres } from '../lib/topEtAutres';
 
 const CATS = [['chaise', 'Chaise'], ['table', 'Table'], ['bureau', 'Bureau']] as const;
 type Cat = PrixLigne['categorie'];
@@ -71,7 +72,10 @@ export function PrixUnitairesView({ data, mode }: { data: PrixUnitaires; mode: M
   const theme = COULEURS;
   const [cat, setCat] = useState<Cat>('chaise');
   const rows = useMemo(() => data.lignes.filter((l) => l.categorie === cat).sort((a, b) => a.annee - b.annee || a.prix_ht - b.prix_ht), [data, cat]);
-  const pts: Pt[] = useMemo(() => rows.map((r, i) => ({ ...r, k: `${i}`, lbl: `${r.annee}, ${r.description}`, prixLbl: `${frNum(r.prix_ht, 2)} €` })), [rows]);
+  const tousLesPts: Pt[] = useMemo(() => rows.map((r, i) => ({ ...r, k: `${i}`, lbl: `${r.annee}, ${r.description}`, prixLbl: `${frNum(r.prix_ht, 2)} €` })), [rows]);
+  // Mode simple : les 5 prix les plus hauts. Des prix unitaires ne s'additionnent pas : pas de ligne « Autres », seulement leur nombre.
+  const classement = useMemo(() => (mode === 'simple' ? topEtAutres(tousLesPts, LIGNES_VISIBLES, (r) => r.prix_ht) : { principales: tousLesPts, autres: [] as Pt[], sommeAutres: 0 }), [tousLesPts, mode]);
+  const pts = classement.principales;
   const g = data.groupes[cat];
   const detail = mode === 'detaille';
   const [sel, setSel] = useState<string | null>(null);
@@ -95,7 +99,7 @@ export function PrixUnitairesView({ data, mode }: { data: PrixUnitaires; mode: M
         {pts.length > 0 && (
           <ChartFrame
             label={`Prix unitaires HT : ${cat}`}
-            table={{ caption: `Prix unitaires HT relevés : ${cat}`, head: ['Année et désignation', 'Prix HT', 'Offre'], rows: pts.map((r) => [r.lbl ?? "", r.prixLbl ?? "", r.retenu ? 'retenue' : 'non retenue']) }}
+            table={{ caption: `Prix unitaires HT relevés : ${cat}`, head: ['Année et désignation', 'Prix HT', 'Offre'], rows: tousLesPts.map((r) => [r.lbl ?? "", r.prixLbl ?? "", r.retenu ? 'retenue' : 'non retenue']) }}
             legend={<>
               <span><i style={{ background: theme.brand }} />Offre retenue</span>
               <span><i style={{ background: theme.muted }} />Offre non retenue</span>
@@ -117,10 +121,13 @@ export function PrixUnitairesView({ data, mode }: { data: PrixUnitaires; mode: M
               onActiver={setSel}
               info={narrow ? undefined : (cle) => { const r = pts.find((x) => x.k === cle); return r && <Tip r={r} />; }}
               largeurLibelle={narrow ? '7.75rem' : '17.5rem'}
-              lignes={narrow ? 3 : 2}
+              lignes={narrow ? 5 : 2}
               reserve="4.4em"
             />
           </ChartFrame>
+        )}
+        {classement.autres.length > 0 && (
+          <p className="ui-note">Les {pts.length} prix les plus élevés, {texteEtAutres(classement.autres.length, 'ligne', 'lignes')} dans le tableau plus bas.</p>
         )}
         <ul className="ui-ranges" aria-label="Fourchette de prix par année">
           {Object.entries(g.par_annee).map(([a, v]) => (

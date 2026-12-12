@@ -5,6 +5,7 @@ import { useMemo, useRef, useState, type KeyboardEvent } from 'react';
 import { href } from '../App';
 import { casseLisible, frNum } from '../lib/format';
 import { Callout, Metrics, TableWrap, Terme } from '../ui';
+import { Essentiel } from '../ui/Essentiel';
 import { Ligne } from './Recap';
 import { TaPart } from './TaPart';
 import { MISSION_POUVOIRS } from '../lib/budget';
@@ -299,6 +300,11 @@ export function Deputes() {
         </div>
       </section>
       <div className="ui-container dp">
+        <Essentiel phrases={[
+          <>Un député touche {eur(R.brut_mensuel)} brut par mois, avant retenues.</>,
+          <>L’Assemblée nationale compte {data.meta.sieges} sièges de députés.</>,
+          <>La participation aux votes compte les votes enregistrés au nom du député, en personne ou par délégation : elle ne dit pas s’il était présent.</>,
+        ]} />
         <TaPart missions={[MISSION_POUVOIRS]} note="Cette mission finance aussi la Présidence de la République, le Sénat et le Conseil constitutionnel, pas seulement l’Assemblée nationale." />
         <div className="dp-haut">
           <div className="dp-intro-bloc">

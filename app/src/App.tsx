@@ -3,6 +3,7 @@ import { DetailedView, MarchesView, PrixUnitairesView, SimpleView } from './vues
 import { Hero } from './components/Hero';
 import { MonArgentView } from './components/MonArgent';
 import { ContentPage } from './components/ContentPage';
+import { EnSavoirPlus } from './components/EnSavoirPlus';
 import { Accueil } from './components/Accueil';
 import { Europe } from './components/Europe';
 import { Niches } from './components/Niches';
@@ -21,15 +22,17 @@ import { useThemeMode } from './ui/theme-mode';
 import { ThemeToggle } from './ui/ThemeToggle';
 import { relancerImpressionTicket } from './lib/ticket-imprime';
 import { impotCourant, impotMemorise, memoriserImpot } from './lib/maPart';
-import { findRoute, jsonLd, legacyHash, pathOf, type RouteDef } from './routes';
+import { findRoute, jsonLd, legacyHash, pathOf, type Page, type RouteDef } from './routes';
 
-const SUJETS: { value: Sujet | 'europe' | 'recap'; label: string; short: string }[] = [
-  { value: 'aide', label: 'Aide à l’étranger', short: 'Aide' },
-  { value: 'marches', label: 'Marchés publics', short: 'Marchés' },
-  { value: 'prix', label: 'Prix unitaires', short: 'Prix' },
-  { value: 'europe', label: 'Europe', short: 'UE' },
-  { value: 'recap', label: 'Le ticket de la France', short: 'Ticket' },
+/** Menu par thème : chaque onglet ouvre la première page de son groupe. */
+type Rubrique = { value: string; label: string; short: string; pages: [Page, string, string][] };
+const RUBRIQUES: Rubrique[] = [
+  { value: 'ticket', label: 'Le ticket de la France', short: 'Ticket', pages: [['recap', '/ticket-de-la-france/', 'Le ticket']] },
+  { value: 'elus', label: 'Élus', short: 'Élus', pages: [['deputes', '/deputes/', 'Députés'], ['eurodeputes', '/eurodeputes/', 'Eurodéputés']] },
+  { value: 'depenses', label: 'Dépenses', short: 'Dépenses', pages: [['aide', '/aide/', 'Aide à l’étranger'], ['niches', '/niches-fiscales/', 'Niches fiscales'], ['europe', '/europe/', 'Europe']] },
+  { value: 'achats', label: 'Achats publics', short: 'Achats', pages: [['marches', '/marches/', 'Marchés publics'], ['prix', '/prix/', 'Prix unitaires']] },
 ];
+const rubriqueDe = (page: Page) => RUBRIQUES.find((r) => r.pages.some(([p]) => p === page));
 const MODES: { value: Mode; label: string }[] = [
   { value: 'simple', label: 'Simple' },
   { value: 'detaille', label: 'Détaillé' },
@@ -182,6 +185,7 @@ export default function App() {
   const mode = route.mode;
   const estSujet = SUJETS_DONNEES.includes(route.page);
   const sujet = (estSujet ? route.page : 'aide') as Sujet;
+  const rubrique = rubriqueDe(route.page);
   const scrolled = useScrollState();
   const headerRef = useRef<HTMLElement>(null);
   useHeaderHeight(headerRef);
@@ -209,7 +213,7 @@ export default function App() {
             <span>Où va <em>mon argent</em></span>
           </a>
           <nav aria-label="Sujets" className="app-nav">
-            <Tabs items={SUJETS} value={route.page === 'europe' ? 'europe' : route.page === 'recap' ? 'recap' : estSujet ? sujet : ('' as Sujet)} label="Sujets" dataAttr="data-sujet" hrefOf={(v) => href(v === 'europe' ? '/europe/' : v === 'recap' ? '/ticket-de-la-france/' : pathOf(v, 'simple'))} />
+            <Tabs items={RUBRIQUES} value={rubrique?.value ?? ''} label="Sujets" dataAttr="data-sujet" hrefOf={(v) => href(RUBRIQUES.find((r) => r.value === v)!.pages[0][1])} />
           </nav>
           <a
             className="ui-btn ui-btn--primary app-sim-link"
@@ -217,7 +221,7 @@ export default function App() {
             aria-current={route.page === 'argent' ? 'page' : undefined}
             data-lien-simulateur
           >
-            Où va mon argent&nbsp;?
+            Calculer ma part
           </a>
           <div className="app-controls">
             {estSujet && (
@@ -231,6 +235,15 @@ export default function App() {
       </header>
 
       <main id="contenu" ref={mainRef} tabIndex={-1} data-density={mode === 'detaille' ? 'compact' : 'comfortable'}>
+        {rubrique && rubrique.pages.length > 1 && (
+          <nav className="ui-container app-sous-nav" aria-label={`Rubrique ${rubrique.label}`}>
+            <ul>
+              {rubrique.pages.map(([p, chemin, libelle]) => (
+                <li key={p}><a href={href(chemin)} aria-current={route.page === p ? 'page' : undefined}>{libelle}</a></li>
+              ))}
+            </ul>
+          </nav>
+        )}
         {estSujet ? (
           <>
             <section className={`ui-hero${mode === 'detaille' ? ' ui-hero--compact' : ''}`}>
@@ -257,6 +270,7 @@ export default function App() {
         ) : (
           route.page === 'accueil' ? <Accueil sim={sim} /> : route.page === 'europe' ? <Europe sim={sim} /> : route.page === 'recap' ? <Recap sim={sim} argent={argent} /> : route.page === 'niches' ? <Niches /> : route.page === 'deputes' ? <Suspense fallback={<div className="ui-container"><div className="ui-skeleton" style={{ height: 520 }} aria-label="Chargement de la page" /></div>}><Deputes /></Suspense> : route.page === 'eurodeputes' ? <Suspense fallback={<div className="ui-container"><div className="ui-skeleton" style={{ height: 520 }} aria-label="Chargement de la page" /></div>}><Eurodeputes /></Suspense> : <ContentPage page={route.page} />
         )}
+        <EnSavoirPlus page={route.page} />
       </main>
 
       <footer className="ui-footer">

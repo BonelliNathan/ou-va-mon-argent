@@ -1,6 +1,6 @@
 // Simulateur « Où va mon argent » : sections sous le questionnaire (répartition de l'impôt selon le budget de l'État, détail du ticket).
 // Tout est calculé dans le navigateur. Méthode : docs/methode-mon-argent.md.
-import { useEffect, useId, useState } from 'react';
+import { useEffect, useId, useState, type ReactNode } from 'react';
 import type { Mode } from '../lib/types';
 import { frNum } from '../lib/format';
 import { EcartBudget } from './EcartBudget';
@@ -9,7 +9,10 @@ import { BAREME_2026 } from '../lib/impot';
 import { lireMontant, type MonArgent } from '../hooks/useMonArgent';
 import { Bulle, Button, Callout, Card, Field, TableWrap, Terme } from '../ui';
 import { infoMission, troisPremiers } from '../lib/explications';
+import { CalculPerimetre } from '../ui/CalculPerimetre';
+import { LIGNES_VISIBLES, libelleAutres, topEtAutres } from '../lib/topEtAutres';
 
+const CLE_AUTRES = 'autres';
 const eur = (n: number, d = 0) => `${frNum(n, d)} €`;
 const MSG_ERREUR = 'Montant non reconnu : écris un nombre en euros, sans lettres, par exemple 2 340.';
 
@@ -29,18 +32,22 @@ export function Montant({ label, value, onChange, placeholder, hint, big, dataAt
   );
 }
 
-/** Barres horizontales HTML : une ligne par mission, montant à droite. */
-function Barres({ sim, base, max }: { sim: Simulateur; base: number; max?: number }) {
+type LigneBarre = { cle: string; nom: ReactNode; montant: number; part: number };
+
+/** Barres horizontales HTML : une ligne par mission, montant à droite. Replié : les 5 plus grosses, puis « Autres » (somme calculée). */
+function Barres({ sim, base, replie }: { sim: Simulateur; base: number; replie: boolean }) {
   const parts = repartir(sim, base);
-  const liste = max ? parts.slice(0, max) : parts;
+  const { principales, autres, sommeAutres } = topEtAutres(parts, replie ? LIGNES_VISIBLES : parts.length, (m) => m.montant);
+  const lignes: LigneBarre[] = principales.map((m) => ({ cle: m.nom, nom: <Bulle contenu={<InfoMission sim={sim} nom={m.nom} />}>{court(m.nom)}</Bulle>, montant: m.montant, part: m.part }));
+  if (autres.length > 0) lignes.push({ cle: CLE_AUTRES, nom: libelleAutres(autres.length, 'missions'), montant: sommeAutres, part: autres.reduce((somme, m) => somme + m.part, 0) });
   const d = base < 1000 ? 2 : 0;
-  const top = parts[0].part;
+  const top = Math.max(...lignes.map((m) => m.part));
   return (
     <ol className="ui-parts">
-      {liste.map((m) => (
-        <li key={m.nom} className="ui-parts__row">
-          <span className="ui-parts__name"><Bulle contenu={<InfoMission sim={sim} nom={m.nom} />}>{court(m.nom)}</Bulle></span>
-          <span className="ui-parts__bar" aria-hidden="true"><span style={{ width: `${(m.part / top) * 100}%` }} /></span>
+      {lignes.map((m) => (
+        <li key={m.cle} className="ui-parts__row">
+          <span className="ui-parts__name">{m.nom}</span>
+          <span className="ui-parts__bar" aria-hidden="true"><span style={{ width: `${(m.part / top) * 100}%`, ...(m.cle === CLE_AUTRES ? { background: 'var(--chart-muted)' } : {}) }} /></span>
           <span className="ui-parts__val tnum">{eur(m.montant, d)}</span>
           <span className="ui-parts__pct tnum">{frNum(m.part * 100, 1)} %</span>
         </li>
@@ -112,7 +119,7 @@ export function MonArgentView({ sim, argent, mode }: { sim: Simulateur; argent: 
   const [tout, setTout] = useState(false);
   const base = argent.impot != null && argent.impot > 0 ? argent.impot : 100;
   const exemple = !(argent.impot != null && argent.impot > 0);
-  const n = repartir(sim, base).length;
+  const nbRegroupees = topEtAutres(repartir(sim, base), LIGNES_VISIBLES, (m) => m.montant).autres.length;
   const d = base < 1000 ? 2 : 0;
   const annonce = <Annonce sim={sim} impot={argent.impot} />;
   const cle3 = troisPremiers(sim, base);
@@ -121,15 +128,17 @@ export function MonArgentView({ sim, argent, mode }: { sim: Simulateur; argent: 
       <div className="ui-stack">
         {annonce}
         {argent.impot === 0 && <Callout>Avec 0 € d’impôt sur le revenu, rien n’est réparti mission par mission. Tu paies quand même {eur(argent.res.totalToi)} par an (cotisations, TVA, taxes) : voir ton ticket.</Callout>}
-        <Card id="missions" kicker="Mission par mission" title={exemple ? 'Où vont 100 € d’impôt' : `Où vont tes ${frNum(base, 0)} €`}
+        <Card id="missions" kicker="Mission par mission" title={`${exemple ? 'Sur 100 € d’impôt' : `Sur tes ${frNum(base, 0)} €`}${cle3[0] ? `, la plus grosse part va à : ${cle3[0].nom}` : ''}`}
           desc={<>La question : à quoi sert l’impôt que je paie ? On répartit ton argent comme le <Terme t="budget général">budget général</Terme> de l’État voté pour 2026, mission par mission (une <Terme t="mission">mission</Terme> est un grand poste : école, défense, justice…). Survole ou touche un nom pour savoir ce qu’il finance.</>}>
           <p className="ui-keymsg"><strong>À retenir :</strong> {cle3.map((t, k) => <span key={t.nom}>{k > 0 ? (k === 2 ? ' et ' : ', ') : ''}{t.nom} ({eur(t.euros, d)})</span>)} sont les trois plus gros postes. Le détail est à la ligne près, de la plus grosse à la plus petite.</p>
-          <Barres sim={sim} base={base} max={tout ? undefined : 10} />
-          <div style={{ marginTop: 'var(--sp-4)' }}>
-            <Button onClick={() => setTout((v) => !v)} aria-expanded={tout}>{tout ? 'Afficher les 10 premières' : `Afficher les ${n - 10} autres missions`}</Button>
-          </div>
+          <Barres sim={sim} base={base} replie={!tout} />
+          {nbRegroupees > 0 && (
+            <div style={{ marginTop: 'var(--sp-4)' }}>
+              <Button onClick={() => setTout((v) => !v)} aria-expanded={tout}>{tout ? 'Regrouper les petites missions' : `Voir les ${nbRegroupees} missions regroupées une par une`}</Button>
+            </div>
+          )}
         </Card>
-        <ToutPublic sim={sim} />
+        <ToutPublic sim={sim} simple />
         <VoteDepense sim={sim} simple />
         <Methode sim={sim} />
       </div>
@@ -179,7 +188,7 @@ function arrondir100(v: number[]): number[] {
 }
 
 /** Encart « L'État n'est qu'une partie » : 100 € de dépense publique, par qui et pour quoi (Insee, COFOG). */
-function ToutPublic({ sim }: { sim: Simulateur }) {
+function ToutPublic({ sim, simple }: { sim: Simulateur; simple?: boolean }) {
   const d = sim.depense_publique;
   if (!d) return null;
   const sur100 = (md: number) => (md / d.total_md) * 100;
@@ -189,10 +198,10 @@ function ToutPublic({ sim }: { sim: Simulateur }) {
     { cle: 'etat', nom: 'État et ses opérateurs', md: sec('S13111') + sec('S13112'), detail: 'le budget de ton ticket en fait partie', ici: true, cest: 'Les ministères et les organismes qui en dépendent (universités, agences). Le budget général, détaillé mission par mission au-dessus, en est le cœur.' },
     { cle: 'local', nom: 'Collectivités locales', md: sec('S1313'), detail: 'communes, départements, régions', cest: 'Les communes, les départements et les régions : écoles primaires, routes locales, aide sociale, transports régionaux. Elles sont financées par les impôts locaux et des dotations de l’État.' },
   ];
-  const top = [...d.fonctions].sort((a, b) => b.md - a.md).slice(0, 5);
-  const reste = d.total_md - top.reduce((a, f) => a + f.md, 0);
+  const { principales: top, sommeAutres: reste } = topEtAutres(d.fonctions, LIGNES_VISIBLES, (f) => f.md);
   const eurosParts = arrondir100(parts.map((p) => p.md));
   const eurosFonctions = arrondir100([...top.map((f) => f.md), reste]);
+  const noteToutPublic = <>Montants arrondis à l’euro (leur somme fait 100 €). Dépenses « consolidées » : l’argent versé d’une administration à une autre n’est compté qu’une fois. Comptabilité nationale : le total de l’État n’est pas exactement celui de la loi de finances utilisée par le ticket.</>;
   return (
     <Card kicker="Vue d’ensemble" title={`L’État n’est qu’une partie : sur 100\u00a0€ de dépense publique en ${d.annee}`}
       desc={<>La question : l’État dépense-t-il tout l’argent public ? Non, c’est une partie. En {d.annee}, l’ensemble des <Terme t="administrations publiques">administrations publiques</Terme> a dépensé {frNum(d.total_md, 0)} milliards d’euros. Ton impôt sur le revenu va au budget de l’État ; la CSG, les cotisations et les impôts locaux financent surtout la Sécurité sociale et les collectivités. Sur 100 €, voici qui dépense, puis pour quoi.</>}>
@@ -211,9 +220,13 @@ function ToutPublic({ sim }: { sim: Simulateur }) {
         {top.map((f, i) => <li key={f.code}><strong className="tnum">{eurosFonctions[i]} €</strong> {FONCTION_SIMPLE[f.code] ?? f.nom.toLowerCase()}</li>)}
         <li><strong className="tnum">{eurosFonctions[top.length]} €</strong> le reste (défense, police et justice, logement, culture, environnement)</li>
       </ul>
+      {simple && (
+        <CalculPerimetre>
+          <p>{noteToutPublic}</p>
+        </CalculPerimetre>
+      )}
       <p className="ui-card__desc" style={{ marginTop: 'var(--sp-3)' }}>
-        Montants arrondis à l’euro (leur somme fait 100 €). Dépenses « consolidées » : l’argent versé d’une administration à une autre n’est compté qu’une fois. Comptabilité nationale : le total de l’État n’est pas exactement celui de la loi de finances utilisée par le ticket.
-        Source : <a href={d.source_url}>{d.source}</a> (classement international des dépenses par fonction, dit COFOG).
+        {!simple && <>{noteToutPublic} </>}Source : <a href={d.source_url}>{d.source}</a> (classement international des dépenses par fonction, dit COFOG).
       </p>
     </Card>
   );
@@ -227,6 +240,7 @@ function VoteDepense({ sim, simple }: { sim: Simulateur; simple?: boolean }) {
   const tv = lignes.reduce((a, m) => a + m.vote, 0);
   const td = lignes.reduce((a, m) => a + m.depense, 0);
   const ecart = (v: number, d: number) => (v > 0 ? `${d >= v ? '+' : '−'}${frNum(Math.abs((d / v - 1) * 100), 1)} %` : 'non voté');
+  const noteVoteDepense = <>Votés : crédits de la loi de finances initiale 2025. Dépensés : dépenses constatées en fin d’année (après lois rectificatives, reports et annulations). Ce tableau ne change pas le calcul de ta part, qui suit le budget voté pour 2026.</>;
   return (
     <Card id="vote-depense" kicker="Voté ou dépensé ?" title="En 2025, l’État a-t-il dépensé ce qui était voté ?"
       desc={simple
@@ -245,8 +259,13 @@ function VoteDepense({ sim, simple }: { sim: Simulateur; simple?: boolean }) {
           </tbody>
         </table>
       </TableWrap>
+      {simple ? (
+        <CalculPerimetre>
+          <p>{noteVoteDepense}</p>
+        </CalculPerimetre>
+      ) : null}
       <p className="ui-card__desc" style={{ marginTop: 'var(--sp-3)' }}>
-        Source : <a href={e.source_url}>{e.source}</a>. Votés : crédits de la loi de finances initiale 2025. Dépensés : dépenses constatées en fin d’année (après lois rectificatives, reports et annulations). Ce tableau ne change pas le calcul de ta part, qui suit le budget voté pour 2026.
+        Source : <a href={e.source_url}>{e.source}</a>.{!simple && <> {noteVoteDepense}</>}
       </p>
     </Card>
   );

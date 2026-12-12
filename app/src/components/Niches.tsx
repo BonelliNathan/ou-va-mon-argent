@@ -4,6 +4,9 @@
 import { href } from '../App';
 import { frNum } from '../lib/format';
 import { Bulle, Card, Terme } from '../ui';
+import { CalculPerimetre } from '../ui/CalculPerimetre';
+import { CeQueNeDisentPas } from '../ui/CeQueNeDisentPas';
+import { Essentiel } from '../ui/Essentiel';
 import data from '../data/niches.json';
 
 const NB = '\u00a0';
@@ -57,6 +60,11 @@ export function Niches() {
         </div>
       </section>
       <div className="ui-container ui-stack">
+        <Essentiel phrases={[
+         <>Les niches fiscales coûtent {md(data.total_meur)} de recettes en moins, selon les prévisions du budget.</>,
+          <>Les {data.top.length} plus grosses niches pèsent {frNum(data.part_des_12_premieres_pct, 0)}{NB}% de ce total.</>,
+          <>Une niche fiscale est une règle qui fait payer moins d’impôt à certains : l’État ne verse rien, mais il encaisse moins.</>,
+        ]} />
         <Card kicker="Le coût total" title={`${md(data.total_meur)} de recettes en moins`}
           desc={<>Une <Terme t="dépense fiscale">dépense fiscale</Terme> est une règle qui fait payer moins d’impôt à certains : un <Terme t="crédit d’impôt">crédit d’impôt</Terme>, un <Terme t="abattement">abattement</Terme>, un taux réduit de TVA. L’État ne verse rien, mais il encaisse moins. On additionne ici les {data.n_chiffrees} dispositifs dont le coût est chiffré, sur {data.n_lignes} listés.</>}>
           <p className="ui-keymsg"><strong>À retenir :</strong> {md(data.total_meur)} en 2026 (prévision). Les {top.length} premières niches pèsent {frNum(data.part_des_12_premieres_pct, 0)} % du total. Les autres sont plus petites et plus nombreuses.</p>
@@ -64,7 +72,7 @@ export function Niches() {
             {impots.map(([nom, v]) => <li key={nom}><strong>{md(v)}</strong> : {nom.toLowerCase().replace('impôt sur le revenu et impôt sur les sociétés', 'impôt sur le revenu et sur les sociétés')}</li>)}
           </ul>
         </Card>
-        <Card kicker="Les plus grosses" title={`Les ${top.length} niches les plus coûteuses`}
+        <Card kicker="Les plus grosses" title={`Les ${top.length} plus grosses niches font ${frNum(data.part_des_12_premieres_pct, 0)}${NB}% du coût total`}
           desc="La question : quelles règles coûtent le plus ? Survole ou touche un nom pour savoir ce que c’est, qui en profite, et ce que ça coûte.">
           <ol className="ui-parts">
             {top.map((n, i) => (
@@ -78,9 +86,15 @@ export function Niches() {
           </ol>
         </Card>
         <div className="ui-prose ui-recap__note">
-          <h2>Comment lire ces chiffres</h2>
+          <CalculPerimetre>
           <p>Un coût en niche fiscale n’est pas une dépense du budget : c’est une recette en moins. Le total est un ordre de grandeur : les dispositifs interagissent entre eux, certains ne sont pas chiffrables, et la liste dépend de ce que l’administration considère comme une règle « dérogatoire ». Les montants de 2026 sont des prévisions du projet de loi de finances, pas des montants constatés.</p>
           <p>Ce n’est pas un jugement : beaucoup de niches financent des choix collectifs (garde d’enfants, dons, recherche). Le site montre le coût, pas l’utilité.</p>
+          </CalculPerimetre>
+          <CeQueNeDisentPas>
+            <li>Le coût d’une niche ne dit pas si elle est utile : le site montre le coût, pas l’utilité.</li>
+            <li>Le total est un ordre de grandeur : certains dispositifs ne sont pas chiffrables, et la liste dépend de ce que l’administration considère comme une règle « dérogatoire ».</li>
+            <li>Les montants sont des prévisions du projet de loi de finances, pas des montants constatés.</li>
+          </CeQueNeDisentPas>
           <p className="ui-hero__src">Source : <a href={data.meta.source_url}>{data.meta.source}</a>, colonne « PLF 2026 ». Calcul : <code>data/niches/build_niches.py</code>. <a href={href('/ticket-de-la-france/')}>Retour au ticket de la France</a> · <a href={href('/methode/')}>Méthode</a></p>
         </div>
       </div>

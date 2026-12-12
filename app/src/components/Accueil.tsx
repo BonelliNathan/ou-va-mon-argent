@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 // Page d'accueil : présente le concept du site, quelques chiffres clés sourcés et renvoie vers chaque rubrique.
 // Aucun chiffre saisi à la main : tout vient de public/simulateur.json (généré depuis data/simulateur/).
 import { href } from '../App';
@@ -8,22 +9,60 @@ import { Card, Terme } from '../ui';
 
 const NB = '\u00a0';
 
-const RUBRIQUES: { path: string; titre: string; texte: string }[] = [
-  { path: '/ticket-de-la-france/', titre: 'Le ticket de la France', texte: 'Tout le site sur un seul ticket de caisse : ce que l’État encaisse, ce qu’il dépense, le déficit, la dette, l’Europe et l’aide à l’étranger.' },
-  { path: '/deputes/', titre: 'Ce que coûte un député', texte: 'Salaire, avantages et moyens de travail d’un député, l’hémicycle par groupe, et ce que disent les données officielles de sa participation.' },
-  { path: '/mon-argent/', titre: 'Où va mon argent ?', texte: 'Combien tu paies à l’État en un an, et à quoi sert ton impôt, mission par mission.' },
-  { path: '/aide/', titre: 'Aide à l’étranger', texte: 'Ce que la France donne ou prête aux pays en développement, et ce qui passe par des organisations internationales.' },
-  { path: '/europe/', titre: 'France et Europe', texte: 'Ce que la France verse à l’Union européenne, ce qui revient en France, et le solde.' },
-  { path: '/marches/', titre: 'Marchés publics', texte: 'Quand une administration achète quelque chose, combien d’entreprises répondent ? Parfois une seule.' },
-  { path: '/prix/', titre: 'Prix unitaires', texte: 'Ce que coûtent certains achats publics, comme une chaise d’école.' },
-  { path: '/niches-fiscales/', titre: 'Niches fiscales', texte: 'Les règles qui font payer moins d’impôt à certains : ce que l’État renonce à encaisser, et les plus grosses.' },
-  { path: '/methode/', titre: 'Méthode et sources', texte: 'D’où viennent les chiffres, comment ils sont calculés, et leurs limites.' },
+/** Trois parcours, chacun part d'une question qu'on se pose vraiment. */
+const PARCOURS: { path: string; question: string; reponse: string }[] = [
+  { path: '/mon-argent/', question: 'Combien je paie, et pour quoi ?', reponse: 'Indique ton impôt sur le revenu : le site le répartit entre la santé, l’école, la défense et les autres missions de l’État.' },
+  { path: '/ticket-de-la-france/', question: 'Où va tout l’argent public ?', reponse: 'Le budget de la France sur un seul ticket de caisse : ce qui rentre, ce qui sort, et ce qu’il faut emprunter.' },
+  { path: '/deputes/', question: 'Combien coûtent les élus ?', reponse: 'Le salaire et les moyens d’un député, et ce que disent les données officielles de sa participation.' },
 ];
+
+/** Tous les sujets, rangés comme le menu. */
+const THEMES: { titre: string; sujets: { path: string; titre: string; texte: string }[] }[] = [
+  { titre: 'Élus', sujets: [
+    { path: '/deputes/', titre: 'Députés', texte: 'Salaire, avantages, moyens de travail et participation, groupe par groupe.' },
+    { path: '/eurodeputes/', titre: 'Eurodéputés', texte: 'Les eurodéputés élus en France et ce que disent les données officielles du Parlement européen.' },
+  ] },
+  { titre: 'Dépenses', sujets: [
+    { path: '/aide/', titre: 'Aide à l’étranger', texte: 'Ce que la France donne ou prête aux pays en développement.' },
+    { path: '/niches-fiscales/', titre: 'Niches fiscales', texte: 'Les règles qui font payer moins d’impôt à certains, et ce que l’État renonce à encaisser.' },
+    { path: '/europe/', titre: 'France et Europe', texte: 'Ce que la France verse à l’Union européenne, ce qui revient, et le solde.' },
+  ] },
+  { titre: 'Achats', sujets: [
+    { path: '/marches/', titre: 'Marchés publics', texte: 'Quand une administration achète, combien d’entreprises répondent ? Parfois une seule.' },
+    { path: '/prix/', titre: 'Prix unitaires', texte: 'Ce que coûtent certains achats publics, comme une chaise d’école.' },
+  ] },
+];
+
 
 export function Accueil({ sim }: { sim: Simulateur | null }) {
   const pop = sim?.population.valeur;
   const dep = sim?.depense_publique;
   const net = sim ? totalNet(sim) : null;
+  /** Questions de novice reprises telles quelles de la page Questions fréquentes (content/questions-frequentes.md), sans chiffre. */
+  const questions: { question: string; reponse: ReactNode }[] = [
+    {
+      question: 'D’où viennent les données ? Puis-je les réutiliser ?',
+      reponse: <p>Elles viennent de sources publiques : OCDE, DECP, Assemblée nationale, impots.gouv.fr, INSEE, BCE, et pièces publiées par les acheteurs. Tous les fichiers du site sont sur la page <a href={href('/donnees/')}>Données</a>, avec leur source et leur licence.</p>,
+    },
+    {
+      question: 'Mes données sont-elles envoyées quelque part ?',
+      reponse: <p>Non. Le simulateur calcule tout dans ton navigateur. Rien n’est envoyé, et il n’y a aucun suivi. Seuls ton montant d’impôt (le temps de la visite) et ton choix de thème restent dans ton navigateur. Seul le lien « Copier le lien de mon résultat » contient tes réponses, et seulement si tu le copies.</p>,
+    },
+    {
+      question: 'Que compte le simulateur ?',
+      reponse: <p>Ce que tu paies à la puissance publique, directement ou dans les prix : cotisations, CSG et CRDS, impôt sur le revenu, TVA, taxes sur le carburant, l’énergie, le tabac et les assurances, taxe foncière, prélèvements sur les placements. Les cotisations de ton employeur sont affichées à part. Voir la <a href={href('/methode/')}>méthode</a>.</p>,
+    },
+    {
+      question: 'Et si je ne connais pas un montant ?',
+      reponse: <p>Réponds « Je ne sais pas » : le simulateur prend une moyenne nationale sourcée et marque la ligne « ≈ » sur le ticket.</p>,
+    },
+    {
+      question: 'Le site est-il accessible ?',
+      reponse: <p>Il est conçu pour l’être (clavier, lecteurs d’écran, zoom, contraste), mais il n’a pas fait l’objet d’un audit officiel. Voir la <a href={href('/accessibilite/')}>déclaration d’accessibilité</a> et la version <a href={href('/lecture-facile/')}>facile à lire</a>.</p>,
+    },
+  
+  
+  ];
   return (
     <>
       <section className="ui-hero ui-accueil__hero">
@@ -36,12 +75,24 @@ export function Accueil({ sim }: { sim: Simulateur | null }) {
           <p className="ui-accueil__cta">
             <a className="ui-btn ui-btn--primary" href={href('/mon-argent/')}>Où va mon argent{NB}?</a>
             <a className="ui-btn ui-btn--secondary" href={href('/ticket-de-la-france/')}>Le ticket de la France</a>
-            <a className="ui-accueil__lien" href={href('/deputes/')}>Ce que coûte un député →</a>
           </p>
         </div>
       </section>
 
       <div className="ui-container ui-stack">
+        <section aria-labelledby="parcours-titre">
+          <h2 id="parcours-titre">Par où commencer{NB}?</h2>
+          <p className="ui-prose">Choisis la question qui t’intéresse. Chaque page commence par l’essentiel, puis entre dans le détail.</p>
+          <ol className="ui-grid ui-accueil__parcours">
+            {PARCOURS.map((p) => (
+              <li key={p.path} className="ui-card ui-accueil__rubrique">
+                <h3><a href={href(p.path)}>{p.question}</a></h3>
+                <p>{p.reponse}</p>
+              </li>
+            ))}
+          </ol>
+        </section>
+
         {sim && dep && pop && net != null && (
           <section aria-labelledby="chiffres-cles">
             <h2 id="chiffres-cles">Trois chiffres pour se repérer</h2>
@@ -69,16 +120,39 @@ export function Accueil({ sim }: { sim: Simulateur | null }) {
         )}
 
         <section id="rubriques" aria-labelledby="rubriques-titre">
-          <h2 id="rubriques-titre">Par où commencer ?</h2>
-          <ul className="ui-grid ui-accueil__rubriques">
-            {RUBRIQUES.map((r) => (
-              <li key={r.path} className="ui-card ui-accueil__rubrique">
-                <h3><a href={href(r.path)}>{r.titre}</a></h3>
-                <p>{r.texte}</p>
-              </li>
-            ))}
-          </ul>
+          <h2 id="rubriques-titre">Tous les sujets</h2>
+          {THEMES.map((t) => (
+            <div key={t.titre} className="ui-accueil__theme">
+              <h3>{t.titre}</h3>
+              <ul className="ui-grid ui-accueil__rubriques">
+                {t.sujets.map((r) => (
+                  <li key={r.path} className="ui-card ui-accueil__rubrique">
+                    <h4><a href={href(r.path)}>{r.titre}</a></h4>
+                    <p>{r.texte}</p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </section>
+
+        <section id="questions-frequentes" className="ui-accueil__faq" aria-labelledby="faq-titre">
+          <h2 id="faq-titre">Questions fréquentes</h2>
+          {questions.map((q) => (
+            <details key={q.question} className="ui-disclosure">
+              <summary>{q.question}</summary>
+              <div className="ui-accueil__faq-reponse">{q.reponse}</div>
+            </details>
+          ))}
+          <p className="ui-accueil__faq-lien"><a href={href('/questions-frequentes/')}>Toutes les questions <span aria-hidden="true">→</span></a></p>
+        </section>
+
+        <Card kicker="Lire le site" title="Simple ou détaillé">
+          <div className="ui-prose">
+            <p>Les pages Aide, Marchés, Prix et Mon argent ont deux modes. <strong>Simple</strong> donne l’essentiel en quelques phrases. <strong>Détaillé</strong> ajoute les tableaux et tous les chiffres. Ces pages s’ouvrent en Simple, et le bouton en haut de la page change de mode.</p>
+            <p>Un mot souligné en pointillés a une définition{NB}: touche-le pour la lire.</p>
+          </div>
+        </Card>
 
         <Card kicker="Principe" title="Aucun chiffre inventé">
           <div className="ui-prose">

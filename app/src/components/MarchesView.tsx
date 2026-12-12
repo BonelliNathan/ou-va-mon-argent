@@ -6,6 +6,7 @@ import { Search } from 'lucide-react';
 import { Badge, Button, Callout, Card, ChartFrame, EmptyState, Field, Switch, fiabTone, Terme } from '../ui';
 import { Barres, COULEURS } from '../ui/Barres';
 import { RowCards } from '../ui/RowCards';
+import { LIGNES_VISIBLES, texteEtAutres, topEtAutres } from '../lib/topEtAutres';
 
 const label = (a: Acheteur) => (a.nom ? casseTitre(a.nom) : `SIRET ${a.id}`);
 
@@ -29,14 +30,16 @@ function Simple({ data }: { data: Marches }) {
   const [min, setMin] = useState(200);
   const [robuste, setRobuste] = useState(false);
   const [sel, setSel] = useState<string | null>(null);
-  const rows = useMemo(
+  const classement = useMemo(
     () =>
-      (robuste
+      topEtAutres(robuste
         ? data.acheteurs.filter((a) => (a.n_robuste || 0) >= Math.max(20, min / 10) && a.taux_robuste != null && !a.centrale).map((a) => ({ ...a, taux: a.taux_robuste as number }))
         : data.acheteurs.filter((a) => a.connus >= min)
-      ).sort((a, b) => b.taux - a.taux).slice(0, narrow ? 12 : 20),
-    [data, min, narrow, robuste],
+      , LIGNES_VISIBLES, (a) => a.taux),
+    [data, min, robuste],
   );
+  // Les taux ne s'additionnent pas : pas de ligne « Autres », seulement le nombre d'acheteurs non montrés.
+  const rows = classement.principales;
   const rowsLbl = useMemo(() => rows.map((a) => ({ ...a, tauxPct: `${frNum(a.taux, 0)} %` })), [rows]);
   const selRow = rows.find((a) => a.id === sel) || null;
   const ref = robuste && data.reference.taux_robuste_national_pct ? data.reference.taux_robuste_national_pct : data.reference.taux_national_pct;
@@ -88,6 +91,9 @@ function Simple({ data }: { data: Marches }) {
           reserve="2.8em"
         />
       </ChartFrame>
+      {classement.autres.length > 0 && (
+        <p className="ui-note">{texteEtAutres(classement.autres.length, 'acheteur', 'acheteurs')} avec cette taille minimale : voir le mode détaillé.</p>
+      )}
       <div className="ui-explain-slot">
         {selRow ? (
           <div className="ui-explain" role="status">

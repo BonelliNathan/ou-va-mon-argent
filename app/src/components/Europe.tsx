@@ -7,6 +7,7 @@ import type { Simulateur } from '../lib/budget';
 import { useNarrow } from '../hooks/useNarrow';
 import { Annote, Callout, Card, ChartFrame, Metric, MetricPrimary, Metrics, Sheet, Terme } from '../ui';
 import { Barres, graduations } from '../ui/Barres';
+import { LIGNES_VISIBLES, libelleAutres, soitParHabitant, topEtAutres } from '../lib/topEtAutres';
 import europe from '../data/europe.json';
 
 const NB = '\u00a0';
@@ -79,7 +80,7 @@ export function Europe({ sim }: { sim: Simulateur | null }) {
       </section>
 
       <div className="ui-container ui-stack" style={{ paddingBottom: 'var(--sp-10)' }}>
-        <Retours postes={postes} total={revient} />
+        <Retours postes={postes} total={revient} population={pop} />
 
         <Card kicker="Méthode" title="Pourquoi deux soldes, et deux contributions ?" id="methode-europe">
           <div className="ui-prose ui-prose--europe">
@@ -123,25 +124,37 @@ export function Europe({ sim }: { sim: Simulateur | null }) {
 }
 
 type Poste = { cle: string; libelle: string; meur: number };
+/** Ligne du graphique : une politique, ou le regroupement « Autres ». */
+type Ligne = { cle: string; nom: string; detail: string; meur: number };
+const CLE_AUTRES = 'autres';
 
-function Retours({ postes, total }: { postes: Poste[]; total: number }) {
+/** Les 5 plus grosses politiques, puis « Autres » (somme calculée, politiques additives : leur total est le retour total). */
+function lignesDuGraphique(postes: Poste[]): Ligne[] {
+  const { principales, autres, sommeAutres } = topEtAutres(postes, LIGNES_VISIBLES, (p) => p.meur);
+  const lignes: Ligne[] = principales.map((p) => ({ cle: p.cle, nom: POSTES[p.cle].nom, detail: POSTES[p.cle].detail, meur: p.meur }));
+  if (autres.length > 0) lignes.push({ cle: CLE_AUTRES, nom: libelleAutres(autres.length), detail: `Les politiques plus petites, regroupées : ${autres.map((p) => POSTES[p.cle].nom).join(', ')}.`, meur: sommeAutres });
+  return lignes;
+}
+
+function Retours({ postes, total, population }: { postes: Poste[]; total: number; population: number | null }) {
   const [sel, setSel] = useState<string | null>(null);
   const narrow = useNarrow();
-  const cur = postes.find((p) => p.cle === sel) ?? null;
+  const lignes = lignesDuGraphique(postes);
+  const cur = lignes.find((p) => p.cle === sel) ?? null;
+  const parHab = soitParHabitant(total * 1e6, population);
   const pct = (meur: number) => `${frNum((meur / total) * 100, meur / total < 0.01 ? 1 : 0)}${NB}%`;
   const info = (cle: string) => {
-    const p = postes.find((x) => x.cle === cle);
-    return p && <><strong>{POSTES[p.cle].nom}</strong><div className="ui-tooltip__value">{frNum(p.meur, 0)}{NB}M€, {pct(p.meur)} des retours</div><p>{POSTES[p.cle].detail}</p></>;
+    const p = lignes.find((x) => x.cle === cle);
+    return p && <><strong>{p.nom}</strong><div className="ui-tooltip__value">{frNum(p.meur, 0)}{NB}M€, {pct(p.meur)} des retours</div><p>{p.detail}</p></>;
   };
   return (
     <Card
       kicker="Retours 2025"
       title="Où va l’argent de l’UE dépensé en France ?"
-      desc={<>Répartition des {md(total)}{NB}Md€ dépensés par l’UE en France en 2025, hors plan de relance, par politique. Source{NB}: <Src page={europe.retours_par_rubrique_page} />.</>}
+      desc={<>Répartition des {md(total)}{NB}Md€ dépensés par l’UE en France en 2025, hors plan de relance, par politique. Chaque barre est en millions d’euros (M€). Source{NB}: <Src page={europe.retours_par_rubrique_page} />.</>}
     >
       <ChartFrame
         label="Graphique : dépenses de l’UE en France en 2025, par politique"
-        legend={<span><i style={{ background: 'var(--chart-1)' }} />Montant reçu en France en 2025 (millions d’euros)</span>}
         table={{
           caption: 'Retours en France au titre des principales politiques communes, 2025 (M€)',
           head: ['Politique', 'Montant (M€)', 'Part des retours'],
@@ -149,13 +162,13 @@ function Retours({ postes, total }: { postes: Poste[]; total: number }) {
         }}
       >
         <Barres
-          barres={postes.map((p) => ({
+          barres={lignes.map((p) => ({
             cle: p.cle,
-            libelle: POSTES[p.cle].nom,
+            libelle: p.nom,
             valeur: p.meur,
             etiquette: frNum(p.meur, 0),
-            couleur: 'var(--chart-1)',
-            aria: `${POSTES[p.cle].nom} : ${frNum(p.meur, 0)} millions d’euros, ${pct(p.meur)} des retours. Détail`,
+            couleur: p.cle === CLE_AUTRES ? 'var(--chart-muted)' : 'var(--chart-1)',
+            aria: `${p.nom} : ${frNum(p.meur, 0)} millions d’euros, ${pct(p.meur)} des retours. Détail`,
           }))}
           graduations={narrow ? [0, 5000, 10000] : graduations(0, 10000, 4)}
           format={(v) => frNum(v, 0)}
@@ -166,14 +179,15 @@ function Retours({ postes, total }: { postes: Poste[]; total: number }) {
           reserve="3.2em"
         />
       </ChartFrame>
+      {parHab && <p className="ui-note tnum">Total : {frNum(total, 0)}{NB}M€, {parHab} (population Insee).</p>}
       {narrow && <p className="ui-note">Touchez une barre : le détail s’affiche en bas de l’écran.</p>}
       {!narrow && (
         <div className="ui-explain-slot">
           {cur ? (
             <div className="ui-explain" role="status">
-              <strong>{POSTES[cur.cle].nom}</strong>
+              <strong>{cur.nom}</strong>
               <div className="tnum">{frNum(cur.meur, 0)}{NB}M€, soit {pct(cur.meur)} des {md(total)}{NB}Md€ revenus en France</div>
-              <p>{POSTES[cur.cle].detail}</p>
+              <p>{cur.detail}</p>
             </div>
           ) : <p className="ui-explain-slot__ph">Cliquez une barre pour afficher le détail de la politique.</p>}
         </div>
@@ -181,9 +195,9 @@ function Retours({ postes, total }: { postes: Poste[]; total: number }) {
       <Sheet open={narrow && !!cur} onClose={() => setSel(null)} label="Détail de la politique touchée">
         {cur && (
           <>
-            <strong>{POSTES[cur.cle].nom}</strong>
+            <strong>{cur.nom}</strong>
             <div className="ui-sheet__value tnum">{frNum(cur.meur, 0)}{NB}M€, {pct(cur.meur)} des retours</div>
-            <p>{POSTES[cur.cle].detail}</p>
+            <p>{cur.detail}</p>
           </>
         )}
       </Sheet>
