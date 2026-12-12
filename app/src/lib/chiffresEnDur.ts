@@ -33,6 +33,11 @@ function fichiersCibles(racineSrc: string): string[] {
   };
   parcourir(racineSrc);
   fichiers.push(path.join(racineSrc, 'routes.ts'));
+  const libDir = path.join(racineSrc, 'lib');
+  for (const nom of fs.readdirSync(libDir)) {
+    if (!nom.endsWith('.ts') || nom.endsWith('.test.ts') || nom.startsWith('chiffresEnDur')) continue;
+    fichiers.push(path.join(libDir, nom));
+  }
   return fichiers.sort();
 }
 
