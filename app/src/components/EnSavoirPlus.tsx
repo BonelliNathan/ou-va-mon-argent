@@ -12,6 +12,7 @@ const SUITE: Partial<Record<Page, Lien[]>> = {
   eurodeputes: [['/deputes/', 'Et les députés français ?'], ['/europe/', 'Combien la France verse à l’Europe ?'], ['/methode/', 'D’où viennent ces chiffres ?']],
   aide: [['/europe/', 'Et ce que la France verse à l’Europe ?'], ['/ticket-de-la-france/', 'Quelle place dans tout le budget ?'], ['/mon-argent/', 'Quelle part de mon impôt ?']],
   niches: [['/mon-argent/', 'Combien je paie, et pour quoi ?'], ['/ticket-de-la-france/', 'Où va tout l’argent public ?'], ['/methode/', 'D’où viennent ces chiffres ?']],
+  retraites: [['/mon-argent/', 'Combien je cotise, et pour quoi ?'], ['/ticket-de-la-france/', 'Où va tout l’argent public ?'], ['/methode/', 'D’où viennent ces chiffres ?']],
   europe: [['/aide/', 'Et l’aide aux pays en développement ?'], ['/eurodeputes/', 'Qui représente la France au Parlement européen ?'], ['/ticket-de-la-france/', 'Quelle place dans tout le budget ?']],
   marches: [['/prix/', 'Combien coûtent certains achats publics ?'], ['/ticket-de-la-france/', 'Où va tout l’argent public ?'], ['/methode/', 'D’où viennent ces chiffres ?']],
   prix: [['/marches/', 'Combien d’entreprises répondent aux achats publics ?'], ['/ticket-de-la-france/', 'Où va tout l’argent public ?'], ['/methode/', 'D’où viennent ces chiffres ?']],

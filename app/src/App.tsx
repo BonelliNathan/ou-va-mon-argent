@@ -8,6 +8,7 @@ import { Accueil } from './components/Accueil';
 import { Europe } from './components/Europe';
 import { Niches } from './components/Niches';
 import { Recap } from './components/Recap';
+import { Retraites } from './components/Retraites';
 const Deputes = lazy(() => import('./components/Deputes').then((m) => ({ default: m.Deputes })));
 const Eurodeputes = lazy(() => import('./components/Eurodeputes').then((m) => ({ default: m.Eurodeputes })));
 import { useSimulateur } from './hooks/useSimulateur';
@@ -29,7 +30,7 @@ type Rubrique = { value: string; label: string; short: string; pages: [Page, str
 const RUBRIQUES: Rubrique[] = [
   { value: 'ticket', label: 'Le ticket de la France', short: 'Ticket', pages: [['recap', '/ticket-de-la-france/', 'Le ticket']] },
   { value: 'elus', label: 'Élus', short: 'Élus', pages: [['deputes', '/deputes/', 'Députés'], ['eurodeputes', '/eurodeputes/', 'Eurodéputés']] },
-  { value: 'depenses', label: 'Dépenses', short: 'Dépenses', pages: [['aide', '/aide/', 'Aide à l’étranger'], ['niches', '/niches-fiscales/', 'Niches fiscales'], ['europe', '/europe/', 'Europe']] },
+  { value: 'depenses', label: 'Dépenses', short: 'Dépenses', pages: [['aide', '/aide/', 'Aide à l’étranger'], ['niches', '/niches-fiscales/', 'Niches fiscales'], ['retraites', '/retraites/', 'Retraites'], ['europe', '/europe/', 'Europe']] },
   { value: 'achats', label: 'Achats publics', short: 'Achats', pages: [['marches', '/marches/', 'Marchés publics'], ['prix', '/prix/', 'Prix unitaires']] },
 ];
 const rubriqueDe = (page: Page) => RUBRIQUES.find((r) => r.pages.some(([p]) => p === page));
@@ -268,7 +269,7 @@ export default function App() {
             </div>
           </>
         ) : (
-          route.page === 'accueil' ? <Accueil sim={sim} /> : route.page === 'europe' ? <Europe sim={sim} /> : route.page === 'recap' ? <Recap sim={sim} argent={argent} /> : route.page === 'niches' ? <Niches /> : route.page === 'deputes' ? <Suspense fallback={<div className="ui-container"><div className="ui-skeleton" style={{ height: 520 }} aria-label="Chargement de la page" /></div>}><Deputes /></Suspense> : route.page === 'eurodeputes' ? <Suspense fallback={<div className="ui-container"><div className="ui-skeleton" style={{ height: 520 }} aria-label="Chargement de la page" /></div>}><Eurodeputes /></Suspense> : <ContentPage page={route.page} />
+          route.page === 'accueil' ? <Accueil sim={sim} /> : route.page === 'europe' ? <Europe sim={sim} /> : route.page === 'recap' ? <Recap sim={sim} argent={argent} /> : route.page === 'niches' ? <Niches /> : route.page === 'retraites' ? <Retraites /> : route.page === 'deputes' ? <Suspense fallback={<div className="ui-container"><div className="ui-skeleton" style={{ height: 520 }} aria-label="Chargement de la page" /></div>}><Deputes /></Suspense> : route.page === 'eurodeputes' ? <Suspense fallback={<div className="ui-container"><div className="ui-skeleton" style={{ height: 520 }} aria-label="Chargement de la page" /></div>}><Eurodeputes /></Suspense> : <ContentPage page={route.page} />
         )}
         <EnSavoirPlus page={route.page} />
       </main>

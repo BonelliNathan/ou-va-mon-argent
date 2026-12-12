@@ -7,6 +7,7 @@ import { Card, TableWrap, Terme } from '../ui';
 import { CalculPerimetre } from '../ui/CalculPerimetre';
 import { Essentiel } from '../ui/Essentiel';
 import { CourbeBourse, CourbesCotisants, moisAnnee } from './RetraitesCourbes';
+import { RetraitesSim } from './RetraitesSim';
 import data from '../data/retraites.json';
 
 const NB = '\u00a0';
@@ -157,6 +158,10 @@ export function Retraites() {
         <BlocCotisants />
         <BlocSystemes />
         <BlocBourse />
+        <Card id="simulateur" kicker="Et pour toi ?" title="Simulateur : tes cotisations, répartition et capitalisation"
+          desc={<>Indique ton salaire et ton âge. Le simulateur calcule tes cotisations retraite, un repère de pension en répartition, et ce qu’aurait donné une part placée en bourse selon trois rendements historiques. Rien n’est envoyé : le calcul se fait dans ton navigateur.</>}>
+          <RetraitesSim />
+        </Card>
         <div className="ui-prose ui-recap__note">
           <CalculPerimetre>
             <p>Les montants du COR couvrent tous les régimes obligatoires ; ceux de la Cour des comptes suivent son propre calcul et sont en euros constants. Les projections dépendent d’hypothèses (productivité, chômage, fécondité, migrations) détaillées par le COR.</p>
