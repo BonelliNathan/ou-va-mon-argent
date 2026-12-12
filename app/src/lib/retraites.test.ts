@@ -1,3 +1,6 @@
+import { execFileSync } from 'node:child_process';
+import fs from 'node:fs';
+import path from 'node:path';
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import data from '../data/retraites.json' with { type: 'json' };
@@ -34,4 +37,13 @@ describe('simulateur retraites', () => {
       assert.ok(r.prudent < r.median && r.median < r.optimiste);
     }
   });
+  it('citation Cour des comptes présente mot pour mot dans le PDF source', () => {
+    const pdf = path.resolve(import.meta.dirname, '../../../data/retraites/raw/cdc-2025-02-retraites.pdf');
+    if (!fs.existsSync(pdf)) return;
+    const norm = (t: string) => t.replace(/[’’]/g, "'").replace(/\s+/g, ' ').trim();
+    const texte = norm(execFileSync('pdftotext', [pdf, '-'], { encoding: 'utf8' }));
+    const citation = norm(data.cour_des_comptes.conventions_citation);
+    assert.ok(texte.includes(citation), `Citation absente mot pour mot du PDF : ${citation}`);
+  });
+
 });

@@ -60,6 +60,7 @@ export function PrelevementsObligatoires() {
       </p>
       <Barres titre="Qui reçoit cet argent ?" lignes={beneficiaires} />
       <Barres titre="Quels impôts et cotisations ?" lignes={postes} />
+      <p className="ui-hero__src">L’impôt sur le revenu ({md(postes.find((x) => x.code === 'ir')!.md)}) et l’impôt sur les sociétés ({md(postes.find((x) => x.code === 'is')!.md)}) sont affichés avant crédits d’impôt (déduits dans « Autres prélèvements »).</p>
       <CalculPerimetre>
         <p>Chiffres {d.annee} : compte {d.statut} de l’Insee, qui pourra être révisé. Les bénéficiaires sont comptés après les transferts d’impôts entre administrations.</p>
         {etat && <p>Le haut du ticket montre les recettes de l’État prévues par le budget, sur une autre année et un autre périmètre. Ici, en {d.annee}, l’État reçoit {md(etat.md)} sur {md(d.total_md)} de prélèvements obligatoires, soit {pct(etat.part_pct)} ; le reste va surtout à la Sécurité sociale et aux collectivités.</p>}

@@ -1311,7 +1311,7 @@
   "cnracl_2030_md_estimation_rapport_cite": -10.0,
   "cnracl_2045_md": -7.0,
   "cnracl_note": "La Cour cite un rapport qui estime le déficit de la CNRACL (fonctionnaires territoriaux et hospitaliers) à 10 Md€ en 2030 ; elle projette -7 Md€ en 2045.",
-  "conventions_citation": "Au demeurant, ces différents modes de présentation des soldes sont sans incidence sur la charge qui, au final, pèse sur les finances publiques (État, collectivités territoriales et sécurité sociale).",
+  "conventions_citation": "Au demeurant, ces différents modes de présentation des soldes sont sans incidence sur la charge qui, au final, pèse sur les finances publiques prises dans leur ensemble (État, collectivités territoriales et sécurité sociale).",
   "note_cahier_des_charges": "La formule « aucun déficit caché » n'apparaît pas dans le rapport ; on cite la phrase exacte ci-dessus."
  },
  "engagements_fonctionnaires_etat": {
@@ -1336,7 +1336,7 @@
   "annee": 2024,
   "source": "OCDE, Pensions at a Glance 2025 : tableaux 3.5, 4.2, 4.5, 8.3, 9.2 et fiches pays",
   "source_url": "https://www.oecd.org/en/publications/pensions-at-a-glance-2025_e40274c1-en.html",
-  "perimetre": "Salarié du secteur privé au salaire moyen, carrière complète débutée à 22 ans, retraite en 2024, régimes obligatoires publics et privés ; actifs des fonds de pension et prestataires de retraite fin 2024 en % du PIB ; âge normal d'un homme en 2024 (Suède : âge de la pension de garantie, la pension liée aux revenus est liquidable dès 63 ans).",
+  "perimetre": "Salarié du secteur privé au salaire moyen, personne entrant sur le marché du travail en 2024 à 22 ans (règles actuelles), carrière complète, régimes obligatoires publics et privés ; actifs des fonds de pension et prestataires de retraite fin 2024 en % du PIB ; âge normal d'un homme en 2024 (Suède : âge de la pension de garantie, la pension liée aux revenus est liquidable dès 63 ans).",
   "pays": [
    {
     "pays": "France",

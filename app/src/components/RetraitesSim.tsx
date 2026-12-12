@@ -92,7 +92,7 @@ export function RetraitesSim() {
         <section className="ret-sim__res">
           <h3>Repère en répartition</h3>
           <p className="ret-sim__gros">{eur(repere / 12)} brut par mois</p>
-          <p>D’après l’OCDE, la pension publique brute d’un salarié français au salaire moyen, carrière complète, vaut {frNum(france.taux_remplacement_brut_public_pct, 1)}{NB}% de son salaire brut{part > 0 ? <>, appliqué ici à la part restée en répartition</> : null}. C’est un ordre de grandeur, pas ta pension.</p>
+          <p>D’après l’OCDE, la pension publique brute d’un salarié français au salaire moyen, carrière complète, vaut {frNum(france.taux_remplacement_brut_public_pct, 1)}{NB}% de son salaire moyen de carrière{part > 0 ? <>, appliqué ici à la part restée en répartition</> : null}. C’est un ordre de grandeur, pas ta pension.</p>
           <p><a href="https://www.info-retraite.fr/">Estimer ta vraie pension sur info-retraite.fr</a></p>
         </section>
         <section className="ret-sim__res">
@@ -116,7 +116,7 @@ export function RetraitesSim() {
           <Courbe series={series} yMin={0} fmtY={(v) => frNum(v / 1000, 0) + NB + 'k€'} pasX={annees > 24 ? 10 : 5} />
         </ChartFrame>
       )}
-      <p className="ui-hero__src">Calcul pédagogique : salaire constant en euros d’aujourd’hui, versement en fin d’année, rendements avant frais, impôts et change. Méthode des scénarios : {data.bourse.methode_scenarios}</p>
+      <p className="ui-hero__src">Calcul pédagogique : salaire constant en euros d’aujourd’hui, versement en fin d’année, rendements avant frais, impôts et change. Le capital reste placé au même rendement pendant les {dureeRente} an{dureeRente > 1 ? 's' : ''} de versement puis est épuisé au bout de {dureeRente} an{dureeRente > 1 ? 's' : ''}, à la différence de la pension publique versée à vie. Méthode des scénarios : {data.bourse.methode_scenarios}</p>
     </div>
   );
 }

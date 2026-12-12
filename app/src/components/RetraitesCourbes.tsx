@@ -160,7 +160,7 @@ export function CourbeBourse() {
       </CurseurAnnee>
       <ol className="ret-krachs">
         {bourse.krachs.map((k) => (
-          <li key={k.pic}><strong>{k.nom}</strong> : {frNum(k.baisse_pct, 1)}{NB}% en termes réels, de {moisAnnee(k.pic)} à {moisAnnee(k.creux)} ; sommet retrouvé en {moisAnnee(k.retour_au_pic)}.</li>
+          <li key={k.pic}><strong>{k.nom}</strong> : {frNum(k.baisse_pct, 1)}{NB}% en termes réels (moyennes mensuelles), de {moisAnnee(k.pic)} à {moisAnnee(k.creux)} ; sommet retrouvé en {moisAnnee(k.retour_au_pic)}.</li>
         ))}
       </ol>
     </>

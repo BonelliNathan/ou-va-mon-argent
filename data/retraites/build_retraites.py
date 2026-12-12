@@ -273,7 +273,13 @@ def construire_cour_des_comptes() -> dict:
     cnracl45 = -float(m.group(1))
     m = chercher(r"déficit de la CNRACL à (\d+) Md€ en 2030", t, "CNRACL 2030")
     cnracl30 = -float(m.group(1))
-    chercher(r"ces différents modes de présentation des soldes sont sans incidence sur la charge qui, au final, pèse sur les finances publiques", t, "conventions sans incidence")
+    citation = (
+        "Au demeurant, ces différents modes de présentation des soldes sont sans incidence "
+        "sur la charge qui, au final, pèse sur les finances publiques prises dans leur ensemble "
+        "(État, collectivités territoriales et sécurité sociale)."
+    )
+    norm = lambda s: re.sub(r"\s+", " ", s.replace("’", "'")).strip()
+    assert norm(citation) in norm(t), "Citation Cour des comptes absente mot pour mot du PDF source" 
     return {
         "annee": 2025, "source": "Cour des comptes, « Situation financière et perspectives du système de retraites », communication au Premier ministre, février 2025",
         "source_url": "https://www.ccomptes.fr/fr/publications/situation-financiere-et-perspectives-du-systeme-de-retraites",
@@ -281,7 +287,7 @@ def construire_cour_des_comptes() -> dict:
         "deficit_2025_md": -d25, "deficit_2035_md": -d35, "deficit_2045_md": -d45,
         "cnracl_2030_md_estimation_rapport_cite": cnracl30, "cnracl_2045_md": cnracl45,
         "cnracl_note": "La Cour cite un rapport qui estime le déficit de la CNRACL (fonctionnaires territoriaux et hospitaliers) à 10 Md€ en 2030 ; elle projette -7 Md€ en 2045.",
-        "conventions_citation": "Au demeurant, ces différents modes de présentation des soldes sont sans incidence sur la charge qui, au final, pèse sur les finances publiques (État, collectivités territoriales et sécurité sociale).",
+        "conventions_citation": "Au demeurant, ces différents modes de présentation des soldes sont sans incidence sur la charge qui, au final, pèse sur les finances publiques prises dans leur ensemble (État, collectivités territoriales et sécurité sociale).",
         "note_cahier_des_charges": "La formule « aucun déficit caché » n'apparaît pas dans le rapport ; on cite la phrase exacte ci-dessus.",
     }
 
@@ -369,7 +375,7 @@ def construire_ocde() -> dict:
     return {
         "annee": 2024, "source": "OCDE, Pensions at a Glance 2025 : tableaux 3.5, 4.2, 4.5, 8.3, 9.2 et fiches pays",
         "source_url": OECD_PAG,
-        "perimetre": "Salarié du secteur privé au salaire moyen, carrière complète débutée à 22 ans, retraite en 2024, régimes obligatoires publics et privés ; actifs des fonds de pension et prestataires de retraite fin 2024 en % du PIB ; âge normal d'un homme en 2024 (Suède : âge de la pension de garantie, la pension liée aux revenus est liquidable dès 63 ans).",
+        "perimetre": "Salarié du secteur privé au salaire moyen, personne entrant sur le marché du travail en 2024 à 22 ans (règles actuelles), carrière complète, régimes obligatoires publics et privés ; actifs des fonds de pension et prestataires de retraite fin 2024 en % du PIB ; âge normal d'un homme en 2024 (Suède : âge de la pension de garantie, la pension liée aux revenus est liquidable dès 63 ans).",
         "pays": pays,
     }
 
