@@ -1,0 +1,151 @@
+{
+ "meta": {
+  "note": "Généré par data/prelevements/build_prelevements.py. Aucun chiffre saisi à la main.",
+  "unite_montants": "milliards d'euros",
+  "unite_de_comptage": "lignes"
+ },
+ "annee": 2025,
+ "statut": "provisoire",
+ "statut_detail": "Compte provisoire 2025 : classeurs Insee 3.216 et 3.217 datés du 2026-05-10 ; la page Insee du 28/08/2026 ne signale d'actualisation (compte semi-définitif avancé) que pour les tableaux 3.201 et 3.212 à 3.215.",
+ "total_md": 1305.067,
+ "total_md_arrondi": 1305.1,
+ "pct_pib": 43.632,
+ "pct_pib_arrondi": 43.6,
+ "pib_implicite_md": 2991.1,
+ "source": "Insee, comptes nationaux annuels, base 2020, « Dépenses et recettes des administrations publiques en 2025 », tableaux 3.216 et 3.217",
+ "source_url": "https://www.insee.fr/fr/statistiques/8988845",
+ "par_beneficiaire": {
+  "annee": 2025,
+  "statut": "provisoire",
+  "source": "Insee, comptes nationaux annuels, base 2020, « Dépenses et recettes des administrations publiques en 2025 », tableau 3.216",
+  "source_url": "https://www.insee.fr/fr/statistiques/fichier/8988845/t_3216_fr.xlsx",
+  "fichier": "data/prelevements/raw/t_3216_fr.xlsx",
+  "sha256": "deac9ea51f1adb3d52b4d522838abe57b5a90e86d5a259c6189c27b8af574791",
+  "lignes": [
+   {
+    "code": "S1314",
+    "nom": "Sécurité sociale",
+    "md": 733.209,
+    "part_pct": 56.18,
+    "nom_insee": "Administrations de sécurité sociale",
+    "pct_pib": 24.513
+   },
+   {
+    "code": "S13111",
+    "nom": "État",
+    "md": 357.673,
+    "part_pct": 27.41,
+    "nom_insee": "État",
+    "pct_pib": 11.958
+   },
+   {
+    "code": "S1313",
+    "nom": "Collectivités locales",
+    "md": 190.217,
+    "part_pct": 14.58,
+    "nom_insee": "Administrations publiques locales",
+    "pct_pib": 6.36
+   },
+   {
+    "code": "S13112",
+    "nom": "Organismes de l'État (ODAC)",
+    "md": 21.105,
+    "part_pct": 1.62,
+    "nom_insee": "Organismes divers d'administration centrale",
+    "pct_pib": 0.706
+   },
+   {
+    "code": "S212",
+    "nom": "Union européenne",
+    "md": 2.863,
+    "part_pct": 0.22,
+    "nom_insee": "Institutions et organes de l'Union européenne",
+    "pct_pib": 0.096
+   }
+  ],
+  "detail_securite_sociale": {
+   "impots_md": 299.126,
+   "cotisations_sociales_md": 434.083
+  },
+  "administration_centrale_etat_et_odac_md": 378.778
+ },
+ "par_poste": {
+  "annee": 2025,
+  "statut": "provisoire",
+  "source": "Insee, comptes nationaux annuels, base 2020, « Dépenses et recettes des administrations publiques en 2025 », tableau 3.217",
+  "source_url": "https://www.insee.fr/fr/statistiques/fichier/8988845/t_3217_fr.xlsx",
+  "fichier": "data/prelevements/raw/t_3217_fr.xlsx",
+  "sha256": "589b94cf953d0fdb6e07b123dcadfd11b831e866096ec0cfb0911d62ae432790",
+  "lignes": [
+   {
+    "code": "cotisations_sociales",
+    "nom": "Cotisations sociales",
+    "md": 446.329,
+    "part_pct": 34.2,
+    "definition": "Cotisations sociales effectives (hors cotisations imputées)"
+   },
+   {
+    "code": "tva",
+    "nom": "TVA",
+    "md": 208.821,
+    "part_pct": 16.0,
+    "definition": "Taxe sur la valeur ajoutée (D211)"
+   },
+   {
+    "code": "csg",
+    "nom": "CSG",
+    "md": 156.583,
+    "part_pct": 12.0,
+    "definition": "Contribution sociale généralisée, hors CSG prélevée sur les jeux"
+   },
+   {
+    "code": "ir",
+    "nom": "Impôt sur le revenu",
+    "md": 103.626,
+    "part_pct": 7.94,
+    "definition": "Impôt sur le revenu des personnes physiques, avant crédits d'impôt"
+   },
+   {
+    "code": "is",
+    "nom": "Impôt sur les sociétés",
+    "md": 69.473,
+    "part_pct": 5.32,
+    "definition": "Impôt sur les sociétés, avant crédits d'impôt"
+   },
+   {
+    "code": "autres",
+    "nom": "Autres prélèvements",
+    "md": 320.235,
+    "part_pct": 24.54,
+    "definition": "Solde calculé : total des prélèvements obligatoires moins les cinq postes ci-dessus",
+    "decomposition": {
+     "autres_impots_bruts_md": 346.355,
+     "impots_et_cotisations_non_collectes_md": -6.675,
+     "credits_impot_md": -19.445
+    }
+   }
+  ],
+  "impot_sur_le_revenu_net_credits_md": 94.31,
+  "impot_sur_les_societes_net_credits_md": 59.344,
+  "passage_au_total": {
+   "ensemble_impots_et_cotisations_md": 1383.594,
+   "non_collectes_md": -6.675,
+   "cotisations_imputees_md": -52.407,
+   "credits_impot_md": -19.445
+  }
+ },
+ "controle_croise": {
+  "source": "FIPECO, « La définition, le niveau et la répartition des prélèvements obligatoires »",
+  "source_url": "https://www.fipeco.fr/fiche/La-d%C3%A9finition%2C-le-niveau-et-la-r%C3%A9partition-des-pr%C3%A9l%C3%A8vements-obligatoires",
+  "fichier": "data/prelevements/raw/fipeco-po.html",
+  "resultat": "FIPECO reprend l'Insee : 1 305 Md€ et 43,6 % du PIB en 2025 ; par bénéficiaire 56,2 % Sécurité sociale, 27,4 % État, 14,6 % collectivités locales, 1,6 % ODAC, 0,2 % Union européenne ; cotisations sociales 34,2 % et TVA 16,0 % du total.",
+  "sha256": "332ef7419976d2edce8e857a674b4ed991f8987200e7dc86ce6ad01365b9e63d"
+ },
+ "notes_perimetre": [
+  "Les prélèvements obligatoires sont les impôts et cotisations sociales effectives reçus par les administrations publiques et les institutions de l'Union européenne, nets des crédits d'impôt et des montants non recouvrables ; les cotisations sociales imputées en sont exclues.",
+  "Les bénéficiaires sont comptés après transferts de recettes fiscales entre administrations.",
+  "L'impôt sur le revenu et l'impôt sur les sociétés sont comptés avant crédits d'impôt ; les crédits d'impôt sont déduits du total, donc dans la ligne « Autres prélèvements ».",
+  "La ligne « Autres prélèvements » est un solde calculé : autres impôts (taxe foncière, accises, droits de succession, CFE, etc.) moins les crédits d'impôt et les montants non recouvrables.",
+  "Définition Eurostat différente : FIPECO indique 46,0 % du PIB en 2025 selon Eurostat, contre 43,6 % selon l'Insee."
+ ]
+}

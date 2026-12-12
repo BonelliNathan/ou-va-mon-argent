@@ -16,6 +16,7 @@ import { infoMission } from '../lib/explications';
 import { PartagerTicket, TaPart } from './TaPart';
 import { EcartBudget } from './EcartBudget';
 import { DetteDetenteurs } from './DetteDetenteurs';
+import { PrelevementsObligatoires } from './PrelevementsObligatoires';
 import { DetteInterets } from './DetteInterets';
 import niches from '../data/niches.json';
 import recap from '../data/recap.json';
@@ -74,6 +75,7 @@ export function Recap({ sim, argent }: { sim: Simulateur | null; argent: MonArge
             <div className="tk-groupe">
               <p className="tk-groupe__titre">1. {BLOCS_TICKET[0]}</p>
               <Ligne label="Impôts et taxes, nets" valeur={md(E.recettes_fiscales_nettes_meur)} voir={{ to: '/mon-argent/', texte: 'Ce que toi tu paies' }} />
+              <span className="tk-ligne__voir tk-ligne__voir--seul"><a href="#prelevements">Voir tous les prélèvements obligatoires →</a></span>
               <Ligne label="Autres recettes" valeur={md(E.recettes_non_fiscales_meur)} />
               <Ligne label="Reversé aux collectivités et à l’UE" valeur={`−${md(E.prelevements_sur_recettes_meur)}`} sous={<>dont {md(europe.psr_ue.lfi_2026_meur)} pour l’Union européenne</>} />
               <Ligne label="Reste pour l’État" valeur={md(E.recettes_nettes_meur)} fort />
@@ -125,6 +127,7 @@ export function Recap({ sim, argent }: { sim: Simulateur | null; argent: MonArge
             </div>
           </Metrics>
         </div>
+        <PrelevementsObligatoires />
         <DetteDetenteurs />
         <div className="ta-part--bloc"><TaPart missions={[MISSION_DETTE]} impot={impotArrondi} /></div>
         <DetteInterets />

@@ -303,7 +303,7 @@ export function Fin({ argent, onModifier }: { argent: MonArgent; onModifier: () 
         <button type="button" className="ui-linkbtn" onClick={() => { argent.effacer(); onModifier(); }} data-sim-effacer>Tout effacer</button>
         <span role="status" className="sim__copie">{copie ? 'Lien copié. Il contient tes réponses, rien d’autre.' : '\u00a0'}</span>
       </div>
-      <p className="sim__aide">Pas comptés : les impôts des entreprises répercutés dans les prix, l’IFI, les droits de succession, les cotisations des indépendants hors micro-entreprise, les réductions et crédits d’impôt. <a href={`${BASE}methode/`}>Méthode</a></p>
+      <p className="sim__aide">Pas comptés : l’impôt sur les sociétés (IS), la cotisation foncière des entreprises (CFE), l’IFI, les droits de succession et de mutation, les cotisations des indépendants hors micro-entreprise, les réductions et crédits d’impôt. <a href={`${BASE}ticket-de-la-france/#prelevements`}>Voir tous les prélèvements obligatoires</a> · <a href={`${BASE}methode/`}>Méthode</a></p>
     </div>
   );
 }
