@@ -41,8 +41,15 @@ describe('simulateur retraites', () => {
     const pdf = path.resolve(import.meta.dirname, '../../../data/retraites/raw/cdc-2025-02-retraites.pdf');
     if (!fs.existsSync(pdf)) return;
     const norm = (t: string) => t.replace(/[’’]/g, "'").replace(/\s+/g, ' ').trim();
-    const texte = norm(execFileSync('pdftotext', [pdf, '-'], { encoding: 'utf8' }));
     const citation = norm(data.cour_des_comptes.conventions_citation);
+    assert.ok(citation.includes('prises dans leur ensemble'), `Citation incomplète : ${citation}`);
+    let texte: string;
+    try {
+      texte = norm(execFileSync('pdftotext', [pdf, '-'], { encoding: 'utf8' }));
+    } catch (err) {
+      if ((err as NodeJS.ErrnoException)?.code === 'ENOENT') return;
+      throw err;
+    }
     assert.ok(texte.includes(citation), `Citation absente mot pour mot du PDF : ${citation}`);
   });
 
