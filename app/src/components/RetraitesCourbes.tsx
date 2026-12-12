@@ -31,6 +31,21 @@ function graduations(min: number, max: number, log: boolean): number[] {
   return out;
 }
 
+/** Picto de légende : vrai trait horizontal SVG, plein ou pointillé, de la couleur exacte de la courbe. */
+export function TraitLegende({ serie = 's1', pointille = false, wrap = false, children }: {
+  serie?: 's1' | 's2' | 's3'; pointille?: boolean; wrap?: boolean; children: ReactNode;
+}) {
+  const cls = 'ret-leg-item' + (serie !== 's1' ? ' ret-leg-item--' + serie : '') + (wrap ? ' ret-leg-item--wrap' : '');
+  return (
+    <span className={cls}>
+      <svg className="ret-leg-svg" width={24} height={6} viewBox="0 0 24 6" aria-hidden="true" focusable="false">
+        <line x1={0} y1={3} x2={24} y2={3} strokeWidth={2.5} strokeDasharray={pointille ? '5 3' : undefined} />
+      </svg>
+      <span>{children}</span>
+    </span>
+  );
+}
+
 /** Courbe générique : une ou plusieurs séries, partie projetée en pointillés, zones repérées, année sélectionnée. */
 export function Courbe({ series, log = false, yMin, yMax, fmtY, zones = [], sel, pasX = 10 }: {
   series: Serie[]; log?: boolean; yMin?: number; yMax?: number; fmtY: (v: number) => string; zones?: Zone[]; sel?: number; pasX?: number;
@@ -90,12 +105,17 @@ export function CourbesCotisants() {
   const pens = pension.serie.find((s) => s.annee === annee);
   const ptsRatio: Point[] = serie.map((s) => ({ x: s.annee, y: s.ratio, projete: !s.observe }));
   const ptsPension: Point[] = pension.serie.map((s) => ({ x: s.annee, y: s.pct, projete: !s.observe }));
-  const legende = <><span><i className="ret-leg ret-leg--plein" />observé</span><span><i className="ret-leg ret-leg--pointille" />projeté (scénario de référence du COR)</span></>;
+  const legende = (serie: 's1' | 's2') => (
+    <>
+      <TraitLegende serie={serie}>observé</TraitLegende>
+      <TraitLegende serie={serie} pointille>projeté (scénario de référence du COR)</TraitLegende>
+    </>
+  );
   const table = (titre: string, rows: (string | number)[][], tete: string[]): ChartTable => ({ caption: titre, head: tete, rows, libellesCourts: true });
   return (
     <>
       <h3 className="ret-sous-titre">Cotisants pour un retraité</h3>
-      <ChartFrame label={'Nombre de cotisants pour un retraité, de ' + serie[0].annee + ' à ' + serie.at(-1)!.annee} legend={legende}
+      <ChartFrame label={'Nombre de cotisants pour un retraité, de ' + serie[0].annee + ' à ' + serie.at(-1)!.annee} legend={legende('s1')}
         table={table('Cotisants et retraités par année (millions)', serie.map((s) => [s.annee, frNum(s.cotisants_millions, 1), frNum(s.retraites_millions, 1), frNum(s.ratio, 2)]), ['Année', 'Cotisants', 'Retraités', 'Cotisants par retraité'])}>
         <Courbe series={[{ points: ptsRatio, classe: 'ret-serie-1' }]} yMin={1} fmtY={(v) => frNum(v, 1)} sel={annee} />
       </ChartFrame>
@@ -104,7 +124,7 @@ export function CourbesCotisants() {
         {pens && <> Pension moyenne : {frNum(pens.pct, 1)}{NB}% du revenu d’activité moyen.</>}
       </CurseurAnnee>
       <h3 className="ret-sous-titre">Pension moyenne, en part du revenu d’activité moyen</h3>
-      <ChartFrame label={'Pension moyenne rapportée au revenu d’activité moyen, de ' + pension.serie[0].annee + ' à ' + pension.serie.at(-1)!.annee} legend={legende}
+      <ChartFrame label={'Pension moyenne rapportée au revenu d’activité moyen, de ' + pension.serie[0].annee + ' à ' + pension.serie.at(-1)!.annee} legend={legende('s2')}
         table={table('Pension moyenne en % du revenu d’activité moyen', pension.serie.map((s) => [s.annee, frNum(s.pct, 1)]), ['Année', 'Pension / revenu (%)'])}>
         <Courbe series={[{ points: ptsPension, classe: 'ret-serie-2' }]} fmtY={(v) => frNum(v, 0) + NB + '%'} sel={pens ? annee : undefined} />
       </ChartFrame>
@@ -122,7 +142,12 @@ export function CourbeBourse() {
   const [annee, setAnnee] = useState(a1);
   const idx = Math.min(pts.length - 1, (annee - a0) * 12);
   const zones = bourse.krachs.map((k, i) => ({ x1: anneeDecimale(k.pic), x2: anneeDecimale(k.creux), repere: String(i + 1) }));
-  const legende = <><span><i className="ret-leg ret-leg--plein" />indice réel, base 100 en {moisAnnee(courbe.debut)} (échelle logarithmique : un même écart vertical = une même variation en %)</span><span><i className="ret-leg ret-leg--zone" />krach, du sommet au creux</span></>;
+  const legende = (
+    <>
+      <TraitLegende serie="s1" wrap>indice réel, base 100 en {moisAnnee(courbe.debut)} (échelle logarithmique : un même écart vertical = une même variation en %)</TraitLegende>
+      <span className="ret-leg-item"><span className="ret-leg-swatch" aria-hidden="true" /><span>krach, du sommet au creux</span></span>
+    </>
+  );
   return (
     <>
       <ChartFrame label={'Bourse américaine en termes réels, de ' + a0 + ' à ' + a1} legend={legende}

@@ -974,11 +974,14 @@ main { padding-bottom: var(--sp-16); }
 .ret-courbe__zone { fill: var(--c-danger, #b8321e); opacity: 0.14; }
 .ret-courbe__repere { fill: var(--c-surface); stroke: var(--c-danger, #b8321e); stroke-width: 1.5; }
 .ret-courbe__repere-txt { fill: var(--c-ink); font-size: 10px; font-weight: 700; }
-.ret-leg { display: inline-block; width: 16px; height: 0; border-top: 2.5px solid var(--c-brand); margin-right: 6px; vertical-align: 3px; }
-.ret-leg--pointille { border-top-style: dashed; }
-.ret-leg--zone { height: 10px; border: 0; background: var(--c-danger, #b8321e); opacity: 0.3; vertical-align: -1px; }
-.ret-leg--s2 { border-top-color: var(--c-accent); }
-.ret-leg--s3 { border-top-color: var(--c-ink-2); }
+.ret-leg-item { display: inline-flex; align-items: center; gap: 6px; }
+.ret-leg-item--wrap { align-items: flex-start; }
+.ret-leg-svg { flex: none; overflow: visible; }
+.ret-leg-item--wrap .ret-leg-svg { margin-top: 0.45em; }
+.ret-leg-svg line { stroke: var(--c-brand); stroke-linecap: butt; }
+.ret-leg-item--s2 .ret-leg-svg line { stroke: var(--c-accent); }
+.ret-leg-item--s3 .ret-leg-svg line { stroke: var(--c-ink-2); }
+.ret-leg-swatch { display: inline-block; flex: none; width: 14px; height: 10px; border-radius: 2px; background: var(--c-danger, #b8321e); opacity: 0.3; }
 .ret-curseur { display: flex; flex-direction: column; gap: var(--sp-1); margin: var(--sp-2) 0 var(--sp-3); }
 .ret-curseur label { font-size: var(--fs-sm); color: var(--c-ink-2); }
 .ret-curseur input[type="range"], .ret-sim input[type="range"] { width: 100%; accent-color: var(--c-brand); min-height: 32px; }

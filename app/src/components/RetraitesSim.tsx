@@ -5,14 +5,14 @@ import { frNum } from '../lib/format';
 import { brutPourNetAnnuel } from '../lib/impot';
 import { capitalAccumule, cotisationsRetraite, dureeDeReference, rendements, renteAnnuelle, SCENARIOS, type Scenario } from '../lib/retraites';
 import { ChartFrame, Terme } from '../ui';
-import { Courbe } from './RetraitesCourbes';
+import { Courbe, TraitLegende } from './RetraitesCourbes';
 import data from '../data/retraites.json';
 
 const NB = '\u00a0';
 const eur = (v: number) => frNum(Math.round(v), 0) + NB + '€';
 const NOM: Record<Scenario, string> = { prudent: 'Prudent', median: 'Médian', optimiste: 'Optimiste' };
 const CLASSE: Record<Scenario, string> = { prudent: 'ret-serie-3', median: 'ret-serie-1', optimiste: 'ret-serie-2' };
-const LEG: Record<Scenario, string> = { prudent: 'ret-leg--s3', median: '', optimiste: 'ret-leg--s2' };
+const LEG: Record<Scenario, 's1' | 's2' | 's3'> = { prudent: 's3', median: 's1', optimiste: 's2' };
 const france = data.systemes_mixtes.pays.find((p) => p.code === 'FR')!;
 const cot = data.cotisations_simulateur;
 const fenetres = data.bourse.scenarios_par_duree_ans;
@@ -110,7 +110,7 @@ export function RetraitesSim() {
 
       {part > 0 && annees > 0 && (
         <ChartFrame label={'Capital accumulé selon l’âge, trois scénarios, de ' + ageOk + ' à ' + (ageOk + annees) + ' ans'}
-          legend={<>{SCENARIOS.map((s) => <span key={s}><i className={'ret-leg ' + LEG[s]} />{NOM[s].toLowerCase()}</span>)}<span>capital selon ton âge, en euros d’aujourd’hui</span></>}
+          legend={<>{SCENARIOS.map((s) => <TraitLegende key={s} serie={LEG[s]}>{NOM[s].toLowerCase()}</TraitLegende>)}<span>capital selon ton âge, en euros d’aujourd’hui</span></>}
           table={{ caption: 'Capital accumulé par âge', head: ['Âge', ...SCENARIOS.map((s) => NOM[s])], libellesCourts: true,
             rows: ans.filter((k, i) => i % 5 === 0 || k === annees).map((k) => [ageOk + k, ...SCENARIOS.map((s) => eur(capitalAccumule(versement, r[s], k)))]) }}>
           <Courbe series={series} yMin={0} fmtY={(v) => frNum(v / 1000, 0) + NB + 'k€'} pasX={annees > 24 ? 10 : 5} />
