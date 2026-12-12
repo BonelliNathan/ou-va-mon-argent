@@ -1,7 +1,8 @@
 // Table des pages : chemin, vue, titre, description, indexation. Lu aussi par scripts/prerender.mjs (Node) ;
-// seul import : le JSON des niches, pour que la description de /niches-fiscales/ suive les données.
+// seuls imports : les JSON des niches et des retraites, pour que les descriptions de ces pages suivent les données.
 import niches from './data/niches.json' with { type: 'json' };
-export type Page = 'accueil' | 'recap' | 'niches' | 'deputes' | 'eurodeputes' | 'europe' | 'aide' | 'marches' | 'prix' | 'argent' | 'methode' | 'questions' | 'donnees' | 'accessibilite' | 'facile' | 'introuvable';
+import retraites from './data/retraites.json' with { type: 'json' };
+export type Page = 'accueil' | 'recap' | 'niches' | 'retraites' | 'deputes' | 'eurodeputes' | 'europe' | 'aide' | 'marches' | 'prix' | 'argent' | 'methode' | 'questions' | 'donnees' | 'accessibilite' | 'facile' | 'introuvable';
 export type RouteDef = {
   path: string;
   page: Page;
@@ -30,6 +31,9 @@ export const ROUTES: RouteDef[] = [
   { path: '/niches-fiscales/', page: 'niches', mode: 'simple', data: [],
     title: `Niches fiscales : ce que l’État renonce à encaisser, les plus grosses en 2026 · ${SITE}`,
     description: `Les dépenses fiscales (niches) coûtent environ ${Math.round(niches.total_meur / 1000)} Md€ de recettes en ${ANNEE_NICHES} d’après le projet de loi de finances : coût total, plus grosses niches, qui en profite, avec la source (Budget vert PLF ${ANNEE_NICHES}).` },
+  { path: '/retraites/', page: 'retraites', mode: 'simple', data: [],
+    title: `Retraites : ce qu’elles coûtent, le lien avec la dette, répartition et capitalisation · ${SITE}`,
+    description: `Les retraites ont coûté ${String(retraites.poids.depenses_md).replace('.', ',')} Md€ en ${retraites.poids.annee} selon le COR : poids dans les dépenses publiques, trois lectures du déficit, cotisants par retraité, systèmes étrangers (OCDE), bourse sur longue période et simulateur pédagogique.` },
   { path: '/deputes/', page: 'deputes', mode: 'simple', data: ['simulateur.json'],
     title: `Ce que coûte un député : salaire, avantages, hémicycle et participation aux votes · ${SITE}`,
     description: 'Indemnité, dotation de frais, collaborateurs, transports, retraite d’un député en 2026 (Assemblée nationale), l’hémicycle des 577 sièges par groupe politique, et la participation de chaque député aux scrutins publics et aux commissions.' },

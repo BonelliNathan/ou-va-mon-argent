@@ -57,5 +57,13 @@ export const TERMES = {
   'dépense fiscale': 'Une règle fiscale qui fait payer moins d’impôt à certains (crédit d’impôt, abattement, taux réduit) : l’État renonce à une recette. On dit aussi « niche fiscale ».',
   'crédit d’impôt': 'Une somme retranchée de l’impôt à payer. Si elle dépasse l’impôt dû, l’État peut verser la différence.',
   abattement: 'Une part du revenu ou de la valeur qui n’est pas prise en compte pour calculer l’impôt.',
+  répartition: 'Les cotisations des actifs d’une année paient directement les pensions des retraités de la même année. C’est le principe du système français.',
+  capitalisation: 'Chacun épargne pour sa propre retraite : l’argent est placé (actions, obligations), puis ce capital et ses gains sont reversés à la retraite.',
+  'taux de remplacement': 'La pension de la première année de retraite, rapportée au dernier salaire. « Net » : après cotisations et impôts ; « brut » : avant.',
+  'taux d’actualisation': 'Le taux qui convertit des sommes à payer plus tard en valeur d’aujourd’hui. Plus il est élevé, plus cette valeur actuelle est faible.',
+  'engagements hors bilan': 'Des sommes que l’État devra probablement payer plus tard, comme les pensions déjà acquises par ses fonctionnaires. Elles ne sont pas des dettes au sens comptable et ne comptent pas dans la dette publique.',
+  'plafond de la Sécurité sociale': 'Un montant de salaire fixé chaque année, qui sert de seuil pour les cotisations : la part du salaire sous le plafond (tranche 1) et la part au-dessus (tranche 2) n’ont pas le même taux.',
+  'rendement réel': 'Le gain d’un placement une fois l’inflation retirée : ce que l’argent permet vraiment d’acheter en plus.',
+  COR: 'Conseil d’orientation des retraites : un organisme public, placé auprès du Premier ministre, qui publie chaque année des projections du système de retraite.',
 } as const;
 export type Terme = keyof typeof TERMES;
