@@ -1,12 +1,13 @@
 // « Ta part » : une ligne au style ticket, « Sur tes X € d'impôt, Y € vont à <mission> ».
 // L'impôt vient de l'adresse (?impot=…) ou de la visite en cours ; la répartition suit le budget voté (lib/budget.ts).
-// Sans impôt connu : un lien vers le simulateur. La hauteur est réservée pour qu'aucun à-coup ne suive le chargement.
+// Sans impôt connu : un lien vers le simulateur, sans hauteur réservée. Avec un impôt, la hauteur est réservée (lib/taPart.ts) pour qu'aucun à-coup ne suive le chargement.
 import { useState, type CSSProperties } from 'react';
 import { href } from '../App';
 import { court, MISSION_APD, MISSION_DETTE, type Simulateur } from '../lib/budget';
 import { frNum } from '../lib/format';
 import { useJson } from '../lib/data';
 import { impotCourant, partsMissions } from '../lib/maPart';
+import { lignesReservees } from '../lib/taPart';
 import { partFoyersDepasses, type DecilesIr } from '../lib/foyers';
 import deciles from '../data/deciles-ir.json';
 import type { Terme as CleTerme } from '../lib/termes';
@@ -31,8 +32,7 @@ export function TaPart({ missions, impot: impotPage, note }: { missions: string[
   const parts = sim && impot ? partsMissions(sim, impot, missions) : [];
   const connu = parts.length > 0 && impot != null;
   const depasses = connu && missions.length > 1 ? partFoyersDepasses(impot, deciles as DecilesIr) : null;
-  // Lignes réservées à 360 px : phrase (3), lien (1), note éventuelle (3) ; ou une ligne par mission avec la phrase des foyers (2), son titre et son lien.
-  const style = { '--ta-lignes': missions.length > 1 ? missions.length + 5 : note ? 6 : 3 } as CSSProperties;
+  const style = { '--ta-lignes': lignesReservees({ impotConnu: impot != null, nbMissions: missions.length, avecNote: Boolean(note) }) } as CSSProperties;
   return (
     <div className="ta-part" style={style} data-ta-part={connu ? 'oui' : 'non'}>
       {connu ? (
