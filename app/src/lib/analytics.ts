@@ -1,13 +1,14 @@
 // Mesure d'audience sans cookie : PostHog (projet dédié, hébergé dans l'UE), mémoire seule, aucune donnée personnelle.
 // track() ne fait rien en test ni en développement : seul le site publié (import.meta.env.PROD) envoie des événements.
-// Le client PostHog est chargé à part (import dynamique) : les événements émis avant son arrivée attendent dans une file.
-import type { PostHog } from 'posthog-js';
+// L'envoi (analytics-envoi.ts, quelques Ko, sans posthog-js) est chargé à part, après le chargement de la page :
+// les événements émis avant son arrivée attendent dans une file.
 
 export type Proprietes = Record<string, string | number | boolean | null>;
 type Envoi = (evenement: string, proprietes: Proprietes) => void;
 
 /** Clé publique du projet « Où va mon argent » (id 400399). Une clé publique PostHog n'ouvre que l'envoi d'événements. */
 export const CLE_PROJET = 'phc_uL6vgCLqZYWpeMBQn5L8fz5N8MYXNJvEN7xerahsn2vx';
+/** Contrat de vie privée de la mesure : mémoire seule, pas de capture automatique, pas d'enregistrement de session ; api_host : serveur UE. */
 export const OPTIONS_POSTHOG = {
   api_host: 'https://eu.i.posthog.com',
   persistence: 'memory',
@@ -69,22 +70,38 @@ export const hoteAnalytics = () => import.meta.env?.VITE_ANALYTICS_HOST || OPTIO
 const visiteExclue = () => typeof window !== 'undefined'
   && estVisiteExclue({ webdriver: navigator.webdriver === true, recherche: window.location.search, hote: window.location.hostname, forcer: suiviForce() });
 const estProd = () => import.meta.env?.PROD === true && !visiteExclue();
-let client: PostHog | null = null;
-const attente: [string, Proprietes][] = [];
+type Contexte = import('./analytics-envoi').Contexte;
+type ClientEnvoi = ReturnType<typeof import('./analytics-envoi').creerEnvoi>;
+let client: ClientEnvoi | null = null;
+const attente: [string, Proprietes, Contexte][] = [];
+/** Attente maximale de l'inactivité du navigateur avant de charger l'envoi (ms). */
+const DELAI_MAX_INACTIVITE_MS = 3000;
+
+/** Adresse et heure relevées au moment de l'événement : l'envoi, plus tardif, ne doit pas les lire lui-même. */
+const contexteActuel = (): Contexte => ({ url: window.location.href, instant: Date.now() });
 
 function envoyerAuClient(evenement: string, proprietes: Proprietes) {
-  if (client) client.capture(evenement, proprietes);
-  else attente.push([evenement, proprietes]);
+  const contexte = contexteActuel();
+  if (client) client.capture(evenement, proprietes, contexte);
+  else attente.push([evenement, proprietes, contexte]);
 }
 
-/** Charge PostHog et vide la file d'attente. Sans effet hors production. */
+/** Exécute l'action une fois la page chargée et le navigateur au repos (3 s au plus) : jamais pendant le premier rendu. */
+function apresChargementEtRepos(action: () => void) {
+  const auRepos = () => ('requestIdleCallback' in window ? window.requestIdleCallback(action, { timeout: DELAI_MAX_INACTIVITE_MS }) : setTimeout(action, 200));
+  if (document.readyState === 'complete') auRepos();
+  else window.addEventListener('load', auRepos, { once: true });
+}
+
+/** Charge l'envoi des événements et vide la file d'attente. Sans effet hors production. */
 export function initAnalytics() {
   if (!estProd()) return;
-  import('posthog-js').then(({ default: posthog }) => {
-    posthog.init(CLE_PROJET, { ...OPTIONS_POSTHOG, api_host: hoteAnalytics(), before_send: nettoyerEvenement });
-    client = posthog;
-    for (const [evenement, proprietes] of attente.splice(0)) posthog.capture(evenement, proprietes);
-  }).catch(() => { attente.length = 0; });
+  apresChargementEtRepos(() => {
+    import('./analytics-envoi').then(({ creerEnvoi }) => {
+      client = creerEnvoi({ cle: CLE_PROJET, hote: hoteAnalytics() });
+      for (const [evenement, proprietes, contexte] of attente.splice(0)) client.capture(evenement, proprietes, contexte);
+    }).catch(() => { attente.length = 0; });
+  });
 }
 
 const suivi = creerSuivi({ actif: estProd, envoyer: envoyerAuClient });
