@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { OPTIONS_POSTHOG, creerSuivi, suivreCta, track, type Proprietes } from './analytics.ts';
+import { OPTIONS_POSTHOG, creerSuivi, nettoyerEvenement, sansRequete, suivreCta, suivreTerme, track, type Proprietes } from './analytics.ts';
 
 function suiviEspion(actif: boolean) {
   const envois: [string, Proprietes][] = [];
@@ -9,7 +9,7 @@ function suiviEspion(actif: boolean) {
 }
 
 test('track() ne fait rien hors production (le test tourne hors production)', () => {
-  assert.doesNotThrow(() => { track('mode_switched', { to: 'detaille' }); suivreCta('x'); });
+  assert.doesNotThrow(() => { track('mode_switched', { to: 'detaille' }); suivreCta('x'); suivreTerme('LFI'); });
 });
 
 test('hors production : aucun envoi', () => {
@@ -55,4 +55,16 @@ test('init PostHog : sans cookie, sans autocapture, sans enregistrement de sessi
   assert.equal(OPTIONS_POSTHOG.capture_pageleave, true);
   assert.equal(OPTIONS_POSTHOG.disable_session_recording, true);
   assert.equal(OPTIONS_POSTHOG.api_host, 'https://eu.i.posthog.com');
+});
+
+test('les paramètres d’adresse (réponses du simulateur) ne partent jamais', () => {
+  assert.equal(sansRequete('https://exemple.fr/mon-argent/?rev=2400&impot=1234#missions'), 'https://exemple.fr/mon-argent/#missions');
+  assert.equal(sansRequete('pas une adresse'), 'pas une adresse');
+  const evenement = { properties: { $current_url: 'https://exemple.fr/?impot=999', $referrer: '$direct', depth: 50 }, $set_once: { $initial_current_url: 'https://exemple.fr/?rev=1' } };
+  const propre = nettoyerEvenement(evenement);
+  assert.equal(propre.properties.$current_url, 'https://exemple.fr/');
+  assert.equal(propre.properties.$referrer, '$direct');
+  assert.equal(propre.properties.depth, 50);
+  assert.equal(propre.$set_once.$initial_current_url, 'https://exemple.fr/');
+  assert.equal(nettoyerEvenement(null), null);
 });

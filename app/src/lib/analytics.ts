@@ -35,6 +35,25 @@ export function creerSuivi({ actif, envoyer }: { actif: () => boolean; envoyer: 
   return { track, trackUneFois, definirContexte, page: () => contexte.page ?? null };
 }
 
+const CLES_ADRESSE = ['$current_url', '$referrer', '$initial_current_url', '$initial_referrer'];
+type Lot = Record<string, unknown> | undefined;
+
+/** Adresse sans paramètres : un lien partagé du simulateur contient des réponses (?rev=…, ?impot=…), qui ne doivent pas partir. */
+export function sansRequete(adresse: unknown): unknown {
+  if (typeof adresse !== 'string') return adresse;
+  try { const u = new URL(adresse); u.search = ''; return u.toString(); } catch { return adresse; }
+}
+
+function nettoyerLot(lot: Lot) {
+  if (lot) for (const cle of CLES_ADRESSE) if (cle in lot) lot[cle] = sansRequete(lot[cle]);
+}
+
+/** Dernier filtre avant envoi (option before_send de PostHog) : retire les paramètres d'adresse de l'événement. */
+export function nettoyerEvenement<T extends { properties?: Lot; $set?: Lot; $set_once?: Lot } | null>(evenement: T): T {
+  if (evenement) for (const lot of [evenement.properties, evenement.$set, evenement.$set_once]) nettoyerLot(lot);
+  return evenement;
+}
+
 const estProd = () => import.meta.env?.PROD === true;
 let client: PostHog | null = null;
 const attente: [string, Proprietes][] = [];
@@ -48,7 +67,7 @@ function envoyerAuClient(evenement: string, proprietes: Proprietes) {
 export function initAnalytics() {
   if (!estProd()) return;
   import('posthog-js').then(({ default: posthog }) => {
-    posthog.init(CLE_PROJET, OPTIONS_POSTHOG);
+    posthog.init(CLE_PROJET, { ...OPTIONS_POSTHOG, before_send: nettoyerEvenement });
     client = posthog;
     for (const [evenement, proprietes] of attente.splice(0)) posthog.capture(evenement, proprietes);
   }).catch(() => { attente.length = 0; });
@@ -61,6 +80,11 @@ export const { track, trackUneFois, definirContexte } = suivi;
 export type MethodePartage = 'copy_link' | 'native_share' | 'png' | 'pdf' | 'ticket_link';
 export function suivrePartage(method: MethodePartage, format?: string) {
   track('share_clicked', format ? { method, format } : { method });
+}
+
+/** Définition d'un terme ou d'une info-bulle ouverte : une fois par terme, par page et par session. */
+export function suivreTerme(term: string) {
+  trackUneFois(`terme:${suivi.page()}:${term}`, 'term_tooltip_opened', { term });
 }
 
 /** Clic sur un lien du site qui mène vers le simulateur ou une autre page (cta : nom stable du bouton). */
