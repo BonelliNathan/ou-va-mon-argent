@@ -8,7 +8,7 @@ Aucun impôt n’est affecté à une dépense précise : tout entre dans le budg
 
 ## Mes données sont-elles envoyées quelque part ?
 
-Non. Le simulateur calcule tout dans ton navigateur. Rien n’est envoyé, et il n’y a aucun suivi. Seuls ton montant d’impôt (le temps de la visite) et ton choix de thème restent dans ton navigateur. Seul le lien « Copier le lien de mon résultat » contient tes réponses, et seulement si tu le copies.
+Non, pas tes réponses. Le simulateur calcule tout dans ton navigateur. Le site mesure seulement sa fréquentation, sans cookie et sans montant exact (des tranches seulement). Seuls ton montant d’impôt (le temps de la visite) et ton choix de thème restent dans ton navigateur. Seul le lien « Copier le lien de mon résultat » contient tes réponses, et seulement si tu le copies.
 
 ## Le simulateur donne-t-il mon impôt exact ?
 

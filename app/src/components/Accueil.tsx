@@ -48,7 +48,7 @@ export function Accueil({ sim }: { sim: Simulateur | null }) {
     },
     {
       question: 'Mes données sont-elles envoyées quelque part ?',
-      reponse: <p>Non. Le simulateur calcule tout dans ton navigateur. Rien n’est envoyé, et il n’y a aucun suivi. Seuls ton montant d’impôt (le temps de la visite) et ton choix de thème restent dans ton navigateur. Seul le lien « Copier le lien de mon résultat » contient tes réponses, et seulement si tu le copies.</p>,
+      reponse: <p>Non, pas tes réponses. Le simulateur calcule tout dans ton navigateur. Le site mesure seulement sa fréquentation, sans cookie et sans montant exact (des tranches seulement). Seuls ton montant d’impôt (le temps de la visite) et ton choix de thème restent dans ton navigateur. Seul le lien « Copier le lien de mon résultat » contient tes réponses, et seulement si tu le copies.</p>,
     },
     {
       question: 'Que compte le simulateur ?',

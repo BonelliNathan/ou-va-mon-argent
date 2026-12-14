@@ -43,6 +43,7 @@ const MODES: { value: Mode; label: string }[] = [
 const PIED: [string, string][] = [
   ['/retraites/', 'Retraites'],
   ['/methode/', 'Méthode'],
+  ['/methode/#mesure-d-audience-et-vie-privee', 'Vie privée et mesure d’audience'],
   ['/deputes/', 'Ce que coûte un député'],
   ['/eurodeputes/', 'Eurodéputés élus en France'],
   ['/questions-frequentes/', 'Questions fréquentes'],

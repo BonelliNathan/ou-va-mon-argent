@@ -181,3 +181,13 @@ Voir `data/simulateur/SOURCES.md` (répartition de l'impôt) et `data/fiscalite/
 | Taux de change | BCE, https://data.ecb.europa.eu/data/datasets/EXR/EXR.A.USD.EUR.SP00.A |
 | Indemnité et avantages des députés, 2026 | Assemblée nationale, fiche de synthèse n° 7 (janvier 2026), https://www.assemblee-nationale.fr/dyn/synthese/deputes-groupes-parlementaires/la-situation-materielle-du-depute ; DFP, https://www.assemblee-nationale.fr/dyn/deontologie/fiches-pratiques/frais-de-mandat ; budget 2026, https://www.assemblee-nationale.fr/dyn/17/divers/budget/Presentation-Budget-AN-2026.html |
 | Députés, scrutins et présence en commission | Assemblée nationale, open data (Licence Ouverte), https://data.assemblee-nationale.fr/acteurs/deputes-en-exercice ; Règlement (art. 42 et 159), https://www.assemblee-nationale.fr/dyn/17/divers/texte_reference/02_reglement_assemblee_nationale.pdf |
+
+## Mesure d’audience et vie privée
+
+Le site mesure sa fréquentation avec PostHog, un outil d’audience hébergé dans l’Union européenne. Le but : savoir quelles pages sont lues et quelles fonctions servent, pour améliorer le site.
+
+- **Ni cookie ni stockage local pour cette mesure.** Rien n’est écrit sur ton appareil et la mesure ne te suit pas d’une visite à l’autre. Seul ton choix de thème clair ou sombre est gardé dans ton navigateur, pour toi.
+- **Aucun enregistrement de session.** Ni ton écran, ni tes clics, ni ce que tu tapes ne sont enregistrés.
+- **Ce qui est compté :** les pages vues, le passage entre mode simple et mode détaillé, le thème choisi, les sections affichées, la profondeur de défilement, les clics vers les sources, les définitions ouvertes, les étapes du simulateur et les boutons de partage.
+- **Aucun montant exact.** Le simulateur envoie une tranche de revenu et une tranche d’impôt, ton statut, ta situation, ton nombre d’enfants et le nombre de réponses « Je ne sais pas ». Tes réponses détaillées restent dans ton navigateur.
+- **Adresses nettoyées.** Les paramètres d’un lien partagé du simulateur (revenu, impôt) sont retirés de l’adresse avant tout envoi.
