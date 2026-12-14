@@ -3,7 +3,7 @@ import { describe, it } from 'node:test';
 import niches from '../data/niches.json' with { type: 'json' };
 import { NOT_FOUND, ROUTES, faqJsonLd, indexable, jsonLd } from '../routes.ts';
 
-const SITE_URL = 'https://bonellinathan.github.io/ou-va-mon-argent';
+const SITE_URL = 'https://ou-va-mon-argent.fr';
 
 describe('description SEO de /niches-fiscales/', () => {
   it('tire le montant et l’année des données des niches', () => {

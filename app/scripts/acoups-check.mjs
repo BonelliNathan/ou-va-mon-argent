@@ -5,6 +5,7 @@
 // Échoue si un saut dépasse les seuils. usage : node scripts/acoups-check.mjs
 import { chromium } from 'playwright-core';
 import { spawn } from 'node:child_process';
+import { BASE_PATH } from '../site.config.mjs';
 
 const SEUIL_CLS = 0.01;   // somme des layout-shift non dus à l'utilisateur dans les 700 ms après le clic
 const SEUIL_PX = 4;       // déplacement vertical max d'un élément au-dessus du clic, ou du défilement
@@ -12,7 +13,7 @@ const port = 4231;
 const app = new URL('..', import.meta.url).pathname;
 const srv = spawn('npx', ['vite', 'preview', '--port', String(port), '--strictPort', '--host', '127.0.0.1', '--bypass-lock'], { cwd: app, stdio: 'ignore', detached: true });
 const stop = () => { try { process.kill(-srv.pid); } catch { /* déjà arrêté */ } };
-const B = `http://127.0.0.1:${port}/ou-va-mon-argent/`;
+const B = `http://127.0.0.1:${port}${BASE_PATH}`;
 for (let i = 0; i < 60; i++) { try { await fetch(B); break; } catch { await new Promise((r) => setTimeout(r, 200)); } }
 
 const PAGES = process.env.PAGES != null ? process.env.PAGES.split(',').filter((x) => x !== '-').map((x) => (x === '/' ? '' : x)) : ['', 'aide/', 'deputes/', 'eurodeputes/', 'europe/', 'marches/', 'prix/', 'mon-argent/', 'mon-argent/detaille/', 'aide/detaille/', 'marches/detaille/', 'methode/', 'questions-frequentes/', 'donnees/'];

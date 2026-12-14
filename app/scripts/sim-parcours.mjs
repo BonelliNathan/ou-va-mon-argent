@@ -3,6 +3,7 @@
 import { chromium } from 'playwright-core';
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
+import { BASE_PATH } from '../site.config.mjs';
 
 const out = process.argv[2] || '../screenshots/b10';
 fs.mkdirSync(out, { recursive: true });
@@ -10,7 +11,7 @@ const port = 4243;
 const app = new URL('..', import.meta.url).pathname;
 const srv = spawn('npx', ['vite', 'preview', '--port', String(port), '--strictPort', '--host', '127.0.0.1', '--bypass-lock'], { cwd: app, stdio: 'ignore', detached: true });
 const stop = () => { try { process.kill(-srv.pid); } catch { /* déjà arrêté */ } };
-const B = `http://127.0.0.1:${port}/ou-va-mon-argent/`;
+const B = `http://127.0.0.1:${port}${BASE_PATH}`;
 for (let i = 0; i < 60; i++) { try { await fetch(B); break; } catch { await new Promise((r) => setTimeout(r, 200)); } }
 
 const b = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox'] });

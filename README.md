@@ -39,7 +39,7 @@ cd app && npm ci && npm run build   # tsc + vite + pré-rendu : app/dist/ (15 pa
 ```
 
 - Adresse publique et sous-dossier dans **une seule** constante : `app/site.config.mjs`
-  (`SITE_URL`, par défaut `https://bonellinathan.github.io/ou-va-mon-argent` ; `BASE_PATH`, par défaut `/`).
+  (`SITE_URL`, par défaut `https://ou-va-mon-argent.fr` ; `BASE_PATH`, par défaut `/`).
   Surcharge : `SITE_URL=https://mon-domaine.fr BASE_PATH=/ npm run build`.
 - Le build produit aussi `sitemap.xml`, `robots.txt` (moteurs et robots IA autorisés), `llms.txt`, `llms-full.txt`,
   une version `index.md` de chaque page, `404.html` et les CSV de `/donnees/`.
