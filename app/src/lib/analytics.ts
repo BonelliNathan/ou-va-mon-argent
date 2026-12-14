@@ -1,0 +1,69 @@
+// Mesure d'audience sans cookie : PostHog (projet dédié, hébergé dans l'UE), mémoire seule, aucune donnée personnelle.
+// track() ne fait rien en test ni en développement : seul le site publié (import.meta.env.PROD) envoie des événements.
+// Le client PostHog est chargé à part (import dynamique) : les événements émis avant son arrivée attendent dans une file.
+import type { PostHog } from 'posthog-js';
+
+export type Proprietes = Record<string, string | number | boolean | null>;
+type Envoi = (evenement: string, proprietes: Proprietes) => void;
+
+/** Clé publique du projet « Où va mon argent » (id 400399). Une clé publique PostHog n'ouvre que l'envoi d'événements. */
+export const CLE_PROJET = 'phc_uL6vgCLqZYWpeMBQn5L8fz5N8MYXNJvEN7xerahsn2vx';
+export const OPTIONS_POSTHOG = {
+  api_host: 'https://eu.i.posthog.com',
+  persistence: 'memory',
+  autocapture: false,
+  capture_pageview: false,
+  capture_pageleave: true,
+  disable_session_recording: true,
+} as const;
+
+/** Fabrique un suivi : `actif` dit si l'on envoie, `envoyer` fait l'envoi. Séparé du client réel pour être testable. */
+export function creerSuivi({ actif, envoyer }: { actif: () => boolean; envoyer: Envoi }) {
+  let contexte: Proprietes = {};
+  const dejaEnvoyes = new Set<string>();
+  /** Propriétés communes (page, mode) ajoutées à chaque événement ; celles de l'appel l'emportent. */
+  const definirContexte = (proprietes: Proprietes) => { contexte = proprietes; };
+  const track = (evenement: string, proprietes: Proprietes = {}) => {
+    if (actif()) envoyer(evenement, { ...contexte, ...proprietes });
+  };
+  /** Une seule fois par session (par chargement du site) pour une même clé. */
+  const trackUneFois = (cle: string, evenement: string, proprietes: Proprietes = {}) => {
+    if (dejaEnvoyes.has(cle)) return;
+    dejaEnvoyes.add(cle);
+    track(evenement, proprietes);
+  };
+  return { track, trackUneFois, definirContexte, page: () => contexte.page ?? null };
+}
+
+const estProd = () => import.meta.env?.PROD === true;
+let client: PostHog | null = null;
+const attente: [string, Proprietes][] = [];
+
+function envoyerAuClient(evenement: string, proprietes: Proprietes) {
+  if (client) client.capture(evenement, proprietes);
+  else attente.push([evenement, proprietes]);
+}
+
+/** Charge PostHog et vide la file d'attente. Sans effet hors production. */
+export function initAnalytics() {
+  if (!estProd()) return;
+  import('posthog-js').then(({ default: posthog }) => {
+    posthog.init(CLE_PROJET, OPTIONS_POSTHOG);
+    client = posthog;
+    for (const [evenement, proprietes] of attente.splice(0)) posthog.capture(evenement, proprietes);
+  }).catch(() => { attente.length = 0; });
+}
+
+const suivi = creerSuivi({ actif: estProd, envoyer: envoyerAuClient });
+export const { track, trackUneFois, definirContexte } = suivi;
+
+/** Partage : copy_link, native_share, png, pdf ou ticket_link (format : carré ou story, quand il existe). */
+export type MethodePartage = 'copy_link' | 'native_share' | 'png' | 'pdf' | 'ticket_link';
+export function suivrePartage(method: MethodePartage, format?: string) {
+  track('share_clicked', format ? { method, format } : { method });
+}
+
+/** Clic sur un lien du site qui mène vers le simulateur ou une autre page (cta : nom stable du bouton). */
+export function suivreCta(cta: string) {
+  track('outbound_internal_cta_clicked', { cta, from_page: suivi.page() });
+}

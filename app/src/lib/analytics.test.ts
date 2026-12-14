@@ -1,0 +1,58 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { OPTIONS_POSTHOG, creerSuivi, suivreCta, track, type Proprietes } from './analytics.ts';
+
+function suiviEspion(actif: boolean) {
+  const envois: [string, Proprietes][] = [];
+  const suivi = creerSuivi({ actif: () => actif, envoyer: (e, p) => envois.push([e, p]) });
+  return { suivi, envois };
+}
+
+test('track() ne fait rien hors production (le test tourne hors production)', () => {
+  assert.doesNotThrow(() => { track('mode_switched', { to: 'detaille' }); suivreCta('x'); });
+});
+
+test('hors production : aucun envoi', () => {
+  const { suivi, envois } = suiviEspion(false);
+  suivi.track('theme_toggled', { to: 'dark' });
+  suivi.trackUneFois('a', 'section_viewed');
+  assert.deepEqual(envois, []);
+});
+
+test('en production : un appel = un envoi, avec le contexte commun', () => {
+  const { suivi, envois } = suiviEspion(true);
+  suivi.definirContexte({ page: 'deputes', mode: 'simple' });
+  suivi.track('theme_toggled', { to: 'dark' });
+  assert.deepEqual(envois, [['theme_toggled', { page: 'deputes', mode: 'simple', to: 'dark' }]]);
+});
+
+test('les propriétés de l’appel l’emportent sur le contexte', () => {
+  const { suivi, envois } = suiviEspion(true);
+  suivi.definirContexte({ page: 'deputes' });
+  suivi.track('x', { page: 'autre' });
+  assert.equal(envois[0][1].page, 'autre');
+});
+
+test('trackUneFois : une seule fois par clé et par session', () => {
+  const { suivi, envois } = suiviEspion(true);
+  suivi.trackUneFois('s:a', 'section_viewed', { section_id: 'a' });
+  suivi.trackUneFois('s:a', 'section_viewed', { section_id: 'a' });
+  suivi.trackUneFois('s:b', 'section_viewed', { section_id: 'b' });
+  assert.equal(envois.length, 2);
+});
+
+test('le CTA interne porte la page de départ du contexte', () => {
+  const { suivi, envois } = suiviEspion(true);
+  suivi.definirContexte({ page: 'niches' });
+  suivi.track('outbound_internal_cta_clicked', { cta: 'c', from_page: suivi.page() });
+  assert.equal(envois[0][1].from_page, 'niches');
+});
+
+test('init PostHog : sans cookie, sans autocapture, sans enregistrement de session', () => {
+  assert.equal(OPTIONS_POSTHOG.persistence, 'memory');
+  assert.equal(OPTIONS_POSTHOG.autocapture, false);
+  assert.equal(OPTIONS_POSTHOG.capture_pageview, false);
+  assert.equal(OPTIONS_POSTHOG.capture_pageleave, true);
+  assert.equal(OPTIONS_POSTHOG.disable_session_recording, true);
+  assert.equal(OPTIONS_POSTHOG.api_host, 'https://eu.i.posthog.com');
+});
