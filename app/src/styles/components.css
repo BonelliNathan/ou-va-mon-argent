@@ -491,7 +491,8 @@ main { padding-bottom: var(--sp-16); }
 
 /* ---------- Ouverture de page (CSS seul) ----------
    Les blocs apparaissent du haut vers le bas : fondu + léger glissement, délais courts, tout est fini avant ~600 ms.
-   - Le titre (élément le plus grand, LCP) n'est jamais transparent : il glisse seulement.
+   - Le texte du hero (titre, accroche : les plus grands éléments, candidats LCP) n'est jamais transparent : il glisse seulement.
+     Un fondu depuis opacity 0 retarde le LCP jusqu'à la fin du fondu, et React, en recréant l'élément, le relançait.
    - Transformations et opacité seulement : aucun décalage de mise en page (CLS).
    - HTML pré-rendu : les animations partent sans JavaScript et finissent visibles.
    - --deja (posé par main.tsx au démarrage de React) : les éléments recréés par React reprennent l'animation
@@ -516,8 +517,8 @@ main { padding-bottom: var(--sp-16); }
   .ui-prose > :nth-child(4) { --d: 130ms; }
   .ui-prose > :nth-child(5) { --d: 180ms; }
   .ui-prose > :nth-child(n + 6) { --d: 230ms; }
-  /* Le titre : glissement seul (visible dès la première image). */
-  .ui-hero__text > h1, .ui-prose > h1 { animation-name: ouverture-titre; }
+  /* Texte du hero et titre des pages de texte : glissement seul (visible dès la première image). */
+  .ui-hero__text > *, .ui-prose > h1 { animation-name: ouverture-titre; }
   /* Navigation dans l'application : la nouvelle vue arrive en fondu court, sans cascade. */
   .ui-swap, .ui-swap * { --deja: -10s; }
   .ui-swap { animation: ouverture 220ms var(--ease-out) backwards; }
