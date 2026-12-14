@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { OPTIONS_POSTHOG, creerSuivi, nettoyerEvenement, sansRequete, suivreCta, suivreTerme, track, type Proprietes } from './analytics.ts';
+import { OPTIONS_POSTHOG, creerSuivi, nettoyerEvenement, sansRequete, estVisiteExclue, suivreCta, suivreTerme, track, type Proprietes } from './analytics.ts';
 
 function suiviEspion(actif: boolean) {
   const envois: [string, Proprietes][] = [];
@@ -67,4 +67,14 @@ test('les paramètres d’adresse (réponses du simulateur) ne partent jamais', 
   assert.equal(propre.properties.depth, 50);
   assert.equal(propre.$set_once.$initial_current_url, 'https://exemple.fr/');
   assert.equal(nettoyerEvenement(null), null);
+});
+
+test('les visites automatisées ou locales ne sont pas comptées', () => {
+  const site = { webdriver: false, recherche: '', hote: 'ou-va-mon-argent.fr' };
+  assert.equal(estVisiteExclue(site), false);
+  assert.equal(estVisiteExclue({ ...site, webdriver: true }), true);
+  assert.equal(estVisiteExclue({ ...site, recherche: '?no_track' }), true);
+  assert.equal(estVisiteExclue({ ...site, recherche: '?impot=1200&no_track=1' }), true);
+  assert.equal(estVisiteExclue({ ...site, hote: 'localhost' }), true);
+  assert.equal(estVisiteExclue({ ...site, hote: '127.0.0.1' }), true);
 });

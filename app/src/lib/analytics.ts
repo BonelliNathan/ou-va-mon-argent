@@ -54,7 +54,15 @@ export function nettoyerEvenement<T extends { properties?: Lot; $set?: Lot; $set
   return evenement;
 }
 
-const estProd = () => import.meta.env?.PROD === true;
+/** Visite à ne pas compter : navigateur piloté par un script (navigator.webdriver), ?no_track dans l'adresse, ou build servi en local. */
+export function estVisiteExclue({ webdriver, recherche, hote }: { webdriver: boolean; recherche: string; hote: string }): boolean {
+  return webdriver || new URLSearchParams(recherche).has('no_track') || HOTES_LOCAUX.includes(hote);
+}
+const HOTES_LOCAUX = ['localhost', '127.0.0.1', '[::1]'];
+
+const visiteExclue = () => typeof window !== 'undefined'
+  && estVisiteExclue({ webdriver: navigator.webdriver === true, recherche: window.location.search, hote: window.location.hostname });
+const estProd = () => import.meta.env?.PROD === true && !visiteExclue();
 let client: PostHog | null = null;
 const attente: [string, Proprietes][] = [];
 
