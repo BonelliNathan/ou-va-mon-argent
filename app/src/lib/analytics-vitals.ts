@@ -38,8 +38,8 @@ function observer(type: string, rappel: (entrees: PerformanceEntry[]) => void, e
   } catch { /* type non géré par ce navigateur */ }
 }
 
-/** Démarre la mesure ; rapporter est appelé une seule fois, quand la page passe en arrière-plan ou se ferme. */
-export function mesurerIndicateurs(rapporter: (indicateurs: Indicateur[]) => void) {
+/** Démarre la mesure. Renvoie terminer() : à appeler quand la page passe en arrière-plan ou se ferme ; rapporter n'est alors appelé qu'une fois. */
+export function mesurerIndicateurs(rapporter: (indicateurs: Indicateur[]) => void): () => void {
   const fcp: number[] = []; const lcp: number[] = []; const decalages: { startTime: number; value: number }[] = []; const interactions = new Map<number, number>();
   observer('paint', (e) => e.forEach((x) => { if (x.name === 'first-contentful-paint') fcp[0] = x.startTime; }));
   observer('largest-contentful-paint', (e) => e.forEach((x) => { lcp[0] = x.startTime; }));
@@ -54,6 +54,5 @@ export function mesurerIndicateurs(rapporter: (indicateurs: Indicateur[]) => voi
       .map(([name, value]) => ({ name, value, delta: value, rating: noter(name, value), id: identifiant(), navigationType: navigation }));
     if (indicateurs.length) rapporter(indicateurs);
   };
-  addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') terminer(); });
-  addEventListener('pagehide', terminer);
+  return terminer;
 }

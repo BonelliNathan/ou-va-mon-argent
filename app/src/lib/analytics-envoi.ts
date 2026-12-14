@@ -65,16 +65,9 @@ export function creerEnvoi({ cle, hote }: Reglages) {
     capture(evenement, proprietes, contexte);
   };
 
-  addEventListener('pagehide', () => {
-    const c = maintenant();
-    capture('$pageleave', { $prev_pageview_pathname: new URL(c.url).pathname, $prev_pageview_duration: Math.round((c.instant - pageVueDepuis) / 1000) }, c);
-    envoyerLot(true);
-  });
-  addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') envoyerLot(true); });
-
   // Les indicateurs concernent la page chargée, même s'ils partent plus tard (après une navigation dans l'application).
   const pageMesuree = location.href;
-  mesurerIndicateurs((indicateurs: Indicateur[]) => {
+  const terminerIndicateurs = mesurerIndicateurs((indicateurs: Indicateur[]) => {
     const c: Contexte = { url: pageMesuree, instant: Date.now() };
     const proprietes: Proprietes = { $current_url: nettoyerAdresse(c.url) };
     for (const i of indicateurs) {
@@ -84,6 +77,19 @@ export function creerEnvoi({ cle, hote }: Reglages) {
       });
     }
     capture('$web_vitals', proprietes, c);
+  });
+
+  // Les indicateurs partent avant le $pageleave et le dernier lot : à la fermeture, il n'y a plus de « plus tard ».
+  addEventListener('pagehide', () => {
+    terminerIndicateurs();
+    const c = maintenant();
+    capture('$pageleave', { $prev_pageview_pathname: new URL(c.url).pathname, $prev_pageview_duration: Math.round((c.instant - pageVueDepuis) / 1000) }, c);
+    envoyerLot(true);
+  });
+  addEventListener('visibilitychange', () => {
+    if (document.visibilityState !== 'hidden') return;
+    terminerIndicateurs();
+    envoyerLot(true);
   });
 
   return { capture: suivreEvenement };
