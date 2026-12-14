@@ -4,6 +4,7 @@
 // Aucun serveur, aucun suivi : tout se passe dans le navigateur.
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { TAILLES, choisirAvant, ligneUtile, lireNombre, nomFichier, pdfDepuisJpeg, textePartage, unite, urlCourte, type Format, type LigneTicket, type ModeleTicket } from '../lib/partage';
+import { suivrePartage } from '../lib/analytics';
 
 /* ---------- Lecture du ticket affiché ---------- */
 function texte(el: Element | null | undefined): string {
@@ -303,11 +304,12 @@ export default function PartagePanneau({ ticket, lien, source, onClose }: { tick
     if (!img) return;
     const data: ShareData = { files: [new File([img.blob], nom, { type: 'image/png' })], title: 'Où va mon argent ?', text: textePartage(modele), url: lien };
     try {
-      if (navigator.canShare?.(data)) { await navigator.share(data); setEtat(''); }
-      else { telecharger(img.blob, nom); setEtat('Image téléchargée.'); }
+      if (navigator.canShare?.(data)) { suivrePartage('native_share', format); await navigator.share(data); setEtat(''); }
+      else { suivrePartage('png', format); telecharger(img.blob, nom); setEtat('Image téléchargée.'); }
     } catch (e) { if ((e as Error).name !== 'AbortError') setEtat('Le partage n’a pas abouti. Tu peux télécharger l’image.'); }
   };
   const pdf = async () => {
+    suivrePartage('pdf', format);
     const cv = await dessiner(modele, format, avant);
     const jpeg = new Uint8Array(await (await enBlob(cv, 'image/jpeg', 0.92)).arrayBuffer());
     const octets = pdfDepuisJpeg(jpeg, cv.width, cv.height, lien, format === 'story' ? 240 : 170);
@@ -315,6 +317,7 @@ export default function PartagePanneau({ ticket, lien, source, onClose }: { tick
     setEtat('PDF téléchargé.');
   };
   const copier = () => {
+    suivrePartage('copy_link');
     navigator.clipboard?.writeText(lien).then(() => setEtat('Lien copié.')).catch(() => setEtat('Copie impossible : le lien est ' + lien));
   };
 
@@ -343,7 +346,7 @@ export default function PartagePanneau({ ticket, lien, source, onClose }: { tick
           </fieldset>
           <div className="pt__actions">
             {peutPartager && <button type="button" className="ui-btn ui-btn--primary" onClick={partager} disabled={!img}>Partager l’image</button>}
-            <button type="button" className={`ui-btn ${peutPartager ? 'ui-btn--secondary' : 'ui-btn--primary'}`} disabled={!img} onClick={() => { if (img) { telecharger(img.blob, nom); setEtat('Image téléchargée.'); } }}>Télécharger l’image</button>
+            <button type="button" className={`ui-btn ${peutPartager ? 'ui-btn--secondary' : 'ui-btn--primary'}`} disabled={!img} onClick={() => { if (img) { suivrePartage('png', format); telecharger(img.blob, nom); setEtat('Image téléchargée.'); } }}>Télécharger l’image</button>
             <button type="button" className="ui-btn ui-btn--secondary" onClick={pdf}>Télécharger en PDF</button>
             <button type="button" className="ui-btn ui-btn--secondary" onClick={copier}>Copier le lien</button>
           </div>

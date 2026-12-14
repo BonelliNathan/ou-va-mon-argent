@@ -6,6 +6,7 @@ import type { MonArgent } from '../hooks/useMonArgent';
 import { Annote, Metric, MetricPrimary, Metrics, Terme } from '../ui';
 import { Montant } from './MonArgent';
 import { Fin, Questionnaire, TicketComplet } from './Simulateur';
+import { suivreCta, suivrePartage } from '../lib/analytics';
 import { estVue, questions, type QuestionId } from '../lib/questionnaire';
 import { lireMontant } from '../hooks/useMonArgent';
 
@@ -33,6 +34,7 @@ function Lien({ href, children }: { href: string; children: ReactNode }) {
 function Sources({ children, fiab }: { children: ReactNode; fiab: string }) {
   const [copie, setCopie] = useState(false);
   const copier = () => {
+    suivrePartage('copy_link');
     navigator.clipboard?.writeText(window.location.href).then(() => { setCopie(true); window.setTimeout(() => setCopie(false), 2500); }).catch(() => {});
   };
   return (
@@ -192,7 +194,7 @@ function MaPart({ sujet, sim, argent }: Props) {
         <button type="submit" className="ui-btn ui-btn--primary" data-hero-calculer>Calculer ma part</button>
       </div>
       <p className="ui-hero__part-out" role="status" aria-live="polite" data-hero-annonce>{annonce}</p>
-      <a className="ui-hero__part-link" href={`${import.meta.env.BASE_URL}mon-argent/`}>Simulateur complet (à partir du salaire) →</a>
+      <a className="ui-hero__part-link" href={`${import.meta.env.BASE_URL}mon-argent/`} onClick={() => suivreCta('hero_simulateur_complet')}>Simulateur complet (à partir du salaire) →</a>
     </form>
   );
 }
@@ -202,7 +204,7 @@ function TaPart({ label, montant, hint }: { label: string; montant: number | nul
   return (
     <Metric
       label={label}
-      display={montant == null ? <a className="ui-linkbtn ui-linkbtn--ticket" href={`${import.meta.env.BASE_URL}mon-argent/`}>Calcule-la</a> : euros(montant)}
+      display={montant == null ? <a className="ui-linkbtn ui-linkbtn--ticket" href={`${import.meta.env.BASE_URL}mon-argent/`} onClick={() => suivreCta('hero_calcule_la')}>Calcule-la</a> : euros(montant)}
       hint={hint}
     />
   );
