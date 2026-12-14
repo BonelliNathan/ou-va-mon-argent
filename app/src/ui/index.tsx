@@ -4,6 +4,7 @@ import { AlertTriangle, Info, SearchX, X } from 'lucide-react';
 import NumberFlow from '@number-flow/react';
 import { createPortal } from 'react-dom';
 import { frNum } from '../lib/format';
+import { suivreTerme } from '../lib/analytics';
 import { TERMES, type Terme as CleTerme } from '../lib/termes';
 
 const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(' ');
@@ -294,7 +295,7 @@ export function Terme({ t, children }: { t: CleTerme; children?: ReactNode }) {
   const id = useId();
   const [ferme, setFerme] = useState(false);
   return (
-    <span className={cx('ui-terme', ferme && 'is-ferme')} onMouseLeave={() => setFerme(false)}>
+    <span className={cx('ui-terme', ferme && 'is-ferme')} onMouseLeave={() => setFerme(false)} onMouseEnter={() => suivreTerme(t)} onFocus={() => suivreTerme(t)}>
       <abbr tabIndex={0} aria-describedby={id} onBlur={() => setFerme(false)} onClick={() => setFerme(false)}
         onKeyDown={(e) => { if (e.key === 'Escape') setFerme(true); }}
         onFocus={(e) => {
@@ -312,9 +313,11 @@ export function Terme({ t, children }: { t: CleTerme; children?: ReactNode }) {
    Même comportement que Terme (survol, focus, toucher, Échap), avec un contenu riche (explication + source). */
 export function Bulle({ children, contenu, className }: { children: ReactNode; contenu: ReactNode; className?: string }) {
   const id = useId();
+  const nomBulle = typeof children === 'string' ? children : 'bulle';
   const [ferme, setFerme] = useState(false);
   return (
     <span className={cx('ui-terme', 'ui-bulle', ferme && 'is-ferme', className)} onMouseLeave={() => setFerme(false)}
+      onMouseEnter={() => suivreTerme(nomBulle)} onFocus={() => suivreTerme(nomBulle)}
       onKeyDown={(e) => { if (e.key === 'Escape') setFerme(true); }}>
       <abbr tabIndex={0} aria-describedby={id} onBlur={() => setFerme(false)} onClick={() => setFerme(false)}>{children}</abbr>
       <span role="tooltip" id={id} className="ui-terme__def">{contenu}</span>

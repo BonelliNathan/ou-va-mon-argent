@@ -23,6 +23,7 @@ import { useThemeMode } from './ui/theme-mode';
 import { ThemeToggle } from './ui/ThemeToggle';
 import { relancerImpressionTicket } from './lib/ticket-imprime';
 import { impotCourant, impotMemorise, memoriserImpot } from './lib/maPart';
+import { useSuiviPages } from './hooks/useSuiviPages';
 import { findRoute, jsonLd, legacyHash, pathOf, type Page, type RouteDef } from './routes';
 
 /** Menu par thème : chaque onglet ouvre la première page de son groupe. */
@@ -42,6 +43,7 @@ const MODES: { value: Mode; label: string }[] = [
 const PIED: [string, string][] = [
   ['/retraites/', 'Retraites'],
   ['/methode/', 'Méthode'],
+  ['/methode/#mesure-d-audience-et-vie-privee', 'Vie privée et mesure d’audience'],
   ['/deputes/', 'Ce que coûte un député'],
   ['/eurodeputes/', 'Eurodéputés élus en France'],
   ['/questions-frequentes/', 'Questions fréquentes'],
@@ -186,6 +188,7 @@ function useNavigue(cle: string): boolean {
 export default function App() {
   const { route, mainRef } = useRoute();
   useHead(route);
+  useSuiviPages(route);
   // Seules les données de la page affichée sont téléchargées (offre-unique.json pèse près de 300 Ko).
   const besoin = route.data;
   const { data, error, loading } = useAide(besoin.includes('aide-app.json'));

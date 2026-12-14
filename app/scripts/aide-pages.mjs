@@ -1,10 +1,11 @@
 import { chromium } from 'playwright-core';
 import { spawn } from 'node:child_process';
+import { BASE_PATH } from '../site.config.mjs';
 const out = process.argv[2];
 const port = 4248;
 const srv = spawn('npx', ['vite', 'preview', '--port', String(port), '--strictPort', '--host', '127.0.0.1', '--bypass-lock'], { cwd: '.', stdio: 'ignore', detached: true });
 const stop = () => { try { process.kill(-srv.pid); } catch {} };
-const B = `http://127.0.0.1:${port}/ou-va-mon-argent/aide/`;
+const B = `http://127.0.0.1:${port}${BASE_PATH}aide/`;
 for (let i = 0; i < 60; i++) { try { await fetch(B); break; } catch { await new Promise((r) => setTimeout(r, 200)); } }
 const b = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox'] });
 try {

@@ -1,6 +1,7 @@
 // Simulateur pédagogique de la page Retraites : ce que coûtent tes cotisations retraite, et ce qu'une part placée en
 // capitalisation aurait pu donner selon trois rendements historiques. Paramètres : src/data/retraites.json. Calculs : lib/retraites.ts.
-import { useId, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
+import { trackUneFois } from '../lib/analytics';
 import { frNum } from '../lib/format';
 import { brutPourNetAnnuel } from '../lib/impot';
 import { capitalAccumule, cotisationsRetraite, dureeDeReference, rendements, renteAnnuelle, SCENARIOS, type Scenario } from '../lib/retraites';
@@ -37,6 +38,12 @@ export function RetraitesSim() {
   const [depart, setDepart] = useState(Math.round(france.age_normal_2024));
   const [part, setPart] = useState(50);
   const [dureeRente, setDureeRente] = useState(25);
+  // Premier changement d'un champ = simulateur utilisé (une fois par session) ; l'affichage initial ne compte pas.
+  const aDejaAffiche = useRef(false);
+  useEffect(() => {
+    if (aDejaAffiche.current) trackUneFois('retraites-sim', 'retirement_sim_used');
+    aDejaAffiche.current = true;
+  }, [type, mensuel, age, depart, part, dureeRente]);
   const idPart = useId(), idType = useId();
 
   const salaire = borne(mensuel, 0, 100000) * 12;

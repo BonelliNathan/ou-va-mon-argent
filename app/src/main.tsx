@@ -9,6 +9,7 @@ import { loadJson } from './lib/data';
 import { findRoute, legacyHash } from './routes';
 import { prechargerVue } from './vues';
 import { armerFiletImpression, marquerTicketImprime } from './lib/ticket-imprime';
+import { initAnalytics } from './lib/analytics';
 
 // Le HTML pré-rendu de la page est déjà affiché. On précharge les données de la page avant le premier rendu React,
 // pour qu'il reprenne le même contenu (pas d'écran de chargement entre le HTML statique et l'application).
@@ -32,6 +33,8 @@ const posDeja = () => {
 document.addEventListener('animationend', (e) => { if (e.animationName === 'ticket-imprime' && e.target instanceof Element && document.contains(e.target)) marquerTicketImprime(); });
 // Filet de sécurité (animation absente : reduced-motion, page sans ticket) après la durée max de l'impression.
 armerFiletImpression();
+// Mesure d'audience sans cookie (production seulement) : chargée à part, elle ne retarde pas le premier rendu.
+initAnalytics();
 
 Promise.allSettled([...route.data.map((f) => loadJson(f)), prechargerVue(route.page, route.mode)]).then(() => {
   posDeja();

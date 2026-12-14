@@ -1,5 +1,6 @@
 // Thème clair / sombre : préférence système par défaut, choix mémorisé (localStorage « ovma-theme »).
 import { useCallback, useEffect, useState } from 'react';
+import { track } from '../lib/analytics';
 
 export type ThemeMode = 'light' | 'dark';
 const KEY = 'ovma-theme';
@@ -26,12 +27,11 @@ export function useThemeMode() {
     return () => mq.removeEventListener('change', on);
   }, [manual]);
   const toggle = useCallback(() => {
-    setMode((m) => {
-      const n: ThemeMode = m === 'dark' ? 'light' : 'dark';
-      try { localStorage.setItem(KEY, n); } catch { /* stockage indisponible : choix valable pour la session */ }
-      return n;
-    });
+    const n: ThemeMode = mode === 'dark' ? 'light' : 'dark';
+    try { localStorage.setItem(KEY, n); } catch { /* stockage indisponible : choix valable pour la session */ }
+    setMode(n);
     setManual(true);
-  }, []);
+    track('theme_toggled', { to: n });
+  }, [mode]);
   return { mode, toggle };
 }

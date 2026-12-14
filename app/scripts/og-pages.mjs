@@ -12,6 +12,7 @@ import niches from '../src/data/niches.json' with { type: 'json' };
 import prelevements from '../src/data/prelevements.json' with { type: 'json' };
 import recap from '../src/data/recap.json' with { type: 'json' };
 import retraites from '../src/data/retraites.json' with { type: 'json' };
+import { BASE_PATH, SITE_URL } from '../site.config.mjs';
 
 const fmtNum = (n, dec = 1) => Number(n).toLocaleString('fr-FR', { minimumFractionDigits: dec, maximumFractionDigits: dec });
 const fmtInt = (n) => Math.round(Number(n)).toLocaleString('fr-FR');
@@ -22,9 +23,9 @@ fs.mkdirSync(outDir, { recursive: true });
 const port = 4246;
 const srv = spawn('npx', ['vite', 'preview', '--port', String(port), '--strictPort', '--host', '127.0.0.1', '--bypass-lock'], { cwd: path.resolve(import.meta.dirname, '..'), stdio: 'ignore', detached: true });
 const stop = () => { try { process.kill(-srv.pid); } catch { /* déjà arrêté */ } };
-const LOCAL = `http://127.0.0.1:${port}/ou-va-mon-argent/`;
+const LOCAL = `http://127.0.0.1:${port}${BASE_PATH}`;
 for (let i = 0; i < 60; i++) { try { await fetch(LOCAL); break; } catch { await new Promise((r) => setTimeout(r, 200)); } }
-const B = 'https://bonellinathan.github.io/ou-va-mon-argent/';
+const B = SITE_URL + '/';
 
 // mon-argent : exemple calculé par le simulateur (SMIC net à temps plein, seul, locataire, sans voiture ni tabac).
 const ALL_PAGES = [

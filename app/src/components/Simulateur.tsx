@@ -8,6 +8,8 @@ import { lireMontant, type MonArgent } from '../hooks/useMonArgent';
 import { totalNet, type Simulateur } from '../lib/budget';
 import europe from '../data/europe.json';
 import { Bulle, MetricPrimary, Metrics, Tabs } from '../ui';
+import { suivreCta, suivrePartage, track, trackUneFois } from '../lib/analytics';
+import { proprietesResultat, proprietesSoumission } from '../lib/suiviSimulateur';
 
 const eur = (n: number) => `${frNum(Math.round(n))} €`;
 const BASE = import.meta.env.BASE_URL;
@@ -69,7 +71,8 @@ export function Questionnaire({ argent, depart, onFin }: { argent: MonArgent; de
   const aBouge = useRef(depart !== undefined); // retour depuis le ticket : le focus revient sur la question
   // Changement de mode : on garde les réponses, on reprend à la première question pas encore vue.
   useEffect(() => { if (cur === 'fin' ? premiere() !== 'fin' : !liste.includes(cur)) setCur(premiere()); }, [mode]); // eslint-disable-line react-hooks/exhaustive-deps
-  useEffect(() => { if (cur === 'fin') onFin(); else if (aBouge.current) titreRef.current?.focus({ preventScroll: true }); }, [cur]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { trackUneFois('simulateur-demarre', 'simulator_started', { mode }); }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { if (cur === 'fin') { track('simulator_submitted', proprietesSoumission(r, mode)); onFin(); } else if (aBouge.current) titreRef.current?.focus({ preventScroll: true }); }, [cur]); // eslint-disable-line react-hooks/exhaustive-deps
   const idx = cur === 'fin' ? liste.length : liste.indexOf(cur);
   const aller = (q: QuestionId | 'fin') => { aBouge.current = true; setCur(q); };
   /** Ce qui n'a pas été répondu sur l'écran courant devient « Je ne sais pas ». */
@@ -98,6 +101,7 @@ export function Questionnaire({ argent, depart, onFin }: { argent: MonArgent; de
   };
   const suivant = (tout: boolean) => {
     if (cur === 'fin') return;
+    track('simulator_step_completed', { question: cur, step_index: idx, skipped: tout });
     set(completer(cur, tout));
     aller(liste[idx + 1] ?? 'fin');
   };
@@ -110,7 +114,7 @@ export function Questionnaire({ argent, depart, onFin }: { argent: MonArgent; de
         <nav aria-label="Version du questionnaire">
           <Tabs items={MODES} value={mode} label="Version du questionnaire" variant="brand" dataAttr="data-sim-mode" hrefOf={(m) => `${BASE}${m === 'simple' ? 'mon-argent/' : 'mon-argent/detaille/'}`} />
         </nav>
-        <p className="sim__prive">Rien n’est envoyé&nbsp;: tout est calculé dans ton navigateur.</p>
+        <p className="sim__prive">Tes réponses restent dans ton navigateur&nbsp;: tout est calculé ici.</p>
       </div>
       <div className="sim__progres">
         <span className="sim__etape tnum" aria-live="polite">{`Question ${Math.min(idx + 1, liste.length)} sur ${liste.length}`}</span>
@@ -282,6 +286,7 @@ export function Fin({ argent, onModifier }: { argent: MonArgent; onModifier: () 
   const { res, reponses: r, set, mode } = argent;
   const [copie, setCopie] = useState(false);
   const aides = (r.aides ?? 0) * 12;
+  useEffect(() => { trackUneFois('simulateur-resultat', 'simulator_result_viewed', proprietesResultat(r, argent.impot)); }, []); // eslint-disable-line react-hooks/exhaustive-deps
   const lien = () => `${window.location.origin}${BASE}${mode === 'simple' ? 'mon-argent/' : 'mon-argent/detaille/'}?${versParams(r)}`;
   return (
     <div className="sim__fin">
@@ -292,15 +297,16 @@ export function Fin({ argent, onModifier }: { argent: MonArgent; onModifier: () 
       </details>
       <div className="sim__actions">
         <a className="ui-btn ui-btn--primary" href="#missions" data-sim-voir>Où va ton impôt</a>
-        <button type="button" className="ui-btn ui-btn--secondary" onClick={onModifier} data-sim-modifier>Modifier mes réponses</button>
-        {mode === 'simple' && <a className="ui-btn ui-btn--ghost" href={`${BASE}mon-argent/detaille/`} data-sim-affiner>Affiner en mode détaillé</a>}
+        <button type="button" className="ui-btn ui-btn--secondary" onClick={() => { track('simulator_edited'); onModifier(); }} data-sim-modifier>Modifier mes réponses</button>
+        {mode === 'simple' && <a className="ui-btn ui-btn--ghost" href={`${BASE}mon-argent/detaille/`} data-sim-affiner onClick={() => suivreCta('sim_affiner_detaille')}>Affiner en mode détaillé</a>}
       </div>
       <div className="sim__partage">
         <button type="button" className="ui-linkbtn" data-sim-lien onClick={() => {
+          suivrePartage('copy_link');
           navigator.clipboard?.writeText(lien()).then(() => { setCopie(true); window.setTimeout(() => setCopie(false), 2500); }).catch(() => {});
         }}>Copier le lien de mon résultat</button>
         <button type="button" className="ui-linkbtn" onClick={() => window.print()}>Imprimer ou enregistrer en PDF</button>
-        <button type="button" className="ui-linkbtn" onClick={() => { argent.effacer(); onModifier(); }} data-sim-effacer>Tout effacer</button>
+        <button type="button" className="ui-linkbtn" onClick={() => { track('simulator_cleared'); argent.effacer(); onModifier(); }} data-sim-effacer>Tout effacer</button>
         <span role="status" className="sim__copie">{copie ? 'Lien copié. Il contient tes réponses, rien d’autre.' : '\u00a0'}</span>
       </div>
       <p className="sim__aide">Pas comptés : l’impôt sur les sociétés (IS), la cotisation foncière des entreprises (CFE), l’IFI, les droits de succession et de mutation, les cotisations des indépendants hors micro-entreprise, les réductions et crédits d’impôt. <a href={`${BASE}ticket-de-la-france/#prelevements`}>Voir tous les prélèvements obligatoires</a> · <a href={`${BASE}methode/`}>Méthode</a></p>

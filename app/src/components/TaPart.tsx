@@ -11,6 +11,7 @@ import { partFoyersDepasses, type DecilesIr } from '../lib/foyers';
 import deciles from '../data/deciles-ir.json';
 import type { Terme as CleTerme } from '../lib/termes';
 import { Terme } from '../ui';
+import { suivreCta, suivrePartage } from '../lib/analytics';
 
 const NB = '\u00a0';
 const eur = (n: number) => `${frNum(n, 0)}${NB}€`;
@@ -57,7 +58,7 @@ export function TaPart({ missions, impot: impotPage, note }: { missions: string[
           <p className="ta-part__calcul"><a href={href(METHODE)}>Comment c’est calculé</a></p>
         </>
       ) : (
-        <p className="ta-part__phrase">Combien de ton impôt va ici ? <a href={href('/mon-argent/')}>Calcule ta part</a></p>
+        <p className="ta-part__phrase">Combien de ton impôt va ici ? <a href={href('/mon-argent/')} onClick={() => suivreCta('ta_part_calculer')}>Calcule ta part</a></p>
       )}
     </div>
   );
@@ -68,6 +69,7 @@ export function PartagerTicket({ impot }: { impot: number }) {
   const [etat, setEtat] = useState('');
   const copier = async () => {
     const url = `${window.location.origin}${window.location.pathname}?impot=${Math.round(impot)}`;
+    suivrePartage('ticket_link');
     try { await navigator.clipboard.writeText(url); setEtat('Lien copié.'); } catch { setEtat('Copie impossible : copie l’adresse de la barre du navigateur.'); }
   };
   return (

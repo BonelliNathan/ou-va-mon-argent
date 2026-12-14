@@ -3,6 +3,7 @@
 import { chromium } from 'playwright-core';
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
+import { BASE_PATH, SITE_URL } from '../site.config.mjs';
 
 const out = process.argv[2] || '../screenshots/b11';
 fs.mkdirSync(out, { recursive: true });
@@ -10,10 +11,10 @@ const port = 4244;
 const app = new URL('..', import.meta.url).pathname;
 const srv = spawn('npx', ['vite', 'preview', '--port', String(port), '--strictPort', '--host', '127.0.0.1', '--bypass-lock'], { cwd: app, stdio: 'ignore', detached: true });
 const stop = () => { try { process.kill(-srv.pid); } catch { /* déjà arrêté */ } };
-const LOCAL = `http://127.0.0.1:${port}/ou-va-mon-argent/`;
+const LOCAL = `http://127.0.0.1:${port}${BASE_PATH}`;
 for (let i = 0; i < 60; i++) { try { await fetch(LOCAL); break; } catch { await new Promise((r) => setTimeout(r, 200)); } }
 // Pages ouvertes à leur adresse publique (servie par le build local) : l'image montre la vraie adresse du site.
-const B = 'https://bonellinathan.github.io/ou-va-mon-argent/';
+const B = SITE_URL + '/';
 const local = (ctx) => ctx.route(B + '**', async (route) => {
   const r = await fetch(LOCAL + route.request().url().slice(B.length).split('?')[0]);
   route.fulfill({ status: r.status, headers: Object.fromEntries(r.headers), body: Buffer.from(await r.arrayBuffer()) });
