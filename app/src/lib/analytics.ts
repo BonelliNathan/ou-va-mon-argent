@@ -54,14 +54,20 @@ export function nettoyerEvenement<T extends { properties?: Lot; $set?: Lot; $set
   return evenement;
 }
 
-/** Visite à ne pas compter : navigateur piloté par un script (navigator.webdriver), ?no_track dans l'adresse, ou build servi en local. */
-export function estVisiteExclue({ webdriver, recherche, hote }: { webdriver: boolean; recherche: string; hote: string }): boolean {
+/** Visite à ne pas compter : navigateur piloté par un script (navigator.webdriver), ?no_track dans l'adresse, ou build servi en local.
+ *  forcer (build de mesure seulement, VITE_FORCE_TRACK=1) lève l'exclusion pour que Lighthouse voie le coût réel de la mesure d'audience. */
+export function estVisiteExclue({ webdriver, recherche, hote, forcer = false }: { webdriver: boolean; recherche: string; hote: string; forcer?: boolean }): boolean {
+  if (forcer) return false;
   return webdriver || new URLSearchParams(recherche).has('no_track') || HOTES_LOCAUX.includes(hote);
 }
 const HOTES_LOCAUX = ['localhost', '127.0.0.1', '[::1]'];
 
+/** Build de mesure de performance : jamais actif dans le build publié (variable absente). */
+export const suiviForce = () => import.meta.env?.VITE_FORCE_TRACK === '1';
+/** Serveur de réception : celui du projet, ou un puits local pour les builds de mesure (VITE_ANALYTICS_HOST). */
+export const hoteAnalytics = () => import.meta.env?.VITE_ANALYTICS_HOST || OPTIONS_POSTHOG.api_host;
 const visiteExclue = () => typeof window !== 'undefined'
-  && estVisiteExclue({ webdriver: navigator.webdriver === true, recherche: window.location.search, hote: window.location.hostname });
+  && estVisiteExclue({ webdriver: navigator.webdriver === true, recherche: window.location.search, hote: window.location.hostname, forcer: suiviForce() });
 const estProd = () => import.meta.env?.PROD === true && !visiteExclue();
 let client: PostHog | null = null;
 const attente: [string, Proprietes][] = [];
@@ -75,7 +81,7 @@ function envoyerAuClient(evenement: string, proprietes: Proprietes) {
 export function initAnalytics() {
   if (!estProd()) return;
   import('posthog-js').then(({ default: posthog }) => {
-    posthog.init(CLE_PROJET, { ...OPTIONS_POSTHOG, before_send: nettoyerEvenement });
+    posthog.init(CLE_PROJET, { ...OPTIONS_POSTHOG, api_host: hoteAnalytics(), before_send: nettoyerEvenement });
     client = posthog;
     for (const [evenement, proprietes] of attente.splice(0)) posthog.capture(evenement, proprietes);
   }).catch(() => { attente.length = 0; });

@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { OPTIONS_POSTHOG, creerSuivi, nettoyerEvenement, sansRequete, estVisiteExclue, suivreCta, suivreTerme, track, type Proprietes } from './analytics.ts';
+import { OPTIONS_POSTHOG, creerSuivi, nettoyerEvenement, sansRequete, estVisiteExclue, suivreCta, suivreTerme, track, suiviForce, hoteAnalytics, type Proprietes } from './analytics.ts';
 
 function suiviEspion(actif: boolean) {
   const envois: [string, Proprietes][] = [];
@@ -77,4 +77,16 @@ test('les visites automatisées ou locales ne sont pas comptées', () => {
   assert.equal(estVisiteExclue({ ...site, recherche: '?impot=1200&no_track=1' }), true);
   assert.equal(estVisiteExclue({ ...site, hote: 'localhost' }), true);
   assert.equal(estVisiteExclue({ ...site, hote: '127.0.0.1' }), true);
+});
+
+test('build de mesure : forcer lève l’exclusion, sans forcer elle reste', () => {
+  const robot = { webdriver: true, recherche: '?no_track', hote: 'localhost' };
+  assert.equal(estVisiteExclue(robot), true);
+  assert.equal(estVisiteExclue({ ...robot, forcer: false }), true);
+  assert.equal(estVisiteExclue({ ...robot, forcer: true }), false);
+});
+
+test('le suivi forcé et le serveur de réception sont inactifs hors build de mesure', () => {
+  assert.equal(suiviForce(), false);
+  assert.equal(hoteAnalytics(), 'https://eu.i.posthog.com');
 });
