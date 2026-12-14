@@ -1,5 +1,5 @@
 // État du simulateur « Où va mon argent » (questionnaire complet). Tout reste dans le navigateur, en mémoire :
-// rien n'est envoyé ni enregistré. Un lien partagé (?rev=…&cou=…, ou l'ancien ?impot=2340) pré-remplit les réponses.
+// seules des tranches partent vers la mesure d'audience. Un lien partagé (?rev=…&cou=…, ou l'ancien ?impot=2340) pré-remplit les réponses.
 import { useMemo, useState } from 'react';
 import type { Resultat } from '../lib/fiscalite';
 import { depuisParams, estVue, simuler, type ModeSim, type Reponses, type Resolution } from '../lib/questionnaire';

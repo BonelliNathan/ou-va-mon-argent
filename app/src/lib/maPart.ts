@@ -1,6 +1,6 @@
 // « Ta part » : l'impôt sur le revenu de la personne, lu dans l'adresse (?impot=… ou réponses du simulateur),
 // gardé le temps de la visite (sessionStorage) et réparti comme le budget de l'État (docs/methode-mon-argent.md).
-// Tout reste dans le navigateur ; rien n'est envoyé. Montants arrondis à l'euro.
+// Calcul dans le navigateur ; seules des tranches partent vers la mesure d'audience. Montants arrondis à l'euro.
 import { partDe, type Simulateur } from './budget.ts';
 import { depuisParams, estVue, simuler } from './questionnaire.ts';
 
