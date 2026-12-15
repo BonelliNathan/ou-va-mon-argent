@@ -67,6 +67,7 @@ depense_publique = {
 e = recap['etat_2026']
 invariants.toutes_vraies([e['recettes_nettes_meur'] - e['depenses_meur'] == e['solde_budget_general_meur']], 'recettes − dépenses = solde du budget général')
 etat = {
+    'annee': re.search(r'finances pour (\d{4})', e['source']).group(1),
     'depenses_md': round(e['depenses_meur'] / 1000, 1), 'recettes_md': round(e['recettes_nettes_meur'] / 1000, 1),
     'pct_couvert_par_recettes': pct(e['recettes_nettes_meur'], e['depenses_meur']),
     'deficit_a_financer_md': e['deficit_a_financer_md'], 'source': e['source'], 'source_url': e['source_url'],

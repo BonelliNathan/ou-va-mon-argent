@@ -40,6 +40,7 @@
   "pct_securite_sociale": 45.67
  },
  "etat": {
+  "annee": "2026",
   "depenses_md": 452.7,
   "recettes_md": 319.2,
   "pct_couvert_par_recettes": 70.52,

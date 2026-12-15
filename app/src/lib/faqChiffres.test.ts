@@ -31,6 +31,11 @@ describe('réponses de la FAQ : chiffres issus des données', () => {
     assert.ok(!remplirMarqueurs(MD).includes('{{'));
   });
 
+  it('aucune valeur de marqueur n’est vide, undefined ou NaN', () => {
+    const mauvaises = Object.entries(MARQUEURS).filter(([, v]) => !v || /undefined|NaN|null/.test(v)).map(([k]) => k);
+    assert.deepEqual(mauvaises, []);
+  });
+
   it('une réponse à marqueurs n’a aucun chiffre écrit en dur à côté', () => {
     const fautives = SECTIONS.filter((s) => s.includes('{{')).filter((s) => sansMarqueurs(s).match(CHIFFRE)).map(titre);
     assert.deepEqual(fautives, []);
