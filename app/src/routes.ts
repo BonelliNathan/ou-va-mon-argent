@@ -166,17 +166,20 @@ const CITATIONS: Partial<Record<Page, string[]>> = {
   methode: [prelevements.source_url, 'https://www.cor-retraites.fr/', recap.aide.source_url],
 };
 
+/** Élément de fil d'Ariane : `item` est un objet nommé, pour que Google ne le lise pas comme « élément sans nom ». */
+function elementAriane(position: number, name: string, url: string): object {
+  return { '@type': 'ListItem', position, name, item: { '@type': 'WebPage', '@id': url, name } };
+}
+
 function breadcrumb(r: RouteDef, siteUrl: string): object {
-  const items: Array<{ '@type': 'ListItem'; position: number; name: string; item: string }> = [
-    { '@type': 'ListItem', position: 1, name: 'Accueil', item: `${siteUrl}/` },
-  ];
+  const items: object[] = [elementAriane(1, 'Accueil', `${siteUrl}/`)];
   if (r.page !== 'accueil') {
     const parent = pathOf(r.page, 'simple');
     if (r.mode === 'detaille' && parent !== r.path) {
-      items.push({ '@type': 'ListItem', position: 2, name: LABELS_ARIANE[r.page], item: `${siteUrl}${parent}` });
-      items.push({ '@type': 'ListItem', position: 3, name: `${LABELS_ARIANE[r.page]} (détaillé)`, item: `${siteUrl}${r.path}` });
+      items.push(elementAriane(2, LABELS_ARIANE[r.page], `${siteUrl}${parent}`));
+      items.push(elementAriane(3, `${LABELS_ARIANE[r.page]} (détaillé)`, `${siteUrl}${r.path}`));
     } else {
-      items.push({ '@type': 'ListItem', position: 2, name: LABELS_ARIANE[r.page], item: `${siteUrl}${r.path}` });
+      items.push(elementAriane(2, LABELS_ARIANE[r.page], `${siteUrl}${r.path}`));
     }
   }
   return { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: items };
