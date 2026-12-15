@@ -65,5 +65,9 @@ export const TERMES = {
   'plafond de la Sécurité sociale': 'Un montant de salaire fixé chaque année, qui sert de seuil pour les cotisations : la part du salaire sous le plafond (tranche 1) et la part au-dessus (tranche 2) n’ont pas le même taux.',
   'rendement réel': 'Le gain d’un placement une fois l’inflation retirée : ce que l’argent permet vraiment d’acheter en plus.',
   COR: 'Conseil d’orientation des retraites : un organisme public, placé auprès du Premier ministre, qui publie chaque année des projections du système de retraite.',
+  TVA: 'Taxe sur la valeur ajoutée : un impôt compris dans le prix de presque tout ce qu’on achète. Les entreprises la collectent et la reversent.',
+  'recettes fiscales nettes': 'Les impôts que l’État encaisse dans l’année, une fois retirés les remboursements et les dégrèvements (les impôts rendus).',
+  'protection sociale': 'Les retraites, les allocations familiales, le chômage, les aides aux personnes âgées ou handicapées et les aides contre la pauvreté.',
+  fonction: 'Une grande catégorie de dépense publique (santé, école, défense…), la même dans tous les pays européens. Son nom officiel : COFOG.',
 } as const;
 export type Terme = keyof typeof TERMES;

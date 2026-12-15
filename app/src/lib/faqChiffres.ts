@@ -2,6 +2,7 @@
 // src/data/faq-chiffres.json (data/faq/build_faq_chiffres.py), jamais du texte. Un marqueur inconnu fait échouer le rendu.
 import faq from '../data/faq-chiffres.json' with { type: 'json' };
 import { frNum } from './format.ts';
+import { trimestre } from './guides.ts';
 
 const NB = '\u00a0';
 const pct = (n: number, d = 0) => `${frNum(n, d)}${NB}%`;
@@ -9,10 +10,6 @@ const mdEur = (n: number, d = 1) => `${frNum(n, d)}${NB}Md€`;
 const eur = (n: number, d = 0) => `${frNum(n, d)}${NB}€`;
 /** Part d'un total de 100 € : « 42 € » (arrondie à l'euro). */
 const surCent = (n: number) => eur(n);
-const trimestre = (periode: string) => {
-  const [annee, t] = periode.split('-Q');
-  return `${t}${t === '1' ? 'er' : 'e'}${NB}trimestre ${annee}`;
-};
 
 const { prelevements: po, depense_publique: dp, etat, dette, retraites: ret, niches, deputes: dep } = faq;
 
