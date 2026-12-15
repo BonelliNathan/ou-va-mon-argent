@@ -1,5 +1,5 @@
 import { Suspense, lazy, useEffect, useRef, useState } from 'react';
-import { DetailedView, MarchesView, PrixUnitairesView, SimpleView } from './vues';
+import { DetailedView, MarchesView, PrixUnitairesView, SimpleView, Guide, DettePublique, Tva } from './vues';
 import { Hero } from './components/Hero';
 import { MonArgentView } from './components/MonArgent';
 import { ContentPage } from './components/ContentPage';
@@ -10,9 +10,6 @@ import { Niches } from './components/Niches';
 import { Recap } from './components/Recap';
 import { Retraites } from './components/Retraites';
 const Deputes = lazy(() => import('./components/Deputes').then((m) => ({ default: m.Deputes })));
-const Guide = lazy(() => import('./components/Guide').then((m) => ({ default: m.Guide })));
-const DettePublique = lazy(() => import('./components/DettePublique').then((m) => ({ default: m.DettePublique })));
-const Tva = lazy(() => import('./components/Tva').then((m) => ({ default: m.Tva })));
 const Eurodeputes = lazy(() => import('./components/Eurodeputes').then((m) => ({ default: m.Eurodeputes })));
 import { useSimulateur } from './hooks/useSimulateur';
 import { useMonArgent } from './hooks/useMonArgent';

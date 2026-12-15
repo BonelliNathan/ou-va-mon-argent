@@ -23,10 +23,18 @@ export const [DetailedView, prechargerDetaille] = aLaDemande(() => import('./com
 export const [MarchesView, prechargerMarches] = aLaDemande(() => import('./components/MarchesView').then((m) => m.MarchesView));
 export const [PrixUnitairesView, prechargerPrix] = aLaDemande(() => import('./components/PrixUnitairesView').then((m) => m.PrixUnitairesView));
 
+// Pages guides : préchargées comme les vues, pour que le premier rendu reprenne le HTML pré-rendu sans squelette (pas de décalage).
+export const [Guide, prechargerGuide] = aLaDemande(() => import('./components/Guide').then((m) => m.Guide));
+export const [DettePublique, prechargerDette] = aLaDemande(() => import('./components/DettePublique').then((m) => m.DettePublique));
+export const [Tva, prechargerTva] = aLaDemande(() => import('./components/Tva').then((m) => m.Tva));
+
 /** Vue à précharger pour une page donnée (aucune pour Mon argent et les pages de texte). */
 export function prechargerVue(page: Sujet | string, mode: Mode): Promise<unknown> {
   if (page === 'aide') return mode === 'simple' ? prechargerSimple() : prechargerDetaille();
   if (page === 'marches') return prechargerMarches();
   if (page === 'prix') return prechargerPrix();
+  if (page === 'guide') return prechargerGuide();
+  if (page === 'dette') return prechargerDette();
+  if (page === 'tva') return prechargerTva();
   return Promise.resolve();
 }
