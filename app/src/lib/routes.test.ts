@@ -45,6 +45,17 @@ describe('garde-fous SEO et données structurées des routes', () => {
     }
   });
 
+  it('nomme chaque élément du fil d’Ariane et la page qu’il désigne', () => {
+    type Element = { name?: string; item?: { '@id'?: string; name?: string } };
+    for (const r of ROUTES) {
+      const fil = (jsonLd(r, SITE_URL) as Array<{ '@type': string; itemListElement?: Element[] }>)
+        .find((b) => b['@type'] === 'BreadcrumbList');
+      for (const e of fil?.itemListElement ?? []) {
+        assert.ok(e.name && e.item?.name && e.item['@id'], `${r.path} : élément du fil d’Ariane sans nom`);
+      }
+    }
+  });
+
   it('construit un bloc FAQPage valide', () => {
     const faq = faqJsonLd([{ question: 'Q ?', answer: 'R.' }]) as { '@type': string; mainEntity: unknown[] };
     assert.equal(faq['@type'], 'FAQPage');
