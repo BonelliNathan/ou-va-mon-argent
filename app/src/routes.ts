@@ -1,12 +1,13 @@
 // Table des pages : chemin, vue, titre, description, indexation. Lu aussi par scripts/prerender.mjs (Node) ;
 // les montants des descriptions SEO viennent des JSON générés, sans aucun chiffre écrit en dur.
 import europe from './data/europe.json' with { type: 'json' };
+import faqChiffres from './data/faq-chiffres.json' with { type: 'json' };
 import niches from './data/niches.json' with { type: 'json' };
 import prelevements from './data/prelevements.json' with { type: 'json' };
 import recap from './data/recap.json' with { type: 'json' };
 import retraites from './data/retraites.json' with { type: 'json' };
 
-export type Page = 'accueil' | 'recap' | 'niches' | 'retraites' | 'deputes' | 'eurodeputes' | 'europe' | 'aide' | 'marches' | 'prix' | 'argent' | 'methode' | 'questions' | 'donnees' | 'accessibilite' | 'facile' | 'introuvable';
+export type Page = 'accueil' | 'recap' | 'niches' | 'retraites' | 'deputes' | 'eurodeputes' | 'europe' | 'aide' | 'marches' | 'prix' | 'argent' | 'guide' | 'dette' | 'tva' | 'methode' | 'questions' | 'donnees' | 'accessibilite' | 'facile' | 'introuvable';
 export type RouteDef = {
   path: string;
   page: Page;
@@ -32,6 +33,13 @@ const PO_MD = fmtFr(prelevements.total_md_arrondi).replace(/\B(?=(\d{3})+(?!\d))
 const PO_PIB = fmtFr(prelevements.pct_pib_arrondi);
 const DETTE_MD = fmtFr(recap.dette.md).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
 const DETTE_PIB = fmtFr(recap.dette.pct_pib);
+const SEP_MILLIERS = (s: string) => s.replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+const DEPENSE_PUBLIQUE_MD = SEP_MILLIERS(String(Math.round(faqChiffres.depense_publique.total_md)));
+const DEPENSE_PUBLIQUE_ANNEE = faqChiffres.depense_publique.annee;
+const DETTE_PAR_HABITANT = SEP_MILLIERS(String(faqChiffres.dette.par_habitant_eur));
+const TVA_PO_MD = fmtFr(Math.round(faqChiffres.prelevements.tva_md));
+const TVA_PO_PCT = fmtFr(Math.round(faqChiffres.prelevements.pct_tva));
+const TVA_ETAT_PCT = fmtFr(Math.round(faqChiffres.prelevements.pct_tva_recettes_etat));
 const EU_VERSE_MD = fmtMd(europe.france_2025.contribution_nette_meur);
 const EU_RETOUR_MD = fmtFr(europe.france_2025.retours_texte_md);
 const EU_SOLDE_MD = fmtFr(Math.abs(europe.france_2025.solde_comptable_texte_md));
@@ -39,64 +47,73 @@ const EU_SOLDE_MD = fmtFr(Math.abs(europe.france_2025.solde_comptable_texte_md))
 export const ROUTES: RouteDef[] = [
   { path: '/', page: 'accueil', mode: 'simple', data: ['simulateur.json'],
     title: `${SITE} ? Dépenses publiques et impôts`,
-    description: `Budget, dette (${DETTE_MD} Md€), retraites, prélèvements obligatoires (${PO_PIB} % du PIB), élus et simulateur d’impôt : chiffres publics sourcés et expliqués.` },
+    description: `Où vont mes impôts ? Budget de l’État, dette (${DETTE_MD} Md€), retraites, TVA, Sécurité sociale, députés : les chiffres officiels, sourcés et expliqués simplement.` },
   { path: '/ticket-de-la-france/', page: 'recap', mode: 'simple', og: 'og/ticket-de-la-france.png', data: ['simulateur.json'],
-    title: `Ticket de la France : budget et dette · ${SITE}`,
-    description: `Recettes, dépenses, prélèvements obligatoires (${PO_MD} Md€ en ${prelevements.annee}), dette (${DETTE_MD} Md€, ${DETTE_PIB} % du PIB), UE et aide sur un ticket sourcé.` },
+    title: `Budget et dette de la France : combien ? · ${SITE}`,
+    description: `Combien l’État reçoit, dépense et doit : prélèvements obligatoires (${PO_PIB} % du PIB), dette (${DETTE_MD} Md€, ${DETTE_PIB} % du PIB) et intérêts, avec les sources.` },
+  { path: '/ou-vont-mes-impots/', page: 'guide', mode: 'simple', data: ['simulateur.json'],
+    title: `Où vont mes impôts ? Le guide complet · ${SITE}`,
+    description: `Où vont les ${DEPENSE_PUBLIQUE_MD} Md€ de dépense publique de ${DEPENSE_PUBLIQUE_ANNEE} ? Protection sociale, santé, école, défense : tout l’argent de l’État, de la Sécu et des communes, sourcé.` },
+  { path: '/dette-publique/', page: 'dette', mode: 'simple', data: [],
+    title: `À combien s’élève la dette de la France ? · ${SITE}`,
+    description: `La dette publique de la France atteint ${DETTE_MD} Md€ (${DETTE_PIB} % du PIB), soit ${DETTE_PAR_HABITANT} € par habitant. Qui la détient, combien coûtent les intérêts : chiffres officiels.` },
+  { path: '/a-quoi-sert-la-tva/', page: 'tva', mode: 'simple', data: [],
+    title: `À quoi sert la TVA en France ? · ${SITE}`,
+    description: `La TVA rapporte ${TVA_PO_MD} Md€ par an et pèse ${TVA_PO_PCT} % des prélèvements obligatoires, ${TVA_ETAT_PCT} % des recettes fiscales de l’État. Comment elle marche, et qui en profite.` },
   { path: '/niches-fiscales/', page: 'niches', mode: 'simple', og: 'og/niches-fiscales.png', data: [],
-    title: `Niches fiscales en ${ANNEE_NICHES} : coût et liste · ${SITE}`,
-    description: `Les niches fiscales coûtent environ ${NICHES_MD} Md€ de recettes en ${ANNEE_NICHES} : coût total, plus grosses dépenses fiscales et bénéficiaires (Budget vert PLF ${ANNEE_NICHES}).` },
+    title: `Combien coûtent les niches fiscales ? · ${SITE}`,
+    description: `Une niche fiscale est une réduction d’impôt. Elles coûtent environ ${NICHES_MD} Md€ de recettes en ${ANNEE_NICHES} : les plus grosses, qui en profite, et les sources.` },
   { path: '/retraites/', page: 'retraites', mode: 'simple', og: 'og/retraites.png', data: [],
-    title: `Retraites : coût, déficit, simulateur · ${SITE}`,
-    description: `Les retraites ont coûté ${RETRAITES_MD} Md€ en ${retraites.poids.annee} (COR) : poids public, trois lectures du déficit, cotisants, systèmes étrangers (OCDE) et simulateur.` },
+    title: `Combien coûtent les retraites en France ? · ${SITE}`,
+    description: `Les retraites ont coûté ${RETRAITES_MD} Md€ en ${retraites.poids.annee} (COR). Qui les paie, quel déficit, combien de cotisants par retraité, et un simulateur pour tester.` },
   { path: '/deputes/', page: 'deputes', mode: 'simple', og: 'og/deputes.png', data: ['simulateur.json'],
-    title: `Députés : salaire, frais et votes · ${SITE}`,
-    description: 'Indemnité, frais de mandat, collaborateurs, hémicycle et participation de chaque député aux scrutins publics et commissions (Assemblée nationale, open data).' },
+    title: `Combien coûte un député par mois ? · ${SITE}`,
+    description: 'Combien coûte un député ? Salaire, frais de mandat et collaborateurs, puis votes et présence en commission de chaque élu. Données de l’Assemblée nationale.' },
   { path: '/eurodeputes/', page: 'eurodeputes', mode: 'simple', og: 'og/eurodeputes.png', data: [],
-    title: `Eurodéputés français : salaire, votes · ${SITE}`,
-    description: 'Salaire et moyens d’un député européen, groupes des élus français, votes par appel nominal et présence (Parlement européen, actes officiels et HATVP).' },
+    title: `Combien gagne un eurodéputé français ? · ${SITE}`,
+    description: 'Combien touche un eurodéputé français : salaire, frais et moyens, groupes des élus, votes par appel nominal et présence. Sources : Parlement européen et HATVP.' },
   { path: '/aide/', page: 'aide', mode: 'simple', og: 'og/aide.png', data: ['aide-app.json', 'simulateur.json'],
-    title: `Aide au développement de la France · ${SITE}`,
-    description: `Ce que la France verse pour l’aide au développement en direct ou via l’UE et les organisations internationales (OCDE ${recap.aide.annee}). Dons et prêts séparés.` },
+    title: `Où va l’aide de la France à l’étranger ? · ${SITE}`,
+    description: `Combien la France donne et prête aux pays en développement, en direct ou via l’UE et les organisations internationales (OCDE ${recap.aide.annee}). Dons et prêts séparés.` },
   { path: '/aide/detaille/', page: 'aide', mode: 'detaille', og: 'og/aide.png', data: ['aide-app.json', 'simulateur.json'],
-    title: `Aide au développement par pays (OCDE) · ${SITE}`,
+    title: `Quels pays reçoivent l’aide française ? · ${SITE}`,
     description: `Tableaux détaillés de l’aide publique au développement de la France (${recap.aide.annee}) : par pays, Maghreb, Ukraine, UE, organisations multilatérales, dons et prêts.` },
   { path: '/marches/', page: 'marches', mode: 'simple', og: 'og/marches.png', data: ['offre-unique.json'],
-    title: `Marchés publics à offre unique · ${SITE}`,
+    title: `Marchés publics sans concurrence ? · ${SITE}`,
     description: `Part des marchés publics français attribués avec une seule offre, par acheteur, d’après les données essentielles de la commande publique (DECP ${recap.marches.annee}).` },
   { path: '/marches/detaille/', page: 'marches', mode: 'detaille', og: 'og/marches.png', data: ['offre-unique.json'],
-    title: `Offre unique : tableau par acheteur · ${SITE}`,
+    title: `Offre unique : quel acheteur, quel taux ? · ${SITE}`,
     description: `Tableau complet des acheteurs publics et de leur taux d’offre unique (DECP ${recap.marches.annee}), par procédure et système de publication, avec limites des données.` },
   { path: '/prix/', page: 'prix', mode: 'simple', og: 'og/prix.png', data: ['prix-unitaires.json'],
-    title: `Prix unitaires des marchés publics · ${SITE}`,
+    title: `Combien coûte une chaise d’école ? · ${SITE}`,
     description: 'Prix unitaires de mobilier scolaire relevés dans des pièces de marchés publics françaises, avec la source officielle de chaque ligne et ses limites.' },
   { path: '/prix/detaille/', page: 'prix', mode: 'detaille', og: 'og/prix.png', canonical: '/prix/', data: ['prix-unitaires.json'],
-    title: `Prix unitaires : tableau et méthode · ${SITE}`,
+    title: `Prix unitaires : quelle méthode ? · ${SITE}`,
     description: 'Prix unitaires de mobilier scolaire relevés dans des pièces de marchés publics : tableau complet, méthode de relevé et limites de comparaison.' },
   { path: '/mon-argent/', page: 'argent', mode: 'simple', og: 'og/mon-argent.png', data: ['simulateur.json'],
-    title: `Simulateur d’impôts et cotisations · ${SITE}`,
-    description: `Calcule ce que tu paies en ${ANNEE_NICHES} : cotisations, CSG, impôt sur le revenu, TVA, taxes et foncier, et où va ton impôt. Calcul fait dans ton navigateur.` },
+    title: `Où vont mes impôts ? Simulateur gratuit · ${SITE}`,
+    description: `Entre ton revenu : vois ce que tu paies en ${ANNEE_NICHES} en impôt sur le revenu, TVA, CSG et cotisations, et où va chaque euro. Le calcul reste dans ton navigateur.` },
   { path: '/mon-argent/detaille/', page: 'argent', mode: 'detaille', og: 'og/mon-argent.png', canonical: '/mon-argent/', data: ['simulateur.json'],
-    title: `Simulateur fiscal détaillé · ${SITE}`,
+    title: `Combien je paie d’impôts ? Le détail · ${SITE}`,
     description: 'Version détaillée du simulateur : statut, taille d’entreprise, logement, placements, assurances. Chaque ligne cite sa source ; calcul fait dans ton navigateur.' },
   { path: '/europe/', page: 'europe', mode: 'simple', og: 'og/europe.png', data: ['simulateur.json'],
-    title: `France et budget de l’UE : solde net · ${SITE}`,
+    title: `Combien la France verse-t-elle à l’UE ? · ${SITE}`,
     description: `La France a versé ${EU_VERSE_MD} Md€ au budget de l’UE et reçu ${EU_RETOUR_MD} Md€ en ${prelevements.annee} (solde net −${EU_SOLDE_MD} Md€). Par habitant et politique (Jaune budgétaire UE).` },
   { path: '/methode/', page: 'methode', mode: 'simple', data: [],
-    title: `Méthode, sources et calculs · ${SITE}`,
+    title: `Comment sont calculés les chiffres ? · ${SITE}`,
     description: `Sources, calculs et limites du site : budget ${ANNEE_NICHES}, prélèvements obligatoires, retraites (COR), dette, aide (OCDE), marchés (DECP) et simulateur fiscal.` },
   { path: '/questions-frequentes/', page: 'questions', mode: 'simple', data: [],
-    title: `Questions fréquentes : argent public · ${SITE}`,
-    description: 'Où va mon impôt ? Combien coûtent les retraites et les prélèvements obligatoires ? Aide à l’étranger et marchés publics : réponses courtes et sourcées.' },
+    title: `Où vont mes impôts ? Questions-réponses · ${SITE}`,
+    description: 'Où vont mes impôts ? À quoi servent la TVA et la Sécurité sociale ? Combien coûtent les retraites, les députés, la dette par habitant ? Réponses courtes et sourcées.' },
   { path: '/donnees/', page: 'donnees', mode: 'simple', data: [],
-    title: `Données ouvertes (JSON, CSV) · ${SITE}`,
+    title: `Où trouver les données ouvertes ? · ${SITE}`,
     description: `Télécharge les fichiers ouverts du site : budget ${ANNEE_NICHES}, prélèvements obligatoires, retraites, niches, dette, élus, aide et marchés. Source, date et licence.` },
   { path: '/accessibilite/', page: 'accessibilite', mode: 'simple', data: [],
-    title: `Déclaration d’accessibilité RGAA · ${SITE}`,
+    title: `Le site est-il accessible ? (RGAA) · ${SITE}`,
     description: 'État d’accessibilité du site Où va mon argent au regard du RGAA 4.1 : non audité officiellement, partiellement conforme d’après nos contrôles automatisés.' },
   { path: '/lecture-facile/', page: 'facile', mode: 'simple', data: ['simulateur.json'],
-    title: `Argent public en facile à lire (FALC) · ${SITE}`,
-    description: 'Le site Où va mon argent expliqué en facile à lire et à comprendre (FALC) : phrases courtes, mots simples et chiffres officiels sur les dépenses publiques.' },
+    title: `Où vont les impôts ? Facile à lire · ${SITE}`,
+    description: 'Où va l’argent public ? Le site expliqué en facile à lire (FALC) : phrases courtes, mots simples et chiffres officiels sur les impôts et les dépenses publiques.' },
 ];
 
 export const NOT_FOUND: RouteDef = {
@@ -145,6 +162,9 @@ const LABELS_ARIANE: Record<Page, string> = {
   marches: 'Marchés publics',
   prix: 'Prix unitaires',
   argent: 'Simulateur',
+  guide: 'Où vont mes impôts',
+  dette: 'Dette publique',
+  tva: 'TVA',
   methode: 'Méthode',
   questions: 'Questions fréquentes',
   donnees: 'Données ouvertes',
@@ -163,6 +183,9 @@ const CITATIONS: Partial<Record<Page, string[]>> = {
   aide: [recap.aide.source_url],
   marches: [URL_DECP],
   prix: [URL_DECP],
+  guide: [faqChiffres.depense_publique.source_url, prelevements.source_url],
+  dette: [recap.dette.source_url, 'https://ec.europa.eu/eurostat/databrowser/view/gov_10a_main/default/table?lang=fr'],
+  tva: [recap.etat_2026.source_url, prelevements.source_url],
   methode: [prelevements.source_url, 'https://www.cor-retraites.fr/', recap.aide.source_url],
 };
 
@@ -185,6 +208,11 @@ function breadcrumb(r: RouteDef, siteUrl: string): object {
   return { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: items };
 }
 
+/** Retire du texte d'une réponse les liens de navigation (« Retour en haut ») que la page ajoute sous chaque section. */
+export function nettoyerReponse(texte: string): string {
+  return texte.replace(/\s*Retour en haut/g, '').replace(/\s+/g, ' ').trim();
+}
+
 /** Construit un bloc JSON-LD FAQPage à partir des paires question / réponse visibles sur /questions-frequentes/. */
 export function faqJsonLd(items: Array<{ question: string; answer: string }>): object {
   return {
@@ -194,7 +222,7 @@ export function faqJsonLd(items: Array<{ question: string; answer: string }>): o
     mainEntity: items.map(({ question, answer }) => ({
       '@type': 'Question',
       name: question,
-      acceptedAnswer: { '@type': 'Answer', text: answer },
+      acceptedAnswer: { '@type': 'Answer', text: nettoyerReponse(answer) },
     })),
   };
 }

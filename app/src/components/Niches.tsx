@@ -53,7 +53,7 @@ export function Niches() {
       <section className="ui-hero ui-accueil__hero">
         <div className="ui-container">
           <p className="ui-hero__meta">Ce que l’État n’encaisse pas</p>
-          <h1>Les niches fiscales</h1>
+          <h1>Que sont les niches fiscales, et combien coûtent-elles{NB}?</h1>
           <p className="ui-hero__lead">
             La question : l’État ne fait pas que dépenser, il renonce aussi à encaisser de l’argent. Ces renoncements s’appellent des <Terme t="dépense fiscale">dépenses fiscales</Terme>, ou niches fiscales. Pour 2026, elles coûtent {md(data.total_meur)}.
           </p>

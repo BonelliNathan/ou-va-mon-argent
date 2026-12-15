@@ -2,6 +2,7 @@
 // Source unique : app/content/*.md, rendus ici en HTML et copiés tels quels en .md par le pré-rendu.
 import { marked } from 'marked';
 import type { Page } from '../routes';
+import { remplirMarqueurs } from '../lib/faqChiffres';
 
 const SOURCES = import.meta.glob('../../content/*.md', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
 const FICHIER: Partial<Record<Page, string>> = {
@@ -60,7 +61,7 @@ function fiches(html: string): string {
 }
 
 export function ContentPage({ page }: { page: Page }) {
-  let html = (marked.parse(markdownDe(page), { async: false }) as string)
+  let html = (marked.parse(remplirMarqueurs(markdownDe(page)), { async: false }) as string)
     // Liens internes « /methode/ » : ajout du chemin de base. Liens externes : annoncés comme tels.
     .replace(/href="\/(?!\/)/g, `href="${BASE}/`)
     .replace(/<table>/g, '<div class="ui-table-wrap" tabindex="0" role="region" aria-label="Tableau"><table class="ui-table">')

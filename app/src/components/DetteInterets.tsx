@@ -50,7 +50,8 @@ function Colonnes({ serie, derniere }: { serie: Point[]; derniere: number }) {
   );
 }
 
-export function DetteInterets() {
+/** `question` : titre en question pour la page « Dette publique » ; sans lui, le titre énonce le résultat (page « Ticket »). */
+export function DetteInterets({ question }: { question?: string } = {}) {
   const d = data.derniere;
   const creux = data.creux;
   const debut = data.serie[0];
@@ -59,7 +60,7 @@ export function DetteInterets() {
   const facteur = d.md / creux.md;
 
   return (
-    <Card className="ui-dette ui-interets" id="interets" kicker="Ce que coûte la dette chaque année" title={`En ${d.annee}, la dette a coûté ${md(d.md)} d’intérêts`}
+    <Card className="ui-dette ui-interets" id="interets" kicker="Ce que coûte la dette chaque année" title={question ?? `En ${d.annee}, la dette a coûté ${md(d.md)} d’intérêts`}
       desc={<>Emprunter a un prix : chaque année, les <Terme t="administrations publiques">administrations publiques</Terme> (l’État, les collectivités locales et la Sécurité sociale) versent des <Terme t="intérêts de la dette">intérêts</Terme> à ceux qui leur ont prêté de l’argent. Le remboursement du capital n’est pas compté ici.</>}>
       <p className="ui-interets__chiffre">
         <span className="ui-interets__big tnum">{md(d.md)}</span>

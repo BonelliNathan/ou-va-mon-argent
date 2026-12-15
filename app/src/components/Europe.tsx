@@ -49,7 +49,7 @@ export function Europe({ sim }: { sim: Simulateur | null }) {
           <div className="ui-hero__grid">
             <div className="ui-hero__text">
               <p className="ui-hero__meta">France et Union européenne, 2025, Jaune budgétaire PLF 2027</p>
-              <h1>Ce que la France verse à l’Europe, et ce qui revient</h1>
+              <h1>Combien la France verse-t-elle à l’Europe, et que reçoit-elle{NB}?</h1>
               <p className="ui-hero__lead">
                 En 2025, la France a versé <strong>{md(versé)}{NB}Md€</strong> au budget de l’Union européenne, et l’UE a dépensé <strong>{md(revient)}{NB}Md€</strong> en France.
                 La France a donc versé <Annote>{md(-solde)}{NB}Md€ de plus</Annote> qu’elle n’a reçu{NB}: c’est le 2<sup>e</sup>{NB}pays contributeur net de l’UE.

@@ -296,7 +296,7 @@ export function Deputes() {
       <section className="ui-hero ui-accueil__hero">
         <div className="ui-container">
           <p className="ui-hero__meta">Assemblée nationale · législature en cours</p>
-          <h1>Ce que coûte un{NB}député</h1>
+          <h1>Combien coûte un{NB}député{NB}?</h1>
         </div>
       </section>
       <div className="ui-container dp">
@@ -308,7 +308,7 @@ export function Deputes() {
         <TaPart missions={[MISSION_POUVOIRS]} note="Cette mission finance aussi la Présidence de la République, le Sénat et le Conseil constitutionnel, pas seulement l’Assemblée nationale." />
         <div className="dp-haut">
           <div className="dp-intro-bloc">
-            <h2>Comment lire ce ticket</h2>
+            <h2>Comment lire ce ticket{NB}?</h2>
             <p className="dp-intro">La question : combien l’État verse-t-il à un député, en salaire et en avantages, et que disent les données officielles de sa participation aux votes et aux commissions ?</p>
             <p className="dp-intro">Un député touche une <Terme t="indemnité parlementaire">indemnité</Terme> identique pour tous (sauf une majoration pour certaines fonctions). À côté, des enveloppes servent à travailler : une <Terme t="DFP">dotation de frais</Terme>, un <Terme t="crédit collaborateurs">crédit collaborateurs</Terme>, des transports. Ce n’est pas un salaire. Les montants du ticket sont ceux de 2026.</p>
             <p className="dp-intro">Plus bas, l’<Terme t="hémicycle">hémicycle</Terme> permet de voir chaque député : son groupe, et sa participation aux scrutins publics et aux réunions de commission, d’après les données ouvertes de l’Assemblée.</p>
@@ -401,7 +401,7 @@ export function Deputes() {
           <Fiche key={choisi?.id ?? 'vide'} d={choisi} declarations={declarations} />
           <SiegesVacants />
           <div>
-            <h2 id="dp-sit-titre">Situations particulières</h2>
+            <h2 id="dp-sit-titre">Quelles sont les situations particulières{NB}?</h2>
             <p className="dp-intro">Les personnes ci-dessous ont encore, dans le répertoire national des élus du {dateFr(data.meta.rne)}, une fonction que l’article LO141-1 déclare incompatible avec le mandat de député. La pastille sur l’hémicycle désigne le même fait.</p>
             <ul className="dp-liste-faits">
               {alertes.map((d) => (
@@ -430,7 +430,7 @@ export function Deputes() {
         <VotesBudget />
 
         <section className="dp-section" aria-labelledby="dp-pres-titre">
-          <h2 id="dp-pres-titre">Ce que les données disent de la présence</h2>
+          <h2 id="dp-pres-titre">Que disent les données de la présence{NB}?</h2>
           <p className="dp-intro">
             Il n’existe pas de « taux de présence » officiel en séance : les députés n’ont pas à signer à chaque instant, et beaucoup de votes ont lieu pendant des réunions de commission. Deux mesures publiques existent : les <Terme t="scrutin public">scrutins publics</Terme> (chaque vote est enregistré au nom du député) et la présence en commission. Le tableau les additionne par groupe, sans classer personne.
           </p>
@@ -490,7 +490,7 @@ export function Deputes() {
         </section>
 
         <section className="dp-section dp-sources" aria-labelledby="dp-src-titre">
-          <h2 id="dp-src-titre">Sources et méthode</h2>
+          <h2 id="dp-src-titre">D’où viennent ces chiffres{NB}?</h2>
           <ul>
             {data.meta.sources.map((s) => <li key={s.url}><a href={s.url}>{s.nom}</a> · {s.licence}</li>)}
           </ul>

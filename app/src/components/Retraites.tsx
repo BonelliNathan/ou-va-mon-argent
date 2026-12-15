@@ -143,7 +143,7 @@ export function Retraites() {
       <section className="ui-hero ui-accueil__hero">
         <div className="ui-container">
           <p className="ui-hero__meta">Retraites</p>
-          <h1>Les retraites : ce qu’elles coûtent, qui les paie</h1>
+          <h1>Combien coûtent les retraites, et qui les paie{NB}?</h1>
           <p className="ui-hero__lead">La question : combien coûtent les retraites, quel lien avec la dette, et que changerait une part de capitalisation ? En {poids.annee}, les retraites ont coûté {md(poids.depenses_md)}.</p>
         </div>
       </section>

@@ -60,7 +60,8 @@ function Lignes({ items, total, max, egal }: { items: typeof data.lignes; total:
   );
 }
 
-export function DetteDetenteurs() {
+/** `question` : titre en question pour la page « Dette publique » ; sans lui, le titre énonce le résultat (page « Ticket »). */
+export function DetteDetenteurs({ question }: { question?: string } = {}) {
   const lignes = data.lignes;
   const etrangers = lignes.filter((l) => !l.resident);
   const france = lignes.filter((l) => l.resident);
@@ -77,7 +78,7 @@ export function DetteDetenteurs() {
   const pctFr = data.residents_pct_officiel ?? data.residents_pct;
 
   return (
-    <Card className="ui-dette" id="detenteurs" kicker="À qui on doit la dette" title={`Les investisseurs étrangers détiennent ${frNum(pctEtr, 0)}${NB}% des titres de l’État`}
+    <Card className="ui-dette" id="detenteurs" kicker="À qui on doit la dette" title={question ?? `Les investisseurs étrangers détiennent ${frNum(pctEtr, 0)}${NB}% des titres de l’État`}
       desc={<>Ici, on regarde seulement la <Terme t="dette négociable de l’État">dette négociable de l’État</Terme> : les titres (OAT, bons du Trésor) que l’État a vendus sur les marchés, soit {md(total)} à la fin du {data.meta.periode_libelle}, en <Terme t="valeur de marché">valeur de marché</Terme>.</>}>
       <p className="ui-dette__intro">Ces titres appartiennent à deux groupes : des <Terme t="investisseurs étrangers">investisseurs étrangers</Terme> (en statistique : <Terme t="non-résident">non-résidents</Terme>) et des <Terme t="investisseurs en France">investisseurs en France</Terme> (résidents) : la Banque de France, les banques, les assurances, les <Terme t="OPC">OPC</Terme> (fonds d’investissement), et, pour une très petite part, les ménages.</p>
       <p className="ui-keymsg"><strong>À retenir :</strong> à la fin du {data.meta.periode_libelle}, les investisseurs étrangers détenaient {frNum(pctEtr, 2)}{NB}% de ces titres ({md(data.non_residents_md)}). Les investisseurs en France en détenaient {frNum(pctFr, 2)}{NB}%, surtout la Banque de France, les banques et les assurances.</p>

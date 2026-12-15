@@ -1,0 +1,92 @@
+{
+ "meta": {
+  "note": "Généré par data/faq/build_faq_chiffres.py à partir des JSON du site. Aucun chiffre saisi à la main.",
+  "unite_de_comptage": "entites"
+ },
+ "prelevements": {
+  "annee": 2025,
+  "statut": "provisoire",
+  "total_md": 1305.1,
+  "pct_pib": 43.6,
+  "source": "Insee, comptes nationaux annuels, base 2020, « Dépenses et recettes des administrations publiques en 2025 », tableaux 3.216 et 3.217",
+  "source_url": "https://www.insee.fr/fr/statistiques/8988845",
+  "pct_securite_sociale": 56.18,
+  "pct_etat": 27.41,
+  "pct_collectivites": 14.58,
+  "pct_autres": 1.84,
+  "pct_tva": 16.0,
+  "pct_tva_recettes_etat": 27.45,
+  "pct_ir": 7.94,
+  "pct_csg": 12.0,
+  "pct_cotisations": 34.2,
+  "tva_md": 208.821,
+  "ir_md": 103.626,
+  "secu_recettes_md": 733.209,
+  "secu_pct_cotisations": 59.2,
+  "secu_pct_impots": 40.8
+ },
+ "depense_publique": {
+  "annee": 2025,
+  "total_md": 1714.112,
+  "source": "Insee, comptes nationaux annuels 2025 (base 2020), tableau 3.307",
+  "source_url": "https://www.insee.fr/fr/statistiques/8988847?sommaire=8988934",
+  "pct_protection_sociale": 41.71,
+  "pct_sante": 15.61,
+  "pct_enseignement": 8.73,
+  "pct_defense": 3.31,
+  "pct_affaires_economiques": 9.85,
+  "pct_services_generaux": 10.97,
+  "pct_ordre_securite": 3.1,
+  "securite_sociale_md": 782.784,
+  "pct_securite_sociale": 45.67
+ },
+ "etat": {
+  "annee": "2026",
+  "depenses_md": 452.7,
+  "recettes_md": 319.2,
+  "pct_couvert_par_recettes": 70.52,
+  "deficit_a_financer_md": 134.6,
+  "source": "Loi n° 2026-103 du 19 février 2026 de finances pour 2026, article 147 (équilibre des ressources et des charges)",
+  "source_url": "https://www.assemblee-nationale.fr/dyn/17/textes/l17t0227_texte-adopte-seance"
+ },
+ "dette": {
+  "periode": "2026-Q2",
+  "md": 3595.5,
+  "pct_pib": 119.1,
+  "source": "Eurostat, dette brute des administrations publiques au sens de Maastricht (gov_10q_ggdebt), publiée le 2026-11-12",
+  "source_url": "https://ec.europa.eu/eurostat/databrowser/view/gov_10q_ggdebt/default/table?lang=fr",
+  "population": 69082000,
+  "population_date": "2026-01-01",
+  "population_statut": "provisoire",
+  "population_source": "INSEE, population au 1er janvier (bilan démographique 2025)",
+  "population_source_url": "https://www.insee.fr/fr/statistiques/5225246",
+  "par_habitant_eur": 52047
+ },
+ "retraites": {
+  "annee": 2025,
+  "depenses_md": 422.2,
+  "pct_pib": 14.1,
+  "pct_depenses_publiques": 24.3,
+  "source": "COR, rapport annuel de juin 2026 : fichiers XLSX officiels et rapport complet",
+  "source_url": "https://www.cor-retraites.fr/rapports-du-cor/rapport-annuel-cor-juin-2026-evolutions-perspectives-retraites-france"
+ },
+ "niches": {
+  "annee": "2026",
+  "total_md": 88.3,
+  "pct_12_premieres": 47.0,
+  "n_top": 12,
+  "source": "Budget vert du projet de loi de finances pour 2026 (ministère de l’Économie et des Finances), lignes « Dépenses fiscales »",
+  "source_url": "https://www.data.gouv.fr/datasets/plf-2026-budget-vert"
+ },
+ "deputes": {
+  "annee": "2026",
+  "brut_mensuel": 7637.39,
+  "net_mensuel": 5953.34,
+  "brut_annuel": 91648.68,
+  "dfp_mensuelle_metropole": 7238.04,
+  "credit_collaborateurs_mensuel": 11463.0,
+  "collaborateurs_max": 5,
+  "source": "Assemblée nationale, fiche de synthèse n° 7 « La situation matérielle du député » (janvier 2026)",
+  "source_url": "https://www.assemblee-nationale.fr/dyn/synthese/deputes-groupes-parlementaires/la-situation-materielle-du-depute"
+ }
+}

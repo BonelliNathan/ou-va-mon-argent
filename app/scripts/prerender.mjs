@@ -10,6 +10,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { BASE_PATH, SITE_URL } from '../site.config.mjs';
 import { ROUTES, NOT_FOUND, indexable, faqJsonLd } from '../src/routes.ts';
+import { problemesDeH1 } from '../src/lib/h1Uniques.ts';
 import nichesData from '../src/data/niches.json' with { type: 'json' };
 import prelevementsData from '../src/data/prelevements.json' with { type: 'json' };
 import recapData from '../src/data/recap.json' with { type: 'json' };
@@ -96,7 +97,17 @@ try {
         }
         if (q && ans.length) faq.push({ question: q, answer: ans.join(' ') });
       }
-      return { html: '<!doctype html>\n' + de.outerHTML, md: md.join('\n\n'), faq };
+      // Pages guides : la FAQ visible est le bloc [data-faq] (question en h3, réponse dans le même conteneur).
+      const blocFaq = document.querySelector('[data-faq]');
+      if (blocFaq) {
+        faq.length = 0;
+        for (const h of blocFaq.querySelectorAll('h3')) {
+          const reponse = [...h.parentElement.children].filter((e) => e !== h).map(txt).filter(Boolean).join(' ');
+          if (reponse) faq.push({ question: txt(h), answer: reponse });
+        }
+      }
+      const h1 = [...document.querySelectorAll('h1')].map(txt);
+      return { html: '<!doctype html>\n' + de.outerHTML, md: md.join('\n\n'), faq, h1, faqVisible: !!blocFaq };
     });
     pages.push({ r, ...out });
   }
@@ -104,6 +115,10 @@ try {
   await browser.close();
   stop();
 }
+
+// Un seul H1 par page, jamais le même sur deux pages : sinon le build s'arrête.
+const h1Problemes = problemesDeH1(pages.map(({ r, h1 }) => ({ chemin: r.path, h1 })));
+if (h1Problemes.length) throw new Error('H1 invalides :\n' + h1Problemes.join('\n'));
 
 const today = new Date().toISOString().slice(0, 10);
 const abs = (p) => SITE_URL + p;
@@ -113,9 +128,9 @@ const fichierDe = (r) => (r === NOT_FOUND ? '404.html' : path.join(r.path.slice(
 // Feuille de style intégrée dans chaque page (environ 10 Ko compressés) : pas de requête qui bloque le premier affichage.
 const enLigne = (html) => html.replace(/<link rel="stylesheet"[^>]*href="([^"]+\.css)"[^>]*>/, (_m, href) =>
   `<style>${fs.readFileSync(path.join(dist, href.slice(BASE_PATH.length))).toString().replace(/<\/style/gi, '<\\/style')}</style>`);
-for (const { r, html, md, faq } of pages) {
+for (const { r, html, md, faq, faqVisible } of pages) {
   let finalHtml = html;
-  if (r.page === 'questions' && faq?.length) {
+  if ((r.page === 'questions' || faqVisible) && faq?.length) {
     finalHtml = finalHtml.replace(
       /(<script id="ld-json" type="application\/ld\+json">)([\s\S]*?)(<\/script>)/,
       (_m, open, raw, close) => {
@@ -144,7 +159,7 @@ write('llms.txt', `# Où va mon argent
 Règles de lecture : les montants d’aide sont en dollars US courants (OCDE) ; une offre unique n’est pas une preuve d’irrégularité ; la répartition du simulateur est une convention de prorata (aucun impôt n’est affecté à une dépense précise) ; la TVA du simulateur est une estimation à partir de la consommation moyenne des ménages (Insee 2025).
 
 ## Pages
-${idx.filter((p) => ['accueil', 'recap', 'niches', 'retraites', 'deputes', 'eurodeputes', 'aide', 'marches', 'prix', 'argent', 'europe'].includes(p.r.page)).map((p) => `- [${titre(p)}](${abs(p.r.path)}index.md) : ${p.r.description}`).join('\n')}
+${idx.filter((p) => ['accueil', 'guide', 'dette', 'tva', 'recap', 'niches', 'retraites', 'deputes', 'eurodeputes', 'aide', 'marches', 'prix', 'argent', 'europe'].includes(p.r.page)).map((p) => `- [${titre(p)}](${abs(p.r.path)}index.md) : ${p.r.description}`).join('\n')}
 
 ## Méthode, questions et données
 ${idx.filter((p) => ['methode', 'questions', 'donnees'].includes(p.r.page)).map((p) => `- [${titre(p)}](${abs(p.r.path)}index.md) : ${p.r.description}`).join('\n')}
