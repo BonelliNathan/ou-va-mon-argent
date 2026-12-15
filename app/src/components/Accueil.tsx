@@ -29,6 +29,11 @@ const THEMES: { titre: string; sujets: { path: string; titre: string; texte: str
     { path: '/niches-fiscales/', titre: 'Niches fiscales', texte: 'Les règles qui font payer moins d’impôt à certains, et ce que l’État renonce à encaisser.' },
     { path: '/europe/', titre: 'France et Europe', texte: 'Ce que la France verse à l’Union européenne, ce qui revient, et le solde.' },
   ] },
+  { titre: 'Comprendre', sujets: [
+    { path: '/ou-vont-mes-impots/', titre: 'Où vont mes impôts ?', texte: 'Le guide : toute la dépense publique, de la Sécurité sociale aux communes, sur un seul tableau.' },
+    { path: '/dette-publique/', titre: 'La dette publique', texte: 'Combien la France doit, combien par habitant, et à qui.' },
+    { path: '/a-quoi-sert-la-tva/', titre: 'À quoi sert la TVA ?', texte: 'Ce que c’est, ce qu’elle rapporte et la part qu’elle pèse dans les recettes.' },
+  ] },
   { titre: 'Achats', sujets: [
     { path: '/marches/', titre: 'Marchés publics', texte: 'Quand une administration achète, combien d’entreprises répondent ? Parfois une seule.' },
     { path: '/prix/', titre: 'Prix unitaires', texte: 'Ce que coûtent certains achats publics, comme une chaise d’école.' },

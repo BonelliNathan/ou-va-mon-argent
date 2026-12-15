@@ -4,7 +4,7 @@
 
 ## Où vont mes impôts ?
 
-Ils paient les dépenses de tout le pays : la Sécurité sociale, l’État et les collectivités (communes, départements, régions). Sur 100 € de dépenses publiques en {{dp.annee}}, **{{dp.protection_sociale}}** vont à la protection sociale (retraites, famille, chômage), **{{dp.sante}}** à la santé, **{{dp.enseignement}}** à l’enseignement, **{{dp.affaires_economiques}}** aux affaires économiques (transports, énergie, aides aux entreprises), **{{dp.services_generaux}}** aux services généraux de l’administration (dont la charge de la dette), **{{dp.defense}}** à la défense et **{{dp.ordre_securite}}** à la police, la justice et les pompiers. Le reste va au logement, à l’environnement et à la culture. Source : Insee, comptes nationaux, tableau 3.307 (dépenses publiques par fonction). Calcule ta part avec le [simulateur](/mon-argent/).
+Ils paient les dépenses de tout le pays : la Sécurité sociale, l’État et les collectivités (communes, départements, régions). Sur 100 € de dépenses publiques en {{dp.annee}}, **{{dp.protection_sociale}}** vont à la protection sociale (retraites, famille, chômage), **{{dp.sante}}** à la santé, **{{dp.enseignement}}** à l’enseignement, **{{dp.affaires_economiques}}** aux affaires économiques (transports, énergie, aides aux entreprises), **{{dp.services_generaux}}** aux services généraux de l’administration (dont la charge de la dette), **{{dp.defense}}** à la défense et **{{dp.ordre_securite}}** à la police, la justice et les pompiers. Le reste va au logement, à l’environnement et à la culture. Source : Insee, comptes nationaux, tableau 3.307 (dépenses publiques par fonction). Voir le [guide complet](/ou-vont-mes-impots/) ou [calcule où vont tes impôts](/mon-argent/).
 
 ## À quoi servent mes impôts ?
 
@@ -20,7 +20,7 @@ Sur 100 € d’impôts, de cotisations et de CSG prélevés en {{po.annee}}, **
 
 ## Quelle part des recettes vient de la TVA ?
 
-La TVA (taxe sur la valeur ajoutée, payée dans le prix de presque tout ce qu’on achète) rapporte {{po.tva_md}} en {{po.annee}} : sur 100 € d’impôts, de cotisations et de CSG prélevés, **{{po.tva_eur}}** viennent de la TVA. C’est la deuxième grande catégorie après les cotisations sociales ({{po.cotisations_eur}}). Source : Insee, tableau 3.217.
+La TVA (taxe sur la valeur ajoutée, payée dans le prix de presque tout ce qu’on achète) rapporte {{po.tva_md}} en {{po.annee}} : sur 100 € d’impôts, de cotisations et de CSG prélevés, **{{po.tva_eur}}** viennent de la TVA. C’est la deuxième grande catégorie après les cotisations sociales ({{po.cotisations_eur}}). Source : Insee, tableau 3.217. Voir [à quoi sert la TVA](/a-quoi-sert-la-tva/).
 
 ## Comment l’État finance-t-il ses dépenses ?
 
@@ -28,7 +28,7 @@ Avec ses recettes, puis avec l’emprunt. Pour {{etat.annee}}, le budget génér
 
 ## Quelle est la dette de la France par habitant ?
 
-La dette publique de la France est de {{dette.md}} ({{dette.pct_pib}} du PIB, {{dette.periode}}, Eurostat). Divisée par les {{dette.population}} d’habitants (population provisoire au 1er janvier {{dette.population_annee}}, Insee), cela fait environ **{{dette.par_habitant}} par habitant**, bébés et retraités compris. C’est une division, pas une facture individuelle : la dette est celle de toutes les administrations publiques.
+La dette publique de la France est de {{dette.md}} ({{dette.pct_pib}} du PIB, {{dette.periode}}, Eurostat). Divisée par les {{dette.population}} d’habitants (population provisoire au 1er janvier {{dette.population_annee}}, Insee), cela fait environ **{{dette.par_habitant}} par habitant**, bébés et retraités compris. C’est une division, pas une facture individuelle : la dette est celle de toutes les administrations publiques. Voir la page [dette publique](/dette-publique/).
 
 ## Quel est le salaire d’un député, et combien coûte-t-il ?
 
