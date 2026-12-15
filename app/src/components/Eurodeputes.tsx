@@ -116,13 +116,13 @@ export function Eurodeputes() {
       <section className="ui-hero ui-accueil__hero">
         <div className="ui-container">
           <p className="ui-hero__meta">Parlement européen · élus en France</p>
-          <h1>Ce que touche un eurodéputé</h1>
+          <h1>Combien touche un eurodéputé{NB}?</h1>
         </div>
       </section>
       <div className="ui-container dp">
         <div className="dp-haut">
           <div className="dp-intro-bloc">
-            <h2>Comment lire ce ticket</h2>
+            <h2>Comment lire ce ticket{NB}?</h2>
             <p className="dp-intro">La décision du Conseil européen fixe {frNum(data.meta.sieges, 0)} sièges pour la France. L’API du Parlement en compte {frNum(data.meta.en_fonction, 0)} en fonction au {dateFr(data.meta.genere)}. {phraseSiegesSansTitulaire(data.meta.sans_titulaire)}</p>
             <p className="dp-intro">Le salaire est le même pour tous. À côté, des moyens servent à travailler : frais généraux, indemnité de présence, voyages, enveloppe pour les assistants. Cette enveloppe est payée par le Parlement. Ce n’est pas un revenu.</p>
             <p className="dp-intro">La contribution de la France au budget de l’Union est sur la <a href={href('/europe/')}>page Europe</a>. Elle n’est pas recalculée ici. Les députés nationaux sont sur la page <a href={href('/deputes/')}>Ce que coûte un député</a>.</p>
@@ -153,7 +153,7 @@ export function Eurodeputes() {
         </div>
 
         <section className="dp-section" aria-labelledby="ep-groupes">
-          <h2 id="ep-groupes">Combien ils sont, et dans quels groupes</h2>
+          <h2 id="ep-groupes">Combien sont-ils, et dans quels groupes{NB}?</h2>
           <p className="dp-intro">Un <Terme t="groupe politique européen">groupe européen</Terme> n’est pas le parti national. Les effectifs ci-dessous sont les élus en fonction. L’ordre du tableau est celui de l’hémicycle, une convention de lecture, pas un classement.</p>
           <TableWrap label="Élus en fonction par groupe">
             <table className="ui-table dp-table">
@@ -170,7 +170,7 @@ export function Eurodeputes() {
         </section>
 
         <section className="dp-section" aria-labelledby="ep-hemi">
-          <h2 id="ep-hemi">Les sièges</h2>
+          <h2 id="ep-hemi">Où siègent-ils{NB}?</h2>
           <p className="dp-intro">Chaque point est un siège français. Un point creux est un siège de la décision sans titulaire dans l’API ce jour-là. Les élus sont rangés par groupe, et dans chaque groupe par ordre alphabétique.</p>
           <div className="dp-legende" role="group" aria-label="Filtrer par groupe">
             {GROUPES.map((g) => (
@@ -221,7 +221,7 @@ export function Eurodeputes() {
         </section>
 
         <section className="dp-section" aria-labelledby="ep-regime">
-          <h2 id="ep-regime">Ce que les règles disent</h2>
+          <h2 id="ep-regime">Que disent les règles{NB}?</h2>
           <Callout tone="info">
             <p>Les frais généraux sont un forfait. Le député en est seul responsable. Publier les justificatifs est un choix, pas une obligation.</p>
             <p>L’enveloppe assistants n’est pas versée au député. Le Parlement paie des dépenses liées au mandat.</p>

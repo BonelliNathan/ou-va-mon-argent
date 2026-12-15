@@ -56,8 +56,8 @@ export function Recap({ sim, argent }: { sim: Simulateur | null; argent: MonArge
     <>
       <section className="ui-hero ui-accueil__hero">
         <div className="ui-container">
-          <p className="ui-hero__meta">Le site en un seul ticket</p>
-          <h1>Le ticket de la{NB}France</h1>
+          <p className="ui-hero__meta">Le ticket de la France : le site en un seul ticket</p>
+          <h1>Quel est le budget de la{NB}France{NB}?</h1>
           <p className="ui-hero__lead">
             La question : si on additionnait tout ce que montre ce site, qu’est-ce que cela donnerait ? Voici la réponse en {nombreEnLettres(BLOCS_TICKET.length)} blocs, du budget de l’État à l’aide internationale. Chaque ligne renvoie vers la page qui détaille.
           </p>

@@ -11,7 +11,7 @@ const NB = '\u00a0';
 
 /** Trois parcours, chacun part d'une question qu'on se pose vraiment. */
 const PARCOURS: { path: string; question: string; reponse: string }[] = [
-  { path: '/mon-argent/', question: 'Combien je paie, et pour quoi ?', reponse: 'Indique ton impôt sur le revenu : le site le répartit entre la santé, l’école, la défense et les autres missions de l’État.' },
+  { path: '/mon-argent/', question: 'Où vont mes impôts ?', reponse: 'Indique ton impôt sur le revenu : le site le répartit entre la santé, l’école, la défense et les autres missions de l’État.' },
   { path: '/ticket-de-la-france/', question: 'Où va tout l’argent public ?', reponse: 'Le budget de la France sur un seul ticket de caisse : ce qui rentre, ce qui sort, et ce qu’il faut emprunter.' },
   { path: '/retraites/', question: 'Comment fonctionnent les retraites ?', reponse: 'Poids dans les dépenses, déficit, nombre de cotisants par retraité, comparaisons et simulateur.' },
   { path: '/deputes/', question: 'Combien coûtent les élus ?', reponse: 'Le salaire et les moyens d’un député, et ce que disent les données officielles de sa participation.' },
@@ -43,6 +43,10 @@ export function Accueil({ sim }: { sim: Simulateur | null }) {
   /** Questions de novice reprises telles quelles de la page Questions fréquentes (content/questions-frequentes.md), sans chiffre. */
   const questions: { question: string; reponse: ReactNode }[] = [
     {
+      question: 'Où vont mes impôts ?',
+      reponse: <p>Dans le budget de tout le pays : la Sécurité sociale, l’État et les collectivités. Aucun impôt n’est réservé à une dépense précise. La répartition chiffrée est sur la page <a href={href('/questions-frequentes/')}>Questions fréquentes</a>, et tu peux calculer ta part avec le <a href={href('/mon-argent/')}>simulateur</a>.</p>,
+    },
+    {
       question: 'D’où viennent les données ? Puis-je les réutiliser ?',
       reponse: <p>Elles viennent de sources publiques : OCDE, DECP, Assemblée nationale, impots.gouv.fr, INSEE, BCE, et pièces publiées par les acheteurs. Tous les fichiers du site sont sur la page <a href={href('/donnees/')}>Données</a>, avec leur source et leur licence.</p>,
     },
@@ -72,10 +76,10 @@ export function Accueil({ sim }: { sim: Simulateur | null }) {
           <p className="ui-hero__meta">Argent public français, chiffres officiels</p>
           <h1>Où va mon argent{NB}?</h1>
           <p className="ui-hero__lead">
-            Chaque année, l’État, les communes et la Sécurité sociale dépensent des centaines de milliards d’euros. Ce site te montre où va cet argent, avec des chiffres officiels et leur source.
+            Où vont mes impôts ? Chaque année, l’État, les communes et la Sécurité sociale dépensent des centaines de milliards d’euros. Ce site te montre où va cet argent, avec des chiffres officiels et leur source.
           </p>
           <p className="ui-accueil__cta">
-            <a className="ui-btn ui-btn--primary" href={href('/mon-argent/')}>Où va mon argent{NB}?</a>
+            <a className="ui-btn ui-btn--primary" href={href('/mon-argent/')}>Où vont mes impôts{NB}?</a>
             <a className="ui-btn ui-btn--secondary" href={href('/ticket-de-la-france/')}>Le ticket de la France</a>
           </p>
         </div>
@@ -97,7 +101,7 @@ export function Accueil({ sim }: { sim: Simulateur | null }) {
 
         {sim && dep && pop && net != null && (
           <section aria-labelledby="chiffres-cles">
-            <h2 id="chiffres-cles">Trois chiffres pour se repérer</h2>
+            <h2 id="chiffres-cles">Combien d’argent public circule en France{NB}?</h2>
             <p className="ui-prose">La question : combien d’argent public circule en France chaque année ? Voici l’ordre de grandeur, du plus large (tout le pays) au plus précis (le budget de l’État).</p>
             <ul className="ui-grid ui-accueil__chiffres">
               <li className="ui-card">
@@ -122,7 +126,7 @@ export function Accueil({ sim }: { sim: Simulateur | null }) {
         )}
 
         <section id="rubriques" aria-labelledby="rubriques-titre">
-          <h2 id="rubriques-titre">Tous les sujets</h2>
+          <h2 id="rubriques-titre">Que peut-on explorer sur le site{NB}?</h2>
           {THEMES.map((t) => (
             <div key={t.titre} className="ui-accueil__theme">
               <h3>{t.titre}</h3>
@@ -139,7 +143,7 @@ export function Accueil({ sim }: { sim: Simulateur | null }) {
         </section>
 
         <section id="questions-frequentes" className="ui-accueil__faq" aria-labelledby="faq-titre">
-          <h2 id="faq-titre">Questions fréquentes</h2>
+          <h2 id="faq-titre">Quelles questions se pose-t-on le plus{NB}?</h2>
           {questions.map((q) => (
             <details key={q.question} className="ui-disclosure">
               <summary>{q.question}</summary>

@@ -15,11 +15,11 @@ type Props = {
   sim: Simulateur | null; argent: MonArgent; onGoArgent: () => void;
 };
 
-const COPY: Record<Sujet, { meta: string; title: string }> = {
-  argent: { meta: 'Simulateur 2026 : cotisations, impôts, TVA et taxes', title: 'Où va mon argent ?' },
-  aide: { meta: 'Aide publique au développement, 2024, source OCDE', title: 'Où va l’aide française à l’étranger ?' },
-  marches: { meta: 'Achats publics, offre unique, source data.economie.gouv.fr', title: 'Qui achète sans vraie concurrence ?' },
-  prix: { meta: 'Prix à l’unité, premier relevé, documents d’achats publics', title: 'Combien coûte une chaise d’école ?' },
+const COPY: Record<Sujet, { meta: string; title: string; titleDetaille: string }> = {
+  argent: { meta: 'Simulateur 2026 : cotisations, impôts, TVA et taxes', title: 'Où vont mes impôts ? Calcule ta part', titleDetaille: 'Combien je paie d’impôts et de cotisations ?' },
+  aide: { meta: 'Aide publique au développement, 2024, source OCDE', title: 'Où va l’aide française à l’étranger ?', titleDetaille: 'Quels pays reçoivent l’aide française ?' },
+  marches: { meta: 'Achats publics, offre unique, source data.economie.gouv.fr', title: 'Qui achète sans vraie concurrence ?', titleDetaille: 'Quels acheteurs publics reçoivent une seule offre ?' },
+  prix: { meta: 'Prix à l’unité, premier relevé, documents d’achats publics', title: 'Combien coûte une chaise d’école ?', titleDetaille: 'Comment ces prix sont-ils relevés ?' },
 };
 
 const euros = (n: number) => `${frNum(n, n < 100 ? 2 : 0)} €`;
@@ -81,7 +81,7 @@ export function Hero(p: Props) {
       <div key={sujet} className={`ui-hero__grid${ticket ? '' : ' ui-hero__grid--solo'}${fondu}`}>
         <div className="ui-hero__text">
           <p className="ui-hero__meta">{c.meta}</p>
-          <h1>{nbsp(c.title)}</h1>
+          <h1>{nbsp(simple ? c.title : c.titleDetaille)}</h1>
           <EnClair {...p} />
           {(sujet === 'aide' || sujet === 'prix') && simple && <MaPart {...p} />}
           {sujet !== 'argent' && <SourcesDe {...p} />}
