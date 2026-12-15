@@ -1,14 +1,81 @@
 /* Base : reset léger + typographie. Utilise uniquement les tokens. */
 /* Polices libres (OFL) de l'identité « ticket de caisse » : Archivo Narrow (titres), Atkinson Hyperlegible Next (texte), Courier Prime (chiffres de ticket). */
-@import '@fontsource/archivo-narrow/latin-500.css';
-@import '@fontsource/archivo-narrow/latin-600.css';
-@import '@fontsource/archivo-narrow/latin-ext-500.css';
-@import '@fontsource/archivo-narrow/latin-ext-600.css';
-@import '@fontsource/archivo-narrow/latin-ext-700.css';
-@import '@fontsource/courier-prime/latin-400.css';
-@import '@fontsource/courier-prime/latin-700.css';
-@import '@fontsource/courier-prime/latin-ext-400.css';
-@import '@fontsource/courier-prime/latin-ext-700.css';
+
+/* Toutes les polices en « font-display: optional » : si une police n'est pas arrivée à temps, la police de secours reste affichée
+   pour cette page, sans changement de forme au milieu du chargement (le « swap » d'Archivo Narrow 600 et de Courier Prime décalait <main> :
+   décalage de mise en page, CLS). Les fichiers sont copiés de @fontsource (latin et latin-ext), seul font-display change. */
+/* archivo-narrow-latin-500-normal */
+@font-face {
+  font-family: 'Archivo Narrow';
+  font-style: normal;
+  font-display: optional;
+  font-weight: 500;
+  src: url(@fontsource/archivo-narrow/files/archivo-narrow-latin-500-normal.woff2) format('woff2'), url(@fontsource/archivo-narrow/files/archivo-narrow-latin-500-normal.woff) format('woff');
+}
+/* archivo-narrow-latin-600-normal */
+@font-face {
+  font-family: 'Archivo Narrow';
+  font-style: normal;
+  font-display: optional;
+  font-weight: 600;
+  src: url(@fontsource/archivo-narrow/files/archivo-narrow-latin-600-normal.woff2) format('woff2'), url(@fontsource/archivo-narrow/files/archivo-narrow-latin-600-normal.woff) format('woff');
+}
+/* archivo-narrow-latin-ext-500-normal */
+@font-face {
+  font-family: 'Archivo Narrow';
+  font-style: normal;
+  font-display: optional;
+  font-weight: 500;
+  src: url(@fontsource/archivo-narrow/files/archivo-narrow-latin-ext-500-normal.woff2) format('woff2'), url(@fontsource/archivo-narrow/files/archivo-narrow-latin-ext-500-normal.woff) format('woff');
+}
+/* archivo-narrow-latin-ext-600-normal */
+@font-face {
+  font-family: 'Archivo Narrow';
+  font-style: normal;
+  font-display: optional;
+  font-weight: 600;
+  src: url(@fontsource/archivo-narrow/files/archivo-narrow-latin-ext-600-normal.woff2) format('woff2'), url(@fontsource/archivo-narrow/files/archivo-narrow-latin-ext-600-normal.woff) format('woff');
+}
+/* archivo-narrow-latin-ext-700-normal */
+@font-face {
+  font-family: 'Archivo Narrow';
+  font-style: normal;
+  font-display: optional;
+  font-weight: 700;
+  src: url(@fontsource/archivo-narrow/files/archivo-narrow-latin-ext-700-normal.woff2) format('woff2'), url(@fontsource/archivo-narrow/files/archivo-narrow-latin-ext-700-normal.woff) format('woff');
+}
+/* courier-prime-latin-400-normal */
+@font-face {
+  font-family: 'Courier Prime';
+  font-style: normal;
+  font-display: optional;
+  font-weight: 400;
+  src: url(@fontsource/courier-prime/files/courier-prime-latin-400-normal.woff2) format('woff2'), url(@fontsource/courier-prime/files/courier-prime-latin-400-normal.woff) format('woff');
+}
+/* courier-prime-latin-700-normal */
+@font-face {
+  font-family: 'Courier Prime';
+  font-style: normal;
+  font-display: optional;
+  font-weight: 700;
+  src: url(@fontsource/courier-prime/files/courier-prime-latin-700-normal.woff2) format('woff2'), url(@fontsource/courier-prime/files/courier-prime-latin-700-normal.woff) format('woff');
+}
+/* courier-prime-latin-ext-400-normal */
+@font-face {
+  font-family: 'Courier Prime';
+  font-style: normal;
+  font-display: optional;
+  font-weight: 400;
+  src: url(@fontsource/courier-prime/files/courier-prime-latin-ext-400-normal.woff2) format('woff2'), url(@fontsource/courier-prime/files/courier-prime-latin-ext-400-normal.woff) format('woff');
+}
+/* courier-prime-latin-ext-700-normal */
+@font-face {
+  font-family: 'Courier Prime';
+  font-style: normal;
+  font-display: optional;
+  font-weight: 700;
+  src: url(@fontsource/courier-prime/files/courier-prime-latin-ext-700-normal.woff2) format('woff2'), url(@fontsource/courier-prime/files/courier-prime-latin-ext-700-normal.woff) format('woff');
+}
 
 /* Les 2 polices du premier écran (préchargées dans le <head>, voir vite.config.ts) en « font-display: optional » :
    si elles ne sont pas arrivées à temps, la police de secours reste affichée, sans saut de mise en page. */

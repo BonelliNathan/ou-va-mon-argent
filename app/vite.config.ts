@@ -5,11 +5,14 @@ import { resolve } from 'node:path'
 import { BASE_PATH, SITE_URL } from './site.config.mjs'
 
 /**
- * Précharge les 2 polices vues dès le premier écran (texte courant et titres, alphabet latin de base) :
+ * Précharge les polices vues dès le premier écran (texte courant et titres, alphabet latin de base) :
  * elles arrivent plus tôt, le texte change moins de forme pendant le chargement (moins de décalage visuel).
  */
 function prechargerPolices(): Plugin {
-  const motifs = [/atkinson-hyperlegible-next-latin-wght-normal-.*\.woff2$/, /archivo-narrow-latin-700-normal-.*\.woff2$/]
+  const motifs = [
+    /atkinson-hyperlegible-next-latin-wght-normal-.*\.woff2$/, /archivo-narrow-latin-700-normal-.*\.woff2$/,
+    /archivo-narrow-latin-600-normal-.*\.woff2$/, /courier-prime-latin-(400|700)-normal-.*\.woff2$/,
+  ]
   return {
     name: 'precharger-polices',
     transformIndexHtml: {
