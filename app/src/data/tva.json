@@ -1,0 +1,84 @@
+{
+ "meta": {
+  "note": "Généré par data/tva/build_tva.py. Aucun chiffre saisi à la main.",
+  "unite_de_comptage": "entites",
+  "unite": "millions d’euros"
+ },
+ "annee": 2026,
+ "source": "Loi n° 2026-103 du 19 février 2026 de finances pour 2026, état A (article 147), « Voies et moyens », budget général, recettes fiscales",
+ "source_url": "https://www.assemblee-nationale.fr/dyn/17/textes/l17t0227_texte-adopte-seance",
+ "fichier": "data/simulateur/lfi2026-texte-adopte.html",
+ "sha256": "2c0622c5555f0d10d36ebdab7017dd87ef95f7feee7d4056eea1c949909e1d6b",
+ "total_recettes_fiscales_nettes_meur": 363603.0,
+ "tva_meur": 99805.2,
+ "tva_part_pct": 27.45,
+ "ir_part_pct": 27.46,
+ "lignes": [
+  {
+   "code": "11",
+   "libelle": "Impôt net sur le revenu",
+   "meur": 99836.2,
+   "part_pct": 27.46
+  },
+  {
+   "code": "12",
+   "libelle": "Autres impôts directs perçus par voie d’émission de rôles",
+   "meur": 2414.3,
+   "part_pct": 0.66
+  },
+  {
+   "code": "13",
+   "libelle": "Impôt net sur les sociétés",
+   "meur": 61628.8,
+   "part_pct": 16.95
+  },
+  {
+   "code": "13 bis",
+   "libelle": "Contribution sociale sur les bénéfices des sociétés",
+   "meur": 1411.0,
+   "part_pct": 0.39
+  },
+  {
+   "code": "13 ter",
+   "libelle": "Contribution de la Caisse des dépôts et consignations représentative de l’impôt sur les sociétés",
+   "meur": 374.0,
+   "part_pct": 0.1
+  },
+  {
+   "code": "13 quater",
+   "libelle": "Impôt minimum mondial à 15 % - pilier 2",
+   "meur": 500.0,
+   "part_pct": 0.14
+  },
+  {
+   "code": "14",
+   "libelle": "Autres impôts directs et taxes assimilées",
+   "meur": 39891.2,
+   "part_pct": 10.97
+  },
+  {
+   "code": "15",
+   "libelle": "Accises sur les énergies",
+   "meur": 25290.1,
+   "part_pct": 6.96
+  },
+  {
+   "code": "16",
+   "libelle": "Taxe sur la valeur ajoutée nette",
+   "meur": 99805.2,
+   "part_pct": 27.45
+  },
+  {
+   "code": "17",
+   "libelle": "Enregistrement, timbre, autres contributions et taxes indirectes",
+   "meur": 42913.8,
+   "part_pct": 11.8
+  },
+  {
+   "code": "18",
+   "libelle": "Autres remboursements et dégrèvements d’impôts d’État",
+   "meur": -10461.7,
+   "part_pct": -2.88
+  }
+ ]
+}
