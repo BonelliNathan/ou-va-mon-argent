@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import niches from '../data/niches.json' with { type: 'json' };
-import { NOT_FOUND, ROUTES, faqJsonLd, indexable, jsonLd } from '../routes.ts';
+import { NOT_FOUND, ROUTES, faqJsonLd, indexable, jsonLd, nettoyerReponse } from '../routes.ts';
 
 const SITE_URL = 'https://ou-va-mon-argent.fr';
 
@@ -53,6 +53,20 @@ describe('garde-fous SEO et données structurées des routes', () => {
       for (const e of fil?.itemListElement ?? []) {
         assert.ok(e.name && e.item?.name && e.item['@id'], `${r.path} : élément du fil d’Ariane sans nom`);
       }
+    }
+  });
+
+  it('retire « Retour en haut » du texte des réponses du JSON-LD FAQPage', () => {
+    assert.equal(nettoyerReponse('Une réponse. Retour en haut'), 'Une réponse.');
+    const faq = faqJsonLd([{ question: 'Q ?', answer: 'Texte.  Retour en haut' }]) as { mainEntity: Array<{ acceptedAnswer: { text: string } }> };
+    assert.equal(faq.mainEntity[0].acceptedAnswer.text, 'Texte.');
+  });
+
+  it('déclare les trois pages guides, indexables et avec un titre en question', () => {
+    for (const chemin of ['/ou-vont-mes-impots/', '/dette-publique/', '/a-quoi-sert-la-tva/']) {
+      const r = ROUTES.find((x) => x.path === chemin);
+      assert.ok(r && indexable(r), chemin);
+      assert.match(r.title, /\?/, `${chemin} : titre sans question`);
     }
   });
 

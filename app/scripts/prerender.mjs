@@ -97,8 +97,17 @@ try {
         }
         if (q && ans.length) faq.push({ question: q, answer: ans.join(' ') });
       }
+      // Pages guides : la FAQ visible est le bloc [data-faq] (question en h3, réponse dans le même conteneur).
+      const blocFaq = document.querySelector('[data-faq]');
+      if (blocFaq) {
+        faq.length = 0;
+        for (const h of blocFaq.querySelectorAll('h3')) {
+          const reponse = [...h.parentElement.children].filter((e) => e !== h).map(txt).filter(Boolean).join(' ');
+          if (reponse) faq.push({ question: txt(h), answer: reponse });
+        }
+      }
       const h1 = [...document.querySelectorAll('h1')].map(txt);
-      return { html: '<!doctype html>\n' + de.outerHTML, md: md.join('\n\n'), faq, h1 };
+      return { html: '<!doctype html>\n' + de.outerHTML, md: md.join('\n\n'), faq, h1, faqVisible: !!blocFaq };
     });
     pages.push({ r, ...out });
   }
@@ -119,9 +128,9 @@ const fichierDe = (r) => (r === NOT_FOUND ? '404.html' : path.join(r.path.slice(
 // Feuille de style intégrée dans chaque page (environ 10 Ko compressés) : pas de requête qui bloque le premier affichage.
 const enLigne = (html) => html.replace(/<link rel="stylesheet"[^>]*href="([^"]+\.css)"[^>]*>/, (_m, href) =>
   `<style>${fs.readFileSync(path.join(dist, href.slice(BASE_PATH.length))).toString().replace(/<\/style/gi, '<\\/style')}</style>`);
-for (const { r, html, md, faq } of pages) {
+for (const { r, html, md, faq, faqVisible } of pages) {
   let finalHtml = html;
-  if (r.page === 'questions' && faq?.length) {
+  if ((r.page === 'questions' || faqVisible) && faq?.length) {
     finalHtml = finalHtml.replace(
       /(<script id="ld-json" type="application\/ld\+json">)([\s\S]*?)(<\/script>)/,
       (_m, open, raw, close) => {
