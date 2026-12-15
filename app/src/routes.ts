@@ -1,12 +1,14 @@
 // Table des pages : chemin, vue, titre, description, indexation. Lu aussi par scripts/prerender.mjs (Node) ;
 // les montants des descriptions SEO viennent des JSON générés, sans aucun chiffre écrit en dur.
 import europe from './data/europe.json' with { type: 'json' };
+import faqChiffres from './data/faq-chiffres.json' with { type: 'json' };
+import tva from './data/tva.json' with { type: 'json' };
 import niches from './data/niches.json' with { type: 'json' };
 import prelevements from './data/prelevements.json' with { type: 'json' };
 import recap from './data/recap.json' with { type: 'json' };
 import retraites from './data/retraites.json' with { type: 'json' };
 
-export type Page = 'accueil' | 'recap' | 'niches' | 'retraites' | 'deputes' | 'eurodeputes' | 'europe' | 'aide' | 'marches' | 'prix' | 'argent' | 'methode' | 'questions' | 'donnees' | 'accessibilite' | 'facile' | 'introuvable';
+export type Page = 'accueil' | 'recap' | 'niches' | 'retraites' | 'deputes' | 'eurodeputes' | 'europe' | 'aide' | 'marches' | 'prix' | 'argent' | 'guide' | 'dette' | 'tva' | 'methode' | 'questions' | 'donnees' | 'accessibilite' | 'facile' | 'introuvable';
 export type RouteDef = {
   path: string;
   page: Page;
@@ -32,6 +34,13 @@ const PO_MD = fmtFr(prelevements.total_md_arrondi).replace(/\B(?=(\d{3})+(?!\d))
 const PO_PIB = fmtFr(prelevements.pct_pib_arrondi);
 const DETTE_MD = fmtFr(recap.dette.md).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
 const DETTE_PIB = fmtFr(recap.dette.pct_pib);
+const SEP_MILLIERS = (s: string) => s.replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+const DEPENSE_PUBLIQUE_MD = SEP_MILLIERS(String(Math.round(faqChiffres.depense_publique.total_md)));
+const DEPENSE_PUBLIQUE_ANNEE = faqChiffres.depense_publique.annee;
+const DETTE_PAR_HABITANT = SEP_MILLIERS(String(faqChiffres.dette.par_habitant_eur));
+const TVA_PO_MD = fmtFr(Math.round(faqChiffres.prelevements.tva_md));
+const TVA_PO_PCT = fmtFr(Math.round(faqChiffres.prelevements.pct_tva));
+const TVA_ETAT_PCT = fmtFr(Math.round(tva.tva_part_pct));
 const EU_VERSE_MD = fmtMd(europe.france_2025.contribution_nette_meur);
 const EU_RETOUR_MD = fmtFr(europe.france_2025.retours_texte_md);
 const EU_SOLDE_MD = fmtFr(Math.abs(europe.france_2025.solde_comptable_texte_md));
@@ -43,6 +52,15 @@ export const ROUTES: RouteDef[] = [
   { path: '/ticket-de-la-france/', page: 'recap', mode: 'simple', og: 'og/ticket-de-la-france.png', data: ['simulateur.json'],
     title: `Budget et dette de la France : combien ? · ${SITE}`,
     description: `Combien l’État reçoit, dépense et doit : prélèvements obligatoires (${PO_PIB} % du PIB), dette (${DETTE_MD} Md€, ${DETTE_PIB} % du PIB) et intérêts, avec les sources.` },
+  { path: '/ou-vont-mes-impots/', page: 'guide', mode: 'simple', data: ['simulateur.json'],
+    title: `Où vont mes impôts ? Le guide complet · ${SITE}`,
+    description: `Où vont les ${DEPENSE_PUBLIQUE_MD} Md€ de dépense publique de ${DEPENSE_PUBLIQUE_ANNEE} ? Protection sociale, santé, école, défense : tout l’argent de l’État, de la Sécu et des communes, sourcé.` },
+  { path: '/dette-publique/', page: 'dette', mode: 'simple', data: [],
+    title: `À combien s’élève la dette de la France ? · ${SITE}`,
+    description: `La dette publique de la France atteint ${DETTE_MD} Md€ (${DETTE_PIB} % du PIB), soit ${DETTE_PAR_HABITANT} € par habitant. Qui la détient, combien coûtent les intérêts : chiffres officiels.` },
+  { path: '/a-quoi-sert-la-tva/', page: 'tva', mode: 'simple', data: [],
+    title: `À quoi sert la TVA en France ? · ${SITE}`,
+    description: `La TVA rapporte ${TVA_PO_MD} Md€ par an et pèse ${TVA_PO_PCT} % des prélèvements obligatoires, ${TVA_ETAT_PCT} % des recettes fiscales de l’État. Comment elle marche, et qui en profite.` },
   { path: '/niches-fiscales/', page: 'niches', mode: 'simple', og: 'og/niches-fiscales.png', data: [],
     title: `Combien coûtent les niches fiscales ? · ${SITE}`,
     description: `Une niche fiscale est une réduction d’impôt. Elles coûtent environ ${NICHES_MD} Md€ de recettes en ${ANNEE_NICHES} : les plus grosses, qui en profite, et les sources.` },
@@ -145,6 +163,9 @@ const LABELS_ARIANE: Record<Page, string> = {
   marches: 'Marchés publics',
   prix: 'Prix unitaires',
   argent: 'Simulateur',
+  guide: 'Où vont mes impôts',
+  dette: 'Dette publique',
+  tva: 'TVA',
   methode: 'Méthode',
   questions: 'Questions fréquentes',
   donnees: 'Données ouvertes',
@@ -163,6 +184,9 @@ const CITATIONS: Partial<Record<Page, string[]>> = {
   aide: [recap.aide.source_url],
   marches: [URL_DECP],
   prix: [URL_DECP],
+  guide: [faqChiffres.depense_publique.source_url, prelevements.source_url],
+  dette: [recap.dette.source_url, 'https://ec.europa.eu/eurostat/databrowser/view/gov_10a_main/default/table?lang=fr'],
+  tva: [tva.source_url, prelevements.source_url],
   methode: [prelevements.source_url, 'https://www.cor-retraites.fr/', recap.aide.source_url],
 };
 
@@ -185,6 +209,11 @@ function breadcrumb(r: RouteDef, siteUrl: string): object {
   return { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: items };
 }
 
+/** Retire du texte d'une réponse les liens de navigation (« Retour en haut ») que la page ajoute sous chaque section. */
+export function nettoyerReponse(texte: string): string {
+  return texte.replace(/\s*Retour en haut/g, '').replace(/\s+/g, ' ').trim();
+}
+
 /** Construit un bloc JSON-LD FAQPage à partir des paires question / réponse visibles sur /questions-frequentes/. */
 export function faqJsonLd(items: Array<{ question: string; answer: string }>): object {
   return {
@@ -194,7 +223,7 @@ export function faqJsonLd(items: Array<{ question: string; answer: string }>): o
     mainEntity: items.map(({ question, answer }) => ({
       '@type': 'Question',
       name: question,
-      acceptedAnswer: { '@type': 'Answer', text: answer },
+      acceptedAnswer: { '@type': 'Answer', text: nettoyerReponse(answer) },
     })),
   };
 }
