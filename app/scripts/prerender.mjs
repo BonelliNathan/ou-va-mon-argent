@@ -42,6 +42,9 @@ try {
       // Préchargements ajoutés à l'exécution (vue à graphique chargée à la demande) : retirés. main.tsx la demande
       // dès le démarrage ; en indice statique, elle ralentirait le premier affichage (et pointerait vers le serveur local).
       for (const l of document.querySelectorAll('link[rel="modulepreload"][as="script"]')) l.remove();
+      // Script de l'application et préchargements ajoutés par le chargeur du <head> (vite.config.ts) après l'événement load :
+      // le HTML pré-rendu garde le chargeur, pas son résultat (sinon le script serait demandé deux fois, et avant l'affichage).
+      for (const l of document.querySelectorAll('[data-chargeur]')) l.remove();
       // Éléments à shadow DOM (compteurs NumberFlow) : on garde leur valeur en texte.
       for (const el of document.querySelectorAll('*')) {
         if (el.shadowRoot) {
