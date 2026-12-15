@@ -34,7 +34,7 @@ export function Tva() {
 
         <Card id="comment" kicker="Le principe" title={`Comment fonctionne la TVA${NB}?`}
           desc="La question : qui paie, et qui encaisse ? À chaque étape, de la fabrication à la vente, l’entreprise ajoute la TVA à son prix. Elle reverse à l’État la différence entre la TVA qu’elle a encaissée et celle qu’elle a payée à ses fournisseurs.">
-          <div className="ui-prose">
+          <div className="ui-prose ui-guide-fin">
             <p>Au bout de la chaîne, c’est le client qui supporte toute la TVA : <Terme t="HT">hors taxes</Terme>, le prix est plus bas ; <Terme t="TTC">toutes taxes comprises</Terme>, il inclut la TVA. Les taux sont différents selon les produits : certains sont plus taxés que d’autres.</p>
           </div>
         </Card>
@@ -43,11 +43,11 @@ export function Tva() {
           desc={<>La question : sur chaque euro d’impôt que l’État encaisse, combien vient de la TVA ? Voici les <Terme t="recettes fiscales nettes">recettes fiscales nettes</Terme> du budget de l’État prévues pour {tva.annee}, soit {mdEur(tva.total_recettes_fiscales_nettes_meur / 1000)}.</>}>
           <TableWrap label={`Recettes fiscales nettes de l’État prévues pour ${tva.annee}`}>
             <table className="ui-table">
-              <caption className="ui-sr-only">Recettes fiscales nettes de l’État prévues pour {tva.annee}</caption>
-              <thead><tr><th scope="col">Impôt</th><th scope="col" className="num">Pour {SUR_CENT}</th><th scope="col" className="num">Total</th></tr></thead>
+              <caption className="sr-only">Recettes fiscales nettes de l’État prévues pour {tva.annee}</caption>
+              <thead><tr><th scope="col">Impôt</th><th scope="col" className="num">Pour {SUR_CENT}</th></tr></thead>
               <tbody>
                 {lignes.map((l) => (
-                  <tr key={l.libelle}><td>{l.libelle}</td><td className="num tnum">{eur(l.pct)}</td><td className="num tnum">{mdEur(l.meur / 1000)}</td></tr>
+                  <tr key={l.libelle}><td>{l.libelle}</td><td className="num tnum">{eur(l.pct)}<br /><span className="dp-petit">{mdEur(l.meur / 1000)}</span></td></tr>
                 ))}
               </tbody>
             </table>
@@ -57,7 +57,7 @@ export function Tva() {
 
         <Card id="ou-va" kicker="Où elle va" title={`La TVA va-t-elle seulement à l’État${NB}?`}
           desc={<>La question : tout l’argent de la TVA arrive-t-il dans le budget de l’État ? Non. La TVA « nette » ci-dessus est la part qui reste à l’État. La TVA totale est plus grande ({mdEur(po.tva_md)} en {po.annee}, Insee) : une partie est reversée à la Sécurité sociale et aux collectivités locales.</>}>
-          <p className="ui-prose">Le site n’a pas encore le détail chiffré de ces parts. Les deux montants ne portent pas sur la même année : il ne faut pas les soustraire.</p>
+          <p className="ui-prose ui-guide-fin">Le site n’a pas encore le détail chiffré de ces parts. Les deux montants ne portent pas sur la même année : il ne faut pas les soustraire.</p>
         </Card>
 
         <Card id="taux-reduits" kicker="Les exceptions" title={`Les taux réduits coûtent-ils cher${NB}?`}

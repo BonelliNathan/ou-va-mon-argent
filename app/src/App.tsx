@@ -7,12 +7,12 @@ import { EnSavoirPlus } from './components/EnSavoirPlus';
 import { Accueil } from './components/Accueil';
 import { Europe } from './components/Europe';
 import { Niches } from './components/Niches';
-import { Guide } from './components/Guide';
-import { DettePublique } from './components/DettePublique';
-import { Tva } from './components/Tva';
 import { Recap } from './components/Recap';
 import { Retraites } from './components/Retraites';
 const Deputes = lazy(() => import('./components/Deputes').then((m) => ({ default: m.Deputes })));
+const Guide = lazy(() => import('./components/Guide').then((m) => ({ default: m.Guide })));
+const DettePublique = lazy(() => import('./components/DettePublique').then((m) => ({ default: m.DettePublique })));
+const Tva = lazy(() => import('./components/Tva').then((m) => ({ default: m.Tva })));
 const Eurodeputes = lazy(() => import('./components/Eurodeputes').then((m) => ({ default: m.Eurodeputes })));
 import { useSimulateur } from './hooks/useSimulateur';
 import { useMonArgent } from './hooks/useMonArgent';
@@ -291,7 +291,7 @@ export default function App() {
             </div>
           </>
         ) : (
-          route.page === 'accueil' ? <Accueil sim={sim} /> : route.page === 'europe' ? <Europe sim={sim} /> : route.page === 'recap' ? <Recap sim={sim} argent={argent} /> : route.page === 'niches' ? <Niches /> : route.page === 'retraites' ? <Retraites /> : route.page === 'deputes' ? <Suspense fallback={<div className="ui-container"><div className="ui-skeleton" style={{ height: 520 }} aria-label="Chargement de la page" /></div>}><Deputes /></Suspense> : route.page === 'eurodeputes' ? <Suspense fallback={<div className="ui-container"><div className="ui-skeleton" style={{ height: 520 }} aria-label="Chargement de la page" /></div>}><Eurodeputes /></Suspense> : route.page === 'guide' ? <Guide sim={sim} /> : route.page === 'dette' ? <DettePublique /> : route.page === 'tva' ? <Tva /> : <ContentPage page={route.page} />
+          route.page === 'accueil' ? <Accueil sim={sim} /> : route.page === 'europe' ? <Europe sim={sim} /> : route.page === 'recap' ? <Recap sim={sim} argent={argent} /> : route.page === 'niches' ? <Niches /> : route.page === 'retraites' ? <Retraites /> : route.page === 'deputes' ? <Suspense fallback={<div className="ui-container"><div className="ui-skeleton" style={{ height: 520 }} aria-label="Chargement de la page" /></div>}><Deputes /></Suspense> : route.page === 'eurodeputes' ? <Suspense fallback={<div className="ui-container"><div className="ui-skeleton" style={{ height: 520 }} aria-label="Chargement de la page" /></div>}><Eurodeputes /></Suspense> : route.page === 'guide' || route.page === 'dette' || route.page === 'tva' ? <Suspense fallback={<div className="ui-container"><div className="ui-skeleton" style={{ height: 520 }} aria-label="Chargement de la page" /></div>}>{route.page === 'guide' ? <Guide sim={sim} /> : route.page === 'dette' ? <DettePublique /> : <Tva />}</Suspense> : <ContentPage page={route.page} />
         )}
         <EnSavoirPlus page={route.page} />
       </main>

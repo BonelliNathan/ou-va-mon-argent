@@ -1006,3 +1006,8 @@ main { padding-bottom: var(--sp-16); }
 .ret-sim__scen { list-style: none; padding: 0; margin: 0; }
 .ret-sim__scen li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 var(--sp-2); padding: var(--sp-1) 0; border-bottom: 1px dashed var(--c-line); font-size: var(--fs-sm); }
 
+
+/* Pages guides : pas de marge morte sous le dernier paragraphe d'une fiche, ni au-dessus de la première question de la FAQ. */
+.ui-guide-fin, .ui-guide-fin > p:last-child { margin-bottom: 0; }
+[data-faq] > div:first-child > h3 { margin-top: 0; }
+[data-faq] > div:last-child > p:last-child { margin-bottom: 0; }

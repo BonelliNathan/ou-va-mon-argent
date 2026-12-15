@@ -41,7 +41,7 @@ export function DettePublique() {
         <Card id="par-habitant" kicker="Par habitant" title={`Combien chaque habitant doit-il${NB}?`}
           desc="La question : si on partageait la dette entre tous les habitants, combien cela ferait-il ? C’est une division, pas une facture : personne ne reçoit un courrier pour la payer.">
           <p className="ui-keymsg"><strong>À retenir :</strong> {mdEur(d.md)} divisés par {frNum(h.population / 1e6, 1)}{NB}millions d’habitants font environ {eur(h.par_habitant_eur)} par habitant.</p>
-          <p className="ui-prose">La dette est celle de toutes les <Terme t="administrations publiques">administrations publiques</Terme> (Eurostat, {trimestre(d.periode)}). La population est celle au 1<sup>er</sup>{NB}janvier {h.population_date.slice(0, 4)}, un chiffre provisoire de l’<a href={h.population_source_url}>Insee</a>. Les deux dates sont différentes : le résultat est un ordre de grandeur.</p>
+          <p className="ui-prose ui-guide-fin">La dette est celle de toutes les <Terme t="administrations publiques">administrations publiques</Terme> (Eurostat, {trimestre(d.periode)}). La population est celle au 1<sup>er</sup>{NB}janvier {h.population_date.slice(0, 4)}, un chiffre provisoire de l’<a href={h.population_source_url}>Insee</a>. Les deux dates sont différentes : le résultat est un ordre de grandeur.</p>
         </Card>
 
         <Card id="pourquoi" kicker="Pourquoi elle monte" title={`Pourquoi la dette augmente-t-elle${NB}?`}
@@ -49,8 +49,8 @@ export function DettePublique() {
           <p className="ui-keymsg"><strong>À retenir :</strong> la dette était de {mdEur(d.md_avant)} au {trimestre(d.periode_avant)} ({pct(d.pct_pib_avant, 1)} du PIB). Elle a augmenté de {mdEur(hausse)} depuis.</p>
         </Card>
 
-        <DetteInterets />
-        <DetteDetenteurs />
+        <DetteInterets question={`Combien coûtent les intérêts de la dette${NB}?`} />
+        <DetteDetenteurs question={`À qui la France doit-elle cet argent${NB}?`} />
 
         <div className="ui-prose ui-recap__note">
           <CeQueNeDisentPas>

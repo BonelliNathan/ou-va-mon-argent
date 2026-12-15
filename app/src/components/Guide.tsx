@@ -30,14 +30,13 @@ function Tableau({ legende, colonne, lignes }: { legende: string; colonne: strin
     <>
       <TableWrap label={legende}>
         <table className="ui-table">
-          <caption className="ui-sr-only">{legende}</caption>
-          <thead><tr><th scope="col">{colonne}</th><th scope="col" className="num">Pour {SUR_CENT}</th><th scope="col" className="num">Total</th></tr></thead>
+          <caption className="sr-only">{legende}</caption>
+          <thead><tr><th scope="col">{colonne}</th><th scope="col" className="num">Pour {SUR_CENT}</th></tr></thead>
           <tbody>
             {lignes.map((l) => (
               <tr key={l.cle}>
                 <td><strong>{l.nom}</strong>{l.detail && <><br /><span className="dp-petit">{l.detail}</span></>}</td>
-                <td className="num tnum">{eur(l.pct)}</td>
-                <td className="num tnum">{mdEur(l.md, 0)}</td>
+                <td className="num tnum">{eur(l.pct)}<br /><span className="dp-petit">{mdEur(l.md, 0)}</span></td>
               </tr>
             ))}
           </tbody>
@@ -89,7 +88,7 @@ export function Guide({ sim }: { sim: Simulateur | null }) {
 
           <Card id="recettes" kicker="D’où vient l’argent" title={`D’où vient l’argent${NB}?`}
             desc={<>La question : qui finance ces dépenses ? Les <Terme t="prélèvements obligatoires">prélèvements obligatoires</Terme> (impôts, cotisations sociales et CSG) atteignent {mdEur(po.total_md)} en {po.annee}, soit {pct(po.pct_pib, 1)} du PIB. Le reste est emprunté : pour le seul budget de l’État, {mdEur(etat.deficit_a_financer_md)} sont à financer en {etat.annee}.</>}>
-            <p className="ui-prose">Voir le détail sur <a href={href('/ticket-de-la-france/')}>le ticket de la France</a>.</p>
+            <p className="ui-prose ui-guide-fin">Voir le détail sur <a href={href('/ticket-de-la-france/')}>le ticket de la France</a>.</p>
           </Card>
 
           <div className="ui-prose ui-recap__note">

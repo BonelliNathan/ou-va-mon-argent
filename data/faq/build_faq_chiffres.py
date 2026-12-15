@@ -39,7 +39,7 @@ prelevements = {
     'pct_securite_sociale': benef['S1314']['part_pct'], 'pct_etat': benef['S13111']['part_pct'],
     'pct_collectivites': benef['S1313']['part_pct'],
     'pct_autres': round(benef['S13112']['part_pct'] + benef['S212']['part_pct'], 2),
-    'pct_tva': poste['tva']['part_pct'], 'pct_ir': poste['ir']['part_pct'], 'pct_csg': poste['csg']['part_pct'],
+    'pct_tva': poste['tva']['part_pct'], 'pct_tva_recettes_etat': charger('app/src/data/tva.json')['tva_part_pct'], 'pct_ir': poste['ir']['part_pct'], 'pct_csg': poste['csg']['part_pct'],
     'pct_cotisations': poste['cotisations_sociales']['part_pct'],
     'tva_md': poste['tva']['md'], 'ir_md': poste['ir']['md'],
     'secu_recettes_md': benef['S1314']['md'],

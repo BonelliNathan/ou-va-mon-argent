@@ -2,7 +2,6 @@
 // les montants des descriptions SEO viennent des JSON générés, sans aucun chiffre écrit en dur.
 import europe from './data/europe.json' with { type: 'json' };
 import faqChiffres from './data/faq-chiffres.json' with { type: 'json' };
-import tva from './data/tva.json' with { type: 'json' };
 import niches from './data/niches.json' with { type: 'json' };
 import prelevements from './data/prelevements.json' with { type: 'json' };
 import recap from './data/recap.json' with { type: 'json' };
@@ -40,7 +39,7 @@ const DEPENSE_PUBLIQUE_ANNEE = faqChiffres.depense_publique.annee;
 const DETTE_PAR_HABITANT = SEP_MILLIERS(String(faqChiffres.dette.par_habitant_eur));
 const TVA_PO_MD = fmtFr(Math.round(faqChiffres.prelevements.tva_md));
 const TVA_PO_PCT = fmtFr(Math.round(faqChiffres.prelevements.pct_tva));
-const TVA_ETAT_PCT = fmtFr(Math.round(tva.tva_part_pct));
+const TVA_ETAT_PCT = fmtFr(Math.round(faqChiffres.prelevements.pct_tva_recettes_etat));
 const EU_VERSE_MD = fmtMd(europe.france_2025.contribution_nette_meur);
 const EU_RETOUR_MD = fmtFr(europe.france_2025.retours_texte_md);
 const EU_SOLDE_MD = fmtFr(Math.abs(europe.france_2025.solde_comptable_texte_md));
@@ -186,7 +185,7 @@ const CITATIONS: Partial<Record<Page, string[]>> = {
   prix: [URL_DECP],
   guide: [faqChiffres.depense_publique.source_url, prelevements.source_url],
   dette: [recap.dette.source_url, 'https://ec.europa.eu/eurostat/databrowser/view/gov_10a_main/default/table?lang=fr'],
-  tva: [tva.source_url, prelevements.source_url],
+  tva: [recap.etat_2026.source_url, prelevements.source_url],
   methode: [prelevements.source_url, 'https://www.cor-retraites.fr/', recap.aide.source_url],
 };
 
