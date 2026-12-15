@@ -10,6 +10,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { BASE_PATH, SITE_URL } from '../site.config.mjs';
 import { ROUTES, NOT_FOUND, indexable, faqJsonLd } from '../src/routes.ts';
+import { problemesDeH1 } from '../src/lib/h1Uniques.ts';
 import nichesData from '../src/data/niches.json' with { type: 'json' };
 import prelevementsData from '../src/data/prelevements.json' with { type: 'json' };
 import recapData from '../src/data/recap.json' with { type: 'json' };
@@ -96,7 +97,8 @@ try {
         }
         if (q && ans.length) faq.push({ question: q, answer: ans.join(' ') });
       }
-      return { html: '<!doctype html>\n' + de.outerHTML, md: md.join('\n\n'), faq };
+      const h1 = [...document.querySelectorAll('h1')].map(txt);
+      return { html: '<!doctype html>\n' + de.outerHTML, md: md.join('\n\n'), faq, h1 };
     });
     pages.push({ r, ...out });
   }
@@ -104,6 +106,10 @@ try {
   await browser.close();
   stop();
 }
+
+// Un seul H1 par page, jamais le même sur deux pages : sinon le build s'arrête.
+const h1Problemes = problemesDeH1(pages.map(({ r, h1 }) => ({ chemin: r.path, h1 })));
+if (h1Problemes.length) throw new Error('H1 invalides :\n' + h1Problemes.join('\n'));
 
 const today = new Date().toISOString().slice(0, 10);
 const abs = (p) => SITE_URL + p;
