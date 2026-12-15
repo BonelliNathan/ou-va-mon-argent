@@ -1,0 +1,22 @@
+{
+  "_lisez-moi": "Plafonds en octets gzip, par fichier (nom sans empreinte). Taille du 14 décembre 2026 + environ 4 % de marge ; analytics-envoi : 5 000 octets au plus. Voir scripts/budget-check.mjs.",
+  "defaut": 8000,
+  "fichiers": {
+    "index": 141500, "index.css": 17300,
+    "Deputes": 82000,
+    "react": 70000,
+    "Eurodeputes": 62500,
+    "SimpleView": 6900,
+    "Partage": 6500,
+    "DetailedView": 4650,
+    "MarchesView": 3500,
+    "PrixUnitairesView": 3000,
+    "analytics-envoi": 5000,
+    "analytics": 1900,
+    "deputes": 1200,
+    "RowCards": 600,
+    "rolldown-runtime": 400,
+    "aidePays": 350,
+    "search": 250
+  }
+}
