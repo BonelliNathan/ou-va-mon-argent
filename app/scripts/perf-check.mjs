@@ -46,7 +46,7 @@ try {
   const avantCharge = mesures.filter((r) => r.instant < charge);
   verifier(avantCharge.length === 0, `aucune requête de mesure d'audience avant load (${avantCharge.length} trouvée(s))`);
   verifier(mesures.length > 0 && mesures.every((r) => r.instant >= charge), 'le script d\'envoi est demandé après load');
-  verifier(recus.some((r) => r.url.startsWith('/batch')) || (await page.evaluate(() => true)), 'la mesure d\'audience est chargée et active');
+  verifier(mesures.some((r) => /analytics-envoi/.test(r.url)), 'la mesure d\'audience est chargée (script d\'envoi demandé)');
   verifier(lcp > 0 && lcp <= LCP_MAX_MS, `LCP de /mon-argent/ en mobile bridé, analytics activé : ${Math.round(lcp)} ms (max ${LCP_MAX_MS})`);
   await page.close(); // pagehide : l'envoi par lots part
   await new Promise((r) => setTimeout(r, 500));
