@@ -53,7 +53,9 @@ describe('ticket de la France : chiffres cohérents avec l’article 147', () =>
   it('libellés : un déficit, pas un emprunt ; l’écart avec le budget général est expliqué', () => {
     assert.doesNotMatch(recapTsx, /à emprunter|doit emprunter/);
     assert.match(recapTsx, /Déficit de l’État en 2026, à financer par l’emprunt/);
-    assert.match(recapTsx, /budgets annexes et les comptes spéciaux/);
+    assert.match(recapTsx, /label="Autres comptes de l’État"/);
+    assert.match(recapTsx, /E\.budgets_annexes_meur/);
+    assert.match(recapTsx, /E\.comptes_speciaux_meur/);
     assert.match(recapTsx, /E\.solde_general_meur - E\.solde_budget_general_meur/);
   });
 });
