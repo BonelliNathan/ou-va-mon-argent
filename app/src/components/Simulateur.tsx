@@ -367,7 +367,7 @@ export function TicketComplet({ argent, sim }: { argent: MonArgent; sim: Simulat
   const partUE = sim && argent.impot != null ? argent.impot * psr / (totalNet(sim) + psr) : null;
   return (
     <div className={commence ? 'tk' : 'tk tk--vide'}>
-    <Metrics title="Ton ticket" sub="Tout ce que tu paies en un an, estimation 2026" source="Sources : budget 2026, impots.gouv, Urssaf, Insee. Estimation."
+    <Metrics title="Ton ticket" sub="Tout ce que tu paies en un an, estimation 2026" sources={['lfi2026EtatB', 'impots', 'urssaf', 'insee']} estime
       lien={() => `${window.location.origin}${BASE}${argent.mode === 'simple' ? 'mon-argent/' : 'mon-argent/detaille/'}?${versParams(argent.reponses)}`}>
       <MetricPrimary label={fini ? 'Ce que tu paies par an' : 'Pour l’instant, par an'} value={commence ? Math.round(total) : 0} unit="€"
         hint={commence ? `soit ${eur(total / 12)} par mois. ≈ : moyenne nationale ou estimation.` : 'Réponds aux questions : le ticket se remplit.'} />

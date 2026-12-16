@@ -231,7 +231,7 @@ function HeroMetrics({ sujet, aide, marches, prix, sim, argent, onGoArgent }: Pr
     const enFrance = c.en_france_etudiants + c.en_france_refugies_et_autres;
     const psrMd = aide.ue?.budget_ue_2024.psr_ue_execute_md_eur;
     return (
-      <Metrics title={`Ticket : aide ${aide.annee_focus}`} sub="Ce que la France paie, en millions de dollars" source={`Sources : OCDE (DAC1 et DAC2A ${aide.annee_focus}), BCE, Insee`}>
+      <Metrics title={`Ticket : aide ${aide.annee_focus}`} sub="Ce que la France paie, en millions de dollars" sources={['ocde', 'bce', 'insee']}>
         <MetricPrimary label="Aide au développement payée par la France" value={c.total} unit="M $" hint={<>{conv ? `Soit ${frNum(conv.mEur / 1000, 1)} milliards d’euros, environ ${frNum(conv.parHab, 0)} € par habitant (1 € = ${frNum(conv.taux, 4)} $ en ${aide.annee_focus}, taux BCE). ` : ''}= en direct + via les organisations, net des prêts remboursés.</>} />
         <Groupe g="direct" titre="En direct : aide bilatérale">
           <Metric label="Aide bilatérale" value={c.bilateral} unit="M $" hint={`Versée par la France à des pays en développement, avec les opérateurs de l’État (AFD…). Dont ${frNum(enFrance, 0)} M $ dépensés en France (bourses, accueil de réfugiés) et ${frNum(c.en_france_administration, 0)} M $ de frais d’administration comptés à part.`} />
@@ -258,7 +258,7 @@ function HeroMetrics({ sujet, aide, marches, prix, sim, argent, onGoArgent }: Pr
   if (sujet === 'marches' && marches) {
     const r = marches.reference;
     return (
-      <Metrics title={`Ticket : marchés ${marches.meta.annee}`} sub="Part des marchés à offre unique" source="Source : données des achats publics (DECP, data.economie.gouv.fr)">
+      <Metrics title={`Ticket : marchés ${marches.meta.annee}`} sub="Part des marchés à offre unique" sources={['decp']}>
         <MetricPrimary label="Marchés à offre unique" value={r.taux_national_pct} decimals={1} unit="%" hint={`France entière, ${marches.meta.annee}, marchés dont le nombre d’offres est connu`} />
         <Metric label="Sans les achats non mis en concurrence" value={r.taux_national_hors_spmc_pct} decimals={1} unit="%" hint="Procédures « sans publicité ni mise en concurrence » retirées" />
         {r.taux_robuste_national_pct != null && <Metric label="Gros marchés seulement" value={r.taux_robuste_national_pct} decimals={1} unit="%" hint="40 000 € et plus, hors accords-cadres et centrales d’achat" />}
@@ -269,7 +269,7 @@ function HeroMetrics({ sujet, aide, marches, prix, sim, argent, onGoArgent }: Pr
     const acheteurs = new Set(prix.lignes.map((l) => l.acheteur)).size;
     const ch = prix.lignes.filter((l) => l.categorie === 'chaise').map((l) => l.prix_ht);
     return (
-      <Metrics title="Ticket : prix unitaires" sub="Premier relevé, mobilier scolaire" source="Source : documents d’achat publiés par les acheteurs">
+      <Metrics title="Ticket : prix unitaires" sub="Premier relevé, mobilier scolaire" sources={['achats']}>
         {ch.length > 0 && (
           <MetricPrimary label="Chaise d’école : prix relevés" unit="€ HT" hint={`${ch.length} lignes, selon l’année et le modèle`}>
             <span className="tnum">{frNum(Math.min(...ch), 2)}</span><span className="ui-metric__a"> à </span><span className="tnum">{frNum(Math.max(...ch), 2)}</span>

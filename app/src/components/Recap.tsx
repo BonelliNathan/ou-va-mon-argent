@@ -2,6 +2,7 @@
 // Chiffres : src/data/recap.json (data/recap/build_recap.py : loi de finances 2026 art. 147, Insee), europe.json, simulateur.json,
 // public/aide-app.json n'est pas chargé ici : le total d'aide vient de recap.json (copié de aide-app.json au build).
 import type { ReactNode } from 'react';
+import type { SourceId } from '../lib/sources';
 import { href } from '../App';
 import { court, HORS_CHAMP, MISSION_DETTE, repartir, usdVersEurParHabitant, type Simulateur } from '../lib/budget';
 import { frNum } from '../lib/format';
@@ -26,9 +27,10 @@ const NB = '\u00a0';
 const E = recap.etat_2026;
 const md = (meur: number, d = 1) => `${frNum(meur / 1000, d)}${NB}Md€`;
 
-export function Ligne({ label, valeur, voir, fort, sous }: { label: ReactNode; valeur: ReactNode; voir?: { to: string; texte: string }; fort?: boolean; sous?: ReactNode }) {
+/** src : sources de la ligne (sinon celles du ticket) ; estime : chiffre calculé pour toi, pas publié tel quel. Ils font le pied de l'image partagée. */
+export function Ligne({ label, valeur, voir, fort, sous, src, estime }: { label: ReactNode; valeur: ReactNode; voir?: { to: string; texte: string }; fort?: boolean; sous?: ReactNode; src?: SourceId[]; estime?: boolean }) {
   return (
-    <div className="tk-ligne" data-fort={fort || undefined}>
+    <div className="tk-ligne" data-fort={fort || undefined} data-src={src?.join(' ')} data-estime={estime ? 'oui' : undefined}>
       <span className="tk-ligne__label">{label}</span>
       <span className="tk-ligne__dots" aria-hidden="true" />
       <span className="tk-ligne__val tnum">{valeur}</span>
@@ -44,6 +46,8 @@ export function Recap({ sim, argent }: { sim: Simulateur | null; argent: MonArge
   const top = sim ? repartir(sim, 100).slice(0, 5) : [];
   const apd = sim ? usdVersEurParHabitant(sim, recap.aide.total_musd, recap.aide.annee) : null;
   const deficit = -E.solde_budget_general_meur;
+  // Budgets annexes et comptes spéciaux ensemble : solde général − solde du budget général (art. 147). Leur détail n'est pas dans recap.json.
+  const ecartHorsBudgetGeneral = E.solde_general_meur - E.solde_budget_general_meur;
   const ex = sim?.execution_2025?.missions.filter((m) => m.nom !== HORS_CHAMP) ?? [];
   const voteTot = ex.reduce((a, m) => a + m.vote, 0);
   const depTot = ex.reduce((a, m) => a + m.depense, 0);
@@ -66,11 +70,11 @@ export function Recap({ sim, argent }: { sim: Simulateur | null; argent: MonArge
       <div className="ui-container ui-recap">
         <Essentiel phrases={[
           <>Le budget de l’État prévoit {md(E.depenses_meur)} de dépenses.</>,
-          <>Pour boucler ce budget, l’État doit emprunter {frNum(E.deficit_a_financer_md, 1)}{NB}Md€.</>,
+          <>Le déficit de l’État atteint {frNum(E.deficit_a_financer_md, 1)}{NB}Md€ : il est financé par l’emprunt.</>,
           top[0] ? <>Le plus gros poste de dépense est « {court(top[0].nom)} ».</> : <>Le détail par poste est plus bas, sur le ticket.</>,
         ]} />
         <div className="ui-recap__ticket" id="ticket-france" tabIndex={-1}>
-          <Metrics title="Ticket de la France" sub="Budget de l’État 2026, chiffres officiels" source="Sources : loi de finances 2026, Insee, OCDE, Jaune budgétaire, données des achats publics. Estimation."
+          <Metrics title="Ticket de la France" sub="Budget de l’État 2026, chiffres officiels" sources={['lfi2026']}
             lien={() => `${window.location.origin}${href('/ticket-de-la-france/')}${impotArrondi ? `?impot=${impotArrondi}` : ''}`}>
             <div className="tk-groupe">
               <p className="tk-groupe__titre">1. {BLOCS_TICKET[0]}</p>
@@ -79,49 +83,49 @@ export function Recap({ sim, argent }: { sim: Simulateur | null; argent: MonArge
               <Ligne label="Autres recettes" valeur={md(E.recettes_non_fiscales_meur)} />
               <Ligne label="Reversé aux collectivités et à l’UE" valeur={`−${md(E.prelevements_sur_recettes_meur)}`} sous={<>dont {md(europe.psr_ue.lfi_2026_meur)} pour l’Union européenne</>} />
               <Ligne label="Reste pour l’État" valeur={md(E.recettes_nettes_meur)} fort />
-              <Ligne label={<>Niches fiscales : recettes auxquelles l’État renonce</>} valeur={md(niches.total_meur)} sous={<>prévision {niches.meta.annee.replace(' (prévision)', '')}, hors ce ticket</>} voir={{ to: '/niches-fiscales/', texte: 'Voir les plus grosses niches' }} />
+              <Ligne label={<>Niches fiscales : recettes auxquelles l’État renonce</>} valeur={md(niches.total_meur)} src={['budgetVert']} sous={<>prévision {niches.meta.annee.replace(' (prévision)', '')}, hors ce ticket</>} voir={{ to: '/niches-fiscales/', texte: 'Voir les plus grosses niches' }} />
             </div>
             <div className="tk-groupe">
               <p className="tk-groupe__titre">2. {BLOCS_TICKET[1]}</p>
-              <Ligne label={<>Dépenses du <Terme t="budget général">budget général</Terme></>} valeur={md(E.depenses_meur)} sous={<>total de la loi de finances (article 147). <a href="#ecart-budget">Pourquoi pas {md(recap.ecart_budget.etat_b_hors_remboursements_meur)} ?</a></>} fort />
+              <Ligne label={<>Dépenses du <Terme t="budget général">budget général</Terme> (loi de finances)</>} valeur={md(E.depenses_meur)} sous={<>total de la loi de finances (article 147). <a href="#ecart-budget">Pourquoi pas {md(recap.ecart_budget.etat_b_hors_remboursements_meur)} ?</a></>} fort />
               {sim && top.map((m) => (
-                <Ligne key={m.nom} label={<Bulle contenu={<><strong>{m.nom}</strong><br />{infoMission(sim, m.nom).cest} {infoMission(sim, m.nom).finance}</>}>{court(m.nom)}</Bulle>} valeur={`${frNum(m.montant, 1)}${NB}€`} />
+                <Ligne key={m.nom} label={<Bulle contenu={<><strong>{m.nom}</strong><br />{infoMission(sim, m.nom).cest} {infoMission(sim, m.nom).finance}</>}>{court(m.nom)}</Bulle>} valeur={`${frNum(m.montant, 1)}${NB}€`} src={['lfi2026EtatB']} />
               ))}
               <span className="tk-ligne__voir tk-ligne__voir--seul">Chiffres sur 100{NB}€ dépensés. <a href={href('/mon-argent/#missions')}>Toutes les missions →</a></span>
               {sim && <TaPart missions={top.map((m) => m.nom)} impot={impotArrondi} />}
             </div>
             <div className="tk-groupe">
               <p className="tk-groupe__titre">3. {BLOCS_TICKET[2]}</p>
-              <Ligne label={<><Terme t="déficit">Déficit</Terme> de l’État</>} valeur={md(deficit)} sous={<>l’État dépense {md(E.depenses_meur)} et encaisse {md(E.recettes_nettes_meur)}</>} />
-              <Ligne label={<><Terme t="dette publique">Dette publique</Terme>, fin {recap.dette.periode.replace('-Q', '-T')}</>} valeur={`${frNum(recap.dette.md, 1)}${NB}Md€`} sous={<>{frNum(recap.dette.pct_pib, 1)}{NB}% du <Terme t="PIB">PIB</Terme>. Elle compte toutes les <Terme t="administrations publiques">administrations publiques</Terme> (État, Sécurité sociale, collectivités), pas seulement l’État (Eurostat). <a href="#detenteurs">À qui on la doit →</a></>} />
-              {ecartVote != null && <Ligne label="Voté ou dépensé, 2025" valeur={`${ecartVote >= 0 ? '+' : '−'}${frNum(Math.abs(ecartVote), 1)}${NB}%`} sous={<>{frNum(depTot / 1e9, 1)}{NB}Md€ dépensés pour {frNum(voteTot / 1e9, 1)}{NB}Md€ votés, hors remboursements d’impôts</>} voir={{ to: '/mon-argent/#vote-depense', texte: 'Voir l’écart par mission' }} />}
+              <Ligne label={<><Terme t="déficit">Déficit</Terme> du budget général</>} valeur={md(deficit)} sous={<>l’État dépense {md(E.depenses_meur)} et encaisse {md(E.recettes_nettes_meur)}. Avec les budgets annexes et les comptes spéciaux ({ecartHorsBudgetGeneral < 0 ? '−' : '+'}{md(Math.abs(ecartHorsBudgetGeneral))}), le déficit total est de {md(-E.solde_general_meur)}.</>} />
+              <Ligne label={<><Terme t="dette publique">Dette publique</Terme>, fin {recap.dette.periode.replace('-Q', '-T')}</>} valeur={`${frNum(recap.dette.md, 1)}${NB}Md€`} src={['eurostat']} sous={<>{frNum(recap.dette.pct_pib, 1)}{NB}% du <Terme t="PIB">PIB</Terme>. Elle compte toutes les <Terme t="administrations publiques">administrations publiques</Terme> (État, Sécurité sociale, collectivités), pas seulement l’État (Eurostat). <a href="#detenteurs">À qui on la doit →</a></>} />
+              {ecartVote != null && <Ligne src={['plrg2025']} label="Voté ou dépensé, 2025" valeur={`${ecartVote >= 0 ? '+' : '−'}${frNum(Math.abs(ecartVote), 1)}${NB}%`} sous={<>{frNum(depTot / 1e9, 1)}{NB}Md€ dépensés pour {frNum(voteTot / 1e9, 1)}{NB}Md€ votés, hors remboursements d’impôts</>} voir={{ to: '/mon-argent/#vote-depense', texte: 'Voir l’écart par mission' }} />}
             </div>
             <div className="tk-groupe">
               <p className="tk-groupe__titre">4. {BLOCS_TICKET[3]}</p>
               <Ligne label="Versé au budget de l’UE, 2026" valeur={md(europe.psr_ue.lfi_2026_meur)} />
-              <Ligne label="Solde net de la France, 2025" valeur={md(F.solde_comptable_meur)} sous={<>versé {md(F.contribution_nette_meur)}, reçu {md(F.retours_meur)}</>} voir={{ to: '/europe/', texte: 'Voir la page Europe' }} />
+              <Ligne src={['jauneUe']} label="Solde net de la France, 2025" valeur={md(F.solde_comptable_meur)} sous={<>versé {md(F.contribution_nette_meur)}, reçu {md(F.retours_meur)}</>} voir={{ to: '/europe/', texte: 'Voir la page Europe' }} />
             </div>
             <div className="tk-groupe">
               <p className="tk-groupe__titre">5. {BLOCS_TICKET[4]}</p>
-              <Ligne label={<><Terme t="APD">Aide au développement</Terme>, 2024</>} valeur={apd ? md(apd.mEur) : '—'} sous={apd ? <>soit {frNum(apd.parHab, 0)}{NB}€ par habitant (OCDE, converti en euros)</> : undefined} voir={{ to: '/aide/', texte: 'Voir l’aide par pays' }} />
+              <Ligne label={<><Terme t="APD">Aide au développement</Terme>, 2024</>} src={['ocde', 'bce', 'insee']} valeur={apd ? md(apd.mEur) : '—'} sous={apd ? <>soit {frNum(apd.parHab, 0)}{NB}€ par habitant (OCDE, converti en euros)</> : undefined} voir={{ to: '/aide/', texte: 'Voir l’aide par pays' }} />
             </div>
             <div className="tk-groupe">
               <p className="tk-groupe__titre">6. {BLOCS_TICKET[5]}</p>
-              <Ligne label="Marchés avec une seule offre" valeur={`${frNum(recap.marches.taux_offre_unique_pct, 1)}${NB}%`} sous={`marchés de ${recap.marches.annee}, un sur ${Math.round(100 / recap.marches.taux_offre_unique_pct)} environ`} voir={{ to: '/marches/', texte: 'Voir les acheteurs' }} />
-              <Ligne label="Prix unitaires relevés" valeur={`${recap.prix.acheteurs_avec_prix_unitaires}${NB}acheteurs`} sous="échantillon trop petit pour un prix moyen" voir={{ to: '/prix/', texte: 'Voir les prix' }} />
+              <Ligne src={['decp']} label="Marchés avec une seule offre" valeur={`${frNum(recap.marches.taux_offre_unique_pct, 1)}${NB}%`} sous={`marchés de ${recap.marches.annee}, un sur ${Math.round(100 / recap.marches.taux_offre_unique_pct)} environ`} voir={{ to: '/marches/', texte: 'Voir les acheteurs' }} />
+              <Ligne src={['achats']} label="Prix unitaires relevés" valeur={`${recap.prix.acheteurs_avec_prix_unitaires}${NB}acheteurs`} sous="échantillon trop petit pour un prix moyen" voir={{ to: '/prix/', texte: 'Voir les prix' }} />
             </div>
             <div className="tk-groupe">
               <p className="tk-groupe__titre">7. {BLOCS_TICKET[6]}</p>
-              <Ligne label="Ce que coûte un député" valeur="voir le ticket" voir={{ to: '/deputes/', texte: 'Indemnité, avantages, hémicycle' }} />
+              <Ligne src={['an']} label="Ce que coûte un député" valeur="voir le ticket" voir={{ to: '/deputes/', texte: 'Indemnité, avantages, hémicycle' }} />
             </div>
             <div className="tk-groupe tk-groupe--employeur">
               <p className="tk-groupe__titre">Et toi ?</p>
               {perso
-                ? <Ligne label="Tes prélèvements par an" valeur={`${frNum(argent.res.totalToi, 0)}${NB}€`} voir={{ to: lienSim, texte: 'Modifier mes réponses' }} sous={impotArrondi ? <PartagerTicket impot={impotArrondi} /> : undefined} />
+                ? <Ligne src={['lfi2026EtatB', 'impots', 'urssaf', 'insee']} estime label="Tes prélèvements par an" valeur={`${frNum(argent.res.totalToi, 0)}${NB}€`} voir={{ to: lienSim, texte: 'Modifier mes réponses' }} sous={impotArrondi ? <PartagerTicket impot={impotArrondi} /> : undefined} />
                 : <Ligne label="Ce que tu paies par an" valeur="···" voir={{ to: '/mon-argent/', texte: 'Calcule-le en 2 minutes' }} />}
             </div>
-            <div className="ui-metric ui-metric--primary tk-total">
-              <div className="ui-metric__label">Total : à emprunter en 2026 pour boucler le budget</div>
+            <div className="ui-metric ui-metric--primary tk-total" data-src="lfi2026 insee">
+              <div className="ui-metric__label">Déficit de l’État en 2026, à financer par l’emprunt</div>
               <div className="ui-metric__big"><Annote>{frNum(E.deficit_a_financer_md, 1)}</Annote><span className="ui-metric__unit">Md€</span></div>
               <div className="ui-metric__hint">{parHab(E.deficit_a_financer_md * 1000) && <>soit {parHab(E.deficit_a_financer_md * 1000)} par habitant. </>}Ce déficit s’ajoute à la dette.</div>
             </div>
