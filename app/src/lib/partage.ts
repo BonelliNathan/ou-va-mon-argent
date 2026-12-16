@@ -51,6 +51,22 @@ export function choisirAvant(lignes: LigneTicket[], k = 2, uniteTotal?: string):
     .slice(0, k).map((x) => x.i).sort((a, b) => a - b);
 }
 
+/** Sigles que l'image ne définit pas : une ligne qui en contient un reste sur le site, où une bulle l'explique. */
+export const SIGLES_NON_DEFINIS = ['DGCL', 'AFM', 'IRFM', 'DFP', 'HATVP', 'PSR', 'APD', 'COFOG', 'DECP'];
+
+/** Année du ticket, lue dans son titre ou son sous-titre (« Montants officiels 2026 ») ; null si aucune. */
+export function anneeDuTicket(titre: string, sous: string): number | null {
+  const m = `${titre} ${sous}`.match(/\b(20\d{2})\b/);
+  return m ? Number(m[1]) : null;
+}
+
+/** Une ligne va sur l'image si elle se comprend seule : aucun sigle non défini, aucune autre année que celle du ticket. */
+export function lisibleSurImage(label: string, annee: number | null): boolean {
+  if (SIGLES_NON_DEFINIS.some((s) => new RegExp(`\\b${s}\\b`).test(label))) return false;
+  if (annee == null) return true;
+  return (label.match(/\b20\d{2}\b/g) ?? []).every((a) => Number(a) === annee);
+}
+
 /** Adresse publique du site : l'image et le lien partagés la portent, même depuis un aperçu local. */
 export const SITE_PUBLIC = 'https://ou-va-mon-argent.fr';
 

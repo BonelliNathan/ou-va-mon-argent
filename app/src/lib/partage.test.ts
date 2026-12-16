@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { LIBELLE_TAILLE_MINI, choisirAvant, lienPublic, ligneUtile, lireNombre, nomFichier, pdfDepuisJpeg, taillePolice, urlCourte, type LigneTicket } from './partage.ts';
+import { LIBELLE_TAILLE_MINI, SIGLES_NON_DEFINIS, anneeDuTicket, choisirAvant, lisibleSurImage, lienPublic, ligneUtile, lireNombre, nomFichier, pdfDepuisJpeg, taillePolice, urlCourte, type LigneTicket } from './partage.ts';
 
 test('lecture des montants affichés', () => {
   assert.equal(lireNombre('≈ 10 618 €'), 10618);
@@ -101,4 +101,15 @@ test('ticket de la France : les lignes « déficit » affichées, additionnées 
   const autres = arrondi(-(e.solde_general_meur - e.solde_budget_general_meur), 2);
   assert.ok(budgetGeneral > 0 && autres > 0, 'les deux déficits s’affichent dans le même sens');
   assert.ok(Math.abs(budgetGeneral + autres - e.deficit_a_financer_md) <= 0.05 + 1e-9, `${budgetGeneral} + ${autres} ≠ ${e.deficit_a_financer_md}`);
+});
+
+test('image de partage : aucun sigle non défini, aucune ligne datée d’une autre année que le ticket', () => {
+  const annee = anneeDuTicket('Ce que coûte un député', 'Montants officiels 2026, par mois (brut sauf mention)');
+  assert.equal(annee, 2026);
+  assert.equal(lisibleSurImage('Plafond DGCL au 1er janvier 2025', annee), false);
+  for (const s of SIGLES_NON_DEFINIS) assert.equal(lisibleSurImage(`Montant ${s}`, annee), false, s);
+  assert.equal(lisibleSurImage('Solde net de la France, 2025', 2026), false);
+  assert.equal(lisibleSurImage('Versé au budget de l’UE, 2026', 2026), true);
+  assert.equal(lisibleSurImage('Net avant impôt', annee), true);
+  assert.equal(lisibleSurImage('Aide au développement, 2024', null), true);
 });
