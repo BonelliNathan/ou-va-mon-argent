@@ -3,7 +3,8 @@
 // 1 ou 2 lignes, puis partage (Web Share avec fichier), télécharge l'image ou un PDF d'une page, ou copie le lien.
 // Aucun serveur, aucun suivi : tout se passe dans le navigateur.
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
-import { TAILLES, choisirAvant, ligneUtile, lireNombre, nomFichier, pdfDepuisJpeg, textePartage, unite, urlCourte, type Format, type LigneTicket, type ModeleTicket } from '../lib/partage';
+import { TAILLES, choisirAvant, ligneUtile, lireNombre, nomFichier, pdfDepuisJpeg, piedImage, textePartage, unite, urlCourte, type Format, type LigneTicket, type ModeleTicket } from '../lib/partage';
+import { lireSources } from '../lib/sources';
 import { suivrePartage } from '../lib/analytics';
 
 /* ---------- Lecture du ticket affiché ---------- */
@@ -16,7 +17,12 @@ function texte(el: Element | null | undefined): string {
   return (c.textContent ?? '').replace(/[\s\u00a0\u202f]+/g, ' ').replace(/≈ ?/g, '≈ ').trim();
 }
 
-export function extraire(ticket: HTMLElement, lien: string, source: string): ModeleTicket {
+/** Sources et statut d'une ligne : ceux de la ligne, sinon de son groupe, sinon du ticket. */
+function provenance(el: Element): { sources: ReturnType<typeof lireSources>; estime: boolean } {
+  return { sources: lireSources(el.closest('[data-src]')?.getAttribute('data-src')), estime: el.closest('[data-estime]')?.getAttribute('data-estime') === 'oui' };
+}
+
+export function extraire(ticket: HTMLElement, lien: string): ModeleTicket {
   const p = ticket.querySelector('.ui-metric--primary');
   const valeurTotal = texte(p?.querySelector('.ui-metric__big'));
   const lignes: LigneTicket[] = [];
@@ -26,25 +32,25 @@ export function extraire(ticket: HTMLElement, lien: string, source: string): Mod
       const groupe = texte(g?.querySelector('.tk-groupe__titre'));
       const employeur = !!g?.classList.contains('tk-groupe--employeur');
       const valeur = texte(el.querySelector('.tk-ligne__val'));
-      if (ligneUtile(valeur)) lignes.push({ groupe, label: texte(el.querySelector('.tk-ligne__label')), valeur, n: lireNombre(valeur), employeur });
+      if (ligneUtile(valeur)) lignes.push({ groupe, label: texte(el.querySelector('.tk-ligne__label')), valeur, n: lireNombre(valeur), employeur, ...provenance(el) });
       const dont = el.querySelector('.tk-ligne__dont');
       if (dont && ligneUtile(valeur)) {
         const label = texte(dont.querySelector('abbr'));
         const v = texte(dont).slice(label.length).trim();
-        if (ligneUtile(v)) lignes.push({ groupe, label, valeur: v, n: lireNombre(v), dont: true });
+        if (ligneUtile(v)) lignes.push({ groupe, label, valeur: v, n: lireNombre(v), dont: true, ...provenance(dont) });
       }
     } else {
       const valeur = texte(el.querySelector('.ui-metric__value'));
       const g = el.closest('.tk-groupe');
       const groupe = g ? texte(g.querySelector('.tk-groupe__titre')) : undefined;
-      if (ligneUtile(valeur)) lignes.push({ groupe, label: texte(el.querySelector('.ui-metric__label')), valeur, n: lireNombre(valeur), dont: el.classList.contains('ui-metric--dont') || undefined, repartition: g?.classList.contains('tk-groupe--repartition') || undefined });
+      if (ligneUtile(valeur)) lignes.push({ groupe, label: texte(el.querySelector('.ui-metric__label')), valeur, n: lireNombre(valeur), dont: el.classList.contains('ui-metric--dont') || undefined, repartition: g?.classList.contains('tk-groupe--repartition') || undefined, ...provenance(el) });
     }
   });
   return {
     titre: texte(ticket.querySelector('.ui-ticket__title')),
     sous: texte(ticket.querySelector('.ui-ticket__sub')),
-    total: p ? { label: texte(p.querySelector('.ui-metric__label')), valeur: valeurTotal, n: lireNombre(valeurTotal), hint: texte(p.querySelector('.ui-metric__hint')) } : undefined,
-    lignes, lien, source,
+    total: p ? { label: texte(p.querySelector('.ui-metric__label')), valeur: valeurTotal, n: lireNombre(valeurTotal), hint: texte(p.querySelector('.ui-metric__hint')), ...provenance(p) } : undefined,
+    lignes, lien,
   };
 }
 
@@ -256,7 +262,7 @@ export async function dessiner(m: ModeleTicket, format: Format, avant: number[])
   ctx.fillText(ajuster(ctx, urlCourte(m.lien), W - 80, story ? 32 : 28, F_MONO, 700), W / 2, y);
   y += story ? 50 : 42;
   ctx.fillStyle = C.muet;
-  ctx.fillText(ajuster(ctx, m.source, W - 100, story ? 26 : 23, F_TEXTE), W / 2, y);
+  ctx.fillText(ajuster(ctx, piedImage(m, its.flatMap((it) => (it.type === 'ligne' ? [m.lignes[it.i]] : []))), W - 100, story ? 26 : 23, F_TEXTE), W / 2, y);
   return cv;
 }
 
@@ -272,10 +278,10 @@ function telecharger(blob: Blob, nom: string) {
 }
 
 /* ---------- Panneau ---------- */
-export default function PartagePanneau({ ticket, lien, source, onClose }: { ticket: HTMLElement; lien: string; source: string; onClose: () => void }) {
+export default function PartagePanneau({ ticket, lien, onClose }: { ticket: HTMLElement; lien: string; onClose: () => void }) {
   const ref = useRef<HTMLDialogElement>(null);
   const titreId = useId();
-  const modele = useMemo(() => extraire(ticket, lien, source), [ticket, lien, source]);
+  const modele = useMemo(() => extraire(ticket, lien), [ticket, lien]);
   const [format, setFormat] = useState<Format>('carre');
   const [avant, setAvant] = useState<number[]>(() => choisirAvant(modele.lignes, 2, modele.total ? unite(modele.total.valeur) : undefined));
   const [img, setImg] = useState<{ url: string; blob: Blob; format: Format } | null>(null);

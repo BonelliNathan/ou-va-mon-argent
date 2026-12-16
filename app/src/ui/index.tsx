@@ -6,6 +6,7 @@ import { createPortal } from 'react-dom';
 import { frNum } from '../lib/format';
 import { suivreTerme } from '../lib/analytics';
 import { TERMES, type Terme as CleTerme } from '../lib/termes';
+import type { SourceId } from '../lib/sources';
 
 const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(' ');
 
@@ -94,7 +95,8 @@ export function Annote({ children }: { children: ReactNode }) {
 }
 
 /** Le ticket : en-tête centré, lignes, bord inférieur dentelé (découpe du ticket). */
-export function Metrics({ children, title = 'Ticket', sub, source, lien }: { children: ReactNode; title?: string; sub?: string; source?: string; lien?: () => string }) {
+/** sources : sources par défaut des lignes (une ligne ou un groupe peut porter les siennes, data-src) ; leur présence active le partage. estime : lignes estimées par défaut. */
+export function Metrics({ children, title = 'Ticket', sub, sources, estime, lien }: { children: ReactNode; title?: string; sub?: string; sources?: SourceId[]; estime?: boolean; lien?: () => string }) {
   // Le ticket « sort de l'imprimante » à l'ouverture : la feuille descend de la fente par à-coups (CSS seul,
   // .ui-imprimante__sortie / .ui-ticket), coupée sous prefers-reduced-motion. Voir « Impression du ticket ».
   const ref = useRef<HTMLDivElement>(null);
@@ -102,7 +104,7 @@ export function Metrics({ children, title = 'Ticket', sub, source, lien }: { chi
     <div className="ui-imprimante">
       <div className="ui-imprimante__fente" aria-hidden="true" />
       <div className="ui-imprimante__sortie">
-        <div className="ui-ticket" ref={ref}>
+        <div className="ui-ticket" ref={ref} data-src={sources?.join(' ')} data-estime={estime ? 'oui' : 'non'}>
           <div className="ui-ticket__head">
             <div className="ui-ticket__title">{title}</div>
             {sub && <div className="ui-ticket__sub">{sub}</div>}
@@ -110,14 +112,14 @@ export function Metrics({ children, title = 'Ticket', sub, source, lien }: { chi
           <div className="ui-metrics">{children}</div>
         </div>
       </div>
-      {source && <PartageBouton cible={ref} source={source} lien={lien} />}
+      {sources && <PartageBouton cible={ref} lien={lien} />}
     </div>
   );
 }
 
-type Panneau = ComponentType<{ ticket: HTMLElement; lien: string; source: string; onClose: () => void }>;
+type Panneau = ComponentType<{ ticket: HTMLElement; lien: string; onClose: () => void }>;
 /** Bouton « Partager » sous le ticket : le panneau et le dessin de l'image sont chargés au premier clic. */
-function PartageBouton({ cible, source, lien }: { cible: RefObject<HTMLDivElement | null>; source: string; lien?: () => string }) {
+function PartageBouton({ cible, lien }: { cible: RefObject<HTMLDivElement | null>; lien?: () => string }) {
   const [ouvert, setOuvert] = useState<{ P: Panneau; lien: string } | null>(null);
   const [charge, setCharge] = useState(false);
   const bouton = useRef<HTMLButtonElement>(null);
@@ -132,7 +134,7 @@ function PartageBouton({ cible, source, lien }: { cible: RefObject<HTMLDivElemen
         <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5v8.5M4.8 4.7 8 1.5l3.2 3.2M3 8.5v5h10v-5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
         Partager
       </button>
-      {ouvert && cible.current && <ouvert.P ticket={cible.current} lien={ouvert.lien} source={source} onClose={() => { setOuvert(null); bouton.current?.focus({ preventScroll: true }); }} />}
+      {ouvert && cible.current && <ouvert.P ticket={cible.current} lien={ouvert.lien} onClose={() => { setOuvert(null); bouton.current?.focus({ preventScroll: true }); }} />}
     </div>
   );
 }

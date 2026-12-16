@@ -1,15 +1,17 @@
 // Partage d'un ticket : modèle de données (lu sur le ticket affiché), choix des chiffres mis en avant, lien,
 // et PDF d'une page fabriqué à la main (image JPEG intégrée, sans bibliothèque). Module pur, testé par partage.test.ts.
 
+import { piedDeSources, type SourceId } from './sources.ts';
+
 /** employeur : part payée par l'employeur ; dont : sous-ligne ; repartition : montant imputé par zone, qui ne s'additionne à rien. */
-export type LigneTicket = { groupe?: string; label: string; valeur: string; n: number | null; employeur?: boolean; dont?: boolean; repartition?: boolean };
+/** sources et estime : lus sur la ligne (data-src, data-estime), sinon sur son groupe ou le ticket ; ils font le pied de l'image. */
+export type LigneTicket = { groupe?: string; label: string; valeur: string; n: number | null; employeur?: boolean; dont?: boolean; repartition?: boolean; sources?: SourceId[]; estime?: boolean };
 export type ModeleTicket = {
   titre: string;
   sous: string;
-  total?: { label: string; valeur: string; n: number | null; hint: string };
+  total?: { label: string; valeur: string; n: number | null; hint: string; sources?: SourceId[]; estime?: boolean };
   lignes: LigneTicket[];
   lien: string;
-  source: string;
 };
 export type Format = 'carre' | 'story';
 export const TAILLES: Record<Format, { w: number; h: number }> = { carre: { w: 1080, h: 1080 }, story: { w: 1080, h: 1920 } };
@@ -94,4 +96,9 @@ export function pdfDepuisJpeg(jpeg: Uint8Array, wPx: number, hPx: number, lien: 
   let p = 0;
   for (const m of morceaux) { out.set(m, p); p += m.length; }
   return out;
+}
+
+/** Pied de l'image : sources du total et des lignes dessinées seulement (jamais celles des lignes retirées). */
+export function piedImage(m: ModeleTicket, dessinees: LigneTicket[]): string {
+  return piedDeSources([...(m.total ? [m.total] : []), ...dessinees].map((l) => ({ sources: l.sources ?? [], estime: l.estime })));
 }
