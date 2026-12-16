@@ -93,3 +93,12 @@ test('mise en avant choisie parmi les lignes « garde » quand le ticket en a', 
   const lignes = [l('Reste', 319.2, true), l('Dépenses', 452.7, true), l('Déficit', 133.5, true), l('Dette', 3595.5)];
   assert.deepEqual(choisirAvant(lignes, 2, 'Md€'), [0, 1]);
 });
+
+test('ticket de la France : les lignes « déficit » affichées, additionnées telles quelles, donnent le total à l’arrondi près', () => {
+  const e = JSON.parse(readFileSync(new URL('../data/recap.json', import.meta.url), 'utf8')).etat_2026;
+  const arrondi = (meur: number, d: number) => Math.round(meur / 10 ** (3 - d)) / 10 ** d;
+  const budgetGeneral = arrondi(-e.solde_budget_general_meur, 1);
+  const autres = arrondi(-(e.solde_general_meur - e.solde_budget_general_meur), 2);
+  assert.ok(budgetGeneral > 0 && autres > 0, 'les deux déficits s’affichent dans le même sens');
+  assert.ok(Math.abs(budgetGeneral + autres - e.deficit_a_financer_md) <= 0.05 + 1e-9, `${budgetGeneral} + ${autres} ≠ ${e.deficit_a_financer_md}`);
+});
