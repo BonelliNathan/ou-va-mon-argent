@@ -10,6 +10,8 @@
   "depenses_meur": 452716,
   "solde_budget_general_meur": -133477,
   "solde_general_meur": -134627,
+  "budgets_annexes_meur": 376,
+  "comptes_speciaux_meur": -1527,
   "deficit_a_financer_md": 134.6,
   "emission_dette_md": 310.0,
   "amortissement_dette_md": 169.9,

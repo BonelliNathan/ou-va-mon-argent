@@ -315,7 +315,7 @@ export function Deputes() {
             <p className="dp-intro">Les députés européens élus en France sont sur une page à part : <a href={href('/eurodeputes/')}>eurodéputés</a>.</p>
           </div>
           <div className="dp-ticket">
-          <Metrics title="Ce que coûte un député" sub="Montants officiels 2026, par mois (brut sauf mention)" source="Source : Assemblée nationale, fiche de synthèse n° 7 (janvier 2026), budget 2026 de l’Assemblée."
+          <Metrics title="Ce que coûte un député" sub="Montants officiels 2026, par mois (brut sauf mention)" sources={['an']}
             lien={() => `${window.location.origin}${href('/deputes/')}`}>
             <div className="tk-groupe">
               <p className="tk-groupe__titre">1. Sa rémunération</p>

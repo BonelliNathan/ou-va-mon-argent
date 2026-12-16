@@ -30,8 +30,10 @@ net = re.search(r'Montants nets pour le budget général (\d{3} \d{3}) \d{3} \d{
 sg = re.search(r'Solde général ([\-‑−]\d{3} \d{3})', bloc)
 df = re.search(r'Déficit à financer ([\d,]+)', bloc)
 em = re.search(r'Émission de dette à moyen et long termes, nette des rachats ([\d,]+)', bloc)
+ba = re.search(r'Totaux pour les budgets annexes .*?([+\-‑−]\d{1,3}(?: \d{3})*) Évaluation', bloc)
+cs = re.search(r'Solde pour les comptes spéciaux ([+\-‑−]\d{1,3}(?: \d{3})*)', bloc)
 am = re.search(r'Amortissement de la dette à moyen et long termes ([\d,]+)', bloc)
-for k, v in dict(rf=rf, rnf=rnf, psr=psr, net=net, sg=sg, df=df, em=em, am=am).items():
+for k, v in dict(ba=ba, cs=cs, rf=rf, rnf=rnf, psr=psr, net=net, sg=sg, df=df, em=em, am=am).items():
     assert v, k
 mm = lambda x: nombre(x)
 p201 = re.search(r'dégrèvements d’impôts locaux \(crédits évaluatifs\) (\d{1,3}(?: \d{3})+) \1 Santé', t)
@@ -51,6 +53,8 @@ out = {
         'depenses_meur': mm(net.group(2)),
         'solde_budget_general_meur': mm(net.group(3)),
         'solde_general_meur': mm(sg.group(1)),
+        'budgets_annexes_meur': mm(ba.group(1)),
+        'comptes_speciaux_meur': mm(cs.group(1)),
         'deficit_a_financer_md': f(df.group(1)),
         'emission_dette_md': f(em.group(1)),
         'amortissement_dette_md': f(am.group(1)),
@@ -89,6 +93,9 @@ p = json.load(open(R / 'app/public/prix-unitaires.json'))
 out['prix'] = {'acheteurs_avec_prix_unitaires': len(p['groupes']['chaise']['acheteurs']), 'lignes_chaise': p['groupes']['chaise']['lignes']}
 # Cohérence : recettes nettes − dépenses = solde du budget général.
 assert out['etat_2026']['recettes_nettes_meur'] - out['etat_2026']['depenses_meur'] == out['etat_2026']['solde_budget_general_meur'], 'solde incohérent'
+# Article 147 : montants arrondis au million, d'où un écart d'au plus 1 M€ entre la somme des soldes et le solde général.
+_e = out['etat_2026']
+assert abs(_e['solde_budget_general_meur'] + _e['budgets_annexes_meur'] + _e['comptes_speciaux_meur'] - _e['solde_general_meur']) <= 1, 'autres comptes incohérents'
 dest = R / 'app/src/data/recap.json'
 dest.write_text(json.dumps(out, ensure_ascii=False, indent=1) + '\n')
 print('écrit', dest)

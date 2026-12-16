@@ -128,7 +128,7 @@ export function Eurodeputes() {
             <p className="dp-intro">La contribution de la France au budget de l’Union est sur la <a href={href('/europe/')}>page Europe</a>. Elle n’est pas recalculée ici. Les députés nationaux sont sur la page <a href={href('/deputes/')}>Ce que coûte un député</a>.</p>
           </div>
           <div className="dp-ticket">
-            <Metrics title="Ce que touche un eurodéputé" sub="Montants relus dans les actes, identiques pour tous" source="Statut des députés, mesures d’application et barème des fonctionnaires, relus pour ce ticket." lien={() => `${window.location.origin}${href('/eurodeputes/')}`}>
+            <Metrics title="Ce que touche un eurodéputé" sub="Montants relus dans les actes, identiques pour tous" sources={['pe']} lien={() => `${window.location.origin}${href('/eurodeputes/')}`}>
               <div className="tk-groupe">
                 <p className="tk-groupe__titre">1. Sa rémunération</p>
                 <Ligne label="Salaire brut par mois" valeur={eur(R.brut_mensuel)} sous={<>{frNum(R.taux_juge, 1)} % du traitement de base d’un juge de la Cour de justice. Le juge touche {frNum(R.coefficient_juge, 1)} % du grade 16, échelon 3 ({eur(R.ad16_echelon3)}).</>} fort />
