@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { choisirAvant, ligneUtile, lireNombre, nomFichier, pdfDepuisJpeg, urlCourte, type LigneTicket } from './partage.ts';
+import { readFileSync } from 'node:fs';
+import { LIBELLE_TAILLE_MINI, choisirAvant, lienPublic, ligneUtile, lireNombre, nomFichier, pdfDepuisJpeg, taillePolice, urlCourte, type LigneTicket } from './partage.ts';
 
 test('lecture des montants affichés', () => {
   assert.equal(lireNombre('≈ 10 618 €'), 10618);
@@ -63,4 +64,32 @@ test('PDF d’une page : structure valide (xref pointe sur chaque objet), image 
   const offs = [...txt.slice(xref).matchAll(/(\d{10}) 00000 n/g)].map((m) => Number(m[1]));
   assert.equal(offs.length, 6);
   offs.forEach((o, i) => assert.ok(txt.slice(o).startsWith(`${i + 1} 0 obj`), `objet ${i + 1}`));
+});
+
+test('le lien partagé porte l’adresse publique, jamais localhost ni un port', () => {
+  for (const local of ['http://localhost:4265/ticket-de-la-france/?impot=1200', 'http://127.0.0.1:5173/deputes/', 'https://ou-va-mon-argent.fr/mon-argent/?a=1#x']) {
+    const l = lienPublic(local);
+    assert.doesNotMatch(l, /localhost|127\.0\.0\.1|:\d+\//);
+    assert.ok(urlCourte(l).startsWith('ou-va-mon-argent.fr/'), l);
+  }
+  assert.equal(lienPublic('http://localhost:4265/ticket-de-la-france/?impot=1200'), 'https://ou-va-mon-argent.fr/ticket-de-la-france/?impot=1200');
+});
+
+test('les libellés de l’image gardent la même taille, quelle que soit leur longueur', () => {
+  const largeur = (n: number) => (px: number) => n * px * 0.55;
+  const tailles = [5, 30, 80].map((n) => taillePolice(largeur(n), 600, 34, LIBELLE_TAILLE_MINI));
+  assert.deepEqual(tailles, [34, 34, 34]);
+});
+
+test('ticket de la France : recettes − dépenses + autres comptes = déficit à financer (article 147)', () => {
+  const e = JSON.parse(readFileSync(new URL('../data/recap.json', import.meta.url), 'utf8')).etat_2026;
+  const solde = e.recettes_nettes_meur - e.depenses_meur + e.budgets_annexes_meur + e.comptes_speciaux_meur;
+  assert.ok(Math.abs(solde - e.solde_general_meur) <= 1, 'écart d’arrondi de l’article 147 au plus 1 M€');
+  assert.equal(Math.round(solde / 100) / 10, -e.deficit_a_financer_md);
+});
+
+test('mise en avant choisie parmi les lignes « garde » quand le ticket en a', () => {
+  const l = (label: string, n: number, garde?: boolean): LigneTicket => ({ label, valeur: `${n} Md€`, n, garde });
+  const lignes = [l('Reste', 319.2, true), l('Dépenses', 452.7, true), l('Déficit', 133.5, true), l('Dette', 3595.5)];
+  assert.deepEqual(choisirAvant(lignes, 2, 'Md€'), [0, 1]);
 });

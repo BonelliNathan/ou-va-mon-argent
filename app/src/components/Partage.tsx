@@ -3,7 +3,7 @@
 // 1 ou 2 lignes, puis partage (Web Share avec fichier), télécharge l'image ou un PDF d'une page, ou copie le lien.
 // Aucun serveur, aucun suivi : tout se passe dans le navigateur.
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
-import { TAILLES, choisirAvant, ligneUtile, lireNombre, nomFichier, pdfDepuisJpeg, piedImage, textePartage, unite, urlCourte, type Format, type LigneTicket, type ModeleTicket } from '../lib/partage';
+import { LIBELLE_TAILLE_MINI, lienPublic, TAILLES, choisirAvant, taillePolice, ligneUtile, lireNombre, nomFichier, pdfDepuisJpeg, piedImage, textePartage, unite, urlCourte, type Format, type LigneTicket, type ModeleTicket } from '../lib/partage';
 import { lireSources } from '../lib/sources';
 import { suivrePartage } from '../lib/analytics';
 
@@ -18,8 +18,8 @@ function texte(el: Element | null | undefined): string {
 }
 
 /** Sources et statut d'une ligne : ceux de la ligne, sinon de son groupe, sinon du ticket. */
-function provenance(el: Element): { sources: ReturnType<typeof lireSources>; estime: boolean } {
-  return { sources: lireSources(el.closest('[data-src]')?.getAttribute('data-src')), estime: el.closest('[data-estime]')?.getAttribute('data-estime') === 'oui' };
+function provenance(el: Element): { sources: ReturnType<typeof lireSources>; estime: boolean; garde?: boolean } {
+  return { sources: lireSources(el.closest('[data-src]')?.getAttribute('data-src')), estime: el.closest('[data-estime]')?.getAttribute('data-estime') === 'oui', garde: el.getAttribute('data-partage') === 'garde' || undefined };
 }
 
 export function extraire(ticket: HTMLElement, lien: string): ModeleTicket {
@@ -85,9 +85,8 @@ function couper(ctx: CanvasRenderingContext2D, t: string, max: number): string {
 
 /** Réduit la taille de police (jusqu'à 70 %) pour que le texte tienne, puis coupe si besoin. */
 function ajuster(ctx: CanvasRenderingContext2D, t: string, max: number, taille: number, police: string, graisse = 400, mini = 0.7): string {
-  let px = taille;
+  const px = taillePolice((p) => { ctx.font = `${graisse} ${p}px ${police}`; return ctx.measureText(t).width; }, max, taille, mini);
   ctx.font = `${graisse} ${px}px ${police}`;
-  while (px > taille * mini && ctx.measureText(t).width > max) { px -= 1; ctx.font = `${graisse} ${px}px ${police}`; }
   return couper(ctx, t, max);
 }
 
@@ -148,7 +147,7 @@ export async function dessiner(m: ModeleTicket, format: Format, avant: number[])
     };
     const hauteur = (its: Item[]) => its.reduce((a, it) => a + (it.type === 'groupe' ? hG : it.l.dont ? hDont : hL), 0);
     const ordreRetrait = garde.filter((i) => !avant.includes(i)).sort((a, b) => {
-      const p = (l: LigneTicket) => (l.n == null ? 0 : l.dont ? 1 : 2 + l.n / 1e9);
+      const p = (l: LigneTicket) => (l.garde ? 1e6 : 0) + (l.n == null ? 0 : l.dont ? 1 : 2 + l.n / 1e9);
       return p(m.lignes[a]) - p(m.lignes[b]);
     });
     const max = story ? Infinity : 4;
@@ -241,7 +240,7 @@ export async function dessiner(m: ModeleTicket, format: Format, avant: number[])
     ctx.textAlign = 'right'; ctx.fillText(l.valeur, ix1, yl); ctx.textAlign = 'left';
     if (on) trait(ctx, ix1 - wv, ix1, yl + 12, 7, C.rouge);
     ctx.fillStyle = l.dont ? C.encre2 : C.encre;
-    const lab = ajuster(ctx, l.label, ix1 - wv - 40 - xl, fl, F_TEXTE, on ? 700 : 400, 0.82);
+    const lab = ajuster(ctx, l.label, ix1 - wv - 40 - xl, fl, F_TEXTE, on ? 700 : 400, LIBELLE_TAILLE_MINI);
     ctx.fillText(lab, xl, yl);
     const xd0 = xl + ctx.measureText(lab).width + 12, xd1 = ix1 - wv - 12;
     if (xd1 - xd0 > 16) {
@@ -278,7 +277,8 @@ function telecharger(blob: Blob, nom: string) {
 }
 
 /* ---------- Panneau ---------- */
-export default function PartagePanneau({ ticket, lien, onClose }: { ticket: HTMLElement; lien: string; onClose: () => void }) {
+export default function PartagePanneau({ ticket, lien: lienLocal, onClose }: { ticket: HTMLElement; lien: string; onClose: () => void }) {
+  const lien = lienPublic(lienLocal);
   const ref = useRef<HTMLDialogElement>(null);
   const titreId = useId();
   const modele = useMemo(() => extraire(ticket, lien), [ticket, lien]);

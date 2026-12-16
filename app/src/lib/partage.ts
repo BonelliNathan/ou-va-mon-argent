@@ -5,7 +5,7 @@ import { piedDeSources, type SourceId } from './sources.ts';
 
 /** employeur : part payée par l'employeur ; dont : sous-ligne ; repartition : montant imputé par zone, qui ne s'additionne à rien. */
 /** sources et estime : lus sur la ligne (data-src, data-estime), sinon sur son groupe ou le ticket ; ils font le pied de l'image. */
-export type LigneTicket = { groupe?: string; label: string; valeur: string; n: number | null; employeur?: boolean; dont?: boolean; repartition?: boolean; sources?: SourceId[]; estime?: boolean };
+export type LigneTicket = { groupe?: string; label: string; valeur: string; n: number | null; employeur?: boolean; dont?: boolean; repartition?: boolean; sources?: SourceId[]; estime?: boolean; garde?: boolean };
 export type ModeleTicket = {
   titre: string;
   sous: string;
@@ -38,7 +38,9 @@ export function unite(valeur: string): string {
  * Hors part employeur, sous-lignes, rapports (« 34,2 / 40,3 »), montants nuls ou négatifs.
  */
 export function choisirAvant(lignes: LigneTicket[], k = 2, uniteTotal?: string): number[] {
-  const c = lignes.map((l, i) => ({ i, l })).filter(({ l }) => !l.employeur && !l.dont && !l.repartition && l.n != null && l.n > 0 && !l.valeur.includes('/'));
+  const toutes = lignes.map((l, i) => ({ i, l })).filter(({ l }) => !l.employeur && !l.dont && !l.repartition && l.n != null && l.n > 0 && !l.valeur.includes('/'));
+  // Lignes « garde » (celles qui portent le calcul du total) : la mise en avant se choisit parmi elles.
+  const c = toutes.some(({ l }) => l.garde) ? toutes.filter(({ l }) => l.garde) : toutes;
   const parts = c.filter(({ l }) => /^ta part/i.test(l.label));
   const reste = c.filter((x) => !parts.includes(x));
   const unites = reste.map(({ l }) => unite(l.valeur));
@@ -47,6 +49,25 @@ export function choisirAvant(lignes: LigneTicket[], k = 2, uniteTotal?: string):
   const par = (a: { l: LigneTicket }, b: { l: LigneTicket }) => (b.l.n as number) - (a.l.n as number);
   return [...parts.sort(par), ...reste.filter(({ l }) => unite(l.valeur) === u).sort(par)]
     .slice(0, k).map((x) => x.i).sort((a, b) => a - b);
+}
+
+/** Adresse publique du site : l'image et le lien partagés la portent, même depuis un aperçu local. */
+export const SITE_PUBLIC = 'https://ou-va-mon-argent.fr';
+
+/** Même page et mêmes paramètres, sur l'adresse publique (jamais localhost ni port). */
+export function lienPublic(lien: string): string {
+  const u = new URL(lien);
+  return SITE_PUBLIC + u.pathname + u.search + u.hash;
+}
+
+/** Les libellés des lignes gardent tous la même taille : un libellé trop long est raccourci, jamais rapetissé. */
+export const LIBELLE_TAILLE_MINI = 1;
+
+/** Plus grande taille (en px, de taille à taille × mini) pour laquelle le texte tient dans max. */
+export function taillePolice(largeur: (px: number) => number, max: number, taille: number, mini: number): number {
+  let px = taille;
+  while (px > taille * mini && largeur(px) > max) px -= 1;
+  return px;
 }
 
 /** Adresse affichée sur l'image : sans protocole ni paramètres (le lien complet part avec le texte du partage). */
