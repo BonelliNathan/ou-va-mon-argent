@@ -2,6 +2,7 @@
 // Usage : node scripts/capture.mjs <chemin> <sélecteur CSS> <fichier.png> [--sombre] [--ouvrir] [--largeur=360] [--port=4251] [--jusqua=<sélecteur>]
 // --jusqua=<sélecteur> étend la capture du haut de la zone jusqu'au bas de cet élément (section de texte : titre → dernier paragraphe).
 // --ouvrir déplie les <details> de la zone avant la capture.
+// --hote=<origine> capture un site déjà en ligne (ex. https://ou-va-mon-argent.fr) au lieu du build local.
 // --cliquer=<sélecteur> clique d'abord sur cet élément (ex. bouton « Partager ») et attend que la zone soit visible.
 import { chromium } from 'playwright-core';
 import { BASE_PATH } from '../site.config.mjs';
@@ -20,7 +21,8 @@ const page = await navigateur.newPage({
   viewport: { width: largeur, height: 740 }, deviceScaleFactor: 2,
   colorScheme: options.includes('--sombre') ? 'dark' : 'light', reducedMotion: 'reduce',
 });
-await page.goto(`http://localhost:${port}${BASE_PATH.replace(/\/$/, '')}${chemin}`, { waitUntil: 'networkidle' });
+const hote = option('hote', `http://localhost:${port}${BASE_PATH.replace(/\/$/, '')}`);
+await page.goto(`${hote}${chemin}`, { waitUntil: 'networkidle' });
 const clic = option('cliquer', '');
 if (clic) await page.locator(clic).first().click();
 const zone = page.locator(selecteur).first();
