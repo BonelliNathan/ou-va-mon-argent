@@ -322,9 +322,9 @@ export function Deputes() {
               <Ligne label="Indemnité de base" valeur={eur(R.indemnite_base)} />
               <Ligne label="Indemnité de résidence (3 %)" valeur={eur(R.indemnite_residence)} />
               <Ligne label="Indemnité de fonction (25 %)" valeur={eur(R.indemnite_fonction)} />
-              <Ligne label="Brut par mois" valeur={eur(R.brut_mensuel)} sous={parAn(R.brut_mensuel)} fort />
+              <Ligne label="Brut par mois" valeur={eur(R.brut_mensuel)} sous={parAn(R.brut_mensuel)} fort garde />
               <Ligne label="Retraite, CSG-CRDS, chômage, formation" valeur={`−${eur(Object.values(R.retenues).reduce((a, b) => a + b, 0))}`} />
-              <Ligne label="Net avant impôt" valeur={eur(R.net_mensuel)} sous={<>soit {eur(R.net_mensuel * 12)} par an ; imposable comme un salaire</>} fort />
+              <Ligne label="Net avant impôt" valeur={eur(R.net_mensuel)} garde sous={<>soit {eur(R.net_mensuel * 12)} par an ; imposable comme un salaire</>} fort />
             </div>
             <div className="tk-groupe">
               <p className="tk-groupe__titre">2. De quoi il dispose pour travailler</p>

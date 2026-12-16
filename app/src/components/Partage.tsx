@@ -3,7 +3,7 @@
 // 1 ou 2 lignes, puis partage (Web Share avec fichier), télécharge l'image ou un PDF d'une page, ou copie le lien.
 // Aucun serveur, aucun suivi : tout se passe dans le navigateur.
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
-import { LIBELLE_TAILLE_MINI, lienPublic, TAILLES, choisirAvant, taillePolice, ligneUtile, lireNombre, nomFichier, pdfDepuisJpeg, piedImage, textePartage, unite, urlCourte, type Format, type LigneTicket, type ModeleTicket } from '../lib/partage';
+import { LIBELLE_TAILLE_MINI, anneeDuTicket, lienPublic, lisibleSurImage, TAILLES, choisirAvant, taillePolice, ligneUtile, lireNombre, nomFichier, pdfDepuisJpeg, piedImage, textePartage, unite, urlCourte, type Format, type LigneTicket, type ModeleTicket } from '../lib/partage';
 import { lireSources } from '../lib/sources';
 import { suivrePartage } from '../lib/analytics';
 
@@ -46,11 +46,13 @@ export function extraire(ticket: HTMLElement, lien: string): ModeleTicket {
       if (ligneUtile(valeur)) lignes.push({ groupe, label: texte(el.querySelector('.ui-metric__label')), valeur, n: lireNombre(valeur), dont: el.classList.contains('ui-metric--dont') || undefined, repartition: g?.classList.contains('tk-groupe--repartition') || undefined, ...provenance(el) });
     }
   });
+  const titre = texte(ticket.querySelector('.ui-ticket__title'));
+  const sous = texte(ticket.querySelector('.ui-ticket__sub'));
+  const annee = anneeDuTicket(titre, sous);
   return {
-    titre: texte(ticket.querySelector('.ui-ticket__title')),
-    sous: texte(ticket.querySelector('.ui-ticket__sub')),
+    titre, sous,
     total: p ? { label: texte(p.querySelector('.ui-metric__label')), valeur: valeurTotal, n: lireNombre(valeurTotal), hint: texte(p.querySelector('.ui-metric__hint')), ...provenance(p) } : undefined,
-    lignes, lien,
+    lignes: lignes.filter((l) => lisibleSurImage(l.label, annee)), lien,
   };
 }
 
