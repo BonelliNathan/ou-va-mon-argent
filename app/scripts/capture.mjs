@@ -2,6 +2,7 @@
 // Usage : node scripts/capture.mjs <chemin> <sélecteur CSS> <fichier.png> [--sombre] [--ouvrir] [--largeur=360] [--port=4251] [--jusqua=<sélecteur>]
 // --jusqua=<sélecteur> étend la capture du haut de la zone jusqu'au bas de cet élément (section de texte : titre → dernier paragraphe).
 // --ouvrir déplie les <details> de la zone avant la capture.
+// --cliquer=<sélecteur> clique d'abord sur cet élément (ex. bouton « Partager ») et attend que la zone soit visible.
 import { chromium } from 'playwright-core';
 import { BASE_PATH } from '../site.config.mjs';
 
@@ -20,7 +21,10 @@ const page = await navigateur.newPage({
   colorScheme: options.includes('--sombre') ? 'dark' : 'light', reducedMotion: 'reduce',
 });
 await page.goto(`http://localhost:${port}${BASE_PATH.replace(/\/$/, '')}${chemin}`, { waitUntil: 'networkidle' });
+const clic = option('cliquer', '');
+if (clic) await page.locator(clic).first().click();
 const zone = page.locator(selecteur).first();
+if (clic) { await zone.waitFor({ state: 'visible' }); await page.waitForTimeout(500); }
 if (options.includes('--ouvrir')) await zone.evaluate((el) => el.querySelectorAll('details').forEach((d) => { d.open = true; }));
 // Capture sur la page entière, découpée à la zone : l'en-tête collant ne recouvre pas la zone.
 const boite = await zone.evaluate((el) => { const r = el.getBoundingClientRect(); return { x: r.left + scrollX, y: r.top + scrollY, width: r.width, height: r.height }; });
